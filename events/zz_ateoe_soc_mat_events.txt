@@ -1,0 +1,1599 @@
+# ATEO Expanded - Plan 07: The Crimson Mat events (namespace ateoe_soc_mat)
+namespace = ateoe_soc_mat
+
+character_event = {
+	id = ateoe_soc_mat.1
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		is_in_society = no
+		interested_in_society = ateoe_crimson_mat
+		NOT = { has_character_flag = ateoe_mat_invite_sent }
+	}
+	immediate = {
+		set_character_flag = ateoe_mat_invite_sent
+		set_character_flag = ateoe_secinit_target_mat
+		character_event = { id = ateoe_secinit.10 days = 12 random = 15 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.4
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		is_in_society = no
+		NOT = { has_character_flag = ateoe_secinit_active }
+		FROM = { is_society = ateoe_crimson_mat }
+	}
+	immediate = {
+		set_character_flag = ateoe_mat_via_ask
+		set_character_flag = ateoe_secinit_target_mat
+		character_event = { id = ateoe_secinit.10 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.3
+	title = ateoe_soc_mat_3_t
+	desc = ateoe_soc_mat_3_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		is_in_society = no
+		prisoner = no
+		can_join_society = ateoe_crimson_mat
+		OR = {
+			interested_in_society = ateoe_crimson_mat
+			has_character_flag = ateoe_mat_via_ask
+		}
+	}
+	fail_trigger_effect = {
+		clr_character_flag = ateoe_mat_invite_sent
+		clr_character_flag = ateoe_mat_via_ask
+	}
+	immediate = {
+		set_character_flag = society_join_block
+	}
+	option = {
+		name = ateoe_soc_mat_3_a
+		join_society = ateoe_crimson_mat
+		clr_character_flag = society_join_block
+		clr_character_flag = ateoe_mat_invite_sent
+		clr_character_flag = ateoe_mat_via_ask
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_mat_3_b
+		clr_character_flag = society_join_block
+		clr_character_flag = ateoe_mat_invite_sent
+		clr_character_flag = ateoe_mat_via_ask
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.2
+	title = ateoe_soc_mat_2_t
+	desc = ateoe_soc_mat_2_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		has_game_started = yes
+		society_member_of = ateoe_crimson_mat
+	}
+	option = {
+		name = ateoe_soc_mat_2_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.5
+	title = ateoe_soc_mat_5_t
+	desc = {
+		trigger = { society_rank == 2 }
+		text = ateoe_soc_mat_5_d0
+	}
+	desc = {
+		trigger = { society_rank == 3 }
+		text = ateoe_soc_mat_5_d1
+	}
+	desc = {
+		trigger = { society_rank == 4 }
+		text = ateoe_soc_mat_5_d2
+	}
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		society_member_of = ateoe_crimson_mat
+	}
+	option = {
+		name = ateoe_soc_mat_5_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+
+# Power 1: Open Gambling Den (.10)
+character_event = {
+	id = ateoe_soc_mat.10
+	title = ateoe_soc_mat_10_t
+	desc = ateoe_soc_mat_10_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	immediate = {
+		random_demesne_province = {
+			limit = { NOT = { has_province_modifier = ateoe_mat_gambling_den } }
+			save_event_target_as = mat_den_prov
+		}
+	}
+	option = {
+		name = ateoe_soc_mat_10_a
+		event_target:mat_den_prov = {
+			add_province_modifier = { name = ateoe_mat_gambling_den years = 7 }
+		}
+		if = {
+			limit = { has_quest = quest_ateoe_mat_den }
+			clr_quest = quest_ateoe_mat_den
+			character_event = { id = ateoe_soc_mat.411 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Power 1b: Wager Ring (.20)
+character_event = {
+	id = ateoe_soc_mat.20
+	title = ateoe_soc_mat_20_t
+	desc = ateoe_soc_mat_20_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_mat_20_a
+		random_list = {
+			60 = {
+				wealth = 85
+				change_society_currency = 30
+				if = { limit = { NOT = { trait = gamer } } random = { chance = 30 add_trait = gamer } }
+			}
+			40 = { prestige = -15 }
+		}
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		name = ateoe_soc_mat_20_b
+		trigger = { stewardship = 13 }
+		wealth = 120
+		change_society_currency = 40
+		if = { limit = { NOT = { trait = gamer } } add_trait = gamer }
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		name = ateoe_soc_mat_20_c
+		trigger = { intrigue = 13 }
+		random_list = {
+			75 = { wealth = 150 change_society_currency = 45 }
+			25 = { character_event = { id = ateoe_soc_mat.200 days = 10 random = 15 } }
+		}
+		ai_chance = { factor = 20 }
+	}
+	after = {
+		if = {
+			limit = { has_quest = quest_ateoe_mat_wager }
+			clr_quest = quest_ateoe_mat_wager
+			character_event = { id = ateoe_soc_mat.413 days = 2 }
+		}
+	}
+}
+
+# Power 2: Usury Loan (.30-.31)
+character_event = {
+	id = ateoe_soc_mat.30
+	title = ateoe_soc_mat_30_t
+	desc = ateoe_soc_mat_30_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_mat_30_a
+		event_target:mat_debtor = {
+			wealth = 80
+			add_character_modifier = { name = ateoe_mat_usury_debt years = 5 }
+			set_character_flag = ateoe_mat_active_debt
+		}
+		character_event = { id = ateoe_soc_mat.31 days = 730 }
+		if = {
+			limit = { has_quest = quest_ateoe_mat_usury }
+			clr_quest = quest_ateoe_mat_usury
+			character_event = { id = ateoe_soc_mat.412 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.31
+	title = ateoe_soc_mat_31_t
+	desc = ateoe_soc_mat_31_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		event_target:mat_debtor = {
+			is_alive = yes
+			has_character_modifier = ateoe_mat_usury_debt
+			has_character_flag = ateoe_mat_active_debt
+		}
+	}
+	option = {
+		name = ateoe_soc_mat_31_a
+		trigger = { event_target:mat_debtor = { wealth >= 135 } }
+		wealth = 135
+		set_character_flag = ateoe_mat_won_table
+		event_target:mat_debtor = {
+			wealth = -135
+			remove_character_modifier = ateoe_mat_usury_debt
+			clr_character_flag = ateoe_mat_active_debt
+		}
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = ateoe_soc_mat_31_b
+		add_favor = event_target:mat_debtor
+		set_character_flag = ateoe_mat_won_table
+		event_target:mat_debtor = {
+			prestige = -120
+			remove_character_modifier = ateoe_mat_usury_debt
+			clr_character_flag = ateoe_mat_active_debt
+		}
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ateoe_soc_mat_31_c
+		set_character_flag = ateoe_mat_won_table
+		event_target:mat_debtor = {
+			if = {
+				limit = {
+					NOT = { trait = ateoe_conq_destiny }
+					NOT = { trait = ateoe_trait_yubitsume }
+				}
+				add_trait = wounded
+				add_trait = ateoe_trait_yubitsume
+			}
+			else = {
+				prestige = -150
+				add_character_modifier = { name = ateoe_mat_debt_foreclosed years = 4 }
+			}
+			opinion = { who = ROOT modifier = opinion_ateoe_mat_usury_victim years = 12 }
+			remove_character_modifier = ateoe_mat_usury_debt
+			clr_character_flag = ateoe_mat_active_debt
+		}
+		change_society_currency = 80
+		ai_chance = { factor = 15 }
+	}
+}
+
+# Power 2b: Loaded Dice (.40)
+character_event = {
+	id = ateoe_soc_mat.40
+	title = ateoe_soc_mat_40_t
+	desc = ateoe_soc_mat_40_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_mat_40_a
+		wealth = 125
+		change_society_currency = 35
+		random = { chance = 25 character_event = { id = ateoe_soc_mat.200 days = 12 random = 20 } }
+		ai_chance = { factor = 70 }
+	}
+	option = {
+		name = ateoe_soc_mat_40_b
+		wealth = 75
+		ai_chance = { factor = 30 }
+	}
+}
+
+# Power 3: Rig Tournament (.50)
+character_event = {
+	id = ateoe_soc_mat.50
+	title = ateoe_soc_mat_50_t
+	desc = ateoe_soc_mat_50_d
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_mat_50_a
+		random_list = {
+			70 = {
+				wealth = 160
+				event_target:mat_rig_target = {
+					prestige = -150
+					add_character_modifier = { name = ateoe_mat_rigged_humiliation years = 4 }
+					random = {
+						chance = 35
+						opinion = { who = ROOT modifier = opinion_ateoe_mat_rigged years = 8 }
+					}
+				}
+				if = {
+					limit = { NOT = { has_artifact = ateoe_art_mat_silver_spurs } }
+					add_artifact = ateoe_art_mat_silver_spurs
+				}
+			}
+			30 = {
+				wealth = 60
+				character_event = { id = ateoe_soc_mat.200 days = 8 random = 10 }
+				event_target:mat_rig_target = {
+					opinion = { who = ROOT modifier = opinion_ateoe_mat_rigged years = 8 }
+				}
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Power 3b: Fix War (.60-.61)
+character_event = {
+	id = ateoe_soc_mat.60
+	title = ateoe_soc_mat_60_t
+	desc = ateoe_soc_mat_60_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_mat_60_a
+		event_target:mat_war_target = {
+			add_character_modifier = { name = ateoe_mat_sabotaged_campaign years = 3 }
+		}
+		character_event = { id = ateoe_soc_mat.61 days = 730 }
+		if = {
+			limit = { has_quest = quest_ateoe_mat_fix }
+			clr_quest = quest_ateoe_mat_fix
+			character_event = { id = ateoe_soc_mat.414 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.61
+	title = ateoe_soc_mat_61_t
+	desc = ateoe_soc_mat_61_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		event_target:mat_war_target = {
+			is_alive = yes
+			war = yes
+		}
+	}
+	fail_trigger_effect = {
+		wealth = 60
+		change_society_currency = 30
+	}
+	option = {
+		name = ateoe_soc_mat_61_a
+		wealth = 240
+		change_society_currency = 120
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Power 4: Grand Table of Crowns (.70)
+character_event = {
+	id = ateoe_soc_mat.70
+	title = ateoe_soc_mat_70_t
+	desc = ateoe_soc_mat_70_d
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	immediate = {
+		any_playable_ruler = {
+			limit = {
+				is_within_diplo_range = ROOT
+				has_character_modifier = ateoe_mat_usury_debt
+			}
+			ROOT = {
+				wealth = 80
+				add_favor = PREV
+				set_character_flag = ateoe_mat_won_table
+			}
+			remove_character_modifier = ateoe_mat_usury_debt
+			clr_character_flag = ateoe_mat_active_debt
+		}
+	}
+	option = {
+		name = ateoe_soc_mat_70_a
+		wealth = 300
+		add_character_modifier = { name = ateoe_mat_crown_boom years = 6 }
+		if = {
+			limit = {
+				NOT = { has_artifact = ateoe_art_mat_debt_ledger }
+				has_character_flag = ateoe_mat_won_table
+			}
+			add_artifact = ateoe_art_mat_debt_ledger
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# High-Stakes Live Table: 3-Round Head-to-Head Wager (.80-.84)
+character_event = {
+	id = ateoe_soc_mat.80
+	title = ateoe_soc_mat_80_t
+	desc = ateoe_soc_mat_80_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		# Play straight and read the table
+		name = ateoe_soc_mat_80_a
+		set_character_flag = ateoe_mat_round_straight
+		character_event = { id = ateoe_soc_mat.81 days = 2 }
+		ai_chance = { factor = 45 }
+	}
+	option = {
+		# Count tiles (Stewardship edge)
+		name = ateoe_soc_mat_80_b
+		trigger = { stewardship = 11 }
+		set_character_flag = ateoe_mat_round_edge
+		character_event = { id = ateoe_soc_mat.81 days = 2 }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		# Mark the ivory (Intrigue edge, leak risk)
+		name = ateoe_soc_mat_80_c
+		trigger = { intrigue = 11 }
+		set_character_flag = ateoe_mat_round_cheat
+		random = { chance = 20 character_event = { id = ateoe_soc_mat.200 days = 6 random = 8 } }
+		character_event = { id = ateoe_soc_mat.81 days = 2 }
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.81
+	title = ateoe_soc_mat_81_t
+	desc = ateoe_soc_mat_81_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		# Double the pot and press the raise!
+		name = ateoe_soc_mat_81_a
+		trigger = { wealth >= 50 }
+		wealth = -50
+		set_character_flag = ateoe_mat_pot_doubled
+		character_event = { id = ateoe_soc_mat.82 days = 2 }
+		ai_chance = { factor = 65 }
+	}
+	option = {
+		# Hold the ante steady
+		name = ateoe_soc_mat_81_b
+		character_event = { id = ateoe_soc_mat.82 days = 2 }
+		ai_chance = { factor = 25 }
+	}
+	option = {
+		# Fold and walk away
+		name = ateoe_soc_mat_81_c
+		clr_character_flag = ateoe_mat_round_straight
+		clr_character_flag = ateoe_mat_round_edge
+		clr_character_flag = ateoe_mat_round_cheat
+		clr_character_flag = ateoe_mat_pot_doubled
+		prestige = -20
+		ai_chance = { factor = 10 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.82
+	title = ateoe_soc_mat_82_t
+	desc = ateoe_soc_mat_82_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_mat_82_a
+		random_list = {
+			50 = {
+				modifier = { factor = 1.35 has_character_flag = ateoe_mat_round_edge }
+				modifier = { factor = 1.5 has_character_flag = ateoe_mat_round_cheat }
+				modifier = { factor = 1.25 trait = gamer }
+				modifier = { factor = 1.2 trait = shrewd }
+				modifier = { factor = 1.2 stewardship = 14 }
+				modifier = { factor = 1.2 intrigue = 14 }
+				modifier = { factor = 0.75 trait = honest }
+				character_event = { id = ateoe_soc_mat.83 }
+			}
+			50 = {
+				character_event = { id = ateoe_soc_mat.84 }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.83
+	title = ateoe_soc_mat_83_t
+	desc = ateoe_soc_mat_83_d
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	immediate = {
+		clr_character_flag = ateoe_mat_round_straight
+		clr_character_flag = ateoe_mat_round_edge
+		clr_character_flag = ateoe_mat_round_cheat
+		set_character_flag = ateoe_mat_won_table
+	}
+	option = {
+		# Take silver + Favor
+		name = ateoe_soc_mat_83_a
+		if = {
+			limit = { has_character_flag = ateoe_mat_pot_doubled }
+			wealth = 220
+			change_society_currency = 100
+		}
+		else = {
+			wealth = 120
+			change_society_currency = 60
+		}
+		clr_character_flag = ateoe_mat_pot_doubled
+		add_character_modifier = { name = ateoe_mat_table_champion years = 5 }
+		if = {
+			limit = { event_target:mat_table_rival = { is_alive = yes } }
+			add_favor = event_target:mat_table_rival
+			event_target:mat_table_rival = {
+				if = { limit = { wealth >= 100 } wealth = -100 }
+				else = { add_character_modifier = { name = ateoe_mat_debt_foreclosed years = 4 } }
+			}
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_mat_ivory_tiles } }
+			add_artifact = ateoe_art_mat_ivory_tiles
+		}
+		ai_chance = { factor = 70 }
+	}
+	option = {
+		# Demand yubitsume instead of mercy
+		name = ateoe_soc_mat_83_b
+		clr_character_flag = ateoe_mat_pot_doubled
+		change_society_currency = 120
+		prestige = 60
+		if = {
+			limit = { event_target:mat_table_rival = { is_alive = yes } }
+			event_target:mat_table_rival = {
+				if = {
+					limit = {
+						NOT = { trait = ateoe_conq_destiny }
+						NOT = { trait = ateoe_trait_yubitsume }
+					}
+					add_trait = wounded
+					add_trait = ateoe_trait_yubitsume
+				}
+				else = {
+					prestige = -150
+				}
+				opinion = { who = ROOT modifier = opinion_ateoe_mat_usury_victim years = 12 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_mat_ivory_tiles } }
+			add_artifact = ateoe_art_mat_ivory_tiles
+		}
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.84
+	title = ateoe_soc_mat_84_t
+	desc = ateoe_soc_mat_84_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	immediate = {
+		clr_character_flag = ateoe_mat_round_straight
+		clr_character_flag = ateoe_mat_round_edge
+		clr_character_flag = ateoe_mat_round_cheat
+	}
+	option = {
+		# Pay your debt in gold / favor
+		name = ateoe_soc_mat_84_a
+		if = {
+			limit = { has_character_flag = ateoe_mat_pot_doubled }
+			if = { limit = { wealth >= 100 } wealth = -100 }
+			else = {
+				if = {
+					limit = { NOT = { trait = ateoe_trait_yubitsume } }
+					add_trait = wounded
+					add_trait = ateoe_trait_yubitsume
+				}
+				else = {
+					add_character_modifier = { name = ateoe_mat_debt_foreclosed years = 4 }
+				}
+			}
+		}
+		else = {
+			prestige = -45
+			if = { limit = { wealth >= 40 } wealth = -40 }
+		}
+		clr_character_flag = ateoe_mat_pot_doubled
+		ai_chance = { factor = 1 }
+	}
+}
+
+
+character_event = {
+	id = ateoe_soc_mat.200
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_crimson_mat
+		is_society_discovered = no
+	}
+	immediate = {
+		if = {
+			limit = {
+				independent = no
+				liege = { society_member_of = ateoe_crimson_mat }
+			}
+			liege = { change_society_currency = 30 }
+			character_event = { id = ateoe_soc_mat.212 }
+		}
+		if = {
+			limit = {
+				OR = {
+					independent = yes
+					liege = { NOT = { society_member_of = ateoe_crimson_mat } }
+				}
+			}
+			set_discovered_society = yes
+			add_character_modifier = { name = ateoe_mat_exposed years = 10 }
+			character_event = { id = ateoe_soc_mat.201 }
+			if = {
+				limit = { independent = no }
+				liege = { character_event = { id = ateoe_soc_mat.210 days = 3 random = 5 } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.201
+	title = ateoe_soc_mat_201_t
+	desc = ateoe_soc_mat_201_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { ai = no }
+	option = {
+		name = ateoe_soc_mat_201_a
+		trigger = { society_currency >= 150 }
+		change_society_currency = -150
+		clr_discovered_society = yes
+		remove_character_modifier = ateoe_mat_exposed
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_mat_201_b
+		trigger = { wealth = 100 }
+		wealth = -100
+		custom_tooltip = { text = ateoe_soc_mat_201_b_tt }
+		hidden_effect = {
+			random = {
+				chance = 50
+				clr_discovered_society = yes
+				remove_character_modifier = ateoe_mat_exposed
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_mat_201_c
+		prestige = -40
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.212
+	title = ateoe_soc_mat_212_t
+	desc = ateoe_soc_mat_212_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { ai = no }
+	option = {
+		name = ateoe_soc_mat_212_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.210
+	title = ateoe_soc_mat_210_t
+	desc = ateoe_soc_mat_210_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		FROM = {
+			society_member_of = ateoe_crimson_mat
+			is_society_discovered = yes
+		}
+	}
+	option = {
+		name = ateoe_soc_mat_210_a
+		FROM = {
+			if = {
+				limit = { NOT = { trait = ateoe_conq_destiny } }
+				imprison = ROOT
+			}
+			leave_society = yes
+		}
+		prestige = 20
+		piety = 15
+		ai_chance = {
+			factor = 65
+			modifier = { factor = 0.3 trait = cynical }
+			modifier = { factor = 0.4 trait = greedy }
+			modifier = { factor = 1.6 trait = just }
+			modifier = { factor = 1.6 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_soc_mat_210_b
+		FROM = {
+			clr_discovered_society = yes
+			remove_character_modifier = ateoe_mat_exposed
+			change_society_currency = -100
+		}
+		add_favor = FROM
+		wealth = 50
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 2 trait = greedy }
+			modifier = { factor = 2 trait = deceitful }
+		}
+	}
+	option = {
+		name = ateoe_soc_mat_210_c
+		ai_chance = {
+			factor = 15
+			modifier = { factor = 3 trait = cynical }
+		}
+	}
+}
+
+
+character_event = {
+	id = ateoe_soc_mat.300
+	title = ateoe_soc_mat_300_t
+	desc = ateoe_soc_mat_300_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_mat_300_a
+		character_event = { id = ateoe_soc_mat.301 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.301
+	title = ateoe_soc_mat_301_t
+	desc = ateoe_soc_mat_301_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_mat_301_a
+		character_event = { id = ateoe_soc_mat.302 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.302
+	title = ateoe_soc_mat_302_t
+	desc = ateoe_soc_mat_302_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_mat_302_a
+		character_event = { id = ateoe_soc_mat.303 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.303
+	title = ateoe_soc_mat_303_t
+	desc = ateoe_soc_mat_303_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_mat_303_a
+		character_event = { id = ateoe_soc_mat.304 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.304
+	title = ateoe_soc_mat_304_t
+	desc = ateoe_soc_mat_304_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_mat_304_a
+		change_society_currency = 40
+		add_character_modifier = { name = ateoe_mat_sharp_eye years = 3 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+
+society_quest_event = {
+	id = ateoe_soc_mat.401
+	title = ateoe_soc_mat_401_t
+	desc = ateoe_soc_mat_401_d
+	border = GFX_event_letter_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_crimson_mat
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_mat_401_a
+		set_quest = quest_ateoe_mat_den
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_mat_401_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_mat.402
+	title = ateoe_soc_mat_402_t
+	desc = ateoe_soc_mat_402_d
+	border = GFX_event_letter_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_crimson_mat
+		has_any_quest = no
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_mat_qtarget = { is_alive = yes } } }
+			random_playable_ruler = {
+				limit = {
+					is_within_diplo_range = ROOT
+					NOT = { character = ROOT }
+					NOT = { society_member_of = ateoe_crimson_mat }
+					is_adult = yes
+					prisoner = no
+				}
+				save_event_target_as = ateoe_mat_qtarget
+			}
+		}
+	}
+	option = {
+		name = ateoe_soc_mat_402_a
+		event_target:ateoe_mat_qtarget = {
+			set_quest_target = { id = quest_ateoe_mat_usury holder = ROOT society = ateoe_crimson_mat }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_mat_402_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_mat.403
+	title = ateoe_soc_mat_403_t
+	desc = ateoe_soc_mat_403_d
+	border = GFX_event_letter_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_crimson_mat
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_mat_403_a
+		set_quest = quest_ateoe_mat_wager
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_mat_403_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_mat.404
+	title = ateoe_soc_mat_404_t
+	desc = ateoe_soc_mat_404_d
+	border = GFX_event_letter_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_crimson_mat
+		has_any_quest = no
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_mat_qtarget = { is_alive = yes } } }
+			random_playable_ruler = {
+				limit = {
+					is_within_diplo_range = ROOT
+					NOT = { character = ROOT }
+					NOT = { society_member_of = ateoe_crimson_mat }
+					is_adult = yes
+					prisoner = no
+				}
+				save_event_target_as = ateoe_mat_qtarget
+			}
+		}
+	}
+	option = {
+		name = ateoe_soc_mat_404_a
+		event_target:ateoe_mat_qtarget = {
+			set_quest_target = { id = quest_ateoe_mat_fix holder = ROOT society = ateoe_crimson_mat }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_mat_404_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_mat.405
+	title = ateoe_soc_mat_405_t
+	desc = ateoe_soc_mat_405_d
+	border = GFX_event_letter_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_crimson_mat
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_mat_405_a
+		set_quest = quest_ateoe_mat_collect
+		hidden_effect = { character_event = { id = ateoe_soc_mat.500 days = 120 random = 120 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_mat_405_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_mat.406
+	title = ateoe_soc_mat_406_t
+	desc = ateoe_soc_mat_406_d
+	border = GFX_event_letter_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_crimson_mat
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_mat_406_a
+		set_quest = quest_ateoe_mat_sabong_champ
+		hidden_effect = { character_event = { id = ateoe_soc_mat.502 days = 120 random = 120 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_mat_406_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.398
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_1 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_1
+				society_quest_event = { id = ateoe_soc_mat.401 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_2 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_2
+				society_quest_event = { id = ateoe_soc_mat.402 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_3 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_3
+				society_quest_event = { id = ateoe_soc_mat.403 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_4 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_4
+				society_quest_event = { id = ateoe_soc_mat.404 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_5 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_5
+				society_quest_event = { id = ateoe_soc_mat.405 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_6 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_6
+				society_quest_event = { id = ateoe_soc_mat.406 days = 5 random = 10 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.399
+	hide_window = yes
+	is_triggered_only = yes
+	capable_only = yes
+	ai = no
+	prisoner = no
+	trigger = {
+		ai = no
+		society_member_of = ateoe_crimson_mat
+		has_any_quest = no
+		NOT = { has_character_modifier = quest_cooldown_timer }
+		is_inaccessible_trigger = no
+		prisoner = no
+	}
+	immediate = {
+		if = {
+			limit = { society = { any_society_member = { is_society_grandmaster = yes NOT = { character = ROOT } } } }
+			society = { random_society_member = { limit = { is_society_grandmaster = yes NOT = { character = ROOT } } save_event_target_as = ateoe_soc_sender } }
+		}
+		else_if = {
+			limit = { society = { any_society_member = { NOT = { character = ROOT } } } }
+			society = { random_society_member = { limit = { NOT = { character = ROOT } } save_event_target_as = ateoe_soc_sender } }
+		}
+		else = {
+			save_event_target_as = ateoe_soc_sender
+		}
+		random_list = {
+			20 = {
+				trigger = {
+					society_rank >= 1
+					is_landed = yes
+					any_demesne_province = {
+						NOT = { has_province_modifier = ateoe_mat_gambling_den }
+					}
+				}
+				set_character_flag = ateoe_qpick_1 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_mat.398 } }
+			}
+			15 = {
+				trigger = {
+					society_rank >= 2
+					any_playable_ruler = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_crimson_mat }
+						is_adult = yes
+						prisoner = no
+					}
+				}
+				random_playable_ruler = {
+					limit = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_crimson_mat }
+						is_adult = yes
+						prisoner = no
+					}
+					save_event_target_as = ateoe_mat_qtarget
+				}
+				set_character_flag = ateoe_qpick_2 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_mat.398 } }
+			}
+			20 = {
+				trigger = { society_rank >= 1 }
+				set_character_flag = ateoe_qpick_3 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_mat.398 } }
+			}
+			15 = {
+				trigger = {
+					society_rank >= 3
+					any_playable_ruler = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_crimson_mat }
+						is_adult = yes
+						prisoner = no
+					}
+				}
+				random_playable_ruler = {
+					limit = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_crimson_mat }
+						is_adult = yes
+						prisoner = no
+					}
+					save_event_target_as = ateoe_mat_qtarget
+				}
+				set_character_flag = ateoe_qpick_4 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_mat.398 } }
+			}
+			20 = {
+				trigger = { society_rank >= 1 }
+				set_character_flag = ateoe_qpick_5 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_mat.398 } }
+			}
+			20 = {
+				trigger = { society_rank >= 1 }
+				set_character_flag = ateoe_qpick_6 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_mat.398 } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.411
+	title = ateoe_soc_mat_411_t
+	desc = ateoe_soc_mat_411_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_crimson_mat
+	}
+	immediate = {
+		change_society_currency = 120
+		wealth = 40
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_mat_411_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.412
+	title = ateoe_soc_mat_412_t
+	desc = ateoe_soc_mat_412_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_crimson_mat
+	}
+	immediate = {
+		change_society_currency = 160
+		add_character_modifier = { name = ateoe_mat_sharp_eye years = 5 }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_mat_412_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.413
+	title = ateoe_soc_mat_413_t
+	desc = ateoe_soc_mat_413_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_crimson_mat
+	}
+	immediate = {
+		change_society_currency = 110
+		if = { limit = { NOT = { trait = gamer } } add_trait = gamer }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_mat_413_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.414
+	title = ateoe_soc_mat_414_t
+	desc = ateoe_soc_mat_414_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_crimson_mat
+	}
+	immediate = {
+		change_society_currency = 220
+		wealth = 75
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_mat_414_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.415
+	title = ateoe_soc_mat_415_t
+	desc = ateoe_soc_mat_415_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_crimson_mat
+	}
+	immediate = {
+		change_society_currency = 150
+		wealth = 75
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_mat_415_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.416
+	title = ateoe_soc_mat_416_t
+	desc = ateoe_soc_mat_416_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_crimson_mat
+	}
+	immediate = {
+		change_society_currency = 140
+		prestige = 60
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_mat_416_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.490
+	hide_window = yes
+	is_triggered_only = yes
+	ai = no
+	trigger = {
+		ai = no
+		society_member_of = ateoe_crimson_mat
+		has_any_quest = yes
+	}
+	immediate = {
+		if = {
+			limit = {
+				has_quest = quest_ateoe_mat_den
+				OR = {
+					is_landed = no
+					NOT = { any_demesne_province = { NOT = { has_province_modifier = ateoe_mat_gambling_den } } }
+				}
+			}
+			clr_quest = { id = quest_ateoe_mat_den failure = yes }
+		}
+		if = {
+			limit = {
+				has_quest = quest_ateoe_mat_usury
+				NOT = { quest_target = { is_alive = yes } }
+			}
+			clr_quest = { id = quest_ateoe_mat_usury failure = yes }
+		}
+		if = {
+			limit = {
+				has_quest = quest_ateoe_mat_fix
+				NOT = { quest_target = { is_alive = yes } }
+			}
+			clr_quest = { id = quest_ateoe_mat_fix failure = yes }
+		}
+	}
+}
+
+# Bi-yearly narrative events (.500-.509)
+character_event = {
+	id = ateoe_soc_mat.500
+	title = ateoe_soc_mat_500_t
+	desc = ateoe_soc_mat_500_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_crimson_mat prisoner = no OR = { has_quest = quest_ateoe_mat_collect NOT = { has_character_modifier = ateoe_mat_event_cd } } }
+	immediate = { add_character_modifier = { name = ateoe_mat_event_cd years = 3 hidden = yes } }
+	option = {
+		name = ateoe_soc_mat_500_a
+		change_society_currency = 75
+		prestige = 30
+		if = {
+			limit = { has_quest = quest_ateoe_mat_collect }
+			clr_quest = quest_ateoe_mat_collect
+			character_event = { id = ateoe_soc_mat.415 days = 2 }
+		}
+		ai_chance = { factor = 45 }
+	}
+	option = {
+		name = ateoe_soc_mat_500_b
+		wealth = 85
+		if = {
+			limit = { has_quest = quest_ateoe_mat_collect }
+			clr_quest = quest_ateoe_mat_collect
+			character_event = { id = ateoe_soc_mat.415 days = 2 }
+		}
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		name = ateoe_soc_mat_500_c
+		if = { limit = { NOT = { trait = cruel } } add_trait = cruel }
+		random = { chance = 25 character_event = { id = ateoe_soc_mat.200 days = 15 random = 20 } }
+		if = {
+			limit = { has_quest = quest_ateoe_mat_collect }
+			clr_quest = { id = quest_ateoe_mat_collect failure = yes }
+		}
+		ai_chance = { factor = 15 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_mat.501
+	title = ateoe_soc_mat_501_t
+	desc = ateoe_soc_mat_501_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_crimson_mat prisoner = no NOT = { has_character_modifier = ateoe_mat_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_mat_event_cd years = 3 hidden = yes } }
+	option = {
+		name = ateoe_soc_mat_501_a
+		trigger = { wealth = 80 }
+		wealth = -80
+		random_list = {
+			65 = { modifier = { factor = 1.4 trait = gamer } wealth = 210 change_society_currency = 60 }
+			35 = { prestige = -25 }
+		}
+		ai_chance = { factor = 55 }
+	}
+	option = { name = ateoe_soc_mat_501_b change_society_currency = 40 ai_chance = { factor = 45 } }
+}
+
+character_event = {
+	id = ateoe_soc_mat.502
+	title = ateoe_soc_mat_502_t
+	desc = ateoe_soc_mat_502_d
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_crimson_mat prisoner = no OR = { has_quest = quest_ateoe_mat_sabong_champ NOT = { has_character_modifier = ateoe_mat_event_cd } } }
+	immediate = { add_character_modifier = { name = ateoe_mat_event_cd years = 3 hidden = yes } }
+	option = {
+		name = ateoe_soc_mat_502_a
+		wealth = 65
+		prestige = 30
+		if = {
+			limit = { has_quest = quest_ateoe_mat_sabong_champ }
+			clr_quest = quest_ateoe_mat_sabong_champ
+			character_event = { id = ateoe_soc_mat.416 days = 2 }
+		}
+		ai_chance = { factor = 60 }
+	}
+	option = { name = ateoe_soc_mat_502_b change_society_currency = 50 if = { limit = { has_quest = quest_ateoe_mat_sabong_champ } clr_quest = quest_ateoe_mat_sabong_champ character_event = { id = ateoe_soc_mat.416 days = 2 } } ai_chance = { factor = 40 } }
+}
+
+character_event = {
+	id = ateoe_soc_mat.503
+	title = ateoe_soc_mat_503_t
+	desc = ateoe_soc_mat_503_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_crimson_mat prisoner = no NOT = { has_character_modifier = ateoe_mat_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_mat_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_mat_503_a wealth = 75 ai_chance = { factor = 60 } }
+	option = { name = ateoe_soc_mat_503_b change_society_currency = 60 ai_chance = { factor = 40 } }
+}
+
+character_event = {
+	id = ateoe_soc_mat.504
+	title = ateoe_soc_mat_504_t
+	desc = ateoe_soc_mat_504_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_crimson_mat prisoner = no NOT = { has_character_modifier = ateoe_mat_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_mat_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_mat_504_a add_character_modifier = { name = ateoe_mat_sharp_eye years = 5 } ai_chance = { factor = 60 } }
+	option = { name = ateoe_soc_mat_504_b wealth = 55 ai_chance = { factor = 40 } }
+}
+
+character_event = {
+	id = ateoe_soc_mat.505
+	title = ateoe_soc_mat_505_t
+	desc = ateoe_soc_mat_505_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_crimson_mat prisoner = no NOT = { has_character_modifier = ateoe_mat_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_mat_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_mat_505_a wealth = 90 random = { chance = 20 character_event = { id = ateoe_soc_mat.200 days = 15 random = 20 } } ai_chance = { factor = 50 } }
+	option = { name = ateoe_soc_mat_505_b change_society_currency = 45 ai_chance = { factor = 50 } }
+}
+
+character_event = {
+	id = ateoe_soc_mat.506
+	title = ateoe_soc_mat_506_t
+	desc = ateoe_soc_mat_506_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_crimson_mat prisoner = no NOT = { has_character_modifier = ateoe_mat_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_mat_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_mat_506_a wealth = 60 prestige = 20 ai_chance = { factor = 55 } }
+	option = { name = ateoe_soc_mat_506_b change_society_currency = 50 ai_chance = { factor = 45 } }
+}
+
+character_event = {
+	id = ateoe_soc_mat.507
+	title = ateoe_soc_mat_507_t
+	desc = ateoe_soc_mat_507_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_crimson_mat prisoner = no NOT = { has_character_modifier = ateoe_mat_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_mat_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_mat_507_a change_society_currency = 65 ai_chance = { factor = 60 } }
+	option = { name = ateoe_soc_mat_507_b wealth = 55 ai_chance = { factor = 40 } }
+}
+
+character_event = {
+	id = ateoe_soc_mat.508
+	title = ateoe_soc_mat_508_t
+	desc = ateoe_soc_mat_508_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_crimson_mat prisoner = no NOT = { has_character_modifier = ateoe_mat_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_mat_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_mat_508_a wealth = 70 ai_chance = { factor = 55 } }
+	option = { name = ateoe_soc_mat_508_b prestige = 30 ai_chance = { factor = 45 } }
+}
+
+character_event = {
+	id = ateoe_soc_mat.509
+	title = ateoe_soc_mat_509_t
+	desc = ateoe_soc_mat_509_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_crimson_mat prisoner = no NOT = { has_character_modifier = ateoe_mat_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_mat_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_mat_509_a change_society_currency = 55 ai_chance = { factor = 50 } }
+	option = { name = ateoe_soc_mat_509_b wealth = 60 ai_chance = { factor = 50 } }
+}
+
+
+character_event = {
+	id = ateoe_soc_mat.900
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+	ai = yes
+	trigger = {
+		NOT = { has_global_flag = ateoe_soc_mat_seeded }
+		ai = yes
+	}
+	immediate = {
+		set_global_flag = ateoe_soc_mat_seeded
+		random_playable_ruler = {
+			limit = {
+				ai = yes
+				age = 16
+				is_in_society = no
+				controls_religion = no
+				prisoner = no
+				can_join_society = ateoe_crimson_mat
+			}
+			join_society = ateoe_crimson_mat
+			change_society_currency = 150
+			if = {
+				limit = { NOT = { any_society_member = { is_society_grandmaster = yes } } }
+				set_society_grandmaster = yes
+			}
+		}
+		while = {
+			count = 20
+			limit = { always = yes }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					controls_religion = no
+					prisoner = no
+					can_join_society = ateoe_crimson_mat
+				}
+				join_society = ateoe_crimson_mat
+				change_society_currency = 100
+				random_list = {
+					15 = { society_rank_up = 2 }
+					30 = { society_rank_up = 1 }
+					55 = { }
+				}
+			}
+		}
+	}
+}
+
+# Leave-society cleanup (.901)
+character_event = {
+	id = ateoe_soc_mat.901
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		FROM = { is_society = ateoe_crimson_mat }
+	}
+	immediate = {
+		clr_character_flag = ateoe_mat_via_ask
+		clr_character_flag = ateoe_mat_invite_sent
+		clr_character_flag = ateoe_mat_won_table
+		clr_character_flag = ateoe_mat_round_straight
+		clr_character_flag = ateoe_mat_round_edge
+		clr_character_flag = ateoe_mat_round_cheat
+		clr_character_flag = ateoe_mat_pot_doubled
+		clr_character_flag = ateoe_qpick_1
+		clr_character_flag = ateoe_qpick_2
+		clr_character_flag = ateoe_qpick_3
+		clr_character_flag = ateoe_qpick_4
+		clr_character_flag = ateoe_qpick_5
+		clr_character_flag = ateoe_qpick_6
+		remove_character_modifier = ateoe_mat_sharp_eye
+		remove_character_modifier = ateoe_mat_table_champion
+	}
+}

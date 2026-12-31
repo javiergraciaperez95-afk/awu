@@ -1,0 +1,1881 @@
+# ATEO Expanded - CK3 Royal Court and Grand Activities events (zz_ateoe_ck3_court_*).
+# 1: Royal Court Hub | 2: Grand Activities Hub
+# 10-29: Hold Court (3-petitioner chain out of 8 petitions)
+# 30-35: Court Amenities & Grandeur + yearly pulse
+# 40-49: Inspired Artisans + bi-yearly pulse
+# 100-120: Grand Tour (focus, entourage, 3 stops, 4 road encounters, homecoming)
+# 200-210: Grand Wedding & Bloody Wedding
+
+namespace = ateoe_ck3_court
+
+# ==============================================================================
+# 1-2: HUB MENUS
+# ==============================================================================
+
+character_event = {
+	id = ateoe_ck3_court.1
+	title = ateoe_ck3_court_1_t
+	desc = ateoe_ck3_court_1_d
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_1_o1
+		trigger = {
+			NOT = { has_character_modifier = ateoe_ck3_hold_court_cd }
+			wealth = 40
+			war = no
+			NOT = { has_character_flag = ateoe_ck3_holding_court }
+		}
+		wealth = -40
+		add_character_modifier = { name = ateoe_ck3_hold_court_cd years = 3 hidden = yes }
+		set_character_flag = ateoe_ck3_holding_court
+		set_variable = { which = ateoe_ck3_pet_count value = 0 }
+		clr_character_flag = ateoe_ck3_pet_1
+		clr_character_flag = ateoe_ck3_pet_2
+		clr_character_flag = ateoe_ck3_pet_3
+		clr_character_flag = ateoe_ck3_pet_4
+		clr_character_flag = ateoe_ck3_pet_5
+		clr_character_flag = ateoe_ck3_pet_6
+		clr_character_flag = ateoe_ck3_pet_7
+		clr_character_flag = ateoe_ck3_pet_8
+		custom_tooltip = { text = ateoe_ck3_court_1_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.10 }
+		}
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = ateoe_ck3_court_1_o2
+		custom_tooltip = { text = ateoe_ck3_court_1_o2_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.30 }
+		}
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = ateoe_ck3_court_1_o3
+		trigger = {
+			NOT = { has_character_modifier = ateoe_ck3_artisan_cd }
+			wealth = 75
+			NOT = { has_character_flag = ateoe_ck3_artisan_active }
+		}
+		custom_tooltip = { text = ateoe_ck3_court_1_o3_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.40 }
+		}
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = ateoe_ck3_court_1_o4
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_ck3_court.2
+	title = ateoe_ck3_court_2_t
+	desc = ateoe_ck3_court_2_d
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_2_o1
+		trigger = {
+			NOT = { has_character_modifier = ateoe_ck3_tour_cd }
+			wealth = 75
+			any_vassal = {
+				is_adult = yes
+				is_playable = yes
+				prisoner = no
+			}
+		}
+		custom_tooltip = { text = ateoe_ck3_court_2_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.100 }
+		}
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = ateoe_ck3_court_2_o2
+		trigger = {
+			NOT = { has_character_modifier = ateoe_ck3_wedding_cd }
+			wealth = 80
+			is_married = yes
+			war = no
+		}
+		custom_tooltip = { text = ateoe_ck3_court_2_o2_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.200 }
+		}
+		ai_chance = { factor = 0 }
+	}
+	option = {
+		name = ateoe_ck3_court_2_o3
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ==============================================================================
+# 10-29: HOLD COURT - 3-PETITIONER CHAIN
+# ==============================================================================
+
+character_event = {
+	id = ateoe_ck3_court.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { check_variable = { which = ateoe_ck3_pet_count value = 3 } }
+			character_event = { id = ateoe_ck3_court.29 days = 1 }
+		}
+		else = {
+			change_variable = { which = ateoe_ck3_pet_count value = 1 }
+			random_list = {
+				10 = {
+					modifier = { factor = 0 has_character_flag = ateoe_ck3_pet_1 }
+					set_character_flag = ateoe_ck3_pet_1
+					character_event = { id = ateoe_ck3_court.11 }
+				}
+				10 = {
+					modifier = { factor = 0 has_character_flag = ateoe_ck3_pet_2 }
+					set_character_flag = ateoe_ck3_pet_2
+					character_event = { id = ateoe_ck3_court.12 }
+				}
+				10 = {
+					modifier = { factor = 0 has_character_flag = ateoe_ck3_pet_3 }
+					set_character_flag = ateoe_ck3_pet_3
+					character_event = { id = ateoe_ck3_court.13 }
+				}
+				10 = {
+					modifier = { factor = 0 has_character_flag = ateoe_ck3_pet_4 }
+					set_character_flag = ateoe_ck3_pet_4
+					character_event = { id = ateoe_ck3_court.14 }
+				}
+				10 = {
+					modifier = { factor = 0 has_character_flag = ateoe_ck3_pet_5 }
+					set_character_flag = ateoe_ck3_pet_5
+					character_event = { id = ateoe_ck3_court.15 }
+				}
+				10 = {
+					modifier = { factor = 0 has_character_flag = ateoe_ck3_pet_6 }
+					set_character_flag = ateoe_ck3_pet_6
+					character_event = { id = ateoe_ck3_court.16 }
+				}
+				10 = {
+					modifier = { factor = 0 has_character_flag = ateoe_ck3_pet_7 }
+					set_character_flag = ateoe_ck3_pet_7
+					character_event = { id = ateoe_ck3_court.17 }
+				}
+				10 = {
+					modifier = { factor = 0 has_character_flag = ateoe_ck3_pet_8 }
+					set_character_flag = ateoe_ck3_pet_8
+					character_event = { id = ateoe_ck3_court.18 }
+				}
+			}
+		}
+	}
+}
+
+# Petition 1: Border Boundary Dispute
+character_event = {
+	id = ateoe_ck3_court.11
+	title = ateoe_ck3_court_11_t
+	desc = ateoe_ck3_court_11_d
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_11_o1
+		wealth = -20
+		prestige = 30
+		custom_tooltip = { text = ateoe_ck3_court_11_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 6 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_11_o2
+		wealth = 35
+		custom_tooltip = { text = ateoe_ck3_court_11_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = -4 }
+			change_variable = { which = ateoe_ck3_stress value = 10 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_ck3_court_11_o3
+		if = {
+			limit = { any_vassal = { is_adult = yes } }
+			random_vassal = {
+				limit = { is_adult = yes }
+				opinion = { who = ROOT modifier = opinion_disgruntled years = 3 }
+			}
+		}
+		custom_tooltip = { text = ateoe_ck3_court_11_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 10 }
+			change_variable = { which = ateoe_ck3_legit value = -2 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Petition 2: Peasant Ash-Winter Tax Relief
+character_event = {
+	id = ateoe_ck3_court.12
+	title = ateoe_ck3_court_12_t
+	desc = ateoe_ck3_court_12_d
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_12_o1
+		wealth = -30
+		remove_character_modifier = ateoe_ck3_ash_relief_legacy
+		add_character_modifier = { name = ateoe_ck3_ash_relief_legacy years = 4 }
+		custom_tooltip = { text = ateoe_ck3_court_12_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 8 }
+			change_variable = { which = ateoe_ck3_stress value = -10 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_12_o2
+		prestige = 15
+		custom_tooltip = { text = ateoe_ck3_court_12_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 2 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_12_o3
+		wealth = 30
+		custom_tooltip = { text = ateoe_ck3_court_12_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 12 }
+			change_variable = { which = ateoe_ck3_legit value = -5 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Petition 3: Syncretic Shrine Controversy
+character_event = {
+	id = ateoe_ck3_court.13
+	title = ateoe_ck3_court_13_t
+	desc = ateoe_ck3_court_13_d
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_13_o1
+		piety = -15
+		custom_tooltip = { text = ateoe_ck3_court_13_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 5 }
+			change_variable = { which = ateoe_ck3_stress value = -8 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_13_o2
+		piety = 35
+		custom_tooltip = { text = ateoe_ck3_court_13_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 6 }
+			change_variable = { which = ateoe_ck3_legit value = 2 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_13_o3
+		wealth = 25
+		piety = -25
+		custom_tooltip = { text = ateoe_ck3_court_13_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 10 }
+			change_variable = { which = ateoe_ck3_legit value = -4 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Petition 4: Casa de Contratacion Trade Charter
+character_event = {
+	id = ateoe_ck3_court.14
+	title = ateoe_ck3_court_14_t
+	desc = ateoe_ck3_court_14_d
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_14_o1
+		wealth = 40
+		prestige = 20
+		remove_character_modifier = ateoe_ck3_chartered_guild
+		add_character_modifier = { name = ateoe_ck3_chartered_guild years = 5 }
+		custom_tooltip = { text = ateoe_ck3_court_14_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 4 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_14_o2
+		wealth = 65
+		custom_tooltip = { text = ateoe_ck3_court_14_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 6 }
+			change_variable = { which = ateoe_ck3_stress value = 8 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_ck3_court_14_o3
+		prestige = 30
+		if = {
+			limit = { any_vassal = { is_adult = yes } }
+			random_vassal = {
+				limit = { is_adult = yes }
+				opinion = { who = ROOT modifier = opinion_pleased years = 3 }
+			}
+		}
+		custom_tooltip = { text = ateoe_ck3_court_14_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 6 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+# Petition 5: Courtier Scandal & Whispered Bribe
+character_event = {
+	id = ateoe_ck3_court.15
+	title = ateoe_ck3_court_15_t
+	desc = ateoe_ck3_court_15_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_15_o1
+		prestige = 35
+		custom_tooltip = { text = ateoe_ck3_court_15_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 7 }
+			change_variable = { which = ateoe_ck3_dread value = 8 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_15_o2
+		wealth = 45
+		custom_tooltip = { text = ateoe_ck3_court_15_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = 12 }
+			change_variable = { which = ateoe_ck3_legit value = -5 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_ck3_court_15_o3
+		custom_tooltip = { text = ateoe_ck3_court_15_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 14 }
+			change_variable = { which = ateoe_ck3_stress value = 5 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Petition 6: Old-World Ruin Excavation Claim
+character_event = {
+	id = ateoe_ck3_court.16
+	title = ateoe_ck3_court_16_t
+	desc = ateoe_ck3_court_16_d
+	picture = GFX_evt_ateoe_c2_ruins_vault
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_16_o1
+		wealth = -35
+		prestige = 25
+		random_list = {
+			35 = {
+				if = {
+					limit = { NOT = { has_artifact = ateoe_ruins_compass } }
+					add_artifact = ateoe_ruins_compass
+				}
+				else = {
+					wealth = 45
+					prestige = 20
+				}
+			}
+			65 = {
+				wealth = 25
+				prestige = 15
+			}
+		}
+		custom_tooltip = { text = ateoe_ck3_court_16_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 5 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_16_o2
+		wealth = 50
+		custom_tooltip = { text = ateoe_ck3_court_16_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = -2 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_ck3_court_16_o3
+		piety = 30
+		custom_tooltip = { text = ateoe_ck3_court_16_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 4 }
+			change_variable = { which = ateoe_ck3_stress value = -8 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Petition 7: Frontier Garrison Wage Arrears
+character_event = {
+	id = ateoe_ck3_court.17
+	title = ateoe_ck3_court_17_t
+	desc = ateoe_ck3_court_17_d
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_17_o1
+		wealth = -45
+		prestige = 30
+		remove_character_modifier = ateoe_ck3_fortified_march
+		add_character_modifier = { name = ateoe_ck3_fortified_march years = 5 }
+		custom_tooltip = { text = ateoe_ck3_court_17_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 6 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_17_o2
+		wealth = -15
+		custom_tooltip = { text = ateoe_ck3_court_17_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = 6 }
+			change_variable = { which = ateoe_ck3_legit value = 2 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_17_o3
+		prestige = -15
+		custom_tooltip = { text = ateoe_ck3_court_17_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 16 }
+			change_variable = { which = ateoe_ck3_legit value = -4 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Petition 8: Itinerant Chronicler & Poets
+character_event = {
+	id = ateoe_ck3_court.18
+	title = ateoe_ck3_court_18_t
+	desc = ateoe_ck3_court_18_d
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_18_o1
+		wealth = -30
+		prestige = 40
+		remove_character_modifier = ateoe_ck3_court_chronicle
+		add_character_modifier = { name = ateoe_ck3_court_chronicle years = 5 }
+		custom_tooltip = { text = ateoe_ck3_court_18_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 7 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_18_o2
+		wealth = -15
+		custom_tooltip = { text = ateoe_ck3_court_18_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 8 }
+			change_variable = { which = ateoe_ck3_stress value = -12 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_ck3_court_18_o3
+		prestige = 10
+		custom_tooltip = { text = ateoe_ck3_court_18_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = -15 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.10 days = 2 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+# Wrap-up after Petitioner 3
+character_event = {
+	id = ateoe_ck3_court.29
+	title = ateoe_ck3_court_29_t
+	desc = ateoe_ck3_court_29_d
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = ateoe_ck3_holding_court
+		clr_character_flag = ateoe_ck3_pet_1
+		clr_character_flag = ateoe_ck3_pet_2
+		clr_character_flag = ateoe_ck3_pet_3
+		clr_character_flag = ateoe_ck3_pet_4
+		clr_character_flag = ateoe_ck3_pet_5
+		clr_character_flag = ateoe_ck3_pet_6
+		clr_character_flag = ateoe_ck3_pet_7
+		clr_character_flag = ateoe_ck3_pet_8
+		set_variable = { which = ateoe_ck3_pet_count value = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_court_29_o1
+		prestige = 25
+		custom_tooltip = { text = ateoe_ck3_court_29_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 5 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ==============================================================================
+# 30-35: COURT AMENITIES & GRANDEUR
+# ==============================================================================
+
+character_event = {
+	id = ateoe_ck3_court.30
+	title = ateoe_ck3_court_30_t
+	desc = ateoe_ck3_court_30_d
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_30_o1
+		remove_character_modifier = ateoe_ck3_grandeur_1
+		remove_character_modifier = ateoe_ck3_grandeur_2
+		remove_character_modifier = ateoe_ck3_grandeur_3
+		remove_character_modifier = ateoe_ck3_grandeur_4
+		add_character_modifier = { name = ateoe_ck3_grandeur_1 duration = -1 }
+		custom_tooltip = { text = ateoe_ck3_court_30_o1_tt }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_ck3_court_30_o2
+		remove_character_modifier = ateoe_ck3_grandeur_1
+		remove_character_modifier = ateoe_ck3_grandeur_2
+		remove_character_modifier = ateoe_ck3_grandeur_3
+		remove_character_modifier = ateoe_ck3_grandeur_4
+		add_character_modifier = { name = ateoe_ck3_grandeur_2 duration = -1 }
+		custom_tooltip = { text = ateoe_ck3_court_30_o2_tt }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_30_o3
+		trigger = {
+			OR = {
+				has_character_modifier = ateoe_ck3_grandeur_3
+				wealth = 35
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_modifier = ateoe_ck3_grandeur_3 } }
+			wealth = -35
+		}
+		remove_character_modifier = ateoe_ck3_grandeur_1
+		remove_character_modifier = ateoe_ck3_grandeur_2
+		remove_character_modifier = ateoe_ck3_grandeur_3
+		remove_character_modifier = ateoe_ck3_grandeur_4
+		add_character_modifier = { name = ateoe_ck3_grandeur_3 duration = -1 }
+		custom_tooltip = { text = ateoe_ck3_court_30_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 3 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_30_o4
+		trigger = {
+			OR = {
+				has_character_modifier = ateoe_ck3_grandeur_4
+				wealth = 75
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_modifier = ateoe_ck3_grandeur_4 } }
+			wealth = -75
+		}
+		remove_character_modifier = ateoe_ck3_grandeur_1
+		remove_character_modifier = ateoe_ck3_grandeur_2
+		remove_character_modifier = ateoe_ck3_grandeur_3
+		remove_character_modifier = ateoe_ck3_grandeur_4
+		add_character_modifier = { name = ateoe_ck3_grandeur_4 duration = -1 }
+		custom_tooltip = { text = ateoe_ck3_court_30_o4_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 6 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Yearly Legitimacy pulse from Court Grandeur
+character_event = {
+	id = ateoe_ck3_court.35
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+
+	min_age = 16
+	trigger = {
+		is_adult = yes
+		OR = {
+			has_character_modifier = ateoe_ck3_grandeur_1
+			has_character_modifier = ateoe_ck3_grandeur_3
+			has_character_modifier = ateoe_ck3_grandeur_4
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { has_character_modifier = ateoe_ck3_grandeur_4 }
+			change_variable = { which = ateoe_ck3_legit value = 4 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		else_if = {
+			limit = { has_character_modifier = ateoe_ck3_grandeur_3 }
+			change_variable = { which = ateoe_ck3_legit value = 2 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		else_if = {
+			limit = { has_character_modifier = ateoe_ck3_grandeur_1 }
+			change_variable = { which = ateoe_ck3_legit value = -1 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+	}
+}
+
+# ==============================================================================
+# 40-49: INSPIRED ARTISANS
+# ==============================================================================
+
+character_event = {
+	id = ateoe_ck3_court.40
+	title = ateoe_ck3_court_40_t
+	desc = ateoe_ck3_court_40_d
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	immediate = {
+		set_character_flag = ateoe_ck3_artisan_active
+		clr_character_flag = ateoe_ck3_art_antiquarian
+		clr_character_flag = ateoe_ck3_art_smith
+		clr_character_flag = ateoe_ck3_art_scribe
+		clr_character_flag = ateoe_ck3_art_masterwork
+	}
+
+	option = {
+		name = ateoe_ck3_court_40_o1
+		trigger = { wealth = 100 }
+		wealth = -100
+		add_character_modifier = { name = ateoe_ck3_artisan_cd years = 5 hidden = yes }
+		set_character_flag = ateoe_ck3_art_antiquarian
+		custom_tooltip = { text = ateoe_ck3_court_40_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.41 days = 20 random = 15 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_40_o2
+		trigger = { wealth = 120 }
+		wealth = -120
+		add_character_modifier = { name = ateoe_ck3_artisan_cd years = 5 hidden = yes }
+		set_character_flag = ateoe_ck3_art_smith
+		custom_tooltip = { text = ateoe_ck3_court_40_o2_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.41 days = 20 random = 15 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_40_o3
+		trigger = { wealth = 75 }
+		wealth = -75
+		add_character_modifier = { name = ateoe_ck3_artisan_cd years = 5 hidden = yes }
+		set_character_flag = ateoe_ck3_art_scribe
+		custom_tooltip = { text = ateoe_ck3_court_40_o3_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.41 days = 20 random = 15 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_40_o4
+		clr_character_flag = ateoe_ck3_artisan_active
+		add_character_modifier = { name = ateoe_ck3_artisan_cd years = 2 hidden = yes }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Step 2: Workshop Complication
+character_event = {
+	id = ateoe_ck3_court.41
+	title = ateoe_ck3_court_41_t
+	desc = ateoe_ck3_court_41_d
+	picture = GFX_evt_ateoe_c2_ruins_vault
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_41_o1
+		trigger = { wealth = 25 }
+		wealth = -25
+		set_character_flag = ateoe_ck3_art_masterwork
+		custom_tooltip = { text = ateoe_ck3_court_41_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.45 days = 20 random = 15 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_41_o2
+		custom_tooltip = { text = ateoe_ck3_court_41_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 6 }
+			change_variable = { which = ateoe_ck3_stress value = 6 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.45 days = 12 random = 8 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_ck3_court_41_o3
+		custom_tooltip = { text = ateoe_ck3_court_41_o3_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.45 days = 30 random = 15 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+# Step 3: Completion & Artifact Reward
+character_event = {
+	id = ateoe_ck3_court.45
+	title = ateoe_ck3_court_45_t
+	desc = ateoe_ck3_court_45_d
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_45_o1
+		if = {
+			limit = { has_character_flag = ateoe_ck3_art_antiquarian }
+			if = {
+				limit = { NOT = { has_artifact = ateoe_ruins_wristwatch } }
+				add_artifact = ateoe_ruins_wristwatch
+			}
+			else_if = {
+				limit = { NOT = { has_artifact = ateoe_ruins_solar_lamp } }
+				add_artifact = ateoe_ruins_solar_lamp
+			}
+			else_if = {
+				limit = { NOT = { has_artifact = ateoe_ruins_medkit } }
+				add_artifact = ateoe_ruins_medkit
+			}
+			else = {
+				remove_character_modifier = ateoe_ck3_masterwork_relic
+				add_character_modifier = { name = ateoe_ck3_masterwork_relic duration = -1 }
+				hidden_tooltip = {
+					change_variable = { which = ateoe_ck3_legit value = 10 }
+				}
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_ck3_art_smith }
+			if = {
+				limit = { NOT = { has_artifact = ateoe_ruins_rifle } }
+				add_artifact = ateoe_ruins_rifle
+			}
+			else_if = {
+				limit = { NOT = { has_artifact = ateoe_ruins_vest } }
+				add_artifact = ateoe_ruins_vest
+			}
+			else_if = {
+				limit = { NOT = { has_artifact = ateoe_ruins_compass } }
+				add_artifact = ateoe_ruins_compass
+			}
+			else = {
+				remove_character_modifier = ateoe_ck3_masterwork_relic
+				add_character_modifier = { name = ateoe_ck3_masterwork_relic duration = -1 }
+				hidden_tooltip = {
+					change_variable = { which = ateoe_ck3_legit value = 10 }
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { NOT = { has_artifact = ateoe_ruins_data_slate } }
+				add_artifact = ateoe_ruins_data_slate
+			}
+			else_if = {
+				limit = { NOT = { has_artifact = ateoe_ruins_atlas } }
+				add_artifact = ateoe_ruins_atlas
+			}
+			else_if = {
+				limit = { NOT = { has_artifact = ateoe_ruins_solar_lamp } }
+				add_artifact = ateoe_ruins_solar_lamp
+			}
+			else = {
+				remove_character_modifier = ateoe_ck3_masterwork_relic
+				add_character_modifier = { name = ateoe_ck3_masterwork_relic duration = -1 }
+				hidden_tooltip = {
+					change_variable = { which = ateoe_ck3_legit value = 10 }
+				}
+			}
+		}
+		if = {
+			limit = { has_character_flag = ateoe_ck3_art_masterwork }
+			prestige = 50
+			hidden_tooltip = {
+				change_variable = { which = ateoe_ck3_legit value = 6 }
+			}
+		}
+		else = {
+			prestige = 30
+			hidden_tooltip = {
+				change_variable = { which = ateoe_ck3_legit value = 3 }
+			}
+		}
+		custom_tooltip = { text = ateoe_ck3_court_45_o1_tt }
+		hidden_tooltip = {
+			ateoe_ck3_sync_standing_effect = yes
+			clr_character_flag = ateoe_ck3_artisan_active
+			clr_character_flag = ateoe_ck3_art_antiquarian
+			clr_character_flag = ateoe_ck3_art_smith
+			clr_character_flag = ateoe_ck3_art_scribe
+			clr_character_flag = ateoe_ck3_art_masterwork
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Bi-yearly gatekeeper for automatic Inspired Artisan in Splendid/Magnificent courts
+character_event = {
+	id = ateoe_ck3_court.49
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		is_adult = yes
+		prisoner = no
+		war = no
+		NOT = { trait = incapable }
+		OR = {
+			higher_tier_than = DUKE
+			AND = {
+				tier = DUKE
+				independent = yes
+			}
+		}
+		OR = {
+			has_character_modifier = ateoe_ck3_grandeur_3
+			has_character_modifier = ateoe_ck3_grandeur_4
+		}
+		NOT = { has_character_modifier = ateoe_ck3_artisan_cd }
+		NOT = { has_character_flag = ateoe_ck3_artisan_active }
+		NOT = { has_character_modifier = ateoe_ck3_traveling }
+		wealth = 120
+	}
+
+	weight_multiplier = {
+		days = 1
+		modifier = {
+			factor = 2
+			has_character_modifier = ateoe_ck3_grandeur_4
+		}
+	}
+
+	immediate = {
+		character_event = { id = ateoe_ck3_court.40 }
+	}
+}
+
+# ==============================================================================
+# 100-120: GRAND TOUR
+# ==============================================================================
+
+# Choose Tour Focus
+character_event = {
+	id = ateoe_ck3_court.100
+	title = ateoe_ck3_court_100_t
+	desc = ateoe_ck3_court_100_d
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = ateoe_ck3_tour_majesty
+		clr_character_flag = ateoe_ck3_tour_tax
+		clr_character_flag = ateoe_ck3_tour_intimidation
+		clr_character_flag = ateoe_ck3_ent_scholars
+		clr_character_flag = ateoe_ck3_ent_guard
+		clr_character_flag = ateoe_ck3_ent_outriders
+		clr_character_flag = ateoe_ck3_road_1
+		clr_character_flag = ateoe_ck3_road_2
+		clr_character_flag = ateoe_ck3_road_3
+		clr_character_flag = ateoe_ck3_road_4
+		set_variable = { which = ateoe_ck3_tour_stops value = 0 }
+		any_vassal = {
+			clr_character_flag = ateoe_ck3_tour_visited_by_ROOT
+		}
+	}
+
+	option = {
+		name = ateoe_ck3_court_100_o1
+		wealth = -75
+		add_character_modifier = { name = ateoe_ck3_tour_cd years = 8 hidden = yes }
+		set_character_flag = ateoe_ck3_tour_majesty
+		custom_tooltip = { text = ateoe_ck3_court_100_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.101 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_100_o2
+		wealth = -75
+		add_character_modifier = { name = ateoe_ck3_tour_cd years = 8 hidden = yes }
+		set_character_flag = ateoe_ck3_tour_tax
+		custom_tooltip = { text = ateoe_ck3_court_100_o2_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.101 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_100_o3
+		wealth = -75
+		add_character_modifier = { name = ateoe_ck3_tour_cd years = 8 hidden = yes }
+		set_character_flag = ateoe_ck3_tour_intimidation
+		custom_tooltip = { text = ateoe_ck3_court_100_o3_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.101 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Choose Entourage
+character_event = {
+	id = ateoe_ck3_court.101
+	title = ateoe_ck3_court_101_t
+	desc = ateoe_ck3_court_101_d
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_101_o1
+		trigger = { wealth = 20 }
+		wealth = -20
+		set_character_flag = ateoe_ck3_ent_scholars
+		add_character_modifier = { name = ateoe_ck3_traveling months = 12 }
+		custom_tooltip = { text = ateoe_ck3_court_101_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.105 days = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_101_o2
+		trigger = { wealth = 25 }
+		wealth = -25
+		set_character_flag = ateoe_ck3_ent_guard
+		add_character_modifier = { name = ateoe_ck3_traveling months = 12 }
+		custom_tooltip = { text = ateoe_ck3_court_101_o2_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.105 days = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_101_o3
+		set_character_flag = ateoe_ck3_ent_outriders
+		add_character_modifier = { name = ateoe_ck3_traveling months = 12 }
+		custom_tooltip = { text = ateoe_ck3_court_101_o3_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.105 days = 3 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+# Tour Stop Router
+character_event = {
+	id = ateoe_ck3_court.105
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					check_variable = { which = ateoe_ck3_tour_stops value = 3 }
+					NOT = {
+						any_vassal = {
+							is_adult = yes
+							is_playable = yes
+							prisoner = no
+							NOT = { has_character_flag = ateoe_ck3_tour_visited_by_ROOT }
+						}
+					}
+				}
+			}
+			character_event = { id = ateoe_ck3_court.120 days = 5 }
+		}
+		else = {
+			change_variable = { which = ateoe_ck3_tour_stops value = 1 }
+			random_vassal = {
+				limit = {
+					is_adult = yes
+					is_playable = yes
+					prisoner = no
+					NOT = { has_character_flag = ateoe_ck3_tour_visited_by_ROOT }
+				}
+				set_character_flag = ateoe_ck3_tour_visited_by_ROOT
+				save_event_target_as = ateoe_ck3_tour_host
+			}
+			if = {
+				limit = { has_character_flag = ateoe_ck3_ent_outriders }
+				character_event = { id = ateoe_ck3_court.110 days = 8 }
+			}
+			else = {
+				character_event = { id = ateoe_ck3_court.110 days = 14 }
+			}
+		}
+	}
+}
+
+# Stop Dispatcher (guards against host dying mid-journey)
+character_event = {
+	id = ateoe_ck3_court.110
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = {
+					event_target:ateoe_ck3_tour_host = {
+						is_alive = yes
+						is_playable = yes
+						is_vassal_or_below = ROOT
+					}
+				}
+			}
+			character_event = { id = ateoe_ck3_court.105 days = 1 }
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_ck3_tour_majesty }
+			character_event = { id = ateoe_ck3_court.111 }
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_ck3_tour_tax }
+			character_event = { id = ateoe_ck3_court.112 }
+		}
+		else = {
+			character_event = { id = ateoe_ck3_court.113 }
+		}
+	}
+}
+
+# Stop Event: Majesty Tour
+character_event = {
+	id = ateoe_ck3_court.111
+	title = ateoe_ck3_court_111_t
+	desc = ateoe_ck3_court_111_d
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_111_o1
+		trigger = { wealth = 15 }
+		wealth = -15
+		prestige = 40
+		event_target:ateoe_ck3_tour_host = {
+			opinion = { who = ROOT modifier = opinion_wildly_impressed years = 5 }
+		}
+		custom_tooltip = { text = ateoe_ck3_court_111_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 6 }
+			change_variable = { which = ateoe_ck3_stress value = -10 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.115 days = 6 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_111_o2
+		prestige = 25
+		event_target:ateoe_ck3_tour_host = {
+			opinion = { who = ROOT modifier = opinion_pleased years = 5 }
+		}
+		custom_tooltip = { text = ateoe_ck3_court_111_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 4 }
+			change_variable = { which = ateoe_ck3_stress value = -15 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.115 days = 6 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_111_o3
+		prestige = 15
+		event_target:ateoe_ck3_tour_host = {
+			opinion = { who = ROOT modifier = opinion_impressed years = 3 }
+		}
+		custom_tooltip = { text = ateoe_ck3_court_111_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 3 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.115 days = 6 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Stop Event: Taxation Tour
+character_event = {
+	id = ateoe_ck3_court.112
+	title = ateoe_ck3_court_112_t
+	desc = ateoe_ck3_court_112_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_112_o1
+		wealth = 45
+		event_target:ateoe_ck3_tour_host = {
+			opinion = { who = ROOT modifier = opinion_disgruntled years = 3 }
+		}
+		custom_tooltip = { text = ateoe_ck3_court_112_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = 5 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.115 days = 6 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_112_o2
+		wealth = 25
+		prestige = 15
+		custom_tooltip = { text = ateoe_ck3_court_112_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 3 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.115 days = 6 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_112_o3
+		wealth = 70
+		event_target:ateoe_ck3_tour_host = {
+			opinion = { who = ROOT modifier = opinion_angry years = 5 }
+		}
+		custom_tooltip = { text = ateoe_ck3_court_112_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 8 }
+			change_variable = { which = ateoe_ck3_legit value = -3 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.115 days = 6 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Stop Event: Intimidation Tour
+character_event = {
+	id = ateoe_ck3_court.113
+	title = ateoe_ck3_court_113_t
+	desc = ateoe_ck3_court_113_d
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_113_o1
+		prestige = 30
+		event_target:ateoe_ck3_tour_host = {
+			opinion = { who = ROOT modifier = opinion_intimidated years = 5 }
+		}
+		custom_tooltip = { text = ateoe_ck3_court_113_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 12 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.115 days = 6 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_113_o2
+		event_target:ateoe_ck3_tour_host = {
+			opinion = { who = ROOT modifier = opinion_afraid years = 5 }
+		}
+		custom_tooltip = { text = ateoe_ck3_court_113_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 15 }
+			change_variable = { which = ateoe_ck3_legit value = -2 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.115 days = 6 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_ck3_court_113_o3
+		wealth = 35
+		custom_tooltip = { text = ateoe_ck3_court_113_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 7 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.115 days = 6 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+# Road Encounter Selector
+character_event = {
+	id = ateoe_ck3_court.115
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			10 = {
+				modifier = { factor = 0 has_character_flag = ateoe_ck3_road_1 }
+				set_character_flag = ateoe_ck3_road_1
+				character_event = { id = ateoe_ck3_court.116 }
+			}
+			10 = {
+				modifier = { factor = 0 has_character_flag = ateoe_ck3_road_2 }
+				set_character_flag = ateoe_ck3_road_2
+				character_event = { id = ateoe_ck3_court.117 }
+			}
+			10 = {
+				modifier = { factor = 0 has_character_flag = ateoe_ck3_road_3 }
+				set_character_flag = ateoe_ck3_road_3
+				character_event = { id = ateoe_ck3_court.118 }
+			}
+			10 = {
+				modifier = { factor = 0 has_character_flag = ateoe_ck3_road_4 }
+				set_character_flag = ateoe_ck3_road_4
+				character_event = { id = ateoe_ck3_court.119 }
+			}
+		}
+	}
+}
+
+# Road Encounter 1: Bandit Ambush
+character_event = {
+	id = ateoe_ck3_court.116
+	title = ateoe_ck3_court_116_t
+	desc = ateoe_ck3_court_116_d
+	picture = GFX_evt_ateoe_c2_mercs_corsairs
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_116_o1
+		trigger = {
+			OR = {
+				has_character_flag = ateoe_ck3_ent_guard
+				martial = 12
+			}
+		}
+		prestige = 30
+		custom_tooltip = { text = ateoe_ck3_court_116_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 8 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.105 days = 5 }
+		}
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_ck3_court_116_o2
+		wealth = -20
+		custom_tooltip = { text = ateoe_ck3_court_116_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = 6 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.105 days = 5 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_ck3_court_116_o3
+		prestige = 15
+		random = {
+			chance = 25
+			add_trait = wounded
+		}
+		custom_tooltip = { text = ateoe_ck3_court_116_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = 10 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.105 days = 5 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Road Encounter 2: Washed-Out Bridge
+character_event = {
+	id = ateoe_ck3_court.117
+	title = ateoe_ck3_court_117_t
+	desc = ateoe_ck3_court_117_d
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_117_o1
+		trigger = {
+			OR = {
+				has_character_flag = ateoe_ck3_ent_outriders
+				stewardship = 12
+			}
+		}
+		prestige = 20
+		custom_tooltip = { text = ateoe_ck3_court_117_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 3 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.105 days = 5 }
+		}
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_ck3_court_117_o2
+		wealth = -20
+		custom_tooltip = { text = ateoe_ck3_court_117_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 6 }
+			change_variable = { which = ateoe_ck3_stress value = -5 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.105 days = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_117_o3
+		wealth = -10
+		custom_tooltip = { text = ateoe_ck3_court_117_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = 8 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.105 days = 5 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Road Encounter 3: Mountain Hermit
+character_event = {
+	id = ateoe_ck3_court.118
+	title = ateoe_ck3_court_118_t
+	desc = ateoe_ck3_court_118_d
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_118_o1
+		trigger = {
+			OR = {
+				has_character_flag = ateoe_ck3_ent_scholars
+				learning = 12
+			}
+		}
+		piety = 25
+		custom_tooltip = { text = ateoe_ck3_court_118_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = -15 }
+			change_variable = { which = ateoe_ck3_legit value = 4 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.105 days = 5 }
+		}
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_ck3_court_118_o2
+		piety = 15
+		custom_tooltip = { text = ateoe_ck3_court_118_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = -10 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.105 days = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_118_o3
+		wealth = -15
+		prestige = 20
+		custom_tooltip = { text = ateoe_ck3_court_118_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 3 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.105 days = 5 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Road Encounter 4: Bustling Caravan
+character_event = {
+	id = ateoe_ck3_court.119
+	title = ateoe_ck3_court_119_t
+	desc = ateoe_ck3_court_119_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_119_o1
+		wealth = 35
+		custom_tooltip = { text = ateoe_ck3_court_119_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 4 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.105 days = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_119_o2
+		prestige = 20
+		custom_tooltip = { text = ateoe_ck3_court_119_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 4 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.105 days = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_119_o3
+		wealth = -10
+		custom_tooltip = { text = ateoe_ck3_court_119_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = -12 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.105 days = 5 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Grand Tour Homecoming
+character_event = {
+	id = ateoe_ck3_court.120
+	title = ateoe_ck3_court_120_t
+	desc = ateoe_ck3_court_120_d
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	immediate = {
+		remove_character_modifier = ateoe_ck3_traveling
+		any_vassal = {
+			clr_character_flag = ateoe_ck3_tour_visited_by_ROOT
+		}
+		set_variable = { which = ateoe_ck3_tour_stops value = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_court_120_o1
+		if = {
+			limit = { has_character_flag = ateoe_ck3_tour_majesty }
+			prestige = 50
+			custom_tooltip = { text = ateoe_ck3_court_120_majesty_tt }
+			hidden_tooltip = {
+				change_variable = { which = ateoe_ck3_legit value = 10 }
+				change_variable = { which = ateoe_ck3_stress value = -25 }
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_ck3_tour_tax }
+			wealth = 50
+			prestige = 25
+			custom_tooltip = { text = ateoe_ck3_court_120_tax_tt }
+		}
+		else = {
+			prestige = 30
+			remove_character_modifier = ateoe_ck3_cowed_realm
+			add_character_modifier = { name = ateoe_ck3_cowed_realm years = 5 }
+			custom_tooltip = { text = ateoe_ck3_court_120_intimidate_tt }
+			hidden_tooltip = {
+				change_variable = { which = ateoe_ck3_dread value = 15 }
+			}
+		}
+		hidden_tooltip = {
+			ateoe_ck3_sync_standing_effect = yes
+			clr_character_flag = ateoe_ck3_tour_majesty
+			clr_character_flag = ateoe_ck3_tour_tax
+			clr_character_flag = ateoe_ck3_tour_intimidation
+			clr_character_flag = ateoe_ck3_ent_scholars
+			clr_character_flag = ateoe_ck3_ent_guard
+			clr_character_flag = ateoe_ck3_ent_outriders
+			clr_character_flag = ateoe_ck3_road_1
+			clr_character_flag = ateoe_ck3_road_2
+			clr_character_flag = ateoe_ck3_road_3
+			clr_character_flag = ateoe_ck3_road_4
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ==============================================================================
+# 200-210: GRAND WEDDING & BLOODY WEDDING
+# ==============================================================================
+
+character_event = {
+	id = ateoe_ck3_court.200
+	title = ateoe_ck3_court_200_t
+	desc = ateoe_ck3_court_200_d
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					intrigue = 14
+					check_variable = { which = ateoe_ck3_dread value = 60 }
+				}
+				any_rival = {
+					is_alive = yes
+					NOT = { prisoner = yes }
+					is_within_diplo_range = ROOT
+				}
+			}
+			random_rival = {
+				limit = {
+					is_alive = yes
+					NOT = { prisoner = yes }
+					is_within_diplo_range = ROOT
+				}
+				save_event_target_as = ateoe_ck3_bloody_target
+			}
+		}
+	}
+
+	option = {
+		name = ateoe_ck3_court_200_o1
+		wealth = -80
+		add_character_modifier = { name = ateoe_ck3_wedding_cd years = 10 hidden = yes }
+		custom_tooltip = { text = ateoe_ck3_court_200_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.201 days = 7 }
+		}
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_ck3_court_200_o2
+		trigger = {
+			event_target:ateoe_ck3_bloody_target = {
+				is_alive = yes
+			}
+		}
+		wealth = -80
+		add_character_modifier = { name = ateoe_ck3_wedding_cd years = 10 hidden = yes }
+		custom_tooltip = { text = ateoe_ck3_court_200_o2_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.210 days = 7 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_ck3_court_200_o3
+		ai_chance = { factor = 0 }
+	}
+}
+
+# Grand Wedding Phase 1: Arrival & Toast
+character_event = {
+	id = ateoe_ck3_court.201
+	title = ateoe_ck3_court_201_t
+	desc = ateoe_ck3_court_201_d
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_201_o1
+		prestige = 30
+		custom_tooltip = { text = ateoe_ck3_court_201_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = -10 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.202 days = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_201_o2
+		if = {
+			limit = { is_married = yes }
+			random_spouse = {
+				opinion = { who = ROOT modifier = opinion_happy years = 5 }
+			}
+		}
+		custom_tooltip = { text = ateoe_ck3_court_201_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = -15 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.202 days = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+# Grand Wedding Phase 2: Grand Banquet
+character_event = {
+	id = ateoe_ck3_court.202
+	title = ateoe_ck3_court_202_t
+	desc = ateoe_ck3_court_202_d
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_202_o1
+		trigger = { wealth = 20 }
+		wealth = -20
+		prestige = 40
+		any_vassal = {
+			limit = { is_adult = yes }
+			opinion = { who = ROOT modifier = opinion_pleased years = 4 }
+		}
+		custom_tooltip = { text = ateoe_ck3_court_202_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 6 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.203 days = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_202_o2
+		prestige = 20
+		custom_tooltip = { text = ateoe_ck3_court_202_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 3 }
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_court.203 days = 5 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Grand Wedding Phase 3: Nuptial Blessing
+character_event = {
+	id = ateoe_ck3_court.203
+	title = ateoe_ck3_court_203_t
+	desc = ateoe_ck3_court_203_d
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_203_o1
+		piety = 30
+		remove_character_modifier = ateoe_ck3_wedded_bliss
+		add_character_modifier = { name = ateoe_ck3_wedded_bliss years = 10 }
+		if = {
+			limit = { is_married = yes }
+			random_spouse = {
+				opinion = { who = ROOT modifier = opinion_wildly_impressed years = 8 }
+			}
+		}
+		custom_tooltip = { text = ateoe_ck3_court_203_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 18 }
+			change_variable = { which = ateoe_ck3_stress value = -30 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Bloody Wedding: The Doors Are Barred
+character_event = {
+	id = ateoe_ck3_court.210
+	title = ateoe_ck3_court_210_t
+	desc = ateoe_ck3_court_210_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_court_210_o1
+		trigger = {
+			event_target:ateoe_ck3_bloody_target = { is_alive = yes }
+		}
+		event_target:ateoe_ck3_bloody_target = {
+			if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = {
+				death_reason = death_murder
+				killer = ROOT
+			} }
+		}
+		remove_character_modifier = ateoe_ck3_blood_stained_feast
+		add_character_modifier = { name = ateoe_ck3_blood_stained_feast years = 10 }
+		custom_tooltip = { text = ateoe_ck3_court_210_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 35 }
+			change_variable = { which = ateoe_ck3_legit value = -25 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ck3_court_210_o2
+		trigger = {
+			event_target:ateoe_ck3_bloody_target = { is_alive = yes }
+		}
+		event_target:ateoe_ck3_bloody_target = {
+			add_trait = maimed
+			opinion = { who = ROOT modifier = opinion_furious years = 15 }
+		}
+		custom_tooltip = { text = ateoe_ck3_court_210_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 25 }
+			change_variable = { which = ateoe_ck3_legit value = -15 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_ck3_court_210_o3
+		trigger = {
+			event_target:ateoe_ck3_bloody_target = { is_alive = yes }
+		}
+		prestige = 15
+		custom_tooltip = { text = ateoe_ck3_court_210_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = 20 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_ck3_court_210_o4
+		trigger = {
+			NOT = { event_target:ateoe_ck3_bloody_target = { is_alive = yes } }
+		}
+		prestige = 20
+		custom_tooltip = { text = ateoe_ck3_court_210_o4_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 5 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 1 }
+	}
+}

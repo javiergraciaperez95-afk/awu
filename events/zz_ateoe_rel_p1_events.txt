@@ -1,0 +1,427 @@
+# ATEO Expanded - Phase 0 & Phase 1 Flagship Religion Events (namespace ateoe_relp1)
+namespace = ateoe_relp1
+
+# MO: Three Elemental Realms Choice
+character_event = {
+	id = ateoe_relp1.1
+	title = ateoe_relp1_1_t
+	desc = ateoe_relp1_1_d
+	picture = GFX_evt_pagan
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_relp1_1_a
+		remove_character_modifier = ateoe_mo_realm_water
+		remove_character_modifier = ateoe_mo_realm_sky
+		add_character_modifier = { name = ateoe_mo_realm_earth years = 10 }
+	}
+	option = {
+		name = ateoe_relp1_1_b
+		remove_character_modifier = ateoe_mo_realm_earth
+		remove_character_modifier = ateoe_mo_realm_sky
+		add_character_modifier = { name = ateoe_mo_realm_water years = 10 }
+	}
+	option = {
+		name = ateoe_relp1_1_c
+		remove_character_modifier = ateoe_mo_realm_earth
+		remove_character_modifier = ateoe_mo_realm_water
+		add_character_modifier = { name = ateoe_mo_realm_sky years = 10 }
+	}
+}
+
+# MO: Sung Baeu Rodo Ritual Trial resolution
+character_event = {
+	id = ateoe_relp1.2
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { FROM = { diplomacy = 10 } }
+			opinion = { modifier = ateoe_op_baeu_rodo_shamed who = FROM }
+			prestige = -120
+			FROM = { prestige = 150 piety = 60 character_event = { id = ateoe_relp1.3 } }
+		}
+		else = {
+			FROM = { prestige = -80 character_event = { id = ateoe_relp1.3 } }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_relp1.3
+	title = ateoe_relp1_3_t
+	desc = ateoe_relp1_3_d
+	picture = GFX_evt_council
+	is_triggered_only = yes
+	option = { name = ateoe_relp1_3_a }
+}
+
+# SARNA: Consecrate Untouched Grove
+character_event = {
+	id = ateoe_relp1.4
+	title = ateoe_relp1_4_t
+	desc = ateoe_relp1_4_d
+	picture = GFX_evt_pagan
+	is_triggered_only = yes
+	option = {
+		name = ateoe_relp1_4_a
+		capital_scope = {
+			add_province_modifier = { name = ateoe_sarna_untouched_grove years = 30 }
+		}
+		piety = 100
+	}
+}
+
+# SARNA: Parha Elders Assembly
+character_event = {
+	id = ateoe_relp1.5
+	title = ateoe_relp1_5_t
+	desc = ateoe_relp1_5_d
+	picture = GFX_evt_council
+	is_triggered_only = yes
+	option = {
+		name = ateoe_relp1_5_a
+		add_character_modifier = { name = ateoe_sarna_parha_pact years = 10 }
+		piety = 75
+	}
+}
+
+# RENEWALIST: Ijtihad vs Taqlid Regional Mufti Synod
+character_event = {
+	id = ateoe_relp1.10
+	title = ateoe_relp1_10_t
+	desc = ateoe_relp1_10_d
+	picture = GFX_evt_library
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_relp1_10_a
+		remove_character_modifier = ateoe_ren_taqlid_high
+		add_character_modifier = { name = ateoe_ren_ijtihad_high years = 10 }
+		change_variable = { which = ateoe_ijtihad_score value = 1 }
+	}
+	option = {
+		name = ateoe_relp1_10_b
+		remove_character_modifier = ateoe_ren_ijtihad_high
+		add_character_modifier = { name = ateoe_ren_taqlid_high years = 10 }
+		decadence = -8
+		change_variable = { which = ateoe_ijtihad_score value = -1 }
+	}
+	option = {
+		name = ateoe_relp1_10_c
+		remove_character_modifier = ateoe_ren_mufti_fatwa_war
+		add_character_modifier = { name = ateoe_ren_mufti_fatwa_econ years = 12 }
+	}
+	option = {
+		name = ateoe_relp1_10_e
+		remove_character_modifier = ateoe_ren_mufti_fatwa_econ
+		add_character_modifier = { name = ateoe_ren_mufti_fatwa_war years = 12 }
+	}
+}
+
+# RENEWALIST: Legal Arbitration resolution
+character_event = {
+	id = ateoe_relp1.11
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		opinion = { modifier = ateoe_op_legal_arbitration who = FROM }
+		transfer_scaled_wealth = { to = FROM value = 0.5 min = 25 max = 150 }
+		FROM = { decadence = -5 piety = 50 character_event = { id = ateoe_relp1.12 } }
+	}
+}
+
+character_event = {
+	id = ateoe_relp1.12
+	title = ateoe_relp1_12_t
+	desc = ateoe_relp1_12_d
+	picture = GFX_evt_council
+	is_triggered_only = yes
+	option = { name = ateoe_relp1_12_a }
+}
+
+# RUIST: Imperial Keju Examinations
+character_event = {
+	id = ateoe_relp1.20
+	title = ateoe_relp1_20_t
+	desc = ateoe_relp1_20_d
+	picture = GFX_evt_chinese_bureaucrat
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_relp1_20_a
+		remove_character_modifier = ateoe_ruist_harmony_low
+		add_character_modifier = { name = ateoe_ruist_harmony_high years = 8 }
+		if = {
+			limit = { NOT = { trait = ateoe_jinshi_scholar } learning = 10 }
+			add_trait = ateoe_jinshi_scholar
+		}
+		random_child = {
+			limit = { is_adult = yes NOT = { trait = ateoe_jinshi_scholar } }
+			add_trait = ateoe_jinshi_scholar
+		}
+		prestige = 120
+	}
+	option = {
+		name = ateoe_relp1_20_b
+		remove_character_modifier = ateoe_ruist_harmony_low
+		add_character_modifier = { name = ateoe_ruist_harmony_high years = 8 }
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			culture = ROOT
+			religion = ruist
+			age = 26
+			attributes = { diplomacy = 9 stewardship = 11 learning = 13 }
+			trait = ateoe_jinshi_scholar
+		}
+	}
+}
+
+# RUIST: Censorate Audit resolution
+character_event = {
+	id = ateoe_relp1.21
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { OR = { trait = cruel trait = greedy trait = deceitful trait = arbitrary } }
+			opinion = { modifier = ateoe_op_censorate_audit who = FROM }
+			transfer_scaled_wealth = { to = FROM value = 0.8 min = 40 max = 250 }
+			prestige = -150
+			FROM = {
+				remove_character_modifier = ateoe_ruist_harmony_low
+				add_character_modifier = { name = ateoe_ruist_harmony_high years = 5 }
+				prestige = 100
+				character_event = { id = ateoe_relp1.22 }
+			}
+		}
+		else = {
+			FROM = { prestige = -100 character_event = { id = ateoe_relp1.23 } }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_relp1.22
+	title = ateoe_relp1_22_t
+	desc = ateoe_relp1_22_d
+	picture = GFX_evt_chinese_bureaucrat
+	is_triggered_only = yes
+	option = { name = ateoe_relp1_22_a }
+}
+
+character_event = {
+	id = ateoe_relp1.23
+	title = ateoe_relp1_23_t
+	desc = ateoe_relp1_23_d
+	picture = GFX_evt_chinese_bureaucrat
+	is_triggered_only = yes
+	option = { name = ateoe_relp1_23_a }
+}
+
+# RUIST: Yearly Ritual Harmony check (silent on_yearly_pulse)
+character_event = {
+	id = ateoe_relp1.25
+	only_rulers = yes
+	hide_window = yes
+	is_triggered_only = yes
+	min_age = 16
+	religion = ruist
+	trigger = {
+		religion = ruist
+		is_landed = yes
+		age = 16
+	}
+	immediate = {
+		if = {
+			limit = { OR = { trait = kinslayer trait = cruel trait = impaler } }
+			remove_character_modifier = ateoe_ruist_harmony_high
+			add_character_modifier = { name = ateoe_ruist_harmony_low years = 3 }
+		}
+		else_if = {
+			limit = { OR = { trait = ateoe_jinshi_scholar trait = just } NOT = { has_character_modifier = ateoe_ruist_harmony_low } }
+			add_character_modifier = { name = ateoe_ruist_harmony_high years = 3 }
+		}
+	}
+}
+
+# MAHA NIKAYA: Royal Dana Endowment
+character_event = {
+	id = ateoe_relp1.30
+	title = ateoe_relp1_30_t
+	desc = ateoe_relp1_30_d
+	picture = GFX_evt_india_temple
+	is_triggered_only = yes
+	option = {
+		name = ateoe_relp1_30_a
+		add_character_modifier = { name = ateoe_maha_dana_high years = 10 }
+		piety = 180
+		random = {
+			chance = 30
+			add_character_modifier = { name = ateoe_maha_sangha_strain years = 5 }
+		}
+	}
+	option = {
+		name = ateoe_relp1_30_b
+		remove_character_modifier = ateoe_maha_sangha_strain
+		piety = 90
+		prestige = 80
+	}
+}
+
+# MAHA NIKAYA: Temporary Monastic Ordination
+character_event = {
+	id = ateoe_relp1.31
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		remove_trait = ambitious
+		remove_trait = wroth
+		remove_trait = envious
+		add_trait = humble
+		piety = 120
+		FROM = { piety = 100 character_event = { id = ateoe_relp1.32 } }
+	}
+}
+
+character_event = {
+	id = ateoe_relp1.32
+	title = ateoe_relp1_32_t
+	desc = ateoe_relp1_32_d
+	picture = GFX_evt_india_temple
+	is_triggered_only = yes
+	option = { name = ateoe_relp1_32_a }
+}
+
+# ORTHODOX: Consecrate Fortified Frontier Lavra
+character_event = {
+	id = ateoe_relp1.40
+	title = ateoe_relp1_40_t
+	desc = ateoe_relp1_40_d
+	picture = GFX_evt_cathedral
+	is_triggered_only = yes
+	option = {
+		name = ateoe_relp1_40_a
+		capital_scope = {
+			add_province_modifier = { name = ateoe_ortho_lavra_prov years = 40 }
+			random_neighbor_province = {
+				limit = { NOT = { religion = orthodox } }
+				religion = orthodox
+			}
+		}
+		piety = 120
+	}
+}
+
+# ORTHODOX: Arctic Monastic Exile notification
+character_event = {
+	id = ateoe_relp1.41
+	title = ateoe_relp1_41_t
+	desc = ateoe_relp1_41_d
+	picture = GFX_evt_monk
+	is_triggered_only = yes
+	option = { name = ateoe_relp1_41_a }
+}
+
+# CONCORDANIST: Living Asian Pentarchy Bull
+character_event = {
+	id = ateoe_relp1.50
+	title = ateoe_relp1_50_t
+	desc = ateoe_relp1_50_d
+	picture = GFX_evt_cathedral
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_relp1_50_a
+		trigger = { c_hong_kong = { holder_scope = { religion_group = christian } } }
+		add_character_modifier = { name = ateoe_conc_bull_hk years = 10 }
+	}
+	option = {
+		name = ateoe_relp1_50_b
+		trigger = { c_taipei = { holder_scope = { religion_group = christian } } }
+		add_character_modifier = { name = ateoe_conc_bull_taipei years = 10 }
+	}
+	option = {
+		name = ateoe_relp1_50_c
+		trigger = { c_manila = { holder_scope = { religion_group = christian } } }
+		add_character_modifier = { name = ateoe_conc_bull_manila years = 10 }
+	}
+	option = {
+		name = ateoe_relp1_50_e
+		if = {
+			limit = { c_singapore = { holder_scope = { religion_group = christian } } }
+			add_character_modifier = { name = ateoe_conc_bull_singapore years = 10 }
+		}
+		else = {
+			add_character_modifier = { name = ateoe_conc_bull_tokyo years = 10 }
+		}
+	}
+}
+
+# CONCORDANIST: Invite to Ecumenical Communion notification
+character_event = {
+	id = ateoe_relp1.51
+	title = ateoe_relp1_51_t
+	desc = ateoe_relp1_51_d
+	picture = GFX_evt_council
+	is_triggered_only = yes
+	option = { name = ateoe_relp1_51_a piety = 60 }
+}
+
+# SHENIST: Choose Regional Patron Deity
+character_event = {
+	id = ateoe_relp1.60
+	title = ateoe_relp1_60_t
+	desc = ateoe_relp1_60_d
+	picture = GFX_evt_chinese_bureaucrat
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_relp1_60_a
+		remove_character_modifier = ateoe_shen_patron_guanyu
+		remove_character_modifier = ateoe_shen_patron_caishen
+		remove_character_modifier = ateoe_shen_patron_tudigong
+		add_character_modifier = { name = ateoe_shen_patron_mazu years = 12 }
+	}
+	option = {
+		name = ateoe_relp1_60_b
+		remove_character_modifier = ateoe_shen_patron_mazu
+		remove_character_modifier = ateoe_shen_patron_caishen
+		remove_character_modifier = ateoe_shen_patron_tudigong
+		add_character_modifier = { name = ateoe_shen_patron_guanyu years = 12 }
+	}
+	option = {
+		name = ateoe_relp1_60_c
+		remove_character_modifier = ateoe_shen_patron_mazu
+		remove_character_modifier = ateoe_shen_patron_guanyu
+		remove_character_modifier = ateoe_shen_patron_tudigong
+		add_character_modifier = { name = ateoe_shen_patron_caishen years = 12 }
+	}
+	option = {
+		name = ateoe_relp1_60_e
+		remove_character_modifier = ateoe_shen_patron_mazu
+		remove_character_modifier = ateoe_shen_patron_guanyu
+		remove_character_modifier = ateoe_shen_patron_caishen
+		add_character_modifier = { name = ateoe_shen_patron_tudigong years = 12 }
+	}
+}
+
+# SHENIST: Fengshen Hero Deification
+character_event = {
+	id = ateoe_relp1.61
+	title = ateoe_relp1_61_t
+	desc = ateoe_relp1_61_d
+	picture = GFX_evt_chinese_bureaucrat
+	is_triggered_only = yes
+	option = {
+		name = ateoe_relp1_61_a
+		capital_scope = {
+			add_province_modifier = { name = ateoe_shen_guardian_prov years = 50 }
+		}
+		if = {
+			limit = { has_dlc = "Holy Fury" NOT = { any_owned_bloodline = { has_bloodline_flag = ateoe_bl_shenist_fengshen_flag } } }
+			create_bloodline = { type = ateoe_bl_shenist_fengshen }
+		}
+	}
+}

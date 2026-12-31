@@ -1,0 +1,1437 @@
+# ATEO Expanded - Legendary Wanderers (zz_ateoe_wander_*). Eight travelling figures, each with a 4-5 event arc.
+# Arrival events (x1) fire from ateoe_wander_pulse (common/on_actions); later steps are delayed character events found through a flagged courtier.
+# Hidden modifiers: ateoe_wander_cd (12 years) and ateoe_wander_busy (10 years, removed when the arc ends) keep to one wanderer per court.
+
+namespace = ateoe_wander
+
+character_event = {
+	id = ateoe_wander.11
+	title = ateoe_wander_11_t
+	desc = ateoe_wander_11_d
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		NOR = {
+			has_character_modifier = ateoe_wander_cd
+			has_character_modifier = ateoe_wander_busy
+			has_character_modifier = ateoe_faith_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+		}
+	}
+	immediate = {
+		create_character = { random_traits = no dynasty = NONE female = yes age = 34 culture = tianjinese religion = ROOT trait = scholar trait = patient trait = stubborn attributes = { learning = 13 stewardship = 9 martial = 4 diplomacy = 6 intrigue = 5 } }
+		new_character = { save_event_target_as = ateoe_wander_char }
+		remove_character_modifier = ateoe_wander_cd
+		add_character_modifier = { name = ateoe_wander_cd years = 12 hidden = yes }
+		add_character_modifier = { name = ateoe_wander_busy years = 10 hidden = yes }
+	}
+	option = {
+		name = ateoe_wander_11_o1
+		event_target:ateoe_wander_char = { move_character = ROOT set_character_flag = ateoe_wander_lantern }
+		character_event = { id = ateoe_wander.12 days = 400 random = 300 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_11_o2
+		trigger = { society_member_of = ateoe_lantern_archive }
+		event_target:ateoe_wander_char = { move_character = ROOT set_character_flag = ateoe_wander_lantern }
+		prestige = 15
+		character_event = { id = ateoe_wander.12 days = 400 random = 300 }
+		ai_chance = { factor = 4 }
+	}
+	option = {
+		name = ateoe_wander_11_o3
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		add_artifact = ateoe_ruins_radio
+		add_character_modifier = { name = ateoe_wander_lan_spurned years = 10 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_wander_11_o4
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.12
+	title = ateoe_wander_12_t
+	desc = ateoe_wander_12_d
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_lantern }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_lantern } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_12_o1
+		character_event = { id = ateoe_wander.13 days = 120 random = 120 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_12_o2
+		trigger = { society_member_of = ateoe_lantern_archive }
+		prestige = 15
+		character_event = { id = ateoe_wander.13 days = 120 random = 120 }
+		ai_chance = { factor = 4 }
+	}
+	option = {
+		name = ateoe_wander_12_o3
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		add_character_modifier = { name = ateoe_wander_lan_spurned years = 10 }
+		remove_character_modifier = ateoe_wander_busy
+		add_artifact = ateoe_ruins_solar_lamp
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.13
+	title = ateoe_wander_13_t
+	desc = ateoe_wander_13_d
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_lantern }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_lantern } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_13_o1
+		character_event = { id = ateoe_wander.14 days = 200 random = 200 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_13_o2
+		character_event = { id = ateoe_wander.15 days = 200 random = 200 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_wander_13_o3
+		character_event = { id = ateoe_wander.15 days = 100 random = 100 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.14
+	title = ateoe_wander_14_t
+	desc = ateoe_wander_14_d
+	picture = GFX_evt_council_agreement
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_lantern }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_lantern } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_14_o1
+		give_job_title = job_chancellor
+		event_target:ateoe_wander_char = { clr_character_flag = ateoe_wander_lantern }
+		add_artifact = ateoe_ruins_data_slate
+		add_character_modifier = { name = ateoe_wander_lan_lamp years = 25 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_14_o2
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		add_artifact = ateoe_ruins_solar_lamp
+		add_character_modifier = { name = ateoe_wander_lan_lamp years = 10 }
+		prestige = 20
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.15
+	title = ateoe_wander_15_t
+	desc = ateoe_wander_15_d
+	picture = GFX_evt_bandits
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_lantern }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_lantern } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_15_o1
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		add_character_modifier = { name = ateoe_wander_lan_leak years = 10 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_wander_15_o2
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		scaled_wealth = { value = -0.05 min = -6 max = -40 }
+		random_list = {
+			45 = { add_artifact = ateoe_ruins_data_slate }
+			55 = { add_character_modifier = { name = ateoe_wander_lan_leak years = 10 } }
+		}
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.21
+	title = ateoe_wander_21_t
+	desc = ateoe_wander_21_d
+	picture = GFX_evt_ateoe_c2_mercs_corsairs
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		NOR = {
+			has_character_modifier = ateoe_wander_cd
+			has_character_modifier = ateoe_wander_busy
+			has_character_modifier = ateoe_faith_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+		}
+		any_demesne_province = { is_coastal = yes }
+	}
+	immediate = {
+		create_character = { random_traits = no dynasty = NONE female = no age = 41 culture = singaporean religion = ROOT trait = brave trait = gregarious trait = skilled_tactician attributes = { martial = 9 stewardship = 11 diplomacy = 8 intrigue = 6 learning = 5 } }
+		new_character = { save_event_target_as = ateoe_wander_char }
+		remove_character_modifier = ateoe_wander_cd
+		add_character_modifier = { name = ateoe_wander_cd years = 12 hidden = yes }
+		add_character_modifier = { name = ateoe_wander_busy years = 10 hidden = yes }
+	}
+	option = {
+		name = ateoe_wander_21_o1
+		event_target:ateoe_wander_char = { move_character = ROOT set_character_flag = ateoe_wander_tide }
+		character_event = { id = ateoe_wander.22 days = 500 random = 300 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_21_o2
+		trigger = { society_member_of = ateoe_tide_compact }
+		event_target:ateoe_wander_char = { move_character = ROOT set_character_flag = ateoe_wander_tide }
+		prestige = 15
+		character_event = { id = ateoe_wander.22 days = 500 random = 300 }
+		ai_chance = { factor = 4 }
+	}
+	option = {
+		name = ateoe_wander_21_o3
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		add_character_modifier = { name = ateoe_wander_tide_spurned years = 8 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.22
+	title = ateoe_wander_22_t
+	desc = ateoe_wander_22_d
+	picture = GFX_evt_ship_voyage_hf
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_tide }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_tide } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_22_o1
+		scaled_wealth = { value = -0.12 min = -12 max = -80 }
+		character_event = { id = ateoe_wander.23 days = 300 random = 200 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_22_o2
+		prestige = -5
+		character_event = { id = ateoe_wander.23 days = 300 random = 200 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_wander_22_o3
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.23
+	title = ateoe_wander_23_t
+	desc = ateoe_wander_23_d
+	picture = GFX_evt_ateoe_c2_powers_fleet
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_tide }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_tide } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_23_o1
+		random_list = {
+			65 = { character_event = { id = ateoe_wander.24 days = 60 random = 60 } }
+			35 = { character_event = { id = ateoe_wander.25 days = 60 random = 60 } }
+		}
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_23_o2
+		character_event = { id = ateoe_wander.25 days = 100 random = 100 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.24
+	title = ateoe_wander_24_t
+	desc = ateoe_wander_24_d
+	picture = GFX_evt_merchant_ship_at_sea_republic
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_tide }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_tide } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_24_o1
+		give_job_title = job_marshal
+		event_target:ateoe_wander_char = { clr_character_flag = ateoe_wander_tide }
+		scaled_wealth = { value = 0.15 min = 15 max = 100 }
+		add_character_modifier = { name = ateoe_wander_tide_toll years = 25 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_24_o2
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		scaled_wealth = { value = 0.1 min = 10 max = 70 }
+		add_character_modifier = { name = ateoe_wander_tide_toll years = 8 }
+		prestige = 15
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.25
+	title = ateoe_wander_25_t
+	desc = ateoe_wander_25_d
+	picture = GFX_evt_bad_news
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_tide }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_tide } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_25_o1
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_wander_25_o2
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		prestige = 10
+		add_character_modifier = { name = ateoe_wander_tide_raided years = 8 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.31
+	title = ateoe_wander_31_t
+	desc = {
+		trigger = { has_global_flag = ateoe_conq_active }
+		text = ateoe_wander_31_d1
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = ateoe_conq_active } }
+		text = ateoe_wander_31_d2
+	}
+	picture = GFX_evt_doctor_tending_to_sick
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		NOR = {
+			has_character_modifier = ateoe_wander_cd
+			has_character_modifier = ateoe_wander_busy
+			has_character_modifier = ateoe_faith_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+		}
+	}
+	immediate = {
+		create_character = { random_traits = no dynasty = NONE female = yes age = 38 culture = annamese religion = ROOT trait = physician trait = kind trait = patient attributes = { learning = 12 diplomacy = 10 stewardship = 7 martial = 3 intrigue = 4 } }
+		new_character = { save_event_target_as = ateoe_wander_char }
+		remove_character_modifier = ateoe_wander_cd
+		add_character_modifier = { name = ateoe_wander_cd years = 12 hidden = yes }
+		add_character_modifier = { name = ateoe_wander_busy years = 10 hidden = yes }
+	}
+	option = {
+		name = ateoe_wander_31_o1
+		event_target:ateoe_wander_char = { move_character = ROOT set_character_flag = ateoe_wander_thread }
+		character_event = { id = ateoe_wander.32 days = 300 random = 200 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_31_o2
+		trigger = { society_member_of = ateoe_white_thread }
+		event_target:ateoe_wander_char = { move_character = ROOT set_character_flag = ateoe_wander_thread }
+		prestige = 15
+		character_event = { id = ateoe_wander.32 days = 300 random = 200 }
+		ai_chance = { factor = 4 }
+	}
+	option = {
+		name = ateoe_wander_31_o3
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		add_character_modifier = { name = ateoe_wander_thread_curse years = 6 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.32
+	title = ateoe_wander_32_t
+	desc = ateoe_wander_32_d
+	picture = GFX_evt_plague_doctor
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_thread }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_thread } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_32_o1
+		scaled_wealth = { value = -0.06 min = -6 max = -40 }
+		add_character_modifier = { name = ateoe_wander_thread_bell years = 5 }
+		character_event = { id = ateoe_wander.33 days = 300 random = 200 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_32_o2
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		add_character_modifier = { name = ateoe_wander_thread_fever years = 6 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.33
+	title = ateoe_wander_33_t
+	desc = ateoe_wander_33_d
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_thread }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_thread } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_33_o1
+		character_event = { id = ateoe_wander.34 days = 150 random = 150 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_33_o2
+		prestige = 5
+		character_event = { id = ateoe_wander.35 days = 30 random = 30 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_wander_33_o3
+		random_list = {
+			50 = { character_event = { id = ateoe_wander.34 days = 90 random = 90 } }
+			50 = { character_event = { id = ateoe_wander.35 days = 90 random = 90 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.34
+	title = ateoe_wander_34_t
+	desc = ateoe_wander_34_d
+	picture = GFX_evt_court_physician
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_thread }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_thread } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_34_o1
+		prestige = 15
+		event_target:ateoe_wander_char = { clr_character_flag = ateoe_wander_thread }
+		add_artifact = ateoe_ruins_medkit
+		add_character_modifier = { name = ateoe_wander_thread_hands years = 25 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_34_o2
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		piety = 20
+		prestige = 15
+		add_artifact = ateoe_ruins_medkit
+		add_character_modifier = { name = ateoe_wander_thread_hands years = 8 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.35
+	title = ateoe_wander_35_t
+	desc = ateoe_wander_35_d
+	picture = GFX_evt_beheading
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_thread }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_thread } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_35_o1
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		add_character_modifier = { name = ateoe_wander_thread_curse years = 10 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_wander_35_o2
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		scaled_wealth = { value = -0.08 min = -8 max = -50 }
+		add_character_modifier = { name = ateoe_wander_thread_curse years = 5 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.41
+	title = ateoe_wander_41_t
+	desc = ateoe_wander_41_d
+	picture = GFX_evt_cao_dai
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		NOR = {
+			has_character_modifier = ateoe_wander_cd
+			has_character_modifier = ateoe_wander_busy
+			has_character_modifier = ateoe_faith_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+		}
+	}
+	immediate = {
+		create_character = { random_traits = no dynasty = NONE female = no age = 58 culture = cochinchinese religion = cao_dai trait = mystic trait = humble trait = patient attributes = { learning = 11 diplomacy = 9 stewardship = 6 martial = 3 intrigue = 5 } }
+		new_character = { save_event_target_as = ateoe_wander_char }
+		remove_character_modifier = ateoe_wander_cd
+		add_character_modifier = { name = ateoe_wander_cd years = 12 hidden = yes }
+		add_character_modifier = { name = ateoe_wander_busy years = 10 hidden = yes }
+	}
+	option = {
+		name = ateoe_wander_41_o1
+		event_target:ateoe_wander_char = { move_character = ROOT set_character_flag = ateoe_wander_caodai }
+		character_event = { id = ateoe_wander.42 days = 300 random = 200 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_41_o2
+		random_list = {
+			55 = { event_target:ateoe_wander_char = { move_character = ROOT set_character_flag = ateoe_wander_caodai } piety = 10 character_event = { id = ateoe_wander.42 days = 300 random = 200 } }
+			45 = { event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } } prestige = -5 remove_character_modifier = ateoe_wander_busy }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_wander_41_o3
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.42
+	title = ateoe_wander_42_t
+	desc = ateoe_wander_42_d
+	picture = GFX_evt_cao_dai
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_caodai }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_caodai } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_42_o1
+		character_event = { id = ateoe_wander.43 days = 200 random = 200 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_42_o2
+		prestige = 15
+		character_event = { id = ateoe_wander.43 days = 200 random = 200 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_wander_42_o3
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		piety = 5
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.43
+	title = ateoe_wander_43_t
+	desc = ateoe_wander_43_d
+	picture = GFX_evt_tay_ninh_cathedral
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_caodai }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_caodai } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_43_o1
+		random_list = {
+			55 = { character_event = { id = ateoe_wander.44 days = 100 random = 100 } }
+			45 = { character_event = { id = ateoe_wander.45 days = 100 random = 100 } }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_wander_43_o2
+		piety = 15
+		character_event = { id = ateoe_wander.44 days = 100 random = 100 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_43_o3
+		prestige = 5
+		character_event = { id = ateoe_wander.45 days = 60 random = 60 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.44
+	title = ateoe_wander_44_t
+	desc = ateoe_wander_44_d
+	picture = GFX_evt_buddhist_contemplation
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_caodai }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_caodai } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_44_o1
+		give_job_title = job_spiritual
+		event_target:ateoe_wander_char = { clr_character_flag = ateoe_wander_caodai }
+		add_artifact = ateoe_ruins_solar_lamp
+		piety = 25
+		add_character_modifier = { name = ateoe_wander_cao_amnesty years = 25 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_44_o2
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		piety = 20
+		add_character_modifier = { name = ateoe_wander_cao_amnesty years = 8 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.45
+	title = ateoe_wander_45_t
+	desc = ateoe_wander_45_d
+	picture = GFX_evt_dark_feast
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_caodai }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_caodai } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_45_o1
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		piety = 10
+		add_character_modifier = { name = ateoe_wander_cao_unquiet years = 8 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_wander_45_o2
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		add_character_modifier = { name = ateoe_wander_cao_unquiet years = 10 }
+		prestige = 5
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.51
+	title = ateoe_wander_51_t
+	desc = ateoe_wander_51_d
+	picture = GFX_evt_trade_post_republic
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		NOR = {
+			has_character_modifier = ateoe_wander_cd
+			has_character_modifier = ateoe_wander_busy
+			has_character_modifier = ateoe_faith_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+		}
+	}
+	immediate = {
+		create_character = { random_traits = no dynasty = NONE female = no age = 36 culture = portuguese religion = catholic trait = shrewd trait = ambitious trait = deceitful attributes = { stewardship = 12 intrigue = 10 diplomacy = 8 learning = 7 martial = 4 } }
+		new_character = { save_event_target_as = ateoe_wander_char }
+		remove_character_modifier = ateoe_wander_cd
+		add_character_modifier = { name = ateoe_wander_cd years = 12 hidden = yes }
+		add_character_modifier = { name = ateoe_wander_busy years = 10 hidden = yes }
+	}
+	option = {
+		name = ateoe_wander_51_o1
+		event_target:ateoe_wander_char = { move_character = ROOT set_character_flag = ateoe_wander_casa }
+		character_event = { id = ateoe_wander.52 days = 300 random = 200 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_51_o2
+		trigger = { society_member_of = ateoe_lantern_archive }
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		add_artifact = ateoe_ruins_atlas
+		prestige = 10
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_51_o3
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		scaled_wealth = { value = 0.08 min = 8 max = 50 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.52
+	title = ateoe_wander_52_t
+	desc = ateoe_wander_52_d
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_casa }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_casa } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_52_o1
+		scaled_wealth = { value = -0.14 min = -14 max = -90 }
+		character_event = { id = ateoe_wander.53 days = 500 random = 300 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_52_o2
+		trigger = { society_member_of = ateoe_tide_compact }
+		prestige = 20
+		character_event = { id = ateoe_wander.53 days = 400 random = 200 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_wander_52_o3
+		character_event = { id = ateoe_wander.55 days = 60 random = 60 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.53
+	title = ateoe_wander_53_t
+	desc = ateoe_wander_53_d
+	picture = GFX_evt_zheng_he
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_casa }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_casa } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_53_o1
+		scaled_wealth = { value = 0.12 min = 12 max = 80 }
+		random_list = {
+			60 = { character_event = { id = ateoe_wander.54 days = 60 random = 60 } }
+			40 = { character_event = { id = ateoe_wander.55 days = 60 random = 60 } }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_wander_53_o2
+		prestige = 20
+		piety = 15
+		character_event = { id = ateoe_wander.54 days = 60 random = 60 }
+		ai_chance = { factor = 3 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.54
+	title = ateoe_wander_54_t
+	desc = ateoe_wander_54_d
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_casa }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_casa } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_54_o1
+		give_job_title = job_spymaster
+		event_target:ateoe_wander_char = { clr_character_flag = ateoe_wander_casa }
+		add_artifact = ateoe_ruins_compass
+		add_character_modifier = { name = ateoe_wander_casa_chart years = 25 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_54_o2
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		add_artifact = ateoe_ruins_compass
+		add_character_modifier = { name = ateoe_wander_casa_chart years = 8 }
+		prestige = 15
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.55
+	title = ateoe_wander_55_t
+	desc = ateoe_wander_55_d
+	picture = GFX_evt_bad_news
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_casa }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_casa } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_55_o1
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		prestige = -10
+		add_character_modifier = { name = ateoe_court_casa_displeased years = 3 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_wander_55_o2
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		prestige = 10
+		add_character_modifier = { name = ateoe_wander_casa_wrath years = 8 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.61
+	title = ateoe_wander_61_t
+	desc = ateoe_wander_61_d
+	picture = GFX_evt_mysterious_forest
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		NOR = {
+			has_character_modifier = ateoe_wander_cd
+			has_character_modifier = ateoe_wander_busy
+			has_character_modifier = ateoe_faith_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+		}
+	}
+	immediate = {
+		create_character = { random_traits = no dynasty = NONE female = no age = 69 culture = mon religion = weizzane trait = mystic trait = experimenter trait = patient attributes = { learning = 14 stewardship = 7 diplomacy = 8 martial = 2 intrigue = 6 } }
+		new_character = { save_event_target_as = ateoe_wander_char }
+		remove_character_modifier = ateoe_wander_cd
+		add_character_modifier = { name = ateoe_wander_cd years = 12 hidden = yes }
+		add_character_modifier = { name = ateoe_wander_busy years = 10 hidden = yes }
+	}
+	option = {
+		name = ateoe_wander_61_o1
+		event_target:ateoe_wander_char = { move_character = ROOT set_character_flag = ateoe_wander_weizza }
+		character_event = { id = ateoe_wander.62 days = 300 random = 200 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_61_o2
+		trigger = { religion = weizzane }
+		event_target:ateoe_wander_char = { move_character = ROOT set_character_flag = ateoe_wander_weizza }
+		piety = 20
+		character_event = { id = ateoe_wander.62 days = 300 random = 200 }
+		ai_chance = { factor = 4 }
+	}
+	option = {
+		name = ateoe_wander_61_o3
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.62
+	title = ateoe_wander_62_t
+	desc = ateoe_wander_62_d
+	picture = GFX_evt_buddhist_thai_old_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_weizza }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_weizza } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_62_o1
+		scaled_wealth = { value = -0.1 min = -10 max = -70 }
+		character_event = { id = ateoe_wander.63 days = 300 random = 200 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_62_o2
+		prestige = -5
+		character_event = { id = ateoe_wander.63 days = 200 random = 150 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_wander_62_o3
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.63
+	title = ateoe_wander_63_t
+	desc = ateoe_wander_63_d
+	picture = GFX_evt_daoist_master
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_weizza }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_weizza } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_63_o1
+		random_list = {
+			50 = { character_event = { id = ateoe_wander.64 days = 40 random = 40 } }
+			50 = { character_event = { id = ateoe_wander.65 days = 40 random = 40 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_wander_63_o2
+		character_event = { id = ateoe_wander.64 days = 60 random = 60 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_63_o3
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		piety = 10
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.64
+	title = ateoe_wander_64_t
+	desc = ateoe_wander_64_d
+	picture = GFX_evt_buddhist_contemplation
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_weizza }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_weizza } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_64_o1
+		give_job_title = job_spiritual
+		event_target:ateoe_wander_char = { clr_character_flag = ateoe_wander_weizza }
+		piety = 20
+		add_character_modifier = { name = ateoe_wander_weizza_long years = 25 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_64_o2
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		piety = 20
+		add_character_modifier = { name = ateoe_wander_weizza_long years = 8 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.65
+	title = ateoe_wander_65_t
+	desc = ateoe_wander_65_d
+	picture = GFX_evt_doctor_crazy_treatment
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_weizza }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_weizza } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_65_o1
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		add_character_modifier = { name = ateoe_wander_weizza_mercury years = 8 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_wander_65_o2
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		add_character_modifier = { name = ateoe_wander_weizza_mercury years = 6 }
+		scaled_wealth = { value = -0.04 min = -4 max = -30 }
+		prestige = 10
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.71
+	title = ateoe_wander_71_t
+	desc = ateoe_wander_71_d
+	picture = GFX_evt_ateoe_c2_powers_fleet
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		NOR = {
+			has_character_modifier = ateoe_wander_cd
+			has_character_modifier = ateoe_wander_busy
+			has_character_modifier = ateoe_faith_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+		}
+		any_demesne_province = { is_coastal = yes }
+	}
+	immediate = {
+		create_character = { random_traits = no dynasty = NONE female = yes age = 29 culture = ryukyuan religion = wokou trait = brave trait = proud trait = just attributes = { martial = 11 diplomacy = 8 stewardship = 7 intrigue = 8 learning = 4 } }
+		new_character = { save_event_target_as = ateoe_wander_char }
+		remove_character_modifier = ateoe_wander_cd
+		add_character_modifier = { name = ateoe_wander_cd years = 12 hidden = yes }
+		add_character_modifier = { name = ateoe_wander_busy years = 10 hidden = yes }
+	}
+	option = {
+		name = ateoe_wander_71_o1
+		event_target:ateoe_wander_char = { move_character = ROOT set_character_flag = ateoe_wander_wokou }
+		character_event = { id = ateoe_wander.72 days = 300 random = 200 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_71_o2
+		trigger = { society_member_of = ateoe_tide_compact }
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		prestige = 15
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_wander_71_o3
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.72
+	title = ateoe_wander_72_t
+	desc = ateoe_wander_72_d
+	picture = GFX_evt_bad_news
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_wokou }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_wokou } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_72_o1
+		character_event = { id = ateoe_wander.73 days = 150 random = 150 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_72_o2
+		scaled_wealth = { value = -0.08 min = -8 max = -50 }
+		character_event = { id = ateoe_wander.73 days = 300 random = 200 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_wander_72_o3
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		scaled_wealth = { value = 0.1 min = 10 max = 60 }
+		piety = -25
+		add_character_modifier = { name = ateoe_wander_wokou_shame years = 10 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.73
+	title = ateoe_wander_73_t
+	desc = ateoe_wander_73_d
+	picture = GFX_evt_ateoe_c2_powers_fleet
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_wokou }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_wokou } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_73_o1
+		scaled_wealth = { value = -0.1 min = -10 max = -70 }
+		random_list = {
+			65 = { character_event = { id = ateoe_wander.74 days = 90 random = 90 } }
+			35 = { character_event = { id = ateoe_wander.75 days = 90 random = 90 } }
+		}
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_73_o2
+		random_list = {
+			40 = { character_event = { id = ateoe_wander.74 days = 90 random = 90 } }
+			60 = { character_event = { id = ateoe_wander.75 days = 90 random = 90 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.74
+	title = ateoe_wander_74_t
+	desc = ateoe_wander_74_d
+	picture = GFX_evt_ship_voyage_hf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_wokou }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_wokou } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_74_o1
+		give_job_title = job_marshal
+		event_target:ateoe_wander_char = { clr_character_flag = ateoe_wander_wokou }
+		add_character_modifier = { name = ateoe_wander_wokou_fleet years = 25 }
+		prestige = 25
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_74_o2
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		add_character_modifier = { name = ateoe_wander_wokou_fleet years = 8 }
+		scaled_wealth = { value = 0.1 min = 10 max = 70 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.75
+	title = ateoe_wander_75_t
+	desc = ateoe_wander_75_d
+	picture = GFX_evt_death_execution_drowning_pit
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_wokou }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_wokou } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_75_o1
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		add_character_modifier = { name = ateoe_wander_wokou_shame years = 6 }
+		scaled_wealth = { value = -0.05 min = -5 max = -35 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_wander_75_o2
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		prestige = 10
+		add_character_modifier = { name = ateoe_wander_tide_raided years = 8 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.81
+	title = ateoe_wander_81_t
+	desc = ateoe_wander_81_d
+	picture = GFX_evt_pilgrims_epic_journey
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		NOR = {
+			has_character_modifier = ateoe_wander_cd
+			has_character_modifier = ateoe_wander_busy
+			has_character_modifier = ateoe_faith_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+		}
+	}
+	immediate = {
+		create_character = { random_traits = no dynasty = NONE female = no age = 47 culture = zhongyuan religion = gongye_shenjiao trait = zealous trait = patient trait = strong attributes = { martial = 8 stewardship = 9 diplomacy = 7 intrigue = 4 learning = 9 } }
+		new_character = { save_event_target_as = ateoe_wander_char }
+		remove_character_modifier = ateoe_wander_cd
+		add_character_modifier = { name = ateoe_wander_cd years = 12 hidden = yes }
+		add_character_modifier = { name = ateoe_wander_busy years = 10 hidden = yes }
+	}
+	option = {
+		name = ateoe_wander_81_o1
+		event_target:ateoe_wander_char = { move_character = ROOT set_character_flag = ateoe_wander_gongye }
+		character_event = { id = ateoe_wander.82 days = 300 random = 200 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_81_o2
+		trigger = { religion = gongye_shenjiao }
+		event_target:ateoe_wander_char = { move_character = ROOT set_character_flag = ateoe_wander_gongye }
+		piety = 15
+		character_event = { id = ateoe_wander.82 days = 300 random = 200 }
+		ai_chance = { factor = 4 }
+	}
+	option = {
+		name = ateoe_wander_81_o3
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.82
+	title = ateoe_wander_82_t
+	desc = ateoe_wander_82_d
+	picture = GFX_evt_merchant_caravan
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_gongye }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_gongye } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_82_o1
+		scaled_wealth = { value = -0.08 min = -8 max = -50 }
+		character_event = { id = ateoe_wander.83 days = 300 random = 200 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_82_o2
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.83
+	title = ateoe_wander_83_t
+	desc = ateoe_wander_83_d
+	picture = GFX_evt_pilgrims_epic_journey
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_gongye }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_gongye } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_83_o1
+		piety = 20
+		character_event = { id = ateoe_wander.84 days = 150 random = 150 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_83_o2
+		prestige = 5
+		character_event = { id = ateoe_wander.84 days = 150 random = 150 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_wander_83_o3
+		wealth = 30
+		character_event = { id = ateoe_wander.85 days = 60 random = 60 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.84
+	title = ateoe_wander_84_t
+	desc = ateoe_wander_84_d
+	picture = GFX_evt_buddha_parade
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_gongye }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_gongye } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_84_o1
+		give_job_title = job_spiritual
+		event_target:ateoe_wander_char = { clr_character_flag = ateoe_wander_gongye }
+		add_artifact = ateoe_ruins_radio
+		add_character_modifier = { name = ateoe_wander_gongye_rails years = 25 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_wander_84_o2
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		add_artifact = ateoe_ruins_radio
+		add_character_modifier = { name = ateoe_wander_gongye_rails years = 10 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_wander.85
+	title = ateoe_wander_85_t
+	desc = ateoe_wander_85_d
+	picture = GFX_evt_arson_hf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		any_courtier = { has_character_flag = ateoe_wander_gongye }
+	}
+	immediate = {
+		random_courtier = { limit = { has_character_flag = ateoe_wander_gongye } save_event_target_as = ateoe_wander_char }
+	}
+	option = {
+		name = ateoe_wander_85_o1
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		scaled_wealth = { value = -0.06 min = -6 max = -40 }
+		add_character_modifier = { name = ateoe_wander_gongye_rust years = 6 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_wander_85_o2
+		event_target:ateoe_wander_char = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_vanished } } }
+		prestige = -10
+		add_character_modifier = { name = ateoe_wander_gongye_rust years = 10 }
+		remove_character_modifier = ateoe_wander_busy
+		ai_chance = { factor = 1 }
+	}
+}

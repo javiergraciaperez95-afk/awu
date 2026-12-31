@@ -1,0 +1,945 @@
+# A World Unmade - Great Conquerors: The Eternal Sun Reborn (type kim).
+# A young Sun-Warden copyist of the Ten Principles opens a sealed vault beneath Mount Paektu after the Fall of Gran Yong,
+# conquers Korea from the Paektu Redoubt as Supreme Governor, and breaks when he learns the Sun was mortal.
+# 16 narrative chapters: .1-.5 Act I (.31-.35, ~2.2y), .6 Crowning (.36, Empire + plate + bloodline),
+# .7-.12 Act II (.37-.42), .13-.15 Act III (.43-.45), .16 hidden collapse -> .90 The Rotura.
+
+namespace = ateoe_conq_kim
+
+# Stage 1 (Act I): The Novice of the Ten Principles.
+character_event = {
+	id = ateoe_conq_kim.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_1 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_kim
+		ateoe_conq_mark_stg_1_effect = yes
+		set_character_flag = ateoe_conq_kim
+		set_global_flag = ateoe_conq_spawned_kim
+		set_global_flag = ateoe_conq_seen_kim
+		ateoe_conq_shield_effect = yes
+		if = {
+			limit = { NOT = { religion = yuilsasang } }
+			religion = yuilsasang
+		}
+		save_global_event_target_as = ateoe_conq_kim_scourge
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_kim } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_kim }
+				save_global_event_target_as = ateoe_conq_kim_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_kim_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kim.31 }
+			}
+		}
+		character_event = { id = ateoe_conq_kim.2 days = 135 random = 30 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kim.31
+	title = ateoe_conq_kim_31_t
+	desc = ateoe_conq_kim_31_d
+	picture = GFX_evt_ateoe_conq_kim_novice
+	portrait = event_target:ateoe_conq_kim_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kim_31_a
+	}
+}
+
+# Stage 2 (Act I): The Vault of the Arduous March (Omen 1).
+character_event = {
+	id = ateoe_conq_kim.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kim
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_2 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_2_effect = yes
+		set_character_flag = ateoe_conq_omen_1
+		ateoe_conq_omen_effect = yes
+		any_independent_ruler = {
+			limit = {
+				OR = { culture_group = korean culture = dongbei culture_group = tungusic }
+				NOT = { ateoe_conq_story_char_live = yes }
+			}
+			add_character_modifier = { name = ateoe_conq_kim_hwasong_fall years = 4 }
+		}
+		save_global_event_target_as = ateoe_conq_kim_scourge
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_kim } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_kim }
+				save_global_event_target_as = ateoe_conq_kim_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_kim_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kim.32 }
+			}
+		}
+		character_event = { id = ateoe_conq_kim.3 days = 145 random = 35 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kim.32
+	title = ateoe_conq_kim_32_t
+	desc = ateoe_conq_kim_32_d
+	picture = GFX_evt_ateoe_conq_kim_vault
+	portrait = event_target:ateoe_conq_kim_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kim_32_a
+	}
+}
+
+# Stage 3 (Act I): The High Sun-Wardens' Interdict.
+character_event = {
+	id = ateoe_conq_kim.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kim
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_3 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_3_effect = yes
+		save_global_event_target_as = ateoe_conq_kim_scourge
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_kim } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_kim }
+				save_global_event_target_as = ateoe_conq_kim_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_kim_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kim.33 }
+			}
+		}
+		character_event = { id = ateoe_conq_kim.4 days = 155 random = 35 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kim.33
+	title = ateoe_conq_kim_33_t
+	desc = ateoe_conq_kim_33_d
+	picture = GFX_evt_ateoe_conq_kim_snow_river
+	portrait = event_target:ateoe_conq_kim_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kim_33_a
+	}
+}
+
+# Stage 4 (Act I): The Blind Singer of Pulgasari (Omen 2, first two guardians).
+character_event = {
+	id = ateoe_conq_kim.4
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kim
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_4 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_4_effect = yes
+		clr_character_flag = ateoe_conq_omen_1
+		set_character_flag = ateoe_conq_omen_2
+		ateoe_conq_omen_effect = yes
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = no
+			age = 27
+			culture = ROOT
+			religion = ROOT
+			employer = ROOT
+			attributes = { martial = 10 diplomacy = 5 stewardship = 4 intrigue = 4 learning = 3 }
+		}
+		new_character = {
+			add_trait = tough_soldier
+			add_trait = brave
+			add_trait = zealous
+			save_global_event_target_as = ateoe_conq_kim_lt1
+			set_character_flag = ateoe_conq_lt_kim
+			ateoe_conq_lieutenant_effect = yes
+		}
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = no
+			age = 34
+			culture = ROOT
+			religion = ROOT
+			employer = ROOT
+			attributes = { martial = 9 diplomacy = 6 stewardship = 5 intrigue = 6 learning = 4 }
+		}
+		new_character = {
+			add_trait = hunter
+			add_trait = aggressive_leader
+			add_trait = brave
+			save_global_event_target_as = ateoe_conq_kim_lt2
+			set_character_flag = ateoe_conq_lt_kim
+			ateoe_conq_lieutenant_effect = yes
+		}
+		save_global_event_target_as = ateoe_conq_kim_scourge
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_kim } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_kim }
+				save_global_event_target_as = ateoe_conq_kim_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_kim_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kim.34 }
+			}
+		}
+		character_event = { id = ateoe_conq_kim.5 days = 160 random = 40 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kim.34
+	title = ateoe_conq_kim_34_t
+	desc = ateoe_conq_kim_34_d
+	picture = GFX_evt_ateoe_conq_kim_moon_flute
+	portrait = event_target:ateoe_conq_kim_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kim_34_a
+	}
+}
+
+# Stage 5 (Act I): The Heavenly Lake Looks Back (Omen 3).
+character_event = {
+	id = ateoe_conq_kim.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kim
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_5 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_5_effect = yes
+		clr_character_flag = ateoe_conq_omen_2
+		set_character_flag = ateoe_conq_omen_3
+		ateoe_conq_omen_effect = yes
+		save_global_event_target_as = ateoe_conq_kim_scourge
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_kim } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_kim }
+				save_global_event_target_as = ateoe_conq_kim_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_kim_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kim.35 }
+			}
+		}
+		character_event = { id = ateoe_conq_kim.6 days = 165 random = 40 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kim.35
+	title = ateoe_conq_kim_35_t
+	desc = ateoe_conq_kim_35_d
+	picture = GFX_evt_ateoe_conq_kim_paektu_vigil
+	portrait = event_target:ateoe_conq_kim_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kim_35_a
+	}
+}
+
+# Stage 6 (CROWNING): Supreme Governor of All-Korea.
+character_event = {
+	id = ateoe_conq_kim.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kim
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_6 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_6_effect = yes
+		if = {
+			limit = { independent = no }
+			set_defacto_liege = THIS
+		}
+		set_character_flag = ateoe_conq_name_kim_kor
+		ateoe_conq_crown_effect = yes
+		add_artifact = ateoe_conq_kim_plate
+		if = {
+			limit = { NOT = { has_global_flag = ateoe_conq_kim_ember_done } }
+			set_global_flag = ateoe_conq_kim_ember_done
+			create_bloodline = { type = ateoe_conq_kim_ember }
+		}
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = yes
+			age = 41
+			culture = ROOT
+			religion = ROOT
+			employer = ROOT
+			attributes = { martial = 8 diplomacy = 7 stewardship = 7 intrigue = 6 learning = 9 }
+		}
+		new_character = {
+			add_trait = scholar
+			add_trait = just
+			add_trait = zealous
+			save_global_event_target_as = ateoe_conq_kim_lt3
+			set_character_flag = ateoe_conq_lt_kim
+			ateoe_conq_lieutenant_effect = yes
+		}
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = no
+			age = 38
+			culture = ROOT
+			religion = ROOT
+			employer = ROOT
+			attributes = { martial = 9 diplomacy = 6 stewardship = 6 intrigue = 8 learning = 5 }
+		}
+		new_character = {
+			add_trait = skilled_tactician
+			add_trait = ambitious
+			save_global_event_target_as = ateoe_conq_kim_lt4
+			set_character_flag = ateoe_conq_lt_kim
+			ateoe_conq_lieutenant_effect = yes
+		}
+		add_character_modifier = { name = ateoe_conq_kim_chollima_riders years = 25 }
+		any_independent_ruler = {
+			limit = {
+				religion = yuilsasang
+				NOT = { ateoe_conq_story_char_live = yes }
+			}
+			add_character_modifier = { name = ateoe_conq_kim_sun_walks years = 10 }
+		}
+		save_global_event_target_as = ateoe_conq_kim_scourge
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_kim } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_kim }
+				save_global_event_target_as = ateoe_conq_kim_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_kim_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kim.36 }
+			}
+		}
+		character_event = { id = ateoe_conq_kim.7 days = 950 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kim.36
+	title = ateoe_conq_kim_36_t
+	desc = ateoe_conq_kim_36_d
+	picture = GFX_evt_ateoe_conq_kim_hara_riders
+	portrait = event_target:ateoe_conq_kim_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kim_36_a
+	}
+}
+
+# Stage 7 (Act II): The Fire-Lances of Hwasong.
+character_event = {
+	id = ateoe_conq_kim.7
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kim
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_7 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_7_effect = yes
+		save_global_event_target_as = ateoe_conq_kim_scourge
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_kim } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_kim }
+				save_global_event_target_as = ateoe_conq_kim_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_kim_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kim.37 }
+			}
+		}
+		character_event = { id = ateoe_conq_kim.8 days = 980 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kim.37
+	title = ateoe_conq_kim_37_t
+	desc = ateoe_conq_kim_37_d
+	picture = GFX_evt_ateoe_conq_kim_hwasong
+	portrait = event_target:ateoe_conq_kim_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kim_37_a
+	}
+}
+
+# Stage 8 (Act II): The Parade of Mansudae.
+character_event = {
+	id = ateoe_conq_kim.8
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kim
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_8 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_8_effect = yes
+		save_global_event_target_as = ateoe_conq_kim_scourge
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_kim } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_kim }
+				save_global_event_target_as = ateoe_conq_kim_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_kim_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kim.38 }
+			}
+		}
+		character_event = { id = ateoe_conq_kim.9 days = 1020 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kim.38
+	title = ateoe_conq_kim_38_t
+	desc = ateoe_conq_kim_38_d
+	picture = GFX_evt_ateoe_conq_kim_embassy_parade
+	portrait = event_target:ateoe_conq_kim_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kim_38_a
+	}
+}
+
+# Stage 9 (Act II): The End of the Peninsula.
+character_event = {
+	id = ateoe_conq_kim.9
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kim
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_9 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_9_effect = yes
+		save_global_event_target_as = ateoe_conq_kim_scourge
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_kim } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_kim }
+				save_global_event_target_as = ateoe_conq_kim_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_kim_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kim.39 }
+			}
+		}
+		character_event = { id = ateoe_conq_kim.10 days = 1050 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kim.39
+	title = ateoe_conq_kim_39_t
+	desc = ateoe_conq_kim_39_d
+	picture = GFX_evt_ateoe_conq_kim_snow_river
+	portrait = event_target:ateoe_conq_kim_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kim_39_a
+	}
+}
+
+# Stage 10 (Act II): The Blizzard on the Sobaek Passes.
+character_event = {
+	id = ateoe_conq_kim.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kim
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_10 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_10_effect = yes
+		any_independent_ruler = {
+			limit = {
+				OR = {
+					culture_group = korean
+					capital_scope = { empire = { title = e_awu_liao_songhua } }
+				}
+				NOT = { ateoe_conq_story_char_live = yes }
+			}
+			add_character_modifier = { name = ateoe_conq_kim_burning_isles years = 8 }
+		}
+		save_global_event_target_as = ateoe_conq_kim_scourge
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_kim } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_kim }
+				save_global_event_target_as = ateoe_conq_kim_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_kim_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kim.40 }
+			}
+		}
+		character_event = { id = ateoe_conq_kim.11 days = 1050 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kim.40
+	title = ateoe_conq_kim_40_t
+	desc = ateoe_conq_kim_40_d
+	picture = GFX_evt_ateoe_conq_kim_heavy_snow
+	portrait = event_target:ateoe_conq_kim_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kim_40_a
+	}
+}
+
+# Stage 11 (Act II): The Second Arduous March.
+character_event = {
+	id = ateoe_conq_kim.11
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kim
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_11 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_11_effect = yes
+		any_independent_ruler = {
+			limit = {
+				OR = { culture_group = korean culture = dongbei culture_group = tungusic }
+				NOT = { ateoe_conq_story_char_live = yes }
+			}
+			add_character_modifier = { name = ateoe_conq_kim_second_march years = 8 }
+		}
+		save_global_event_target_as = ateoe_conq_kim_scourge
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_kim } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_kim }
+				save_global_event_target_as = ateoe_conq_kim_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_kim_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kim.41 }
+			}
+		}
+		character_event = { id = ateoe_conq_kim.12 days = 1050 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kim.41
+	title = ateoe_conq_kim_41_t
+	desc = ateoe_conq_kim_41_d
+	picture = GFX_evt_ateoe_conq_kim_arduous_march
+	portrait = event_target:ateoe_conq_kim_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kim_41_a
+	}
+}
+
+# Stage 12 (Act II): Men Who Were Never Gods.
+character_event = {
+	id = ateoe_conq_kim.12
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kim
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_12 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_12_effect = yes
+		save_global_event_target_as = ateoe_conq_kim_scourge
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_kim } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_kim }
+				save_global_event_target_as = ateoe_conq_kim_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_kim_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kim.42 }
+			}
+		}
+		character_event = { id = ateoe_conq_kim.13 days = 1020 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kim.42
+	title = ateoe_conq_kim_42_t
+	desc = ateoe_conq_kim_42_d
+	picture = GFX_evt_ateoe_conq_kim_demon_thrown
+	portrait = event_target:ateoe_conq_kim_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kim_42_a
+	}
+}
+
+# Stage 13 (Act III): The Blind Singer's Rebuke.
+character_event = {
+	id = ateoe_conq_kim.13
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kim
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_13 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_13_effect = yes
+		save_global_event_target_as = ateoe_conq_kim_scourge
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_kim } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_kim }
+				save_global_event_target_as = ateoe_conq_kim_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_kim_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kim.43 }
+			}
+		}
+		character_event = { id = ateoe_conq_kim.14 days = 980 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kim.43
+	title = ateoe_conq_kim_43_t
+	desc = ateoe_conq_kim_43_d
+	picture = GFX_evt_ateoe_conq_kim_snow_reeds
+	portrait = event_target:ateoe_conq_kim_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kim_43_a
+	}
+}
+
+# Stage 14 (Act III): The Eclipse Over Kumsusan.
+character_event = {
+	id = ateoe_conq_kim.14
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kim
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_14 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_14_effect = yes
+		save_global_event_target_as = ateoe_conq_kim_scourge
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_kim } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_kim }
+				save_global_event_target_as = ateoe_conq_kim_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_kim_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kim.44 }
+			}
+		}
+		character_event = { id = ateoe_conq_kim.15 days = 950 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kim.44
+	title = ateoe_conq_kim_44_t
+	desc = ateoe_conq_kim_44_d
+	picture = GFX_evt_ateoe_conq_kim_heavy_snow
+	portrait = event_target:ateoe_conq_kim_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kim_44_a
+	}
+}
+
+# Stage 15 (Act III): Cold Ash on the Rim.
+character_event = {
+	id = ateoe_conq_kim.15
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kim
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_15 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_15_effect = yes
+		save_global_event_target_as = ateoe_conq_kim_scourge
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_kim } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_kim }
+				save_global_event_target_as = ateoe_conq_kim_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_kim_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kim.45 }
+			}
+		}
+		character_event = { id = ateoe_conq_kim.16 days = 300 random = 90 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kim.45
+	title = ateoe_conq_kim_45_t
+	desc = ateoe_conq_kim_45_d
+	picture = GFX_evt_ateoe_conq_kim_north_hills
+	portrait = event_target:ateoe_conq_kim_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kim_45_a
+	}
+}
+
+# Stage 16 (Hidden Finale): Frozen alone on Paektu's rim. The Rotura shatters the realm.
+character_event = {
+	id = ateoe_conq_kim.16
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kim
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_16 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_16_effect = yes
+		save_event_target_as = ateoe_conq_fallen
+		save_global_event_target_as = ateoe_conq_kim_scourge
+		save_event_target_as = ateoe_conq_fallen
+		ateoe_conq_collapse_effect = yes
+		death = { death_reason = death_natural }
+	}
+}
+
+# Chapter 16 - THE ROTURA (ROOT = player, event_target:ateoe_conq_fallen = the Scourge).
+narrative_event = {
+	id = ateoe_conq_kim.90
+	title = ateoe_conq_kim_90_t
+	desc = ateoe_conq_kim_90_d
+	picture = GFX_evt_ateoe_conq_kim_rotura
+	portrait = event_target:ateoe_conq_kim_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kim_90_a
+	}
+}

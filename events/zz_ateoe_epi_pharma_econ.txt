@@ -1,0 +1,459 @@
+# ATEO Expanded - Epidemics & Public Health Overhaul v2
+# Pillar 6: 2605 Cold-Chain Pharmacology, Drug Assays, Spoilage & Court Allocation (ateoe_epi.300 - 315)
+# Pillar 7: Apothecary Monopolies, Patent-Medicine Scams, Compliance Riots & Land Speculation (ateoe_epi.355 - 375)
+# v2 Upgrades: ateoe_hosp_cold_vault_1 doubles ORS yield & improves Casa Serum efficacy;
+#              ateoe_epi_rinchen_pill consumable option; unified cure effect; sanitary_law_1 & Huimin Yaoju compliance hooks!
+
+namespace = ateoe_epi
+
+# 300: Procure Medical Stockpiles & Apothecary Policy (Decision Hub)
+character_event = {
+	id = ateoe_epi.300
+	desc = ateoe_epi_300_desc
+	picture = GFX_evt_ateoe_epi_apothecary
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = { # Compound Sealed Electrolytes & Iodine Chest (Cold-Vault yields DOUBLE doses!)
+		name = ateoe_epi_300_a
+		trigger = {
+			OR = {
+				ateoe_epi_has_cold_storage_trigger = yes
+				capital_scope = { hospital_has_building = pharmacology_laboratory_1 }
+				society_member_of = ateoe_tide_compact
+				wealth = 100
+			}
+		}
+		if = {
+			limit = { ateoe_epi_has_cold_storage_trigger = yes }
+			wealth = -45
+		}
+		else = {
+			wealth = -95
+		}
+		add_artifact = ateoe_epi_ors_salts
+		if = {
+			limit = { any_demesne_province = { hospital_has_building = ateoe_hosp_cold_vault_1 } }
+			add_artifact = ateoe_epi_ors_salts
+		}
+	}
+
+	option = { # Petition Casa de Contratacion for Fresh Atlantic Apothecary Ampoules
+		name = ateoe_epi_300_b
+		trigger = {
+			OR = {
+				has_offmap_currency = { offmap = offmap_china value = 250 }
+				society_member_of = ateoe_night_bazaar
+			}
+		}
+		if = {
+			limit = { has_offmap_currency = { offmap = offmap_china value = 250 } }
+			add_offmap_currency = { offmap = offmap_china value = -250 }
+		}
+		else = {
+			wealth = -140
+		}
+		add_artifact = ateoe_epi_casa_serum
+	}
+
+	option = { # Buy / Salvage Unmarked Pre-Event Capsules from Ruin-Delvers (Risky!)
+		name = ateoe_epi_300_c
+		wealth = -40
+		add_artifact = ateoe_epi_yellow_vials
+		if = {
+			limit = {
+				NOT = { has_artifact = ateoe_epi_manual }
+				any_demesne_province = { OR = { has_province_modifier = ateoe_ruins_archive has_province_modifier = ateoe_ruins_site } }
+			}
+			random = { chance = 20 add_artifact = ateoe_epi_manual }
+		}
+	}
+
+	option = { # Charter a Royal Apothecary Monopoly in the Capital (Gold now, unrest & price gouging)
+		name = ateoe_epi_300_d
+		wealth = 120
+		capital_scope = { add_province_modifier = { name = ateoe_epi_apothecary_monopoly years = 3 } }
+		if = { limit = { NOT = { trait = greedy } } random = { chance = 25 add_trait = greedy } }
+	}
+}
+
+# 305: Administer Scarce Medical Cache to Target Patient (with Assay, Cold-Vault Boost, Rinchen Pill & Toxicity!)
+character_event = {
+	id = ateoe_epi.305
+	desc = ateoe_epi_305_desc
+	picture = GFX_evt_ateoe_epi_apothecary
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Administer Sealed Electrolytes & Iodine Chest (Safe, reliable relief vs cholera/flux/melioidosis)
+		name = ateoe_epi_305_a
+		trigger = { has_artifact = ateoe_epi_ors_salts }
+		destroy_artifact = ateoe_epi_ors_salts
+		event_target:ateoe_med_patient = {
+			remove_trait = dysentery
+			remove_trait = has_typhoid_fever
+			remove_trait = ateoe_has_melioidosis
+			if = {
+				limit = { trait = ateoe_has_ganges_cholera }
+				remove_trait = ateoe_has_ganges_cholera
+				set_character_flag = immune_ganges_cholera
+				add_character_modifier = { name = ateoe_epi_immune_regional years = 12 }
+			}
+			add_character_modifier = { name = successful_treatment_2 years = 2 }
+			if = { limit = { NOT = { character = ROOT } } opinion = { modifier = opinion_saved_my_kin who = ROOT } }
+		}
+	}
+
+	option = { # Administer Fresh Atlantic Apothecary Ampoules (Unified full cure + immunity; chilled vault guarantees full potency!)
+		name = ateoe_epi_305_b
+		trigger = { has_artifact = ateoe_epi_casa_serum }
+		destroy_artifact = ateoe_epi_casa_serum
+		random_list = {
+			85 = {
+				modifier = {
+					factor = 1.5
+					any_demesne_province = { hospital_has_building = ateoe_hosp_cold_vault_1 }
+				}
+				event_target:ateoe_med_patient = {
+					ateoe_epi_cure_all_diseases_with_immunity_effect = yes
+					add_character_modifier = { name = successful_treatment_3 years = 2 }
+					if = { limit = { NOT = { character = ROOT } } opinion = { modifier = opinion_saved_my_kin who = ROOT } }
+				}
+			}
+			15 = {
+				modifier = {
+					factor = 0
+					any_demesne_province = { hospital_has_building = ateoe_hosp_cold_vault_1 }
+				}
+				event_target:ateoe_med_patient = {
+					add_character_modifier = { name = successful_treatment_2 years = 2 }
+					if = { limit = { NOT = { character = ROOT } } opinion = { modifier = opinion_saved_my_kin who = ROOT } }
+				}
+			}
+		}
+	}
+
+	option = { # Administer Consecrated Rinchen Precious Pill (Sowa Rigpa remedy against fevers & poisons!)
+		name = ateoe_epi_305_rinchen
+		trigger = { has_artifact = ateoe_epi_rinchen_pill }
+		destroy_artifact = ateoe_epi_rinchen_pill
+		event_target:ateoe_med_patient = {
+			ateoe_epi_cure_all_diseases_with_immunity_effect = yes
+			remove_character_modifier = ateoe_epi_toxic_vial_sick
+			add_character_modifier = { name = ateoe_epi_rinchen_pills years = 3 }
+			if = { limit = { NOT = { character = ROOT } } opinion = { modifier = opinion_saved_my_kin who = ROOT } }
+		}
+	}
+
+	option = { # Assay Unmarked Pre-Event Capsules First (Safe check for degraded tetracycline!)
+		name = ateoe_epi_305_c
+		trigger = {
+			has_artifact = ateoe_epi_yellow_vials
+			ateoe_epi_can_assay_vials_trigger = yes
+		}
+		destroy_artifact = ateoe_epi_yellow_vials
+		random_list = {
+			55 = { # Potent preserved batch!
+				event_target:ateoe_med_patient = {
+					ateoe_epi_cure_all_diseases_with_immunity_effect = yes
+					add_character_modifier = { name = successful_treatment_2 years = 2 }
+					if = { limit = { NOT = { character = ROOT } } opinion = { modifier = opinion_saved_my_kin who = ROOT } }
+				}
+			}
+			45 = { # Detected vinegar-smelling aspirin / yellowed toxic tetracycline and discarded safely!
+				prestige = 30
+				change_learning = 1
+			}
+		}
+	}
+
+	option = { # Administer Unmarked Capsules Blind (35% miracle / 40% dud / 25% Fanconi kidney toxicity!)
+		name = ateoe_epi_305_d
+		trigger = { has_artifact = ateoe_epi_yellow_vials }
+		destroy_artifact = ateoe_epi_yellow_vials
+		random_list = {
+			35 = { # Miracle preserved dose!
+				event_target:ateoe_med_patient = {
+					ateoe_epi_cure_all_diseases_with_immunity_effect = yes
+					add_character_modifier = { name = successful_treatment_2 years = 2 }
+				}
+			}
+			40 = { # Oxidized/hydrolyzed dud (smells of vinegar, brown sludge)
+				prestige = -15
+			}
+			25 = { # Degraded Tetracycline Renal Toxicity (Fanconi syndrome)!
+				event_target:ateoe_med_patient = {
+					add_character_modifier = { name = ateoe_epi_toxic_vial_sick years = 2 }
+					if = {
+						limit = { NOT = { character = ROOT } }
+						opinion = { modifier = opinion_poisoned_kin who = ROOT }
+						father = { opinion = { modifier = opinion_poisoned_kin who = ROOT } }
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = ateoe_epi_305_fallback
+		trigger = {
+			NOT = { has_artifact = ateoe_epi_ors_salts }
+			NOT = { has_artifact = ateoe_epi_casa_serum }
+			NOT = { has_artifact = ateoe_epi_rinchen_pill }
+			NOT = { has_artifact = ateoe_epi_yellow_vials }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 315: Court Allocation Crisis (Competing Petitions for Scarce Medicine During Capital Outbreak)
+character_event = {
+	id = ateoe_epi.315
+	desc = ateoe_epi_315_desc
+	picture = GFX_evt_ateoe_epi_apothecary
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		ateoe_epi_has_consumable_med_trigger = yes
+		any_demesne_province = { has_disease = yes }
+		any_vassal = { is_adult = yes prisoner = no higher_tier_than = BARON }
+		NOT = { has_character_modifier = ateoe_epi_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_epi_cd years = 3 hidden = yes }
+		random_vassal = {
+			limit = { is_adult = yes prisoner = no higher_tier_than = BARON }
+			preferred_limit = { is_powerful_vassal = yes }
+			save_event_target_as = ateoe_alloc_vassal
+		}
+	}
+
+	option = { # Reserve the Stockpile Strictly for Your Own Household & Heir
+		name = ateoe_epi_315_a
+		event_target:ateoe_alloc_vassal = { opinion = { modifier = opinion_denied_medicine who = ROOT } }
+		add_character_modifier = { name = successful_treatment_1 years = 1 }
+	}
+
+	option = { # Grant a Vial to the Powerful Vassal's Stricken Household (Favor + +35 Loyalty!)
+		name = ateoe_epi_315_b
+		if = { limit = { has_artifact = ateoe_epi_ors_salts } destroy_artifact = ateoe_epi_ors_salts }
+		else_if = { limit = { has_artifact = ateoe_epi_casa_serum } destroy_artifact = ateoe_epi_casa_serum }
+		else_if = { limit = { has_artifact = ateoe_epi_rinchen_pill } destroy_artifact = ateoe_epi_rinchen_pill }
+		else = { destroy_artifact = ateoe_epi_yellow_vials }
+		event_target:ateoe_alloc_vassal = {
+			opinion = { modifier = opinion_saved_my_kin who = ROOT }
+			add_favor = ROOT
+		}
+	}
+
+	option = { # Donate the Stockpile to the Capital Hospital Wards
+		name = ateoe_epi_315_c
+		if = { limit = { has_artifact = ateoe_epi_ors_salts } destroy_artifact = ateoe_epi_ors_salts }
+		else_if = { limit = { has_artifact = ateoe_epi_casa_serum } destroy_artifact = ateoe_epi_casa_serum }
+		else_if = { limit = { has_artifact = ateoe_epi_rinchen_pill } destroy_artifact = ateoe_epi_rinchen_pill }
+		else = { destroy_artifact = ateoe_epi_yellow_vials }
+		piety = 120
+		prestige = 75
+		capital_scope = {
+			if = { limit = { has_disease = yes } reduce_disease = 0.35 }
+			add_province_modifier = { name = ateoe_epi_vector_countered years = 2 }
+		}
+		ateoe_epi_add_reformer_point_effect = yes
+	}
+
+	option = { # Auction the Vials Privately to Merchant Syndicates for Gold
+		name = ateoe_epi_315_d
+		if = { limit = { has_artifact = ateoe_epi_ors_salts } destroy_artifact = ateoe_epi_ors_salts }
+		else_if = { limit = { has_artifact = ateoe_epi_casa_serum } destroy_artifact = ateoe_epi_casa_serum }
+		else_if = { limit = { has_artifact = ateoe_epi_rinchen_pill } destroy_artifact = ateoe_epi_rinchen_pill }
+		else = { destroy_artifact = ateoe_epi_yellow_vials }
+		wealth = 180
+		piety = -60
+		event_target:ateoe_alloc_vassal = { opinion = { modifier = opinion_denied_medicine who = ROOT } }
+	}
+}
+
+# 355: The Patent-Medicine Scam ("Cinnabar-Mercury Immortal Pills" / Fake Resealed Vials)
+character_event = {
+	id = ateoe_epi.355
+	desc = ateoe_epi_355_desc
+	picture = GFX_evt_ateoe_epi_peddler
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		any_demesne_province = { has_disease = yes }
+		NOT = { has_character_modifier = ateoe_epi_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_epi_cd years = 3 hidden = yes }
+	}
+
+	option = { # Expose the Quacks, Confiscate Their Silver, and Calm the Markets
+		name = ateoe_epi_355_a
+		wealth = 45
+		prestige = 60
+		piety = 40
+		if = {
+			limit = { OR = { trait = physician ateoe_epi_has_pharmacopoeia_trigger = yes learning = 14 } }
+			prestige = 40
+			ateoe_epi_add_reformer_point_effect = yes
+		}
+	}
+
+	option = { # Secretly Take a 40% Royal Cut of the Miracle-Elixir Syndicate!
+		name = ateoe_epi_355_b
+		wealth = 140
+		add_character_modifier = { name = ateoe_epi_patent_racket years = 4 }
+		if = { limit = { society_member_of = ateoe_night_bazaar } wealth = 80 }
+		random = {
+			chance = 35
+			character_event = { id = ateoe_epi.358 days = 120 random = 90 }
+		}
+	}
+}
+
+character_event = { # 358: Royal-Seal Elixir Scandal Exposed!
+	id = ateoe_epi.358
+	desc = ateoe_epi_358_desc
+	picture = GFX_evt_ateoe_epi_peddler
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = { is_alive = yes has_character_modifier = ateoe_epi_patent_racket }
+
+	option = {
+		name = ateoe_epi_358_a
+		remove_character_modifier = ateoe_epi_patent_racket
+		prestige = -150
+		if = { limit = { NOT = { trait = deceitful } } add_trait = deceitful }
+		any_vassal = {
+			limit = { higher_tier_than = BARON }
+			opinion = { modifier = opinion_patent_scandal who = ROOT }
+		}
+	}
+}
+
+# 365: Bread & Remedy Compliance Crisis (Huimin Yaoju reduces odds; sanitary_law_1 halves relief cost!)
+character_event = {
+	id = ateoe_epi.365
+	desc = ateoe_epi_365_desc
+	picture = GFX_evt_ateoe_epi_plague_house
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		any_demesne_province = {
+			has_disease = yes
+			NOT = { has_province_modifier = ateoe_epi_price_controls }
+		}
+		NOT = { has_character_modifier = ateoe_epi_cd }
+	}
+
+	weight_multiplier = {
+		days = 1
+		modifier = {
+			factor = 0.60
+			any_demesne_province = {
+				has_disease = yes
+				hospital_has_building = ateoe_hosp_tcm_huimin_1
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_epi_cd years = 3 hidden = yes }
+		random_demesne_province = {
+			limit = { has_disease = yes NOT = { has_province_modifier = ateoe_epi_price_controls } }
+			save_event_target_as = ateoe_comp_prov
+		}
+	}
+
+	option = { # Enact Grain Price Ceilings & State Granary Relief (Half cost under sanitary_law_1!)
+		name = ateoe_epi_365_a
+		if = {
+			limit = { primary_title = { has_law = sanitary_law_1 } }
+			scaled_wealth = { value = -0.10 min = -50 max = -15 }
+		}
+		else = {
+			scaled_wealth = { value = -0.20 min = -100 max = -30 }
+		}
+		event_target:ateoe_comp_prov = { add_province_modifier = { name = ateoe_epi_price_controls years = 3 } }
+		piety = 35
+	}
+
+	option = { # Let Grain Merchants Set Prices Freely (Risk of Quarantine-Breaking Riots!)
+		name = ateoe_epi_365_b
+		wealth = 50
+		event_target:ateoe_comp_prov = {
+			add_province_modifier = { name = ateoe_epi_hoarding_unrest years = 3 }
+			remove_province_modifier = ateoe_epi_cordon
+		}
+	}
+}
+
+# 375: Post-Plague Land Speculation ("Blood in the Streets")
+character_event = {
+	id = ateoe_epi.375
+	desc = ateoe_epi_375_desc
+	picture = GFX_evt_ateoe_epi_revival
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		any_demesne_province = {
+			has_disease = no
+			OR = { has_province_modifier = depopulated_2 has_province_modifier = depopulated_3 }
+			NOT = { has_province_modifier = ateoe_epi_consolidated_estates }
+		}
+		NOT = { has_character_modifier = ateoe_epi_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_epi_cd years = 4 hidden = yes }
+		random_demesne_province = {
+			limit = { has_disease = no OR = { has_province_modifier = depopulated_2 has_province_modifier = depopulated_3 } }
+			save_event_target_as = ateoe_spec_prov
+		}
+	}
+
+	option = { # Buy Up Derelict Estates During the Bust (-20% Build Cost & +10% Tax for 15y!)
+		name = ateoe_epi_375_a
+		trigger = { wealth = 120 }
+		wealth = -120
+		event_target:ateoe_spec_prov = { add_province_modifier = { name = ateoe_epi_consolidated_estates years = 15 } }
+	}
+
+	option = { # Levy Emergency Death-Duties on Surviving Heirs (Immediate Gold Harvest)
+		name = ateoe_epi_375_b
+		wealth = 140
+		event_target:ateoe_spec_prov = { add_province_modifier = { name = ateoe_epi_hoarding_unrest years = 2 } }
+	}
+
+	option = { # Grant Surviving Families a Clean Tax Holiday (Steps Down Depopulation!)
+		name = ateoe_epi_375_c
+		piety = 50
+		event_target:ateoe_spec_prov = {
+			ateoe_epi_step_down_depopulation_effect = yes
+			add_province_modifier = { name = ateoe_epi_pioneer_holiday years = 4 }
+		}
+	}
+}

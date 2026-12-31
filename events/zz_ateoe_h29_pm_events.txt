@@ -1,0 +1,2279 @@
+namespace = ateoe_h29_pm
+
+# =============================================================================
+# H29 SHARD 'pm' - POLYNESIA, MICRONESIA & INSULAR MELANESIA
+# PART I: RELIGIOUS EVENTS (1 - 38)
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# 1. LOTU PACIFIC - Parish Relief Schooner (3-Step TP3->TP4->TP5: Events 1-3)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.1
+	title = EVTTITLE_ATEOE_H29_PM_1
+	desc = EVTDESC_ATEOE_H29_PM_1
+	picture = GFX_evt_awu_11_maritime_southern_ships
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_1
+		set_character_flag = h29_pm_lotu_taro
+		piety = 30
+		character_event = { id = ateoe_h29_pm.2 days = 40 random = 12 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_1
+		set_character_flag = h29_pm_lotu_timber
+		wealth = -20
+		prestige = 25
+		character_event = { id = ateoe_h29_pm.2 days = 40 random = 12 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_PM_1
+		set_character_flag = h29_pm_lotu_peace
+		piety = 20
+		prestige = 20
+		character_event = { id = ateoe_h29_pm.2 days = 40 random = 12 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.2
+	title = EVTTITLE_ATEOE_H29_PM_2
+	desc = EVTDESC_ATEOE_H29_PM_2
+	picture = GFX_evt_ateoe_stock_canoe_sulu_storm
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_2
+		set_character_flag = h29_pm_lotu_run_pass
+		prestige = 25
+		character_event = { id = ateoe_h29_pm.3 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_2
+		set_character_flag = h29_pm_lotu_sandbar
+		piety = 25
+		character_event = { id = ateoe_h29_pm.3 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_PM_2
+		wealth = -30
+		prestige = -20
+		piety = 15
+		clr_character_flag = h29_pm_lotu_taro
+		clr_character_flag = h29_pm_lotu_timber
+		clr_character_flag = h29_pm_lotu_peace
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.3
+	title = EVTTITLE_ATEOE_H29_PM_3
+	desc = EVTDESC_ATEOE_H29_PM_3
+	picture = GFX_evt_ateoe_stock_canoe_reef_light
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_3
+		trigger = { has_character_flag = h29_pm_lotu_run_pass }
+		random_list = {
+			65 = {
+				add_character_modifier = { name = ateoe_h29_pm_dm_lotu_schooner_captains years = 8 }
+				spawn_fleet = {
+					province = closest
+					owner = ROOT
+					earmark = ateoe_h29_pm_lotu_schooners
+					cannot_inherit = yes
+					troops = {
+						galleys = { 8 8 }
+					}
+				}
+				prestige = 60
+			}
+			35 = {
+				wealth = -35
+				prestige = -25
+				add_character_modifier = { name = ateoe_h29_pm_dm_lotu_schooner_captains years = 5 }
+			}
+		}
+		clr_character_flag = h29_pm_lotu_taro
+		clr_character_flag = h29_pm_lotu_timber
+		clr_character_flag = h29_pm_lotu_peace
+		clr_character_flag = h29_pm_lotu_run_pass
+		clr_character_flag = h29_pm_lotu_sandbar
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_3
+		trigger = { has_character_flag = h29_pm_lotu_sandbar }
+		add_character_modifier = { name = ateoe_h29_pm_dm_lotu_sandbar_hymn years = 8 }
+		piety = 70
+		create_character = {
+			name = "Alapati"
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 38
+			religion = lotu_pacific
+			culture = samoan
+			attributes = { diplomacy = 14 learning = 13 stewardship = 8 martial = 4 intrigue = 5 }
+			trait = charismatic_negotiator
+			trait = patient
+			trait = charitable
+		}
+		clr_character_flag = h29_pm_lotu_taro
+		clr_character_flag = h29_pm_lotu_timber
+		clr_character_flag = h29_pm_lotu_peace
+		clr_character_flag = h29_pm_lotu_run_pass
+		clr_character_flag = h29_pm_lotu_sandbar
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_PM_3
+		add_character_modifier = { name = ateoe_h29_pm_dm_lotu_schooner_captains years = 6 }
+		piety = 40
+		wealth = 20
+		clr_character_flag = h29_pm_lotu_taro
+		clr_character_flag = h29_pm_lotu_timber
+		clr_character_flag = h29_pm_lotu_peace
+		clr_character_flag = h29_pm_lotu_run_pass
+		clr_character_flag = h29_pm_lotu_sandbar
+	}
+}
+
+# LOTU PACIFIC - Lali Drum & Coral Chapel (Settlement Decision)
+character_event = {
+	id = ateoe_h29_pm.4
+	title = EVTTITLE_ATEOE_H29_PM_4
+	desc = EVTDESC_ATEOE_H29_PM_4
+	picture = GFX_evt_stone_church
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_4
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_lotu_strict_sapate years = 12 }
+		}
+		piety = 65
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_pm_art_lali_drum } }
+			add_artifact = ateoe_h29_pm_art_lali_drum
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_4
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_lotu_sunday_wharf years = 12 }
+		}
+		wealth = 45
+		piety = -35
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 2. MARIST CATHOLIC - Stella Maris Pilgrimage to Poi (2-Step: Events 5-6)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.5
+	title = EVTTITLE_ATEOE_H29_PM_5
+	desc = EVTDESC_ATEOE_H29_PM_5
+	picture = GFX_evt_ship_voyage_hf
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_5
+		set_character_flag = h29_pm_marist_barefoot
+		piety = 35
+		character_event = { id = ateoe_h29_pm.6 days = 45 random = 14 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_5
+		wealth = -25
+		prestige = 35
+		character_event = { id = ateoe_h29_pm.6 days = 45 random = 14 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.6
+	title = EVTTITLE_ATEOE_H29_PM_6
+	desc = EVTDESC_ATEOE_H29_PM_6
+	picture = GFX_evt_awu_21_monsoon_ocean_storm
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_6
+		add_character_modifier = { name = ateoe_h29_pm_dm_marist_stella_maris years = 8 }
+		piety = 55
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_pm_art_stella_maris_bell } }
+			add_artifact = ateoe_h29_pm_art_stella_maris_bell
+		}
+		if = {
+			limit = { has_character_flag = h29_pm_marist_barefoot NOT = { trait = patient } }
+			random = { chance = 45 add_trait = patient }
+		}
+		clr_character_flag = h29_pm_marist_barefoot
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_6
+		add_character_modifier = { name = ateoe_h29_pm_dm_marist_stella_maris years = 6 }
+		prestige = 50
+		piety = 25
+		if = {
+			limit = { NOT = { trait = zealous } NOT = { trait = cynical } }
+			random = { chance = 40 add_trait = zealous }
+		}
+		clr_character_flag = h29_pm_marist_barefoot
+	}
+}
+
+# MARIST CATHOLIC - Hillside Seminary (Settlement Decision)
+character_event = {
+	id = ateoe_h29_pm.7
+	title = EVTTITLE_ATEOE_H29_PM_7
+	desc = EVTDESC_ATEOE_H29_PM_7
+	picture = GFX_evt_church_council
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_7
+		wealth = -20
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_marist_seminary years = 12 }
+		}
+		create_character = {
+			name = "Fatiaki"
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 36
+			religion = marist_catholic
+			culture = rotuman
+			attributes = { learning = 15 diplomacy = 11 stewardship = 7 martial = 4 intrigue = 5 }
+			trait = scholarly_theologian
+			trait = diligent
+			trait = humble
+		}
+		piety = 45
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_7
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_marist_seminary years = 8 }
+		}
+		prestige = 40
+		piety = -15
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 3. CHURCH OF MELANESIA - Tasiu Barefoot Peacemakers (2-Step Targetted: 8-9)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.8
+	title = EVTTITLE_ATEOE_H29_PM_8
+	desc = EVTDESC_ATEOE_H29_PM_8
+	picture = GFX_evt_ateoe_c4_aglipayan
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_8
+		wealth = -35
+		piety = 45
+		if = {
+			limit = { event_target:h29_pm_target = { is_alive = yes } }
+			event_target:h29_pm_target = {
+				opinion = { modifier = ateoe_h29_pm_op_tasiu_reconciled who = ROOT years = 10 }
+				if = {
+					limit = { is_rival = ROOT }
+					remove_rival = ROOT
+				}
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_8
+		random_list = {
+			55 = {
+				piety = 55
+				if = {
+					limit = { event_target:h29_pm_target = { is_alive = yes } }
+					event_target:h29_pm_target = {
+						opinion = { modifier = ateoe_h29_pm_op_tasiu_reconciled who = ROOT years = 10 }
+					}
+				}
+				create_character = {
+					name = "Inoke"
+					random_traits = no
+					dynasty = none
+					female = no
+					age = 27
+					religion = church_of_melanesia
+					culture = fijian
+					attributes = { diplomacy = 14 learning = 11 stewardship = 6 martial = 5 intrigue = 6 }
+					trait = charismatic_negotiator
+					trait = brave
+					trait = kind
+				}
+			}
+			45 = {
+				prestige = -25
+				character_event = { id = ateoe_h29_pm.9 days = 30 random = 10 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.9
+	title = EVTTITLE_ATEOE_H29_PM_9
+	desc = EVTDESC_ATEOE_H29_PM_9
+	picture = GFX_evt_council_quarrelling
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_9
+		piety = 40
+		if = {
+			limit = { event_target:h29_pm_target = { is_alive = yes } }
+			event_target:h29_pm_target = {
+				opinion = { modifier = ateoe_h29_pm_op_tasiu_shamed who = ROOT years = 6 }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_9
+		prestige = 35
+		piety = -15
+		wealth = 20
+	}
+}
+
+# CHURCH OF MELANESIA - Martyrs' Vigil of Nukapu (Patteson & Anti-Blackbirding)
+character_event = {
+	id = ateoe_h29_pm.10
+	title = EVTTITLE_ATEOE_H29_PM_10
+	desc = EVTDESC_ATEOE_H29_PM_10
+	picture = GFX_evt_ateoe_casa_quay
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_10
+		wealth = -40
+		piety = 80
+		add_character_modifier = { name = ateoe_h29_pm_dm_com_free_harbor_vow years = 8 }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_com_free_harbor years = 10 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_pm_art_isabel_pectoral } }
+			add_artifact = ateoe_h29_pm_art_isabel_pectoral
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_10
+		wealth = -20
+		piety = 45
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					earmark = ateoe_h29_pm_freed_sailors
+					reinforces = no
+					cannot_inherit = yes
+					troops = {
+						light_infantry = { 180 180 }
+						archers = { 120 120 }
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_PM_10
+		wealth = 50
+		prestige = 20
+		piety = -55
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 4. CHRISTIAN FELLOWSHIP - Taturu Copra & Timber Pool (2-Step: 11-12)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.11
+	title = EVTTITLE_ATEOE_H29_PM_11
+	desc = EVTDESC_ATEOE_H29_PM_11
+	picture = GFX_evt_ateoe_stock_canoe_waiting_boats
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_11
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_cfc_paradise_commune years = 10 }
+		}
+		piety = 35
+		character_event = { id = ateoe_h29_pm.12 days = 40 random = 14 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_11
+		if = {
+			limit = { any_demesne_province = { port = yes } }
+			spawn_fleet = {
+				province = closest
+				owner = ROOT
+				earmark = ateoe_h29_pm_cfc_dugouts
+				cannot_inherit = yes
+				troops = {
+					galleys = { 9 9 }
+				}
+			}
+		}
+		prestige = 30
+		character_event = { id = ateoe_h29_pm.12 days = 40 random = 14 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.12
+	title = EVTTITLE_ATEOE_H29_PM_12
+	desc = EVTDESC_ATEOE_H29_PM_12
+	picture = GFX_evt_elder_council
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_12
+		wealth = -25
+		piety = 50
+		add_character_modifier = { name = ateoe_h29_pm_dm_cfc_open_tally years = 8 }
+		if = {
+			limit = { NOT = { trait = just } NOT = { trait = arbitrary } }
+			random = { chance = 35 add_trait = just }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_12
+		wealth = 40
+		piety = -25
+		any_vassal = {
+			limit = { religion = christian_fellowship }
+			opinion = { modifier = ateoe_h29_pm_op_cfc_tally_dispute who = ROOT years = 8 }
+		}
+	}
+}
+
+# CHRISTIAN FELLOWSHIP - Holy Mama Blessing (Targetted Decision)
+character_event = {
+	id = ateoe_h29_pm.13
+	title = EVTTITLE_ATEOE_H29_PM_13
+	desc = EVTDESC_ATEOE_H29_PM_13
+	picture = GFX_evt_ateoe_c4_restorationist
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_13
+		piety = 45
+		if = {
+			limit = { event_target:h29_pm_target = { is_alive = yes } }
+			event_target:h29_pm_target = {
+				opinion = { modifier = ateoe_h29_pm_op_cfc_blessed_kin who = ROOT years = 10 }
+				if = {
+					limit = { trait = stressed }
+					random = { chance = 65 remove_trait = stressed }
+				}
+				if = {
+					limit = { trait = depressed }
+					random = { chance = 55 remove_trait = depressed }
+				}
+				if = {
+					limit = { trait = ill }
+					random = { chance = 50 remove_trait = ill }
+				}
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_13
+		prestige = 55
+		piety = 15
+		if = {
+			limit = { event_target:h29_pm_target = { is_alive = yes } }
+			event_target:h29_pm_target = {
+				opinion = { modifier = ateoe_h29_pm_op_cfc_tally_dispute who = ROOT years = 6 }
+			}
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 5. KASTOM MELANESIA (+ REFORMED) - Tafuliae Blood-Debt (Targetted: 14)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.14
+	title = EVTTITLE_ATEOE_H29_PM_14
+	desc = EVTDESC_ATEOE_H29_PM_14
+	picture = GFX_evt_awu_14_maritime_shellfish_tide
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_14
+		wealth = -25
+		piety = 40
+		prestige = 30
+		if = {
+			limit = { event_target:h29_pm_target = { is_alive = yes } }
+			event_target:h29_pm_target = {
+				opinion = { modifier = ateoe_h29_pm_op_kastom_blood_settled who = ROOT years = 12 }
+				if = {
+					limit = { is_rival = ROOT }
+					remove_rival = ROOT
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_pm_art_tafuliae_belt } }
+			random = { chance = 50 add_artifact = ateoe_h29_pm_art_tafuliae_belt }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_14
+		random_list = {
+			55 = {
+				prestige = 60
+				if = {
+					limit = { event_target:h29_pm_target = { is_alive = yes } }
+					event_target:h29_pm_target = {
+						opinion = { modifier = ateoe_h29_pm_op_kastom_blood_settled who = ROOT years = 8 }
+					}
+				}
+			}
+			45 = {
+				prestige = -30
+				if = {
+					limit = { event_target:h29_pm_target = { is_alive = yes } }
+					event_target:h29_pm_target = {
+						opinion = { modifier = ateoe_h29_pm_op_kastom_shell_slight who = ROOT years = 8 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# KASTOM MELANESIA (+ REFORMED) - Nimangki Boar & Malagan Feast (3-Step: 15-17)
+character_event = {
+	id = ateoe_h29_pm.15
+	title = EVTTITLE_ATEOE_H29_PM_15
+	desc = EVTDESC_ATEOE_H29_PM_15
+	picture = GFX_evt_ateoe_c4_lulik
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_15
+		set_character_flag = h29_pm_kastom_own_boar
+		wealth = -20
+		prestige = 35
+		character_event = { id = ateoe_h29_pm.16 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_15
+		set_character_flag = h29_pm_kastom_uncle_loan
+		piety = 25
+		character_event = { id = ateoe_h29_pm.16 days = 35 random = 10 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.16
+	title = EVTTITLE_ATEOE_H29_PM_16
+	desc = EVTDESC_ATEOE_H29_PM_16
+	picture = GFX_evt_mysterious_forest
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_16
+		set_character_flag = h29_pm_kastom_hunt_mud
+		character_event = { id = ateoe_h29_pm.17 days = 30 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_16
+		set_character_flag = h29_pm_kastom_qana_mats
+		wealth = -30
+		character_event = { id = ateoe_h29_pm.17 days = 30 random = 10 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.17
+	title = EVTTITLE_ATEOE_H29_PM_17
+	desc = EVTDESC_ATEOE_H29_PM_17
+	picture = GFX_evt_feast
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_17
+		trigger = { has_character_flag = h29_pm_kastom_hunt_mud }
+		add_character_modifier = { name = ateoe_h29_pm_dm_kastom_high_grade years = 8 }
+		prestige = 95
+		random = { chance = 25 add_trait = wounded }
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					earmark = ateoe_h29_pm_kastom_warriors
+					reinforces = no
+					cannot_inherit = yes
+					troops = {
+						light_infantry = { 220 220 }
+						heavy_infantry = { 100 100 }
+					}
+				}
+			}
+		}
+		clr_character_flag = h29_pm_kastom_own_boar
+		clr_character_flag = h29_pm_kastom_uncle_loan
+		clr_character_flag = h29_pm_kastom_hunt_mud
+		clr_character_flag = h29_pm_kastom_qana_mats
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_17
+		add_character_modifier = { name = ateoe_h29_pm_dm_kastom_peace_of_clearing years = 8 }
+		piety = 65
+		prestige = 45
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_pm_art_tafuliae_belt } }
+			add_artifact = ateoe_h29_pm_art_tafuliae_belt
+		}
+		clr_character_flag = h29_pm_kastom_own_boar
+		clr_character_flag = h29_pm_kastom_uncle_loan
+		clr_character_flag = h29_pm_kastom_hunt_mud
+		clr_character_flag = h29_pm_kastom_qana_mats
+	}
+}
+
+# KASTOM MELANESIA (+ REFORMED) - Vertical Tamtam Drums at Nakamal (Settlement: 18)
+character_event = {
+	id = ateoe_h29_pm.18
+	title = EVTTITLE_ATEOE_H29_PM_18
+	desc = EVTDESC_ATEOE_H29_PM_18
+	picture = GFX_evt_tribal_shrine
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_18
+		wealth = -20
+		piety = 45
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_kastom_nakamal_network years = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_18
+		prestige = 45
+		piety = -20
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_kastom_nakamal_network years = 8 }
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 6. KAPU AKUA (+ REFORMED) - Makahiki Truce of Lono (2-Step: 19-20)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.19
+	title = EVTTITLE_ATEOE_H29_PM_19
+	desc = EVTDESC_ATEOE_H29_PM_19
+	picture = GFX_evt_ateoe_stock_canoe_coronation_beach
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_19
+		set_character_flag = h29_pm_kapu_strict_lono
+		add_character_modifier = { name = ateoe_h29_pm_dm_kapu_makahiki_peace years = 6 }
+		piety = 50
+		character_event = { id = ateoe_h29_pm.20 days = 45 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_19
+		add_character_modifier = { name = ateoe_h29_pm_dm_kapu_border_tolls years = 6 }
+		wealth = 45
+		piety = -30
+		character_event = { id = ateoe_h29_pm.20 days = 45 random = 15 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.20
+	title = EVTTITLE_ATEOE_H29_PM_20
+	desc = EVTDESC_ATEOE_H29_PM_20
+	picture = GFX_evt_awu_23_monsoon_volcanic_twilight
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_20
+		wealth = -25
+		piety = 65
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_pm_art_ohia_kapu_staff } }
+			add_artifact = ateoe_h29_pm_art_ohia_kapu_staff
+		}
+		clr_character_flag = h29_pm_kapu_strict_lono
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_20
+		prestige = 75
+		wealth = 30
+		piety = -20
+		clr_character_flag = h29_pm_kapu_strict_lono
+	}
+}
+
+# KAPU AKUA (+ REFORMED) - Basalt Heiau, Pu'uhonua & Ahupuaa (Title Decision: 21)
+character_event = {
+	id = ateoe_h29_pm.21
+	title = EVTTITLE_ATEOE_H29_PM_21
+	desc = EVTDESC_ATEOE_H29_PM_21
+	picture = GFX_evt_awu_52_oceania_australis_coast
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_21
+		piety = 75
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_kapu_puuhonua_heiau years = 12 }
+		}
+		create_character = {
+			name = "Kanoa"
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 29
+			religion = ROOT
+			culture = ROOT
+			attributes = { martial = 14 stewardship = 9 diplomacy = 7 intrigue = 6 learning = 7 }
+			trait = skilled_tactician
+			trait = brave
+			trait = strong
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_21
+		wealth = 65
+		prestige = 30
+		piety = -65
+		add_character_modifier = { name = ateoe_h29_pm_dm_kapu_stained_mana years = 5 }
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_kapu_puuhonua_heiau years = 6 }
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 7. RI-METO (+ REFORMED) - Swell-Reading Voyage in Doldrums (3-Step: 22-24)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.22
+	title = EVTTITLE_ATEOE_H29_PM_22
+	desc = EVTDESC_ATEOE_H29_PM_22
+	picture = GFX_evt_awu_53_oceania_outrigger_voyage
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_22
+		set_character_flag = h29_pm_rimeto_outer_reef
+		prestige = 25
+		character_event = { id = ateoe_h29_pm.23 days = 30 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_22
+		piety = 20
+		character_event = { id = ateoe_h29_pm.23 days = 30 random = 10 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.23
+	title = EVTTITLE_ATEOE_H29_PM_23
+	desc = EVTDESC_ATEOE_H29_PM_23
+	picture = GFX_evt_ateoe_stock_canoe_misty_bay
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_23
+		set_character_flag = h29_pm_rimeto_lie_hull
+		character_event = { id = ateoe_h29_pm.24 days = 30 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_23
+		set_character_flag = h29_pm_rimeto_terns
+		character_event = { id = ateoe_h29_pm.24 days = 30 random = 10 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.24
+	title = EVTTITLE_ATEOE_H29_PM_24
+	desc = EVTDESC_ATEOE_H29_PM_24
+	picture = GFX_evt_ateoe_stock_canoe_moonrise
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_24
+		trigger = { has_character_flag = h29_pm_rimeto_lie_hull }
+		random_list = {
+			65 = {
+				add_character_modifier = { name = ateoe_h29_pm_dm_rimeto_master_wayfinder years = 10 }
+				prestige = 80
+				piety = 45
+				if = {
+					limit = { NOT = { has_artifact = ateoe_h29_pm_art_rebbelib_chart } }
+					add_artifact = ateoe_h29_pm_art_rebbelib_chart
+				}
+			}
+			35 = {
+				wealth = -30
+				add_trait = ill
+				prestige = -20
+				piety = 25
+			}
+		}
+		clr_character_flag = h29_pm_rimeto_outer_reef
+		clr_character_flag = h29_pm_rimeto_lie_hull
+		clr_character_flag = h29_pm_rimeto_terns
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_24
+		piety = 50
+		prestige = 30
+		create_character = {
+			name = "Aisaia"
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 41
+			religion = ROOT
+			culture = marshallese
+			attributes = { learning = 14 stewardship = 12 martial = 8 diplomacy = 7 intrigue = 5 }
+			trait = fortune_builder
+			trait = patient
+			trait = diligent
+		}
+		clr_character_flag = h29_pm_rimeto_outer_reef
+		clr_character_flag = h29_pm_rimeto_lie_hull
+		clr_character_flag = h29_pm_rimeto_terns
+	}
+}
+
+# RI-METO (+ REFORMED) - Summon to the Maneaba Pillar-Seat (Targetted: 25)
+character_event = {
+	id = ateoe_h29_pm.25
+	title = EVTTITLE_ATEOE_H29_PM_25
+	desc = EVTDESC_ATEOE_H29_PM_25
+	picture = GFX_evt_awu_59_casa_maritime_council
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_25
+		wealth = 45
+		prestige = 40
+		if = {
+			limit = { event_target:h29_pm_target = { is_alive = yes } }
+			event_target:h29_pm_target = {
+				wealth = -30
+				opinion = { modifier = ateoe_h29_pm_op_rimeto_oath_bound who = ROOT years = 8 }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_25
+		wealth = -20
+		piety = 40
+		if = {
+			limit = { event_target:h29_pm_target = { is_alive = yes } }
+			event_target:h29_pm_target = {
+				opinion = { modifier = ateoe_h29_pm_op_rimeto_maneaba_accord who = ROOT years = 10 }
+			}
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 8. TAPU MANA (+ REFORMED) - Court Breach of Tapu (3-Step: 26-28)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.26
+	title = EVTTITLE_ATEOE_H29_PM_26
+	desc = EVTDESC_ATEOE_H29_PM_26
+	picture = GFX_evt_ateoe_stock_canoe_coronation_beach
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_26
+		set_character_flag = h29_pm_tapu_invited_arioi
+		prestige = 30
+		character_event = { id = ateoe_h29_pm.27 days = 30 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_26
+		piety = 30
+		character_event = { id = ateoe_h29_pm.27 days = 30 random = 10 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.27
+	title = EVTTITLE_ATEOE_H29_PM_27
+	desc = EVTDESC_ATEOE_H29_PM_27
+	picture = GFX_evt_council_quarrelling
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_27
+		set_character_flag = h29_pm_tapu_side_priests
+		character_event = { id = ateoe_h29_pm.28 days = 30 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_27
+		set_character_flag = h29_pm_tapu_side_warriors
+		character_event = { id = ateoe_h29_pm.28 days = 30 random = 10 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_PM_27
+		trigger = { has_character_flag = h29_pm_tapu_invited_arioi }
+		set_character_flag = h29_pm_tapu_side_arioi
+		character_event = { id = ateoe_h29_pm.28 days = 30 random = 10 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.28
+	title = EVTTITLE_ATEOE_H29_PM_28
+	desc = EVTDESC_ATEOE_H29_PM_28
+	picture = GFX_evt_ateoe_stock_canoe_moonrise
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_28
+		trigger = { has_character_flag = h29_pm_tapu_side_priests }
+		add_character_modifier = { name = ateoe_h29_pm_dm_tapu_pure_mana years = 8 }
+		piety = 85
+		any_vassal = {
+			limit = { martial = 12 }
+			opinion = { modifier = ateoe_h29_pm_op_tapu_warriors_scorned who = ROOT years = 6 }
+		}
+		clr_character_flag = h29_pm_tapu_invited_arioi
+		clr_character_flag = h29_pm_tapu_side_priests
+		clr_character_flag = h29_pm_tapu_side_warriors
+		clr_character_flag = h29_pm_tapu_side_arioi
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_28
+		trigger = { has_character_flag = h29_pm_tapu_side_warriors }
+		add_character_modifier = { name = ateoe_h29_pm_dm_tapu_oro_spear years = 8 }
+		prestige = 75
+		piety = -40
+		if = {
+			limit = { any_demesne_province = { port = yes } }
+			spawn_fleet = {
+				province = closest
+				owner = ROOT
+				earmark = ateoe_h29_pm_tapu_raiders
+				cannot_inherit = yes
+				troops = {
+					galleys = { 10 10 }
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_pm_art_uu_club } }
+			add_artifact = ateoe_h29_pm_art_uu_club
+		}
+		any_vassal = {
+			limit = { is_priest = yes }
+			opinion = { modifier = ateoe_h29_pm_op_tapu_priests_scorned who = ROOT years = 8 }
+		}
+		clr_character_flag = h29_pm_tapu_invited_arioi
+		clr_character_flag = h29_pm_tapu_side_priests
+		clr_character_flag = h29_pm_tapu_side_warriors
+		clr_character_flag = h29_pm_tapu_side_arioi
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_PM_28
+		trigger = { has_character_flag = h29_pm_tapu_side_arioi }
+		add_character_modifier = { name = ateoe_h29_pm_dm_tapu_arioi_wit years = 8 }
+		prestige = 55
+		piety = 30
+		clr_character_flag = h29_pm_tapu_invited_arioi
+		clr_character_flag = h29_pm_tapu_side_priests
+		clr_character_flag = h29_pm_tapu_side_warriors
+		clr_character_flag = h29_pm_tapu_side_arioi
+	}
+}
+
+# TAPU MANA (+ REFORMED) - Plant Plaited Palm of Rahui (2-Step Delayed: 29-30)
+character_event = {
+	id = ateoe_h29_pm.29
+	title = EVTTITLE_ATEOE_H29_PM_29
+	desc = EVTDESC_ATEOE_H29_PM_29
+	picture = GFX_evt_ateoe_stock_kim_sea_turtle
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_29
+		piety = 40
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_tapu_rahui_closed years = 1 }
+		}
+		character_event = { id = ateoe_h29_pm.30 days = 135 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_29
+		wealth = -20
+		piety = 55
+		set_character_flag = h29_pm_tapu_rahui_watchers
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_tapu_rahui_closed years = 1 }
+		}
+		character_event = { id = ateoe_h29_pm.30 days = 135 random = 15 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.30
+	title = EVTTITLE_ATEOE_H29_PM_30
+	desc = EVTDESC_ATEOE_H29_PM_30
+	picture = GFX_evt_awu_14_maritime_shellfish_tide
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_30
+		if = {
+			limit = { has_character_flag = h29_pm_tapu_rahui_watchers }
+			event_target:h29_pm_target_prov = {
+				remove_province_modifier = ateoe_h29_pm_pm_tapu_rahui_closed
+				add_province_modifier = { name = ateoe_h29_pm_pm_tapu_rahui_abundant years = 10 }
+			}
+			wealth = 35
+			piety = 35
+		}
+		else = {
+			random_list = {
+				70 = {
+					event_target:h29_pm_target_prov = {
+						remove_province_modifier = ateoe_h29_pm_pm_tapu_rahui_closed
+						add_province_modifier = { name = ateoe_h29_pm_pm_tapu_rahui_abundant years = 10 }
+					}
+					piety = 30
+				}
+				30 = {
+					event_target:h29_pm_target_prov = {
+						remove_province_modifier = ateoe_h29_pm_pm_tapu_rahui_closed
+					}
+					prestige = -20
+					wealth = 15
+				}
+			}
+		}
+		clr_character_flag = h29_pm_tapu_rahui_watchers
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_30
+		event_target:h29_pm_target_prov = {
+			remove_province_modifier = ateoe_h29_pm_pm_tapu_rahui_closed
+			add_province_modifier = { name = ateoe_h29_pm_pm_tapu_rahui_abundant years = 7 }
+		}
+		wealth = 50
+		piety = -15
+		clr_character_flag = h29_pm_tapu_rahui_watchers
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 9. JOHN FRUM - Red Cross at Sulphur Bay & Drifting Crate/Ketch (3-Step: 31-33)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.31
+	title = EVTTITLE_ATEOE_H29_PM_31
+	desc = EVTDESC_ATEOE_H29_PM_31
+	picture = GFX_evt_awu_23_monsoon_volcanic_twilight
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_31
+		set_character_flag = h29_pm_jf_strict_drill
+		prestige = 30
+		character_event = { id = ateoe_h29_pm.32 days = 35 random = 12 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_31
+		piety = 30
+		character_event = { id = ateoe_h29_pm.32 days = 35 random = 12 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.32
+	title = EVTTITLE_ATEOE_H29_PM_32
+	desc = EVTDESC_ATEOE_H29_PM_32
+	picture = GFX_evt_ateoe_c4_sentinel_wreck
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_32
+		set_character_flag = h29_pm_jf_share_nakamal
+		character_event = { id = ateoe_h29_pm.33 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_32
+		set_character_flag = h29_pm_jf_parley_ketch
+		character_event = { id = ateoe_h29_pm.33 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_PM_32
+		set_character_flag = h29_pm_jf_keep_brass
+		character_event = { id = ateoe_h29_pm.33 days = 35 random = 10 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.33
+	title = EVTTITLE_ATEOE_H29_PM_33
+	desc = EVTDESC_ATEOE_H29_PM_33
+	picture = GFX_evt_ateoe_c4_sentinel_beach
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_33
+		trigger = { has_character_flag = h29_pm_jf_share_nakamal }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_johnfrum_ash_plenty years = 12 }
+		}
+		piety = 80
+		prestige = 35
+		clr_character_flag = h29_pm_jf_strict_drill
+		clr_character_flag = h29_pm_jf_share_nakamal
+		clr_character_flag = h29_pm_jf_parley_ketch
+		clr_character_flag = h29_pm_jf_keep_brass
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_33
+		trigger = { has_character_flag = h29_pm_jf_parley_ketch }
+		add_character_modifier = { name = ateoe_h29_pm_dm_johnfrum_kava_parley years = 8 }
+		wealth = 35
+		create_character = {
+			name = "Lojkar"
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 34
+			religion = john_frum
+			culture = marshallese
+			attributes = { stewardship = 13 diplomacy = 11 martial = 8 learning = 10 intrigue = 6 }
+			trait = thrifty_clerk
+			trait = shrewd
+			trait = gregarious
+		}
+		clr_character_flag = h29_pm_jf_strict_drill
+		clr_character_flag = h29_pm_jf_share_nakamal
+		clr_character_flag = h29_pm_jf_parley_ketch
+		clr_character_flag = h29_pm_jf_keep_brass
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_PM_33
+		wealth = 60
+		piety = -40
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_pm_art_yasur_compass } }
+			add_artifact = ateoe_h29_pm_art_yasur_compass
+		}
+		clr_character_flag = h29_pm_jf_strict_drill
+		clr_character_flag = h29_pm_jf_share_nakamal
+		clr_character_flag = h29_pm_jf_parley_ketch
+		clr_character_flag = h29_pm_jf_keep_brass
+	}
+}
+
+# JOHN FRUM - Green Kava in the Imwarim Clearing (Targetted Decision: 34)
+character_event = {
+	id = ateoe_h29_pm.34
+	title = EVTTITLE_ATEOE_H29_PM_34
+	desc = EVTDESC_ATEOE_H29_PM_34
+	picture = GFX_evt_ateoe_c4_koreri
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_34
+		piety = 40
+		if = {
+			limit = { event_target:h29_pm_target = { is_alive = yes } }
+			event_target:h29_pm_target = {
+				opinion = { modifier = ateoe_h29_pm_op_johnfrum_kava_bond who = ROOT years = 10 }
+				if = {
+					limit = { is_rival = ROOT }
+					remove_rival = ROOT
+				}
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_34
+		prestige = 50
+		wealth = 25
+		if = {
+			limit = { event_target:h29_pm_target = { is_alive = yes } }
+			event_target:h29_pm_target = {
+				opinion = { modifier = ateoe_h29_pm_op_johnfrum_kin_guarantee who = ROOT years = 8 }
+			}
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 10. NAGRIAMEL - Nail Namele Palms to Dark Bush Line (3-Step: 35-37)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.35
+	title = EVTTITLE_ATEOE_H29_PM_35
+	desc = EVTDESC_ATEOE_H29_PM_35
+	picture = GFX_evt_mysterious_forest
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_35
+		set_character_flag = h29_pm_nag_bush_patrol
+		piety = 25
+		character_event = { id = ateoe_h29_pm.36 days = 35 random = 12 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_35
+		prestige = 25
+		character_event = { id = ateoe_h29_pm.36 days = 35 random = 12 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.36
+	title = EVTTITLE_ATEOE_H29_PM_36
+	desc = EVTDESC_ATEOE_H29_PM_36
+	picture = GFX_evt_awu_12_maritime_port_merchants
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_36
+		set_character_flag = h29_pm_nag_bush_knives
+		character_event = { id = ateoe_h29_pm.37 days = 30 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_36
+		set_character_flag = h29_pm_nag_pig_fines
+		character_event = { id = ateoe_h29_pm.37 days = 30 random = 10 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_PM_36
+		set_character_flag = h29_pm_nag_timber_charter
+		character_event = { id = ateoe_h29_pm.37 days = 30 random = 10 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.37
+	title = EVTTITLE_ATEOE_H29_PM_37
+	desc = EVTDESC_ATEOE_H29_PM_37
+	picture = GFX_evt_tribal_lands
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_37
+		trigger = { has_character_flag = h29_pm_nag_bush_knives }
+		add_character_modifier = { name = ateoe_h29_pm_dm_nagriamel_bush_wardens years = 8 }
+		piety = 60
+		wealth = -20
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					earmark = ateoe_h29_pm_nagriamel_knives
+					reinforces = no
+					cannot_inherit = yes
+					troops = {
+						light_infantry = { 240 240 }
+						archers = { 100 100 }
+					}
+				}
+			}
+		}
+		clr_character_flag = h29_pm_nag_bush_patrol
+		clr_character_flag = h29_pm_nag_bush_knives
+		clr_character_flag = h29_pm_nag_pig_fines
+		clr_character_flag = h29_pm_nag_timber_charter
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_37
+		trigger = { has_character_flag = h29_pm_nag_pig_fines }
+		wealth = 55
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_nagriamel_namele_covenant years = 10 }
+		}
+		any_vassal = {
+			limit = { religion = nagriamel }
+			opinion = { modifier = ateoe_h29_pm_op_nagriamel_merchants_checked who = ROOT years = 8 }
+		}
+		clr_character_flag = h29_pm_nag_bush_patrol
+		clr_character_flag = h29_pm_nag_bush_knives
+		clr_character_flag = h29_pm_nag_pig_fines
+		clr_character_flag = h29_pm_nag_timber_charter
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_PM_37
+		trigger = { has_character_flag = h29_pm_nag_timber_charter }
+		wealth = 40
+		piety = -20
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_nagriamel_namele_covenant years = 8 }
+		}
+		clr_character_flag = h29_pm_nag_bush_patrol
+		clr_character_flag = h29_pm_nag_bush_knives
+		clr_character_flag = h29_pm_nag_pig_fines
+		clr_character_flag = h29_pm_nag_timber_charter
+	}
+}
+
+# NAGRIAMEL - Vanafo Covenant Clearing (Settlement Decision: 38)
+character_event = {
+	id = ateoe_h29_pm.38
+	title = EVTTITLE_ATEOE_H29_PM_38
+	desc = EVTDESC_ATEOE_H29_PM_38
+	picture = GFX_evt_elder_council
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_38
+		piety = 50
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_nagriamel_vanafo_court years = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_38
+		prestige = 45
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_nagriamel_namele_covenant years = 12 }
+		}
+	}
+}
+
+# =============================================================================
+# PART II: CULTURAL EVENTS (39 - 67)
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# 1. SAMOAN - Invest Tulafale Talking Chief (Targetted: 39)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.39
+	title = EVTTITLE_ATEOE_H29_PM_39
+	desc = EVTDESC_ATEOE_H29_PM_39
+	picture = GFX_evt_ateoe_stock_canoe_coronation_beach
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_39
+		wealth = -20
+		add_character_modifier = { name = ateoe_h29_pm_dm_samoan_fono_eloquence years = 8 }
+		if = {
+			limit = { event_target:h29_pm_target = { is_alive = yes } }
+			event_target:h29_pm_target = {
+				opinion = { modifier = ateoe_h29_pm_op_samoan_tulafale_honored who = ROOT years = 12 }
+				change_diplomacy = 2
+				if = {
+					limit = { NOT = { trait = gregarious } NOT = { trait = shy } }
+					add_trait = gregarious
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_pm_art_siapo_cloth } }
+			add_artifact = ateoe_h29_pm_art_siapo_cloth
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_39
+		random_list = {
+			60 = {
+				prestige = 80
+				add_character_modifier = { name = ateoe_h29_pm_dm_samoan_fono_eloquence years = 6 }
+				if = {
+					limit = { event_target:h29_pm_target = { is_alive = yes } }
+					event_target:h29_pm_target = {
+						opinion = { modifier = ateoe_h29_pm_op_samoan_tulafale_honored who = ROOT years = 10 }
+						change_diplomacy = 2
+					}
+				}
+			}
+			40 = {
+				prestige = -35
+			}
+		}
+	}
+}
+
+# SAMOAN - Malaga & Kilikiti Match (2-Step: 40-41)
+character_event = {
+	id = ateoe_h29_pm.40
+	title = EVTTITLE_ATEOE_H29_PM_40
+	desc = EVTDESC_ATEOE_H29_PM_40
+	picture = GFX_evt_feast
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_40
+		prestige = 30
+		character_event = { id = ateoe_h29_pm.41 days = 30 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_40
+		wealth = -15
+		piety = 25
+		character_event = { id = ateoe_h29_pm.41 days = 30 random = 10 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.41
+	title = EVTTITLE_ATEOE_H29_PM_41
+	desc = EVTDESC_ATEOE_H29_PM_41
+	picture = GFX_evt_melee
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_41
+		prestige = 75
+		random = { chance = 20 add_trait = wounded }
+		if = {
+			limit = { NOT = { trait = brave } NOT = { trait = craven } }
+			random = { chance = 35 add_trait = brave }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_41
+		wealth = -20
+		add_character_modifier = { name = ateoe_h29_pm_dm_samoan_fono_eloquence years = 6 }
+		prestige = 35
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 2. TONGAN - Kalia Double-Canoe Slipway & Cyclone after Katoanga (3-Step: 42-44)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.42
+	title = EVTTITLE_ATEOE_H29_PM_42
+	desc = EVTDESC_ATEOE_H29_PM_42
+	picture = GFX_evt_ateoe_stock_canoe_waiting_boats
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_42
+		set_character_flag = h29_pm_tonga_lau_vesi
+		wealth = -25
+		prestige = 35
+		character_event = { id = ateoe_h29_pm.43 days = 40 random = 12 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_42
+		prestige = 20
+		character_event = { id = ateoe_h29_pm.43 days = 40 random = 12 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.43
+	title = EVTTITLE_ATEOE_H29_PM_43
+	desc = EVTDESC_ATEOE_H29_PM_43
+	picture = GFX_evt_awu_21_monsoon_ocean_storm
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_43
+		set_character_flag = h29_pm_tonga_launch_kalia
+		character_event = { id = ateoe_h29_pm.44 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_43
+		set_character_flag = h29_pm_tonga_strip_planks
+		character_event = { id = ateoe_h29_pm.44 days = 35 random = 10 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.44
+	title = EVTTITLE_ATEOE_H29_PM_44
+	desc = EVTDESC_ATEOE_H29_PM_44
+	picture = GFX_evt_ateoe_stock_canoe_shipwreck
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_44
+		trigger = { has_character_flag = h29_pm_tonga_launch_kalia }
+		wealth = -25
+		prestige = 90
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_tongan_kalia_wharf years = 12 }
+		}
+		spawn_fleet = {
+			province = closest
+			owner = ROOT
+			earmark = ateoe_h29_pm_tongan_kalia
+			cannot_inherit = yes
+			troops = {
+				galleys = { 12 12 }
+			}
+		}
+		clr_character_flag = h29_pm_tonga_lau_vesi
+		clr_character_flag = h29_pm_tonga_launch_kalia
+		clr_character_flag = h29_pm_tonga_strip_planks
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_44
+		piety = 50
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_tongan_rebuilt_fale years = 12 }
+		}
+		if = {
+			limit = { NOT = { trait = charitable } NOT = { trait = greedy } }
+			random = { chance = 40 add_trait = charitable }
+		}
+		clr_character_flag = h29_pm_tonga_lau_vesi
+		clr_character_flag = h29_pm_tonga_launch_kalia
+		clr_character_flag = h29_pm_tonga_strip_planks
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 3. PAUMOTU - Tiputa Pass Black Pearls (2-Step: 45-46)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.45
+	title = EVTTITLE_ATEOE_H29_PM_45
+	desc = EVTDESC_ATEOE_H29_PM_45
+	picture = GFX_evt_ateoe_stock_canoe_reef_light
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_45
+		prestige = 25
+		character_event = { id = ateoe_h29_pm.46 days = 40 random = 12 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_45
+		wealth = -15
+		character_event = { id = ateoe_h29_pm.46 days = 40 random = 12 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.46
+	title = EVTTITLE_ATEOE_H29_PM_46
+	desc = EVTDESC_ATEOE_H29_PM_46
+	picture = GFX_evt_ateoe_stock_canoe_sulu_storm
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_46
+		add_character_modifier = { name = ateoe_h29_pm_dm_paumotu_hoa_divers years = 8 }
+		wealth = 55
+		prestige = 65
+		random = { chance = 20 add_trait = wounded }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_46
+		wealth = 75
+		prestige = -20
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_paumotu_pearl_cisterns years = 10 }
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 4. TAHITIAN - Hawaiki Nui Va'a & Pahi Fleet (2-Step: 47-48)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.47
+	title = EVTTITLE_ATEOE_H29_PM_47
+	desc = EVTDESC_ATEOE_H29_PM_47
+	picture = GFX_evt_awu_53_oceania_outrigger_voyage
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_47
+		prestige = 35
+		character_event = { id = ateoe_h29_pm.48 days = 40 random = 12 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_47
+		wealth = 20
+		character_event = { id = ateoe_h29_pm.48 days = 40 random = 12 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.48
+	title = EVTTITLE_ATEOE_H29_PM_48
+	desc = EVTDESC_ATEOE_H29_PM_48
+	picture = GFX_evt_ateoe_stock_canoe_fleeing_barks
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_48
+		add_character_modifier = { name = ateoe_h29_pm_dm_tahitian_pahi_masters years = 8 }
+		prestige = 70
+		spawn_fleet = {
+			province = closest
+			owner = ROOT
+			earmark = ateoe_h29_pm_tahitian_pahi
+			cannot_inherit = yes
+			troops = {
+				galleys = { 10 10 }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_48
+		wealth = 65
+		prestige = 30
+		add_character_modifier = { name = ateoe_h29_pm_dm_tapu_arioi_wit years = 6 }
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 5. TUVALUAN - Pulaka Pits & Inati Sharing (Title Decision: 49)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.49
+	title = EVTTITLE_ATEOE_H29_PM_49
+	desc = EVTDESC_ATEOE_H29_PM_49
+	picture = GFX_evt_awu_22_monsoon_deluge_clouds
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_49
+		wealth = -20
+		piety = 35
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_tuvaluan_pulaka_lens years = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_49
+		wealth = 35
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_tuvaluan_pulaka_lens years = 6 }
+		}
+		any_vassal = {
+			limit = { culture = tuvaluan }
+			opinion = { modifier = ateoe_h29_pm_op_tuvaluan_broken_inati who = ROOT years = 8 }
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 6. ROTUMAN - Seven-District Hanua Council (Menu 06: 50)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.50
+	title = EVTTITLE_ATEOE_H29_PM_50
+	desc = EVTDESC_ATEOE_H29_PM_50
+	picture = GFX_evt_elder_council
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_50
+		add_character_modifier = { name = ateoe_h29_pm_dm_rotuman_hanua_accord years = 8 }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_rotuman_motusa_port years = 10 }
+		}
+		prestige = 40
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_50
+		wealth = 65
+		prestige = 50
+		any_vassal = {
+			limit = { culture = rotuman }
+			opinion = { modifier = ateoe_h29_pm_op_rotuman_gagaja_slighted who = ROOT years = 8 }
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 7. KIRIBATI - Seal Atoll Cisterns & Babai Lens (Title Decision: 51)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.51
+	title = EVTTITLE_ATEOE_H29_PM_51
+	desc = EVTDESC_ATEOE_H29_PM_51
+	picture = GFX_evt_ateoe_stock_canoe_misty_bay
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_51
+		wealth = -20
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_kiribati_freshwater_lens years = 12 }
+		}
+		if = {
+			limit = { any_demesne_province = { port = yes } }
+			spawn_fleet = {
+				province = closest
+				owner = ROOT
+				earmark = ateoe_h29_pm_kiribati_baurua
+				cannot_inherit = yes
+				troops = {
+					galleys = { 8 8 }
+				}
+			}
+		}
+		prestige = 40
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_51
+		wealth = 55
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_kiribati_freshwater_lens years = 7 }
+		}
+		prestige = -20
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 8. KAMAAINA - Reclaim Drydock Steel & Lo'i Canals (2-Step: 52-53)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.52
+	title = EVTTITLE_ATEOE_H29_PM_52
+	desc = EVTDESC_ATEOE_H29_PM_52
+	picture = GFX_evt_awu_58_cataclysm_overgrown_ruins
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_52
+		prestige = 25
+		character_event = { id = ateoe_h29_pm.53 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_52
+		wealth = 20
+		character_event = { id = ateoe_h29_pm.53 days = 35 random = 10 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.53
+	title = EVTTITLE_ATEOE_H29_PM_53
+	desc = EVTDESC_ATEOE_H29_PM_53
+	picture = GFX_evt_busy_trading_dock_republic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_53
+		wealth = -20
+		prestige = 60
+		add_character_modifier = { name = ateoe_h29_pm_dm_kamaaina_ohana_yard years = 8 }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_kamaaina_drydock_sluice years = 12 }
+		}
+		create_character = {
+			name = "Haruo"
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 42
+			religion = ROOT
+			culture = kamaaina
+			attributes = { stewardship = 15 learning = 11 martial = 7 diplomacy = 6 intrigue = 5 }
+			trait = fortune_builder
+			trait = architect
+			trait = diligent
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_53
+		wealth = 55
+		prestige = -25
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_kamaaina_drydock_sluice years = 7 }
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 9. MARSHALLESE - Apprentice Walap Navigator & Confirm Weto (Targetted: 54)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.54
+	title = EVTTITLE_ATEOE_H29_PM_54
+	desc = EVTDESC_ATEOE_H29_PM_54
+	picture = GFX_evt_awu_53_oceania_outrigger_voyage
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_54
+		add_character_modifier = { name = ateoe_h29_pm_dm_marshallese_ralik_ratak years = 8 }
+		if = {
+			limit = { event_target:h29_pm_target = { is_alive = yes } }
+			event_target:h29_pm_target = {
+				opinion = { modifier = ateoe_h29_pm_op_marshallese_weto_patron who = ROOT years = 12 }
+				change_martial = 2
+				change_stewardship = 1
+			}
+		}
+		if = {
+			limit = { any_demesne_province = { port = yes } }
+			spawn_fleet = {
+				province = closest
+				owner = ROOT
+				earmark = ateoe_h29_pm_marshallese_walap
+				cannot_inherit = yes
+				troops = {
+					galleys = { 10 10 }
+				}
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_54
+		wealth = 40
+		prestige = 30
+		if = {
+			limit = { event_target:h29_pm_target = { is_alive = yes } }
+			event_target:h29_pm_target = {
+				opinion = { modifier = ateoe_h29_pm_op_marshallese_weto_withheld who = ROOT years = 8 }
+			}
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 10. KOSRAEAN - Dredge the Basalt Canals of Lelu (Title Decision: 55)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.55
+	title = EVTTITLE_ATEOE_H29_PM_55
+	desc = EVTDESC_ATEOE_H29_PM_55
+	picture = GFX_evt_awu_58_cataclysm_overgrown_ruins
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_55
+		wealth = -20
+		prestige = 55
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_kosraean_lelu_canals years = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_55
+		wealth = 35
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_kosraean_lelu_canals years = 7 }
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 11. NAURUAN - Topside Phosphate & Buada Mudslide (3-Step TP3->TP4->TP5: 56-58)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.56
+	title = EVTTITLE_ATEOE_H29_PM_56
+	desc = EVTDESC_ATEOE_H29_PM_56
+	picture = GFX_evt_awu_52_oceania_australis_coast
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_56
+		set_character_flag = h29_pm_nauru_deep_pit
+		wealth = 20
+		character_event = { id = ateoe_h29_pm.57 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_56
+		prestige = 20
+		character_event = { id = ateoe_h29_pm.57 days = 35 random = 10 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.57
+	title = EVTTITLE_ATEOE_H29_PM_57
+	desc = EVTDESC_ATEOE_H29_PM_57
+	picture = GFX_evt_awu_22_monsoon_deluge_clouds
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_57
+		set_character_flag = h29_pm_nauru_save_buada
+		character_event = { id = ateoe_h29_pm.58 days = 30 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_57
+		set_character_flag = h29_pm_nauru_ship_dust
+		character_event = { id = ateoe_h29_pm.58 days = 30 random = 10 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.58
+	title = EVTTITLE_ATEOE_H29_PM_58
+	desc = EVTDESC_ATEOE_H29_PM_58
+	picture = GFX_evt_ateoe_stock_canoe_misty_bay
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_58
+		trigger = { has_character_flag = h29_pm_nauru_save_buada }
+		wealth = -25
+		prestige = 60
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_nauruan_buada_oasis years = 12 }
+		}
+		clr_character_flag = h29_pm_nauru_deep_pit
+		clr_character_flag = h29_pm_nauru_save_buada
+		clr_character_flag = h29_pm_nauru_ship_dust
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_58
+		trigger = { has_character_flag = h29_pm_nauru_ship_dust }
+		wealth = 95
+		prestige = -20
+		add_character_modifier = { name = ateoe_h29_pm_dm_nauruan_hard_bargainer years = 8 }
+		clr_character_flag = h29_pm_nauru_deep_pit
+		clr_character_flag = h29_pm_nauru_save_buada
+		clr_character_flag = h29_pm_nauru_ship_dust
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 12. POHNPEIAN - Basalt Channels of Nan Madol & Sakau Cup (2-Step: 59-60)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.59
+	title = EVTTITLE_ATEOE_H29_PM_59
+	desc = EVTDESC_ATEOE_H29_PM_59
+	picture = GFX_evt_awu_58_cataclysm_overgrown_ruins
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_59
+		prestige = 30
+		character_event = { id = ateoe_h29_pm.60 days = 40 random = 12 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_59
+		wealth = -15
+		character_event = { id = ateoe_h29_pm.60 days = 40 random = 12 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.60
+	title = EVTTITLE_ATEOE_H29_PM_60
+	desc = EVTDESC_ATEOE_H29_PM_60
+	picture = GFX_evt_feast
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_60
+		add_character_modifier = { name = ateoe_h29_pm_dm_pohnpeian_sakau_harmony years = 8 }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_pohnpeian_nan_madol_walls years = 12 }
+		}
+		prestige = 45
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_60
+		prestige = 75
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_pohnpeian_nan_madol_walls years = 8 }
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					earmark = ateoe_h29_pm_nan_madol_guard
+					reinforces = no
+					cannot_inherit = yes
+					troops = {
+						heavy_infantry = { 160 160 }
+						pikemen = { 120 120 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 13. FIJIAN - Tabua Whale Tooth & Yaqona Bulubulu (Targetted: 61)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.61
+	title = EVTTITLE_ATEOE_H29_PM_61
+	desc = EVTDESC_ATEOE_H29_PM_61
+	picture = GFX_evt_awu_59_casa_maritime_council
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_61
+		wealth = -25
+		prestige = 50
+		if = {
+			limit = { event_target:h29_pm_target = { is_alive = yes } }
+			event_target:h29_pm_target = {
+				opinion = { modifier = ateoe_h29_pm_op_fijian_tabua_truce who = ROOT years = 12 }
+				if = {
+					limit = { is_rival = ROOT }
+					remove_rival = ROOT
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_pm_art_tabua_collar } }
+			random = { chance = 55 add_artifact = ateoe_h29_pm_art_tabua_collar }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_61
+		random_list = {
+			60 = {
+				prestige = 75
+				if = {
+					limit = { event_target:h29_pm_target = { is_alive = yes } }
+					event_target:h29_pm_target = {
+						opinion = { modifier = ateoe_h29_pm_op_fijian_tabua_truce who = ROOT years = 8 }
+					}
+				}
+			}
+			40 = {
+				prestige = -30
+			}
+		}
+	}
+}
+
+# FIJIAN - Mataisau Drua Shipyard (Settlement Decision: 62)
+character_event = {
+	id = ateoe_h29_pm.62
+	title = EVTTITLE_ATEOE_H29_PM_62
+	desc = EVTDESC_ATEOE_H29_PM_62
+	picture = GFX_evt_ateoe_casa_fleet
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_62
+		wealth = -25
+		prestige = 65
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_fijian_drua_dockyard years = 12 }
+		}
+		spawn_fleet = {
+			province = closest
+			owner = ROOT
+			earmark = ateoe_h29_pm_fijian_drua
+			cannot_inherit = yes
+			troops = {
+				galleys = { 12 12 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_pm_art_vesi_club } }
+			add_artifact = ateoe_h29_pm_art_vesi_club
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_62
+		prestige = 30
+		event_target:h29_pm_target_prov = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_fijian_drua_dockyard years = 8 }
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					earmark = ateoe_h29_pm_bati_marines
+					reinforces = no
+					cannot_inherit = yes
+					troops = {
+						heavy_infantry = { 180 180 }
+						light_infantry = { 140 140 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 14. BURDEKIN ISLANDER - Cane-Cutters' Union & Brushfire (2-Step: 63-64)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.63
+	title = EVTTITLE_ATEOE_H29_PM_63
+	desc = EVTDESC_ATEOE_H29_PM_63
+	picture = GFX_evt_market
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_63
+		prestige = 25
+		character_event = { id = ateoe_h29_pm.64 days = 40 random = 12 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_63
+		wealth = 20
+		character_event = { id = ateoe_h29_pm.64 days = 40 random = 12 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.64
+	title = EVTTITLE_ATEOE_H29_PM_64
+	desc = EVTDESC_ATEOE_H29_PM_64
+	picture = GFX_evt_awu_25_monsoon_pompeii_cataclysm
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_64
+		wealth = -20
+		prestige = 60
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_burdekin_cane_union years = 12 }
+		}
+		create_character = {
+			name = "Malaita"
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 35
+			religion = ROOT
+			culture = burdekin_islander
+			attributes = { martial = 13 stewardship = 11 diplomacy = 10 intrigue = 6 learning = 6 }
+			trait = tough_soldier
+			trait = brave
+			trait = stubborn
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_64
+		wealth = 75
+		any_vassal = {
+			limit = { culture = burdekin_islander }
+			opinion = { modifier = ateoe_h29_pm_op_burdekin_mill_boss who = ROOT years = 8 }
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 15. INDO-FIJIAN - Lautoka Cane-Lease Syndicate & Mill Breakdown (3-Step: 65-67)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = ateoe_h29_pm.65
+	title = EVTTITLE_ATEOE_H29_PM_65
+	desc = EVTDESC_ATEOE_H29_PM_65
+	picture = GFX_evt_india_rural_scene
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_65
+		set_character_flag = h29_pm_indo_lease_pact
+		prestige = 25
+		character_event = { id = ateoe_h29_pm.66 days = 35 random = 12 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_65
+		set_character_flag = h29_pm_indo_tramline
+		wealth = -20
+		character_event = { id = ateoe_h29_pm.66 days = 35 random = 12 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.66
+	title = EVTTITLE_ATEOE_H29_PM_66
+	desc = EVTDESC_ATEOE_H29_PM_66
+	picture = GFX_evt_ateoe_casa_ledger
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_66
+		set_character_flag = h29_pm_indo_bronze_axle
+		character_event = { id = ateoe_h29_pm.67 days = 30 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_66
+		set_character_flag = h29_pm_indo_bazaar_loan
+		character_event = { id = ateoe_h29_pm.67 days = 30 random = 10 }
+	}
+}
+
+character_event = {
+	id = ateoe_h29_pm.67
+	title = EVTTITLE_ATEOE_H29_PM_67
+	desc = EVTDESC_ATEOE_H29_PM_67
+	picture = GFX_evt_awu_12_maritime_port_merchants
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_PM_67
+		trigger = { has_character_flag = h29_pm_indo_bronze_axle }
+		wealth = 35
+		prestige = 55
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_pm_pm_indofijian_sugar_city years = 12 }
+		}
+		create_character = {
+			name = "Arvind"
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 38
+			religion = ROOT
+			culture = indo_fijian
+			attributes = { stewardship = 15 diplomacy = 10 learning = 11 martial = 5 intrigue = 7 }
+			trait = midas_touched
+			trait = diligent
+			trait = shrewd
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_pm_art_cane_ledger } }
+			add_artifact = ateoe_h29_pm_art_cane_ledger
+		}
+		clr_character_flag = h29_pm_indo_lease_pact
+		clr_character_flag = h29_pm_indo_tramline
+		clr_character_flag = h29_pm_indo_bronze_axle
+		clr_character_flag = h29_pm_indo_bazaar_loan
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_PM_67
+		trigger = { has_character_flag = h29_pm_indo_bazaar_loan }
+		wealth = 95
+		add_character_modifier = { name = ateoe_h29_pm_dm_indofijian_bazaar_credit years = 8 }
+		random = { chance = 30 add_trait = stressed }
+		any_vassal = {
+			limit = { NOT = { culture = indo_fijian } }
+			opinion = { modifier = ateoe_h29_pm_op_indofijian_lease_friction who = ROOT years = 8 }
+		}
+		clr_character_flag = h29_pm_indo_lease_pact
+		clr_character_flag = h29_pm_indo_tramline
+		clr_character_flag = h29_pm_indo_bronze_axle
+		clr_character_flag = h29_pm_indo_bazaar_loan
+	}
+}

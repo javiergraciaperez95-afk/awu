@@ -1,0 +1,388 @@
+# A World Unmade - Teatro 1 El Gran Norte Fragmentado Reactive Events
+# Strictly is_triggered_only = yes via on_five_year_pulse (ZERO MTTH, ZERO any_character)
+
+namespace = awu_t1_north
+
+# 1. Comercio y Saqueo de Bering y Aleutianas
+character_event = {
+	id = awu_t1_north.10
+	desc = EVTDESC_AWU_T1_NORTH_10
+	picture = GFX_evt_busy_trading_dock_republic
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		independent = yes
+		is_landed = yes
+		NOT = { has_character_modifier = awu_t1_bering_trade_boom }
+		NOT = { has_character_modifier = awu_t1_bering_raiders_alert }
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_beringia_aleutians }
+				kingdom = { title = k_awu_alaska }
+				kingdom = { title = k_awu_w_alaska_oriental }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T1_NORTH_10
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 2.0
+				OR = {
+					has_landed_title = d_awu_aleutians
+					has_landed_title = d_awu_cook_inlet_kodiak
+					has_landed_title = d_awu_w_valdez_cordova_southeast_fairbanks
+				}
+			}
+		}
+		scaled_wealth = 0.25
+		prestige = 30
+		add_character_modifier = {
+			name = awu_t1_bering_trade_boom
+			duration = 1825
+		}
+		random_neighbor_independent_ruler = {
+			limit = {
+				capital_scope = {
+					OR = {
+						kingdom = { title = k_awu_beringia_aleutians }
+						kingdom = { title = k_awu_alaska }
+						kingdom = { title = k_awu_w_alaska_oriental }
+					}
+				}
+			}
+			opinion = {
+				modifier = opinion_awu_t1_bering_accord
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T1_NORTH_10
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2.0
+				is_tribal = yes
+			}
+		}
+		prestige = 60
+		add_character_modifier = {
+			name = awu_t1_bering_raiders_alert
+			duration = 1825
+		}
+		random_neighbor_independent_ruler = {
+			limit = {
+				capital_scope = {
+					OR = {
+						kingdom = { title = k_awu_beringia_aleutians }
+						kingdom = { title = k_awu_alaska }
+						kingdom = { title = k_awu_w_alaska_oriental }
+					}
+				}
+			}
+			opinion = {
+				modifier = opinion_awu_t1_bering_raid_feud
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+}
+
+# 2. Guardia del Oleoducto y Obispado Minero de Faro
+character_event = {
+	id = awu_t1_north.20
+	desc = EVTDESC_AWU_T1_NORTH_20
+	picture = GFX_evt_awu_36_nature_cloudy_mountains
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	only_independent = yes
+	trigger = {
+		independent = yes
+		is_landed = yes
+		NOT = { has_character_modifier = awu_t1_pipeline_vigil }
+		NOT = { has_character_modifier = awu_t1_faro_mine_tithe }
+		OR = {
+			religion = north_flare
+			religion = lead_pit
+			has_landed_title = d_awu_w_north_slope
+			has_landed_title = d_awu_w_yukon_faro
+		}
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_w_alaska_oriental }
+				kingdom = { title = k_awu_w_yukon }
+				kingdom = { title = k_awu_alaska }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T1_NORTH_20
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2.5
+				OR = {
+					religion = north_flare
+					has_landed_title = d_awu_w_north_slope
+				}
+			}
+		}
+		prestige = 50
+		add_character_modifier = {
+			name = awu_t1_pipeline_vigil
+			duration = 1825
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T1_NORTH_20
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2.5
+				OR = {
+					religion = lead_pit
+					has_landed_title = d_awu_w_yukon_faro
+				}
+			}
+		}
+		piety = 50
+		scaled_wealth = 0.20
+		add_character_modifier = {
+			name = awu_t1_faro_mine_tithe
+			duration = 1825
+		}
+	}
+}
+
+# 3. Guerra Radar: Radomitas vs Bovedas de Yellowknife vs Desoidos
+character_event = {
+	id = awu_t1_north.30
+	desc = EVTDESC_AWU_T1_NORTH_30
+	picture = GFX_evt_awu_54_siberia_taiga_winter
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	only_independent = yes
+	trigger = {
+		independent = yes
+		is_landed = yes
+		NOT = { has_character_modifier = awu_t1_radome_sweep }
+		NOT = { has_character_modifier = awu_t1_vault_seal_watch }
+		NOT = { has_character_modifier = awu_t1_deaf_watch_defiance }
+		OR = {
+			religion = white_dome
+			religion = arctic_vault
+			religion = deaf_watch
+		}
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_w_mackenzie }
+				kingdom = { title = k_awu_g_nunavut_oeste }
+				kingdom = { title = k_awu_g_esclavo }
+				kingdom = { title = k_awu_a_kivalliq_foxe }
+				kingdom = { title = k_awu_a_paso_noroeste }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T1_NORTH_30
+		trigger = {
+			religion = white_dome
+		}
+		ai_chance = { factor = 80 }
+		prestige = 45
+		add_character_modifier = {
+			name = awu_t1_radome_sweep
+			duration = 1825
+		}
+		random_neighbor_independent_ruler = {
+			limit = {
+				OR = {
+					religion = arctic_vault
+					religion = deaf_watch
+				}
+			}
+			opinion = {
+				modifier = opinion_awu_t1_radar_rivalry
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T1_NORTH_30
+		trigger = {
+			religion = arctic_vault
+		}
+		ai_chance = { factor = 80 }
+		piety = 45
+		add_character_modifier = {
+			name = awu_t1_vault_seal_watch
+			duration = 1825
+		}
+		random_neighbor_independent_ruler = {
+			limit = {
+				OR = {
+					religion = white_dome
+					religion = deaf_watch
+				}
+			}
+			opinion = {
+				modifier = opinion_awu_t1_radar_rivalry
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_AWU_T1_NORTH_30
+		trigger = {
+			religion = deaf_watch
+		}
+		ai_chance = { factor = 80 }
+		prestige = 55
+		add_character_modifier = {
+			name = awu_t1_deaf_watch_defiance
+			duration = 1825
+		}
+		random_neighbor_independent_ruler = {
+			limit = {
+				OR = {
+					religion = white_dome
+					religion = arctic_vault
+				}
+			}
+			opinion = {
+				modifier = opinion_awu_t1_radar_rivalry
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+}
+
+# 4. Pulso Unigremial vs Marca Orangista del Superior y Bajo Nelson
+character_event = {
+	id = awu_t1_north.40
+	desc = EVTDESC_AWU_T1_NORTH_40
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	only_independent = yes
+	trigger = {
+		independent = yes
+		is_landed = yes
+		NOT = { has_character_modifier = awu_t1_guild_charter_pulse }
+		NOT = { has_character_modifier = awu_t1_orangist_march_pressure }
+		NOT = { has_character_modifier = awu_t1_laestadian_assembly }
+		OR = {
+			religion = carta_del_escudo
+			religion = hoja_escarlata
+			religion = estrella_polar
+		}
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_a_nelson_hudson }
+				kingdom = { title = k_awu_a_escudo_norte }
+				kingdom = { title = k_awu_a_kivalliq_foxe }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T1_NORTH_40
+		trigger = {
+			religion = carta_del_escudo
+		}
+		ai_chance = { factor = 80 }
+		scaled_wealth = 0.25
+		add_character_modifier = {
+			name = awu_t1_guild_charter_pulse
+			duration = 1825
+		}
+		random_neighbor_independent_ruler = {
+			limit = { religion = carta_del_escudo }
+			opinion = {
+				modifier = opinion_awu_t1_guild_solidarity
+				who = ROOT
+				years = 5
+			}
+		}
+		random_neighbor_independent_ruler = {
+			limit = { religion = hoja_escarlata }
+			opinion = {
+				modifier = opinion_awu_t1_shield_rivalry
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T1_NORTH_40
+		trigger = {
+			religion = hoja_escarlata
+		}
+		ai_chance = { factor = 80 }
+		prestige = 50
+		add_character_modifier = {
+			name = awu_t1_orangist_march_pressure
+			duration = 1825
+		}
+		random_neighbor_independent_ruler = {
+			limit = { religion = carta_del_escudo }
+			opinion = {
+				modifier = opinion_awu_t1_shield_rivalry
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_AWU_T1_NORTH_40
+		trigger = {
+			religion = estrella_polar
+		}
+		ai_chance = { factor = 80 }
+		piety = 50
+		add_character_modifier = {
+			name = awu_t1_laestadian_assembly
+			duration = 1825
+		}
+	}
+}

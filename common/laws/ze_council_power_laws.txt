@@ -1,0 +1,1588 @@
+# Clean-room CK2 Vanilla + submod edits (laws/ze_council_power_laws.txt) for A World Unmade
+
+law_groups = {
+	law_voting_power = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	war_voting_power = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	revoke_title_voting_power = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	imprison_voting_power = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	grant_title_voting_power = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	banish_voting_power = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	execution_voting_power = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	succession_voting_power = {
+		law_type = council
+		allowed_for_councillors = no
+	}
+}
+
+laws = {
+	law_voting_power_0 = {
+		group = law_voting_power
+		default = yes
+		allow = {
+			has_law = law_voting_power_1
+			has_law = banish_voting_power_0
+			has_law = revoke_title_voting_power_0
+			has_law = grant_title_voting_power_0
+			has_law = imprison_voting_power_0
+			has_law = execution_voting_power_0
+			has_law = war_voting_power_0
+			NOT = {
+				has_law = treasury_voting_power_1
+			}
+			NOT = {
+				has_law = office_voting_power_1
+			}
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_4
+			}
+			NOT = {
+				is_nomadic = yes
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = baron
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_1
+				has_law = tribal_organization_2
+				has_law = tribal_organization_3
+				has_law = tribal_organization_4
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.05
+			}
+		}
+		ai_will_revoke = {
+			factor = 0
+		}
+		effect = {
+			disable_council_voting_on_issue = laws
+			custom_tooltip = {
+				text = council_off_custom
+			}
+			custom_tooltip = {
+				text = tooltip_disables_advisors
+			}
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = law_voting_power_1
+						holder_scope = {
+							primary_title = {
+								title = PREVPREV
+							}
+						}
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_decreased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_decreased_council_power
+								years = 5
+							}
+						}
+						any_courtier = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_decreased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_decreased_council_power
+								years = 5
+							}
+						}
+					}
+				}
+				revoke_law = law_voting_power_1
+				disable_council_voting_on_issue = enforce_peace
+			}
+		}
+		demesne_size = 2
+	}
+	law_voting_power_1 = {
+		group = law_voting_power
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						government = ritsuryo_government
+						government = bakuhan_government
+						government = vanguard_party_government
+						government = industrial_syndicate_government
+						government = five_yuan_republic_government
+						government = sarkari_collectorate_government
+						government = indian_raj_government
+						government = barangay_thalassocracy_government
+						government = cossack_voisko_government
+						government = frontier_assembly_government
+						government = sinic_bureaucracy_government
+						government = mandala_government
+						government = theocratic_feudal_government
+						government = militant_sangha_government
+						government = diwan_government
+						government = malaysian_confederacy
+						government = confederation_government
+						is_nomadic = yes
+						is_tribal = yes
+						is_republic = yes
+					}
+				}
+			}
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					government = feudal_government
+					higher_tier_than = DUKE
+				}
+			}
+		}
+		allow = {
+			has_law = law_voting_power_0
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_1
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = baron
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_1
+				has_law = tribal_organization_2
+				has_law = tribal_organization_3
+				has_law = tribal_organization_4
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		ai_will_revoke = {
+			factor = 0
+		}
+		effect = {
+			enable_council_voting_on_issue = laws
+			custom_tooltip = {
+				text = council_on_custom
+			}
+			custom_tooltip = {
+				text = tooltip_enables_advisors
+			}
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = law_voting_power_0
+						holder_scope = {
+							primary_title = {
+								title = PREVPREV
+							}
+						}
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_increased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_increased_council_power
+								years = 5
+							}
+						}
+						any_courtier = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_increased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_increased_council_power
+								years = 5
+							}
+						}
+					}
+				}
+				revoke_law = law_voting_power_0
+				enable_council_voting_on_issue = enforce_peace
+			}
+		}
+	}
+	war_voting_power_0 = {
+		group = war_voting_power
+		default = yes
+		allow = {
+			has_law = law_voting_power_1
+			has_law = war_voting_power_1
+			has_law = banish_voting_power_0
+			has_law = revoke_title_voting_power_0
+			has_law = grant_title_voting_power_0
+			has_law = imprison_voting_power_0
+			has_law = execution_voting_power_0
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_4
+			}
+			NOT = {
+				is_nomadic = yes
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = baron
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_1
+				has_law = tribal_organization_2
+				has_law = tribal_organization_3
+				has_law = tribal_organization_4
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 2
+				holder_scope = {
+					OR = {
+						trait = ambitious
+						trait = wroth
+						trait = proud
+					}
+				}
+			}
+			modifier = {
+				factor = 0.25
+				holder_scope = {
+					trait = content
+				}
+			}
+		}
+		ai_will_revoke = {
+			factor = 0
+		}
+		effect = {
+			disable_council_voting_on_issue = declare_war_interaction
+			custom_tooltip = {
+				text = council_war_off_custom
+			}
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = war_voting_power_1
+						holder_scope = {
+							primary_title = {
+								title = PREVPREV
+							}
+						}
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_decreased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_decreased_council_power
+								years = 5
+							}
+						}
+						any_courtier = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_decreased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_decreased_council_power
+								years = 5
+							}
+						}
+					}
+				}
+				revoke_law = war_voting_power_1
+			}
+		}
+	}
+	war_voting_power_1 = {
+		group = war_voting_power
+		default_selection = {
+			factor = 0
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = war_voting_power_0
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_1
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = baron
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_1
+				has_law = tribal_organization_2
+				has_law = tribal_organization_3
+				has_law = tribal_organization_4
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		ai_will_revoke = {
+			factor = 0
+		}
+		effect = {
+			enable_council_voting_on_issue = declare_war_interaction
+			custom_tooltip = {
+				text = council_war_on_custom
+			}
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = war_voting_power_0
+						holder_scope = {
+							primary_title = {
+								title = PREVPREV
+							}
+						}
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_increased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_increased_council_power
+								years = 5
+							}
+						}
+						any_courtier = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_increased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_increased_council_power
+								years = 5
+							}
+						}
+					}
+				}
+				revoke_law = war_voting_power_0
+			}
+		}
+		vassal_limit = 2
+	}
+	revoke_title_voting_power_0 = {
+		group = revoke_title_voting_power
+		default = yes
+		allow = {
+			has_law = revoke_title_voting_power_1
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_4
+			}
+			NOT = {
+				is_nomadic = yes
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = baron
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_2
+				has_law = tribal_organization_3
+				has_law = tribal_organization_4
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0.5
+		}
+		ai_will_revoke = {
+			factor = 0
+		}
+		effect = {
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = revoke_title_voting_power_1
+						holder_scope = {
+							primary_title = {
+								title = PREVPREV
+							}
+						}
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_decreased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_decreased_council_power
+								years = 5
+							}
+						}
+						any_courtier = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_decreased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_decreased_council_power
+								years = 5
+							}
+						}
+					}
+				}
+				revoke_law = revoke_title_voting_power_1
+			}
+			disable_council_voting_on_issue = revoke_title_interaction
+		}
+	}
+	revoke_title_voting_power_1 = {
+		group = revoke_title_voting_power
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						government = five_yuan_republic_government
+						government = indian_raj_government
+						government = diwan_government
+						is_nomadic = yes
+					}
+				}
+			}
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = war_voting_power_1
+			has_law = revoke_title_voting_power_0
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_2
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = baron
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_2
+				has_law = tribal_organization_3
+				has_law = tribal_organization_4
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		ai_will_revoke = {
+			factor = 0
+		}
+		effect = {
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = revoke_title_voting_power_0
+						holder_scope = {
+							primary_title = {
+								title = PREVPREV
+							}
+						}
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_increased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_increased_council_power
+								years = 5
+							}
+						}
+						any_courtier = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_increased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_increased_council_power
+								years = 5
+							}
+						}
+					}
+				}
+				revoke_law = revoke_title_voting_power_0
+			}
+			enable_council_voting_on_issue = revoke_title_interaction
+		}
+		vassal_limit = 2
+	}
+	imprison_voting_power_0 = {
+		group = imprison_voting_power
+		default = yes
+		allow = {
+			has_law = imprison_voting_power_1
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_4
+			}
+			NOT = {
+				is_nomadic = yes
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = baron
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_3
+				has_law = tribal_organization_4
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0.5
+		}
+		ai_will_revoke = {
+			factor = 0
+		}
+		effect = {
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = imprison_voting_power_1
+						holder_scope = {
+							primary_title = {
+								title = PREVPREV
+							}
+						}
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_decreased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_decreased_council_power
+								years = 5
+							}
+						}
+						any_courtier = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_decreased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_decreased_council_power
+								years = 5
+							}
+						}
+					}
+				}
+				revoke_law = imprison_voting_power_1
+			}
+			disable_council_voting_on_issue = imprison_character_interaction
+		}
+	}
+	imprison_voting_power_1 = {
+		group = imprison_voting_power
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						government = five_yuan_republic_government
+						is_nomadic = yes
+					}
+				}
+			}
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = war_voting_power_1
+			has_law = imprison_voting_power_0
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_3
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = baron
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_3
+				has_law = tribal_organization_4
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		ai_will_revoke = {
+			factor = 0
+		}
+		effect = {
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = imprison_voting_power_0
+						holder_scope = {
+							primary_title = {
+								title = PREVPREV
+							}
+						}
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_increased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_increased_council_power
+								years = 5
+							}
+						}
+						any_courtier = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_increased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_increased_council_power
+								years = 5
+							}
+						}
+					}
+				}
+				revoke_law = imprison_voting_power_0
+			}
+			enable_council_voting_on_issue = imprison_character_interaction
+		}
+		vassal_limit = 2
+	}
+	grant_title_voting_power_0 = {
+		group = grant_title_voting_power
+		default = yes
+		allow = {
+			has_law = grant_title_voting_power_1
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_4
+			}
+			NOT = {
+				is_nomadic = yes
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = baron
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_2
+				has_law = tribal_organization_3
+				has_law = tribal_organization_4
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0.5
+		}
+		ai_will_revoke = {
+			factor = 0
+		}
+		effect = {
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = grant_title_voting_power_1
+						holder_scope = {
+							primary_title = {
+								title = PREVPREV
+							}
+						}
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_decreased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_decreased_council_power
+								years = 5
+							}
+						}
+						any_courtier = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_decreased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_decreased_council_power
+								years = 5
+							}
+						}
+					}
+				}
+				revoke_law = grant_title_voting_power_1
+			}
+			disable_council_voting_on_issue = grant_landed_title_interaction
+		}
+	}
+	grant_title_voting_power_1 = {
+		group = grant_title_voting_power
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						government = ritsuryo_government
+						government = bakuhan_government
+						government = theocratic_feudal_government
+						government = militant_sangha_government
+						government = malaysian_confederacy
+						is_nomadic = yes
+					}
+				}
+			}
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = war_voting_power_1
+			has_law = grant_title_voting_power_0
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_2
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = baron
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_2
+				has_law = tribal_organization_3
+				has_law = tribal_organization_4
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		ai_will_revoke = {
+			factor = 0
+		}
+		effect = {
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = grant_title_voting_power_0
+						holder_scope = {
+							primary_title = {
+								title = PREVPREV
+							}
+						}
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_increased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_increased_council_power
+								years = 5
+							}
+						}
+						any_courtier = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_increased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_increased_council_power
+								years = 5
+							}
+						}
+					}
+				}
+				revoke_law = grant_title_voting_power_0
+			}
+			enable_council_voting_on_issue = grant_landed_title_interaction
+		}
+		vassal_limit = 2
+	}
+	banish_voting_power_0 = {
+		group = banish_voting_power
+		default = yes
+		allow = {
+			has_law = banish_voting_power_1
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_4
+			}
+			NOT = {
+				is_nomadic = yes
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = baron
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_3
+				has_law = tribal_organization_4
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0.5
+		}
+		ai_will_revoke = {
+			factor = 0
+		}
+		effect = {
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = banish_voting_power_1
+						holder_scope = {
+							primary_title = {
+								title = PREVPREV
+							}
+						}
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_decreased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_decreased_council_power
+								years = 5
+							}
+						}
+						any_courtier = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_decreased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_decreased_council_power
+								years = 5
+							}
+						}
+					}
+				}
+				revoke_law = banish_voting_power_1
+			}
+			disable_council_voting_on_issue = exile_imprisoned_interaction
+		}
+	}
+	banish_voting_power_1 = {
+		group = banish_voting_power
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						government = frontier_assembly_government
+						is_nomadic = yes
+					}
+				}
+			}
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = war_voting_power_1
+			has_law = banish_voting_power_0
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_3
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = baron
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_3
+				has_law = tribal_organization_4
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		ai_will_revoke = {
+			factor = 0
+		}
+		effect = {
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = banish_voting_power_0
+						holder_scope = {
+							primary_title = {
+								title = PREVPREV
+							}
+						}
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_increased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_increased_council_power
+								years = 5
+							}
+						}
+						any_courtier = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_increased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_increased_council_power
+								years = 5
+							}
+						}
+					}
+				}
+				revoke_law = banish_voting_power_0
+			}
+			enable_council_voting_on_issue = exile_imprisoned_interaction
+		}
+		vassal_limit = 2
+	}
+	execution_voting_power_0 = {
+		group = execution_voting_power
+		default = yes
+		allow = {
+			has_law = execution_voting_power_1
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_4
+			}
+			NOT = {
+				is_nomadic = yes
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = baron
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_3
+				has_law = tribal_organization_4
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0.5
+		}
+		ai_will_revoke = {
+			factor = 0
+		}
+		effect = {
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = execution_voting_power_1
+						holder_scope = {
+							primary_title = {
+								title = PREVPREV
+							}
+						}
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_decreased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_decreased_council_power
+								years = 5
+							}
+						}
+						any_courtier = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_decreased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_decreased_council_power
+								years = 5
+							}
+						}
+					}
+				}
+				revoke_law = execution_voting_power_1
+			}
+			disable_council_voting_on_issue = execute_imprisoned_interaction
+		}
+	}
+	execution_voting_power_1 = {
+		group = execution_voting_power
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						government = frontier_assembly_government
+						is_nomadic = yes
+					}
+				}
+			}
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = war_voting_power_1
+			has_law = execution_voting_power_0
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_3
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = baron
+			OR = {
+				NOT = {
+					holder_scope = {
+						is_tribal = yes
+					}
+				}
+				has_law = tribal_organization_3
+				has_law = tribal_organization_4
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		ai_will_revoke = {
+			factor = 0
+		}
+		effect = {
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = execution_voting_power_0
+						holder_scope = {
+							primary_title = {
+								title = PREVPREV
+							}
+						}
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_increased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_increased_council_power
+								years = 5
+							}
+						}
+						any_courtier = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_increased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_increased_council_power
+								years = 5
+							}
+						}
+					}
+				}
+				revoke_law = execution_voting_power_0
+			}
+			enable_council_voting_on_issue = execute_imprisoned_interaction
+		}
+		vassal_limit = 2
+	}
+	succession_voting_power_0 = {
+		group = succession_voting_power
+		default = yes
+		allow = {
+			NOT = {
+				has_law = succession_voting_power_0
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = duke
+			holder_scope = {
+				is_feudal = yes
+			}
+			holy_order = no
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_will_revoke = {
+			factor = 0
+		}
+		effect = {
+			custom_tooltip = {
+				text = succession_voting_power_0_effect_tooltip
+			}
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = succession_voting_power_1
+						holder_scope = {
+							primary_title = {
+								title = PREVPREV
+							}
+						}
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_decreased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_decreased_council_power
+								years = 5
+							}
+						}
+						any_courtier = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_decreased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_decreased_council_power
+								years = 5
+							}
+						}
+					}
+				}
+				revoke_law = succession_voting_power_1
+			}
+		}
+	}
+	succession_voting_power_1 = {
+		group = succession_voting_power
+		allow = {
+			has_law = law_voting_power_1
+			has_law = war_voting_power_1
+			has_law = succession_voting_power_0
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = duke
+			holder_scope = {
+				is_feudal = yes
+			}
+			holy_order = no
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		ai_will_revoke = {
+			factor = 0
+		}
+		effect = {
+			custom_tooltip = {
+				text = succession_voting_power_1_effect_tooltip
+			}
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = succession_voting_power_0
+						holder_scope = {
+							primary_title = {
+								title = PREVPREV
+							}
+						}
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_increased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_increased_council_power
+								years = 5
+							}
+						}
+						any_courtier = {
+							limit = {
+								NOT = {
+									has_opinion_modifier = {
+										who = ROOT
+										modifier = opinion_increased_council_power
+									}
+								}
+							}
+							opinion = {
+								who = ROOT
+								modifier = opinion_increased_council_power
+								years = 5
+							}
+						}
+					}
+				}
+				revoke_law = succession_voting_power_0
+			}
+		}
+		vassal_limit = 2
+	}
+}

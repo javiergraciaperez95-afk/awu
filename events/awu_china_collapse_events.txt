@@ -1,0 +1,2770 @@
+# A World Unmade (AWU) - Gran Yong 1-Year Phased Collapse Engine (3000.1 - 3001.1)
+# De Jure Kingdoms-Only Collapse: releases intact de jure kingdoms (ZERO duchy/county balkanization)
+# Setup (3000.1): Era pre-set & initial crisis state
+# Phase 1 (3000.2): The Cracked Dikes & Unpaid Garrisons
+# Phase 2 (3000.4): Death of Founder Shen Jian & The Broken Regency
+# Phase 2B (3000.5-6): Wave 1 Breakaway - Southern & Southwestern Frontier Kingdoms (intact)
+# Phase 3 (3000.8-9): Wave 2 Breakaway - Northern & Northwestern Kingdoms (intact)
+# Phase 4 (3000.11-3001.1): Wave 3 Final Shattering - Yangtze & Huai Heartland Kingdoms (intact)
+# Victory (3002): Player Survival Victory (Cohesion >= 60) / Fallback Collapse (3003)
+# Cohesion variable awu_mandate_cohesion is stored on province 1765 (Nanjing / c_xuanwu) so it persists across successions.
+
+namespace = awu_collapse
+
+# ============================================================================
+# SETUP (3000.1) - Initialize Gran Yong state, viceroys, anchors & Zhen Mo flags
+# ============================================================================
+character_event = {
+	id = awu_collapse.100
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_independent = yes
+	only_playable = yes
+
+	trigger = {
+		has_landed_title = e_awu_yong
+		NOT = { has_global_flag = awu_yong_initialized }
+	}
+
+	immediate = {
+		set_global_flag = awu_yong_initialized
+		# Pre-set founder Shen Jian's era name so cetic.104/105 never fires on Day 1
+		set_character_flag = era_name
+		clear_era_name = yes
+		set_global_flag = a_eternal
+		set_global_flag = n_reign
+		1765 = {
+			set_variable = { which = awu_mandate_cohesion value = 35 }
+		}
+		add_character_modifier = {
+			name = awu_china_bankrupt_treasury
+			years = 3
+		}
+
+		# Tag viceroy kingdoms, capital guard, and Zhen Mo kingdom-tier vassals
+		any_vassal = {
+			if = {
+				limit = { tier = KING }
+				set_character_flag = awu_china_viceroy
+				if = {
+					limit = { religion = zhen_mo }
+					set_character_flag = awu_zhenmo_vassal
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_landed_title = d_jgn_jinling
+						capital_scope = { duchy = { title = d_jgn_jinling } }
+					}
+				}
+				set_character_flag = awu_imperial_capital_guard
+			}
+		}
+
+		# Bind Dai Viet (Hanoi) and Guangdong (Guangzhou) as Imperial Tributaries of Gran Yong
+		if = {
+			limit = { e_awu_dai_viet = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			e_awu_dai_viet = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		# Bind all former Guangzhou realms, Sacred Tibet, Mongolia & Xinjiang as Imperial Tributaries of Gran Yong
+		if = {
+			limit = { k_shuanghua = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			k_shuanghua = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { k_lng_guangzhou = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			k_lng_guangzhou = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { k_lng_macau = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			k_lng_macau = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { k_lng_siyi = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			k_lng_siyi = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { k_lng_chaoshan = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			k_lng_chaoshan = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { k_lng_dongjiang = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			k_lng_dongjiang = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { k_lng_beijiang = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			k_lng_beijiang = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { k_lng_leizhou = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			k_lng_leizhou = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { d_lng_beihai = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			d_lng_beihai = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { d_nan_qinzhou = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			d_nan_qinzhou = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { e_awu_bod = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			e_awu_bod = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { k_orkhon_khangai = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			k_orkhon_khangai = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { k_omno_govi = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			k_omno_govi = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { d_altain_nuruu = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			d_altain_nuruu = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { d_suiyuan = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			d_suiyuan = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { d_hb_suiyuan_omnoegovi = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			d_hb_suiyuan_omnoegovi = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { d_dauria_hulunbuir = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			d_dauria_hulunbuir = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { d_dauria_hinggan = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			d_dauria_hinggan = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { d_dauria_khingan_norte = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			d_dauria_khingan_norte = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { d_tacheng = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			d_tacheng = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { d_yili = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			d_yili = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { d_changji = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			d_changji = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { d_turpan = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			d_turpan = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { d_bayingolin = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			d_bayingolin = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { d_kashgar = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			d_kashgar = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { d_hotan = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			d_hotan = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { d_tarim_zepu = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			d_tarim_zepu = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { d_ruoqiang = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			d_ruoqiang = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		# Bind the three Manchurian border kingdoms as Imperial Tributaries of Gran Yong
+		if = {
+			limit = { k_liaonan_peninsula = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			k_liaonan_peninsula = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { k_changbai_jilin = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			k_changbai_jilin = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+		if = {
+			limit = { k_songnen_harbin = { has_holder = yes holder_scope = { independent = yes is_tributary = no } } }
+			k_songnen_harbin = {
+				holder_scope = {
+					ROOT = { make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary } }
+				}
+			}
+		}
+
+		# Intro narrative popup (awu_collapse.101) disabled on startup per cleanup
+	}
+}
+
+# Fallback initializer (guarantees setup even if started via Ruler Designer or non-standard load)
+character_event = {
+	id = awu_collapse.102
+	hide_window = yes
+
+	only_independent = yes
+	only_playable = yes
+
+	trigger = {
+		has_landed_title = e_awu_yong
+		NOT = { has_global_flag = awu_yong_initialized }
+	}
+
+	mean_time_to_happen = {
+		days = 3
+	}
+
+	immediate = {
+		character_event = { id = awu_collapse.100 }
+	}
+}
+
+# Intro Narrative for Human Emperor of Gran Yong
+narrative_event = {
+	id = awu_collapse.101
+	title = EVTNAME_awu_collapse_101
+	desc = EVTDESC_awu_collapse_101
+	picture = GFX_evt_awu_01_imperial_court_visit
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_collapse_101
+		custom_tooltip = { text = AWU_COLLAPSE_SURVIVAL_TIP }
+	}
+}
+
+# ============================================================================
+# PHASE 1 (3000.2) - The Cracked Dikes (Yellow & Huai Flood + Arrears)
+# ============================================================================
+narrative_event = {
+	id = awu_collapse.110
+	title = EVTNAME_awu_collapse_110
+	desc = EVTDESC_awu_collapse_110
+	picture = GFX_evt_awu_22_monsoon_deluge_clouds
+
+	only_independent = yes
+	only_playable = yes
+
+	has_global_flag = awu_yong_initialized
+	trigger = {
+		has_landed_title = e_awu_yong
+		has_global_flag = awu_yong_initialized
+		NOT = { has_global_flag = awu_act1_dike_crisis }
+		NOT = { has_global_flag = awu_china_shattered }
+		OR = {
+			AND = {
+				year = 3000
+				month = 1
+			}
+			year = 3001
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 18
+	}
+
+	immediate = {
+		set_global_flag = awu_act1_dike_crisis
+		add_character_modifier = {
+			name = awu_china_dike_crisis
+			years = 2
+		}
+		# Notify players in China and neighboring regions
+		any_playable_ruler = {
+			limit = {
+				ai = no
+				NOT = { character = ROOT }
+				capital_scope = {
+					OR = {
+						region = world_china
+						region = world_indochina
+						region = world_korea
+						region = world_japan
+						region = world_manchuria
+					}
+				}
+			}
+			character_event = { id = awu_collapse.111 days = 3 }
+		}
+	}
+
+	# Option A: Empty the emergency granaries to patch the breach (Human mitigation)
+	option = {
+		name = EVTOPTA_awu_collapse_110
+		ai_chance = {
+			factor = 5
+		}
+		wealth = -250
+		prestige = -150
+		1765 = {
+			change_variable = { which = awu_mandate_cohesion value = -5 }
+		}
+		custom_tooltip = { text = AWU_COHESION_MINUS_5 }
+	}
+
+	# Option B: Let the northern prefects pay for their own mud walls
+	option = {
+		name = EVTOPTB_awu_collapse_110
+		ai_chance = {
+			factor = 95
+		}
+		1765 = {
+			change_variable = { which = awu_mandate_cohesion value = -15 }
+		}
+		custom_tooltip = { text = AWU_COHESION_MINUS_15 }
+	}
+}
+
+# Regional notice of Phase 1 flood & arrears
+character_event = {
+	id = awu_collapse.111
+	desc = EVTDESC_awu_collapse_111
+	picture = GFX_evt_awu_22_monsoon_deluge_clouds
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_collapse_111
+	}
+}
+
+# ============================================================================
+# PHASE 2 (3000.4) - Death of Founder Shen Jian & The Broken Regency
+# ============================================================================
+character_event = {
+	id = awu_collapse.200
+	hide_window = yes
+
+	only_independent = yes
+	only_playable = yes
+
+	has_global_flag = awu_act1_dike_crisis
+	trigger = {
+		has_landed_title = e_awu_yong
+		has_global_flag = awu_act1_dike_crisis
+		NOT = { has_global_flag = awu_act2_succession }
+		NOT = { has_global_flag = awu_china_shattered }
+		OR = {
+			AND = {
+				year = 3000
+				month = 3
+			}
+			year = 3001
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 20
+	}
+
+	immediate = {
+		set_global_flag = awu_act2_succession
+		# Schedule hidden province router on Nanjing (1765) BEFORE killing ROOT so succession finishes cleanly
+		1765 = {
+			province_event = { id = awu_collapse.202 days = 3 }
+		}
+		# If the aging founder is still on the throne, his body finally gives out
+		if = {
+			limit = {
+				OR = {
+					character = 200009001
+					age = 55
+				}
+			}
+			death = {
+				death_reason = death_natural
+			}
+		}
+	}
+}
+
+# Hidden province router: fires 3 days after Shen Jian's death when succession is 100% complete
+province_event = {
+	id = awu_collapse.202
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		e_awu_yong = {
+			if = {
+				limit = {
+					has_holder = yes
+					NOT = { has_global_flag = awu_act2_regency_fired }
+					NOT = { has_global_flag = awu_china_shattered }
+					NOT = { has_global_flag = awu_yong_survived }
+				}
+				holder_scope = {
+					narrative_event = { id = awu_collapse.201 }
+				}
+			}
+		}
+	}
+}
+
+# Phase 2 Narrative: The Broken Regency in Nanjing
+narrative_event = {
+	id = awu_collapse.201
+	title = EVTNAME_awu_collapse_201
+	desc = EVTDESC_awu_collapse_201
+	picture = GFX_evt_awu_05_imperial_palace_garden
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = awu_act2_regency_fired
+		add_character_modifier = {
+			name = awu_china_broken_regency
+			years = 2
+		}
+		1765 = {
+			change_variable = { which = awu_mandate_cohesion value = -15 }
+		}
+		# Dispatch Viceroy Kingdom dilemma
+		any_vassal = {
+			limit = {
+				OR = {
+					tier = KING
+					has_character_flag = awu_china_viceroy
+				}
+			}
+			character_event = { id = awu_collapse.210 days = 5 random = 10 }
+		}
+		# Schedule Phase 2B (Wave 1 Breakaway) on Nanjing province so succession cannot cancel it
+		1765 = {
+			province_event = { id = awu_collapse.249 days = 35 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_awu_collapse_201
+		custom_tooltip = { text = AWU_COHESION_MINUS_15 }
+	}
+}
+
+# Phase 2 Interactive Dilemma for Viceroys & Oppressed Zhen Mo Enclaves
+character_event = {
+	id = awu_collapse.210
+	desc = EVTDESC_awu_collapse_210
+	picture = GFX_evt_awu_01_imperial_court_visit
+	is_triggered_only = yes
+
+	# Option A: Swear loyalty to Nanjing
+	option = {
+		name = EVTOPTA_awu_collapse_210
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 0
+				religion = zhen_mo
+			}
+			modifier = {
+				factor = 3
+				trait = content
+			}
+			modifier = {
+				factor = 2
+				opinion = { who = liege value = 40 }
+			}
+		}
+		set_character_flag = awu_loyal_viceroy
+		prestige = 50
+		if = {
+			limit = {
+				OR = {
+					has_landed_title = k_jch_changsha
+					has_landed_title = k_yan_beiping_jidong
+					has_landed_title = k_shu_chuanxi
+					has_landed_title = k_qil_jinan_taishan
+					has_landed_title = k_gua_qin_guanzhong
+					has_landed_title = k_shuanghua
+				}
+			}
+			1765 = {
+				change_variable = { which = awu_mandate_cohesion value = 2 }
+			}
+		}
+	}
+
+	# Option B: Armed Autonomy (withhold taxes, prepare clean break)
+	option = {
+		name = EVTOPTB_awu_collapse_210
+		ai_chance = {
+			factor = 65
+			modifier = {
+				factor = 3
+				religion = zhen_mo
+			}
+		}
+		set_character_flag = awu_rebel_autonomy
+		wealth = 100
+		if = {
+			limit = {
+				OR = {
+					has_landed_title = k_jch_changsha
+					has_landed_title = k_yan_beiping_jidong
+					has_landed_title = k_shu_chuanxi
+					has_landed_title = k_qil_jinan_taishan
+					has_landed_title = k_gua_qin_guanzhong
+					has_landed_title = k_shuanghua
+				}
+			}
+			1765 = {
+				change_variable = { which = awu_mandate_cohesion value = -2 }
+			}
+		}
+	}
+
+	# Option C: Conspire for the Throne (strong claim on e_awu_yong)
+	option = {
+		name = EVTOPTC_awu_collapse_210
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 0
+				religion = zhen_mo
+			}
+			modifier = {
+				factor = 3
+				trait = ambitious
+			}
+			modifier = {
+				factor = 2
+				martial = 14
+			}
+		}
+		set_character_flag = awu_conspirator_viceroy
+		add_claim = e_awu_yong
+		prestige = 100
+		if = {
+			limit = {
+				OR = {
+					has_landed_title = k_jch_changsha
+					has_landed_title = k_yan_beiping_jidong
+					has_landed_title = k_shu_chuanxi
+					has_landed_title = k_qil_jinan_taishan
+					has_landed_title = k_gua_qin_guanzhong
+					has_landed_title = k_shuanghua
+				}
+			}
+			1765 = {
+				change_variable = { which = awu_mandate_cohesion value = -3 }
+			}
+		}
+	}
+}
+
+# ============================================================================
+# PHASE 2B (3000.5-6) - Wave 1 Breakaway: Southern & Southwestern Kingdoms
+# Releases intact de jure kingdoms in e_awu_lingnan (incl. Zhen Mo kingdoms
+# k_lng_guilin & k_lng_hainan), e_awu_shu_jin (k_shu_chuanxi, k_nan_yelang,
+# k_kham), and coastal Jiangnan (k_min_fuzhou, k_jgn_hang). ZERO duchy splits.
+# ============================================================================
+# Wave 1 Safety Net Fallback (guarantees Wave 1 fires by May 3000 even if router timer is interrupted)
+character_event = {
+	id = awu_collapse.248
+	hide_window = yes
+
+	only_independent = yes
+	only_playable = yes
+
+	ai = yes
+	has_global_flag = awu_yong_initialized
+	trigger = {
+		ai = yes
+		has_landed_title = e_awu_yong
+		has_global_flag = awu_yong_initialized
+		NOT = { has_global_flag = awu_wave1_done }
+		NOT = { has_global_flag = awu_china_shattered }
+		NOT = { has_global_flag = awu_yong_survived }
+		OR = {
+			AND = {
+				year = 3000
+				month = 4
+			}
+			year = 3001
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 10
+	}
+
+	immediate = {
+		set_global_flag = awu_act1_dike_crisis
+		set_global_flag = awu_act2_succession
+		set_global_flag = awu_act2_regency_fired
+		narrative_event = { id = awu_collapse.250 }
+	}
+}
+
+province_event = {
+	id = awu_collapse.249
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		e_awu_yong = {
+			if = {
+				limit = { has_holder = yes }
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { has_global_flag = awu_china_shattered }
+							NOT = { has_global_flag = awu_yong_survived }
+							NOT = { has_global_flag = awu_wave1_done }
+						}
+						if = {
+							limit = {
+								OR = {
+									ai = yes
+									1765 = {
+										NOT = { check_variable = { which = awu_mandate_cohesion value = 50 } }
+									}
+								}
+							}
+							narrative_event = { id = awu_collapse.250 }
+						}
+						else = {
+							# Human held Cohesion >= 50 at Wave 1; still check Wave 2 in 75 days
+							1765 = {
+								province_event = { id = awu_collapse.269 days = 75 }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+narrative_event = {
+	id = awu_collapse.250
+	title = EVTNAME_awu_collapse_250
+	desc = EVTDESC_awu_collapse_250
+	picture = GFX_evt_awu_56_zhenmo_pearl_river_junks
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_global_flag = awu_wave1_done }
+		NOT = { has_global_flag = awu_china_shattered }
+		NOT = { has_global_flag = awu_yong_survived }
+	}
+
+	immediate = {
+		set_global_flag = awu_wave1_done
+		1765 = {
+			change_variable = { which = awu_mandate_cohesion value = -5 }
+		}
+
+		# Release Southern & Southwestern de jure kingdoms INTACT (no kingdom destruction, no duchy/county balkanization)
+		any_vassal = {
+			limit = {
+				tier = KING
+				OR = {
+					has_landed_title = k_shuanghua
+					has_landed_title = k_min_fuzhou
+					has_landed_title = k_jgn_hang
+					capital_scope = {
+						OR = {
+							empire = { title = e_awu_lingnan }
+							empire = { title = e_awu_shu_jin }
+							kingdom = { title = k_shuanghua }
+							kingdom = { title = k_min_fuzhou }
+							kingdom = { title = k_jgn_hang }
+						}
+					}
+				}
+			}
+			set_defacto_liege = THIS
+			set_character_flag = awu_china_successor
+			wealth = 250
+			prestige = 250
+			add_character_modifier = {
+				name = awu_warring_states_fervor
+				years = 12
+			}
+			if = {
+				limit = {
+					OR = {
+						religion = zhen_mo
+						has_character_flag = awu_zhenmo_vassal
+					}
+					NOT = { has_character_flag = awu_zhenmo_risen }
+				}
+				set_character_flag = awu_zhenmo_risen
+				narrative_event = { id = awu_collapse.410 days = 2 }
+			}
+		}
+
+		# Regional notice for human players outside Nanjing
+		any_playable_ruler = {
+			limit = {
+				ai = no
+				NOT = { character = ROOT }
+				capital_scope = {
+					OR = {
+						region = world_china
+						region = world_indochina
+						region = world_korea
+						region = world_japan
+						region = world_manchuria
+						region = world_tibet
+						region = world_steppe
+					}
+				}
+			}
+			character_event = { id = awu_collapse.251 days = 3 }
+		}
+
+		# Schedule Phase 3 (Wave 2 Breakaway) 75 days later
+		1765 = {
+			province_event = { id = awu_collapse.269 days = 75 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_awu_collapse_250
+		custom_tooltip = { text = AWU_COHESION_MINUS_5 }
+	}
+}
+
+# Regional notice of Wave 1 Breakaway
+character_event = {
+	id = awu_collapse.251
+	desc = EVTDESC_awu_collapse_251
+	picture = GFX_evt_awu_56_zhenmo_pearl_river_junks
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_collapse_251
+	}
+}
+
+# ============================================================================
+# PHASE 3 (3000.8-9) - Wave 2 Breakaway: North & Northwest Kingdoms
+# Releases all de jure kingdoms in e_awu_yanyun, e_awu_guanzhong_hexi, and
+# e_awu_khangai INTACT (ZERO duchy/county balkanization).
+# ============================================================================
+# Wave 2 Safety Net Fallback (guarantees Wave 2 fires by Aug 3000 for AI Gran Yong)
+character_event = {
+	id = awu_collapse.268
+	hide_window = yes
+
+	only_independent = yes
+	only_playable = yes
+
+	ai = yes
+	has_global_flag = awu_wave1_done
+	trigger = {
+		ai = yes
+		has_landed_title = e_awu_yong
+		has_global_flag = awu_wave1_done
+		NOT = { has_global_flag = awu_wave2_done }
+		NOT = { has_global_flag = awu_china_shattered }
+		NOT = { has_global_flag = awu_yong_survived }
+		OR = {
+			AND = {
+				year = 3000
+				month = 7
+			}
+			year = 3001
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 10
+	}
+
+	immediate = {
+		narrative_event = { id = awu_collapse.270 }
+	}
+}
+
+province_event = {
+	id = awu_collapse.269
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		e_awu_yong = {
+			if = {
+				limit = { has_holder = yes }
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { has_global_flag = awu_china_shattered }
+							NOT = { has_global_flag = awu_yong_survived }
+							NOT = { has_global_flag = awu_wave2_done }
+						}
+						if = {
+							limit = {
+								OR = {
+									ai = yes
+									1765 = {
+										NOT = { check_variable = { which = awu_mandate_cohesion value = 55 } }
+									}
+								}
+							}
+							narrative_event = { id = awu_collapse.270 }
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+narrative_event = {
+	id = awu_collapse.270
+	title = EVTNAME_awu_collapse_270
+	desc = EVTDESC_awu_collapse_270
+	picture = GFX_evt_awu_33_warrior_chronicle_clash
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_global_flag = awu_wave2_done }
+		NOT = { has_global_flag = awu_china_shattered }
+		NOT = { has_global_flag = awu_yong_survived }
+	}
+
+	immediate = {
+		set_global_flag = awu_wave2_done
+		1765 = {
+			change_variable = { which = awu_mandate_cohesion value = -5 }
+		}
+
+		# Release North & Northwest de jure kingdoms INTACT (no kingdom destruction, no duchy balkanization)
+		any_vassal = {
+			limit = {
+				tier = KING
+				capital_scope = {
+					OR = {
+						empire = { title = e_awu_yanyun }
+						empire = { title = e_awu_guanzhong_hexi }
+						empire = { title = e_awu_khangai }
+					}
+				}
+			}
+			set_defacto_liege = THIS
+			set_character_flag = awu_china_successor
+			wealth = 250
+			prestige = 250
+			add_character_modifier = {
+				name = awu_warring_states_fervor
+				years = 12
+			}
+			if = {
+				limit = {
+					OR = {
+						religion = zhen_mo
+						has_character_flag = awu_zhenmo_vassal
+					}
+					NOT = { has_character_flag = awu_zhenmo_risen }
+				}
+				set_character_flag = awu_zhenmo_risen
+				narrative_event = { id = awu_collapse.410 days = 2 }
+			}
+		}
+
+		# Regional notice for human players outside Nanjing
+		any_playable_ruler = {
+			limit = {
+				ai = no
+				NOT = { character = ROOT }
+				capital_scope = {
+					OR = {
+						region = world_china
+						region = world_indochina
+						region = world_korea
+						region = world_japan
+						region = world_manchuria
+						region = world_tibet
+						region = world_steppe
+					}
+				}
+			}
+			character_event = { id = awu_collapse.271 days = 3 }
+		}
+
+		# Schedule Phase 4 (Wave 3 Final Shattering) 75 days later
+		1765 = {
+			province_event = { id = awu_collapse.299 days = 75 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_awu_collapse_270
+		custom_tooltip = { text = AWU_COHESION_MINUS_5 }
+	}
+}
+
+# Regional notice of Wave 2 Breakaway
+character_event = {
+	id = awu_collapse.271
+	desc = EVTDESC_awu_collapse_271
+	picture = GFX_evt_awu_33_warrior_chronicle_clash
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_collapse_271
+	}
+}
+
+# ============================================================================
+# HUMAN EMPEROR PRESSURE EVENT (3000-3001) - Keeps 2-year challenge sharp
+# ============================================================================
+character_event = {
+	id = awu_collapse.310
+	desc = EVTDESC_awu_collapse_310
+	picture = GFX_evt_awu_33_warrior_chronicle_clash
+
+	only_independent = yes
+	only_playable = yes
+
+	ai = no
+	has_global_flag = awu_act2_succession
+	trigger = {
+		ai = no
+		has_landed_title = e_awu_yong
+		has_global_flag = awu_act2_succession
+		NOT = { has_global_flag = awu_china_shattered }
+		NOT = { has_global_flag = awu_yong_survived }
+		NOT = { year = 3002 }
+		NOT = { has_character_flag = awu_recent_crisis_pulse }
+	}
+
+	mean_time_to_happen = {
+		months = 3
+	}
+
+	immediate = {
+		set_character_flag = awu_recent_crisis_pulse
+		character_event = { id = awu_collapse.311 days = 75 }
+	}
+
+	# Pay arrears to hold the garrisons
+	option = {
+		name = EVTOPTA_awu_collapse_310
+		wealth = -150
+		1765 = {
+			change_variable = { which = awu_mandate_cohesion value = 4 }
+		}
+		custom_tooltip = { text = AWU_COHESION_PLUS_4 }
+	}
+
+	# Send the imperial provosts to make an example
+	option = {
+		name = EVTOPTB_awu_collapse_310
+		prestige = -100
+		piety = -50
+		1765 = {
+			change_variable = { which = awu_mandate_cohesion value = 2 }
+		}
+		custom_tooltip = { text = AWU_COHESION_PLUS_2 }
+	}
+
+	# Do nothing - let the provinces burn
+	option = {
+		name = EVTOPTC_awu_collapse_310
+		1765 = {
+			change_variable = { which = awu_mandate_cohesion value = -10 }
+		}
+		custom_tooltip = { text = AWU_COHESION_MINUS_10 }
+	}
+}
+
+character_event = {
+	id = awu_collapse.311
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = awu_recent_crisis_pulse
+	}
+}
+
+# ============================================================================
+# PHASE 4 (3000.11 - 3001.1) - Wave 3 Final Shattering (Night of Broken Seals)
+# Triggered 75 days after Wave 2 for AI (100% deterministic), via MTTH /
+# on_yearly_pulse fallback if any earlier timer stalled, or immediately if a
+# human Emperor drops to Cohesion <= 0 (sweeping any holdovers). ZERO bordergore.
+# ============================================================================
+# Wave 3 MTTH Safety Net Fallback (Nov 3000+ or Year 3001+)
+character_event = {
+	id = awu_collapse.297
+	hide_window = yes
+
+	only_independent = yes
+	only_playable = yes
+
+	ai = yes
+	trigger = {
+		ai = yes
+		has_landed_title = e_awu_yong
+		NOT = { has_global_flag = awu_china_shattered }
+		NOT = { has_global_flag = awu_yong_survived }
+		OR = {
+			AND = {
+				year = 3000
+				month = 10
+				has_global_flag = awu_wave2_done
+			}
+			year = 3001
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 10
+	}
+
+	immediate = {
+		set_global_flag = awu_yong_initialized
+		set_global_flag = awu_act1_dike_crisis
+		set_global_flag = awu_act2_succession
+		set_global_flag = awu_act2_regency_fired
+		set_global_flag = awu_wave3_due
+		narrative_event = { id = awu_collapse.300 }
+	}
+}
+
+# Wave 3 on_yearly_pulse Safety Net (guarantees AI Gran Yong collapses by 3001.1.1)
+character_event = {
+	id = awu_collapse.298
+	only_rulers = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_independent = yes
+	only_playable = yes
+
+	ai = yes
+	trigger = {
+		ai = yes
+		has_landed_title = e_awu_yong
+		year = 3001
+		NOT = { has_global_flag = awu_china_shattered }
+		NOT = { has_global_flag = awu_yong_survived }
+	}
+
+	immediate = {
+		set_global_flag = awu_yong_initialized
+		set_global_flag = awu_act1_dike_crisis
+		set_global_flag = awu_act2_succession
+		set_global_flag = awu_act2_regency_fired
+		set_global_flag = awu_wave3_due
+		narrative_event = { id = awu_collapse.300 }
+	}
+}
+
+province_event = {
+	id = awu_collapse.299
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		e_awu_yong = {
+			if = {
+				limit = { has_holder = yes }
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { has_global_flag = awu_china_shattered }
+							NOT = { has_global_flag = awu_yong_survived }
+							ai = yes
+						}
+						set_global_flag = awu_wave3_due
+						narrative_event = { id = awu_collapse.300 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Human Emperor Cohesion <= 0 Collapse Detector
+character_event = {
+	id = awu_collapse.301
+	hide_window = yes
+
+	only_independent = yes
+	only_playable = yes
+
+	ai = no
+	has_global_flag = awu_act2_succession
+	trigger = {
+		ai = no
+		has_landed_title = e_awu_yong
+		has_global_flag = awu_act2_succession
+		NOT = { has_global_flag = awu_china_shattered }
+		NOT = { has_global_flag = awu_yong_survived }
+		1765 = {
+			NOT = { check_variable = { which = awu_mandate_cohesion value = 1 } }
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 5
+	}
+
+	immediate = {
+		narrative_event = { id = awu_collapse.300 }
+	}
+}
+
+narrative_event = {
+	id = awu_collapse.300
+	title = EVTNAME_awu_collapse_300
+	desc = EVTDESC_awu_collapse_300
+	picture = GFX_evt_awu_57_conqueror_war_banner
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = e_awu_yong
+		NOT = { has_global_flag = awu_china_shattered }
+		NOT = { has_global_flag = awu_yong_survived }
+	}
+
+	immediate = {
+		set_global_flag = awu_china_shattered
+
+		# Release ALL Imperial Tributaries (Dai Viet, Manchuria, Guangzhou, Tibet, Mongolia, Xinjiang)
+		any_tributary = {
+			set_character_flag = awu_freed_yong_tributary
+			ROOT = { remove_tributary = PREV }
+			if = {
+				limit = {
+					OR = {
+						has_landed_title = e_awu_bod
+						has_landed_title = k_shuanghua
+						has_landed_title = k_lng_guangzhou
+						has_landed_title = k_lng_macau
+						has_landed_title = k_lng_siyi
+						has_landed_title = k_lng_chaoshan
+						has_landed_title = k_lng_dongjiang
+						has_landed_title = k_lng_beijiang
+						has_landed_title = k_lng_leizhou
+						has_landed_title = d_lng_beihai
+						has_landed_title = d_nan_qinzhou
+						has_landed_title = k_orkhon_khangai
+						has_landed_title = k_omno_govi
+						has_landed_title = d_altain_nuruu
+						has_landed_title = d_suiyuan
+						has_landed_title = d_hb_suiyuan_omnoegovi
+						has_landed_title = d_dauria_hulunbuir
+						has_landed_title = d_dauria_hinggan
+						has_landed_title = d_dauria_khingan_norte
+						has_landed_title = d_tacheng
+						has_landed_title = d_yili
+						has_landed_title = d_changji
+						has_landed_title = d_turpan
+						has_landed_title = d_bayingolin
+						has_landed_title = d_kashgar
+						has_landed_title = d_hotan
+						has_landed_title = d_tarim_zepu
+						has_landed_title = d_ruoqiang
+					}
+				}
+				character_event = { id = awu_aofinal.100 days = 12 }
+			}
+		}
+		e_awu_dai_viet = {
+			holder_scope = {
+				if = {
+					limit = { religion = bac_ca_cult NOT = { has_global_flag = awu_viet_awakening_fired } }
+					narrative_event = { id = awu_viet.100 days = 10 }
+				}
+			}
+		}
+		# Unleash the Manchurian tribal storm and the Paektu spark once Yong collapses
+		if = {
+			limit = { NOT = { has_global_flag = awu_manchuria_storm_triggered } }
+			set_global_flag = awu_manchuria_storm_triggered
+			if = {
+				limit = { k_liaonan_peninsula = { has_holder = yes } }
+				k_liaonan_peninsula = { holder_scope = { character_event = { id = awu_manchuria.100 days = 25 } } }
+			}
+			else_if = {
+				limit = { k_songnen_harbin = { has_holder = yes } }
+				k_songnen_harbin = { holder_scope = { character_event = { id = awu_manchuria.100 days = 25 } } }
+			}
+			else = {
+				character_event = { id = awu_manchuria.100 days = 25 }
+			}
+		}
+		# Collapse the Sacred Empire of Tibet (e_awu_bod) when Gran Yong falls
+		if = {
+			limit = { NOT = { has_global_flag = awu_tibet_collapse_triggered } e_awu_bod = { has_holder = yes } }
+			set_global_flag = awu_tibet_collapse_triggered
+			e_awu_bod = { holder_scope = { character_event = { id = awu_aofinal.110 days = 14 } } }
+		}
+		# Trigger restrained post-Yong frontier duchy aftershocks in India and Asia (Vietnam 100% intact)
+		if = {
+			limit = { NOT = { has_global_flag = awu_asia_aftershock_triggered } }
+			set_global_flag = awu_asia_aftershock_triggered
+			character_event = { id = awu_aofinal.120 days = 18 }
+		}
+		# Trigger the Yunnan Domino Effect over northern Burma and Thailand
+		if = {
+			limit = { NOT = { has_global_flag = awu_yunnan_domino_triggered } }
+			set_global_flag = awu_yunnan_domino_triggered
+			if = {
+				limit = { k_ira_shan = { has_holder = yes } }
+				k_ira_shan = { holder_scope = { character_event = { id = awu_siamburma.100 days = 35 } } }
+			}
+			else_if = {
+				limit = { k_ira_wunpawng = { has_holder = yes } }
+				k_ira_wunpawng = { holder_scope = { character_event = { id = awu_siamburma.100 days = 35 } } }
+			}
+			else = {
+				character_event = { id = awu_siamburma.100 days = 35 }
+			}
+		}
+
+		# Clear collapse debuffs on the Remnant and award the Broken Imperial Seal
+		remove_character_modifier = awu_china_dike_crisis
+		remove_character_modifier = awu_china_bankrupt_treasury
+		remove_character_modifier = awu_china_broken_regency
+		remove_character_modifier = awu_honolulu_panic
+		remove_character_modifier = awu_honolulu_panic_mild
+		set_character_flag = awu_china_successor
+		add_artifact = awu_broken_imperial_seal
+		add_character_modifier = {
+			name = awu_warring_states_fervor
+			years = 12
+		}
+
+		# LAYER 1: Release ALL remaining de jure Kingdoms INTACT (Yangtze/Huai heartland + any Wave 1/2 holdovers)
+		any_vassal = {
+			limit = {
+				tier = KING
+			}
+			set_defacto_liege = THIS
+			set_character_flag = awu_china_successor
+			wealth = 250
+			prestige = 250
+			add_character_modifier = {
+				name = awu_warring_states_fervor
+				years = 12
+			}
+			if = {
+				limit = {
+					OR = {
+						religion = zhen_mo
+						has_character_flag = awu_zhenmo_vassal
+					}
+					NOT = { has_character_flag = awu_zhenmo_risen }
+				}
+				set_character_flag = awu_zhenmo_risen
+				narrative_event = { id = awu_collapse.410 days = 2 }
+			}
+		}
+
+		# LAYER 2A: Anti-balkanization safety net - if any direct Duke belongs to an uncreated de jure kingdom
+		# (e.g. if a player destroyed a kingdom title before collapse), crown that de jure kingdom intact.
+		any_vassal = {
+			limit = {
+				tier = DUKE
+				NOT = { has_character_flag = awu_imperial_capital_guard }
+				NOT = { has_landed_title = d_jgn_jinling }
+				capital_scope = {
+					kingdom = {
+						has_holder = no
+					}
+				}
+			}
+			save_event_target_as = awu_new_king
+			capital_scope = {
+				kingdom = {
+					grant_title = event_target:awu_new_king
+				}
+			}
+			set_defacto_liege = THIS
+			set_character_flag = awu_china_successor
+			wealth = 250
+			prestige = 250
+			add_character_modifier = {
+				name = awu_warring_states_fervor
+				years = 12
+			}
+			if = {
+				limit = {
+					OR = {
+						religion = zhen_mo
+						has_character_flag = awu_zhenmo_vassal
+					}
+					NOT = { has_character_flag = awu_zhenmo_risen }
+				}
+				set_character_flag = awu_zhenmo_risen
+				narrative_event = { id = awu_collapse.410 days = 2 }
+			}
+			clear_event_target = awu_new_king
+		}
+
+		# LAYER 2B: Fold any remaining non-King direct vassal (except Nanjing capital guard) under its de jure King
+		# so ZERO stray independent duchies or single-county enclaves ever spawn on collapse.
+		any_vassal = {
+			limit = {
+				lower_tier_than = KING
+				NOT = { has_character_flag = awu_imperial_capital_guard }
+				NOT = { has_landed_title = d_jgn_jinling }
+				capital_scope = {
+					kingdom = {
+						has_holder = yes
+						holder_scope = {
+							NOT = { character = ROOT }
+						}
+					}
+				}
+			}
+			save_event_target_as = awu_stray_vassal
+			capital_scope = {
+				kingdom = {
+					holder_scope = {
+						save_event_target_as = awu_dejure_king
+					}
+				}
+			}
+			set_defacto_liege = event_target:awu_dejure_king
+			clear_event_target = awu_dejure_king
+			clear_event_target = awu_stray_vassal
+		}
+
+		# LAYER 3: IMPERIAL RETREAT TO TAIWAN (k_min_taiwan, excluding Ryukyuan c_awu_sakishima)
+		# The Gran Yong court evacuates Nanjing across the strait to Taipei and digs in on Taiwan,
+		# handing Nanjing (d_jgn_jinling) cleanly to Jiangsu (k_hya_huaiyang) so the mainland has 0 enclaves.
+		# Never usurps land from a human player in Taiwan.
+		c_taipei = {
+			if = {
+				limit = {
+					holder_scope = {
+						ai = yes
+						top_liege = { ai = yes }
+						NOT = { character = ROOT }
+					}
+				}
+				location = {
+					capital_holding = {
+						grant_title_no_opinion = ROOT
+					}
+				}
+				grant_title_no_opinion = ROOT
+			}
+		}
+		c_keelung = {
+			if = {
+				limit = {
+					holder_scope = {
+						ai = yes
+						top_liege = { ai = yes }
+						NOT = { character = ROOT }
+					}
+				}
+				location = {
+					capital_holding = {
+						grant_title_no_opinion = ROOT
+					}
+				}
+				grant_title_no_opinion = ROOT
+			}
+		}
+		c_banqiao = {
+			if = {
+				limit = {
+					holder_scope = {
+						ai = yes
+						top_liege = { ai = yes }
+						NOT = { character = ROOT }
+					}
+				}
+				location = {
+					capital_holding = {
+						grant_title_no_opinion = ROOT
+					}
+				}
+				grant_title_no_opinion = ROOT
+			}
+		}
+		c_taoyuan = {
+			if = {
+				limit = {
+					holder_scope = {
+						ai = yes
+						top_liege = { ai = yes }
+						NOT = { character = ROOT }
+					}
+				}
+				location = {
+					capital_holding = {
+						grant_title_no_opinion = ROOT
+					}
+				}
+				grant_title_no_opinion = ROOT
+			}
+		}
+		# Fallback landing if a human player held all four northern counties
+		if = {
+			limit = {
+				NOT = {
+					any_demesne_title = {
+						tier = COUNT
+						de_jure_liege_or_above = k_min_taiwan
+					}
+				}
+			}
+			k_min_taiwan = {
+				any_direct_de_jure_vassal_title = {
+					any_direct_de_jure_vassal_title = {
+						limit = {
+							tier = COUNT
+							NOT = { title = c_awu_sakishima }
+							NOT = { title = c_penghu }
+							NOT = { title = c_yushan }
+							holder_scope = {
+								ai = yes
+								top_liege = { ai = yes }
+								NOT = { has_landed_title = k_awu_hawaii }
+								NOT = { top_liege = { has_landed_title = k_awu_hawaii } }
+								NOT = { character = ROOT }
+							}
+						}
+						if = {
+							limit = {
+								ROOT = {
+									NOT = {
+										any_demesne_title = {
+											tier = COUNT
+											de_jure_liege_or_above = k_min_taiwan
+										}
+									}
+								}
+							}
+							location = {
+								capital_holding = {
+									grant_title_no_opinion = ROOT
+								}
+							}
+							grant_title_no_opinion = ROOT
+						}
+					}
+				}
+			}
+		}
+
+		# Only complete the Taiwan relocation & Nanjing evacuation if ROOT successfully secured a Taiwan foothold
+		if = {
+			limit = {
+				any_demesne_title = {
+					tier = COUNT
+					de_jure_liege_or_above = k_min_taiwan
+				}
+			}
+			set_global_flag = awu_yong_retreated_to_taiwan
+
+			# Grant Kingdom of Taiwan and Keelung Duchy if unheld or AI-held
+			d_min_taiwan_keelung = {
+				if = {
+					limit = {
+						OR = {
+							has_holder = no
+							holder_scope = {
+								ai = yes
+								top_liege = { ai = yes }
+							}
+						}
+					}
+					grant_title_no_opinion = ROOT
+				}
+			}
+			k_min_taiwan = {
+				if = {
+					limit = {
+						OR = {
+							has_holder = no
+							holder_scope = {
+								ai = yes
+								top_liege = { ai = yes }
+							}
+						}
+					}
+					grant_title_no_opinion = ROOT
+				}
+			}
+
+			# Move Imperial Capital to Taipei (1358), or fallback Taiwan holding
+			if = {
+				limit = {
+					1358 = {
+						capital_holding = { holder = ROOT }
+					}
+				}
+				1358 = {
+					capital_holding = {
+						ROOT = { capital = PREV }
+					}
+				}
+			}
+			else = {
+				random_demesne_title = {
+					limit = {
+						tier = COUNT
+						de_jure_liege_or_above = k_min_taiwan
+					}
+					location = {
+						capital_holding = {
+							if = {
+								limit = { holder = ROOT }
+								ROOT = { capital = PREV }
+							}
+						}
+					}
+				}
+			}
+
+			# Vassalize the Gran Templo Solar (d_sol_blanco) in Taiwan's mountains to the exiled Son of the Sun
+			d_sol_blanco = {
+				if = {
+					limit = {
+						has_holder = yes
+						holder_scope = {
+							ai = yes
+							top_liege = { ai = yes }
+							NOT = { character = ROOT }
+							NOT = { is_liege_or_above = ROOT }
+						}
+					}
+					holder_scope = {
+						set_defacto_liege = ROOT
+						opinion = {
+							modifier = opinion_grateful
+							who = ROOT
+							years = 25
+						}
+					}
+				}
+			}
+
+			# Bring the rest of Taiwan Island (AI rulers below King tier only, excluding Sakishima and Hawaiian Penghu) under the Yong Exile Bastion
+			k_min_taiwan = {
+				any_direct_de_jure_vassal_title = {
+					any_direct_de_jure_vassal_title = {
+						limit = {
+							tier = COUNT
+							NOT = { title = c_awu_sakishima }
+							NOT = { title = c_penghu }
+							has_holder = yes
+							holder_scope = {
+								ai = yes
+								top_liege = { ai = yes }
+								lower_tier_than = KING
+								NOT = { has_landed_title = k_awu_hawaii }
+								NOT = { top_liege = { has_landed_title = k_awu_hawaii } }
+								NOT = { character = ROOT }
+								NOT = { is_liege_or_above = ROOT }
+							}
+						}
+						holder_scope = {
+							set_defacto_liege = ROOT
+						}
+					}
+				}
+			}
+
+			# Evacuate Nanjing & all remaining mainland holdings cleanly to Jiangsu (k_hya_huaiyang)
+			k_hya_huaiyang = {
+				if = {
+					limit = {
+						has_holder = yes
+						holder_scope = { NOT = { character = ROOT } }
+					}
+					holder_scope = {
+						save_event_target_as = awu_nanjing_taker
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { event_target:awu_nanjing_taker = { is_alive = yes } } }
+				k_hya_wanzhong = {
+					if = {
+						limit = {
+							has_holder = yes
+							holder_scope = { NOT = { character = ROOT } }
+						}
+						holder_scope = {
+							save_event_target_as = awu_nanjing_taker
+						}
+					}
+				}
+			}
+			if = {
+				limit = { event_target:awu_nanjing_taker = { is_alive = yes } }
+				any_vassal = {
+					limit = {
+						NOT = {
+							capital_scope = {
+								kingdom = { title = k_min_taiwan }
+							}
+						}
+					}
+					set_defacto_liege = event_target:awu_nanjing_taker
+				}
+				any_demesne_title = {
+					limit = {
+						tier = COUNT
+						NOT = { de_jure_liege_or_above = k_min_taiwan }
+					}
+					location = {
+						any_province_holding = {
+							limit = { holder = ROOT }
+							grant_title_no_opinion = event_target:awu_nanjing_taker
+						}
+					}
+					grant_title_no_opinion = event_target:awu_nanjing_taker
+				}
+				any_demesne_title = {
+					limit = {
+						tier = DUKE
+						NOT = { de_jure_liege_or_above = k_min_taiwan }
+					}
+					grant_title_no_opinion = event_target:awu_nanjing_taker
+				}
+			}
+			clear_event_target = awu_nanjing_taker
+
+			# Fortify the Exiled Yong Court on Taiwan so it endures across the strait
+			wealth = 400
+			prestige = 300
+			add_character_modifier = {
+				name = awu_taiwan_exile_bastion
+				years = 25
+			}
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 1600 1600 }
+							pikemen = { 1200 1200 }
+							archers = { 1200 1200 }
+							light_infantry = { 1000 1000 }
+						}
+						attrition = 0.5
+						maintenance_multiplier = 0.25
+						disband_on_peace = no
+					}
+					spawn_fleet = {
+						province = closest
+						owner = ROOT
+						troops = {
+							galleys = { 45 45 }
+						}
+						disband_on_peace = no
+					}
+				}
+			}
+		}
+
+		# GLOBAL DISPATCH: Notify China & Asian neighbors of Warring States & Frontier Opportunism
+		any_playable_ruler = {
+			limit = {
+				NOT = { character = ROOT }
+				capital_scope = {
+					OR = {
+						region = world_china
+						region = world_indochina
+						region = world_korea
+						region = world_japan
+						region = world_manchuria
+						region = world_tibet
+						region = world_steppe
+					}
+				}
+			}
+			if = {
+				limit = {
+					independent = yes
+					OR = {
+						NOT = { culture_group = han }
+						has_landed_title = k_shuanghua
+						has_landed_title = k_lng_guangzhou
+						has_landed_title = k_lng_macau
+						has_landed_title = k_lng_siyi
+						has_landed_title = k_lng_chaoshan
+						has_landed_title = k_lng_dongjiang
+						has_landed_title = k_lng_beijiang
+						has_landed_title = k_lng_leizhou
+						has_landed_title = d_lng_beihai
+						has_landed_title = d_nan_qinzhou
+					}
+				}
+				narrative_event = { id = awu_collapse.420 days = 4 }
+			}
+			else = {
+				narrative_event = { id = awu_collapse.400 days = 3 }
+			}
+		}
+
+		# Cross-Pacific echo to human players in Union de Deseret & Hawaii
+		any_playable_ruler = {
+			limit = {
+				ai = no
+				NOT = { character = ROOT }
+				OR = {
+					has_landed_title = e_awu_deseret_union
+					has_landed_title = c_awu_oahu
+					capital_scope = {
+						OR = {
+							region = world_cascadia
+							region = world_california
+							region = world_deseret_southwest
+							region = world_baja_sonora
+							region = world_polynesia
+						}
+					}
+				}
+			}
+			character_event = { id = awu_honolulu.200 days = 6 }
+		}
+
+		# Accelerate Union de Deseret crisis if still alive when Great Yong collapses
+		e_awu_deseret_union = {
+			if = {
+				limit = {
+					has_holder = yes
+					NOT = { has_global_flag = awu_deseret_shattered }
+					NOT = { has_global_flag = awu_deseret_survived }
+				}
+				holder_scope = {
+					narrative_event = { id = awu_deseret.150 days = 5 }
+				}
+			}
+		}
+
+		# Scatter the fallen Yong dynasty across the world & land 4 exiles in the Americas
+		character_event = { id = awu_collapse.430 days = 5 }
+	}
+
+	option = {
+		name = EVTOPTA_awu_collapse_300
+		custom_tooltip = { text = AWU_WARRING_STATES_UNLOCKED_TIP }
+	}
+}
+
+# ============================================================================
+# POST-COLLAPSE (3001+) - World Notice, Zhen Mo Uprising & Frontier Opportunism
+# ============================================================================
+
+# Global Narrative for Chinese Successors & Regional Rulers
+narrative_event = {
+	id = awu_collapse.400
+	title = EVTNAME_awu_collapse_400
+	desc = EVTDESC_awu_collapse_400
+	picture = GFX_evt_awu_57_conqueror_war_banner
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_collapse_400
+		custom_tooltip = { text = AWU_WARRING_STATES_UNLOCKED_TIP }
+	}
+}
+
+# Zhen Mo Enclave Uprising (Wave 1 / Final Shattering)
+narrative_event = {
+	id = awu_collapse.410
+	title = EVTNAME_awu_collapse_410
+	desc = EVTDESC_awu_collapse_410
+	picture = GFX_evt_awu_56_zhenmo_pearl_river_junks
+	is_triggered_only = yes
+
+	immediate = {
+		set_character_flag = awu_zhenmo_risen
+		add_character_modifier = {
+			name = awu_zhenmo_liberation_fervor
+			years = 10
+		}
+		wealth = 150
+		prestige = 200
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					troops = {
+						light_infantry = { 900 900 }
+						archers = { 450 450 }
+						heavy_infantry = { 350 350 }
+					}
+					attrition = 0.5
+					maintenance_multiplier = 0.25
+					disband_on_peace = no
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_awu_collapse_410
+	}
+}
+
+# Frontier Opportunism Notice for Neighbors & Free Shuanghua (Hong Kong-Macao)
+narrative_event = {
+	id = awu_collapse.420
+	title = EVTNAME_awu_collapse_420
+	desc = EVTDESC_awu_collapse_420
+	picture = GFX_evt_awu_33_warrior_chronicle_clash
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_collapse_420
+		custom_tooltip = { text = AWU_FRONTIER_OPPORTUNISM_TIP }
+	}
+}
+
+# ============================================================================
+# PLAYER VICTORY (3002+) - He Who Held Up the Sky
+# ============================================================================
+narrative_event = {
+	id = awu_collapse.500
+	title = EVTNAME_awu_collapse_500
+	desc = EVTDESC_awu_collapse_500
+	picture = GFX_evt_awu_47_festival_gold_scenes_a
+
+	only_independent = yes
+	only_playable = yes
+
+	war = no
+	has_global_flag = awu_yong_initialized
+	trigger = {
+		has_landed_title = e_awu_yong
+		has_global_flag = awu_yong_initialized
+		NOT = { has_global_flag = awu_china_shattered }
+		NOT = { has_global_flag = awu_yong_survived }
+		year = 3002
+		war = no
+		1765 = {
+			check_variable = { which = awu_mandate_cohesion value = 60 }
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 15
+	}
+
+	immediate = {
+		set_global_flag = awu_yong_survived
+		remove_character_modifier = awu_china_dike_crisis
+		remove_character_modifier = awu_china_bankrupt_treasury
+		remove_character_modifier = awu_china_broken_regency
+		remove_character_modifier = awu_honolulu_panic
+		remove_character_modifier = awu_honolulu_panic_mild
+		add_character_modifier = {
+			name = awu_mandate_restored
+			years = 20
+		}
+		prestige = 1000
+		wealth = 300
+		create_bloodline = {
+			type = awu_held_up_the_sky
+		}
+	}
+
+	option = {
+		name = EVTOPTA_awu_collapse_500
+	}
+}
+
+# Late Collapse Fallback (if human Emperor hits 3003 with cohesion still < 60)
+character_event = {
+	id = awu_collapse.501
+	hide_window = yes
+
+	only_independent = yes
+	only_playable = yes
+
+	ai = no
+	has_global_flag = awu_act2_succession
+	trigger = {
+		ai = no
+		has_landed_title = e_awu_yong
+		has_global_flag = awu_act2_succession
+		NOT = { has_global_flag = awu_china_shattered }
+		NOT = { has_global_flag = awu_yong_survived }
+		year = 3003
+		1765 = {
+			NOT = { check_variable = { which = awu_mandate_cohesion value = 60 } }
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 30
+	}
+
+	immediate = {
+		1765 = {
+			set_variable = { which = awu_mandate_cohesion value = 0 }
+		}
+		narrative_event = { id = awu_collapse.300 days = 1 }
+	}
+}
+
+# ============================================================================
+# IMPERIAL RESTORATION NOTICE (Post-Collapse Reforging)
+# ============================================================================
+narrative_event = {
+	id = awu_collapse.600
+	title = EVTNAME_awu_collapse_600
+	desc = EVTDESC_awu_collapse_600
+	picture = GFX_evt_awu_01_imperial_court_visit
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_collapse_600
+	}
+}
+
+# ============================================================================
+# YONG DYNASTY GLOBAL DIASPORA & 4 EXILE LORDSHIPS IN THE AMERICAS
+# ============================================================================
+character_event = {
+	id = awu_collapse.430
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = awu_china_shattered
+		NOT = { has_global_flag = awu_yong_diaspora_done }
+	}
+
+	immediate = {
+		set_global_flag = awu_yong_diaspora_done
+
+		# --- EXILE 1: California Coast (c_awu_w_san_luis_obispo, 4392) ---
+		if = {
+			limit = {
+				any_dynasty_member = {
+					is_alive = yes
+					is_adult = yes
+					is_ruler = no
+					is_landed = no
+					is_incapable = no
+					prisoner = no
+					NOT = { character = ROOT }
+					NOT = { is_primary_heir = ROOT }
+					NOT = { has_character_flag = awu_yong_exile }
+				}
+			}
+			random_dynasty_member = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					is_ruler = no
+					is_landed = no
+					is_incapable = no
+					prisoner = no
+					NOT = { character = ROOT }
+					NOT = { is_primary_heir = ROOT }
+					NOT = { has_character_flag = awu_yong_exile }
+				}
+				preferred_limit = {
+					is_female = no
+					martial = 8
+				}
+				save_event_target_as = awu_exile_1
+			}
+		}
+		else = {
+			create_character = {
+				dynasty = ROOT
+				religion = ROOT
+				culture = ROOT
+				random_traits = yes
+				age = 27
+				female = no
+			}
+			new_character = {
+				save_event_target_as = awu_exile_1
+			}
+		}
+		event_target:awu_exile_1 = {
+			set_character_flag = awu_yong_exile
+			set_character_flag = awu_yong_american_exile
+			if = {
+				limit = {
+					c_awu_w_san_luis_obispo = {
+						holder_scope = { ai = yes }
+					}
+				}
+				c_awu_w_san_luis_obispo = {
+					usurp_title_plus_barony_if_unlanded = {
+						target = event_target:awu_exile_1
+						type = invasion
+					}
+				}
+			}
+			else = {
+				random_province = {
+					limit = {
+						port = yes
+						OR = {
+							region = world_california
+							region = world_cascadia
+						}
+						owner = {
+							ai = yes
+							is_nomadic = no
+							NOT = { has_character_flag = awu_yong_american_exile }
+						}
+					}
+					county = {
+						usurp_title_plus_barony_if_unlanded = {
+							target = event_target:awu_exile_1
+							type = invasion
+						}
+					}
+				}
+			}
+			if = {
+				limit = { is_landed = yes }
+				set_defacto_liege = THIS
+				wealth = 250
+				prestige = 250
+				add_weak_claim = e_awu_yong
+				add_character_modifier = {
+					name = awu_yong_exile_resolve
+					years = 12
+				}
+				any_spouse = {
+					limit = { is_alive = yes is_ruler = no is_landed = no }
+					set_character_flag = awu_yong_exile
+					move_character = event_target:awu_exile_1
+				}
+				any_child = {
+					limit = { is_alive = yes is_ruler = no is_landed = no NOT = { is_primary_heir = ROOT } }
+					set_character_flag = awu_yong_exile
+					move_character = event_target:awu_exile_1
+				}
+				capital_scope = {
+					event_target:awu_exile_1 = {
+						spawn_unit = {
+							province = PREV
+							home = PREV
+							owner = event_target:awu_exile_1
+							troops = {
+								light_infantry = { 700 700 }
+								archers = { 450 450 }
+								heavy_infantry = { 350 350 }
+							}
+							attrition = 0.5
+							maintenance_multiplier = 0.25
+							disband_on_peace = no
+						}
+					}
+				}
+			}
+		}
+
+		# --- EXILE 2: Baja California Coast (c_awu_g_los_cabos, 4666) ---
+		if = {
+			limit = {
+				any_dynasty_member = {
+					is_alive = yes
+					is_adult = yes
+					is_ruler = no
+					is_landed = no
+					is_incapable = no
+					prisoner = no
+					NOT = { character = ROOT }
+					NOT = { is_primary_heir = ROOT }
+					NOT = { has_character_flag = awu_yong_exile }
+				}
+			}
+			random_dynasty_member = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					is_ruler = no
+					is_landed = no
+					is_incapable = no
+					prisoner = no
+					NOT = { character = ROOT }
+					NOT = { is_primary_heir = ROOT }
+					NOT = { has_character_flag = awu_yong_exile }
+				}
+				preferred_limit = {
+					is_female = no
+					stewardship = 8
+				}
+				save_event_target_as = awu_exile_2
+			}
+		}
+		else = {
+			create_character = {
+				dynasty = ROOT
+				religion = ROOT
+				culture = ROOT
+				random_traits = yes
+				age = 29
+				female = no
+			}
+			new_character = {
+				save_event_target_as = awu_exile_2
+			}
+		}
+		event_target:awu_exile_2 = {
+			set_character_flag = awu_yong_exile
+			set_character_flag = awu_yong_american_exile
+			if = {
+				limit = {
+					c_awu_g_los_cabos = {
+						holder_scope = { ai = yes }
+					}
+				}
+				c_awu_g_los_cabos = {
+					usurp_title_plus_barony_if_unlanded = {
+						target = event_target:awu_exile_2
+						type = invasion
+					}
+				}
+			}
+			else = {
+				random_province = {
+					limit = {
+						port = yes
+						OR = {
+							region = world_baja_sonora
+							region = world_california
+						}
+						owner = {
+							ai = yes
+							is_nomadic = no
+							NOT = { has_character_flag = awu_yong_american_exile }
+						}
+					}
+					county = {
+						usurp_title_plus_barony_if_unlanded = {
+							target = event_target:awu_exile_2
+							type = invasion
+						}
+					}
+				}
+			}
+			if = {
+				limit = { is_landed = yes }
+				set_defacto_liege = THIS
+				wealth = 250
+				prestige = 250
+				add_weak_claim = e_awu_yong
+				add_character_modifier = {
+					name = awu_yong_exile_resolve
+					years = 12
+				}
+				any_spouse = {
+					limit = { is_alive = yes is_ruler = no is_landed = no }
+					set_character_flag = awu_yong_exile
+					move_character = event_target:awu_exile_2
+				}
+				any_child = {
+					limit = { is_alive = yes is_ruler = no is_landed = no NOT = { is_primary_heir = ROOT } }
+					set_character_flag = awu_yong_exile
+					move_character = event_target:awu_exile_2
+				}
+				capital_scope = {
+					event_target:awu_exile_2 = {
+						spawn_unit = {
+							province = PREV
+							home = PREV
+							owner = event_target:awu_exile_2
+							troops = {
+								light_infantry = { 700 700 }
+								archers = { 450 450 }
+								heavy_infantry = { 350 350 }
+							}
+							attrition = 0.5
+							maintenance_multiplier = 0.25
+							disband_on_peace = no
+						}
+					}
+				}
+			}
+		}
+
+		# --- EXILE 3: Pacific Mexico (c_awu_a_colima, 5009) ---
+		if = {
+			limit = {
+				any_dynasty_member = {
+					is_alive = yes
+					is_adult = yes
+					is_ruler = no
+					is_landed = no
+					is_incapable = no
+					prisoner = no
+					NOT = { character = ROOT }
+					NOT = { is_primary_heir = ROOT }
+					NOT = { has_character_flag = awu_yong_exile }
+				}
+			}
+			random_dynasty_member = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					is_ruler = no
+					is_landed = no
+					is_incapable = no
+					prisoner = no
+					NOT = { character = ROOT }
+					NOT = { is_primary_heir = ROOT }
+					NOT = { has_character_flag = awu_yong_exile }
+				}
+				preferred_limit = {
+					is_female = no
+					diplomacy = 8
+				}
+				save_event_target_as = awu_exile_3
+			}
+		}
+		else = {
+			create_character = {
+				dynasty = ROOT
+				religion = ROOT
+				culture = ROOT
+				random_traits = yes
+				age = 25
+				female = no
+			}
+			new_character = {
+				save_event_target_as = awu_exile_3
+			}
+		}
+		event_target:awu_exile_3 = {
+			set_character_flag = awu_yong_exile
+			set_character_flag = awu_yong_american_exile
+			if = {
+				limit = {
+					c_awu_a_colima = {
+						holder_scope = { ai = yes }
+					}
+				}
+				c_awu_a_colima = {
+					usurp_title_plus_barony_if_unlanded = {
+						target = event_target:awu_exile_3
+						type = invasion
+					}
+				}
+			}
+			else = {
+				random_province = {
+					limit = {
+						port = yes
+						OR = {
+							region = world_mexico_caribbean
+							region = world_central_america
+						}
+						owner = {
+							ai = yes
+							is_nomadic = no
+							NOT = { has_character_flag = awu_yong_american_exile }
+						}
+					}
+					county = {
+						usurp_title_plus_barony_if_unlanded = {
+							target = event_target:awu_exile_3
+							type = invasion
+						}
+					}
+				}
+			}
+			if = {
+				limit = { is_landed = yes }
+				set_defacto_liege = THIS
+				wealth = 250
+				prestige = 250
+				add_weak_claim = e_awu_yong
+				add_character_modifier = {
+					name = awu_yong_exile_resolve
+					years = 12
+				}
+				any_spouse = {
+					limit = { is_alive = yes is_ruler = no is_landed = no }
+					set_character_flag = awu_yong_exile
+					move_character = event_target:awu_exile_3
+				}
+				any_child = {
+					limit = { is_alive = yes is_ruler = no is_landed = no NOT = { is_primary_heir = ROOT } }
+					set_character_flag = awu_yong_exile
+					move_character = event_target:awu_exile_3
+				}
+				capital_scope = {
+					event_target:awu_exile_3 = {
+						spawn_unit = {
+							province = PREV
+							home = PREV
+							owner = event_target:awu_exile_3
+							troops = {
+								light_infantry = { 700 700 }
+								archers = { 450 450 }
+								heavy_infantry = { 350 350 }
+							}
+							attrition = 0.5
+							maintenance_multiplier = 0.25
+							disband_on_peace = no
+						}
+					}
+				}
+			}
+		}
+
+		# --- EXILE 4: Pacific South America / Peru (c_awu_a_piura, 5094) ---
+		if = {
+			limit = {
+				any_dynasty_member = {
+					is_alive = yes
+					is_adult = yes
+					is_ruler = no
+					is_landed = no
+					is_incapable = no
+					prisoner = no
+					NOT = { character = ROOT }
+					NOT = { is_primary_heir = ROOT }
+					NOT = { has_character_flag = awu_yong_exile }
+				}
+			}
+			random_dynasty_member = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					is_ruler = no
+					is_landed = no
+					is_incapable = no
+					prisoner = no
+					NOT = { character = ROOT }
+					NOT = { is_primary_heir = ROOT }
+					NOT = { has_character_flag = awu_yong_exile }
+				}
+				preferred_limit = {
+					is_female = no
+					martial = 7
+				}
+				save_event_target_as = awu_exile_4
+			}
+		}
+		else = {
+			create_character = {
+				dynasty = ROOT
+				religion = ROOT
+				culture = ROOT
+				random_traits = yes
+				age = 31
+				female = no
+			}
+			new_character = {
+				save_event_target_as = awu_exile_4
+			}
+		}
+		event_target:awu_exile_4 = {
+			set_character_flag = awu_yong_exile
+			set_character_flag = awu_yong_american_exile
+			if = {
+				limit = {
+					c_awu_a_piura = {
+						holder_scope = { ai = yes }
+					}
+				}
+				c_awu_a_piura = {
+					usurp_title_plus_barony_if_unlanded = {
+						target = event_target:awu_exile_4
+						type = invasion
+					}
+				}
+			}
+			else = {
+				random_province = {
+					limit = {
+						port = yes
+						OR = {
+							region = world_northern_andes
+							region = world_central_america
+						}
+						owner = {
+							ai = yes
+							is_nomadic = no
+							NOT = { has_character_flag = awu_yong_american_exile }
+						}
+					}
+					county = {
+						usurp_title_plus_barony_if_unlanded = {
+							target = event_target:awu_exile_4
+							type = invasion
+						}
+					}
+				}
+			}
+			if = {
+				limit = { is_landed = yes }
+				set_defacto_liege = THIS
+				wealth = 250
+				prestige = 250
+				add_weak_claim = e_awu_yong
+				add_character_modifier = {
+					name = awu_yong_exile_resolve
+					years = 12
+				}
+				any_spouse = {
+					limit = { is_alive = yes is_ruler = no is_landed = no }
+					set_character_flag = awu_yong_exile
+					move_character = event_target:awu_exile_4
+				}
+				any_child = {
+					limit = { is_alive = yes is_ruler = no is_landed = no NOT = { is_primary_heir = ROOT } }
+					set_character_flag = awu_yong_exile
+					move_character = event_target:awu_exile_4
+				}
+				capital_scope = {
+					event_target:awu_exile_4 = {
+						spawn_unit = {
+							province = PREV
+							home = PREV
+							owner = event_target:awu_exile_4
+							troops = {
+								light_infantry = { 700 700 }
+								archers = { 450 450 }
+								heavy_infantry = { 350 350 }
+							}
+							attrition = 0.5
+							maintenance_multiplier = 0.25
+							disband_on_peace = no
+						}
+					}
+				}
+			}
+		}
+
+		# --- GLOBAL DIASPORA: Scatter ALL remaining unlanded Yong dynasty members across the world ---
+		any_dynasty_member = {
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				is_ruler = no
+				is_landed = no
+				prisoner = no
+				NOT = { character = ROOT }
+				NOT = { is_primary_heir = ROOT }
+				NOT = { has_character_flag = awu_yong_exile }
+			}
+			set_character_flag = awu_yong_exile
+			wealth = 35
+			random_list = {
+				20 = {
+					random_independent_ruler = {
+						limit = {
+							is_landed = yes
+							NOT = { same_realm = ROOT }
+							capital_scope = {
+								OR = {
+									region = world_japan
+									region = world_korea
+									region = world_indochina
+									region = world_nusantara
+								}
+							}
+						}
+						save_event_target_as = awu_exile_host
+					}
+				}
+				20 = {
+					random_independent_ruler = {
+						limit = {
+							is_landed = yes
+							NOT = { same_realm = ROOT }
+							capital_scope = {
+								OR = {
+									region = world_india
+									region = world_tibet
+									region = world_persia
+									region = world_steppe
+									region = world_indus_khorasan
+								}
+							}
+						}
+						save_event_target_as = awu_exile_host
+					}
+				}
+				15 = {
+					random_independent_ruler = {
+						limit = {
+							is_landed = yes
+							NOT = { same_realm = ROOT }
+							capital_scope = {
+								OR = {
+									region = world_oceania
+									region = world_polynesia
+									region = world_siberia
+								}
+							}
+						}
+						save_event_target_as = awu_exile_host
+					}
+				}
+				20 = {
+					random_independent_ruler = {
+						limit = {
+							is_landed = yes
+							NOT = { same_realm = ROOT }
+							capital_scope = {
+								OR = {
+									region = world_cascadia
+									region = world_california
+									region = world_baja_sonora
+									region = world_plains_great_lakes
+									region = world_american_south
+									region = world_canada_hudson
+								}
+							}
+						}
+						save_event_target_as = awu_exile_host
+					}
+				}
+				15 = {
+					random_independent_ruler = {
+						limit = {
+							is_landed = yes
+							NOT = { same_realm = ROOT }
+							capital_scope = {
+								OR = {
+									region = world_mexico_caribbean
+									region = world_central_america
+								}
+							}
+						}
+						save_event_target_as = awu_exile_host
+					}
+				}
+				10 = {
+					random_independent_ruler = {
+						limit = {
+							is_landed = yes
+							NOT = { same_realm = ROOT }
+							capital_scope = {
+								region = world_northern_andes
+							}
+						}
+						save_event_target_as = awu_exile_host
+					}
+				}
+			}
+			if = {
+				limit = { event_target:awu_exile_host = { is_alive = yes } }
+				move_character = event_target:awu_exile_host
+				any_spouse = {
+					limit = { is_alive = yes is_ruler = no is_landed = no NOT = { has_character_flag = awu_yong_exile } }
+					set_character_flag = awu_yong_exile
+					move_character = event_target:awu_exile_host
+				}
+				any_child = {
+					limit = { is_alive = yes is_adult = no is_ruler = no is_landed = no NOT = { is_primary_heir = ROOT } NOT = { has_character_flag = awu_yong_exile } }
+					set_character_flag = awu_yong_exile
+					move_character = event_target:awu_exile_host
+				}
+			}
+			clear_event_target = awu_exile_host
+		}
+
+		# Catch any remaining unparented minor dynasty members still in Nanjing
+		any_dynasty_member = {
+			limit = {
+				is_alive = yes
+				is_ruler = no
+				is_landed = no
+				prisoner = no
+				NOT = { character = ROOT }
+				NOT = { is_primary_heir = ROOT }
+				NOT = { has_character_flag = awu_yong_exile }
+			}
+			set_character_flag = awu_yong_exile
+			random_independent_ruler = {
+				limit = {
+					is_landed = yes
+					NOT = { same_realm = ROOT }
+					capital_scope = {
+						NOT = { region = world_china }
+					}
+				}
+				save_event_target_as = awu_exile_host
+			}
+			if = {
+				limit = { event_target:awu_exile_host = { is_alive = yes } }
+				move_character = event_target:awu_exile_host
+			}
+			clear_event_target = awu_exile_host
+		}
+
+		# Notify human players in China, Hawaii, and Pacific/Latin America
+		if = {
+			limit = { ai = no }
+			narrative_event = { id = awu_collapse.431 days = 2 }
+		}
+		any_playable_ruler = {
+			limit = {
+				ai = no
+				NOT = { character = ROOT }
+				capital_scope = {
+					OR = {
+						region = world_china
+						region = world_polynesia
+						region = world_cascadia
+						region = world_california
+						region = world_baja_sonora
+						region = world_mexico_caribbean
+						region = world_central_america
+						region = world_northern_andes
+					}
+				}
+			}
+			narrative_event = { id = awu_collapse.431 days = 3 }
+		}
+	}
+}
+
+# Narrative Notice: The Scattering of the Yong Clan & Four American Exile Shores
+narrative_event = {
+	id = awu_collapse.431
+	title = EVTNAME_awu_collapse_431
+	desc = EVTDESC_awu_collapse_431
+	picture = GFX_evt_awu_11_maritime_southern_ships
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_collapse_431
+	}
+}

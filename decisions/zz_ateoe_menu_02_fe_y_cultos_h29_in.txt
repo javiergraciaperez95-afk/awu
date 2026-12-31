@@ -1,0 +1,379 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_menu_02_fe_y_cultos_h29_in.txt)
+
+decisions = {
+	ateoe_h29_in_jain_jnanabhandara_audit = {
+		only_playable = yes
+		ai_check_interval = 60
+		potential = {
+			religion = jain
+			OR = { ai = yes has_character_flag = ateoe_ui_show_fe }
+			is_landed = yes
+			age = 16
+		}
+		allow = {
+			prisoner = no
+			war = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			piety = 40
+			scaled_wealth = { value = 0.15 min = 25 max = 90 }
+			NOT = { has_character_modifier = ateoe_h29_in_cd_jain_audit }
+		}
+		effect = {
+			piety = -40
+			scaled_wealth = { value = -0.15 min = -25 max = -90 }
+			add_character_modifier = { name = ateoe_h29_in_cd_jain_audit years = 12 hidden = yes }
+			custom_tooltip = { text = ateoe_h29_in_jain_jnanabhandara_audit_tt }
+			hidden_tooltip = { character_event = { id = ateoe_h29_in.1 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 1.5 learning = 12 }
+			modifier = { factor = 0.5 trait = greedy }
+		}
+	}
+
+	ateoe_h29_in_warkari_pandharpur_wari = {
+		only_playable = yes
+		ai_check_interval = 60
+		potential = {
+			religion = warkari
+			OR = { ai = yes has_character_flag = ateoe_ui_show_fe }
+			is_landed = yes
+			age = 16
+		}
+		allow = {
+			prisoner = no
+			war = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			piety = 35
+			NOT = { has_character_modifier = ateoe_h29_in_cd_warkari_wari }
+		}
+		effect = {
+			piety = -35
+			add_character_modifier = { name = ateoe_h29_in_cd_warkari_wari years = 12 hidden = yes }
+			custom_tooltip = { text = ateoe_h29_in_warkari_pandharpur_wari_tt }
+			hidden_tooltip = { character_event = { id = ateoe_h29_in.10 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 1.5 trait = zealous }
+			modifier = { factor = 0.4 trait = slothful }
+		}
+	}
+
+	ateoe_h29_in_koyapunem_ghotul_council = {
+		only_playable = yes
+		ai_check_interval = 60
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_fe }
+			OR = {
+				religion = koyapunem
+				religion = koyapunem_reformed
+			}
+			is_landed = yes
+			age = 16
+		}
+		allow = {
+			prisoner = no
+			war = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			piety = 30
+			prestige = 40
+			NOT = { has_character_modifier = ateoe_h29_in_cd_koya_ghotul }
+		}
+		effect = {
+			piety = -30
+			prestige = -40
+			add_character_modifier = { name = ateoe_h29_in_cd_koya_ghotul years = 10 hidden = yes }
+			custom_tooltip = { text = ateoe_h29_in_koyapunem_ghotul_council_tt }
+			hidden_tooltip = { character_event = { id = ateoe_h29_in.20 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 1.4 trait = just }
+		}
+	}
+}
+
+settlement_decisions = {
+	ateoe_h29_in_jain_marble_tirtha = {
+		only_playable = yes
+		filter = sub_realm_owned
+		ai_target_filter = sub_realm_owned
+		ai_check_interval = 72
+		from_potential = {
+			is_playable = yes
+			religion = jain
+			NOT = { trait = incapable }
+		}
+		potential = {
+			holding_type = temple
+			holder_scope = {
+				OR = {
+					character = FROM
+					any_liege = { character = FROM }
+				}
+			}
+			location = {
+				NOT = { has_province_modifier = ateoe_h29_in_pm_jain_tirtha }
+				NOT = { has_province_modifier = ateoe_h29_in_pm_jain_tirtha_fort }
+			}
+		}
+		allow = {
+			FROM = {
+				prisoner = no
+				war = no
+				wealth = 60
+				piety = 30
+			}
+		}
+		effect = {
+			FROM = {
+				wealth = -60
+				piety = -30
+			}
+			location = { save_event_target_as = h29_in_tirtha_prov }
+			custom_tooltip = { text = ateoe_h29_in_jain_marble_tirtha_tt }
+			hidden_tooltip = {
+				FROM = { character_event = { id = ateoe_h29_in.4 } }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.15
+			modifier = { factor = 1.6 FROM = { wealth = 200 } }
+		}
+	}
+}
+
+title_decisions = {
+	ateoe_h29_in_warkari_palkhi_truce = {
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		ai_check_interval = 72
+		from_potential = {
+			is_playable = yes
+			religion = warkari
+			NOT = { trait = incapable }
+		}
+		potential = {
+			tier = COUNT
+			holder_scope = { character = FROM }
+			location = {
+				NOT = { has_province_modifier = ateoe_h29_in_pm_palkhi_corridor }
+			}
+		}
+		allow = {
+			FROM = {
+				prisoner = no
+				piety = 35
+				wealth = 25
+			}
+		}
+		effect = {
+			FROM = {
+				piety = -35
+				wealth = -25
+			}
+			location = { save_event_target_as = h29_in_palkhi_prov }
+			custom_tooltip = { text = ateoe_h29_in_warkari_palkhi_truce_tt }
+			hidden_tooltip = {
+				FROM = { character_event = { id = ateoe_h29_in.14 } }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.12
+			modifier = { factor = 1.8 FROM = { war = no } }
+		}
+	}
+
+	ateoe_h29_in_koyapunem_penkara_grove = {
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		ai_check_interval = 72
+		from_potential = {
+			is_playable = yes
+			OR = {
+				religion = koyapunem
+				religion = koyapunem_reformed
+			}
+			NOT = { trait = incapable }
+		}
+		potential = {
+			tier = COUNT
+			holder_scope = { character = FROM }
+			location = {
+				NOT = { has_province_modifier = ateoe_h29_in_pm_penkara_grove }
+			}
+		}
+		allow = {
+			FROM = {
+				prisoner = no
+				piety = 40
+				wealth = 20
+			}
+		}
+		effect = {
+			FROM = {
+				piety = -40
+				wealth = -20
+			}
+			location = { save_event_target_as = h29_in_penkara_prov }
+			custom_tooltip = { text = ateoe_h29_in_koyapunem_penkara_grove_tt }
+			hidden_tooltip = {
+				FROM = { character_event = { id = ateoe_h29_in.23 } }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.15
+			modifier = { factor = 1.5 FROM = { piety = 150 } }
+		}
+	}
+}
+
+targetted_decisions = {
+	ateoe_h29_in_jain_paryushana_forgiveness = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = vassals
+		ai_check_interval = 60
+		from_potential = {
+			is_playable = yes
+			religion = jain
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+		potential = {
+			is_adult = yes
+			NOT = { character = FROM }
+			prisoner = no
+			NOT = { has_opinion_modifier = { who = FROM modifier = ateoe_h29_in_op_michchhami_accepted } }
+		}
+		allow = {
+			FROM = {
+				prestige = 50
+				wealth = 20
+				NOT = { has_character_modifier = ateoe_h29_in_cd_jain_paryushana }
+			}
+		}
+		effect = {
+			FROM = {
+				prestige = -50
+				wealth = -20
+				add_character_modifier = { name = ateoe_h29_in_cd_jain_paryushana years = 6 hidden = yes }
+			}
+			save_event_target_as = h29_in_jain_peer
+			custom_tooltip = { text = ateoe_h29_in_jain_paryushana_forgiveness_tt }
+			hidden_tooltip = {
+				FROM = { character_event = { id = ateoe_h29_in.5 } }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.12
+			modifier = { factor = 2.0 is_rival = FROM }
+			modifier = { factor = 0.2 opinion = { who = FROM value = 35 } }
+		}
+	}
+
+	ateoe_h29_in_warkari_pangat_honor = {
+		only_playable = yes
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 60
+		from_potential = {
+			is_playable = yes
+			religion = warkari
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+		potential = {
+			is_adult = yes
+			is_lowborn = yes
+			NOT = { character = FROM }
+			prisoner = no
+			NOT = { has_opinion_modifier = { who = FROM modifier = ateoe_h29_in_op_pangat_honored } }
+		}
+		allow = {
+			FROM = {
+				wealth = 15
+				piety = 20
+				NOT = { has_character_modifier = ateoe_h29_in_cd_warkari_pangat }
+			}
+		}
+		effect = {
+			FROM = {
+				wealth = -15
+				piety = -20
+				add_character_modifier = { name = ateoe_h29_in_cd_warkari_pangat years = 6 hidden = yes }
+			}
+			save_event_target_as = h29_in_warkari_guest
+			custom_tooltip = { text = ateoe_h29_in_warkari_pangat_honor_tt }
+			hidden_tooltip = {
+				FROM = { character_event = { id = ateoe_h29_in.13 } }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.15
+			modifier = { factor = 1.6 FROM = { trait = humble } }
+			modifier = { factor = 0.2 FROM = { trait = proud } }
+		}
+	}
+
+	ateoe_h29_in_koyapunem_saga_adoption = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = vassals
+		ai_check_interval = 60
+		from_potential = {
+			is_playable = yes
+			OR = {
+				religion = koyapunem
+				religion = koyapunem_reformed
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+		potential = {
+			is_adult = yes
+			NOT = { character = FROM }
+			prisoner = no
+			NOT = { has_opinion_modifier = { who = FROM modifier = ateoe_h29_in_op_persa_pen_kin } }
+		}
+		allow = {
+			FROM = {
+				piety = 30
+				wealth = 15
+				NOT = { has_character_modifier = ateoe_h29_in_cd_koya_saga }
+			}
+		}
+		effect = {
+			FROM = {
+				piety = -30
+				wealth = -15
+				add_character_modifier = { name = ateoe_h29_in_cd_koya_saga years = 8 hidden = yes }
+			}
+			save_event_target_as = h29_in_koya_kin
+			custom_tooltip = { text = ateoe_h29_in_koyapunem_saga_adoption_tt }
+			hidden_tooltip = {
+				FROM = { character_event = { id = ateoe_h29_in.24 } }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.15
+			modifier = { factor = 1.8 is_vassal_or_below = FROM }
+		}
+	}
+}

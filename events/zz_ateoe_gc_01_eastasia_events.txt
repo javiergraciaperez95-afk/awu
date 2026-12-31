@@ -1,0 +1,359 @@
+# Block 1 East Asia & Sinic - Asymmetric Council Loops & Active Office Events
+namespace = ateoe_govc
+
+# 1010: MANDATE - Outer Court Scholars vs Inner Court Eunuchs Factional Clash!
+character_event = {
+	id = ateoe_govc.1010
+	desc = EVTDESC_ateoe_govc_1010
+	picture = GFX_evt_council
+	is_triggered_only = yes
+
+	trigger = {
+		government = chinese_mandate_government
+		any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_mandate_secretary }
+		any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_mandate_eunuch }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_govc_1010
+		remove_character_modifier = ateoe_gcl_mandate_eunuchs_backed
+		add_character_modifier = { name = ateoe_gcl_mandate_scholars_backed years = 5 }
+		prestige = 60
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_1010
+		remove_character_modifier = ateoe_gcl_mandate_scholars_backed
+		add_character_modifier = { name = ateoe_gcl_mandate_eunuchs_backed years = 5 }
+		wealth = 80
+		ai_chance = { factor = 45 }
+	}
+}
+
+# 1011: MANDATE - Jinshi Imperial Examinations Spawn Elite 16+ Scholar!
+character_event = {
+	id = ateoe_govc.1011
+	desc = EVTDESC_ateoe_govc_1011
+	picture = GFX_evt_library
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_1011
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			religion = ROOT
+			culture = ROOT
+			age = 26
+			attributes = { stewardship = 14 learning = 15 }
+			trait = scholarly_theologian
+		}
+		prestige = 50
+	}
+}
+
+# 1012: MANDATE - Jinyiwei Palace Counter-Spy Sweep
+character_event = {
+	id = ateoe_govc.1012
+	desc = EVTDESC_ateoe_govc_1012
+	picture = GFX_evt_council
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_1012
+		add_character_modifier = { name = ateoe_gcl_mandate_eunuchs_backed years = 4 }
+		if = {
+			limit = { event_target:gc_officer = { intrigue = 14 } }
+			wealth = 90
+		}
+	}
+}
+
+# 1020: SINIC - Entrenched Circuit Intendant Skims Taxes (Corruption Loop!)
+character_event = {
+	id = ateoe_govc.1020
+	desc = EVTDESC_ateoe_govc_1020
+	picture = GFX_evt_emissary
+	is_triggered_only = yes
+
+	trigger = {
+		government = sinic_bureaucracy_government
+		any_courtier_or_vassal = {
+			has_minor_title = title_ateoe_gc_sinic_intendant
+			OR = { trait = greedy trait = deceitful NOT = { opinion = { who = ROOT value = 0 } } }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_govc_1020
+		random_courtier_or_vassal = {
+			limit = { has_minor_title = title_ateoe_gc_sinic_intendant }
+			remove_title = title_ateoe_gc_sinic_intendant
+		}
+		prestige = 40
+		ai_chance = { factor = 70 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_1020
+		add_character_modifier = { name = ateoe_gcl_sinic_intendant_skim years = 4 }
+		ai_chance = { factor = 30 }
+	}
+}
+
+# 1021: SINIC - Cadastral Land-Register Audit (scales to Stewardship!)
+character_event = {
+	id = ateoe_govc.1021
+	desc = EVTDESC_ateoe_govc_1021
+	picture = GFX_evt_market
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_1021
+		if = {
+			limit = { event_target:gc_officer = { stewardship = 14 } }
+			wealth = 180
+			prestige = 50
+		}
+		else_if = {
+			limit = { event_target:gc_officer = { stewardship = 10 } }
+			wealth = 100
+		}
+		else = {
+			wealth = 40
+		}
+	}
+}
+
+# 1030: FIVE-YUAN - Examination Yuan Merit Audit (Annual Aura vs Censure!)
+character_event = {
+	id = ateoe_govc.1030
+	only_playable = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		government = five_yuan_republic_government
+		is_playable = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_courtier_or_vassal = {
+					has_minor_title = title_ateoe_gc_yuan_exam
+					learning = 14
+				}
+			}
+			remove_character_modifier = ateoe_gcl_yuan_censure
+			add_character_modifier = { name = ateoe_gcl_yuan_merit_service days = 400 }
+		}
+		else_if = {
+			limit = {
+				NOT = { any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_yuan_exam } }
+				higher_tier_than = COUNT
+			}
+			remove_character_modifier = ateoe_gcl_yuan_merit_service
+			add_character_modifier = { name = ateoe_gcl_yuan_censure days = 400 }
+		}
+	}
+}
+
+# 1031: FIVE-YUAN - Civil Service Exam Spawns 16+ Meritocratic Minister!
+character_event = {
+	id = ateoe_govc.1031
+	desc = EVTDESC_ateoe_govc_1031
+	picture = GFX_evt_library
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_1031
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			religion = ROOT
+			culture = ROOT
+			age = 27
+			attributes = { diplomacy = 13 stewardship = 15 learning = 13 }
+			trait = fortune_builder
+		}
+		prestige = 40
+	}
+}
+
+# 1040: CONFEDERATION (Sichuan) - Annual Diet Quorum Check
+character_event = {
+	id = ateoe_govc.1040
+	only_rulers = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		government = confederation_government
+		higher_tier_than = COUNT
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_confed_chancellor }
+				any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_confed_delegate count = 2 }
+			}
+			add_character_modifier = { name = ateoe_gcl_confed_harmony days = 400 }
+		}
+	}
+}
+
+# 1041: CONFEDERATION - Federal Defense Dues Raised!
+character_event = {
+	id = ateoe_govc.1041
+	desc = EVTDESC_ateoe_govc_1041
+	picture = GFX_evt_council
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_1041
+		if = {
+			limit = { event_target:gc_officer = { stewardship = 14 } }
+			wealth = 220
+		}
+		else = {
+			wealth = 120
+		}
+	}
+}
+
+# 1050: WARLORD CLIQUE - Dujun Barracks Extortion / Mutiny Ultimatum!
+character_event = {
+	id = ateoe_govc.1050
+	desc = EVTDESC_ateoe_govc_1050
+	picture = GFX_evt_battle
+	is_triggered_only = yes
+
+	trigger = {
+		government = warlord_clique_government
+		NOT = { has_character_modifier = ateoe_gcl_warlord_silver_pay }
+		any_courtier_or_vassal = {
+			has_minor_title = title_ateoe_gc_warlord_dujun
+			OR = {
+				NOT = { opinion = { who = ROOT value = -10 } }
+				ROOT = { NOT = { wealth = 0 } }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_govc_1050
+		wealth = -80
+		add_character_modifier = { name = ateoe_gcl_warlord_silver_pay years = 4 }
+		ai_chance = { factor = 65 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_1050
+		add_character_modifier = { name = ateoe_gcl_warlord_mutiny years = 4 }
+		prestige = -75
+		ai_chance = { factor = 35 }
+	}
+}
+
+# 1051: WARLORD CLIQUE - Press Irregular Regiments (Spawns Event Troops!)
+character_event = {
+	id = ateoe_govc.1051
+	desc = EVTDESC_ateoe_govc_1051
+	picture = GFX_evt_battle
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_1051
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					owner = ROOT
+					troops = {
+						light_infantry = { 650 650 }
+						archers = { 350 350 }
+					}
+					attrition = 1.0
+					disband_on_peace = yes
+					maintenance_multiplier = 0.25
+				}
+			}
+		}
+	}
+}
+
+# 1060: RITSURYO - Onmyoji Announces Auspicious Star vs Kataimi Taboo Year!
+character_event = {
+	id = ateoe_govc.1060
+	desc = EVTDESC_ateoe_govc_1060
+	picture = GFX_evt_comet
+	is_triggered_only = yes
+
+	trigger = {
+		government = ritsuryo_government
+		any_courtier_or_vassal = { has_minor_title = title_ateoe_go_ritsuryo_onmyoji }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_govc_1060
+		random_list = {
+			65 = {
+				remove_character_modifier = ateoe_gcl_ritsuryo_kataimi
+				add_character_modifier = { name = ateoe_gcl_ritsuryo_auspicious years = 4 }
+			}
+			35 = {
+				add_character_modifier = { name = ateoe_gcl_ritsuryo_kataimi years = 3 }
+			}
+		}
+	}
+}
+
+# 1061: RITSURYO - Onmyoji Purification Divination
+character_event = {
+	id = ateoe_govc.1061
+	desc = EVTDESC_ateoe_govc_1061
+	picture = GFX_evt_monk
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_1061
+		add_character_modifier = { name = ateoe_gcl_ritsuryo_auspicious years = 4 }
+		if = {
+			limit = { trait = stressed }
+			remove_trait = stressed
+		}
+		piety = 50
+	}
+}
+
+# 1070: BAKUHAN - Ometsuke Secret Dossier on Ambitious Daimyo!
+character_event = {
+	id = ateoe_govc.1070
+	desc = EVTDESC_ateoe_govc_1070
+	picture = GFX_evt_council
+	is_triggered_only = yes
+
+	trigger = {
+		government = bakuhan_government
+		any_courtier_or_vassal = {
+			has_minor_title = title_ateoe_gc_bakuhan_ometsuke
+			intrigue = 12
+		}
+		any_vassal = {
+			higher_tier_than = BARON
+			NOT = { opinion = { who = ROOT value = 20 } }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_govc_1070
+		add_character_modifier = { name = ateoe_gcl_bakuhan_sankin_order years = 5 }
+		wealth = 75
+		prestige = 50
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_1070
+		prestige = 80
+		piety = 40
+	}
+}

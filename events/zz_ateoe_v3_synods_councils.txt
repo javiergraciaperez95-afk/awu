@@ -1,0 +1,630 @@
+# ============================================================================
+# A World Unmade- Theological Synods & 5 Great Councils
+# Zero any_character, zero MTTH. Uses random_realm_lord/any_playable_ruler.
+# ============================================================================
+namespace = ateoe_v3_syn
+
+# Synod Stage 1: Opening & Choosing the Doctrinal Agenda
+narrative_event = {
+	id = ateoe_v3_syn.1
+	title = EVTTITLE_ATEOE_V3_SYN_1
+	desc = EVTDESC_ATEOE_V3_SYN_1
+	picture = GFX_evt_church_council
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	immediate = {
+		random_realm_lord = {
+			limit = { ai = yes is_adult = yes prisoner = no religion = ROOT NOT = { character = ROOT } }
+			save_event_target_as = ateoe_synod_guest
+		}
+		if = {
+			limit = { NOT = { event_target:ateoe_synod_guest = { is_alive = yes } } }
+			random_courtier = {
+				limit = { ai = yes is_adult = yes prisoner = no religion = ROOT }
+				save_event_target_as = ateoe_synod_guest
+			}
+		}
+	}
+	option = {
+		name = EVTOPTA_ATEOE_V3_SYN_1
+		set_character_flag = ateoe_v3_syn_ag_orthodoxy
+		hidden_tooltip = { character_event = { id = ateoe_v3_syn.2 days = 10 } }
+		ai_chance = { factor = 25 modifier = { factor = 2 trait = zealous } }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_V3_SYN_1
+		set_character_flag = ateoe_v3_syn_ag_charity
+		hidden_tooltip = { character_event = { id = ateoe_v3_syn.2 days = 10 } }
+		ai_chance = { factor = 20 modifier = { factor = 2 trait = charitable } }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_V3_SYN_1
+		set_character_flag = ateoe_v3_syn_ag_scholarship
+		hidden_tooltip = { character_event = { id = ateoe_v3_syn.2 days = 10 } }
+		ai_chance = { factor = 25 modifier = { factor = 2 learning = 12 } }
+	}
+	option = {
+		name = EVTOPTD_ATEOE_V3_SYN_1
+		if = {
+			limit = { OR = { trait = brave trait = wroth martial = 14 } }
+			set_character_flag = ateoe_v3_syn_ag_militancy
+		}
+		else = {
+			set_character_flag = ateoe_v3_syn_ag_harmony
+		}
+		hidden_tooltip = { character_event = { id = ateoe_v3_syn.2 days = 10 } }
+		ai_chance = { factor = 30 }
+	}
+}
+
+# Synod Stage 2: The Theological Disputation
+character_event = {
+	id = ateoe_v3_syn.2
+	title = EVTTITLE_ATEOE_V3_SYN_2
+	desc = EVTDESC_ATEOE_V3_SYN_2
+	picture = GFX_evt_council_quarrelling
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_SYN_2
+		trigger = { learning = 12 }
+		tooltip_info = learning
+		piety = 50
+		set_character_flag = ateoe_v3_syn_won
+		if = { limit = { event_target:ateoe_synod_guest = { is_alive = yes } } reverse_opinion = { who = event_target:ateoe_synod_guest modifier = opinion_ateoe_v3_synod_ally } }
+		hidden_tooltip = { character_event = { id = ateoe_v3_syn.3 days = 10 } }
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_V3_SYN_2
+		trigger = { diplomacy = 12 }
+		tooltip_info = diplomacy
+		prestige = 50
+		set_character_flag = ateoe_v3_syn_won
+		if = { limit = { event_target:ateoe_synod_guest = { is_alive = yes } } reverse_opinion = { who = event_target:ateoe_synod_guest modifier = opinion_ateoe_v3_synod_grateful } }
+		hidden_tooltip = { character_event = { id = ateoe_v3_syn.3 days = 10 } }
+		ai_chance = { factor = 45 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_V3_SYN_2
+		trigger = { wealth = 60 }
+		wealth = -60
+		set_character_flag = ateoe_v3_syn_won
+		hidden_tooltip = { character_event = { id = ateoe_v3_syn.3 days = 10 } }
+		ai_chance = { factor = 25 }
+	}
+	option = {
+		name = EVTOPTD_ATEOE_V3_SYN_2
+		random_list = {
+			55 = { set_character_flag = ateoe_v3_syn_won prestige = 30 }
+			45 = {
+				set_character_flag = ateoe_v3_syn_lost
+				if = { limit = { event_target:ateoe_synod_guest = { is_alive = yes } } reverse_opinion = { who = event_target:ateoe_synod_guest modifier = opinion_ateoe_v3_synod_rival } }
+			}
+		}
+		hidden_tooltip = { character_event = { id = ateoe_v3_syn.3 days = 10 } }
+		ai_chance = { factor = 15 }
+	}
+}
+
+# Synod Stage 3: Ancient Manuscript Brought Before the Assembly
+character_event = {
+	id = ateoe_v3_syn.3
+	title = EVTTITLE_ATEOE_V3_SYN_3
+	desc = EVTDESC_ATEOE_V3_SYN_3
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	after = {
+		hidden_tooltip = {
+			if = {
+				limit = { has_character_flag = ateoe_v3_syn_lost }
+				narrative_event = { id = ateoe_v3_syn.5 days = 10 }
+			}
+			else = {
+				narrative_event = { id = ateoe_v3_syn.4 days = 10 }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTA_ATEOE_V3_SYN_3
+		culture_techpoints = 30
+		piety = 25
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_V3_SYN_3
+		piety = 75
+		ai_chance = { factor = 35 modifier = { factor = 2 trait = zealous } }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_V3_SYN_3
+		prestige = 50
+		wealth = 35
+		ai_chance = { factor = 25 }
+	}
+}
+
+# Synod Stage 4: Triumphant Closing of the Synod
+narrative_event = {
+	id = ateoe_v3_syn.4
+	title = EVTTITLE_ATEOE_V3_SYN_4
+	desc = EVTDESC_ATEOE_V3_SYN_4
+	picture = GFX_evt_council_agreement
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_SYN_4
+		piety = 120
+		prestige = 120
+		religion_authority = { modifier = ateoe_v3_synod_ra_boost years = 10 }
+		add_character_modifier = { name = ateoe_v3_synod_cooldown days = 3650 }
+		if = { limit = { has_character_flag = ateoe_v3_syn_ag_orthodoxy } add_character_modifier = { name = ateoe_v3_synod_orthodoxy days = 3650 } }
+		else_if = { limit = { has_character_flag = ateoe_v3_syn_ag_charity } add_character_modifier = { name = ateoe_v3_synod_charity days = 3650 } }
+		else_if = { limit = { has_character_flag = ateoe_v3_syn_ag_scholarship } add_character_modifier = { name = ateoe_v3_synod_scholarship days = 3650 } }
+		else_if = { limit = { has_character_flag = ateoe_v3_syn_ag_militancy } add_character_modifier = { name = ateoe_v3_synod_militancy days = 3650 } }
+		else = { add_character_modifier = { name = ateoe_v3_synod_harmony days = 3650 } }
+		hidden_tooltip = {
+			if = {
+				limit = { NOT = { has_character_flag = ateoe_v3_has_virtue } NOT = { has_character_flag = ateoe_v3_has_stigma } }
+				random = { chance = 30 character_event = { id = ateoe_v3_br.10 days = 15 } }
+			}
+			clr_character_flag = ateoe_v3_synod_active
+			clr_character_flag = ateoe_v3_syn_ag_orthodoxy
+			clr_character_flag = ateoe_v3_syn_ag_charity
+			clr_character_flag = ateoe_v3_syn_ag_scholarship
+			clr_character_flag = ateoe_v3_syn_ag_harmony
+			clr_character_flag = ateoe_v3_syn_ag_militancy
+			clr_character_flag = ateoe_v3_syn_won
+			clr_character_flag = ateoe_v3_syn_lost
+		}
+	}
+}
+
+# Synod Stage 5: Contested Closing of the Synod
+narrative_event = {
+	id = ateoe_v3_syn.5
+	title = EVTTITLE_ATEOE_V3_SYN_5
+	desc = EVTDESC_ATEOE_V3_SYN_5
+	picture = GFX_evt_council_quarrelling
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_SYN_5
+		prestige = 40
+		religion_authority = { modifier = ateoe_v3_synod_ra_schism years = 10 }
+		add_character_modifier = { name = ateoe_v3_synod_cooldown days = 3650 }
+		add_character_modifier = { name = ateoe_v3_synod_contested days = 1825 }
+		hidden_tooltip = {
+			clr_character_flag = ateoe_v3_synod_active
+			clr_character_flag = ateoe_v3_syn_ag_orthodoxy
+			clr_character_flag = ateoe_v3_syn_ag_charity
+			clr_character_flag = ateoe_v3_syn_ag_scholarship
+			clr_character_flag = ateoe_v3_syn_ag_harmony
+			clr_character_flag = ateoe_v3_syn_ag_militancy
+			clr_character_flag = ateoe_v3_syn_won
+			clr_character_flag = ateoe_v3_syn_lost
+		}
+	}
+}
+
+# Great Council: Pan-Buddhist Council of Lhasa -- Deliberation
+narrative_event = {
+	id = ateoe_v3_syn.101
+	title = EVTTITLE_ATEOE_V3_SYN_101
+	desc = EVTDESC_ATEOE_V3_SYN_101
+	picture = GFX_evt_ateoe_gov_lhasa_potala
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_SYN_101
+		add_character_modifier = { name = ateoe_v3_council_canon_unity days = 7300 }
+		hidden_tooltip = { narrative_event = { id = ateoe_v3_syn.102 days = 10 } }
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_V3_SYN_101
+		add_character_modifier = { name = ateoe_v3_council_canon_zeal days = 7300 }
+		hidden_tooltip = { narrative_event = { id = ateoe_v3_syn.102 days = 10 } }
+		ai_chance = { factor = 30 modifier = { factor = 2 trait = zealous } }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_V3_SYN_101
+		add_character_modifier = { name = ateoe_v3_council_canon_renewal days = 7300 }
+		hidden_tooltip = { narrative_event = { id = ateoe_v3_syn.102 days = 10 } }
+		ai_chance = { factor = 30 modifier = { factor = 2 learning = 14 } }
+	}
+}
+
+# Great Council: Pan-Buddhist Council of Lhasa -- Closing Proclamation
+narrative_event = {
+	id = ateoe_v3_syn.102
+	title = EVTTITLE_ATEOE_V3_SYN_102
+	desc = EVTDESC_ATEOE_V3_SYN_102
+	picture = GFX_evt_ateoe_gov_lhasa_potala
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_GC_END
+		prestige = 750
+		piety = 500
+		add_character_modifier = { name = ateoe_v3_council_pan_buddhist_mod duration = -1 }
+		religion_authority = { modifier = ateoe_v3_council_ra_triumph years = 30 }
+		if = {
+			limit = { OR = { completely_controls = c_lhasa completely_controls = c_bodh_gaya completely_controls = c_ayutthaya } }
+			prestige = 400
+			piety = 400
+		}
+		save_event_target_as = ateoe_council_convener
+		hidden_tooltip = {
+			any_playable_ruler = {
+				limit = {
+					religion_group = buddhist_group
+					NOT = { character = ROOT }
+				}
+				narrative_event = { id = ateoe_v3_syn.103 days = 7 }
+			}
+		}
+	}
+}
+
+# Great Council: Pan-Buddhist Council of Lhasa -- Co-Religionist Announcement
+narrative_event = {
+	id = ateoe_v3_syn.103
+	title = EVTTITLE_ATEOE_V3_SYN_103
+	desc = EVTDESC_ATEOE_V3_SYN_103
+	picture = GFX_evt_ateoe_gov_lhasa_potala
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_GC_NEWS
+		piety = 100
+		if = {
+			limit = { event_target:ateoe_council_convener = { is_alive = yes } }
+			opinion = { who = event_target:ateoe_council_convener modifier = opinion_ateoe_v3_council_convener }
+		}
+		ai_chance = { factor = 75 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_V3_GC_NEWS
+		prestige = 75
+		ai_chance = { factor = 25 }
+	}
+}
+
+# Great Council: Council of Three Teachings in Nanjing -- Deliberation
+narrative_event = {
+	id = ateoe_v3_syn.104
+	title = EVTTITLE_ATEOE_V3_SYN_104
+	desc = EVTDESC_ATEOE_V3_SYN_104
+	picture = GFX_evt_ateoe_gov_supreme_harmony
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_SYN_104
+		add_character_modifier = { name = ateoe_v3_council_canon_unity days = 7300 }
+		hidden_tooltip = { narrative_event = { id = ateoe_v3_syn.105 days = 10 } }
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_V3_SYN_104
+		add_character_modifier = { name = ateoe_v3_council_canon_zeal days = 7300 }
+		hidden_tooltip = { narrative_event = { id = ateoe_v3_syn.105 days = 10 } }
+		ai_chance = { factor = 30 modifier = { factor = 2 trait = zealous } }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_V3_SYN_104
+		add_character_modifier = { name = ateoe_v3_council_canon_renewal days = 7300 }
+		hidden_tooltip = { narrative_event = { id = ateoe_v3_syn.105 days = 10 } }
+		ai_chance = { factor = 30 modifier = { factor = 2 learning = 14 } }
+	}
+}
+
+# Great Council: Council of Three Teachings in Nanjing -- Closing Proclamation
+narrative_event = {
+	id = ateoe_v3_syn.105
+	title = EVTTITLE_ATEOE_V3_SYN_105
+	desc = EVTDESC_ATEOE_V3_SYN_105
+	picture = GFX_evt_ateoe_gov_supreme_harmony
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_GC_END
+		prestige = 750
+		piety = 500
+		add_character_modifier = { name = ateoe_v3_council_three_teachings_mod duration = -1 }
+		religion_authority = { modifier = ateoe_v3_council_ra_triumph years = 30 }
+		if = {
+			limit = { OR = { completely_controls = c_xuanwu completely_controls = c_qufu completely_controls = c_changan } }
+			prestige = 400
+			piety = 400
+		}
+		save_event_target_as = ateoe_council_convener
+		hidden_tooltip = {
+			any_playable_ruler = {
+				limit = {
+					OR = { religion_group = eastern religion = mahayana religion = shinto }
+					NOT = { character = ROOT }
+				}
+				narrative_event = { id = ateoe_v3_syn.106 days = 7 }
+			}
+		}
+	}
+}
+
+# Great Council: Council of Three Teachings in Nanjing -- Co-Religionist Announcement
+narrative_event = {
+	id = ateoe_v3_syn.106
+	title = EVTTITLE_ATEOE_V3_SYN_106
+	desc = EVTDESC_ATEOE_V3_SYN_106
+	picture = GFX_evt_ateoe_gov_supreme_harmony
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_GC_NEWS
+		piety = 100
+		if = {
+			limit = { event_target:ateoe_council_convener = { is_alive = yes } }
+			opinion = { who = event_target:ateoe_council_convener modifier = opinion_ateoe_v3_council_convener }
+		}
+		ai_chance = { factor = 75 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_V3_GC_NEWS
+		prestige = 75
+		ai_chance = { factor = 25 }
+	}
+}
+
+# Great Council: Islamic Conference of Malacca Strait -- Deliberation
+narrative_event = {
+	id = ateoe_v3_syn.107
+	title = EVTTITLE_ATEOE_V3_SYN_107
+	desc = EVTDESC_ATEOE_V3_SYN_107
+	picture = GFX_evt_ateoe_c2_faith_mosque
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_SYN_107
+		add_character_modifier = { name = ateoe_v3_council_canon_unity days = 7300 }
+		hidden_tooltip = { narrative_event = { id = ateoe_v3_syn.108 days = 10 } }
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_V3_SYN_107
+		add_character_modifier = { name = ateoe_v3_council_canon_zeal days = 7300 }
+		hidden_tooltip = { narrative_event = { id = ateoe_v3_syn.108 days = 10 } }
+		ai_chance = { factor = 30 modifier = { factor = 2 trait = zealous } }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_V3_SYN_107
+		add_character_modifier = { name = ateoe_v3_council_canon_renewal days = 7300 }
+		hidden_tooltip = { narrative_event = { id = ateoe_v3_syn.108 days = 10 } }
+		ai_chance = { factor = 30 modifier = { factor = 2 learning = 14 } }
+	}
+}
+
+# Great Council: Islamic Conference of Malacca Strait -- Closing Proclamation
+narrative_event = {
+	id = ateoe_v3_syn.108
+	title = EVTTITLE_ATEOE_V3_SYN_108
+	desc = EVTDESC_ATEOE_V3_SYN_108
+	picture = GFX_evt_ateoe_c2_faith_mosque
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_GC_END
+		prestige = 750
+		piety = 500
+		add_character_modifier = { name = ateoe_v3_council_malacca_strait_mod duration = -1 }
+		religion_authority = { modifier = ateoe_v3_council_ra_triumph years = 30 }
+		if = {
+			limit = { OR = { completely_controls = c_melaka completely_controls = c_singapore completely_controls = c_jakarta } }
+			prestige = 400
+			piety = 400
+		}
+		save_event_target_as = ateoe_council_convener
+		hidden_tooltip = {
+			any_playable_ruler = {
+				limit = {
+					religion_group = muslim
+					NOT = { character = ROOT }
+				}
+				narrative_event = { id = ateoe_v3_syn.109 days = 7 }
+			}
+		}
+	}
+}
+
+# Great Council: Islamic Conference of Malacca Strait -- Co-Religionist Announcement
+narrative_event = {
+	id = ateoe_v3_syn.109
+	title = EVTTITLE_ATEOE_V3_SYN_109
+	desc = EVTDESC_ATEOE_V3_SYN_109
+	picture = GFX_evt_ateoe_c2_faith_mosque
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_GC_NEWS
+		piety = 100
+		if = {
+			limit = { event_target:ateoe_council_convener = { is_alive = yes } }
+			opinion = { who = event_target:ateoe_council_convener modifier = opinion_ateoe_v3_council_convener }
+		}
+		ai_chance = { factor = 75 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_V3_GC_NEWS
+		prestige = 75
+		ai_chance = { factor = 25 }
+	}
+}
+
+# Great Council: Christian Council of Manila & Vladivostok -- Deliberation
+narrative_event = {
+	id = ateoe_v3_syn.110
+	title = EVTTITLE_ATEOE_V3_SYN_110
+	desc = EVTDESC_ATEOE_V3_SYN_110
+	picture = GFX_evt_ateoe_c2_faith_church
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_SYN_110
+		add_character_modifier = { name = ateoe_v3_council_canon_unity days = 7300 }
+		hidden_tooltip = { narrative_event = { id = ateoe_v3_syn.111 days = 10 } }
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_V3_SYN_110
+		add_character_modifier = { name = ateoe_v3_council_canon_zeal days = 7300 }
+		hidden_tooltip = { narrative_event = { id = ateoe_v3_syn.111 days = 10 } }
+		ai_chance = { factor = 30 modifier = { factor = 2 trait = zealous } }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_V3_SYN_110
+		add_character_modifier = { name = ateoe_v3_council_canon_renewal days = 7300 }
+		hidden_tooltip = { narrative_event = { id = ateoe_v3_syn.111 days = 10 } }
+		ai_chance = { factor = 30 modifier = { factor = 2 learning = 14 } }
+	}
+}
+
+# Great Council: Christian Council of Manila & Vladivostok -- Closing Proclamation
+narrative_event = {
+	id = ateoe_v3_syn.111
+	title = EVTTITLE_ATEOE_V3_SYN_111
+	desc = EVTDESC_ATEOE_V3_SYN_111
+	picture = GFX_evt_ateoe_c2_faith_church
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_GC_END
+		prestige = 750
+		piety = 500
+		add_character_modifier = { name = ateoe_v3_council_manila_vladivostok_mod duration = -1 }
+		religion_authority = { modifier = ateoe_v3_council_ra_triumph years = 30 }
+		if = {
+			limit = { OR = { completely_controls = c_manila completely_controls = c_vladivostok completely_controls = c_beijing } }
+			prestige = 400
+			piety = 400
+		}
+		save_event_target_as = ateoe_council_convener
+		hidden_tooltip = {
+			any_playable_ruler = {
+				limit = {
+					OR = { religion_group = christian religion_group = christian }
+					NOT = { character = ROOT }
+				}
+				narrative_event = { id = ateoe_v3_syn.112 days = 7 }
+			}
+		}
+	}
+}
+
+# Great Council: Christian Council of Manila & Vladivostok -- Co-Religionist Announcement
+narrative_event = {
+	id = ateoe_v3_syn.112
+	title = EVTTITLE_ATEOE_V3_SYN_112
+	desc = EVTDESC_ATEOE_V3_SYN_112
+	picture = GFX_evt_ateoe_c2_faith_church
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_GC_NEWS
+		piety = 100
+		if = {
+			limit = { event_target:ateoe_council_convener = { is_alive = yes } }
+			opinion = { who = event_target:ateoe_council_convener modifier = opinion_ateoe_v3_council_convener }
+		}
+		ai_chance = { factor = 75 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_V3_GC_NEWS
+		prestige = 75
+		ai_chance = { factor = 25 }
+	}
+}
+
+# Great Council: Old World Congress of Shanghai & Tokyo -- Deliberation
+narrative_event = {
+	id = ateoe_v3_syn.113
+	title = EVTTITLE_ATEOE_V3_SYN_113
+	desc = EVTDESC_ATEOE_V3_SYN_113
+	picture = GFX_evt_ateoe_gov_meiji_const
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_SYN_113
+		add_character_modifier = { name = ateoe_v3_council_canon_unity days = 7300 }
+		hidden_tooltip = { narrative_event = { id = ateoe_v3_syn.114 days = 10 } }
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_V3_SYN_113
+		add_character_modifier = { name = ateoe_v3_council_canon_zeal days = 7300 }
+		hidden_tooltip = { narrative_event = { id = ateoe_v3_syn.114 days = 10 } }
+		ai_chance = { factor = 30 modifier = { factor = 2 trait = zealous } }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_V3_SYN_113
+		add_character_modifier = { name = ateoe_v3_council_canon_renewal days = 7300 }
+		hidden_tooltip = { narrative_event = { id = ateoe_v3_syn.114 days = 10 } }
+		ai_chance = { factor = 30 modifier = { factor = 2 learning = 14 } }
+	}
+}
+
+# Great Council: Old World Congress of Shanghai & Tokyo -- Closing Proclamation
+narrative_event = {
+	id = ateoe_v3_syn.114
+	title = EVTTITLE_ATEOE_V3_SYN_114
+	desc = EVTDESC_ATEOE_V3_SYN_114
+	picture = GFX_evt_ateoe_gov_meiji_const
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_GC_END
+		prestige = 750
+		piety = 500
+		add_character_modifier = { name = ateoe_v3_council_old_world_congress_mod duration = -1 }
+		religion_authority = { modifier = ateoe_v3_council_ra_triumph years = 30 }
+		if = {
+			limit = { OR = { completely_controls = c_shanghai completely_controls = c_tokyo completely_controls = c_seoul completely_controls = c_xuanwu } }
+			prestige = 400
+			piety = 400
+		}
+		save_event_target_as = ateoe_council_convener
+		hidden_tooltip = {
+			any_playable_ruler = {
+				limit = {
+					religion_group = civic_relic_group
+					NOT = { character = ROOT }
+				}
+				narrative_event = { id = ateoe_v3_syn.115 days = 7 }
+			}
+		}
+	}
+}
+
+# Great Council: Old World Congress of Shanghai & Tokyo -- Co-Religionist Announcement
+narrative_event = {
+	id = ateoe_v3_syn.115
+	title = EVTTITLE_ATEOE_V3_SYN_115
+	desc = EVTDESC_ATEOE_V3_SYN_115
+	picture = GFX_evt_ateoe_gov_meiji_const
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_GC_NEWS
+		piety = 100
+		if = {
+			limit = { event_target:ateoe_council_convener = { is_alive = yes } }
+			opinion = { who = event_target:ateoe_council_convener modifier = opinion_ateoe_v3_council_convener }
+		}
+		ai_chance = { factor = 75 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_V3_GC_NEWS
+		prestige = 75
+		ai_chance = { factor = 25 }
+	}
+}
+

@@ -1,0 +1,227 @@
+# A World Unmade (AWU) - Phase 4: Yong Exiles ("Gold Mountain" & Return Fleet)
+# Connects post-collapse Chinese Warring States with the 4 American House Shen (200000900) exiles
+# and the Mahayana enclaves in Richmond (5103) and Pasadena/San Gabriel (5123).
+
+namespace = awu_pac
+
+# ============================================================================
+# 400: Junks from the Warring States (Yearly Pulse for American Shen / Mahayana Courts)
+# ============================================================================
+character_event = {
+	id = awu_pac.400
+	only_rulers = yes
+	title = EVTNAME_awu_pac_400
+	desc = EVTDESC_awu_pac_400
+	picture = GFX_evt_awu_56_zhenmo_pearl_river_junks
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		has_global_flag = awu_china_shattered
+		NOT = { has_global_flag = awu_mandate_reforged }
+		is_landed = yes
+		age = 16
+		prisoner = no
+		is_incapable = no
+		NOT = { has_character_modifier = awu_yong_refugee_cd }
+		OR = {
+			AND = {
+				OR = {
+					dynasty = 200000900
+					has_character_flag = awu_yong_american_exile
+				}
+				capital_scope = {
+					OR = {
+						region = world_california
+						region = world_baja_sonora
+						region = world_cascadia
+						region = world_mexico_caribbean
+						region = world_central_america
+						region = world_northern_andes
+						region = world_polynesia
+					}
+				}
+			}
+			has_landed_title = c_awu_a_burnaby_y_richmond
+			has_landed_title = c_awu_a_pasadena_y_san_gabriel
+		}
+	}
+
+	immediate = {
+		add_character_modifier = {
+			name = awu_yong_refugee_cd
+			years = 6
+			hidden = yes
+		}
+		random_independent_ruler = {
+			limit = {
+				capital_scope = { region = world_china }
+				any_courtier = {
+					is_alive = yes
+					is_adult = yes
+					is_ruler = no
+					is_landed = no
+					prisoner = no
+					is_incapable = no
+					culture_group = han
+					NOT = { is_primary_heir = PREV }
+				}
+			}
+			random_courtier = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					is_ruler = no
+					is_landed = no
+					prisoner = no
+					is_incapable = no
+					culture_group = han
+					NOT = { is_primary_heir = PREV }
+				}
+				save_event_target_as = awu_yong_refugee
+			}
+		}
+	}
+
+	# Option A: Shelter the refugee officer & absorb their retinue
+	option = {
+		name = EVTOPTA_awu_pac_400
+		ai_chance = { factor = 50 }
+		trigger = { wealth = 35 }
+		wealth = -35
+		prestige = 40
+		military_techpoints = 20
+		if = {
+			limit = {
+				event_target:awu_yong_refugee = { is_alive = yes }
+			}
+			event_target:awu_yong_refugee = {
+				move_character = ROOT
+				add_trait = brave
+			}
+		}
+		else = {
+			create_character = {
+				random_traits = yes
+				dynasty = none
+				culture = min
+				religion = mahayana
+				female = no
+				age = 33
+				attributes = {
+					martial = 13
+					stewardship = 10
+					diplomacy = 8
+				}
+				trait = skilled_tactician
+			}
+		}
+		custom_tooltip = { text = AWU_PAC_400_A_TT }
+	}
+
+	# Option B: Purchase their nautical ledgers and bronze tallies
+	option = {
+		name = EVTOPTB_awu_pac_400
+		ai_chance = { factor = 30 }
+		trigger = { wealth = 50 }
+		wealth = -50
+		economy_techpoints = 35
+		culture_techpoints = 25
+		prestige = 25
+	}
+
+	# Option C: Levy quay dues and let them settle along the bay
+	option = {
+		name = EVTOPTC_awu_pac_400
+		ai_chance = { factor = 20 }
+		wealth = 70
+		prestige = -15
+	}
+}
+
+# ============================================================================
+# 410: Launch the Return Fleet of the Golden Mountain (Decision Effect)
+# ============================================================================
+narrative_event = {
+	id = awu_pac.410
+	title = EVTNAME_awu_pac_410
+	desc = EVTDESC_awu_pac_410
+	picture = GFX_evt_awu_11_maritime_southern_ships
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	immediate = {
+		add_character_modifier = {
+			name = awu_yong_return_fleet_active
+			years = 10
+		}
+		save_event_target_as = awu_return_fleet_admiral
+		# Spawn expeditionary fleet & crossbow-pike landing army at a coastal demesne province
+		random_demesne_province = {
+			limit = { port = yes }
+			ROOT = {
+				spawn_fleet = {
+					province = closest
+					owner = ROOT
+					troops = {
+						galleys = { 55 55 }
+					}
+					disband_on_peace = no
+				}
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					troops = {
+						heavy_infantry = { 1600 1600 }
+						pikemen = { 1300 1300 }
+						archers = { 1600 1600 }
+					}
+					attrition = 0.5
+					maintenance_multiplier = 0.25
+					disband_on_peace = no
+				}
+			}
+		}
+		# Notify human players in China and Pacific Americas
+		any_playable_ruler = {
+			limit = {
+				ai = no
+				NOT = { character = ROOT }
+				capital_scope = {
+					OR = {
+						region = world_china
+						region = world_polynesia
+						region = world_california
+						region = world_baja_sonora
+						region = world_mexico_caribbean
+						region = world_northern_andes
+					}
+				}
+			}
+			narrative_event = { id = awu_pac.415 days = 5 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_awu_pac_410
+		custom_tooltip = { text = AWU_PAC_410_CB_TT }
+	}
+}
+
+# ============================================================================
+# 415: Narrative World Notice - The Return Fleet Sails West
+# ============================================================================
+narrative_event = {
+	id = awu_pac.415
+	title = EVTNAME_awu_pac_415
+	desc = EVTDESC_awu_pac_415
+	picture = GFX_evt_awu_11_maritime_southern_ships
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_pac_415
+	}
+}

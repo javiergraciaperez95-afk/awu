@@ -1,0 +1,122 @@
+namespace = law
+
+# Unified event-driven maintenance for religion_tolerance & culture_tolerance laws.
+# Replaces legacy monthly MTTH polling (law.1-law.8) with on_startup / on_yearly_pulse / on_new_holder dispatch.
+character_event = {
+	id = law.1
+	desc = OK
+	picture = GFX_evt_religious_exultation
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_independent = yes
+	only_playable = yes
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					is_tribal = yes
+					is_nomadic = yes
+				}
+			}
+			any_realm_province = {
+				remove_province_modifier = pacifist_province
+				remove_province_modifier = tolerant_province
+				remove_province_modifier = dogmatic_province
+				remove_province_modifier = inquisitional_province
+				remove_province_modifier = autonomous_province
+				remove_province_modifier = assimilationist_province
+			}
+		}
+		else = {
+			# Synchronize religion_tolerance province modifiers
+			if = {
+				limit = { primary_title = { has_law = religion_tolerance_0 } }
+				any_realm_province = {
+					limit = { NOT = { has_province_modifier = pacifist_province } }
+					remove_province_modifier = tolerant_province
+					remove_province_modifier = dogmatic_province
+					remove_province_modifier = inquisitional_province
+					add_province_modifier = { name = pacifist_province duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { primary_title = { has_law = religion_tolerance_1 } }
+				any_realm_province = {
+					limit = { NOT = { has_province_modifier = tolerant_province } }
+					remove_province_modifier = pacifist_province
+					remove_province_modifier = dogmatic_province
+					remove_province_modifier = inquisitional_province
+					add_province_modifier = { name = tolerant_province duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { primary_title = { has_law = religion_tolerance_3 } }
+				any_realm_province = {
+					limit = { NOT = { has_province_modifier = dogmatic_province } }
+					remove_province_modifier = pacifist_province
+					remove_province_modifier = tolerant_province
+					remove_province_modifier = inquisitional_province
+					add_province_modifier = { name = dogmatic_province duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { primary_title = { has_law = religion_tolerance_4 } }
+				any_realm_province = {
+					limit = { NOT = { has_province_modifier = inquisitional_province } }
+					remove_province_modifier = pacifist_province
+					remove_province_modifier = tolerant_province
+					remove_province_modifier = dogmatic_province
+					add_province_modifier = { name = inquisitional_province duration = -1 }
+				}
+			}
+			else = {
+				any_realm_province = {
+					limit = {
+						OR = {
+							has_province_modifier = pacifist_province
+							has_province_modifier = tolerant_province
+							has_province_modifier = dogmatic_province
+							has_province_modifier = inquisitional_province
+						}
+					}
+					remove_province_modifier = pacifist_province
+					remove_province_modifier = tolerant_province
+					remove_province_modifier = dogmatic_province
+					remove_province_modifier = inquisitional_province
+				}
+			}
+
+			# Synchronize culture_tolerance province modifiers
+			if = {
+				limit = { primary_title = { has_law = culture_tolerance_0 } }
+				any_realm_province = {
+					limit = { NOT = { has_province_modifier = autonomous_province } }
+					remove_province_modifier = assimilationist_province
+					add_province_modifier = { name = autonomous_province duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { primary_title = { has_law = culture_tolerance_2 } }
+				any_realm_province = {
+					limit = { NOT = { has_province_modifier = assimilationist_province } }
+					remove_province_modifier = autonomous_province
+					add_province_modifier = { name = assimilationist_province duration = -1 }
+				}
+			}
+			else = {
+				any_realm_province = {
+					limit = {
+						OR = {
+							has_province_modifier = autonomous_province
+							has_province_modifier = assimilationist_province
+						}
+					}
+					remove_province_modifier = autonomous_province
+					remove_province_modifier = assimilationist_province
+				}
+			}
+		}
+	}
+}

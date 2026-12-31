@@ -1,0 +1,391 @@
+# ATEOE Expanded - Far Travelers (zz_ateoe_wanderers).
+# Stranded western wayfarers and their scattered lines. The world holds about ten at once:
+# the dispatcher checks the population ceiling, so the sea only sends more as their number drops.
+# All pictures are sprites already defined in the game or the mod (project rule).
+
+namespace = ateoe_wndr
+
+# ---------------------------------------------------------------
+# Arrival dispatcher (rare yearly roll; also fired at startup)
+# ---------------------------------------------------------------
+character_event = {
+	id = ateoe_wndr.1
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+	only_independent = yes
+	prisoner = no
+
+	trigger = {
+		is_landed = yes
+		independent = yes
+		NOT = { has_character_modifier = ateoe_wndr_cd_harbor }
+		NOT = { any_courtier = { count = 2 culture_group = far_travelers } }
+		1765 = { NOT = { check_variable = { which = ateoe_wndr_count value = 10 } } }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_wndr_cd_harbor years = 5 hidden = yes }
+		1765 = { change_variable = { which = ateoe_wndr_count value = 1 } }
+		random_list = {
+			33 = { set_character_flag = ateoe_wndr_tale_a }
+			34 = { set_character_flag = ateoe_wndr_tale_b }
+			33 = { set_character_flag = ateoe_wndr_tale_c }
+		}
+		character_event = { id = ateoe_wndr.2 }
+	}
+}
+
+# ---------------------------------------------------------------
+# The arrival window
+# ---------------------------------------------------------------
+character_event = {
+	id = ateoe_wndr.2
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	title = ateoe_wndr_2_title
+	desc = {
+		text = ateoe_wndr_2_desc_a
+		trigger = { has_character_flag = ateoe_wndr_tale_a }
+	}
+	desc = {
+		text = ateoe_wndr_2_desc_b
+		trigger = { has_character_flag = ateoe_wndr_tale_b }
+	}
+	desc = ateoe_wndr_2_desc_c
+	picture = GFX_evt_ateoe_c2_tide_harbor
+
+	immediate = {
+		clr_character_flag = ateoe_wndr_tale_a
+		clr_character_flag = ateoe_wndr_tale_b
+		clr_character_flag = ateoe_wndr_tale_c
+	}
+
+	option = {
+		name = ateoe_wndr_2_opt_a
+		ai_chance = { factor = 70 }
+		hidden_effect = {
+			random_list = {
+				8 = {
+					create_character = { dynasty = 40000001 culture = frankish religion = catholic age = 31 female = no }
+					new_character = { save_event_target_as = ateoe_wndr_arrival wealth = 15 }
+				}
+				8 = {
+					create_character = { dynasty = 40000002 culture = occitan religion = catholic age = 27 female = yes }
+					new_character = { save_event_target_as = ateoe_wndr_arrival wealth = 15 }
+				}
+				8 = {
+					create_character = { dynasty = 40000003 culture = irish religion = catholic age = 38 female = no }
+					new_character = { save_event_target_as = ateoe_wndr_arrival wealth = 15 }
+				}
+				8 = {
+					create_character = { dynasty = 40000004 culture = welsh religion = catholic age = 33 female = yes }
+					new_character = { save_event_target_as = ateoe_wndr_arrival wealth = 15 }
+				}
+				8 = {
+					create_character = { dynasty = 40000005 culture = castillan religion = catholic age = 29 female = no }
+					new_character = { save_event_target_as = ateoe_wndr_arrival wealth = 15 }
+				}
+				8 = {
+					create_character = { dynasty = 40000006 culture = catalan religion = catholic age = 44 female = no }
+					new_character = { save_event_target_as = ateoe_wndr_arrival wealth = 15 }
+				}
+				8 = {
+					create_character = { dynasty = 40000007 culture = lombard religion = catholic age = 35 female = no }
+					new_character = { save_event_target_as = ateoe_wndr_arrival wealth = 15 }
+				}
+				8 = {
+					create_character = { dynasty = 40000008 culture = roman religion = orthodox age = 40 female = no }
+					new_character = { save_event_target_as = ateoe_wndr_arrival wealth = 15 }
+				}
+				8 = {
+					create_character = { dynasty = 40000009 culture = saxon religion = catholic age = 30 female = yes }
+					new_character = { save_event_target_as = ateoe_wndr_arrival wealth = 15 }
+				}
+				8 = {
+					create_character = { dynasty = 40000010 culture = frisian religion = catholic age = 26 female = no }
+					new_character = { save_event_target_as = ateoe_wndr_arrival wealth = 15 }
+				}
+				8 = {
+					create_character = { dynasty = 40000011 culture = norwegian religion = catholic age = 42 female = no }
+					new_character = { save_event_target_as = ateoe_wndr_arrival wealth = 15 }
+				}
+				8 = {
+					create_character = { dynasty = 40000012 culture = danish religion = catholic age = 36 female = yes }
+					new_character = { save_event_target_as = ateoe_wndr_arrival wealth = 15 }
+				}
+			}
+		}
+	}
+	option = {
+		name = ateoe_wndr_2_opt_b
+		ai_chance = { factor = 30 }
+		hidden_effect = {
+			1765 = {
+				if = {
+					limit = { check_variable = { which = ateoe_wndr_count value = 1 } }
+					change_variable = { which = ateoe_wndr_count value = -1 }
+				}
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------
+# The one who remembers the west (hear the tales)
+# ---------------------------------------------------------------
+character_event = {
+	id = ateoe_wndr.20
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	title = ateoe_wndr_20_title
+	desc = ateoe_wndr_20_desc
+	picture = GFX_evt_ateoe_c2_bazaar_night
+
+	immediate = {
+		add_character_modifier = { name = ateoe_wndr_cd_tales years = 10 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_wndr_20_opt_a
+		ai_chance = { factor = 34 }
+		piety = 20
+	}
+	option = {
+		name = ateoe_wndr_20_opt_b
+		ai_chance = { factor = 33 }
+		prestige = 20
+	}
+	option = {
+		name = ateoe_wndr_20_opt_c
+		ai_chance = { factor = 33 }
+		if = {
+			limit = { learning = 9 }
+			change_learning = 1
+		}
+		if = {
+			limit = { NOT = { learning = 9 } }
+			prestige = 15
+		}
+	}
+}
+
+# ---------------------------------------------------------------
+# The relic from the end of the world
+# ---------------------------------------------------------------
+character_event = {
+	id = ateoe_wndr.30
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	title = ateoe_wndr_30_title
+	desc = ateoe_wndr_30_desc
+	picture = GFX_evt_ateoe_cath2_alms
+
+	option = {
+		name = ateoe_wndr_30_opt_a
+		ai_chance = { factor = 34 }
+		add_character_modifier = { name = ateoe_wndr_token_west duration = -1 }
+	}
+	option = {
+		name = ateoe_wndr_30_opt_b
+		ai_chance = { factor = 33 }
+		add_character_modifier = { name = ateoe_wndr_icon_painted duration = -1 }
+	}
+	option = {
+		name = ateoe_wndr_30_opt_c
+		ai_chance = { factor = 33 }
+		add_character_modifier = { name = ateoe_wndr_chipped_bell duration = -1 }
+	}
+}
+
+# ---------------------------------------------------------------
+# Westward, if God wills (funded departure)
+# ---------------------------------------------------------------
+character_event = {
+	id = ateoe_wndr.40
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	title = ateoe_wndr_40_title
+	desc = ateoe_wndr_40_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+
+	option = {
+		name = ateoe_wndr_40_opt_a
+		ai_chance = { factor = 100 }
+		hidden_effect = {
+			event_target:ateoe_wndr_departing = { leave_court_and_die_effect = yes }
+			random_list = {
+				98 = { character_event = { id = ateoe_wndr.41 days = 1095 random = 365 } }
+				2 = { character_event = { id = ateoe_wndr.42 days = 1095 random = 365 } }
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------
+# The sea keeps its own (98%)
+# ---------------------------------------------------------------
+character_event = {
+	id = ateoe_wndr.41
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	title = ateoe_wndr_41_title
+	desc = ateoe_wndr_41_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+
+	option = {
+		name = ateoe_wndr_41_opt_a
+		ai_chance = { factor = 100 }
+		prestige = -25
+	}
+}
+
+# ---------------------------------------------------------------
+# A letter with far stamps (2%: the Returned)
+# ---------------------------------------------------------------
+character_event = {
+	id = ateoe_wndr.42
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	title = ateoe_wndr_42_title
+	desc = ateoe_wndr_42_desc
+	picture = GFX_evt_ateoe_c2_bazaar_night
+
+	option = {
+		name = ateoe_wndr_42_opt_a
+		ai_chance = { factor = 100 }
+		prestige = 100
+		create_bloodline = { type = ateoe_bl_the_returned }
+	}
+}
+
+# ---------------------------------------------------------------
+# A wedding of far folk (relay; on_marriage fires for the groom)
+# ---------------------------------------------------------------
+character_event = {
+	id = ateoe_wndr.50
+	hide_window = yes
+	is_triggered_only = yes
+	prisoner = no
+	only_men = yes
+	culture_group = far_travelers
+
+	trigger = {
+		spouse = { culture_group = far_travelers }
+	}
+
+	immediate = {
+		employer = {
+			character_event = { id = ateoe_wndr.51 }
+		}
+	}
+}
+
+# ---------------------------------------------------------------
+# The wedding window (shown to the host of the couple's court)
+# ---------------------------------------------------------------
+character_event = {
+	id = ateoe_wndr.51
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		is_landed = yes
+	}
+
+	title = ateoe_wndr_51_title
+	desc = ateoe_wndr_51_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+
+	option = {
+		name = ateoe_wndr_51_opt_a
+		ai_chance = { factor = 80 }
+		prestige = 10
+	}
+	option = {
+		name = ateoe_wndr_51_opt_b
+		ai_chance = { factor = 20 }
+	}
+}
+
+# ---------------------------------------------------------------
+# O(1) population counter decrement on far_travelers death
+# ---------------------------------------------------------------
+character_event = {
+	id = ateoe_wndr.60
+	hide_window = yes
+	is_triggered_only = yes
+	culture_group = far_travelers
+
+	immediate = {
+		1765 = {
+			if = {
+				limit = { check_variable = { which = ateoe_wndr_count value = 1 } }
+				change_variable = { which = ateoe_wndr_count value = -1 }
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------
+# Startup seeding: ships already in harbor at the dawn of the game
+# ---------------------------------------------------------------
+character_event = {
+	id = ateoe_wndr.100
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+	only_independent = yes
+	prisoner = no
+
+	trigger = {
+		NOT = { has_global_flag = ateoe_wndr_seeded }
+	}
+
+	immediate = {
+		set_global_flag = ateoe_wndr_seeded
+		1765 = { set_variable = { which = ateoe_wndr_count value = 0 } }
+		while = {
+			count = 10
+			random_independent_ruler = {
+				limit = {
+					ai = yes
+					is_landed = yes
+					prisoner = no
+					NOT = { has_character_modifier = ateoe_wndr_cd_harbor }
+				}
+				character_event = { id = ateoe_wndr.1 }
+			}
+		}
+	}
+}

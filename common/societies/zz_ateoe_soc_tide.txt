@@ -1,0 +1,157 @@
+# AWU - The Compact of the Tides (map-wide society, prefix soc_tide). Powers/quests/events: zz_ateoe_soc_tide_* files.
+ateoe_tide_compact = {
+	primary_attribute = stewardship
+	society_ranks_gfx = warriors_ranks
+	opinion_to_other_members = +10
+	opinion_per_rank_above = +5
+	sound = warrior_lodge_ambient_02
+	society_influence = yes
+	active = { OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" } }
+	indestructible = yes
+
+	can_join_society = {
+		age = 16
+		prisoner = no
+		OR = {
+			ai = no
+			is_playable = yes
+			is_ruler = yes
+		}
+		hidden_trigger = {
+			NAND = {
+				ai = yes
+				is_society_rank_full = { society = ateoe_tide_compact rank = 1 }
+			}
+			NOT = { has_character_flag = society_join_block }
+			NOT = { trait = incapable }
+		}
+		OR = {
+			stewardship = 10
+			is_patrician = yes
+			trait = greedy
+			trait = ambitious
+			trait = strategist
+			trait = administrator
+			AND = { is_landed = yes capital_scope = { is_coastal = yes } }
+		}
+	}
+
+	show_society = { age = 16 }
+	potential = {
+		age = 16
+		OR = {
+			society_member_of = ateoe_tide_compact
+			ai = no
+			is_playable = yes
+			is_ruler = yes
+		}
+	}
+
+	society_rank = {
+		level = 1
+		limit = 100
+		startup_limit = 25
+		modifier = {
+			stewardship = 1
+			global_tax_modifier = 0.03
+		}
+		decisions = {
+			ateoe_tide_smuggle_cargo
+			ateoe_tide_hire_hullmates
+			ateoe_soc_tide_read_chronicle
+		}
+	}
+
+	society_rank = {
+		level = 2
+		limit = 120
+		startup_limit = 20
+		modifier = {
+			stewardship = 1
+			global_tax_modifier = 0.05
+			martial = 1
+		}
+		decisions = {
+			ateoe_tide_letter_of_marque
+			ateoe_tide_tide_toll
+			ateoe_tide_harbor_deal
+		}
+	}
+
+	society_rank = {
+		level = 3
+		limit = 40
+		startup_limit = 8
+		modifier = {
+			stewardship = 2
+			global_tax_modifier = 0.08
+			martial = 1
+		}
+		decisions = {
+			ateoe_tide_grand_convoy
+			ateoe_tide_raise_black_flag
+		}
+	}
+
+	society_rank = {
+		level = 4
+		limit = 5
+		startup_limit = 1
+		modifier = {
+			stewardship = 2
+			global_tax_modifier = 0.12
+			martial = 2
+			monthly_character_prestige = 0.3
+		}
+		decisions = {
+			ateoe_tide_season_of_sails
+		}
+	}
+
+	plots = { }
+
+	monthly_currency_gain = {
+		name = currency_name_ateoe_tide_compact
+		per_attribute = { name = stewardship value = 0.5 }
+		has_trait = { trait = greedy value = 2 }
+		has_trait = { trait = ambitious value = 2 }
+		has_trait = { trait = administrator value = 3 }
+		has_trait = { trait = strategist value = 2 }
+		has_trait = { trait = brave value = 1 }
+		has_trait = { trait = gregarious value = 1 }
+		has_trait = { trait = shrewd value = 1 }
+		society_rank = { rank = 4 value = 10 }
+	}
+
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = { factor = 1.5 trait = greedy }
+		modifier = { factor = 1.5 trait = ambitious }
+		modifier = { factor = 1.5 trait = administrator }
+		modifier = { factor = 1.5 trait = strategist }
+		modifier = { factor = 1.5 trait = brave }
+	}
+
+	startup_populate = {
+		trigger = {
+			ai = yes
+			age = 16
+			is_in_society = no
+			controls_religion = no
+			prisoner = no
+			mercenary = no
+			NOT = { trait = incapable }
+			OR = {
+				stewardship = 10
+				is_patrician = yes
+				trait = greedy
+				trait = ambitious
+				trait = strategist
+				trait = administrator
+				AND = { is_landed = yes capital_scope = { is_coastal = yes } }
+			}
+		}
+	}
+}

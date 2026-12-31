@@ -1,0 +1,2078 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_menu_01_corte_y_reino.txt)
+
+decisions = {
+	ateoe_ui_open_corte_reino = {
+		only_playable = yes
+		ai = no
+
+		potential = {
+			is_playable = yes
+			ai = no
+			NOT = { has_character_flag = ateoe_ui_show_corte_reino }
+		}
+		allow = {
+			always = yes
+		}
+		effect = {
+			custom_tooltip = { text = ateoe_ui_open_corte_reino_tt }
+			hidden_tooltip = {
+				set_character_flag = ateoe_ui_show_corte_reino
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ateoe_ui_close_corte_reino = {
+		only_playable = yes
+		ai = no
+
+		potential = {
+			is_playable = yes
+			ai = no
+			has_character_flag = ateoe_ui_show_corte_reino
+		}
+		allow = {
+			always = yes
+		}
+		effect = {
+			custom_tooltip = { text = ateoe_ui_close_corte_reino_tt }
+			hidden_tooltip = {
+				clr_character_flag = ateoe_ui_show_corte_reino
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ateoe_ck3_ruler_standing_hub = {
+		only_playable = yes
+		ai = no
+		ai_check_interval = 120
+
+		potential = {
+			has_character_flag = ateoe_ui_show_corte_reino
+			always = no # Accessed via The Sovereign's Desk (zz_ateoe_ui_decisions.txt)
+			is_playable = yes
+			is_landed = yes
+			is_adult = yes
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+		effect = {
+			custom_tooltip = { text = ateoe_ck3_ruler_standing_hub_tt }
+			hidden_tooltip = {
+				ateoe_ck3_sync_standing_effect = yes
+				character_event = { id = ateoe_ck3_core.200 }
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ateoe_ck3_royal_court_hub = {
+		only_playable = yes
+		ai = no
+		ai_check_interval = 120
+
+		potential = {
+			has_character_flag = ateoe_ui_show_corte_reino
+			always = no # Accessed via The Sovereign's Desk (zz_ateoe_ui_decisions.txt)
+			is_playable = yes
+			is_adult = yes
+			OR = {
+				higher_tier_than = DUKE
+				AND = {
+					tier = DUKE
+					independent = yes
+				}
+			}
+		}
+		allow = {
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			NOT = { has_character_modifier = ateoe_ck3_traveling }
+			NOT = { has_character_flag = ateoe_ck3_holding_court }
+		}
+		effect = {
+			custom_tooltip = { text = ateoe_ck3_royal_court_hub_tt }
+			hidden_tooltip = {
+				character_event = { id = ateoe_ck3_court.1 }
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ateoe_ck3_grand_activities_hub = {
+		only_playable = yes
+		ai = no
+		ai_check_interval = 120
+
+		potential = {
+			has_character_flag = ateoe_ui_show_corte_reino
+			always = no # Accessed via The Sovereign's Desk (zz_ateoe_ui_decisions.txt)
+			is_playable = yes
+			is_adult = yes
+		}
+		allow = {
+			is_playable = yes
+			is_adult = yes
+			war = no
+			in_command = no
+			prisoner = no
+			NOT = { trait = incapable }
+			NOT = { has_character_modifier = ateoe_ck3_traveling }
+		}
+		effect = {
+			custom_tooltip = { text = ateoe_ck3_grand_activities_hub_tt }
+			hidden_tooltip = {
+				character_event = { id = ateoe_ck3_court.2 }
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ateoe_ck3_straits_hub = {
+		only_playable = yes
+		ai = no
+		ai_check_interval = 120
+
+		potential = {
+			has_character_flag = ateoe_ui_show_corte_reino
+			always = no # Accessed via The Sovereign's Desk (zz_ateoe_ui_decisions.txt)
+			is_playable = yes
+			is_adult = yes
+			NOT = { has_global_flag = ateoe_ck3_straits_ended }
+			OR = {
+				capital_scope = {
+					OR = {
+						region = custom_pennisular_malaysia
+						region = custom_sumatra
+						region = custom_singapura
+						region = world_indochina
+						region = world_the_philippines
+					}
+				}
+				culture_group = malayan
+				culture_group = nusantaran
+				culture_group = chamic
+				culture_group = dayak
+				culture_group = sulawesi
+				culture_group = maluku
+				culture_group = timor
+				culture_group = philippine
+				culture_group = barrier_batak
+			}
+		}
+
+		allow = {
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+
+		effect = {
+			custom_tooltip = { text = ateoe_ck3_straits_hub_tt }
+			hidden_tooltip = {
+				character_event = { id = ateoe_ck3_struggle.10 }
+			}
+		}
+
+		revoke_allowed = {
+			always = no
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ateoe_ck3_mandate_hub = {
+		only_playable = yes
+		ai = no
+		ai_check_interval = 120
+
+		potential = {
+			has_character_flag = ateoe_ui_show_corte_reino
+			always = no # Accessed via The Sovereign's Desk (zz_ateoe_ui_decisions.txt)
+			is_playable = yes
+			is_adult = yes
+			NOT = { has_global_flag = ateoe_ck3_mandate_ended }
+			OR = {
+				capital_scope = { region = world_old_china }
+				culture_group = han
+				government = chinese_imperial_government
+				government = chinese_mandate_government
+				government = sinic_bureaucracy_government
+				government = vanguard_party_government
+				government = industrial_syndicate_government
+				government = five_yuan_republic_government
+			}
+		}
+
+		allow = {
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+
+		effect = {
+			custom_tooltip = { text = ateoe_ck3_mandate_hub_tt }
+			hidden_tooltip = {
+				character_event = { id = ateoe_ck3_struggle.60 }
+			}
+		}
+
+		revoke_allowed = {
+			always = no
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ateoe_ck3_merit_hub = {
+		only_playable = yes
+		ai = no
+		ai_check_interval = 120
+
+		potential = {
+			has_character_flag = ateoe_ui_show_corte_reino
+			always = no # Accessed via The Sovereign's Desk (zz_ateoe_ui_decisions.txt)
+			is_playable = yes
+			is_adult = yes
+			OR = {
+				government = sinic_bureaucracy_government
+				government = vanguard_party_government
+				government = industrial_syndicate_government
+				government = five_yuan_republic_government
+				government = chinese_mandate_government
+				government = chinese_imperial_government
+				government = mandala_government
+				government = ritsuryo_government
+				government = sarkari_collectorate_government
+				higher_tier_than = KING
+			}
+		}
+
+		allow = {
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+
+		effect = {
+			custom_tooltip = { text = ateoe_ck3_merit_hub_tt }
+			hidden_tooltip = {
+				character_event = { id = ateoe_ck3_struggle.100 }
+			}
+		}
+
+		revoke_allowed = {
+			always = no
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ateoe_ck3_wandering_hub = {
+		only_playable = yes
+		ai = no
+		ai_check_interval = 120
+
+		potential = {
+			has_character_flag = ateoe_ui_show_corte_reino
+			always = no # Accessed via The Sovereign's Desk (zz_ateoe_ui_decisions.txt)
+			is_playable = yes
+			is_adult = yes
+		}
+
+		allow = {
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+
+		effect = {
+			custom_tooltip = { text = ateoe_ck3_wandering_hub_tt }
+			hidden_tooltip = {
+				character_event = { id = ateoe_ck3_struggle.150 }
+			}
+		}
+
+		revoke_allowed = {
+			always = no
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ateoe_cncl_submit_budget_bill = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			primary_title = { has_law = treasury_voting_power_1 }
+		}
+		allow = {
+			prisoner = no
+			is_adult = yes
+			NOT = { trait = incapable }
+			wealth = 50
+			NOT = { has_character_modifier = ateoe_budget_endorsed_mod }
+			NOT = { has_character_modifier = ateoe_cncl_session_cd }
+			NOT = { has_character_modifier = ateoe_bill_vetoed_cd }
+		}
+		effect = {
+			wealth = -50
+			custom_tooltip = { text = ateoe_cncl_submit_budget_bill_tt }
+			hidden_tooltip = {
+				add_character_modifier = { name = ateoe_cncl_session_cd duration = 1095 hidden = yes }
+				set_character_flag = ateoe_bill_fiscal
+				character_event = { id = ateoe_cncl.010 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 150 } }
+			modifier = { factor = 0.2 always = yes }
+		}
+	}
+
+	ateoe_cncl_convene_policy_session = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			ateoe_has_active_council_prerogative = yes
+		}
+		allow = {
+			prisoner = no
+			is_adult = yes
+			NOT = { trait = incapable }
+			prestige = 75
+			NOT = { has_character_modifier = ateoe_cncl_session_cd }
+			NOT = { has_character_modifier = ateoe_bill_vetoed_cd }
+		}
+		effect = {
+			prestige = -75
+			custom_tooltip = { text = ateoe_cncl_convene_policy_session_tt }
+			hidden_tooltip = {
+				add_character_modifier = { name = ateoe_cncl_session_cd duration = 1095 hidden = yes }
+				character_event = { id = ateoe_cncl.005 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { prestige = 250 } }
+			modifier = { factor = 0.15 always = yes }
+		}
+	}
+
+	ateoe_cncl_treasury_audit_bailout = {
+		only_playable = yes
+		ai_check_interval = 48
+
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			NOT = { wealth = 25 }
+			any_courtier_or_vassal = {
+				is_voter = yes
+				prisoner = no
+				NOT = { trait = incapable }
+			}
+		}
+		allow = {
+			prisoner = no
+			is_adult = yes
+			NOT = { trait = incapable }
+			NOT = { wealth = 0 }
+			NOT = { has_character_modifier = ateoe_cncl_audit_cd }
+		}
+		effect = {
+			custom_tooltip = { text = ateoe_cncl_treasury_audit_bailout_tt }
+			hidden_tooltip = {
+				add_character_modifier = { name = ateoe_cncl_audit_cd duration = 1825 hidden = yes }
+				character_event = { id = ateoe_cncl.020 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 wealth = -20 }
+			modifier = { factor = 0.4 always = yes }
+		}
+	}
+
+	ateoe_cncl_censure_motion = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			primary_title = { has_law = office_voting_power_1 }
+		}
+		allow = {
+			prisoner = no
+			is_adult = yes
+			NOT = { trait = incapable }
+			prestige = 50
+			NOT = { has_character_modifier = ateoe_cncl_censure_cd }
+			any_courtier_or_vassal = {
+				is_voter = yes
+				prisoner = no
+				OR = {
+					AND = { has_job_title = job_chancellor NOT = { diplomacy = 6 } }
+					AND = { has_job_title = job_marshal NOT = { martial = 6 } }
+					AND = { has_job_title = job_treasurer NOT = { stewardship = 6 } }
+					AND = { has_job_title = job_spymaster NOT = { intrigue = 6 } }
+					AND = { has_job_title = job_spiritual NOT = { learning = 6 } }
+					AND = {
+						ateoe_holds_any_cncl_voter_seat = yes
+						OR = { trait = arbitrary trait = slothful trait = imbecile }
+					}
+				}
+			}
+		}
+		effect = {
+			prestige = -50
+			custom_tooltip = { text = ateoe_cncl_censure_motion_tt }
+			hidden_tooltip = {
+				add_character_modifier = { name = ateoe_cncl_censure_cd duration = 1825 hidden = yes }
+				character_event = { id = ateoe_cncl.030 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.3 always = yes }
+		}
+	}
+
+	ateoe_cncl_reclaim_vermilion_seal = {
+		only_playable = yes
+		ai_check_interval = 48
+
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			has_character_modifier = ateoe_figurehead_monarch
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			OR = {
+				prestige = 300
+				intrigue = 10
+				diplomacy = 10
+			}
+			NOT = { has_character_modifier = ateoe_cncl_crisis_cd }
+		}
+		effect = {
+			custom_tooltip = { text = ateoe_cncl_reclaim_vermilion_seal_tt }
+			hidden_tooltip = {
+				add_character_modifier = { name = ateoe_cncl_crisis_cd duration = 730 hidden = yes }
+				character_event = { id = ateoe_cncl.210 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.5 always = yes }
+		}
+	}
+
+	ateoe_cncl_resolve_red_tape = {
+		only_playable = yes
+		ai_check_interval = 48
+
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			has_character_modifier = ateoe_red_tape_paralysis
+		}
+		allow = {
+			prisoner = no
+			is_adult = yes
+			NOT = { trait = incapable }
+		}
+		effect = {
+			custom_tooltip = { text = ateoe_cncl_resolve_red_tape_tt }
+			hidden_tooltip = {
+				character_event = { id = ateoe_cncl.250 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.6 always = yes }
+		}
+	}
+
+	ateoe_cncl_settle_kurultai_boycott = {
+		only_playable = yes
+		ai_check_interval = 48
+
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			has_character_modifier = ateoe_kurultai_boycott
+		}
+		allow = {
+			prisoner = no
+			is_adult = yes
+			NOT = { trait = incapable }
+		}
+		effect = {
+			custom_tooltip = { text = ateoe_cncl_settle_kurultai_boycott_tt }
+			hidden_tooltip = {
+				character_event = { id = ateoe_cncl.270 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.6 always = yes }
+		}
+	}
+
+	ateoe_court_purge = {
+		only_playable = yes
+		ai_check_interval = 120
+
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			OR = { ateoe_is_sinic_court_gov_trigger = yes government = chinese_imperial_government }
+			is_landed = yes
+			age = 16
+			higher_real_tier_than = COUNT
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			NOT = { has_character_modifier = ateoe_court_purge_cd }
+			custom_tooltip = {
+				text = ateoe_court_purge_allow_tt
+				primary_title = {
+					OR = {
+						check_variable = { which = ateoe_court_eun value = 45 }
+						check_variable = { which = ateoe_court_sch value = 45 }
+						check_variable = { which = ateoe_court_gen value = 45 }
+					}
+				}
+			}
+		}
+		effect = {
+			remove_character_modifier = ateoe_court_purge_cd
+			add_character_modifier = { name = ateoe_court_purge_cd years = 10 hidden = yes }
+			custom_tooltip = { text = ateoe_court_purge_tt }
+			hidden_tooltip = {
+				character_event = { id = ateoe_court.110 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.1
+		}
+	}
+
+	ateoe_court_censorate = {
+		only_playable = yes
+		ai_check_interval = 120
+
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			OR = { ateoe_is_sinic_court_gov_trigger = yes government = chinese_imperial_government }
+			is_landed = yes
+			age = 16
+			higher_real_tier_than = COUNT
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			NOT = { has_character_modifier = ateoe_court_censor_cd }
+			scaled_wealth = { value = 0.15 min = 15 max = 100 }
+		}
+		effect = {
+			scaled_wealth = { value = -0.15 min = -15 max = -100 }
+			remove_character_modifier = ateoe_court_censor_cd
+			add_character_modifier = { name = ateoe_court_censor_cd years = 8 hidden = yes }
+			custom_tooltip = { text = ateoe_court_censorate_tt }
+			hidden_tooltip = {
+				character_event = { id = ateoe_court.120 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.15
+			modifier = { factor = 0 NOT = { scaled_wealth = { value = 1 min = 60 max = 300 } } }
+		}
+	}
+
+	ateoe_gov_kokudaka_survey = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			OR = {
+				government = bakuhan_government
+				government = ritsuryo_government
+			}
+			higher_tier_than = BARON
+		}
+		allow = {
+			war = no
+			prisoner = no
+			NOT = { has_character_modifier = ateoe_kokudaka_cd }
+			wealth = 75
+		}
+		effect = {
+			wealth = -75
+			add_character_modifier = { name = ateoe_kokudaka_cd duration = 3650 }
+			character_event = { id = ateoe_gov.110 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 150 } }
+			modifier = { factor = 0.2 always = yes }
+		}
+	}
+
+	ateoe_gov_proclaim_mandate = {
+		only_independent = yes
+		only_playable = yes
+		ai_check_interval = 48
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			independent = yes
+			tier = EMPEROR
+			OR = {
+				government = sinic_bureaucracy_government
+				government = ritsuryo_government
+				government = five_yuan_republic_government
+				government = industrial_syndicate_government
+				government = vanguard_party_government
+			}
+			NOT = { government = chinese_mandate_government }
+			OR = {
+				culture_group = han
+				culture_group = viet
+				culture_group = korean
+				culture_group = mongol
+				culture_group = tungusic
+				is_bureaucratic_religion = yes
+			}
+		}
+		allow = {
+			war = no
+			prisoner = no
+			realm_size = 80
+			prestige = 2000
+			piety = 500
+			wealth = 300
+		}
+		effect = {
+			wealth = -300
+			prestige = 500
+			primary_title = {
+				set_title_flag = has_chinese_mandate
+				clr_title_flag = devolved_bureaucracy
+				clr_title_flag = ateoe_vanguard_state
+				clr_title_flag = ateoe_industrial_syndicate
+				clr_title_flag = ateoe_five_yuan_republic
+				clr_title_flag = ateoe_sinic_restored
+				clr_title_flag = ateoe_ritsuryo_court
+			}
+			any_demesne_title = {
+				clr_title_flag = ateoe_ritsuryo_court
+			}
+			any_realm_lord = {
+				any_demesne_title = {
+					clr_title_flag = ateoe_ritsuryo_court
+				}
+			}
+			set_government_type = chinese_mandate_government
+			narrative_event = { id = ateoe_gov.170 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.5 always = yes }
+		}
+	}
+
+	ateoe_gov_five_year_plan = {
+		only_playable = yes
+		ai_check_interval = 48
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			OR = {
+				government = vanguard_party_government
+				government = industrial_syndicate_government
+			}
+			higher_tier_than = BARON
+		}
+		allow = {
+			prisoner = no
+			NOR = {
+				has_character_modifier = ateoe_fyp_steel
+				has_character_modifier = ateoe_fyp_grain
+				has_character_modifier = ateoe_fyp_arsenal
+				has_character_flag = ateoe_fyp_active
+			}
+			wealth = 50
+		}
+		effect = {
+			wealth = -50
+			set_character_flag = ateoe_fyp_active
+			character_event = { id = ateoe_gov.180 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 120 } }
+			modifier = { factor = 0.3 always = yes }
+		}
+	}
+
+	ateoe_gov_devaraja_aspect = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			government = mandala_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			prisoner = no
+			piety = 100
+			NOR = {
+				has_character_modifier = ateoe_devaraja_dharmaraja
+				has_character_modifier = ateoe_devaraja_chakravartin
+				has_character_modifier = ateoe_devaraja_bodhisattva
+				has_character_modifier = ateoe_devaraja_tantric
+			}
+		}
+		effect = {
+			piety = -100
+			character_event = { id = ateoe_gov.250 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.4 always = yes }
+		}
+	}
+
+	ateoe_gov_imperial_durbar = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			government = indian_raj_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = COUNT
+		}
+		allow = {
+			war = no
+			prisoner = no
+			wealth = 120
+			NOT = { has_character_modifier = ateoe_durbar_splendor }
+		}
+		effect = {
+			wealth = -120
+			character_event = { id = ateoe_gov.350 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 240 } }
+			modifier = { factor = 0.25 always = yes }
+		}
+	}
+
+	ateoe_gov_sarkari_ics_exam = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			government = sarkari_collectorate_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			war = no
+			prisoner = no
+			wealth = 80
+			NOT = { has_character_modifier = ateoe_sarkari_ics_badge }
+		}
+		effect = {
+			wealth = -80
+			character_event = { id = ateoe_gov.380 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 160 } }
+			modifier = { factor = 0.3 always = yes }
+		}
+	}
+
+	ateoe_gov_convene_krug = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			government = cossack_voisko_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			prisoner = no
+			prestige = 100
+			NOT = { has_character_modifier = ateoe_krug_mandate }
+		}
+		effect = {
+			prestige = -100
+			character_event = { id = ateoe_gov.440 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { prestige = 250 } }
+			modifier = { factor = 0.25 always = yes }
+		}
+	}
+
+	ateoe_gov_convene_assembly = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			government = frontier_assembly_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			war = no
+			prisoner = no
+			wealth = 60
+			NOT = { has_character_modifier = ateoe_assembly_mandate }
+		}
+		effect = {
+			wealth = -60
+			character_event = { id = ateoe_gov.450 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 140 } }
+			modifier = { factor = 0.25 always = yes }
+		}
+	}
+
+	ateoe_gov_constitutional_reform = {
+		only_playable = yes
+		is_high_prio = no
+		ai = no
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			independent = yes
+			higher_tier_than = COUNT
+			OR = {
+				government = sinic_bureaucracy_government
+				government = five_yuan_republic_government
+				government = industrial_syndicate_government
+				government = vanguard_party_government
+				government = indian_raj_government
+				government = sarkari_collectorate_government
+				government = bakuhan_government
+				government = ritsuryo_government
+				government = cossack_voisko_government
+				government = feudal_government
+			}
+		}
+		allow = {
+			war = no
+			prisoner = no
+			NOT = { has_character_modifier = ateoe_reform_turmoil }
+			prestige = 800
+			wealth = 150
+		}
+		effect = {
+			character_event = { id = ateoe_gov.500 }
+		}
+		ai_will_do = {
+			factor = 0 # Player-driven constitutional evolution (AI reforms via laws/events)
+		}
+	}
+
+	ateoe_gov_v2_reform_hub = {
+		only_playable = yes
+		is_high_prio = no
+		ai = no
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			independent = yes
+			higher_tier_than = COUNT
+			is_nomadic = no
+			is_republic = no
+			is_theocracy = no
+			is_patrician = no
+			NOT = { government = chinese_mandate_government }
+			NOT = { government = order_government }
+			NOT = { government = theocracy_government }
+			NOT = { government = republic_government }
+		}
+		allow = {
+			war = no
+			prisoner = no
+			has_regent = no
+			NOT = { has_character_modifier = ateoe_reform_turmoil }
+			wealth = 150
+			prestige = 500
+		}
+		effect = {
+			character_event = { id = ateoe_gov.550 }
+		}
+		ai_will_do = {
+			factor = 0 # Player-driven constitutional transition hub
+		}
+	}
+
+	ateoe_gov_kongsi_dividend = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			government = kongsi_republic_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			prisoner = no
+			wealth = 80
+			NOT = { has_character_modifier = ateoe_kongsi_dividend_mod }
+		}
+		effect = {
+			wealth = -80
+			prestige = 100
+			add_character_modifier = { name = ateoe_kongsi_dividend_mod duration = 1825 }
+			any_vassal = {
+				opinion = { modifier = opinion_ateoe_kongsi_dividend who = ROOT }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 180 } }
+			modifier = { factor = 0.2 always = yes }
+		}
+	}
+
+	ateoe_gov_contract_private_guard = {
+		only_playable = yes
+		ai_check_interval = 48
+		potential = {
+			government = corporate_zaibatsu_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			war = yes
+			prisoner = no
+			wealth = 180
+			NOT = { has_character_modifier = ateoe_corporate_guard_cd }
+		}
+		effect = {
+			wealth = -180
+			add_character_modifier = { name = ateoe_corporate_guard_cd duration = 1825 }
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 650 650 }
+							pikemen = { 450 450 }
+							archers = { 300 300 }
+						}
+						attrition = 0.5
+						disband_on_peace = yes
+						maintenance_multiplier = 0.5
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 260 } }
+			modifier = { factor = 0.4 always = yes }
+		}
+	}
+
+	ateoe_gov_neftian_flare_concession = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			religion = neftian
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			government = corporate_zaibatsu_government
+			higher_tier_than = BARON
+		}
+		allow = {
+			war = no
+			prisoner = no
+			prestige = 150
+			NOT = { has_character_modifier = ateoe_neftian_flare_mod }
+		}
+		effect = {
+			prestige = -150
+			wealth = 200
+			add_character_modifier = { name = ateoe_neftian_flare_mod duration = 2920 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.25 always = yes }
+		}
+	}
+
+	ateoe_gov_dispatch_armored_train = {
+		only_playable = yes
+		ai_check_interval = 48
+		potential = {
+			government = railway_corridor_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			war = yes
+			prisoner = no
+			wealth = 100
+			NOT = { has_character_modifier = ateoe_bronepoezd_command }
+		}
+		effect = {
+			wealth = -100
+			add_character_modifier = { name = ateoe_bronepoezd_command duration = 730 }
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 500 500 }
+							pikemen = { 500 500 }
+						}
+						attrition = 0.25
+						disband_on_peace = yes
+						maintenance_multiplier = 0.25
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 160 } }
+			modifier = { factor = 0.4 always = yes }
+		}
+	}
+
+	ateoe_gov_temple_militia = {
+		only_playable = yes
+		ai_check_interval = 48
+		potential = {
+			government = militant_sangha_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			war = yes
+			prisoner = no
+			piety = 250
+			NOT = { has_character_modifier = ateoe_temple_militia_cd }
+		}
+		effect = {
+			piety = -250
+			add_character_modifier = { name = ateoe_temple_militia_cd duration = 1825 }
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_infantry = { 700 700 }
+							pikemen = { 500 500 }
+							archers = { 300 300 }
+						}
+						attrition = 0.4
+						disband_on_peace = yes
+						maintenance_multiplier = 0.0
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { piety = 350 } }
+			modifier = { factor = 0.4 always = yes }
+		}
+	}
+
+	ateoe_gov_three_palaces_council = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			government = militant_sangha_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			war = no
+			prisoner = no
+			piety = 120
+			NOR = {
+				has_character_modifier = ateoe_three_palaces_charity
+				has_character_modifier = ateoe_three_palaces_mission
+				has_character_modifier = ateoe_three_palaces_sword
+			}
+		}
+		effect = {
+			piety = -120
+			character_event = { id = ateoe_gov.760 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.25 always = yes }
+		}
+	}
+
+	ateoe_gov_monsoon_fair = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			government = strait_emporium_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			war = no
+			prisoner = no
+			NOT = { has_character_modifier = ateoe_monsoon_fair_cd }
+			wealth = 60
+		}
+		effect = {
+			wealth = -60
+			add_character_modifier = { name = ateoe_monsoon_fair_cd duration = 1460 }
+			character_event = { id = ateoe_gov.800 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 120 } }
+			modifier = { factor = 0.3 always = yes }
+		}
+	}
+
+	ateoe_gov_tusi_patent_bargain = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			government = zomia_tusi_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			war = no
+			prisoner = no
+			prestige = 150
+			NOT = { has_character_modifier = ateoe_tusi_imperial_patent }
+		}
+		effect = {
+			prestige = -150
+			character_event = { id = ateoe_gov.840 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.25 always = yes }
+		}
+	}
+
+	ateoe_gov_longhouse_adat_council = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			government = zomia_tusi_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			prisoner = no
+			prestige = 150
+			NOT = { has_character_modifier = ateoe_adat_harmony_mod }
+		}
+		effect = {
+			prestige = -150
+			character_event = { id = ateoe_gov.845 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.25 always = yes }
+		}
+	}
+
+	ateoe_gov_moka_ascension = {
+		only_playable = yes
+		ai_check_interval = 48
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			is_tribal = yes
+			OR = {
+				culture_group = papuan
+				culture_group = melanesian
+			}
+			higher_tier_than = BARON
+		}
+		allow = {
+			war = no
+			prisoner = no
+			prestige = 400
+			wealth = 100
+		}
+		effect = {
+			wealth = -100
+			prestige = 200
+			primary_title = { set_title_flag = ateoe_bigman_wantok }
+			set_government_type = bigman_wantok_government
+			add_character_modifier = { name = ateoe_moka_host duration = 1825 }
+			character_event = { id = ateoe_gov.885 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { prestige = 600 } }
+			modifier = { factor = 0.25 always = yes }
+		}
+	}
+
+	ateoe_gov_summer_naadam = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			government = kurultai_ulus_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			war = no
+			prisoner = no
+			wealth = 60
+			NOT = { has_character_modifier = ateoe_naadam_champion_mod }
+		}
+		effect = {
+			wealth = -60
+			add_character_modifier = { name = ateoe_naadam_champion_mod duration = 1825 }
+			character_event = { id = ateoe_gov.920 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 140 } }
+			modifier = { factor = 0.25 always = yes }
+		}
+	}
+
+	ateoe_gov_settle_nomadic_clan = {
+		ai = no
+		only_playable = yes
+		is_high_prio = no
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			government = nomadic_tribal_government
+			higher_tier_than = COUNT
+			independent = yes
+		}
+		allow = {
+			war = no
+			prisoner = no
+			prestige = 600
+			wealth = 150
+		}
+		effect = {
+			wealth = -150
+			prestige = -300
+			primary_title = { set_title_flag = ateoe_settled_ulus }
+			if = {
+				limit = { capital_holding = { holding_type = tribal } }
+				capital_holding = { convert_to = CASTLE }
+			}
+			set_government_type = kurultai_ulus_government
+			if = {
+				limit = { primary_title = { has_law = succ_nomadic_elective } }
+				if = {
+					limit = {
+						OR = {
+							culture_group = mongol
+							culture_group = turkic
+							culture_group = sibero_turkic
+							culture_group = tungusic
+							culture_group = siberian
+							culture_group = pamiri_group
+						}
+					}
+					primary_title = { add_law = { law = succ_otchigin_ulus cooldown = no opinion_effect = no } }
+				}
+				else = {
+					primary_title = { add_law = { law = succ_gavelkind cooldown = no opinion_effect = no } }
+				}
+			}
+			character_event = { id = ateoe_gov.925 }
+		}
+		ai_will_do = {
+			factor = 0 # Player choice so steppe clans stay mobile unless player settles
+		}
+	}
+
+	ateoe_gov_hoist_corsair_flag = {
+		only_independent = yes
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			NOT = { government = pirate_government }
+			independent = yes
+			higher_tier_than = COUNT
+			is_patrician = no
+			is_nomadic = no
+			capital_scope = { port = yes }
+			OR = {
+				religion = wokou
+				trait = pirate
+				trait = viking
+				culture = moro
+				culture = buginese
+				culture_group = sulawesi
+				culture = cantonese
+				culture = min
+				culture = kyushuan
+				culture = ryukyuan
+				culture = leizhou
+				culture = taishanese
+				culture = teochew
+				culture = fuzhounese
+				culture = puxian
+				culture = tausug
+				culture = maranao
+				culture = sama
+				culture = satsuman
+				culture = setouchi
+				culture = makassarese
+				culture = mandar
+				culture = butonese
+				culture = sangir
+			}
+		}
+		allow = {
+			war = no
+			prisoner = no
+			has_regent = no
+			prestige = 500
+			OR = {
+				martial = 10
+				intrigue = 10
+				religion = wokou
+				trait = pirate
+			}
+			capital_holding = {
+				OR = {
+					has_building = ca_shipyard_1
+					has_building = ct_shipyard_1
+					has_building = tp_shipyard_1
+					has_building = tb_shipyard_1
+				}
+			}
+		}
+		effect = {
+			prestige = -250
+			primary_title = {
+				ateoe_clear_all_gov_title_flags_effect = yes
+				set_title_flag = ateoe_corsair_armada
+			}
+			capital_scope = {
+				add_province_modifier = { name = pirate_outpost duration = -1 }
+			}
+			if = {
+				limit = { NOT = { capital_holding = { holding_type = city } } }
+				capital_holding = { convert_to = CITY }
+			}
+			set_government_type = pirate_government
+			character_event = { id = ateoe_gov.960 }
+		}
+		ai_will_do = {
+			factor = 0.05
+			modifier = { factor = 0 NOT = { OR = { religion = wokou trait = pirate } } }
+		}
+	}
+
+	ateoe_gov_legitimize_armada = {
+		only_independent = yes
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			government = pirate_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			independent = yes
+			higher_tier_than = COUNT
+		}
+		allow = {
+			war = no
+			prisoner = no
+			has_regent = no
+			prestige = 1500
+			primary_title = { has_law = corsair_code_law_3 }
+		}
+		effect = {
+			character_event = { id = ateoe_gov.965 }
+		}
+		ai_will_do = {
+			factor = 0.05
+			modifier = { factor = 0 religion = wokou }
+		}
+	}
+
+	ateoe_gov_widows_shipyard_fund = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			government = pirate_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			prisoner = no
+			wealth = 100
+			NOT = { has_character_modifier = ateoe_widows_fund_cd }
+		}
+		effect = {
+			wealth = -100
+			add_character_modifier = { name = ateoe_widows_fund_cd duration = 1825 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_widows_shipyard_prov duration = 1825 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 220 } }
+			modifier = { factor = 0.3 always = yes }
+		}
+	}
+
+	ateoe_gov_consult_nechung_oracle = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			government = theocratic_feudal_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			prisoner = no
+			piety = 100
+			NOR = {
+				has_character_modifier = ateoe_nechung_war_blessing
+				has_character_modifier = ateoe_nechung_diplomacy
+				has_character_modifier = ateoe_nechung_penance
+			}
+		}
+		effect = {
+			piety = -100
+			character_event = { id = ateoe_gov.1000 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.25 always = yes }
+		}
+	}
+
+	ateoe_gov_golden_urn_or_search = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			government = theocratic_feudal_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			OR = {
+				religion = gelugpa
+				religion = rime
+				religion = ngocholugspa
+			}
+			higher_tier_than = COUNT
+		}
+		allow = {
+			war = no
+			prisoner = no
+			piety = 150
+			NOR = {
+				has_character_modifier = ateoe_golden_urn_controlled
+				has_character_modifier = ateoe_free_tulku_search
+			}
+		}
+		effect = {
+			piety = -150
+			character_event = { id = ateoe_gov.1005 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.2 always = yes }
+		}
+	}
+
+	ateoe_gov_dawn_muster = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			religion = remembrancer
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			government = frontier_assembly_government
+			higher_tier_than = BARON
+		}
+		allow = {
+			prisoner = no
+			prestige = 100
+			NOT = { has_character_modifier = ateoe_dawn_muster_mod }
+		}
+		effect = {
+			prestige = -100
+			piety = 75
+			add_character_modifier = { name = ateoe_dawn_muster_mod duration = 1825 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.3 always = yes }
+		}
+	}
+
+	ateoe_gov_call_civic_assembly = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			OR = {
+				government = civic_republic_government
+				government = five_yuan_republic_government
+			}
+			higher_tier_than = BARON
+		}
+		allow = {
+			war = no
+			prisoner = no
+			wealth = 60
+			NOT = { has_character_modifier = ateoe_civic_assembly_cd }
+		}
+		effect = {
+			wealth = -60
+			add_character_modifier = { name = ateoe_civic_assembly_cd duration = 1825 }
+			character_event = { id = ateoe_gov.1055 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 150 } }
+			modifier = { factor = 0.25 always = yes }
+		}
+	}
+
+	ateoe_gov_patronize_scriptorium = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			government = cenobitic_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			war = no
+			prisoner = no
+			wealth = 80
+			NOT = { has_character_modifier = ateoe_scriptorium_patron }
+		}
+		effect = {
+			wealth = -80
+			piety = 120
+			culture_techpoints = 35
+			add_character_modifier = { name = ateoe_scriptorium_patron duration = 2920 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 160 } }
+			modifier = { factor = 0.25 always = yes }
+		}
+	}
+
+	ateoe_gov_contemplative_retreat = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			government = cenobitic_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			war = no
+			prisoner = no
+			piety = 100
+			NOT = { has_character_modifier = ateoe_contemplative_clarity }
+		}
+		effect = {
+			piety = -100
+			add_character_modifier = { name = ateoe_contemplative_clarity duration = 1825 }
+			character_event = { id = ateoe_gov.1060 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.25 always = yes }
+		}
+	}
+
+	ateoe_gov_convene_peoples_mir = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			government = communal_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			war = no
+			prisoner = no
+			prestige = 120
+			NOT = { has_character_modifier = ateoe_peoples_mir_harmony }
+		}
+		effect = {
+			prestige = -120
+			add_character_modifier = { name = ateoe_peoples_mir_harmony duration = 1825 }
+			character_event = { id = ateoe_gov.1065 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.25 always = yes }
+		}
+	}
+
+	ateoe_gov_mobilize_commune_levy = {
+		only_playable = yes
+		ai_check_interval = 48
+		potential = {
+			government = communal_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			war = yes
+			prisoner = no
+			prestige = 200
+			NOT = { has_character_modifier = ateoe_commune_levy_cd }
+		}
+		effect = {
+			prestige = -200
+			add_character_modifier = { name = ateoe_commune_levy_cd duration = 1825 }
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_infantry = { 800 800 }
+							pikemen = { 450 450 }
+							archers = { 250 250 }
+						}
+						attrition = 0.4
+						disband_on_peace = yes
+						maintenance_multiplier = 0.0
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.4 always = yes }
+		}
+	}
+
+	ateoe_gov_redistribute_granaries = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			government = communal_government
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			higher_tier_than = BARON
+		}
+		allow = {
+			prisoner = no
+			wealth = 75
+			NOT = { has_character_modifier = ateoe_commune_granary_relief }
+		}
+		effect = {
+			wealth = -75
+			prestige = 120
+			add_character_modifier = { name = ateoe_commune_granary_relief duration = 1825 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 150 } }
+			modifier = { factor = 0.25 always = yes }
+		}
+	}
+
+	ateoe_imp_japan_sankin = {
+		only_playable = yes
+		ai_check_interval = 120
+
+		potential = {
+			has_landed_title = e_awu_nihon
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			is_landed = yes
+			age = 16
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			war = no
+			NOT = { has_character_modifier = ateoe_imp_japan_cd }
+		}
+		effect = {
+			add_character_modifier = { name = ateoe_imp_japan_cd years = 10 hidden = yes }
+			custom_tooltip = { text = ateoe_imp_japan_sankin_tt }
+			hidden_tooltip = { character_event = { id = ateoe_imp.10 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.2 }
+	}
+
+	ateoe_imp_palapa_oath = {
+		only_playable = yes
+		ai_check_interval = 120
+
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			is_landed = yes
+			age = 16
+			OR = {
+				has_landed_title = e_awu_jawadwipa
+				has_landed_title = e_awu_suvarnadvipa
+				has_landed_title = e_awu_malaka_peninsula
+				has_landed_title = e_awu_tanjungpura
+			}
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			war = no
+			NOT = { has_character_modifier = ateoe_imp_palapa_cd }
+		}
+		effect = {
+			add_character_modifier = { name = ateoe_imp_palapa_cd years = 10 hidden = yes }
+			custom_tooltip = { text = ateoe_imp_palapa_oath_tt }
+			hidden_tooltip = { character_event = { id = ateoe_imp.20 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.2 }
+	}
+
+	ateoe_imp_chakravartin_court = {
+		only_playable = yes
+		ai_check_interval = 120
+
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			is_landed = yes
+			age = 16
+			OR = {
+				has_landed_title = e_awu_chao_phraya
+				has_landed_title = e_awu_irrawaddy
+				has_landed_title = e_awu_mekong_kambuja
+				has_landed_title = e_awu_dai_viet
+			}
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			war = no
+			NOT = { has_character_modifier = ateoe_imp_chakra_cd }
+		}
+		effect = {
+			add_character_modifier = { name = ateoe_imp_chakra_cd years = 10 hidden = yes }
+			custom_tooltip = { text = ateoe_imp_chakravartin_court_tt }
+			hidden_tooltip = { character_event = { id = ateoe_imp.31 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.2 }
+	}
+
+	ateoe_imp_grand_canal = {
+		only_playable = yes
+		ai_check_interval = 120
+
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			is_landed = yes
+			age = 16
+			OR = {
+				has_landed_title = e_awu_yong
+				has_landed_title = e_awu_dongting_poyang
+				has_landed_title = e_awu_jiangnan
+				has_landed_title = e_awu_yanyun
+				has_landed_title = e_awu_lingnan
+				has_landed_title = e_awu_shu_jin
+				has_landed_title = e_awu_guanzhong_hexi
+				has_landed_title = e_awu_liao_songhua
+			}
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			NOT = { has_character_modifier = ateoe_imp_canal_cd }
+		}
+		effect = {
+			add_character_modifier = { name = ateoe_imp_canal_cd years = 10 hidden = yes }
+			custom_tooltip = { text = ateoe_imp_grand_canal_tt }
+			hidden_tooltip = { character_event = { id = ateoe_imp.40 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.2 }
+	}
+
+	ateoe_imp_tibet_choyon = {
+		only_playable = yes
+		ai_check_interval = 120
+
+		potential = {
+			has_landed_title = e_awu_bod
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			is_landed = yes
+			age = 16
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			war = no
+			NOT = { has_character_modifier = ateoe_imp_tibet_cd }
+		}
+		effect = {
+			add_character_modifier = { name = ateoe_imp_tibet_cd years = 10 hidden = yes }
+			custom_tooltip = { text = ateoe_imp_tibet_choyon_tt }
+			hidden_tooltip = { character_event = { id = ateoe_imp.50 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.2 }
+	}
+
+	ateoe_imp_great_naadam = {
+		only_playable = yes
+		ai_check_interval = 120
+
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			is_landed = yes
+			age = 16
+			OR = {
+				has_landed_title = e_awu_khangai
+				has_landed_title = e_awu_baikal_angara
+			}
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			war = no
+			wealth = 40
+			NOT = { has_character_modifier = ateoe_imp_naadam_cd }
+		}
+		effect = {
+			wealth = -40
+			add_character_modifier = { name = ateoe_imp_naadam_cd years = 8 hidden = yes }
+			custom_tooltip = { text = ateoe_imp_great_naadam_tt }
+			hidden_tooltip = { character_event = { id = ateoe_imp.55 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.2
+			modifier = { factor = 0 NOT = { wealth = 120 } }
+		}
+	}
+
+	ateoe_imp_rail_barons = {
+		only_playable = yes
+		ai_check_interval = 120
+
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			is_landed = yes
+			age = 16
+			OR = {
+				has_landed_title = e_awu_ural_tobol
+				has_landed_title = e_awu_ob_altai
+				has_landed_title = e_awu_primorie_sajalin
+				has_landed_title = e_awu_baikal_angara
+				has_landed_title = e_awu_lena_arctic
+				has_landed_title = e_awu_bering_okhotsk
+			}
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			war = no
+			wealth = 65
+			NOT = { has_character_modifier = ateoe_imp_rail_cd }
+		}
+		effect = {
+			wealth = -65
+			add_character_modifier = { name = ateoe_imp_rail_cd years = 10 hidden = yes }
+			custom_tooltip = { text = ateoe_imp_rail_barons_tt }
+			hidden_tooltip = { character_event = { id = ateoe_imp.60 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.2
+			modifier = { factor = 0 NOT = { wealth = 150 } }
+		}
+	}
+
+	ateoe_mercs_hire_privateers = {
+		only_playable = yes
+		ai_check_interval = 48
+
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			is_landed = yes
+			higher_real_tier_than = BARON
+		}
+		allow = {
+			war = yes
+			prisoner = no
+			wealth = 150
+			NOT = { trait = incapable }
+			NOT = { has_character_modifier = ateoe_mercs_privateer_cd }
+			capital_scope = {
+				is_coastal = yes
+				is_occupied = no
+			}
+		}
+		effect = {
+			wealth = -150
+			remove_character_modifier = ateoe_mercs_privateer_cd
+			add_character_modifier = { name = ateoe_mercs_privateer_cd years = 8 hidden = yes }
+			remove_character_modifier = ateoe_mercs_privateer_upkeep
+			add_character_modifier = { name = ateoe_mercs_privateer_upkeep years = 2 }
+			custom_tooltip = { text = ateoe_mercs_hire_privateers_tt }
+			character_event = { id = ateoe_mercs.1 }
+			hidden_tooltip = {
+				spawn_unit = {
+					province = capital_scope
+					home = capital_scope
+					owner = ROOT
+					troops = {
+						light_infantry = { 300 300 }
+						archers = { 150 150 }
+						galleys = { 150 150 }
+					}
+					earmark = ateoe_mercs_privateers
+					attrition = 1
+					disband_on_peace = yes
+					maintenance_multiplier = 0
+					reinforces = no
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0.3
+			modifier = { factor = 0 NOT = { wealth = 400 } }
+		}
+	}
+
+	ateoe_socx_hire_thread_ash = {
+		only_playable = yes
+		ai_check_interval = 60
+
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_corte_reino }
+			is_landed = yes
+			age = 16
+			any_demesne_province = {
+				OR = {
+					has_province_modifier = ateoe_ash_plague
+					has_province_modifier = ateoe_ash_famine
+				}
+			}
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			wealth = 50
+			NOT = { has_character_modifier = ateoe_socx_ash_surgeon_cd }
+		}
+		effect = {
+			wealth = -50
+			add_character_modifier = { name = ateoe_socx_ash_surgeon_cd years = 5 hidden = yes }
+			custom_tooltip = { text = ateoe_socx_hire_thread_ash_tt }
+			hidden_tooltip = { character_event = { id = ateoe_socx.50 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 0 NOT = { wealth = 80 } }
+		}
+	}
+}

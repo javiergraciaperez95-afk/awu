@@ -1,0 +1,63 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_trade_v2_decisions.txt)
+
+targetted_decisions = {
+	ateoe_impose_chokepoint_blockade = {
+		only_playable = yes
+		filter = independent_rulers
+		ai_target_filter = rivals
+		ai_check_interval = 36
+		from_potential = {
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			any_realm_province = {
+				ateoe_is_trade_chokepoint_trigger = yes
+			}
+		}
+		potential = {
+			is_playable = yes
+			NOT = { character = FROM }
+			NOT = { is_allied_with = FROM }
+			NOT = { has_non_aggression_pact_with = FROM }
+			any_realm_province = {
+				ateoe_is_on_any_trade_route_trigger = yes
+			}
+		}
+		allow = {
+			FROM = {
+				wealth = 150
+				prestige = 200
+				war = no
+				NOT = { has_character_modifier = ateoe_trade_blockade_cd }
+			}
+		}
+		effect = {
+			FROM = {
+				wealth = -150
+				prestige = -200
+				add_character_modifier = { name = ateoe_trade_blockade_cd years = 8 hidden = yes }
+				random_realm_province = {
+					limit = { ateoe_is_trade_chokepoint_trigger = yes }
+					add_province_modifier = { name = ateoe_trade_chokepoint_blockade years = 5 }
+					if = {
+						limit = { ateoe_is_tier_sa_trade_route_trigger = yes }
+						FROM = { add_offmap_currency = { offmap = offmap_china value = -50 } }
+					}
+				}
+			}
+			opinion = { who = FROM modifier = opinion_ateoe_trade_blockaded years = 10 }
+			character_event = { id = ateoe_trade.150 days = 5 }
+			hidden_effect = {
+				ateoe_trade_recalc_all_routes_effect = yes
+			}
+		}
+		ai_will_do = {
+			factor = 0.15
+			modifier = { factor = 3.0 FROM = { is_rival = ROOT } }
+			modifier = { factor = 2.0 FROM = { trait = greedy } }
+			modifier = { factor = 0.2 FROM = { trait = kind } }
+			modifier = { factor = 0 FROM = { NOT = { wealth = 300 } } }
+		}
+	}
+}

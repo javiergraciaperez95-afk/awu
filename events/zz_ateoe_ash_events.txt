@@ -1,0 +1,138 @@
+# ATEO Expanded - the Ash: brotes de peste y hambruna que se contagian a provincias vecinas.
+# province_event con MTTH (se disparan solos, patron vanilla RD); el aviso al senor es character_event.
+
+namespace = ateoe_ash
+
+# Ash Plague outbreak in a province.
+province_event = {
+	id = ateoe_ash.1
+	hide_window = yes
+
+	trigger = {
+		NOT = { has_province_modifier = ateoe_ash_plague }
+		NOT = { has_province_modifier = ateoe_ash_famine }
+		owner = { is_landed = yes }
+	}
+
+	mean_time_to_happen = {
+		years = 80
+		modifier = {
+			factor = 0.6 # old world ruins attract the Ash
+			has_province_modifier = ateoe_ruins_site
+		}
+		modifier = {
+			factor = 0.75 # crowded realm capitals spread outbreaks faster
+			is_capital = yes
+		}
+	}
+
+	immediate = {
+		add_province_modifier = { name = ateoe_ash_plague days = 365 }
+		# Immediate contagion to neighbors (no queued delayed_event spam)
+		any_neighbor_province = {
+			limit = {
+				NOT = { has_province_modifier = ateoe_ash_plague }
+				owner = { is_landed = yes }
+			}
+			random_list = {
+				18 = { add_province_modifier = { name = ateoe_ash_plague days = 365 } }
+				82 = { }
+			}
+		}
+		owner = {
+			if = {
+				limit = { NOT = { has_character_modifier = ateoe_ash_notified } }
+				add_character_modifier = { name = ateoe_ash_notified days = 30 hidden = yes }
+				character_event = { id = ateoe_ash.100 days = 3 }
+			}
+		}
+	}
+}
+
+# Famine following an Ash Plague outbreak.
+province_event = {
+	id = ateoe_ash.2
+	hide_window = yes
+
+	trigger = {
+		has_province_modifier = ateoe_ash_plague
+		NOT = { has_province_modifier = ateoe_ash_famine }
+		owner = { is_landed = yes }
+	}
+
+	mean_time_to_happen = {
+		years = 10
+	}
+
+	immediate = {
+		add_province_modifier = { name = ateoe_ash_famine days = 365 }
+		owner = {
+			if = {
+				limit = { NOT = { has_character_modifier = ateoe_ash_notified } }
+				add_character_modifier = { name = ateoe_ash_notified days = 30 hidden = yes }
+				character_event = { id = ateoe_ash.101 days = 3 }
+			}
+		}
+	}
+}
+
+# Aviso al senor de que la peste entra en sus tierras.
+character_event = {
+	id = ateoe_ash.100
+	is_triggered_only = yes
+	title = ateoe_ash_100_title
+	desc = ateoe_ash_100_desc
+	picture = GFX_evt_ateoe_c2_dis_drought
+
+	trigger = {
+		is_alive = yes
+		prisoner = no
+	}
+
+	option = {
+		name = ateoe_ash_100_o1
+		scaled_wealth = { value = -0.10 min = -150 max = -20 }
+		prestige = -20
+		FROM = { remove_province_modifier = ateoe_ash_plague }
+		capital_scope = { remove_province_modifier = ateoe_ash_plague }
+		custom_tooltip = { text = ateoe_ash_100_o1_tt }
+	}
+
+	option = {
+		name = ateoe_ash_100_o2
+		prestige = -50
+		piety = 30
+		capital_scope = { add_province_modifier = { name = ateoe_ash_unrest days = 180 } }
+	}
+}
+
+# Aviso de hambruna.
+character_event = {
+	id = ateoe_ash.101
+	is_triggered_only = yes
+	title = ateoe_ash_101_title
+	desc = ateoe_ash_101_desc
+	picture = GFX_evt_ateoe_c2_dis_drought
+
+	trigger = {
+		is_alive = yes
+		prisoner = no
+	}
+
+	option = {
+		name = ateoe_ash_101_o1
+		scaled_wealth = { value = -0.08 min = -120 max = -15 }
+		FROM = { remove_province_modifier = ateoe_ash_famine }
+		capital_scope = { remove_province_modifier = ateoe_ash_famine }
+		custom_tooltip = { text = ateoe_ash_101_o1_tt }
+	}
+
+	option = {
+		name = ateoe_ash_101_o2
+		prestige = -30
+		any_demesne_province = {
+			limit = { has_province_modifier = ateoe_ash_famine }
+			add_province_modifier = { name = ateoe_ash_unrest days = 180 }
+		}
+	}
+}

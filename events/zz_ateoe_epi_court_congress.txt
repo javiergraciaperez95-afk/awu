@@ -1,0 +1,405 @@
+# ATEO Expanded - Epidemics & Public Health Overhaul v2
+# Pillar 2: Hill-Station Summer Plague Courts (ateoe_epi.150 - 165)
+# Pillar 3: International Sanitary Congresses & Plague-Breaker Bloodline (ateoe_epi.190 - 215)
+# v2 Fixes: ateoe_congress_score now actively drives 3-tier Congress outcomes in ateoe_epi.205,
+#           sanitary_law_2 adds +2 score, Harbin Winter adds +4 score, Sowa Sanctuary protects hill courts,
+#           and zealous Muslim rulers weigh the classical Waba doctrine on mountain retreat.
+
+namespace = ateoe_epi
+
+# --- PILLAR 2: HILL-STATION SUMMER PLAGUE COURTS (Shimla / Baguio / Chengde / Da Lat) ---
+
+character_event = { # 150: Choose Highland Summer Court Entourage Policy
+	id = ateoe_epi.150
+	desc = ateoe_epi_150_desc
+	picture = GFX_evt_ateoe_epi_shimla
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = {
+				ateoe_epi_is_highland_retreat_terrain_trigger = yes
+				has_disease = no
+			}
+			preferred_limit = { hospital_has_building = ateoe_hosp_sowa_sanctuary_1 }
+			save_event_target_as = ateoe_hill_prov
+		}
+		if = {
+			limit = {
+				religion_group = muslim
+				trait = zealous
+			}
+			piety = -50 # Classical Waba doctrine tension
+		}
+	}
+
+	option = { # Royal Household Only (cheapest, safest, triggers lowland absentee resentment)
+		name = ateoe_epi_150_a
+		add_character_modifier = { name = ateoe_hill_station_court duration = -1 }
+		set_character_flag = ateoe_hill_mode_private
+		any_vassal = {
+			limit = { higher_tier_than = BARON NOT = { capital_scope = { ateoe_epi_is_highland_retreat_terrain_trigger = yes } } }
+			opinion = { modifier = opinion_absentee_coward who = ROOT }
+		}
+		if = { limit = { event_target:ateoe_hill_prov = { always = yes } } event_target:ateoe_hill_prov = { add_province_modifier = { name = ateoe_epi_hill_host years = 3 } } }
+	}
+
+	option = { # Chengde / Sankin-kotai Vassal Court (summon powerful dukes up the mountain)
+		name = ateoe_epi_150_b
+		trigger = { wealth = 75 }
+		wealth = -75
+		add_character_modifier = { name = ateoe_hill_station_court duration = -1 }
+		set_character_flag = ateoe_hill_mode_chengde
+		prestige = 60
+		any_vassal = {
+			limit = { is_powerful_vassal = yes }
+			add_character_modifier = { name = ateoe_hill_station_court years = 2 }
+		}
+		if = { limit = { event_target:ateoe_hill_prov = { always = yes } } event_target:ateoe_hill_prov = { add_province_modifier = { name = ateoe_epi_hill_host years = 3 } } }
+	}
+
+	option = { # Open Highland Sanctuary (sell refuge passes for gold; Masque breach risk unless Sowa Sanctuary built!)
+		name = ateoe_epi_150_c
+		wealth = 120
+		add_character_modifier = { name = ateoe_hill_station_court duration = -1 }
+		set_character_flag = ateoe_hill_mode_open
+		if = { limit = { event_target:ateoe_hill_prov = { always = yes } } event_target:ateoe_hill_prov = { add_province_modifier = { name = ateoe_epi_hill_host years = 3 } } }
+	}
+}
+
+# 160: Hill-Station Yearly Drama (Decameron / Lowland Power-Vacuum / Masque of the Red Death Breach!)
+character_event = {
+	id = ateoe_epi.160
+	desc = {
+		text = ateoe_epi_160_breach
+		trigger = { has_character_flag = ateoe_hill_breach_roll }
+	}
+	desc = {
+		text = ateoe_epi_160_decameron
+		trigger = { NOT = { has_character_flag = ateoe_hill_breach_roll } }
+	}
+	picture = GFX_evt_ateoe_epi_chengde
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		has_character_modifier = ateoe_hill_station_court
+		NOT = { has_character_modifier = ateoe_epi_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_epi_cd years = 2 hidden = yes }
+		clr_character_flag = ateoe_hill_breach_roll
+		if = {
+			limit = {
+				has_character_flag = ateoe_hill_mode_open
+				NOT = {
+					any_demesne_province = {
+						ateoe_epi_is_highland_retreat_terrain_trigger = yes
+						hospital_has_building = ateoe_hosp_sowa_sanctuary_1
+					}
+				}
+			}
+			random = { chance = 30 set_character_flag = ateoe_hill_breach_roll }
+		}
+	}
+
+	option = { # Masque Breach: Seal the inner pavilion and expel the guests!
+		name = ateoe_epi_160_a
+		trigger = { has_character_flag = ateoe_hill_breach_roll }
+		prestige = -75
+		random = { chance = 35 add_trait = fever }
+		remove_character_modifier = ateoe_hill_station_court
+		clr_character_flag = ateoe_hill_mode_open
+		clr_character_flag = ateoe_hill_breach_roll
+	}
+
+	option = { # Decameron Pavilion: Host mountain poetry, diplomacy, and hunts (relieves stress)
+		name = ateoe_epi_160_b
+		trigger = { NOT = { has_character_flag = ateoe_hill_breach_roll } }
+		wealth = -35
+		remove_trait = stressed
+		remove_trait = depressed
+		prestige = 50
+	}
+
+	option = { # Send Relief Gold Down to the Lowland Capital (prevents Relief Junta unrest)
+		name = ateoe_epi_160_c
+		trigger = { NOT = { has_character_flag = ateoe_hill_breach_roll } }
+		wealth = -60
+		piety = 40
+		capital_scope = { add_province_modifier = { name = ateoe_epi_price_controls years = 2 } }
+	}
+}
+
+character_event = { # 165: Return Down the Mountain to the Capital
+	id = ateoe_epi.165
+	desc = ateoe_epi_165_desc
+	picture = GFX_evt_ateoe_epi_revival
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	immediate = {
+		remove_character_modifier = ateoe_hill_station_court
+		clr_character_flag = ateoe_hill_mode_private
+		clr_character_flag = ateoe_hill_mode_chengde
+		clr_character_flag = ateoe_hill_mode_open
+		clr_character_flag = ateoe_hill_breach_roll
+	}
+
+	option = {
+		name = ateoe_epi_165_a
+		prestige = 30
+	}
+}
+
+# --- PILLAR 3: INTERNATIONAL SANITARY CONGRESSES (1911 Mukden Conference) & BLOODLINE ---
+
+character_event = { # 190: Summon the International Sanitary Congress
+	id = ateoe_epi.190
+	desc = ateoe_epi_190_desc
+	picture = GFX_evt_ateoe_epi_mukden
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	immediate = {
+		set_variable = { which = ateoe_congress_score value = 2 }
+		if = { limit = { learning = 15 } change_variable = { which = ateoe_congress_score value = 2 } }
+		if = { limit = { trait = physician } change_variable = { which = ateoe_congress_score value = 2 } }
+		if = { limit = { has_character_flag = ateoe_epi_solved_vector } change_variable = { which = ateoe_congress_score value = 2 } }
+		if = { limit = { ateoe_epi_has_pharmacopoeia_trigger = yes } change_variable = { which = ateoe_congress_score value = 2 } }
+		if = { limit = { OR = { society_member_of = ateoe_white_thread society_member_of = ateoe_lantern_archive } } change_variable = { which = ateoe_congress_score value = 2 } }
+		if = { limit = { primary_title = { has_law = sanitary_law_2 } } change_variable = { which = ateoe_congress_score value = 2 } }
+		if = { limit = { has_character_flag = ateoe_harbin_mukden_bonus } change_variable = { which = ateoe_congress_score value = 4 } }
+	}
+
+	option = { # Invite Neighboring Sovereigns, White Thread & Lantern Archive Delegates
+		name = ateoe_epi_190_a
+		prestige = 75
+		any_neighbor_independent_ruler = {
+			limit = { is_adult = yes prisoner = no war = no }
+			opinion = { modifier = opinion_sanitary_treaty who = ROOT }
+			ROOT = { change_variable = { which = ateoe_congress_score value = 1 } }
+		}
+		character_event = { id = ateoe_epi.195 days = 12 }
+	}
+
+	option = { # Also Charter a Casa de Contratacion Naval Surgeon (extra score for Gold)
+		name = ateoe_epi_190_b
+		trigger = { wealth = 75 }
+		wealth = -75
+		change_variable = { which = ateoe_congress_score value = 3 }
+		character_event = { id = ateoe_epi.195 days = 12 }
+	}
+}
+
+character_event = { # 195: Session 1 - The Etiology Clash (Empirical Contagion vs Traditional Humors)
+	id = ateoe_epi.195
+	desc = ateoe_epi_195_desc
+	picture = GFX_evt_ateoe_epi_rat_lab
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Endorse Empirical Vector & Airborne Contagion Doctrine (Wu Lien-teh camp)
+		name = ateoe_epi_195_a
+		change_variable = { which = ateoe_congress_score value = 3 }
+		change_learning = 1
+		any_vassal = {
+			limit = { trait = zealous }
+			opinion = { modifier = opinion_congress_boycott who = ROOT }
+		}
+		character_event = { id = ateoe_epi.200 days = 10 }
+	}
+
+	option = { # Forge a Diplomatic Synthesis between Traditional Physicians and Empiricists
+		name = ateoe_epi_195_b
+		change_variable = { which = ateoe_congress_score value = 2 }
+		piety = 50
+		prestige = 50
+		character_event = { id = ateoe_epi.200 days = 10 }
+	}
+}
+
+character_event = { # 200: Session 2 - Reciprocal Sanitary Borders Treaty
+	id = ateoe_epi.200
+	desc = ateoe_epi_200_desc
+	picture = GFX_evt_ateoe_epi_sekisho
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Ratify Reciprocal Sanitary Borders (+0.15 border disease defence, -5% tariff)
+		name = ateoe_epi_200_a
+		change_variable = { which = ateoe_congress_score value = 2 }
+		any_demesne_province = {
+			add_province_modifier = { name = ateoe_epi_border_treaty years = 15 }
+		}
+		character_event = { id = ateoe_epi.205 days = 10 }
+	}
+
+	option = { # Preserve Free Tariffs and Limit Accord to Voluntary Bulletins
+		name = ateoe_epi_200_b
+		wealth = 50
+		character_event = { id = ateoe_epi.205 days = 10 }
+	}
+}
+
+character_event = { # 205: Session 3 - Final Tiered Congress Resolution (Reads ateoe_congress_score!)
+	id = ateoe_epi.205
+	desc = {
+		text = ateoe_epi_205_desc_tier3
+		trigger = { check_variable = { which = ateoe_congress_score value = 12 } }
+	}
+	desc = {
+		text = ateoe_epi_205_desc_tier2
+		trigger = {
+			check_variable = { which = ateoe_congress_score value = 6 }
+			NOT = { check_variable = { which = ateoe_congress_score value = 12 } }
+		}
+	}
+	desc = {
+		text = ateoe_epi_205_desc_tier1
+		trigger = { NOT = { check_variable = { which = ateoe_congress_score value = 6 } } }
+	}
+	picture = GFX_evt_ateoe_epi_mukden
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	immediate = {
+		set_character_flag = ateoe_epi_chaired_congress
+		change_variable = { which = ateoe_epi_case_notes value = 1 }
+		clr_character_flag = ateoe_harbin_mukden_bonus
+	}
+
+	option = { # Ratify the Gauze-Mask & Isolation Charter
+		name = ateoe_epi_205_a
+		if = {
+			limit = { check_variable = { which = ateoe_congress_score value = 12 } }
+			# Tier III: Pan-Asian Sanitary Compact (35y, 0.60 reduction, +3 reformer pts, cross-border Wave II shield)
+			add_character_modifier = { name = ateoe_epi_congress_masks years = 35 }
+			any_demesne_province = { limit = { has_disease = yes } reduce_disease = 0.60 }
+			capital_scope = { add_province_modifier = { name = ateoe_epi_pan_asian_ward years = 35 } }
+			set_global_flag = ateoe_pan_asian_compact
+			any_neighbor_independent_ruler = {
+				limit = { has_opinion_modifier = { who = ROOT modifier = opinion_sanitary_treaty } }
+				capital_scope = { add_province_modifier = { name = ateoe_epi_border_treaty years = 25 } }
+			}
+			prestige = 250
+			ateoe_epi_add_reformer_point_effect = yes
+			ateoe_epi_add_reformer_point_effect = yes
+			ateoe_epi_add_reformer_point_effect = yes
+		}
+		else_if = {
+			limit = { check_variable = { which = ateoe_congress_score value = 6 } }
+			# Tier II: Charter of Mukden (25y, 0.40 reduction, +2 reformer pts)
+			add_character_modifier = { name = ateoe_epi_congress_masks years = 25 }
+			any_demesne_province = { limit = { has_disease = yes } reduce_disease = 0.40 }
+			any_neighbor_independent_ruler = {
+				limit = { has_opinion_modifier = { who = ROOT modifier = opinion_sanitary_treaty } }
+				capital_scope = { add_province_modifier = { name = ateoe_epi_border_treaty years = 15 } }
+			}
+			prestige = 150
+			ateoe_epi_add_reformer_point_effect = yes
+			ateoe_epi_add_reformer_point_effect = yes
+		}
+		else = {
+			# Tier I: Compromise Congress (10y, 0.20 reduction, +1 reformer pt)
+			add_character_modifier = { name = ateoe_epi_congress_masks years = 10 }
+			any_demesne_province = { limit = { has_disease = yes } reduce_disease = 0.20 }
+			prestige = 75
+			ateoe_epi_add_reformer_point_effect = yes
+		}
+	}
+
+	option = { # Ratify the Maritime Bill-of-Health Compact
+		name = ateoe_epi_205_b
+		if = {
+			limit = { check_variable = { which = ateoe_congress_score value = 12 } }
+			add_character_modifier = { name = ateoe_epi_congress_maritime years = 35 }
+			add_offmap_currency = { offmap = offmap_china value = 250 }
+			capital_scope = { add_province_modifier = { name = ateoe_epi_pan_asian_ward years = 35 } }
+			set_global_flag = ateoe_pan_asian_compact
+			any_demesne_province = { limit = { port = yes has_disease = yes } reduce_disease = 0.60 }
+			prestige = 250
+			ateoe_epi_add_reformer_point_effect = yes
+			ateoe_epi_add_reformer_point_effect = yes
+			ateoe_epi_add_reformer_point_effect = yes
+		}
+		else_if = {
+			limit = { check_variable = { which = ateoe_congress_score value = 6 } }
+			add_character_modifier = { name = ateoe_epi_congress_maritime years = 25 }
+			add_offmap_currency = { offmap = offmap_china value = 150 }
+			any_demesne_province = { limit = { port = yes has_disease = yes } reduce_disease = 0.40 }
+			prestige = 150
+			ateoe_epi_add_reformer_point_effect = yes
+			ateoe_epi_add_reformer_point_effect = yes
+		}
+		else = {
+			add_character_modifier = { name = ateoe_epi_congress_maritime years = 10 }
+			add_offmap_currency = { offmap = offmap_china value = 75 }
+			any_demesne_province = { limit = { port = yes has_disease = yes } reduce_disease = 0.20 }
+			prestige = 75
+			ateoe_epi_add_reformer_point_effect = yes
+		}
+	}
+
+	option = { # Ratify the Shared Pharmacopoeia Accord
+		name = ateoe_epi_205_c
+		if = {
+			limit = { check_variable = { which = ateoe_congress_score value = 12 } }
+			add_character_modifier = { name = ateoe_epi_congress_pharma years = 35 }
+			culture_techpoints = 120
+			economy_techpoints = 120
+			capital_scope = { add_province_modifier = { name = ateoe_epi_pan_asian_ward years = 35 } }
+			set_global_flag = ateoe_pan_asian_compact
+			change_variable = { which = ateoe_epi_case_notes value = 1 }
+			prestige = 250
+			ateoe_epi_add_reformer_point_effect = yes
+			ateoe_epi_add_reformer_point_effect = yes
+			ateoe_epi_add_reformer_point_effect = yes
+		}
+		else_if = {
+			limit = { check_variable = { which = ateoe_congress_score value = 6 } }
+			add_character_modifier = { name = ateoe_epi_congress_pharma years = 25 }
+			culture_techpoints = 75
+			economy_techpoints = 75
+			prestige = 150
+			ateoe_epi_add_reformer_point_effect = yes
+			ateoe_epi_add_reformer_point_effect = yes
+		}
+		else = {
+			add_character_modifier = { name = ateoe_epi_congress_pharma years = 10 }
+			culture_techpoints = 35
+			economy_techpoints = 35
+			prestige = 75
+			ateoe_epi_add_reformer_point_effect = yes
+		}
+	}
+}
+
+# 215: Forging the Great Sanitary Reformer / Plague-Breaker Bloodline!
+narrative_event = {
+	id = ateoe_epi.215
+	title = ateoe_epi_215_title
+	desc = ateoe_epi_215_desc
+	picture = GFX_evt_ateoe_epi_mukden
+	border = GFX_event_narrative_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_epi_215_a
+		prestige = 500
+		if = {
+			limit = { is_female = yes }
+			create_bloodline = { type = ateoe_epi_plague_breaker_mat }
+		}
+		else = {
+			create_bloodline = { type = ateoe_epi_plague_breaker }
+		}
+		capital_scope = { add_province_modifier = { name = ateoe_epi_bloodline_capital years = 10 } }
+	}
+}

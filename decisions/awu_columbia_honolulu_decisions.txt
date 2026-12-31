@@ -1,0 +1,127 @@
+# A World Unmade (AWU) - Shared Honolulu Exchange Decision
+# Old Columbia Confederation decisions retired (Union de Deseret uses reactive events only, zero decisions).
+
+decisions = {
+
+	# Shared 3-Theater Decision: Reopen the Honolulu Clearinghouse
+	awu_reopen_honolulu_exchange = {
+		ai_check_interval = 60
+		only_independent = yes
+		is_high_prio = yes
+
+		potential = {
+			OR = {
+				has_global_flag = awu_honolulu_exchange_closed
+				has_global_flag = awu_honolulu_exchange_strained
+			}
+			NOT = { has_global_flag = awu_honolulu_exchange_reopened }
+			independent = yes
+			OR = {
+				completely_controls = c_awu_oahu
+				any_tributary = {
+					completely_controls = c_awu_oahu
+				}
+				has_landed_title = e_awu_yong
+				has_landed_title = e_awu_deseret_union
+				has_landed_title = k_awu_hawaii
+				has_landed_title = d_awu_oahu_kauai
+			}
+		}
+
+		allow = {
+			war = no
+			is_incapable = no
+			wealth = 400
+			OR = {
+				completely_controls = c_awu_oahu
+				any_tributary = {
+					completely_controls = c_awu_oahu
+				}
+			}
+		}
+
+		effect = {
+			set_global_flag = awu_honolulu_exchange_reopened
+			clr_global_flag = awu_honolulu_exchange_closed
+			clr_global_flag = awu_honolulu_exchange_strained
+			wealth = -400
+			prestige = 500
+			remove_character_modifier = awu_honolulu_panic
+			remove_character_modifier = awu_honolulu_panic_mild
+			add_character_modifier = {
+				name = awu_transpacific_trade_revival
+				years = 15
+			}
+			3951 = {
+				remove_province_modifier = awu_honolulu_port_lockdown
+				add_province_modifier = {
+					name = awu_honolulu_clearinghouse_restored
+					duration = -1
+				}
+			}
+			e_awu_yong = {
+				if = {
+					limit = { has_holder = yes }
+					holder_scope = {
+						remove_character_modifier = awu_honolulu_panic
+						remove_character_modifier = awu_honolulu_panic_mild
+					}
+					if = {
+						limit = {
+							NOT = { has_global_flag = awu_china_shattered }
+							NOT = { has_global_flag = awu_yong_survived }
+						}
+						1765 = {
+							change_variable = { which = awu_mandate_cohesion value = 10 }
+						}
+					}
+				}
+			}
+			e_awu_deseret_union = {
+				if = {
+					limit = { has_holder = yes }
+					holder_scope = {
+						remove_character_modifier = awu_honolulu_panic
+						remove_character_modifier = awu_honolulu_panic_mild
+					}
+					if = {
+						limit = {
+							NOT = { has_global_flag = awu_deseret_shattered }
+							NOT = { has_global_flag = awu_deseret_survived }
+						}
+						5139 = {
+							change_variable = { which = awu_deseret_cohesion value = 10 }
+						}
+					}
+				}
+			}
+			narrative_event = { id = awu_honolulu.300 days = 1 }
+			any_playable_ruler = {
+				limit = {
+					ai = no
+					NOT = { character = ROOT }
+					capital_scope = {
+						OR = {
+							region = world_china
+							region = world_japan
+							region = world_polynesia
+							region = world_cascadia
+							region = world_california
+							region = world_baja_sonora
+							region = world_deseret_southwest
+						}
+					}
+				}
+				narrative_event = { id = awu_honolulu.300 days = 4 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = { had_global_flag = { flag = awu_honolulu_crisis_triggered days = 730 } }
+			}
+		}
+	}
+}

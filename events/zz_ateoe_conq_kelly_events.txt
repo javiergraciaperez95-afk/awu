@@ -1,0 +1,758 @@
+# A World Unmade - Great Conquerors: The Iron Outlaw (type kelly).
+# A Strine stockman's son from Northern Australia hammers stolen ploughshares into iron armour,
+# writes greased notebooks for his infant daughter, and sweeps across the Arafura and Indonesia.
+# .1-.5 Act I (~2.2y), .6 Crowning (Empire + 500 galleys + armor + patrilineal bloodline),
+# .7-.15 Act II/III (~19y, 9 chapters -> .37-.45), .16 hidden finale collapse, .90 The Rotura (16 chapters total).
+
+namespace = ateoe_conq_kelly
+
+# Stage 1: START (called by the core 30 days after seed creation or candidate pick).
+character_event = {
+	id = ateoe_conq_kelly.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_1 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_kelly
+		ateoe_conq_mark_stg_1_effect = yes
+		set_character_flag = ateoe_conq_kelly
+		set_global_flag = ateoe_conq_spawned_kelly
+		set_global_flag = ateoe_conq_seen_kelly
+		ateoe_conq_shield_effect = yes
+		save_global_event_target_as = ateoe_conq_kelly_scourge
+		capital_scope = { save_global_event_target_as = ateoe_conq_kelly_home }
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kelly.31 }
+			}
+		}
+		character_event = { id = ateoe_conq_kelly.2 days = 130 random = 30 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kelly.31
+	title = ateoe_conq_kelly_31_t
+	desc = ateoe_conq_kelly_31_d
+	picture = GFX_evt_ateoe_conq_kelly_mare
+	portrait = event_target:ateoe_conq_kelly_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kelly_31_a
+	}
+}
+
+# Stage 2: The Greased Notebooks (Omen 1).
+character_event = {
+	id = ateoe_conq_kelly.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kelly
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_2 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_2_effect = yes
+		set_character_flag = ateoe_conq_omen_1
+		ateoe_conq_omen_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kelly.32 }
+			}
+		}
+		character_event = { id = ateoe_conq_kelly.3 days = 140 random = 35 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kelly.32
+	title = ateoe_conq_kelly_32_t
+	desc = ateoe_conq_kelly_32_d
+	picture = GFX_evt_ateoe_conq_kelly_notebooks
+	portrait = event_target:ateoe_conq_kelly_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kelly_32_a
+	}
+}
+
+# Stage 3: The Ploughshare Forge (spawns Dan and Joe).
+character_event = {
+	id = ateoe_conq_kelly.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kelly
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_3 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_3_effect = yes
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = no
+			age = 22
+			culture = ROOT
+			religion = ROOT
+			employer = ROOT
+			attributes = { martial = 10 diplomacy = 6 stewardship = 6 intrigue = 6 learning = 5 }
+		}
+		new_character = {
+			add_trait = skilled_tactician
+			add_trait = brave
+			add_trait = stubborn
+			add_trait = unyielding_leader
+			save_global_event_target_as = ateoe_conq_kelly_lt1
+			set_character_flag = ateoe_conq_lt_kelly
+			ateoe_conq_lieutenant_effect = yes
+		}
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = no
+			age = 25
+			culture = ROOT
+			religion = ROOT
+			employer = ROOT
+			attributes = { martial = 10 diplomacy = 6 stewardship = 6 intrigue = 6 learning = 5 }
+		}
+		new_character = {
+			add_trait = brilliant_strategist
+			add_trait = shrewd
+			add_trait = patient
+			add_trait = flanker
+			save_global_event_target_as = ateoe_conq_kelly_lt2
+			set_character_flag = ateoe_conq_lt_kelly
+			ateoe_conq_lieutenant_effect = yes
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kelly.33 }
+			}
+		}
+		character_event = { id = ateoe_conq_kelly.4 days = 150 random = 35 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kelly.33
+	title = ateoe_conq_kelly_33_t
+	desc = ateoe_conq_kelly_33_d
+	picture = GFX_evt_ateoe_conq_kelly_forge
+	portrait = event_target:ateoe_conq_kelly_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kelly_33_a
+	}
+}
+
+# Stage 4: Ambush in the Creek (Omen 2, spawns Steve).
+character_event = {
+	id = ateoe_conq_kelly.4
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kelly
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_4 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_4_effect = yes
+		clr_character_flag = ateoe_conq_omen_1
+		set_character_flag = ateoe_conq_omen_2
+		ateoe_conq_omen_effect = yes
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = no
+			age = 23
+			culture = ROOT
+			religion = ROOT
+			employer = ROOT
+			attributes = { martial = 10 diplomacy = 6 stewardship = 6 intrigue = 6 learning = 5 }
+		}
+		new_character = {
+			add_trait = tough_soldier
+			add_trait = brave
+			add_trait = wroth
+			add_trait = cavalry_leader
+			save_global_event_target_as = ateoe_conq_kelly_lt3
+			set_character_flag = ateoe_conq_lt_kelly
+			ateoe_conq_lieutenant_effect = yes
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kelly.34 }
+			}
+		}
+		character_event = { id = ateoe_conq_kelly.5 days = 150 random = 35 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kelly.34
+	title = ateoe_conq_kelly_34_t
+	desc = ateoe_conq_kelly_34_d
+	picture = GFX_evt_ateoe_conq_kelly_ambush
+	portrait = event_target:ateoe_conq_kelly_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kelly_34_a
+	}
+}
+
+# Stage 5: The Burning Timber Inn (Omen 3).
+character_event = {
+	id = ateoe_conq_kelly.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kelly
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_5 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_5_effect = yes
+		clr_character_flag = ateoe_conq_omen_2
+		set_character_flag = ateoe_conq_omen_3
+		ateoe_conq_omen_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kelly.35 }
+			}
+		}
+		character_event = { id = ateoe_conq_kelly.6 days = 160 random = 40 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kelly.35
+	title = ateoe_conq_kelly_35_t
+	desc = ateoe_conq_kelly_35_d
+	picture = GFX_evt_ateoe_conq_kelly_hotel
+	portrait = event_target:ateoe_conq_kelly_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kelly_35_a
+	}
+}
+
+# Stage 6: CROWNING - The Iron Republic (Empire, 32k troops, 500 galleys, armor artifact, patrilineal bloodline).
+character_event = {
+	id = ateoe_conq_kelly.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kelly
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_6 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_6_effect = yes
+		if = {
+			limit = { independent = no }
+			set_defacto_liege = THIS
+		}
+		ateoe_conq_crown_effect = yes
+		# 100 bonus galleys on top of the core 400 (500 total for island-hopping Indonesia)
+		spawn_fleet = {
+			province = closest
+			owner = THIS
+			earmark = ateoe_conq_fleet
+			cannot_inherit = yes
+			disband_on_peace = no
+			troops = {
+				galleys = { 100 100 }
+			}
+		}
+		add_artifact = ateoe_conq_kelly_armor
+		if = {
+			limit = { NOT = { has_global_flag = ateoe_conq_kelly_bl_done } }
+			set_global_flag = ateoe_conq_kelly_bl_done
+			create_bloodline = { type = ateoe_conq_kelly_bl }
+		}
+		any_independent_ruler = {
+			limit = {
+				NOT = { ateoe_conq_story_char_live = yes }
+				OR = {
+					capital_scope = { empire = { title = e_awu_terra_australis } }
+					ateoe_conq_kelly_indonesia_trigger = yes
+				}
+			}
+			add_character_modifier = { name = ateoe_conq_kelly_iron_fear years = 8 }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kelly.36 }
+			}
+		}
+		character_event = { id = ateoe_conq_kelly.7 days = 950 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kelly.36
+	title = ateoe_conq_kelly_36_t
+	desc = ateoe_conq_kelly_36_d
+	picture = GFX_evt_ateoe_conq_kelly_crown
+	portrait = event_target:ateoe_conq_kelly_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kelly_36_a
+	}
+}
+
+# Stage 7 (Act II, Chapter 7): Sails Over the Arafura (narrative .37).
+character_event = {
+	id = ateoe_conq_kelly.7
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kelly
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_7 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_7_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kelly.37 }
+			}
+		}
+		character_event = { id = ateoe_conq_kelly.8 days = 980 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kelly.37
+	title = ateoe_conq_kelly_37_t
+	desc = ateoe_conq_kelly_37_d
+	picture = GFX_evt_ateoe_conq_kelly_arafura
+	portrait = event_target:ateoe_conq_kelly_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kelly_37_a
+	}
+}
+
+# Stage 8 (Act II, Chapter 8): Smoke on the Spice Quays (narrative .38).
+character_event = {
+	id = ateoe_conq_kelly.8
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kelly
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_8 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_8_effect = yes
+		any_independent_ruler = {
+			limit = {
+				NOT = { ateoe_conq_story_char_live = yes }
+				ateoe_conq_kelly_indonesia_trigger = yes
+				any_realm_province = { is_coastal = yes }
+			}
+			add_character_modifier = { name = ateoe_conq_kelly_quays_burnt years = 8 }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kelly.38 }
+			}
+		}
+		character_event = { id = ateoe_conq_kelly.9 days = 1020 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kelly.38
+	title = ateoe_conq_kelly_38_t
+	desc = ateoe_conq_kelly_38_d
+	picture = GFX_evt_ateoe_conq_kelly_quays
+	portrait = event_target:ateoe_conq_kelly_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kelly_38_a
+	}
+}
+
+# Stage 9 (Act II, Chapter 9): The Armourer's Rust (narrative .42).
+character_event = {
+	id = ateoe_conq_kelly.9
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kelly
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_9 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_9_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kelly.42 }
+			}
+		}
+		character_event = { id = ateoe_conq_kelly.10 days = 1050 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kelly.42
+	title = ateoe_conq_kelly_42_t
+	desc = ateoe_conq_kelly_42_d
+	picture = GFX_evt_ateoe_conq_kelly_armourer_rust
+	portrait = event_target:ateoe_conq_kelly_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kelly_42_a
+	}
+}
+
+# Stage 10 (Act II, Chapter 10): Torn Iron, Broken Chains (narrative .39).
+character_event = {
+	id = ateoe_conq_kelly.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kelly
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_10 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_10_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kelly.39 }
+			}
+		}
+		character_event = { id = ateoe_conq_kelly.11 days = 1050 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kelly.39
+	title = ateoe_conq_kelly_39_t
+	desc = ateoe_conq_kelly_39_d
+	picture = GFX_evt_ateoe_conq_kelly_rails
+	portrait = event_target:ateoe_conq_kelly_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kelly_39_a
+	}
+}
+
+# Stage 11 (Act II, Chapter 11): The Magistrates of Batavia (narrative .43).
+character_event = {
+	id = ateoe_conq_kelly.11
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kelly
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_11 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_11_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kelly.43 }
+			}
+		}
+		character_event = { id = ateoe_conq_kelly.12 days = 1050 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kelly.43
+	title = ateoe_conq_kelly_43_t
+	desc = ateoe_conq_kelly_43_d
+	picture = GFX_evt_ateoe_conq_kelly_batavia_court
+	portrait = event_target:ateoe_conq_kelly_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kelly_43_a
+	}
+}
+
+# Stage 12 (Act III, Chapter 12): The Letters Never Sent (narrative .40).
+character_event = {
+	id = ateoe_conq_kelly.12
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kelly
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_12 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_12_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kelly.40 }
+			}
+		}
+		character_event = { id = ateoe_conq_kelly.13 days = 1020 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kelly.40
+	title = ateoe_conq_kelly_40_t
+	desc = ateoe_conq_kelly_40_d
+	picture = GFX_evt_ateoe_conq_kelly_letters_unsent
+	portrait = event_target:ateoe_conq_kelly_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kelly_40_a
+	}
+}
+
+# Stage 13 (Act III, Chapter 13): Iron Heavy as Sin (narrative .41).
+character_event = {
+	id = ateoe_conq_kelly.13
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kelly
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_13 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_13_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kelly.41 }
+			}
+		}
+		character_event = { id = ateoe_conq_kelly.14 days = 980 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kelly.41
+	title = ateoe_conq_kelly_41_t
+	desc = ateoe_conq_kelly_41_d
+	picture = GFX_evt_ateoe_conq_kelly_iron_sin
+	portrait = event_target:ateoe_conq_kelly_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kelly_41_a
+	}
+}
+
+# Stage 14 (Act III, Chapter 14): The Daughter's Repudiation (narrative .44).
+character_event = {
+	id = ateoe_conq_kelly.14
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kelly
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_14 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_14_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kelly.44 }
+			}
+		}
+		character_event = { id = ateoe_conq_kelly.15 days = 950 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kelly.44
+	title = ateoe_conq_kelly_44_t
+	desc = ateoe_conq_kelly_44_d
+	picture = GFX_evt_ateoe_conq_kelly_daughter_letter
+	portrait = event_target:ateoe_conq_kelly_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kelly_44_a
+	}
+}
+
+# Stage 15 (Act III, Chapter 15): Suffocating in Iron (narrative .45).
+character_event = {
+	id = ateoe_conq_kelly.15
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kelly
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_15 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_15_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_kelly.45 }
+			}
+		}
+		character_event = { id = ateoe_conq_kelly.16 days = 950 random = 150 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_kelly.45
+	title = ateoe_conq_kelly_45_t
+	desc = ateoe_conq_kelly_45_d
+	picture = GFX_evt_ateoe_conq_kelly_suffocating_iron
+	portrait = event_target:ateoe_conq_kelly_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kelly_45_a
+	}
+}
+
+# Stage 16: Final collapse. The Rotura follows at once.
+character_event = {
+	id = ateoe_conq_kelly.16
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_kelly
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_16 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_16_effect = yes
+		save_event_target_as = ateoe_conq_fallen
+		ateoe_conq_collapse_effect = yes
+		death = { death_reason = death_murder_unknown }
+	}
+}
+
+# THE ROTURA (ROOT = player, event_target:ateoe_conq_fallen = the fallen Scourge).
+narrative_event = {
+	id = ateoe_conq_kelly.90
+	title = ateoe_conq_kelly_90_t
+	desc = ateoe_conq_kelly_90_d
+	picture = GFX_evt_ateoe_conq_kelly_rotura
+	portrait = event_target:ateoe_conq_kelly_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_kelly_90_a
+	}
+}

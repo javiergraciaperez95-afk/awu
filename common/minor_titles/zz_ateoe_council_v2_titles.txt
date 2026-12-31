@@ -1,0 +1,708 @@
+# ============================================================================
+# A World Unmade - 12 Institutional Council Voter Seats
+# All 12 seats carry is_voter = yes, is_unique = yes, grant_limit = 1.
+# Safe allowed_to_hold prevents double-seating without self-revocation.
+# Protected against arbitrary dismissal under office_voting_power_1.
+# ============================================================================
+
+# 1. Ritsuryo & Bakuhan - Kampaku of the Council
+title_ateoe_cncl_kampaku = {
+	is_high_prio = yes
+	dignity = 0.25
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.12
+	monthly_prestige = 0.80
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		has_dlc = "Zeus"
+		higher_tier_than = COUNT
+		government = ritsuryo_government
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_ateoe_cncl_kampaku
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		add_character_modifier = { name = ateoe_cncl_seat_kampaku_mod duration = -1 }
+	}
+	lose_effect = {
+		remove_character_modifier = ateoe_cncl_seat_kampaku_mod
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = { remove_character_modifier = ateoe_cncl_seat_kampaku_mod }
+	death_effect = { remove_character_modifier = ateoe_cncl_seat_kampaku_mod }
+	message = yes
+}
+
+# 2. Sinic, Mandate, Five-Yuan & Ritsuryo - Chief Censor of the Council
+title_ateoe_cncl_censor = {
+	is_high_prio = yes
+	dignity = 0.22
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.12
+	monthly_prestige = 0.75
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		has_dlc = "Zeus"
+		higher_tier_than = COUNT
+		OR = {
+			government = sinic_bureaucracy_government
+			government = chinese_mandate_government
+		}
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_ateoe_cncl_censor
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		add_character_modifier = { name = ateoe_cncl_seat_censor_mod duration = -1 }
+	}
+	lose_effect = {
+		remove_character_modifier = ateoe_cncl_seat_censor_mod
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = { remove_character_modifier = ateoe_cncl_seat_censor_mod }
+	death_effect = { remove_character_modifier = ateoe_cncl_seat_censor_mod }
+	message = yes
+}
+
+# 3. Vanguard Party - Politburo Commissar
+title_ateoe_cncl_commissar = {
+	is_high_prio = yes
+	dignity = 0.22
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.12
+	monthly_prestige = 0.75
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		has_dlc = "Zeus"
+		higher_tier_than = BARON
+		government = vanguard_party_government
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_ateoe_cncl_commissar
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		add_character_modifier = { name = ateoe_cncl_seat_commissar_mod duration = -1 }
+	}
+	lose_effect = {
+		remove_character_modifier = ateoe_cncl_seat_commissar_mod
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = { remove_character_modifier = ateoe_cncl_seat_commissar_mod }
+	death_effect = { remove_character_modifier = ateoe_cncl_seat_commissar_mod }
+	message = yes
+}
+
+# 4. Industrial Syndicate - Combine Delegate
+title_ateoe_cncl_engineer = {
+	is_high_prio = yes
+	dignity = 0.20
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.12
+	monthly_prestige = 0.70
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		has_dlc = "Zeus"
+		higher_tier_than = BARON
+		government = industrial_syndicate_government
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_ateoe_cncl_engineer
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		add_character_modifier = { name = ateoe_cncl_seat_engineer_mod duration = -1 }
+	}
+	lose_effect = {
+		remove_character_modifier = ateoe_cncl_seat_engineer_mod
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = { remove_character_modifier = ateoe_cncl_seat_engineer_mod }
+	death_effect = { remove_character_modifier = ateoe_cncl_seat_engineer_mod }
+	message = yes
+}
+
+# 5. Sarkari Collectorate - Gazette Secretary
+title_ateoe_cncl_collector = {
+	is_high_prio = yes
+	dignity = 0.20
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.12
+	monthly_prestige = 0.70
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		has_dlc = "Zeus"
+		higher_tier_than = BARON
+		government = sarkari_collectorate_government
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_ateoe_cncl_collector
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		add_character_modifier = { name = ateoe_cncl_seat_collector_mod duration = -1 }
+	}
+	lose_effect = {
+		remove_character_modifier = ateoe_cncl_seat_collector_mod
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = { remove_character_modifier = ateoe_cncl_seat_collector_mod }
+	death_effect = { remove_character_modifier = ateoe_cncl_seat_collector_mod }
+	message = yes
+}
+
+# 6. Indian Paramount Raj - Durbar Peshwa
+title_ateoe_cncl_peshwa = {
+	is_high_prio = yes
+	dignity = 0.24
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.12
+	monthly_prestige = 0.80
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		has_dlc = "Zeus"
+		higher_tier_than = COUNT
+		government = indian_raj_government
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_ateoe_cncl_peshwa
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		add_character_modifier = { name = ateoe_cncl_seat_peshwa_mod duration = -1 }
+	}
+	lose_effect = {
+		remove_character_modifier = ateoe_cncl_seat_peshwa_mod
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = { remove_character_modifier = ateoe_cncl_seat_peshwa_mod }
+	death_effect = { remove_character_modifier = ateoe_cncl_seat_peshwa_mod }
+	message = yes
+}
+
+# 7. Barangay Thalassocracy & Malaysian Confederacy - Council Syahbandar
+title_ateoe_cncl_syahbandar = {
+	is_high_prio = yes
+	dignity = 0.20
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.12
+	monthly_prestige = 0.70
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		has_dlc = "Zeus"
+		higher_tier_than = BARON
+		government = barangay_thalassocracy_government
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_ateoe_cncl_syahbandar
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		add_character_modifier = { name = ateoe_cncl_seat_syahbandar_mod duration = -1 }
+	}
+	lose_effect = {
+		remove_character_modifier = ateoe_cncl_seat_syahbandar_mod
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = { remove_character_modifier = ateoe_cncl_seat_syahbandar_mod }
+	death_effect = { remove_character_modifier = ateoe_cncl_seat_syahbandar_mod }
+	message = yes
+}
+
+# 8. Steppe Nomadic & Nomadic Tribal - Kurultai Great Biy
+title_ateoe_cncl_great_biy = {
+	is_high_prio = yes
+	dignity = 0.20
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.10
+	monthly_prestige = 0.70
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		has_dlc = "Zeus"
+		higher_tier_than = BARON
+		OR = {
+			government = nomadic_government
+			government = nomadic_tribal_government
+		}
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_ateoe_cncl_great_biy
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		add_character_modifier = { name = ateoe_cncl_seat_biy_mod duration = -1 }
+	}
+	lose_effect = {
+		remove_character_modifier = ateoe_cncl_seat_biy_mod
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = { remove_character_modifier = ateoe_cncl_seat_biy_mod }
+	death_effect = { remove_character_modifier = ateoe_cncl_seat_biy_mod }
+	message = yes
+}
+
+# 9. Cossack Voisko - Starshyna Military Judge (NEW)
+title_ateoe_starshyna_judge = {
+	is_high_prio = yes
+	dignity = 0.22
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.10
+	monthly_prestige = 0.75
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		has_dlc = "Zeus"
+		higher_tier_than = BARON
+		government = cossack_voisko_government
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_ateoe_starshyna_judge
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		add_character_modifier = { name = ateoe_title_starshyna_mod duration = -1 }
+	}
+	lose_effect = {
+		remove_character_modifier = ateoe_title_starshyna_mod
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = { remove_character_modifier = ateoe_title_starshyna_mod }
+	death_effect = { remove_character_modifier = ateoe_title_starshyna_mod }
+	message = yes
+}
+
+# 10. Frontier Assembly & Pacific Fono - Speaker of the Fono (NEW)
+title_ateoe_fono_speaker = {
+	is_high_prio = yes
+	dignity = 0.22
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.10
+	monthly_prestige = 0.75
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		has_dlc = "Zeus"
+		higher_tier_than = BARON
+		government = frontier_assembly_government
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_ateoe_fono_speaker
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		add_character_modifier = { name = ateoe_title_speaker_mod duration = -1 }
+	}
+	lose_effect = {
+		remove_character_modifier = ateoe_title_speaker_mod
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = { remove_character_modifier = ateoe_title_speaker_mod }
+	death_effect = { remove_character_modifier = ateoe_title_speaker_mod }
+	message = yes
+}
+
+# 11. Mandala - Chief Mahamantri (NEW)
+title_ateoe_mahamantri = {
+	is_high_prio = yes
+	dignity = 0.22
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.12
+	monthly_prestige = 0.75
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		has_dlc = "Zeus"
+		higher_tier_than = COUNT
+		government = mandala_government
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_ateoe_mahamantri
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		add_character_modifier = { name = ateoe_title_mahamantri_mod duration = -1 }
+	}
+	lose_effect = {
+		remove_character_modifier = ateoe_title_mahamantri_mod
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = { remove_character_modifier = ateoe_title_mahamantri_mod }
+	death_effect = { remove_character_modifier = ateoe_title_mahamantri_mod }
+	message = yes
+}
+
+# 12. Chosi Nyidren (Theocratic Feudal) - Kalon Tripa (NEW)
+title_ateoe_kalon_tripa = {
+	is_high_prio = yes
+	dignity = 0.24
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.12
+	monthly_prestige = 0.80
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		has_dlc = "Zeus"
+		higher_tier_than = COUNT
+		government = theocratic_feudal_government
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_ateoe_kalon_tripa
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		add_character_modifier = { name = ateoe_title_kalon_mod duration = -1 }
+	}
+	lose_effect = {
+		remove_character_modifier = ateoe_title_kalon_mod
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = { remove_character_modifier = ateoe_title_kalon_mod }
+	death_effect = { remove_character_modifier = ateoe_title_kalon_mod }
+	message = yes
+}

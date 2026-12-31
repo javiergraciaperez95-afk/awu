@@ -1,0 +1,69 @@
+# =============================================================================
+# Revuelta de los Santos - Faction Ultimatum (Factions Panel Button)
+# =============================================================================
+
+plot_decisions = {
+	faction_awu_santos_depose_ultimatum = {
+		only_playable = yes
+		ai_check_interval = 36
+		is_high_prio = yes
+
+		potential = {
+			leads_faction = faction_awu_santos_depose_unworthy
+			OR = {
+				NOT = { has_character_flag = awu_santos_faction_ultimatum_taken }
+				had_character_flag = { flag = awu_santos_faction_ultimatum_taken days = 14 }
+			}
+		}
+
+		allow = {
+			war = no
+			prisoner = no
+			liege = {
+				NOT = { war_with = ROOT }
+				NOT = { reverse_has_truce = ROOT }
+			}
+			NOT = {
+				any_realm_title = { is_occupied = yes }
+			}
+		}
+
+		effect = {
+			liege = {
+				letter_event = { id = awu_santos_pur.100 days = 3 tooltip = EVTTOOLTIP_awu_santos_pur_100 }
+			}
+			hidden_tooltip = {
+				set_character_flag = awu_santos_faction_ultimatum_taken
+			}
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOT = {
+					faction_power = {
+						faction = faction_awu_santos_depose_unworthy
+						power = 0.85
+					}
+				}
+			}
+			modifier = {
+				factor = 0.5
+				always = yes
+			}
+			modifier = {
+				factor = 0
+				liege = {
+					any_war = {
+						defender = { character = PREVPREV }
+						NOT = { using_cb = overthrow_ruler }
+						NOT = { using_cb = depose_liege }
+					}
+				}
+			}
+		}
+	}
+}

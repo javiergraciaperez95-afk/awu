@@ -1,0 +1,749 @@
+# A World Unmade (AWU) - Teatros 6, 7 y 8 South & Gulf Reactive Events
+# Strictly is_triggered_only = yes via on_startup / on_yearly_pulse / on_war_ended_victory
+# Purely event-driven, scoped by title and capital kingdom only
+
+namespace = awu_t678_south
+
+# ============================================================================
+# 1. STARTUP INITIALIZER & MR SAFEGUARD (3000.1.1)
+# Upgrades the 15 Patrician Palaces across Houston, New Orleans, and Miami
+# and ensures merchant_republic_government on all 3 Gulf Merchant Republics.
+# ============================================================================
+character_event = {
+	id = awu_t678_south.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		has_landed_title = k_awu_a_luisiana
+		NOT = { has_global_flag = awu_t678_south_initialized }
+	}
+
+	immediate = {
+		set_global_flag = awu_t678_south_initialized
+
+		# 1. Merchant Republic of Houston (Galveston Bay)
+		d_awu_a_gran_houston = {
+			if = {
+				limit = { has_holder = yes }
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { government = merchant_republic_government }
+							is_female = no
+							higher_real_tier_than = COUNT
+							capital_scope = { port = yes }
+						}
+						set_government_type = merchant_republic_government
+					}
+				}
+				b_awu_hou_house_1 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_warehouse_2
+					add_building = fp_shipyard_1
+					add_building = fp_shipyard_2
+					add_building = fp_barracks_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 450 prestige = 280 }
+				}
+				b_awu_hou_house_2 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+				b_awu_hou_house_3 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+				b_awu_hou_house_4 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+				b_awu_hou_house_5 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+			}
+		}
+
+		# 2. Merchant Republic of New Orleans (Louisiana Delta)
+		k_awu_a_luisiana = {
+			if = {
+				limit = { has_holder = yes }
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { government = merchant_republic_government }
+							is_female = no
+							higher_real_tier_than = COUNT
+							capital_scope = { port = yes }
+						}
+						set_government_type = merchant_republic_government
+					}
+				}
+				b_awu_nol_house_1 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_warehouse_2
+					add_building = fp_shipyard_1
+					add_building = fp_shipyard_2
+					add_building = fp_barracks_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 480 prestige = 320 }
+				}
+				b_awu_nol_house_2 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+				b_awu_nol_house_3 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+				b_awu_nol_house_4 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+				b_awu_nol_house_5 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+			}
+		}
+
+		# 3. Merchant Republic of the Miami Vault (Florida Strait & Keys)
+		k_awu_a_florida_sur = {
+			if = {
+				limit = { has_holder = yes }
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { government = merchant_republic_government }
+							is_female = no
+							higher_real_tier_than = COUNT
+							capital_scope = { port = yes }
+						}
+						set_government_type = merchant_republic_government
+					}
+				}
+				b_awu_mia_house_1 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_warehouse_2
+					add_building = fp_shipyard_1
+					add_building = fp_shipyard_2
+					add_building = fp_barracks_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 520 prestige = 340 }
+				}
+				b_awu_mia_house_2 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 240 prestige = 160 }
+				}
+				b_awu_mia_house_3 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 240 prestige = 160 }
+				}
+				b_awu_mia_house_4 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 240 prestige = 160 }
+				}
+				b_awu_mia_house_5 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 240 prestige = 160 }
+				}
+			}
+		}
+	}
+}
+
+# ============================================================================
+# 2. HUMAN PLAYER INTRO EVENT (Arc of the Gulf, Mississippi & Appalachia)
+# ============================================================================
+narrative_event = {
+	id = awu_t678_south.2
+	title = EVTTITLE_AWU_T678_SOUTH_2
+	desc = EVTDESC_AWU_T678_SOUTH_2
+	picture = GFX_evt_busy_trading_dock_republic
+	border = GFX_event_narrative_frame_economy
+
+	is_triggered_only = yes
+
+	ai = no
+	only_playable = yes
+
+	trigger = {
+		is_landed = yes
+		NOT = { has_character_flag = awu_t678_south_intro_seen }
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_a_iowa_kaw }
+				kingdom = { title = k_awu_a_missouri }
+				kingdom = { title = k_awu_a_arco_y_ozarks }
+				kingdom = { title = k_awu_a_misisipi_golfo }
+				kingdom = { title = k_awu_a_luisiana }
+				kingdom = { title = k_awu_a_alabama }
+				kingdom = { title = k_awu_a_apalaches }
+				kingdom = { title = k_awu_a_carolinas_costa }
+				kingdom = { title = k_awu_a_cumberland }
+				kingdom = { title = k_awu_a_georgia }
+				kingdom = { title = k_awu_a_piamonte }
+				kingdom = { title = k_awu_a_smokies }
+				kingdom = { title = k_awu_a_florida_interior }
+				kingdom = { title = k_awu_a_florida_sur }
+				kingdom = { title = k_awu_a_golfo_movil }
+				kingdom = { title = k_awu_a_texas_costa }
+				kingdom = { title = k_awu_a_texas_norte }
+			}
+		}
+	}
+
+	immediate = {
+		set_character_flag = awu_t678_south_intro_seen
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T678_SOUTH_2
+		prestige = 50
+	}
+}
+
+# ============================================================================
+# 10. GULF TRADE ARCHIVALRY (Houston / New Orleans / Miami & Gulf Coast Realms)
+# ============================================================================
+character_event = {
+	id = awu_t678_south.10
+	desc = EVTDESC_AWU_T678_SOUTH_10
+	picture = GFX_evt_busy_trading_dock_republic
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	only_independent = yes
+	trigger = {
+		independent = yes
+		is_landed = yes
+		NOT = { has_character_modifier = awu_t678_gulf_trade_charter }
+		NOT = { has_character_modifier = awu_t678_gulf_naval_blockade }
+		OR = {
+			is_merchant_republic = yes
+			has_landed_title = d_awu_a_gran_houston
+			has_landed_title = k_awu_a_luisiana
+			has_landed_title = k_awu_a_florida_sur
+			has_landed_title = k_awu_a_golfo_movil
+			has_landed_title = k_awu_a_carolinas_costa
+			has_landed_title = k_awu_a_texas_norte
+		}
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_a_luisiana }
+				kingdom = { title = k_awu_a_florida_sur }
+				kingdom = { title = k_awu_a_florida_interior }
+				kingdom = { title = k_awu_a_golfo_movil }
+				kingdom = { title = k_awu_a_texas_costa }
+				kingdom = { title = k_awu_a_texas_norte }
+				kingdom = { title = k_awu_a_carolinas_costa }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T678_SOUTH_10
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 1.8
+				is_merchant_republic = yes
+			}
+		}
+		scaled_wealth = 0.25
+		prestige = 40
+		add_character_modifier = {
+			name = awu_t678_gulf_trade_charter
+			duration = 1460
+		}
+		random_neighbor_independent_ruler = {
+			limit = {
+				capital_scope = {
+					OR = {
+						kingdom = { title = k_awu_a_luisiana }
+						kingdom = { title = k_awu_a_florida_sur }
+						kingdom = { title = k_awu_a_florida_interior }
+						kingdom = { title = k_awu_a_golfo_movil }
+						kingdom = { title = k_awu_a_texas_costa }
+						kingdom = { title = k_awu_a_texas_norte }
+						kingdom = { title = k_awu_a_carolinas_costa }
+					}
+				}
+			}
+			opinion = {
+				modifier = opinion_awu_t678_gulf_charter_partner
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T678_SOUTH_10
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 1.8
+				trait = ambitious
+			}
+		}
+		prestige = 65
+		add_character_modifier = {
+			name = awu_t678_gulf_naval_blockade
+			duration = 1460
+		}
+		if = {
+			limit = { NOT = { has_landed_title = d_awu_a_gran_houston } }
+			d_awu_a_gran_houston = {
+				if = {
+					limit = { has_holder = yes }
+					holder_scope = {
+						opinion = {
+							modifier = opinion_awu_t678_gulf_trade_archrival
+							who = ROOT
+							years = 5
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_awu_a_luisiana } }
+			k_awu_a_luisiana = {
+				if = {
+					limit = { has_holder = yes }
+					holder_scope = {
+						opinion = {
+							modifier = opinion_awu_t678_gulf_trade_archrival
+							who = ROOT
+							years = 5
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_awu_a_florida_sur } }
+			k_awu_a_florida_sur = {
+				if = {
+					limit = { has_holder = yes }
+					holder_scope = {
+						opinion = {
+							modifier = opinion_awu_t678_gulf_trade_archrival
+							who = ROOT
+							years = 5
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# ============================================================================
+# 20. BLAIR ANVIL VS NASHVILLE HARP (Appalachia, Cumberland & Smokies)
+# ============================================================================
+character_event = {
+	id = awu_t678_south.20
+	desc = EVTDESC_AWU_T678_SOUTH_20
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	only_independent = yes
+	trigger = {
+		independent = yes
+		is_landed = yes
+		NOT = { has_character_modifier = awu_t678_blair_harp_accord }
+		NOT = { has_character_modifier = awu_t678_ridge_anvil_militia }
+		OR = {
+			religion = forja_apalache
+			religion = canto_de_nashville
+			religion = serpientes_del_yermo
+			has_landed_title = k_awu_a_apalaches
+			has_landed_title = k_awu_a_cumberland
+			has_landed_title = k_awu_a_smokies
+			has_landed_title = k_awu_a_piamonte
+		}
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_a_apalaches }
+				kingdom = { title = k_awu_a_cumberland }
+				kingdom = { title = k_awu_a_smokies }
+				kingdom = { title = k_awu_a_piamonte }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T678_SOUTH_20
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 1.6
+				stewardship = 10
+			}
+		}
+		scaled_wealth = 0.20
+		prestige = 35
+		add_character_modifier = {
+			name = awu_t678_blair_harp_accord
+			duration = 1460
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T678_SOUTH_20
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2.0
+				OR = {
+					religion = forja_apalache
+					religion = serpientes_del_yermo
+				}
+			}
+		}
+		prestige = 60
+		add_character_modifier = {
+			name = awu_t678_ridge_anvil_militia
+			duration = 1460
+		}
+		if = {
+			limit = { has_landed_title = k_awu_a_apalaches }
+			k_awu_a_cumberland = {
+				if = {
+					limit = { has_holder = yes }
+					holder_scope = {
+						opinion = {
+							modifier = opinion_awu_t678_blair_harp_rival
+							who = ROOT
+							years = 5
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { has_landed_title = k_awu_a_cumberland }
+			k_awu_a_apalaches = {
+				if = {
+					limit = { has_holder = yes }
+					holder_scope = {
+						opinion = {
+							modifier = opinion_awu_t678_blair_harp_rival
+							who = ROOT
+							years = 5
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# ============================================================================
+# 30. GOLDEN ORBIT SPACE CULT AXIS (Huntsville & Florida Space Coast)
+# ============================================================================
+character_event = {
+	id = awu_t678_south.30
+	desc = EVTDESC_AWU_T678_SOUTH_30
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	only_independent = yes
+	trigger = {
+		independent = yes
+		is_landed = yes
+		NOT = { has_character_modifier = awu_t678_golden_orbit_archive }
+		NOT = { has_character_modifier = awu_t678_orbital_vanguard_guard }
+		OR = {
+			religion = orbita_dorada
+			has_landed_title = d_awu_a_vulcano_norte
+			has_landed_title = k_awu_a_florida_interior
+			has_landed_title = k_awu_a_golfo_movil
+		}
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_a_alabama }
+				kingdom = { title = k_awu_a_florida_interior }
+				kingdom = { title = k_awu_a_golfo_movil }
+				kingdom = { title = k_awu_a_georgia }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T678_SOUTH_30
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 1.8
+				religion = orbita_dorada
+			}
+		}
+		piety = 50
+		prestige = 30
+		add_character_modifier = {
+			name = awu_t678_golden_orbit_archive
+			duration = 1460
+		}
+		if = {
+			limit = { has_landed_title = d_awu_a_vulcano_norte }
+			k_awu_a_florida_interior = {
+				if = {
+					limit = { has_holder = yes }
+					holder_scope = {
+						opinion = {
+							modifier = opinion_awu_t678_orbit_fellowship
+							who = ROOT
+							years = 5
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { has_landed_title = k_awu_a_florida_interior }
+			d_awu_a_vulcano_norte = {
+				if = {
+					limit = { has_holder = yes }
+					holder_scope = {
+						opinion = {
+							modifier = opinion_awu_t678_orbit_fellowship
+							who = ROOT
+							years = 5
+						}
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T678_SOUTH_30
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.8
+				martial = 10
+			}
+		}
+		prestige = 55
+		add_character_modifier = {
+			name = awu_t678_orbital_vanguard_guard
+			duration = 1460
+		}
+	}
+}
+
+# ============================================================================
+# 40. MISSISSIPPI LEVEE & BAYOU FRONTIER (Iowa, Kaw, Missouri, Arkansas, Delta, Ozarks, Bayou)
+# ============================================================================
+character_event = {
+	id = awu_t678_south.40
+	desc = EVTDESC_AWU_T678_SOUTH_40
+	picture = GFX_evt_market
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	only_independent = yes
+	trigger = {
+		independent = yes
+		is_landed = yes
+		is_merchant_republic = no
+		NOT = { has_character_modifier = awu_t678_mississippi_levee_compact }
+		NOT = { has_character_modifier = awu_t678_river_frontier_patrol }
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_a_iowa_kaw }
+				kingdom = { title = k_awu_a_missouri }
+				kingdom = { title = k_awu_a_arco_y_ozarks }
+				kingdom = { title = k_awu_a_misisipi_golfo }
+				kingdom = { title = k_awu_a_luisiana }
+				kingdom = { title = k_awu_a_alabama }
+				kingdom = { title = k_awu_a_georgia }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T678_SOUTH_40
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 1.6
+				is_tribal = no
+			}
+		}
+		scaled_wealth = 0.20
+		prestige = 30
+		add_character_modifier = {
+			name = awu_t678_mississippi_levee_compact
+			duration = 1460
+		}
+		random_neighbor_independent_ruler = {
+			limit = {
+				capital_scope = {
+					OR = {
+						kingdom = { title = k_awu_a_iowa_kaw }
+						kingdom = { title = k_awu_a_missouri }
+						kingdom = { title = k_awu_a_arco_y_ozarks }
+						kingdom = { title = k_awu_a_misisipi_golfo }
+						kingdom = { title = k_awu_a_luisiana }
+						kingdom = { title = k_awu_a_alabama }
+						kingdom = { title = k_awu_a_georgia }
+					}
+				}
+			}
+			opinion = {
+				modifier = opinion_awu_t678_levee_compact_ally
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T678_SOUTH_40
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2.0
+				is_tribal = yes
+			}
+		}
+		prestige = 55
+		add_character_modifier = {
+			name = awu_t678_river_frontier_patrol
+			duration = 1460
+		}
+	}
+}
+
+# ============================================================================
+# 50. REACTIVE WAR VICTORY IN THE GULF, MISSISSIPPI & SOUTH (FROM = Winner)
+# ============================================================================
+character_event = {
+	id = awu_t678_south.50
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = {
+			independent = yes
+			is_landed = yes
+			NOT = { has_character_modifier = awu_t678_south_victory_charter }
+			capital_scope = {
+				OR = {
+					kingdom = { title = k_awu_a_iowa_kaw }
+					kingdom = { title = k_awu_a_missouri }
+					kingdom = { title = k_awu_a_arco_y_ozarks }
+					kingdom = { title = k_awu_a_misisipi_golfo }
+					kingdom = { title = k_awu_a_luisiana }
+					kingdom = { title = k_awu_a_alabama }
+					kingdom = { title = k_awu_a_apalaches }
+					kingdom = { title = k_awu_a_carolinas_costa }
+					kingdom = { title = k_awu_a_cumberland }
+					kingdom = { title = k_awu_a_georgia }
+					kingdom = { title = k_awu_a_piamonte }
+					kingdom = { title = k_awu_a_smokies }
+					kingdom = { title = k_awu_a_florida_interior }
+					kingdom = { title = k_awu_a_florida_sur }
+					kingdom = { title = k_awu_a_golfo_movil }
+					kingdom = { title = k_awu_a_texas_costa }
+					kingdom = { title = k_awu_a_texas_norte }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		FROM = {
+			prestige = 75
+			scaled_wealth = 0.15
+			add_character_modifier = {
+				name = awu_t678_south_victory_charter
+				duration = 1095
+			}
+		}
+	}
+}

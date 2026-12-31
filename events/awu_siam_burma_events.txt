@@ -1,0 +1,602 @@
+# A World Unmade - Thailand & Burma Redesign: Valleys vs Ethnic Highlands & Yunnan Domino
+# 100% Event-Driven via on_actions & CBs (ZERO new decisions, ZERO MTTH).
+
+namespace = awu_siamburma
+
+# ============================================================================
+# FRONT 1: YUNNAN DOMINO EFFECT AFTER THE FALL OF GRAN YONG (.100 - .121)
+# Triggered 35 days after awu_collapse.300
+# ============================================================================
+character_event = {
+	id = awu_siamburma.100
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = awu_china_shattered
+		NOT = { has_global_flag = awu_yunnan_domino_active }
+		NOT = { has_global_flag = awu_yunnan_domino_ended }
+	}
+
+	immediate = {
+		set_global_flag = awu_yunnan_domino_active
+
+		# Alert all players in Burma and Thailand
+		any_player = {
+			limit = {
+				capital_scope = {
+					OR = {
+						empire = { title = e_awu_irrawaddy }
+						empire = { title = e_awu_chao_phraya }
+					}
+				}
+			}
+			narrative_event = { id = awu_siamburma.101 days = 2 }
+		}
+
+		# Stage 1 (2 to 4 months): Wunpawng, Wa State, and Shan absorb broken Yunnan caravans & deserters
+		if = {
+			limit = { k_ira_wunpawng = { has_holder = yes } }
+			k_ira_wunpawng = { holder_scope = { character_event = { id = awu_siamburma.110 days = 55 random = 40 } } }
+		}
+		if = {
+			limit = { d_ira_hsenwi = { has_holder = yes holder_scope = { independent = yes } } }
+			d_ira_hsenwi = { holder_scope = { character_event = { id = awu_siamburma.110 days = 65 random = 40 } } }
+		}
+		if = {
+			limit = { k_ira_shan = { has_holder = yes } }
+			k_ira_shan = { holder_scope = { character_event = { id = awu_siamburma.110 days = 95 random = 50 } } }
+		}
+
+		# Stage 2 (8 to 14 months): Ripple hits Lanna and Mandalay
+		if = {
+			limit = { k_sia_lanna = { has_holder = yes } }
+			k_sia_lanna = { holder_scope = { character_event = { id = awu_siamburma.115 days = 250 random = 150 } } }
+		}
+		if = {
+			limit = { k_ira_mandalay = { has_holder = yes } }
+			k_ira_mandalay = { holder_scope = { character_event = { id = awu_siamburma.115 days = 300 random = 150 } } }
+		}
+
+		# Close the 12-year Yunnan Domino CB window cleanly
+		character_event = { id = awu_siamburma.120 days = 4380 }
+	}
+}
+
+narrative_event = {
+	id = awu_siamburma.101
+	title = EVTNAME_awu_siamburma_101
+	desc = EVTDESC_awu_siamburma_101
+	picture = GFX_evt_awu_07_temple_misty_mountain
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_siamburma_101
+	}
+}
+
+# Stage 1: Wunpawng, Wa State & Shan receive Yunnan refugee columns & veteran border deserters
+character_event = {
+	id = awu_siamburma.110
+	title = EVTNAME_awu_siamburma_110
+	desc = EVTDESC_awu_siamburma_110
+	picture = GFX_evt_ateoe_conq_sanmin_mountain_march
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		independent = yes
+		has_global_flag = awu_yunnan_domino_active
+	}
+
+	# Option A: Recruit the Yunnan veterans and push toward the rice valleys
+	option = {
+		name = EVTOPTA_awu_siamburma_110
+		ai_chance = {
+			factor = 65
+			modifier = { factor = 1.6 trait = ambitious }
+			modifier = { factor = 0.4 NOT = { wealth = 90 } }
+		}
+		wealth = -90
+		prestige = 150
+		add_character_modifier = {
+			name = awu_yunnan_border_surge
+			years = 6
+		}
+		if = {
+			limit = { k_ira_mandalay = { has_holder = yes holder_scope = { NOT = { character = ROOT } } } }
+			k_ira_mandalay = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_highland_friction who = ROOT }
+					reverse_opinion = { modifier = opinion_awu_highland_friction who = ROOT }
+				}
+			}
+		}
+	}
+
+	# Option B: Disarm the refugees and tax the mountain passes
+	option = {
+		name = EVTOPTB_awu_siamburma_110
+		ai_chance = { factor = 35 }
+		wealth = 80
+		add_character_modifier = {
+			name = awu_highland_pass_tolls
+			years = 6
+		}
+	}
+}
+
+# Stage 2: Ripple reaches Lanna & Mandalay
+character_event = {
+	id = awu_siamburma.115
+	title = EVTNAME_awu_siamburma_115
+	desc = EVTDESC_awu_siamburma_115
+	picture = GFX_evt_awu_07_temple_misty_mountain
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		independent = yes
+		has_global_flag = awu_yunnan_domino_active
+	}
+
+	option = {
+		name = EVTOPTA_awu_siamburma_115
+		ai_chance = { factor = 60 }
+		prestige = 120
+		add_character_modifier = {
+			name = awu_yunnan_border_surge
+			years = 5
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_siamburma_115
+		ai_chance = { factor = 40 }
+		wealth = 90
+		add_character_modifier = {
+			name = awu_highland_pass_tolls
+			years = 5
+		}
+	}
+}
+
+character_event = {
+	id = awu_siamburma.120
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		clr_global_flag = awu_yunnan_domino_active
+		set_global_flag = awu_yunnan_domino_ended
+	}
+}
+
+# Immortal safety-net fallback (on_five_year_pulse) in case the original character died before 4380 days
+character_event = {
+	id = awu_siamburma.121
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	has_global_flag = awu_yunnan_domino_active
+	trigger = {
+		has_global_flag = awu_yunnan_domino_active
+		NOT = { has_global_flag = awu_yunnan_domino_ended }
+		had_global_flag = { flag = awu_yunnan_domino_active days = 4380 }
+	}
+
+	immediate = {
+		clr_global_flag = awu_yunnan_domino_active
+		set_global_flag = awu_yunnan_domino_ended
+	}
+}
+
+# ============================================================================
+# FRONT 2: HIGHLAND RING VS RICE VALLEYS (.200, .210, .220)
+# ============================================================================
+# .200 - Highland Pass Pact between Shan, Wunpawng, Wa State, Kawthoolei and Lanna (on_five_year_pulse)
+character_event = {
+	id = awu_siamburma.200
+	title = EVTNAME_awu_siamburma_200
+	desc = EVTDESC_awu_siamburma_200
+	picture = GFX_evt_awu_07_temple_misty_mountain
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		has_landed_title = k_ira_shan
+		NOT = { has_character_modifier = awu_highland_pass_tolls }
+		OR = {
+			k_ira_wunpawng = { has_holder = yes holder_scope = { independent = yes NOT = { war_with = ROOT } } }
+			d_ira_hsenwi = { has_holder = yes holder_scope = { independent = yes NOT = { war_with = ROOT } } }
+			d_ira_hpa_an = { has_holder = yes holder_scope = { independent = yes NOT = { war_with = ROOT } } }
+			k_sia_lanna = { has_holder = yes holder_scope = { independent = yes NOT = { war_with = ROOT } } }
+		}
+	}
+
+	# Option A: Seal the Highland Pass Pact with neighboring mountain realms
+	option = {
+		name = EVTOPTA_awu_siamburma_200
+		ai_chance = { factor = 70 }
+		prestige = 100
+		add_character_modifier = {
+			name = awu_highland_pass_tolls
+			years = 6
+		}
+		if = {
+			limit = { k_ira_wunpawng = { has_holder = yes holder_scope = { independent = yes NOT = { war_with = ROOT } } } }
+			k_ira_wunpawng = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_highland_pact who = ROOT origin_description = opinion_awu_highland_pact }
+					reverse_opinion = { modifier = opinion_awu_highland_pact who = ROOT origin_description = opinion_awu_highland_pact }
+				}
+			}
+		}
+		if = {
+			limit = { d_ira_hsenwi = { has_holder = yes holder_scope = { independent = yes NOT = { war_with = ROOT } } } }
+			d_ira_hsenwi = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_highland_pact who = ROOT origin_description = opinion_awu_highland_pact }
+					reverse_opinion = { modifier = opinion_awu_highland_pact who = ROOT origin_description = opinion_awu_highland_pact }
+				}
+			}
+		}
+		if = {
+			limit = { d_ira_hpa_an = { has_holder = yes holder_scope = { independent = yes NOT = { war_with = ROOT } } } }
+			d_ira_hpa_an = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_highland_pact who = ROOT origin_description = opinion_awu_highland_pact }
+					reverse_opinion = { modifier = opinion_awu_highland_pact who = ROOT origin_description = opinion_awu_highland_pact }
+				}
+			}
+		}
+		if = {
+			limit = { k_sia_lanna = { has_holder = yes holder_scope = { independent = yes NOT = { war_with = ROOT } } } }
+			k_sia_lanna = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_highland_pact who = ROOT origin_description = opinion_awu_highland_pact }
+					reverse_opinion = { modifier = opinion_awu_highland_pact who = ROOT origin_description = opinion_awu_highland_pact }
+				}
+			}
+		}
+	}
+
+	# Option B: Keep our own tolls and collect caravan silver alone
+	option = {
+		name = EVTOPTB_awu_siamburma_200
+		ai_chance = { factor = 30 }
+		wealth = 120
+	}
+}
+
+# .210 - Isan Phu Mi Bun Prophet Fervor vs Siam (on_five_year_pulse)
+character_event = {
+	id = awu_siamburma.210
+	title = EVTNAME_awu_siamburma_210
+	desc = EVTDESC_awu_siamburma_210
+	picture = GFX_evt_awu_06_temple_summer_winter
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	religion = phu_mi_bun
+	trigger = {
+		has_landed_title = k_sia_isan
+		religion = phu_mi_bun
+		NOT = { has_character_modifier = awu_mibun_merit_fervor }
+	}
+
+	# Option A: Embrace the Men of Merit and defy Bangkok's taxmen
+	option = {
+		name = EVTOPTA_awu_siamburma_210
+		ai_chance = { factor = 65 }
+		piety = 150
+		prestige = 100
+		add_character_modifier = {
+			name = awu_mibun_merit_fervor
+			years = 6
+		}
+		if = {
+			limit = { k_sia_mahanakorn = { has_holder = yes holder_scope = { NOT = { character = ROOT } } } }
+			k_sia_mahanakorn = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_mibun_defiance who = ROOT }
+					reverse_opinion = { modifier = opinion_awu_mibun_defiance who = ROOT }
+				}
+			}
+		}
+	}
+
+	# Option B: Calm the red plateau and gather millet tributes
+	option = {
+		name = EVTOPTB_awu_siamburma_210
+		ai_chance = { factor = 35 }
+		wealth = 110
+		piety = 60
+	}
+}
+
+# .220 - Highland Ambush Defense when Rice Valleys invade Mountain Realms (on_war_started)
+# ROOT = Defender (Mountain Kingdom or Ethnic Duchy), FROM = Attacker (Valley Kingdom)
+character_event = {
+	id = awu_siamburma.220
+	title = EVTNAME_awu_siamburma_220
+	desc = EVTDESC_awu_siamburma_220
+	picture = GFX_evt_ateoe_conq_sanmin_mountain_march
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		independent = yes
+		OR = {
+			has_landed_title = k_ira_wunpawng
+			has_landed_title = k_ira_shan
+			has_landed_title = k_sia_lanna
+			has_landed_title = d_ira_chin
+			has_landed_title = d_ira_hsenwi
+			has_landed_title = d_ira_hpa_an
+		}
+		NOT = { has_character_modifier = awu_highland_ambush_defense }
+		FROM = {
+			OR = {
+				has_landed_title = k_ira_mandalay
+				has_landed_title = k_ira_bago
+				has_landed_title = k_sia_mahanakorn
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_awu_siamburma_220
+		prestige = 100
+		add_character_modifier = {
+			name = awu_highland_ambush_defense
+			years = 4
+		}
+		if = {
+			limit = { higher_tier_than = DUKE }
+			spawn_unit = {
+				province = capital_scope
+				home = capital_scope
+				owner = ROOT
+				earmark = awu_highland_ambush_militia
+				troops = {
+					archers = { 900 900 }
+					light_infantry = { 800 800 }
+					pikemen = { 500 500 }
+				}
+				attrition = 0.5
+				maintenance_multiplier = 0
+				disband_on_peace = yes
+				cannot_inherit = yes
+			}
+		}
+		else = {
+			spawn_unit = {
+				province = capital_scope
+				home = capital_scope
+				owner = ROOT
+				earmark = awu_highland_ambush_militia
+				troops = {
+					archers = { 700 700 }
+					light_infantry = { 600 600 }
+					pikemen = { 400 400 }
+				}
+				attrition = 0.5
+				maintenance_multiplier = 0
+				disband_on_peace = yes
+				cannot_inherit = yes
+			}
+		}
+	}
+}
+
+# ============================================================================
+# FRONT 3: RIVER DELTAS COUNTER-PUSH (.300 Siam, .310 Irrawaddy Clash)
+# ============================================================================
+character_event = {
+	id = awu_siamburma.300
+	title = EVTNAME_awu_siamburma_300
+	desc = EVTDESC_awu_siamburma_300
+	picture = GFX_evt_awu_05_imperial_palace_garden
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		has_landed_title = k_sia_mahanakorn
+		NOT = { has_character_modifier = awu_fonluang_monsoon_bounty }
+		NOT = { has_character_modifier = awu_chao_phraya_strain }
+	}
+
+	# Option A: Invest in the Fonluang river sluices and monsoon dikes
+	option = {
+		name = EVTOPTA_awu_siamburma_300
+		ai_chance = {
+			factor = 70
+			modifier = { factor = 0.2 NOT = { wealth = 100 } }
+		}
+		wealth = -100
+		piety = 120
+		add_character_modifier = {
+			name = awu_fonluang_monsoon_bounty
+			years = 6
+		}
+	}
+
+	# Option B: Levy emergency canal taxes on the rice barges
+	option = {
+		name = EVTOPTB_awu_siamburma_300
+		ai_chance = { factor = 30 }
+		wealth = 160
+		add_character_modifier = {
+			name = awu_chao_phraya_strain
+			years = 4
+		}
+	}
+}
+
+character_event = {
+	id = awu_siamburma.310
+	title = EVTNAME_awu_siamburma_310
+	desc = EVTDESC_awu_siamburma_310
+	picture = GFX_evt_awu_06_temple_summer_winter
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			AND = {
+				has_landed_title = k_ira_mandalay
+				religion = weizzane
+				k_ira_bago = { has_holder = yes holder_scope = { independent = yes religion = vipassana } }
+			}
+			AND = {
+				has_landed_title = k_ira_bago
+				religion = vipassana
+				k_ira_mandalay = { has_holder = yes holder_scope = { independent = yes religion = weizzane } }
+			}
+		}
+		NOT = { has_character_modifier = awu_irrawaddy_river_fervor }
+		NOT = { has_character_modifier = awu_irrawaddy_barge_trade }
+	}
+
+	# Option A: Dispatch missionaries down the Irrawaddy to challenge the rival court
+	option = {
+		name = EVTOPTA_awu_siamburma_310
+		ai_chance = { factor = 60 }
+		piety = 140
+		add_character_modifier = {
+			name = awu_irrawaddy_river_fervor
+			years = 6
+		}
+		if = {
+			limit = { has_landed_title = k_ira_mandalay }
+			k_ira_bago = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_irrawaddy_schism who = ROOT }
+					reverse_opinion = { modifier = opinion_awu_irrawaddy_schism who = ROOT }
+				}
+			}
+		}
+		else = {
+			k_ira_mandalay = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_irrawaddy_schism who = ROOT }
+					reverse_opinion = { modifier = opinion_awu_irrawaddy_schism who = ROOT }
+				}
+			}
+		}
+	}
+
+	# Option B: Keep river commerce open between Mandalay and Yangon
+	option = {
+		name = EVTOPTB_awu_siamburma_310
+		ai_chance = { factor = 40 }
+		wealth = 110
+		add_character_modifier = {
+			name = awu_irrawaddy_barge_trade
+			years = 6
+		}
+	}
+}
+
+# ============================================================================
+# FRONT 4: COASTAL CORRIDOR - BURAPHA ADMIRALTY (.400) & ANDAMAN TRADE (.410)
+# ============================================================================
+character_event = {
+	id = awu_siamburma.400
+	title = EVTNAME_awu_siamburma_400
+	desc = EVTDESC_awu_siamburma_400
+	picture = GFX_evt_awu_01_imperial_court_visit
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = d_sia_chonburi
+			has_landed_title = k_sia_burapha
+		}
+		NOT = { has_character_modifier = awu_sadet_steel_ark_fleet }
+	}
+
+	# Option A: Outfit the Gulf patrol fleet from Sattahip's Steel Ark
+	option = {
+		name = EVTOPTA_awu_siamburma_400
+		ai_chance = { factor = 65 }
+		prestige = 120
+		add_character_modifier = {
+			name = awu_sadet_steel_ark_fleet
+			years = 6
+		}
+	}
+
+	# Option B: Collect anchorage dues from Cambodian and Singapore junks
+	option = {
+		name = EVTOPTB_awu_siamburma_400
+		ai_chance = { factor = 35 }
+		wealth = 140
+	}
+}
+
+character_event = {
+	id = awu_siamburma.410
+	title = EVTNAME_awu_siamburma_410
+	desc = EVTDESC_awu_siamburma_410
+	picture = GFX_evt_awu_01_imperial_court_visit
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_ira_bago
+			has_landed_title = k_sia_mahanakorn
+			has_landed_title = d_ira_thanton
+			has_landed_title = d_sia_tenasserim
+		}
+		NOT = { has_character_modifier = awu_andaman_sea_trade }
+	}
+
+	# Option A: Charter spice and rice convoys toward Malacca and Singapore
+	option = {
+		name = EVTOPTA_awu_siamburma_410
+		ai_chance = { factor = 60 }
+		wealth = 100
+		add_character_modifier = {
+			name = awu_andaman_sea_trade
+			years = 6
+		}
+	}
+
+	# Option B: Arm the Tenasserim coves against strait privateers
+	option = {
+		name = EVTOPTB_awu_siamburma_410
+		ai_chance = { factor = 40 }
+		prestige = 110
+		add_character_modifier = {
+			name = awu_sadet_steel_ark_fleet
+			years = 5
+		}
+	}
+}

@@ -1,0 +1,1796 @@
+# ATEO Expanded - Plan 07: The Iron Barracoon events (namespace ateoe_soc_barracoon)
+namespace = ateoe_soc_barracoon
+
+character_event = {
+	id = ateoe_soc_barracoon.1
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		is_in_society = no
+		interested_in_society = ateoe_iron_barracoon
+		NOT = { has_character_flag = ateoe_barracoon_invite_sent }
+	}
+	immediate = {
+		set_character_flag = ateoe_barracoon_invite_sent
+		set_character_flag = ateoe_secinit_target_barracoon
+		character_event = { id = ateoe_secinit.10 days = 12 random = 15 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.4
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		is_in_society = no
+		NOT = { has_character_flag = ateoe_secinit_active }
+		FROM = { is_society = ateoe_iron_barracoon }
+	}
+	immediate = {
+		set_character_flag = ateoe_barracoon_via_ask
+		set_character_flag = ateoe_secinit_target_barracoon
+		character_event = { id = ateoe_secinit.10 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.3
+	title = ateoe_soc_barracoon_3_t
+	desc = ateoe_soc_barracoon_3_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		is_in_society = no
+		prisoner = no
+		can_join_society = ateoe_iron_barracoon
+		OR = {
+			interested_in_society = ateoe_iron_barracoon
+			has_character_flag = ateoe_barracoon_via_ask
+		}
+	}
+	fail_trigger_effect = {
+		clr_character_flag = ateoe_barracoon_invite_sent
+		clr_character_flag = ateoe_barracoon_via_ask
+	}
+	immediate = {
+		set_character_flag = society_join_block
+	}
+	option = {
+		name = ateoe_soc_barracoon_3_a
+		join_society = ateoe_iron_barracoon
+		clr_character_flag = society_join_block
+		clr_character_flag = ateoe_barracoon_invite_sent
+		clr_character_flag = ateoe_barracoon_via_ask
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_3_b
+		clr_character_flag = society_join_block
+		clr_character_flag = ateoe_barracoon_invite_sent
+		clr_character_flag = ateoe_barracoon_via_ask
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.2
+	title = ateoe_soc_barracoon_2_t
+	desc = ateoe_soc_barracoon_2_d
+	picture = GFX_evt_ateoe_c2_mercs_corsairs
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		has_game_started = yes
+		society_member_of = ateoe_iron_barracoon
+	}
+	option = {
+		name = ateoe_soc_barracoon_2_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.5
+	title = ateoe_soc_barracoon_5_t
+	desc = {
+		trigger = { society_rank == 2 }
+		text = ateoe_soc_barracoon_5_d0
+	}
+	desc = {
+		trigger = { society_rank == 3 }
+		text = ateoe_soc_barracoon_5_d1
+	}
+	desc = {
+		trigger = { society_rank == 4 }
+		text = ateoe_soc_barracoon_5_d2
+	}
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		society_member_of = ateoe_iron_barracoon
+	}
+	option = {
+		name = ateoe_soc_barracoon_5_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+
+character_event = {
+	id = ateoe_soc_barracoon.8
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		FROM = { is_society = ateoe_iron_barracoon }
+	}
+	immediate = {
+		clr_character_flag = ateoe_barracoon_invite_sent
+		clr_character_flag = ateoe_barracoon_via_ask
+		clr_character_flag = ateoe_secinit_target_barracoon
+		clr_character_flag = ateoe_qpick_1
+		clr_character_flag = ateoe_qpick_2
+		clr_character_flag = ateoe_qpick_3
+		clr_character_flag = ateoe_qpick_4
+		clr_character_flag = ateoe_qpick_5
+		clr_character_flag = ateoe_qpick_6
+		remove_character_modifier = ateoe_barracoon_tally_hot
+		remove_character_modifier = ateoe_barracoon_tally_inferno
+		if = { limit = { has_quest = quest_ateoe_barracoon_sell } clr_quest = { id = quest_ateoe_barracoon_sell failure = yes } }
+		if = { limit = { has_quest = quest_ateoe_barracoon_raid } clr_quest = { id = quest_ateoe_barracoon_raid failure = yes } }
+		if = { limit = { has_quest = quest_ateoe_barracoon_labor } clr_quest = { id = quest_ateoe_barracoon_labor failure = yes } }
+		if = { limit = { has_quest = quest_ateoe_barracoon_hush } clr_quest = { id = quest_ateoe_barracoon_hush failure = yes } }
+		if = { limit = { has_quest = quest_ateoe_barracoon_recruit } clr_quest = { id = quest_ateoe_barracoon_recruit failure = yes } }
+		if = { limit = { has_quest = quest_ateoe_barracoon_specialist } clr_quest = { id = quest_ateoe_barracoon_specialist failure = yes } }
+	}
+}
+
+# Power 1: Buy Forced Labor (.10)
+character_event = {
+	id = ateoe_soc_barracoon.10
+	title = ateoe_soc_barracoon_10_t
+	desc = ateoe_soc_barracoon_10_d
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	immediate = {
+		random_demesne_province = {
+			limit = { NOT = { has_province_modifier = ateoe_barracoon_forced_labor } }
+			save_event_target_as = barracoon_work_prov
+		}
+	}
+	option = {
+		name = ateoe_soc_barracoon_10_a
+		event_target:barracoon_work_prov = {
+			add_province_modifier = { name = ateoe_barracoon_forced_labor years = 6 }
+		}
+		random = {
+			chance = 15
+			if = { limit = { trait = just } remove_trait = just }
+			if = { limit = { NOT = { trait = cruel } } add_trait = cruel }
+		}
+		ai_chance = { factor = 70 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_10_b
+		event_target:barracoon_work_prov = {
+			add_province_modifier = { name = ateoe_barracoon_forced_labor years = 4 }
+		}
+		wealth = 20
+		ai_chance = { factor = 30 }
+	}
+	after = {
+		if = {
+			limit = { has_quest = quest_ateoe_barracoon_labor }
+			clr_quest = quest_ateoe_barracoon_labor
+			character_event = { id = ateoe_soc_barracoon.413 days = 2 }
+		}
+	}
+}
+
+# Power 1b: Sell Prisoner (.20)
+character_event = {
+	id = ateoe_soc_barracoon.20
+	title = ateoe_soc_barracoon_20_t
+	desc = ateoe_soc_barracoon_20_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_barracoon_20_a
+		change_society_currency = 65
+		if = {
+			limit = { event_target:barracoon_captive = { higher_tier_than = COUNT } }
+			wealth = 180
+			random = { chance = 22 character_event = { id = ateoe_soc_barracoon.200 days = 15 random = 25 } }
+		}
+		if = {
+			limit = { event_target:barracoon_captive = { tier = COUNT } }
+			wealth = 110
+			random = { chance = 15 character_event = { id = ateoe_soc_barracoon.200 days = 15 random = 25 } }
+		}
+		if = {
+			limit = { event_target:barracoon_captive = { lower_tier_than = COUNT } }
+			wealth = 65
+		}
+		event_target:barracoon_captive = {
+			any_close_relative = {
+				opinion = { who = ROOT modifier = opinion_ateoe_barracoon_sold_kin years = 15 }
+			}
+			if = {
+				limit = { NOT = { trait = ateoe_conq_destiny } }
+				imprison = no
+				banish = yes
+			}
+		}
+		hidden_effect = {
+			change_variable = { which = ateoe_barracoon_tally_heat value = 1 }
+			character_event = { id = ateoe_soc_barracoon.90 }
+		}
+		if = {
+			limit = { has_quest = quest_ateoe_barracoon_sell }
+			clr_quest = quest_ateoe_barracoon_sell
+			character_event = { id = ateoe_soc_barracoon.411 days = 2 }
+		}
+		ai_chance = { factor = 85 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_20_b
+		change_society_currency = 25
+		piety = 50
+		remove_character_modifier = ateoe_barracoon_cd_sell
+		ai_chance = { factor = 15 }
+	}
+}
+
+# Power 2: Lanong / Steppe Raid (.30-.32)
+character_event = {
+	id = ateoe_soc_barracoon.30
+	title = ateoe_soc_barracoon_30_t
+	desc = ateoe_soc_barracoon_30_d
+	picture = GFX_evt_ateoe_c2_mercs_corsairs
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_barracoon_30_a
+		custom_tooltip = { text = ateoe_soc_barracoon_30_a_tt }
+		hidden_effect = {
+			random_list = {
+				65 = {
+					modifier = { factor = 1.3 intrigue = 14 }
+					modifier = { factor = 1.2 martial = 14 }
+					character_event = { id = ateoe_soc_barracoon.31 days = 10 random = 15 }
+				}
+				35 = {
+					modifier = { factor = 1.4 event_target:barracoon_raid_target = { intrigue = 14 } }
+					character_event = { id = ateoe_soc_barracoon.32 days = 10 random = 15 }
+				}
+			}
+		}
+		ai_chance = { factor = 80 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_30_b
+		change_society_currency = 180
+		remove_character_modifier = ateoe_barracoon_cd_raid
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.31
+	title = ateoe_soc_barracoon_31_t
+	desc = ateoe_soc_barracoon_31_d
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	immediate = {
+		wealth = 125
+		event_target:barracoon_raid_target = {
+			capital_scope = {
+				add_province_modifier = { name = ateoe_barracoon_depopulated_raid years = 4 }
+			}
+			random = {
+				chance = 85
+				random_courtier = {
+					limit = {
+						is_adult = yes
+						is_ruler = no
+						prisoner = no
+						NOT = { trait = ateoe_conq_destiny }
+					}
+					imprison = ROOT
+				}
+			}
+		}
+		change_variable = { which = ateoe_barracoon_tally_heat value = 1 }
+		character_event = { id = ateoe_soc_barracoon.90 }
+		if = {
+			limit = {
+				has_quest = quest_ateoe_barracoon_raid
+				event_target:barracoon_raid_target = { is_quest_target_of = ROOT }
+			}
+			clr_quest = quest_ateoe_barracoon_raid
+			character_event = { id = ateoe_soc_barracoon.412 days = 2 }
+		}
+	}
+	option = {
+		name = ateoe_soc_barracoon_31_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.32
+	title = ateoe_soc_barracoon_32_t
+	desc = ateoe_soc_barracoon_32_d
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	immediate = {
+		event_target:barracoon_raid_target = {
+			opinion = { who = ROOT modifier = opinion_ateoe_barracoon_raided years = 10 }
+			add_rival = ROOT
+		}
+		random = { chance = 40 character_event = { id = ateoe_soc_barracoon.200 days = 10 random = 20 } }
+	}
+	option = {
+		name = ateoe_soc_barracoon_32_a
+		prestige = -30
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Power 2b: Buy Specialist Captive (.40)
+character_event = {
+	id = ateoe_soc_barracoon.40
+	title = ateoe_soc_barracoon_40_t
+	desc = ateoe_soc_barracoon_40_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_barracoon_40_a
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			female = no
+			age = 29
+			attributes = { stewardship = 18 learning = 10 }
+		}
+		new_character = {
+			add_character_modifier = { name = ateoe_barracoon_bonded_servant years = 8 }
+			opinion = { who = ROOT modifier = opinion_ateoe_barracoon_bonded years = 10 }
+		}
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_40_b
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			female = yes
+			age = 27
+			attributes = { learning = 18 diplomacy = 10 }
+		}
+		new_character = {
+			add_character_modifier = { name = ateoe_barracoon_bonded_servant years = 8 }
+			opinion = { who = ROOT modifier = opinion_ateoe_barracoon_bonded years = 10 }
+		}
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_40_c
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			female = no
+			age = 31
+			attributes = { martial = 18 intrigue = 10 }
+		}
+		new_character = {
+			add_character_modifier = { name = ateoe_barracoon_bonded_servant years = 8 }
+			opinion = { who = ROOT modifier = opinion_ateoe_barracoon_bonded years = 10 }
+		}
+		ai_chance = { factor = 25 }
+	}
+	after = {
+		if = {
+			limit = { has_quest = quest_ateoe_barracoon_specialist }
+			clr_quest = quest_ateoe_barracoon_specialist
+			character_event = { id = ateoe_soc_barracoon.416 days = 2 }
+		}
+	}
+}
+
+# Power 3: Open Clandestine Depot (.50)
+character_event = {
+	id = ateoe_soc_barracoon.50
+	title = ateoe_soc_barracoon_50_t
+	desc = ateoe_soc_barracoon_50_d
+	picture = GFX_evt_ateoe_c2_restore_harbor
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	immediate = {
+		random_demesne_province = {
+			limit = { NOT = { has_province_modifier = ateoe_barracoon_secret_depot } }
+			save_event_target_as = barracoon_depot_prov
+		}
+	}
+	option = {
+		name = ateoe_soc_barracoon_50_a
+		event_target:barracoon_depot_prov = {
+			add_province_modifier = { name = ateoe_barracoon_secret_depot years = 10 }
+		}
+		if = {
+			limit = { check_variable = { which = ateoe_barracoon_tally_heat value = 3 } }
+			wealth = 120
+			random = { chance = 30 character_event = { id = ateoe_soc_barracoon.200 days = 20 random = 25 } }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_barracoon_tally } }
+			add_artifact = ateoe_art_barracoon_tally
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Power 3b: Press Oars & Sappers (.60-.61)
+character_event = {
+	id = ateoe_soc_barracoon.60
+	title = ateoe_soc_barracoon_60_t
+	desc = ateoe_soc_barracoon_60_d
+	picture = GFX_evt_ateoe_c2_powers_fleet
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_barracoon_60_a
+		add_character_modifier = { name = ateoe_barracoon_pressed_tyranny years = 3 }
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					troops = {
+						light_infantry = { 700 700 }
+						archers = { 250 250 }
+					}
+					attrition = 1.0
+					maintenance_multiplier = 0.0
+					disband_on_peace = no
+					earmark = ateoe_barracoon_oars
+				}
+				spawn_fleet = {
+					province = closest
+					owner = ROOT
+					earmark = ateoe_barracoon_oars_fleet
+					cannot_inherit = yes
+					troops = {
+						galleys = { 12 12 }
+					}
+				}
+			}
+		}
+		character_event = { id = ateoe_soc_barracoon.61 days = 1095 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.61
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		disband_event_forces = ateoe_barracoon_oars
+		disband_event_forces = ateoe_barracoon_oars_fleet
+	}
+}
+
+# Targeted: Hush Witness (.80)
+character_event = {
+	id = ateoe_soc_barracoon.80
+	title = ateoe_soc_barracoon_80_t
+	desc = ateoe_soc_barracoon_80_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_barracoon_80_a
+		trigger = { wealth = 50 }
+		wealth = -50
+		remove_character_modifier = under_suspicion
+		event_target:barracoon_hush_target = {
+			opinion = { who = ROOT modifier = opinion_threatened_me years = 6 }
+		}
+		if = {
+			limit = {
+				has_quest = quest_ateoe_barracoon_hush
+				event_target:barracoon_hush_target = { is_quest_target_of = ROOT }
+			}
+			clr_quest = quest_ateoe_barracoon_hush
+			character_event = { id = ateoe_soc_barracoon.414 days = 2 }
+		}
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_80_b
+		piety = -40
+		random = { chance = 30 character_event = { id = ateoe_soc_barracoon.200 days = 15 random = 20 } }
+		if = {
+			limit = {
+				has_quest = quest_ateoe_barracoon_hush
+				event_target:barracoon_hush_target = { is_quest_target_of = ROOT }
+			}
+			clr_quest = quest_ateoe_barracoon_hush
+			character_event = { id = ateoe_soc_barracoon.414 days = 2 }
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+# Targeted: Press Recruit (.85)
+character_event = {
+	id = ateoe_soc_barracoon.85
+	title = ateoe_soc_barracoon_85_t
+	desc = ateoe_soc_barracoon_85_d
+	picture = GFX_evt_ateoe_c2_mercs_corsairs
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_barracoon_85_a
+		wealth = 45
+		change_society_currency = 30
+		hidden_effect = {
+			change_variable = { which = ateoe_barracoon_tally_heat value = 1 }
+			character_event = { id = ateoe_soc_barracoon.90 }
+		}
+		if = {
+			limit = {
+				has_quest = quest_ateoe_barracoon_recruit
+				event_target:barracoon_recruit_target = { is_quest_target_of = ROOT }
+			}
+			clr_quest = quest_ateoe_barracoon_recruit
+			character_event = { id = ateoe_soc_barracoon.415 days = 2 }
+		}
+		ai_chance = { factor = 65 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_85_b
+		prestige = 30
+		if = {
+			limit = {
+				has_quest = quest_ateoe_barracoon_recruit
+				event_target:barracoon_recruit_target = { is_quest_target_of = ROOT }
+			}
+			clr_quest = quest_ateoe_barracoon_recruit
+			character_event = { id = ateoe_soc_barracoon.415 days = 2 }
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+# Hidden: Evaluate Split-Tally Heat (.90)
+character_event = {
+	id = ateoe_soc_barracoon.90
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { check_variable = { which = ateoe_barracoon_tally_heat value = 6 } }
+			remove_character_modifier = ateoe_barracoon_tally_hot
+			add_character_modifier = { name = ateoe_barracoon_tally_inferno years = 10 }
+			random = { chance = 35 character_event = { id = ateoe_soc_barracoon.200 days = 20 random = 30 } }
+		}
+		else_if = {
+			limit = { check_variable = { which = ateoe_barracoon_tally_heat value = 3 } }
+			if = {
+				limit = { NOT = { has_character_modifier = ateoe_barracoon_tally_inferno } }
+				add_character_modifier = { name = ateoe_barracoon_tally_hot years = 8 }
+			}
+			random = { chance = 15 character_event = { id = ateoe_soc_barracoon.200 days = 25 random = 35 } }
+		}
+	}
+}
+
+# Power 4: Grand Auction of the Straits (.70)
+character_event = {
+	id = ateoe_soc_barracoon.70
+	title = ateoe_soc_barracoon_70_t
+	desc = ateoe_soc_barracoon_70_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_barracoon_70_a
+		wealth = 380
+		add_character_modifier = { name = ateoe_barracoon_slaver_boom years = 8 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_barracoon_manifest } }
+			add_artifact = ateoe_art_barracoon_manifest
+		}
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_70_b
+		wealth = 300
+		add_character_modifier = { name = ateoe_barracoon_slaver_boom years = 8 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_barracoon_shackle } }
+			add_artifact = ateoe_art_barracoon_shackle
+		}
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			female = no
+			age = 30
+			attributes = { stewardship = 19 intrigue = 14 }
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+
+character_event = {
+	id = ateoe_soc_barracoon.200
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+		is_society_discovered = no
+	}
+	immediate = {
+		if = {
+			limit = {
+				independent = no
+				liege = { society_member_of = ateoe_iron_barracoon }
+			}
+			liege = { change_society_currency = 30 }
+			character_event = { id = ateoe_soc_barracoon.212 }
+		}
+		if = {
+			limit = {
+				OR = {
+					independent = yes
+					liege = { NOT = { society_member_of = ateoe_iron_barracoon } }
+				}
+			}
+			set_discovered_society = yes
+			add_character_modifier = { name = ateoe_barracoon_exposed years = 10 }
+			character_event = { id = ateoe_soc_barracoon.201 }
+			if = {
+				limit = { independent = no }
+				liege = { character_event = { id = ateoe_soc_barracoon.210 days = 3 random = 5 } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.201
+	title = ateoe_soc_barracoon_201_t
+	desc = ateoe_soc_barracoon_201_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = { ai = no }
+	option = {
+		name = ateoe_soc_barracoon_201_a
+		trigger = { society_currency >= 150 }
+		change_society_currency = -150
+		clr_discovered_society = yes
+		remove_character_modifier = ateoe_barracoon_exposed
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_201_b
+		trigger = { wealth = 100 }
+		wealth = -100
+		custom_tooltip = { text = ateoe_soc_barracoon_201_b_tt }
+		hidden_effect = {
+			random = {
+				chance = 50
+				clr_discovered_society = yes
+				remove_character_modifier = ateoe_barracoon_exposed
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_201_c
+		prestige = -40
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.212
+	title = ateoe_soc_barracoon_212_t
+	desc = ateoe_soc_barracoon_212_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = { ai = no }
+	option = {
+		name = ateoe_soc_barracoon_212_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.210
+	title = ateoe_soc_barracoon_210_t
+	desc = ateoe_soc_barracoon_210_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		FROM = {
+			society_member_of = ateoe_iron_barracoon
+			is_society_discovered = yes
+		}
+	}
+	option = {
+		name = ateoe_soc_barracoon_210_a
+		FROM = {
+			if = {
+				limit = { NOT = { trait = ateoe_conq_destiny } }
+				imprison = ROOT
+			}
+			leave_society = yes
+		}
+		prestige = 20
+		piety = 15
+		ai_chance = {
+			factor = 65
+			modifier = { factor = 0.3 trait = cynical }
+			modifier = { factor = 0.4 trait = greedy }
+			modifier = { factor = 1.6 trait = just }
+			modifier = { factor = 1.6 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_soc_barracoon_210_b
+		FROM = {
+			clr_discovered_society = yes
+			remove_character_modifier = ateoe_barracoon_exposed
+			change_society_currency = -100
+		}
+		add_favor = FROM
+		wealth = 50
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 2 trait = greedy }
+			modifier = { factor = 2 trait = deceitful }
+		}
+	}
+	option = {
+		name = ateoe_soc_barracoon_210_c
+		ai_chance = {
+			factor = 15
+			modifier = { factor = 3 trait = cynical }
+		}
+	}
+}
+
+
+character_event = {
+	id = ateoe_soc_barracoon.300
+	title = ateoe_soc_barracoon_300_t
+	desc = ateoe_soc_barracoon_300_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_barracoon_300_a
+		character_event = { id = ateoe_soc_barracoon.301 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.301
+	title = ateoe_soc_barracoon_301_t
+	desc = ateoe_soc_barracoon_301_d
+	picture = GFX_evt_ateoe_c2_mercs_corsairs
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_barracoon_301_a
+		character_event = { id = ateoe_soc_barracoon.302 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.302
+	title = ateoe_soc_barracoon_302_t
+	desc = ateoe_soc_barracoon_302_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_barracoon_302_a
+		character_event = { id = ateoe_soc_barracoon.303 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.303
+	title = ateoe_soc_barracoon_303_t
+	desc = ateoe_soc_barracoon_303_d
+	picture = GFX_evt_ateoe_c2_mercs_corsairs
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_barracoon_303_a
+		character_event = { id = ateoe_soc_barracoon.304 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.304
+	title = ateoe_soc_barracoon_304_t
+	desc = ateoe_soc_barracoon_304_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_barracoon_304_a
+		change_society_currency = 40
+		add_character_modifier = { name = ateoe_barracoon_tally_cunning years = 3 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+
+society_quest_event = {
+	id = ateoe_soc_barracoon.401
+	title = ateoe_soc_barracoon_401_t
+	desc = ateoe_soc_barracoon_401_d
+	border = GFX_event_letter_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_barracoon_401_a
+		set_quest = quest_ateoe_barracoon_sell
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_401_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_barracoon.402
+	title = ateoe_soc_barracoon_402_t
+	desc = ateoe_soc_barracoon_402_d
+	border = GFX_event_letter_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+		has_any_quest = no
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_barracoon_qtarget = { is_alive = yes } } }
+			random_playable_ruler = {
+				limit = {
+					is_within_diplo_range = ROOT
+					NOT = { character = ROOT }
+					NOT = { society_member_of = ateoe_iron_barracoon }
+					is_adult = yes
+					prisoner = no
+				}
+				save_event_target_as = ateoe_barracoon_qtarget
+			}
+		}
+	}
+	option = {
+		name = ateoe_soc_barracoon_402_a
+		event_target:ateoe_barracoon_qtarget = {
+			set_quest_target = { id = quest_ateoe_barracoon_raid holder = ROOT society = ateoe_iron_barracoon }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_402_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_barracoon.403
+	title = ateoe_soc_barracoon_403_t
+	desc = ateoe_soc_barracoon_403_d
+	border = GFX_event_letter_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_barracoon_403_a
+		set_quest = quest_ateoe_barracoon_labor
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_403_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_barracoon.404
+	title = ateoe_soc_barracoon_404_t
+	desc = ateoe_soc_barracoon_404_d
+	border = GFX_event_letter_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+		has_any_quest = no
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_barracoon_qtarget = { is_alive = yes } } }
+			random_playable_ruler = {
+				limit = {
+					is_within_diplo_range = ROOT
+					NOT = { character = ROOT }
+					NOT = { society_member_of = ateoe_iron_barracoon }
+					is_adult = yes
+					prisoner = no
+				}
+				save_event_target_as = ateoe_barracoon_qtarget
+			}
+		}
+	}
+	option = {
+		name = ateoe_soc_barracoon_404_a
+		event_target:ateoe_barracoon_qtarget = {
+			set_quest_target = { id = quest_ateoe_barracoon_hush holder = ROOT society = ateoe_iron_barracoon }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_404_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_barracoon.405
+	title = ateoe_soc_barracoon_405_t
+	desc = ateoe_soc_barracoon_405_d
+	border = GFX_event_letter_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+		has_any_quest = no
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_barracoon_qtarget = { is_alive = yes } } }
+			random_playable_ruler = {
+				limit = {
+					is_within_diplo_range = ROOT
+					NOT = { character = ROOT }
+					NOT = { society_member_of = ateoe_iron_barracoon }
+					is_adult = yes
+					prisoner = no
+				}
+				save_event_target_as = ateoe_barracoon_qtarget
+			}
+		}
+	}
+	option = {
+		name = ateoe_soc_barracoon_405_a
+		event_target:ateoe_barracoon_qtarget = {
+			set_quest_target = { id = quest_ateoe_barracoon_recruit holder = ROOT society = ateoe_iron_barracoon }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_405_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_barracoon.406
+	title = ateoe_soc_barracoon_406_t
+	desc = ateoe_soc_barracoon_406_d
+	border = GFX_event_letter_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_barracoon_406_a
+		set_quest = quest_ateoe_barracoon_specialist
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_406_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.398
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_1 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_1
+				society_quest_event = { id = ateoe_soc_barracoon.401 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_2 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_2
+				society_quest_event = { id = ateoe_soc_barracoon.402 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_3 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_3
+				society_quest_event = { id = ateoe_soc_barracoon.403 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_4 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_4
+				society_quest_event = { id = ateoe_soc_barracoon.404 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_5 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_5
+				society_quest_event = { id = ateoe_soc_barracoon.405 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_6 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_6
+				society_quest_event = { id = ateoe_soc_barracoon.406 days = 5 random = 10 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.399
+	hide_window = yes
+	is_triggered_only = yes
+	capable_only = yes
+	ai = no
+	prisoner = no
+	trigger = {
+		ai = no
+		society_member_of = ateoe_iron_barracoon
+		has_any_quest = no
+		NOT = { has_character_modifier = quest_cooldown_timer }
+		is_inaccessible_trigger = no
+		prisoner = no
+	}
+	immediate = {
+		if = {
+			limit = { society = { any_society_member = { is_society_grandmaster = yes NOT = { character = ROOT } } } }
+			society = { random_society_member = { limit = { is_society_grandmaster = yes NOT = { character = ROOT } } save_event_target_as = ateoe_soc_sender } }
+		}
+		else_if = {
+			limit = { society = { any_society_member = { NOT = { character = ROOT } } } }
+			society = { random_society_member = { limit = { NOT = { character = ROOT } } save_event_target_as = ateoe_soc_sender } }
+		}
+		else = {
+			save_event_target_as = ateoe_soc_sender
+		}
+		random_list = {
+			20 = {
+				trigger = { society_rank >= 1 }
+				set_character_flag = ateoe_qpick_1 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_barracoon.398 } }
+			}
+			15 = {
+				trigger = {
+					society_rank >= 2
+					any_playable_ruler = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_iron_barracoon }
+						is_adult = yes
+						prisoner = no
+					}
+				}
+				random_playable_ruler = {
+					limit = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_iron_barracoon }
+						is_adult = yes
+						prisoner = no
+					}
+					save_event_target_as = ateoe_barracoon_qtarget
+				}
+				set_character_flag = ateoe_qpick_2 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_barracoon.398 } }
+			}
+			20 = {
+				trigger = { society_rank >= 1 }
+				set_character_flag = ateoe_qpick_3 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_barracoon.398 } }
+			}
+			15 = {
+				trigger = {
+					society_rank >= 2
+					any_playable_ruler = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_iron_barracoon }
+						is_adult = yes
+						prisoner = no
+					}
+				}
+				random_playable_ruler = {
+					limit = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_iron_barracoon }
+						is_adult = yes
+						prisoner = no
+					}
+					save_event_target_as = ateoe_barracoon_qtarget
+				}
+				set_character_flag = ateoe_qpick_4 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_barracoon.398 } }
+			}
+			15 = {
+				trigger = {
+					society_rank >= 1
+					any_playable_ruler = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_iron_barracoon }
+						is_adult = yes
+						prisoner = no
+					}
+				}
+				random_playable_ruler = {
+					limit = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_iron_barracoon }
+						is_adult = yes
+						prisoner = no
+					}
+					save_event_target_as = ateoe_barracoon_qtarget
+				}
+				set_character_flag = ateoe_qpick_5 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_barracoon.398 } }
+			}
+			20 = {
+				trigger = { society_rank >= 2 }
+				set_character_flag = ateoe_qpick_6 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_barracoon.398 } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.411
+	title = ateoe_soc_barracoon_411_t
+	desc = ateoe_soc_barracoon_411_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+	}
+	immediate = {
+		change_society_currency = 120
+		wealth = 40
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_411_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.412
+	title = ateoe_soc_barracoon_412_t
+	desc = ateoe_soc_barracoon_412_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+	}
+	immediate = {
+		change_society_currency = 180
+		add_character_modifier = { name = ateoe_barracoon_tally_cunning years = 5 }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_412_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.413
+	title = ateoe_soc_barracoon_413_t
+	desc = ateoe_soc_barracoon_413_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+	}
+	immediate = {
+		change_society_currency = 150
+		economy_techpoints = 15
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_413_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.414
+	title = ateoe_soc_barracoon_414_t
+	desc = ateoe_soc_barracoon_414_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+	}
+	immediate = {
+		change_society_currency = 160
+		remove_character_modifier = under_suspicion
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_414_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.415
+	title = ateoe_soc_barracoon_415_t
+	desc = ateoe_soc_barracoon_415_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+	}
+	immediate = {
+		change_society_currency = 140
+		prestige = 40
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_415_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.416
+	title = ateoe_soc_barracoon_416_t
+	desc = ateoe_soc_barracoon_416_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+	}
+	immediate = {
+		change_society_currency = 200
+		wealth = 50
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_416_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.490
+	hide_window = yes
+	is_triggered_only = yes
+	ai = no
+	trigger = {
+		ai = no
+		society_member_of = ateoe_iron_barracoon
+		has_any_quest = yes
+	}
+	immediate = {
+		if = {
+			limit = {
+				has_quest = quest_ateoe_barracoon_raid
+				NOT = { quest_target = { is_alive = yes } }
+			}
+			clr_quest = { id = quest_ateoe_barracoon_raid failure = yes }
+		}
+		if = {
+			limit = {
+				has_quest = quest_ateoe_barracoon_hush
+				NOT = { quest_target = { is_alive = yes } }
+			}
+			clr_quest = { id = quest_ateoe_barracoon_hush failure = yes }
+		}
+		if = {
+			limit = {
+				has_quest = quest_ateoe_barracoon_recruit
+				NOT = { quest_target = { is_alive = yes } }
+			}
+			clr_quest = { id = quest_ateoe_barracoon_recruit failure = yes }
+		}
+	}
+}
+
+# Bi-yearly narrative events (.500-.509)
+character_event = {
+	id = ateoe_soc_barracoon.500
+	title = ateoe_soc_barracoon_500_t
+	desc = ateoe_soc_barracoon_500_d
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_barracoon_event_cd }
+		any_demesne_province = {
+			OR = {
+				has_province_modifier = ateoe_barracoon_forced_labor
+				has_province_modifier = ateoe_barracoon_secret_depot
+			}
+		}
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_barracoon_event_cd years = 3 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				OR = {
+					has_province_modifier = ateoe_barracoon_forced_labor
+					has_province_modifier = ateoe_barracoon_secret_depot
+				}
+			}
+			save_event_target_as = barracoon_mutiny_prov
+		}
+	}
+	option = {
+		name = ateoe_soc_barracoon_500_a
+		piety = -100
+		if = { limit = { NOT = { trait = cruel } } add_trait = cruel }
+		event_target:barracoon_mutiny_prov = {
+			add_province_modifier = { name = ateoe_barracoon_revolt_scar years = 3 }
+		}
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_500_b
+		change_society_currency = -60
+		event_target:barracoon_mutiny_prov = {
+			remove_province_modifier = ateoe_barracoon_secret_depot
+			remove_province_modifier = ateoe_barracoon_forced_labor
+		}
+		ai_chance = { factor = 30 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_500_c
+		wealth = -50
+		prestige = 20
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.501
+	title = ateoe_soc_barracoon_501_t
+	desc = ateoe_soc_barracoon_501_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_barracoon_event_cd }
+		any_playable_ruler = {
+			is_within_diplo_range = ROOT
+			NOT = { character = ROOT }
+			NOT = { society_member_of = ateoe_iron_barracoon }
+		}
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_barracoon_event_cd years = 3 hidden = yes }
+		random_playable_ruler = {
+			limit = {
+				is_within_diplo_range = ROOT
+				NOT = { character = ROOT }
+				NOT = { society_member_of = ateoe_iron_barracoon }
+			}
+			save_event_target_as = barracoon_lord
+		}
+	}
+	option = {
+		name = ateoe_soc_barracoon_501_a
+		wealth = 90
+		add_favor = event_target:barracoon_lord
+		event_target:barracoon_lord = { opinion = { who = ROOT modifier = opinion_improved_relations years = 5 } }
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_501_b
+		wealth = 140
+		piety = -60
+		random = { chance = 30 character_event = { id = ateoe_soc_barracoon.200 days = 20 random = 20 } }
+		ai_chance = { factor = 30 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_501_c
+		change_society_currency = 60
+		add_character_modifier = { name = ateoe_barracoon_tally_cunning years = 4 }
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.502
+	title = ateoe_soc_barracoon_502_t
+	desc = ateoe_soc_barracoon_502_d
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_barracoon_event_cd }
+	}
+	immediate = { add_character_modifier = { name = ateoe_barracoon_event_cd years = 3 hidden = yes } }
+	option = {
+		name = ateoe_soc_barracoon_502_a
+		wealth = 75
+		piety = -35
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_502_b
+		change_society_currency = 65
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.503
+	title = ateoe_soc_barracoon_503_t
+	desc = ateoe_soc_barracoon_503_d
+	picture = GFX_evt_ateoe_c2_faith_monk
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_barracoon_event_cd }
+	}
+	immediate = { add_character_modifier = { name = ateoe_barracoon_event_cd years = 3 hidden = yes } }
+	option = {
+		name = ateoe_soc_barracoon_503_a
+		wealth = -45
+		change_society_currency = 40
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_503_b
+		piety = -50
+		random = { chance = 30 character_event = { id = ateoe_soc_barracoon.200 days = 15 random = 20 } }
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.504
+	title = ateoe_soc_barracoon_504_t
+	desc = ateoe_soc_barracoon_504_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_barracoon_event_cd }
+		any_demesne_province = { has_province_modifier = ateoe_barracoon_secret_depot }
+	}
+	immediate = { add_character_modifier = { name = ateoe_barracoon_event_cd years = 3 hidden = yes } }
+	option = {
+		name = ateoe_soc_barracoon_504_a
+		wealth = 95
+		piety = -40
+		ai_chance = { factor = 70 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_504_b
+		change_society_currency = 80
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.505
+	title = ateoe_soc_barracoon_505_t
+	desc = ateoe_soc_barracoon_505_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_barracoon_event_cd }
+		any_courtier = { has_character_modifier = ateoe_barracoon_bonded_servant }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_barracoon_event_cd years = 3 hidden = yes }
+		random_courtier = {
+			limit = { has_character_modifier = ateoe_barracoon_bonded_servant }
+			save_event_target_as = barracoon_runaway
+		}
+	}
+	option = {
+		name = ateoe_soc_barracoon_505_a
+		event_target:barracoon_runaway = {
+			remove_character_modifier = ateoe_barracoon_bonded_servant
+			opinion = { who = ROOT modifier = opinion_improved_relations years = 10 }
+		}
+		piety = 30
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_505_b
+		wealth = -25
+		change_society_currency = 40
+		ai_chance = { factor = 60 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.506
+	title = ateoe_soc_barracoon_506_t
+	desc = ateoe_soc_barracoon_506_d
+	picture = GFX_evt_ateoe_c2_mercs_corsairs
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_barracoon_event_cd }
+	}
+	immediate = { add_character_modifier = { name = ateoe_barracoon_event_cd years = 3 hidden = yes } }
+	option = {
+		name = ateoe_soc_barracoon_506_a
+		change_society_currency = 55
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_506_b
+		wealth = 50
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.507
+	title = ateoe_soc_barracoon_507_t
+	desc = ateoe_soc_barracoon_507_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_barracoon_event_cd }
+	}
+	immediate = { add_character_modifier = { name = ateoe_barracoon_event_cd years = 3 hidden = yes } }
+	option = {
+		name = ateoe_soc_barracoon_507_a
+		trigger = { wealth = 50 }
+		wealth = -50
+		change_society_currency = 90
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_507_b
+		prestige = 20
+		ai_chance = { factor = 50 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.508
+	title = ateoe_soc_barracoon_508_t
+	desc = ateoe_soc_barracoon_508_d
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_barracoon_event_cd }
+	}
+	immediate = { add_character_modifier = { name = ateoe_barracoon_event_cd years = 3 hidden = yes } }
+	option = {
+		name = ateoe_soc_barracoon_508_a
+		wealth = 60
+		random = { chance = 20 character_event = { id = ateoe_soc_barracoon.200 days = 20 random = 20 } }
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_508_b
+		change_society_currency = 35
+		ai_chance = { factor = 50 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_barracoon.509
+	title = ateoe_soc_barracoon_509_t
+	desc = ateoe_soc_barracoon_509_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_iron_barracoon
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_barracoon_event_cd }
+	}
+	immediate = { add_character_modifier = { name = ateoe_barracoon_event_cd years = 3 hidden = yes } }
+	option = {
+		name = ateoe_soc_barracoon_509_a
+		add_character_modifier = { name = ateoe_barracoon_tally_cunning years = 5 }
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = ateoe_soc_barracoon_509_b
+		if = {
+			limit = {
+				NOT = { has_artifact = ateoe_art_barracoon_shackle }
+				society_rank >= 3
+				wealth = 180
+			}
+			wealth = -180
+			custom_tooltip = { text = ateoe_soc_barracoon_509_b_tt }
+			hidden_effect = {
+				random_list = {
+					50 = {
+						modifier = { factor = 1.3 intrigue = 15 }
+						add_artifact = ateoe_art_barracoon_shackle
+					}
+					50 = {
+						character_event = { id = ateoe_soc_barracoon.200 days = 12 random = 20 }
+					}
+				}
+			}
+		}
+		else = {
+			change_society_currency = 60
+		}
+		ai_chance = { factor = 50 }
+	}
+}
+
+
+character_event = {
+	id = ateoe_soc_barracoon.900
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+	ai = yes
+	trigger = {
+		NOT = { has_global_flag = ateoe_soc_barracoon_seeded }
+		ai = yes
+	}
+	immediate = {
+		set_global_flag = ateoe_soc_barracoon_seeded
+		random_playable_ruler = {
+			limit = {
+				ai = yes
+				age = 16
+				is_in_society = no
+				controls_religion = no
+				prisoner = no
+				can_join_society = ateoe_iron_barracoon
+			}
+			join_society = ateoe_iron_barracoon
+			change_society_currency = 150
+			if = {
+				limit = { NOT = { any_society_member = { is_society_grandmaster = yes } } }
+				set_society_grandmaster = yes
+			}
+		}
+		while = {
+			count = 3
+			limit = { always = yes }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					controls_religion = no
+					prisoner = no
+					can_join_society = ateoe_iron_barracoon
+				}
+				join_society = ateoe_iron_barracoon
+				change_society_currency = 100
+				society_rank_up = 2
+			}
+		}
+		while = {
+			count = 6
+			limit = { always = yes }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					controls_religion = no
+					prisoner = no
+					can_join_society = ateoe_iron_barracoon
+				}
+				join_society = ateoe_iron_barracoon
+				change_society_currency = 100
+				society_rank_up = 1
+			}
+		}
+		while = {
+			count = 20
+			limit = { always = yes }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					controls_religion = no
+					prisoner = no
+					can_join_society = ateoe_iron_barracoon
+				}
+				join_society = ateoe_iron_barracoon
+				change_society_currency = 100
+			}
+		}
+	}
+}

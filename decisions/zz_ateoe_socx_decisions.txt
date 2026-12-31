@@ -1,0 +1,147 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_socx_decisions.txt)
+
+society_decisions = {
+	# Schools of Learning / Hermetics: Academy Symposium (ID preserved for compatibility)
+	ateoe_socx_illuminati_lodge = {
+		only_playable = yes
+		ai_check_interval = 120
+
+		potential = {
+			is_landed = yes
+			age = 16
+			society_member_of = hermetics
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			NOT = { has_character_modifier = ateoe_socx_illum_cd }
+		}
+		effect = {
+			add_character_modifier = { name = ateoe_socx_illum_cd years = 6 hidden = yes }
+			custom_tooltip = { text = ateoe_socx_illuminati_lodge_tt }
+			hidden_tooltip = { character_event = { id = ateoe_socx.10 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+	}
+
+	# Bankers Guild: Bills of Exchange (rebalanced so it never eclipses Rank 3 banking_invest_research)
+	ateoe_socx_banker_bill = {
+		only_playable = yes
+		ai_check_interval = 120
+
+		potential = {
+			is_landed = yes
+			age = 16
+			society_member_of = banking_society
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 75
+			wealth = 25
+			NOT = { has_character_modifier = ateoe_socx_banker_cd }
+		}
+		effect = {
+			change_society_currency = -75
+			wealth = -25
+			add_character_modifier = { name = ateoe_socx_banker_cd years = 6 hidden = yes }
+			custom_tooltip = { text = ateoe_socx_banker_bill_tt }
+			hidden_tooltip = { character_event = { id = ateoe_socx.20 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.15
+			modifier = { factor = 0 NOT = { wealth = 80 } }
+		}
+	}
+
+	ateoe_socx_weizza_aggiya = {
+		only_playable = yes
+		ai_check_interval = 120
+
+		potential = {
+			is_landed = yes
+			age = 16
+			society_member_of = weizza_society
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			wealth = 35
+			NOT = { has_character_modifier = ateoe_socx_weizza_cd }
+		}
+		effect = {
+			wealth = -35
+			add_character_modifier = { name = ateoe_socx_weizza_cd years = 8 hidden = yes }
+			custom_tooltip = { text = ateoe_socx_weizza_aggiya_tt }
+			hidden_tooltip = { character_event = { id = ateoe_socx.30 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.15
+			modifier = { factor = 0 NOT = { wealth = 100 } }
+		}
+	}
+
+	ateoe_socx_bazaar_forge_cartaz = {
+		only_playable = yes
+		ai_check_interval = 120
+
+		potential = {
+			has_dlc = "Jade Dragon"
+			is_landed = yes
+			age = 16
+			higher_real_tier_than = BARON
+			society_member_of = ateoe_night_bazaar
+			NOT = { has_character_modifier = ateoe_casa_cartaz_truce }
+			any_demesne_province = { is_coastal = yes }
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 100
+			NOT = { has_character_modifier = ateoe_socx_forge_cartaz_cd }
+		}
+		effect = {
+			change_society_currency = -100
+			add_character_modifier = { name = ateoe_socx_forge_cartaz_cd years = 10 hidden = yes }
+			custom_tooltip = { text = ateoe_socx_bazaar_forge_cartaz_tt }
+			hidden_tooltip = { character_event = { id = ateoe_socx.40 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.12 }
+	}
+
+	ateoe_socx_tide_casa_parley = {
+		only_playable = yes
+		ai_check_interval = 120
+
+		potential = {
+			has_dlc = "Jade Dragon"
+			is_landed = yes
+			age = 16
+			higher_real_tier_than = BARON
+			society_member_of = ateoe_tide_compact
+			any_demesne_province = { is_coastal = yes }
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			offmap_china = { NOT = { has_policy = china_isolationist } }
+			NOT = { has_character_modifier = ateoe_socx_tide_casa_cd }
+		}
+		effect = {
+			add_character_modifier = { name = ateoe_socx_tide_casa_cd years = 8 hidden = yes }
+			custom_tooltip = { text = ateoe_socx_tide_casa_parley_tt }
+			hidden_tooltip = { character_event = { id = ateoe_socx.45 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.12 }
+	}
+}

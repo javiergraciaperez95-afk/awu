@@ -1,0 +1,1396 @@
+# ATEO Expanded - CK3 Diplomacy Wave 2 events (zz_ateoe_ck3_diplo_*)
+namespace = ateoe_ck3_diplo
+
+################################################################################
+# 1. SECRETS & HOOKS (10-20)
+################################################################################
+
+# Hidden resolver for Find Secrets
+character_event = {
+	id = ateoe_ck3_diplo.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { event_target:ateoe_secret_target = { is_alive = yes } }
+			}
+			break = yes
+		}
+		random_list = {
+			65 = {
+				modifier = {
+					factor = 1.5
+					attribute_diff = { attribute = intrigue character = event_target:ateoe_secret_target value = 3 }
+				}
+				modifier = { factor = 1.4 intrigue = 14 }
+				modifier = {
+					factor = 0.6
+					event_target:ateoe_secret_target = {
+						attribute_diff = { attribute = intrigue character = ROOT value = 3 }
+					}
+				}
+				random_list = {
+					25 = { character_event = { id = ateoe_ck3_diplo.11 } }
+					25 = { character_event = { id = ateoe_ck3_diplo.12 } }
+					25 = { character_event = { id = ateoe_ck3_diplo.13 } }
+					25 = { character_event = { id = ateoe_ck3_diplo.14 } }
+				}
+			}
+			35 = {
+				character_event = { id = ateoe_ck3_diplo.15 }
+			}
+		}
+	}
+}
+
+# Secret 1: Illicit Affair
+character_event = {
+	id = ateoe_ck3_diplo.11
+	title = ateoe_ck3_diplo_11_t
+	desc = ateoe_ck3_diplo_11_d
+	picture = GFX_evt_ateoe_c2_lantern_night
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_diplo_11_a
+		add_favor = event_target:ateoe_secret_target
+		event_target:ateoe_secret_target = {
+			opinion = {
+				who = ROOT
+				modifier = opinion_ateoe_ck3_strong_hook
+				years = 10
+			}
+		}
+		change_variable = { which = ateoe_ck3_dread value = 5 }
+		ateoe_ck3_sync_standing_effect = yes
+		ai_chance = { factor = 65 }
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_11_b
+		event_target:ateoe_secret_target = {
+			prestige = -100
+			piety = -50
+			if = {
+				limit = {
+					is_ruler = yes
+					is_landed = yes
+					age = 16
+				}
+				change_variable = { which = ateoe_ck3_legit value = -15 }
+				ateoe_ck3_sync_standing_effect = yes
+			}
+			opinion = {
+				who = ROOT
+				modifier = opinion_ateoe_ck3_exposed_secret
+				years = 10
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					trait = just
+					trait = honest
+					trait = zealous
+					piety = 200
+				}
+			}
+			change_variable = { which = ateoe_ck3_legit value = 5 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		else = {
+			prestige = 25
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+# Secret 2: Embezzlement
+character_event = {
+	id = ateoe_ck3_diplo.12
+	title = ateoe_ck3_diplo_12_t
+	desc = ateoe_ck3_diplo_12_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_diplo_11_a
+		add_favor = event_target:ateoe_secret_target
+		event_target:ateoe_secret_target = {
+			opinion = {
+				who = ROOT
+				modifier = opinion_ateoe_ck3_strong_hook
+				years = 10
+			}
+		}
+		change_variable = { which = ateoe_ck3_dread value = 5 }
+		ateoe_ck3_sync_standing_effect = yes
+		ai_chance = { factor = 65 }
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_11_b
+		event_target:ateoe_secret_target = {
+			prestige = -100
+			piety = -50
+			if = {
+				limit = {
+					is_ruler = yes
+					is_landed = yes
+					age = 16
+				}
+				change_variable = { which = ateoe_ck3_legit value = -15 }
+				ateoe_ck3_sync_standing_effect = yes
+			}
+			opinion = {
+				who = ROOT
+				modifier = opinion_ateoe_ck3_exposed_secret
+				years = 10
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					trait = just
+					trait = honest
+					trait = zealous
+					piety = 200
+				}
+			}
+			change_variable = { which = ateoe_ck3_legit value = 5 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		else = {
+			prestige = 25
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+# Secret 3: Forbidden Relic Hoard
+character_event = {
+	id = ateoe_ck3_diplo.13
+	title = ateoe_ck3_diplo_13_t
+	desc = ateoe_ck3_diplo_13_d
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_diplo_11_a
+		add_favor = event_target:ateoe_secret_target
+		event_target:ateoe_secret_target = {
+			opinion = {
+				who = ROOT
+				modifier = opinion_ateoe_ck3_strong_hook
+				years = 10
+			}
+		}
+		change_variable = { which = ateoe_ck3_dread value = 5 }
+		ateoe_ck3_sync_standing_effect = yes
+		ai_chance = { factor = 65 }
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_11_b
+		event_target:ateoe_secret_target = {
+			prestige = -100
+			piety = -50
+			if = {
+				limit = {
+					is_ruler = yes
+					is_landed = yes
+					age = 16
+				}
+				change_variable = { which = ateoe_ck3_legit value = -15 }
+				ateoe_ck3_sync_standing_effect = yes
+			}
+			opinion = {
+				who = ROOT
+				modifier = opinion_ateoe_ck3_exposed_secret
+				years = 10
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					trait = just
+					trait = honest
+					trait = zealous
+					piety = 200
+				}
+			}
+			change_variable = { which = ateoe_ck3_legit value = 5 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		else = {
+			prestige = 25
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+# Secret 4: Treasonous Whisper
+character_event = {
+	id = ateoe_ck3_diplo.14
+	title = ateoe_ck3_diplo_14_t
+	desc = ateoe_ck3_diplo_14_d
+	picture = GFX_evt_ateoe_c2_socwar_intrigue
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_diplo_11_a
+		add_favor = event_target:ateoe_secret_target
+		event_target:ateoe_secret_target = {
+			opinion = {
+				who = ROOT
+				modifier = opinion_ateoe_ck3_strong_hook
+				years = 10
+			}
+		}
+		change_variable = { which = ateoe_ck3_dread value = 5 }
+		ateoe_ck3_sync_standing_effect = yes
+		ai_chance = { factor = 65 }
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_11_b
+		event_target:ateoe_secret_target = {
+			prestige = -100
+			piety = -50
+			if = {
+				limit = {
+					is_ruler = yes
+					is_landed = yes
+					age = 16
+				}
+				change_variable = { which = ateoe_ck3_legit value = -15 }
+				ateoe_ck3_sync_standing_effect = yes
+			}
+			opinion = {
+				who = ROOT
+				modifier = opinion_ateoe_ck3_exposed_secret
+				years = 10
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					trait = just
+					trait = honest
+					trait = zealous
+					piety = 200
+				}
+			}
+			change_variable = { which = ateoe_ck3_legit value = 5 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		else = {
+			prestige = 25
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+# Failure: Spies Uncovered
+character_event = {
+	id = ateoe_ck3_diplo.15
+	title = ateoe_ck3_diplo_15_t
+	desc = ateoe_ck3_diplo_15_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_diplo_15_a
+		event_target:ateoe_secret_target = {
+			opinion = {
+				who = ROOT
+				modifier = opinion_ateoe_ck3_spied_on
+				years = 5
+			}
+		}
+		change_variable = { which = ateoe_ck3_stress value = 10 }
+		ateoe_ck3_sync_standing_effect = yes
+		ai_chance = { factor = 100 }
+	}
+}
+
+# Golden Obligations (Cash Hook)
+character_event = {
+	id = ateoe_ck3_diplo.20
+	title = ateoe_ck3_diplo_20_t
+	desc = ateoe_ck3_diplo_20_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_diplo_20_a
+		trigger = {
+			event_target:ateoe_hook_target = {
+				has_opinion_modifier = {
+					who = ROOT
+					modifier = opinion_ateoe_ck3_strong_hook
+				}
+			}
+		}
+		if = {
+			limit = { event_target:ateoe_hook_target = { wealth = 120 } }
+			event_target:ateoe_hook_target = { wealth = -120 }
+			wealth = 120
+		}
+		else = {
+			event_target:ateoe_hook_target = { wealth = -60 }
+			wealth = 60
+		}
+		change_variable = { which = ateoe_ck3_dread value = 3 }
+		ateoe_ck3_sync_standing_effect = yes
+		ai_chance = { factor = 80 }
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_20_b
+		trigger = {
+			event_target:ateoe_hook_target = {
+				owes_favor_to = ROOT
+			}
+		}
+		remove_favor = event_target:ateoe_hook_target
+		event_target:ateoe_hook_target = { wealth = -60 }
+		wealth = 60
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_20_c
+		event_target:ateoe_hook_target = {
+			remove_character_modifier = ateoe_ck3_hook_cashed_cd
+		}
+		ai_chance = { factor = 0 }
+	}
+}
+
+################################################################################
+# 2. INDIVIDUAL VASSAL CONTRACTS (30)
+################################################################################
+
+character_event = {
+	id = ateoe_ck3_diplo.30
+	title = ateoe_ck3_diplo_30_t
+	desc = ateoe_ck3_diplo_30_d
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_diplo_30_a
+		event_target:ateoe_contract_vassal = {
+			remove_character_modifier = ateoe_ck3_contract_tax
+			remove_character_modifier = ateoe_ck3_contract_march
+			remove_character_modifier = ateoe_ck3_contract_council
+			remove_character_modifier = ateoe_ck3_contract_religion
+			remove_character_modifier = ateoe_ck3_contract_title
+			add_character_modifier = { name = ateoe_ck3_contract_tax duration = -1 }
+		}
+		if = {
+			limit = {
+				NOT = { check_variable = { which = ateoe_ck3_dread value = 75 } }
+				NOT = {
+					event_target:ateoe_contract_vassal = {
+						has_opinion_modifier = { who = ROOT modifier = opinion_ateoe_ck3_strong_hook }
+					}
+				}
+			}
+			if = {
+				limit = { event_target:ateoe_contract_vassal = { owes_favor_to = ROOT } }
+				remove_favor = event_target:ateoe_contract_vassal
+			}
+			else = {
+				prestige = -50
+			}
+			event_target:ateoe_contract_vassal = {
+				opinion = {
+					who = ROOT
+					modifier = opinion_ateoe_ck3_contract_resentful
+					years = 10
+				}
+			}
+		}
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2
+				OR = {
+					check_variable = { which = ateoe_ck3_dread value = 75 }
+					event_target:ateoe_contract_vassal = {
+						has_opinion_modifier = { who = ROOT modifier = opinion_ateoe_ck3_strong_hook }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_30_b
+		event_target:ateoe_contract_vassal = {
+			remove_character_modifier = ateoe_ck3_contract_tax
+			remove_character_modifier = ateoe_ck3_contract_march
+			remove_character_modifier = ateoe_ck3_contract_council
+			remove_character_modifier = ateoe_ck3_contract_religion
+			remove_character_modifier = ateoe_ck3_contract_title
+			add_character_modifier = { name = ateoe_ck3_contract_march duration = -1 }
+			opinion = {
+				who = ROOT
+				modifier = opinion_ateoe_ck3_contract_march
+				years = 10
+			}
+		}
+		ai_chance = { factor = 20 }
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_30_c
+		event_target:ateoe_contract_vassal = {
+			remove_character_modifier = ateoe_ck3_contract_tax
+			remove_character_modifier = ateoe_ck3_contract_march
+			remove_character_modifier = ateoe_ck3_contract_council
+			remove_character_modifier = ateoe_ck3_contract_religion
+			remove_character_modifier = ateoe_ck3_contract_title
+			add_character_modifier = { name = ateoe_ck3_contract_council duration = -1 }
+			opinion = {
+				who = ROOT
+				modifier = opinion_ateoe_ck3_contract_pleased
+				years = 10
+			}
+		}
+		ai_chance = { factor = 20 }
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_30_o4
+		event_target:ateoe_contract_vassal = {
+			remove_character_modifier = ateoe_ck3_contract_tax
+			remove_character_modifier = ateoe_ck3_contract_march
+			remove_character_modifier = ateoe_ck3_contract_council
+			remove_character_modifier = ateoe_ck3_contract_religion
+			remove_character_modifier = ateoe_ck3_contract_title
+			add_character_modifier = { name = ateoe_ck3_contract_religion duration = -1 }
+			opinion = {
+				who = ROOT
+				modifier = opinion_ateoe_ck3_contract_pleased
+				years = 10
+			}
+		}
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 3
+				NOT = { event_target:ateoe_contract_vassal = { religion = ROOT } }
+			}
+		}
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_30_e
+		event_target:ateoe_contract_vassal = {
+			remove_character_modifier = ateoe_ck3_contract_tax
+			remove_character_modifier = ateoe_ck3_contract_march
+			remove_character_modifier = ateoe_ck3_contract_council
+			remove_character_modifier = ateoe_ck3_contract_religion
+			remove_character_modifier = ateoe_ck3_contract_title
+			add_character_modifier = { name = ateoe_ck3_contract_title duration = -1 }
+			opinion = {
+				who = ROOT
+				modifier = opinion_ateoe_ck3_contract_revocation
+				years = 10
+			}
+		}
+		ai_chance = { factor = 15 }
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_30_f
+		if = {
+			limit = {
+				event_target:ateoe_contract_vassal = {
+					NOR = {
+						has_character_modifier = ateoe_ck3_contract_tax
+						has_character_modifier = ateoe_ck3_contract_march
+						has_character_modifier = ateoe_ck3_contract_council
+						has_character_modifier = ateoe_ck3_contract_religion
+						has_character_modifier = ateoe_ck3_contract_title
+					}
+				}
+			}
+			event_target:ateoe_contract_vassal = {
+				remove_character_modifier = ateoe_ck3_contract_cd
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					NOT = { check_variable = { which = ateoe_ck3_dread value = 75 } }
+					event_target:ateoe_contract_vassal = {
+						OR = {
+							has_character_modifier = ateoe_ck3_contract_march
+							has_character_modifier = ateoe_ck3_contract_council
+							has_character_modifier = ateoe_ck3_contract_religion
+							has_character_modifier = ateoe_ck3_contract_title
+						}
+					}
+				}
+				prestige = -25
+			}
+			event_target:ateoe_contract_vassal = {
+				remove_character_modifier = ateoe_ck3_contract_tax
+				remove_character_modifier = ateoe_ck3_contract_march
+				remove_character_modifier = ateoe_ck3_contract_council
+				remove_character_modifier = ateoe_ck3_contract_religion
+				remove_character_modifier = ateoe_ck3_contract_title
+			}
+		}
+		ai_chance = { factor = 0 }
+	}
+}
+
+################################################################################
+# 3. DIPLOMATIC HOSTAGES (40-49)
+################################################################################
+
+# Target parent receives hostage demand
+character_event = {
+	id = ateoe_ck3_diplo.40
+	title = ateoe_ck3_diplo_40_t
+	desc = ateoe_ck3_diplo_40_d
+	picture = GFX_evt_ateoe_c2_powers_court
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:ateoe_hostage_demander = {
+			is_alive = yes
+			is_ruler = yes
+			NOT = {
+				any_courtier = {
+					count = 5
+					has_minor_title = title_ateoe_ck3_hostage
+				}
+			}
+		}
+		any_child = {
+			is_alive = yes
+			age = 6
+			NOT = { age = 16 }
+			is_ruler = no
+			prisoner = no
+			NOT = { has_minor_title = title_ateoe_ck3_hostage }
+		}
+	}
+
+	immediate = {
+		random_child = {
+			limit = {
+				is_alive = yes
+				age = 6
+				NOT = { age = 16 }
+				is_ruler = no
+				prisoner = no
+				NOT = { has_minor_title = title_ateoe_ck3_hostage }
+			}
+			save_event_target_as = ateoe_hostage_child
+		}
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_40_a
+		trigger = {
+			event_target:ateoe_hostage_child = {
+				is_alive = yes
+				is_ruler = no
+			}
+		}
+		event_target:ateoe_hostage_child = {
+			move_character = event_target:ateoe_hostage_demander
+			give_minor_title = title_ateoe_ck3_hostage
+			set_character_flag = ateoe_is_hostage
+		}
+		opinion = {
+			who = event_target:ateoe_hostage_demander
+			modifier = opinion_ateoe_ck3_hostage_held
+			years = 10
+		}
+		event_target:ateoe_hostage_demander = {
+			hidden_tooltip = { character_event = { id = ateoe_ck3_diplo.41 } }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 3
+				OR = {
+					owes_favor_to = event_target:ateoe_hostage_demander
+					has_opinion_modifier = { who = event_target:ateoe_hostage_demander modifier = opinion_ateoe_ck3_strong_hook }
+				}
+			}
+			modifier = {
+				factor = 2.5
+				event_target:ateoe_hostage_demander = { check_variable = { which = ateoe_ck3_dread value = 60 } }
+			}
+			modifier = {
+				factor = 2
+				is_vassal_or_below = event_target:ateoe_hostage_demander
+			}
+			modifier = {
+				factor = 0.3
+				trait = proud
+			}
+		}
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_40_b
+		event_target:ateoe_hostage_demander = {
+			hidden_tooltip = { character_event = { id = ateoe_ck3_diplo.42 } }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0
+				OR = {
+					owes_favor_to = event_target:ateoe_hostage_demander
+					has_opinion_modifier = { who = event_target:ateoe_hostage_demander modifier = opinion_ateoe_ck3_strong_hook }
+				}
+			}
+			modifier = {
+				factor = 2
+				is_rival = event_target:ateoe_hostage_demander
+			}
+		}
+	}
+}
+
+# Asker notified of hostage arrival
+character_event = {
+	id = ateoe_ck3_diplo.41
+	title = ateoe_ck3_diplo_41_t
+	desc = ateoe_ck3_diplo_41_d
+	picture = GFX_evt_ateoe_c2_powers_court
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_diplo_41_a
+		prestige = 25
+	}
+}
+
+# Asker notified of hostage refusal
+character_event = {
+	id = ateoe_ck3_diplo.42
+	title = ateoe_ck3_diplo_42_t
+	desc = ateoe_ck3_diplo_42_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_diplo_42_a
+		opinion = {
+			who = FROM
+			modifier = opinion_ateoe_ck3_hostage_refused
+			years = 5
+		}
+		prestige = 25
+	}
+}
+
+# Bi-yearly pulse check on hostage child
+character_event = {
+	id = ateoe_ck3_diplo.45
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_minor_title = title_ateoe_ck3_hostage
+			has_character_flag = ateoe_is_hostage
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					age = 16
+					is_ruler = yes
+					employer = { is_ruler = no }
+				}
+			}
+			employer = { save_event_target_as = ateoe_former_host }
+			remove_title = title_ateoe_ck3_hostage
+			clr_character_flag = ateoe_is_hostage
+			if = {
+				limit = {
+					is_ruler = no
+					father = { is_alive = yes is_ruler = yes }
+				}
+				father = { save_event_target_as = ateoe_home_court }
+				move_character = event_target:ateoe_home_court
+			}
+			else_if = {
+				limit = {
+					is_ruler = no
+					mother = { is_alive = yes is_ruler = yes }
+				}
+				mother = { save_event_target_as = ateoe_home_court }
+				move_character = event_target:ateoe_home_court
+			}
+			event_target:ateoe_former_host = {
+				if = {
+					limit = { is_ruler = yes is_alive = yes NOT = { character = ROOT } }
+					character_event = { id = ateoe_ck3_diplo.47 }
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				employer = {
+					is_ruler = yes
+					is_adult = yes
+					prisoner = no
+				}
+			}
+			save_event_target_as = ateoe_hostage_ward
+			employer = {
+				character_event = { id = ateoe_ck3_diplo.46 }
+			}
+		}
+	}
+}
+
+# Host receives hostage custody event
+character_event = {
+	id = ateoe_ck3_diplo.46
+	title = ateoe_ck3_diplo_46_t
+	desc = ateoe_ck3_diplo_46_d
+	picture = GFX_evt_ateoe_c2_powers_court
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_diplo_46_a
+		change_variable = { which = ateoe_ck3_stress value = -5 }
+		ateoe_ck3_sync_standing_effect = yes
+		event_target:ateoe_hostage_ward = {
+			random = {
+				chance = 50
+				add_friend = ROOT
+			}
+			random = {
+				chance = 35
+				culture = ROOT
+				religion = ROOT
+			}
+		}
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 2
+				trait = kind
+			}
+		}
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_46_b
+		prestige = 25
+		change_variable = { which = ateoe_ck3_dread value = 3 }
+		ateoe_ck3_sync_standing_effect = yes
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_46_c
+		trigger = {
+			event_target:ateoe_hostage_ward = {
+				OR = {
+					father = { is_alive = yes war_with = ROOT }
+					mother = { is_alive = yes war_with = ROOT }
+				}
+			}
+		}
+		change_variable = { which = ateoe_ck3_dread value = 25 }
+		change_variable = { which = ateoe_ck3_legit value = -15 }
+		ateoe_ck3_sync_standing_effect = yes
+		event_target:ateoe_hostage_ward = {
+			remove_title = title_ateoe_ck3_hostage
+			clr_character_flag = ateoe_is_hostage
+			if = {
+				limit = { father = { is_alive = yes } }
+				father = {
+					opinion = {
+						who = ROOT
+						modifier = opinion_ateoe_ck3_hostage_executed
+						years = 20
+					}
+					if = {
+						limit = {
+							is_ruler = yes
+							war_with = ROOT
+							NOT = { dynasty = ROOT }
+						}
+						if = {
+							limit = { NOT = { is_rival = ROOT } }
+							add_rival = ROOT
+						}
+						opinion = { who = ROOT modifier = opinion_ateoe_ck3_feud years = 20 }
+						add_character_modifier = { name = ateoe_ck3_house_feud years = 20 }
+						set_variable = { which = ateoe_ck3_feud_score value = 0 }
+						ROOT = {
+							opinion = { who = PREV modifier = opinion_ateoe_ck3_feud years = 20 }
+							add_character_modifier = { name = ateoe_ck3_house_feud years = 20 }
+							set_variable = { which = ateoe_ck3_feud_score value = 0 }
+						}
+					}
+				}
+			}
+			if = {
+				limit = { mother = { is_alive = yes } }
+				mother = {
+					opinion = {
+						who = ROOT
+						modifier = opinion_ateoe_ck3_hostage_executed
+						years = 20
+					}
+					if = {
+						limit = {
+							is_ruler = yes
+							war_with = ROOT
+							NOT = { dynasty = ROOT }
+						}
+						if = {
+							limit = { NOT = { is_rival = ROOT } }
+							add_rival = ROOT
+						}
+						opinion = { who = ROOT modifier = opinion_ateoe_ck3_feud years = 20 }
+						add_character_modifier = { name = ateoe_ck3_house_feud years = 20 }
+						set_variable = { which = ateoe_ck3_feud_score value = 0 }
+						ROOT = {
+							opinion = { who = PREV modifier = opinion_ateoe_ck3_feud years = 20 }
+							add_character_modifier = { name = ateoe_ck3_house_feud years = 20 }
+							set_variable = { which = ateoe_ck3_feud_score value = 0 }
+						}
+					}
+				}
+			}
+			if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = {
+				death_reason = death_execution
+				killer = ROOT
+			} }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 3
+				trait = cruel
+			}
+			modifier = {
+				factor = 0
+				trait = kind
+			}
+		}
+	}
+}
+
+# Host notified hostage came of age and was released
+character_event = {
+	id = ateoe_ck3_diplo.47
+	title = ateoe_ck3_diplo_47_t
+	desc = ateoe_ck3_diplo_47_d
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_diplo_47_a
+		prestige = 20
+	}
+}
+
+# On defensive war victory (on_war_ended_defeat): ROOT = Defender Winner, FROM = Attacker Loser
+character_event = {
+	id = ateoe_ck3_diplo.48
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = {
+			any_courtier = {
+				OR = {
+					has_minor_title = title_ateoe_ck3_hostage
+					has_character_flag = ateoe_is_hostage
+				}
+				OR = {
+					father = { character = ROOT }
+					mother = { character = ROOT }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		FROM = {
+			any_courtier = {
+				limit = {
+					OR = {
+						has_minor_title = title_ateoe_ck3_hostage
+						has_character_flag = ateoe_is_hostage
+					}
+					OR = {
+						father = { character = ROOT }
+						mother = { character = ROOT }
+					}
+				}
+				remove_title = title_ateoe_ck3_hostage
+				clr_character_flag = ateoe_is_hostage
+				move_character = ROOT
+			}
+		}
+	}
+}
+
+# On war victory: liberate victor's child hostages held by defeated ruler
+character_event = {
+	id = ateoe_ck3_diplo.49
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		any_courtier = {
+			OR = {
+				has_minor_title = title_ateoe_ck3_hostage
+				has_character_flag = ateoe_is_hostage
+			}
+			OR = {
+				father = { character = FROM }
+				mother = { character = FROM }
+			}
+		}
+	}
+
+	immediate = {
+		any_courtier = {
+			limit = {
+				OR = {
+					has_minor_title = title_ateoe_ck3_hostage
+					has_character_flag = ateoe_is_hostage
+				}
+				OR = {
+					father = { character = FROM }
+					mother = { character = FROM }
+				}
+			}
+			remove_title = title_ateoe_ck3_hostage
+			clr_character_flag = ateoe_is_hostage
+			move_character = FROM
+		}
+	}
+}
+
+################################################################################
+# 4. HOUSE FEUDS (50-61)
+################################################################################
+
+# On executed: victim ROOT, executioner FROM
+character_event = {
+	id = ateoe_ck3_diplo.50
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_lowborn = no
+		FROM = {
+			is_ruler = yes
+			is_alive = yes
+			NOT = { dynasty = ROOT }
+		}
+		OR = {
+			higher_tier_than = BARON
+			father = { is_ruler = yes NOT = { dynasty = FROM } }
+			mother = { is_ruler = yes NOT = { dynasty = FROM } }
+			any_spouse = { is_ruler = yes NOT = { dynasty = FROM } }
+		}
+	}
+
+	immediate = {
+		FROM = { save_event_target_as = ateoe_feud_executioner }
+		random_dynasty_member = {
+			limit = {
+				is_alive = yes
+				is_ruler = yes
+				is_adult = yes
+				prisoner = no
+				NOT = { character = ROOT }
+				NOT = { character = FROM }
+				NOT = { has_character_modifier = ateoe_ck3_house_feud }
+				NOT = { has_character_modifier = ateoe_ck3_feud_cd }
+			}
+			character_event = { id = ateoe_ck3_diplo.51 days = 2 }
+		}
+	}
+}
+
+# Surviving ruler kin chooses whether to spark a Blood Feud
+character_event = {
+	id = ateoe_ck3_diplo.51
+	title = ateoe_ck3_diplo_51_t
+	desc = ateoe_ck3_diplo_51_d
+	picture = GFX_evt_ateoe_c2_socwar_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:ateoe_feud_executioner = {
+			is_alive = yes
+			is_ruler = yes
+			NOT = { has_character_modifier = ateoe_ck3_house_feud }
+		}
+		NOT = { has_character_modifier = ateoe_ck3_house_feud }
+		NOT = { has_character_modifier = ateoe_ck3_feud_cd }
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_51_a
+		if = {
+			limit = { NOT = { is_rival = event_target:ateoe_feud_executioner } }
+			add_rival = event_target:ateoe_feud_executioner
+		}
+		opinion = { who = event_target:ateoe_feud_executioner modifier = opinion_ateoe_ck3_feud years = 20 }
+		remove_character_modifier = ateoe_ck3_house_feud
+		add_character_modifier = { name = ateoe_ck3_house_feud years = 20 }
+		set_variable = { which = ateoe_ck3_feud_score value = 0 }
+		change_variable = { which = ateoe_ck3_dread value = 5 }
+		ateoe_ck3_sync_standing_effect = yes
+		event_target:ateoe_feud_executioner = {
+			opinion = { who = ROOT modifier = opinion_ateoe_ck3_feud years = 20 }
+			remove_character_modifier = ateoe_ck3_house_feud
+			add_character_modifier = { name = ateoe_ck3_house_feud years = 20 }
+			set_variable = { which = ateoe_ck3_feud_score value = 0 }
+			hidden_tooltip = { character_event = { id = ateoe_ck3_diplo.53 } }
+		}
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 2
+				trait = wroth
+			}
+			modifier = {
+				factor = 0.2
+				OR = {
+					trait = kind
+					trait = patient
+				}
+			}
+		}
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_51_b
+		change_variable = { which = ateoe_ck3_stress value = 10 }
+		change_variable = { which = ateoe_ck3_legit value = 5 }
+		ateoe_ck3_sync_standing_effect = yes
+		add_character_modifier = { name = ateoe_ck3_feud_cd years = 10 hidden = yes }
+		ai_chance = { factor = 40 }
+	}
+}
+
+# Declare House Feud from decision
+character_event = {
+	id = ateoe_ck3_diplo.52
+	title = ateoe_ck3_diplo_52_t
+	desc = ateoe_ck3_diplo_52_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_diplo_52_a
+		if = {
+			limit = { NOT = { is_rival = event_target:ateoe_feud_target } }
+			add_rival = event_target:ateoe_feud_target
+		}
+		opinion = { who = event_target:ateoe_feud_target modifier = opinion_ateoe_ck3_feud years = 20 }
+		add_character_modifier = { name = ateoe_ck3_house_feud years = 20 }
+		set_variable = { which = ateoe_ck3_feud_score value = 0 }
+		change_variable = { which = ateoe_ck3_dread value = 5 }
+		ateoe_ck3_sync_standing_effect = yes
+		event_target:ateoe_feud_target = {
+			opinion = { who = ROOT modifier = opinion_ateoe_ck3_feud years = 20 }
+			add_character_modifier = { name = ateoe_ck3_house_feud years = 20 }
+			set_variable = { which = ateoe_ck3_feud_score value = 0 }
+			hidden_tooltip = { character_event = { id = ateoe_ck3_diplo.53 } }
+		}
+	}
+}
+
+# Target notified of Blood Feud
+character_event = {
+	id = ateoe_ck3_diplo.53
+	title = ateoe_ck3_diplo_53_t
+	desc = ateoe_ck3_diplo_53_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_diplo_53_a
+		prestige = 20
+	}
+}
+
+# Clash 1: Sabotage Supply Lines
+character_event = {
+	id = ateoe_ck3_diplo.54
+	title = ateoe_ck3_diplo_54_t
+	desc = ateoe_ck3_diplo_54_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_diplo_54_a
+		wealth = -25
+		change_variable = { which = ateoe_ck3_feud_score value = 1 }
+		change_variable = { which = ateoe_ck3_dread value = 3 }
+		ateoe_ck3_sync_standing_effect = yes
+		event_target:ateoe_feud_rival = { prestige = -40 }
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 0 NOT = { wealth = 30 } }
+		}
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_54_b
+		change_variable = { which = ateoe_ck3_stress value = -5 }
+		ateoe_ck3_sync_standing_effect = yes
+		prestige = 15
+		ai_chance = { factor = 40 }
+	}
+}
+
+# Bi-yearly pulse dispatcher for active House Feud
+character_event = {
+	id = ateoe_ck3_diplo.55
+	only_playable = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	min_age = 16
+	prisoner = no
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		has_character_modifier = ateoe_ck3_house_feud
+	}
+
+	immediate = {
+		random_rival = {
+			limit = {
+				is_alive = yes
+				is_ruler = yes
+				prisoner = no
+				has_character_modifier = ateoe_ck3_house_feud
+				has_opinion_modifier = { who = ROOT modifier = opinion_ateoe_ck3_feud }
+			}
+			save_event_target_as = ateoe_feud_rival
+		}
+		if = {
+			limit = { NOT = { event_target:ateoe_feud_rival = { is_alive = yes } } }
+			if = {
+				limit = {
+					NOT = {
+						any_rival = {
+							is_alive = yes
+							is_ruler = yes
+							has_character_modifier = ateoe_ck3_house_feud
+							has_opinion_modifier = { who = ROOT modifier = opinion_ateoe_ck3_feud }
+						}
+					}
+				}
+				remove_character_modifier = ateoe_ck3_house_feud
+			}
+			break = yes
+		}
+		if = {
+			limit = { check_variable = { which = ateoe_ck3_feud_score value = 3 } }
+			character_event = { id = ateoe_ck3_diplo.58 }
+		}
+		else = {
+			random_list = {
+				20 = { character_event = { id = ateoe_ck3_diplo.54 } }
+				20 = { character_event = { id = ateoe_ck3_diplo.56 } }
+				20 = { character_event = { id = ateoe_ck3_diplo.57 } }
+				40 = { }
+			}
+		}
+	}
+}
+
+# Clash 2: Duel at the Crossroads
+character_event = {
+	id = ateoe_ck3_diplo.56
+	title = ateoe_ck3_diplo_56_t
+	desc = ateoe_ck3_diplo_56_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_diplo_56_a
+		random_list = {
+			65 = {
+				modifier = { factor = 1.5 martial = 12 }
+				change_variable = { which = ateoe_ck3_feud_score value = 2 }
+				prestige = 50
+			}
+			35 = {
+				change_variable = { which = ateoe_ck3_stress value = 10 }
+				ateoe_ck3_sync_standing_effect = yes
+				prestige = -25
+			}
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_56_b
+		change_variable = { which = ateoe_ck3_feud_score value = 1 }
+		change_variable = { which = ateoe_ck3_legit value = 2 }
+		ateoe_ck3_sync_standing_effect = yes
+		ai_chance = { factor = 40 }
+	}
+}
+
+# Clash 3: Assassin in the Night
+character_event = {
+	id = ateoe_ck3_diplo.57
+	title = ateoe_ck3_diplo_57_t
+	desc = ateoe_ck3_diplo_57_d
+	picture = GFX_evt_ateoe_c2_lantern_night
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_diplo_57_a
+		random_list = {
+			65 = {
+				modifier = { factor = 1.5 intrigue = 12 }
+				change_variable = { which = ateoe_ck3_feud_score value = 2 }
+				change_variable = { which = ateoe_ck3_dread value = 5 }
+				ateoe_ck3_sync_standing_effect = yes
+			}
+			35 = {
+				change_variable = { which = ateoe_ck3_stress value = 10 }
+				ateoe_ck3_sync_standing_effect = yes
+			}
+		}
+		ai_chance = { factor = 55 }
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_57_b
+		character_event = { id = ateoe_ck3_diplo.58 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# House Feud Resolution (Blood Victory or Blood Truce)
+character_event = {
+	id = ateoe_ck3_diplo.58
+	title = ateoe_ck3_diplo_58_t
+	desc = ateoe_ck3_diplo_58_d
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_diplo_58_a
+		trigger = { check_variable = { which = ateoe_ck3_feud_score value = 3 } }
+		change_variable = { which = ateoe_ck3_legit value = 15 }
+		change_variable = { which = ateoe_ck3_dread value = 10 }
+		change_variable = { which = ateoe_ck3_stress value = -15 }
+		ateoe_ck3_sync_standing_effect = yes
+		remove_character_modifier = ateoe_ck3_house_feud
+		add_character_modifier = { name = ateoe_ck3_feud_cd years = 15 hidden = yes }
+		remove_opinion = { who = event_target:ateoe_feud_rival modifier = opinion_ateoe_ck3_feud }
+		event_target:ateoe_feud_rival = {
+			remove_character_modifier = ateoe_ck3_house_feud
+			add_character_modifier = { name = ateoe_ck3_feud_cd years = 15 hidden = yes }
+			remove_opinion = { who = ROOT modifier = opinion_ateoe_ck3_feud }
+			hidden_tooltip = { character_event = { id = ateoe_ck3_diplo.60 } }
+		}
+		ai_chance = { factor = 80 }
+	}
+
+	option = {
+		name = ateoe_ck3_diplo_58_b
+		change_variable = { which = ateoe_ck3_stress value = -15 }
+		change_variable = { which = ateoe_ck3_legit value = 5 }
+		ateoe_ck3_sync_standing_effect = yes
+		remove_character_modifier = ateoe_ck3_house_feud
+		add_character_modifier = { name = ateoe_ck3_feud_cd years = 15 hidden = yes }
+		remove_opinion = { who = event_target:ateoe_feud_rival modifier = opinion_ateoe_ck3_feud }
+		event_target:ateoe_feud_rival = {
+			remove_character_modifier = ateoe_ck3_house_feud
+			add_character_modifier = { name = ateoe_ck3_feud_cd years = 15 hidden = yes }
+			remove_opinion = { who = ROOT modifier = opinion_ateoe_ck3_feud }
+			hidden_tooltip = { character_event = { id = ateoe_ck3_diplo.61 } }
+		}
+		ai_chance = { factor = 20 }
+	}
+}
+
+# On death cleanup for hostage title and active house feud
+character_event = {
+	id = ateoe_ck3_diplo.59
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_minor_title = title_ateoe_ck3_hostage }
+			remove_title = title_ateoe_ck3_hostage
+			clr_character_flag = ateoe_is_hostage
+		}
+		if = {
+			limit = { has_character_modifier = ateoe_ck3_house_feud }
+			any_rival = {
+				limit = {
+					is_alive = yes
+					has_character_modifier = ateoe_ck3_house_feud
+					has_opinion_modifier = { who = ROOT modifier = opinion_ateoe_ck3_feud }
+				}
+				remove_opinion = { who = ROOT modifier = opinion_ateoe_ck3_feud }
+				remove_character_modifier = ateoe_ck3_house_feud
+				add_character_modifier = { name = ateoe_ck3_feud_cd years = 10 hidden = yes }
+			}
+		}
+	}
+}
+
+# Rival notified of Blood Victory defeat
+character_event = {
+	id = ateoe_ck3_diplo.60
+	title = ateoe_ck3_diplo_60_t
+	desc = ateoe_ck3_diplo_60_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_diplo_60_a
+		prestige = -50
+	}
+}
+
+# Rival notified of Blood Truce
+character_event = {
+	id = ateoe_ck3_diplo.61
+	title = ateoe_ck3_diplo_61_t
+	desc = ateoe_ck3_diplo_61_d
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_diplo_61_a
+		change_variable = { which = ateoe_ck3_stress value = -10 }
+		ateoe_ck3_sync_standing_effect = yes
+	}
+}

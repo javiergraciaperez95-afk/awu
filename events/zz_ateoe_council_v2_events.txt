@@ -1,0 +1,2138 @@
+# ============================================================================
+# A World Unmade-- Conclave Council V2 Events
+# Namespace: ateoe_cncl
+#   005-040: Scripted Voting Engine, Treasury Bailout, Censure, Exam, Strike
+#   100-101: Chain 1 -- Floor Defeat (on_law_vote_failed)
+#   200-212: Chain 2 -- The Silk Regency (Kampaku/Peshwa/Grand Sec./Vizier)
+#   220-223: Chain 3 -- Extraordinary Politburo Plenary (Vanguard Party)
+#   240-250: Chain 4 -- Juicio de Residencia (Nusantara) & Gazette 44-B (Sarkari)
+#   260-270: Chain 5 -- Krug of the Bulava (Voisko) & Kurultai Boycott (Steppe)
+#   280-290: Chain 6 -- Motion of No-Confidence & Kava Filibuster (Frontier/Fono)
+#   300:     Chain 7 -- Memorial of Remonstrance & Daliyi Controversy
+#   315-320: Chain 8 -- Bakuhan Roju Duty Month Rotation & Ometsuke Dossier
+#   400-403: Constitutional Impeachment Faction Ultimatum Chain
+#   500-503: On-Action & Veto-Defiance Crisis Dispatchers
+# ============================================================================
+
+namespace = ateoe_cncl
+
+# ============================================================================
+# PART 1: SCRIPTED COUNCIL VOTING ENGINE & INSTITUTIONAL MECHANICS (005-040)
+# ============================================================================
+
+# ateoe_cncl.005 -- Policy Session Agenda Selector
+character_event = {
+	id = ateoe_cncl.005
+	desc = EVTDESC_ateoe_cncl_005
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = { # Fiscal / Treasury Directive
+		name = EVTOPTA_ateoe_cncl_005
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 OR = { trait = greedy stewardship = 12 } }
+		}
+		set_character_flag = ateoe_bill_fiscal
+		character_event = { id = ateoe_cncl.010 }
+	}
+	option = { # Martial / Levy Mobilization Directive
+		name = EVTOPTB_ateoe_cncl_005
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 2 OR = { trait = ambitious martial = 12 } }
+		}
+		set_character_flag = ateoe_bill_martial
+		character_event = { id = ateoe_cncl.010 }
+	}
+	option = { # Administrative / Constitutional Reform Directive
+		name = EVTOPTC_ateoe_cncl_005
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 2 OR = { trait = just learning = 12 } }
+		}
+		set_character_flag = ateoe_bill_reform
+		character_event = { id = ateoe_cncl.010 }
+	}
+	option = { # Rectification / Internal Security Directive
+		name = EVTOPTD_ateoe_cncl_005
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 2 OR = { trait = paranoid trait = zealous intrigue = 12 } }
+		}
+		set_character_flag = ateoe_bill_purge
+		character_event = { id = ateoe_cncl.010 }
+	}
+}
+
+# ateoe_cncl.010 -- Council Voting Session (Scripted Conclave Tally Engine)
+character_event = {
+	id = ateoe_cncl.010
+	desc = EVTDESC_ateoe_cncl_010
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	immediate = {
+		ateoe_run_council_tally_effect = yes
+	}
+
+	# Option A: Enact with Council Backing (Passed Quorum / Consensus)
+	option = {
+		name = EVTOPTA_ateoe_cncl_010
+		trigger = {
+			ateoe_council_bill_passed_trigger = yes
+		}
+		ai_chance = { factor = 100 }
+		ateoe_execute_bill_payload_effect = yes
+		if = {
+			limit = {
+				has_character_flag = ateoe_bill_fiscal
+				primary_title = { has_law = treasury_voting_power_1 }
+			}
+			wealth = 15 # 20-30% endorsed budget rebate
+		}
+		if = {
+			limit = { primary_title = { has_law = frontier_fono_consensus_1 } }
+			add_character_modifier = { name = ateoe_fono_harmony_mod duration = 1825 }
+			any_courtier_or_vassal = {
+				limit = { is_voter = yes }
+				opinion = { who = ROOT modifier = opinion_ateoe_fono_harmony years = 5 }
+			}
+		}
+		else = {
+			any_courtier_or_vassal = {
+				limit = {
+					is_voter = yes
+					NOT = { has_position = malcontent }
+				}
+				opinion = { who = ROOT modifier = opinion_ateoe_budget_endorsed years = 3 }
+			}
+		}
+		ateoe_clear_bill_flags_effect = yes
+	}
+
+	# Option B: Negotiate with Swing Voter (Grant Conclave Favor or Concessions)
+	option = {
+		name = EVTOPTB_ateoe_cncl_010
+		trigger = {
+			ateoe_council_bill_negotiable_trigger = yes
+		}
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 2 OR = { diplomacy = 12 trait = gregarious } }
+			modifier = { factor = 0.2 trait = proud }
+		}
+		if = {
+			limit = {
+				event_target:ateoe_swing_voter = { is_alive = yes }
+				NOT = { owes_favor_to = event_target:ateoe_swing_voter }
+			}
+			reverse_add_favor = event_target:ateoe_swing_voter
+			event_target:ateoe_swing_voter = {
+				opinion = { who = ROOT modifier = opinion_ateoe_council_concession years = 5 }
+			}
+		}
+		else = {
+			wealth = -50
+			prestige = -75
+		}
+		ateoe_execute_bill_payload_effect = yes
+		if = {
+			limit = { primary_title = { has_law = frontier_fono_consensus_1 } }
+			add_character_modifier = { name = ateoe_fono_harmony_mod duration = 1825 }
+		}
+		ateoe_clear_bill_flags_effect = yes
+	}
+
+	# Option C: Impose by Autocratic Decree (Defy Council Veto -> Tyranny + 45% Crisis!)
+	option = {
+		name = EVTOPTC_ateoe_cncl_010
+		trigger = {
+			NOT = { ateoe_council_bill_passed_trigger = yes }
+			NOT = { trait = incapable }
+			NOT = { has_character_modifier = ateoe_figurehead_monarch }
+		}
+		ai_chance = {
+			factor = 15
+			modifier = { factor = 3 OR = { trait = arbitrary trait = wroth trait = proud } }
+			modifier = { factor = 0.1 OR = { trait = just trait = content trait = craven } }
+		}
+		ateoe_execute_bill_payload_effect = yes
+		ateoe_apply_veto_defiance_effect = yes
+		ateoe_clear_bill_flags_effect = yes
+	}
+
+	# Option D: Respect the Veto & Withdraw Proposal
+	option = {
+		name = EVTOPTD_ateoe_cncl_010
+		trigger = {
+			NOT = { ateoe_council_bill_passed_trigger = yes }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 2 OR = { trait = humble trait = content trait = just } }
+		}
+		if = {
+			limit = { has_character_flag = ateoe_bill_fiscal }
+			wealth = 50
+		}
+		else = {
+			prestige = 75
+		}
+		prestige = -50
+		add_character_modifier = { name = ateoe_bill_vetoed_cd duration = 730 hidden = yes }
+		any_courtier_or_vassal = {
+			limit = { is_voter = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_veto_respected years = 2 }
+		}
+		ateoe_clear_bill_flags_effect = yes
+	}
+}
+
+# ateoe_cncl.020 -- Council Treasury Audit & Bailout
+character_event = {
+	id = ateoe_cncl.020
+	desc = EVTDESC_ateoe_cncl_020
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	# Option A: Accept Bailout in Exchange for Council Treasury Oversight
+	option = {
+		name = EVTOPTA_ateoe_cncl_020
+		trigger = {
+			primary_title = { has_law = treasury_voting_power_0 }
+		}
+		ai_chance = { factor = 55 }
+		scaled_wealth = { value = 0.8 min = 120 max = 450 }
+		primary_title = {
+			if = {
+				limit = { has_law = law_voting_power_0 }
+				add_law = law_voting_power_1
+			}
+			add_law = treasury_voting_power_1
+		}
+		any_courtier_or_vassal = {
+			limit = { is_voter = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_council_concession years = 5 }
+		}
+	}
+
+	# Option B: Accept Emergency Subscription in Exchange for Conclave Favors
+	option = {
+		name = EVTOPTB_ateoe_cncl_020
+		ai_chance = { factor = 45 }
+		scaled_wealth = { value = 0.6 min = 100 max = 350 }
+		any_courtier_or_vassal = {
+			limit = {
+				is_voter = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { ROOT = { owes_favor_to = PREV } }
+			}
+			add_favor = ROOT
+		}
+	}
+
+	# Option C: Decline Council Conditions & Endure Debt Alone
+	option = {
+		name = EVTOPTC_ateoe_cncl_020
+		ai_chance = {
+			factor = 15
+			modifier = { factor = 3 trait = proud }
+		}
+		prestige = 40
+	}
+}
+
+# ateoe_cncl.030 -- Internal Council Censure Motion (office_voting_power_1)
+character_event = {
+	id = ateoe_cncl.030
+	desc = EVTDESC_ateoe_cncl_030
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_courtier_or_vassal = {
+			limit = {
+				is_voter = yes
+				prisoner = no
+				OR = {
+					AND = { has_job_title = job_chancellor NOT = { diplomacy = 6 } }
+					AND = { has_job_title = job_marshal NOT = { martial = 6 } }
+					AND = { has_job_title = job_treasurer NOT = { stewardship = 6 } }
+					AND = { has_job_title = job_spymaster NOT = { intrigue = 6 } }
+					AND = { has_job_title = job_spiritual NOT = { learning = 6 } }
+					AND = {
+						ateoe_holds_any_cncl_voter_seat = yes
+						OR = { trait = arbitrary trait = slothful trait = imbecile }
+					}
+				}
+			}
+			save_event_target_as = ateoe_censured_official
+		}
+	}
+
+	# Option A: Uphold Censure & Dismiss Official Cleanly
+	option = {
+		name = EVTOPTA_ateoe_cncl_030
+		ai_chance = { factor = 75 }
+		event_target:ateoe_censured_official = {
+			set_character_flag = ateoe_censured_removal
+			if = { limit = { has_job_title = job_chancellor } remove_title = job_chancellor }
+			if = { limit = { has_job_title = job_marshal } remove_title = job_marshal }
+			if = { limit = { has_job_title = job_treasurer } remove_title = job_treasurer }
+			if = { limit = { has_job_title = job_spymaster } remove_title = job_spymaster }
+			if = { limit = { has_job_title = job_spiritual } remove_title = job_spiritual }
+			if = { limit = { has_minor_title = title_ateoe_cncl_kampaku } remove_title = title_ateoe_cncl_kampaku }
+			if = { limit = { has_minor_title = title_ateoe_cncl_censor } remove_title = title_ateoe_cncl_censor }
+			if = { limit = { has_minor_title = title_ateoe_cncl_commissar } remove_title = title_ateoe_cncl_commissar }
+			if = { limit = { has_minor_title = title_ateoe_cncl_engineer } remove_title = title_ateoe_cncl_engineer }
+			if = { limit = { has_minor_title = title_ateoe_cncl_collector } remove_title = title_ateoe_cncl_collector }
+			if = { limit = { has_minor_title = title_ateoe_cncl_peshwa } remove_title = title_ateoe_cncl_peshwa }
+			if = { limit = { has_minor_title = title_ateoe_cncl_syahbandar } remove_title = title_ateoe_cncl_syahbandar }
+			if = { limit = { has_minor_title = title_ateoe_cncl_great_biy } remove_title = title_ateoe_cncl_great_biy }
+			if = { limit = { has_minor_title = title_ateoe_starshyna_judge } remove_title = title_ateoe_starshyna_judge }
+			if = { limit = { has_minor_title = title_ateoe_fono_speaker } remove_title = title_ateoe_fono_speaker }
+			if = { limit = { has_minor_title = title_ateoe_mahamantri } remove_title = title_ateoe_mahamantri }
+			if = { limit = { has_minor_title = title_ateoe_kalon_tripa } remove_title = title_ateoe_kalon_tripa }
+			clr_character_flag = ateoe_censured_removal
+			opinion = { who = ROOT modifier = opinion_ateoe_censor_audited years = 5 }
+		}
+		any_courtier_or_vassal = {
+			limit = {
+				is_voter = yes
+				NOT = { character = event_target:ateoe_censured_official }
+			}
+			opinion = { who = ROOT modifier = opinion_ateoe_censor_heeded years = 3 }
+		}
+		prestige = 60
+	}
+
+	# Option B: Shield the Official & Absorb Cabinet Friction
+	option = {
+		name = EVTOPTB_ateoe_cncl_030
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 3 is_friend = event_target:ateoe_censured_official }
+		}
+		event_target:ateoe_censured_official = {
+			opinion = { who = ROOT modifier = opinion_ateoe_dossier_protected years = 5 }
+		}
+		any_courtier_or_vassal = {
+			limit = {
+				is_voter = yes
+				NOT = { character = event_target:ateoe_censured_official }
+			}
+			opinion = { who = ROOT modifier = opinion_ateoe_office_usurped years = 3 }
+		}
+	}
+}
+
+# ateoe_cncl.035 -- Five-Yuan Examination Yuan Yearly Merit Audit (Hidden)
+character_event = {
+	id = ateoe_cncl.035
+	only_playable = yes
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Zeus"
+		ateoe_cncl_gov_five_yuan = yes
+		higher_tier_than = BARON
+		primary_title = { has_law = five_yuan_exam_veto_1 }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_courtier_or_vassal = {
+					is_voter = yes
+					OR = {
+						AND = { has_job_title = job_chancellor NOT = { diplomacy = 8 } }
+						AND = { has_job_title = job_marshal NOT = { martial = 8 } }
+						AND = { has_job_title = job_treasurer NOT = { stewardship = 8 } }
+						AND = { has_job_title = job_spymaster NOT = { intrigue = 8 } }
+						AND = { has_job_title = job_spiritual NOT = { learning = 8 } }
+					}
+				}
+			}
+			remove_character_modifier = ateoe_exam_merit_bonus
+			add_character_modifier = { name = ateoe_exam_incompetence_penalty duration = 400 }
+		}
+		else_if = {
+			limit = {
+				any_courtier_or_vassal = {
+					is_voter = yes
+					OR = {
+						AND = { has_job_title = job_chancellor diplomacy = 12 }
+						AND = { has_job_title = job_marshal martial = 12 }
+						AND = { has_job_title = job_treasurer stewardship = 12 }
+						AND = { has_job_title = job_spymaster intrigue = 12 }
+						AND = { has_job_title = job_spiritual learning = 12 }
+					}
+				}
+			}
+			remove_character_modifier = ateoe_exam_incompetence_penalty
+			add_character_modifier = { name = ateoe_exam_merit_bonus duration = 400 }
+		}
+	}
+}
+
+# ateoe_cncl.040 -- Industrial Syndicate: Foundry Strike Over Shock Quotas
+character_event = {
+	id = ateoe_cncl.040
+	only_playable = yes
+	desc = EVTDESC_ateoe_cncl_040
+	picture = GFX_evt_ateoe_gov_iron_mill
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Zeus"
+		ateoe_cncl_gov_syndicate = yes
+		higher_tier_than = BARON
+		primary_title = {
+			has_law = syndicate_quota_board_1
+			has_law = syndicate_quota_law_3
+		}
+		NOT = { has_character_modifier = ateoe_foundry_strike_mod }
+		NOT = { has_character_modifier = ateoe_cncl_crisis_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_cncl_crisis_cd duration = 1095 hidden = yes }
+	}
+
+	option = { # Roll Back Quotas to Balanced Standards & Conciliate Engineers
+		name = EVTOPTA_ateoe_cncl_040
+		ai_chance = { factor = 55 }
+		primary_title = { add_law = syndicate_quota_law_2 }
+		wealth = -50
+		any_courtier_or_vassal = {
+			limit = { is_voter = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_council_concession years = 5 }
+		}
+	}
+	option = { # Break the Strike by Decree (Foundry Paralysis + Friction)
+		name = EVTOPTB_ateoe_cncl_040
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = stubborn trait = cruel } }
+		}
+		add_character_modifier = { name = ateoe_foundry_strike_mod duration = 730 }
+		prestige = 50
+		any_courtier_or_vassal = {
+			limit = { is_voter = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_veto_bypassed years = 3 }
+		}
+	}
+}
+
+# ============================================================================
+# CHAIN 1 (100-101): FLOOR DEFEAT -- THE PRICE OF THE VETO (on_law_vote_failed)
+# ============================================================================
+
+character_event = {
+	id = ateoe_cncl.100
+	desc = EVTDESC_ateoe_cncl_100
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Zeus"
+		higher_tier_than = COUNT
+		NOT = { has_character_modifier = ateoe_vote_defeat_cd }
+		any_courtier_or_vassal = {
+			is_voter = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			OR = {
+				has_position = malcontent
+				NOT = { opinion = { who = ROOT value = 0 } }
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_vote_defeat_cd duration = 730 hidden = yes }
+		random_courtier_or_vassal = {
+			limit = {
+				is_voter = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				OR = {
+					has_position = malcontent
+					NOT = { opinion = { who = ROOT value = 0 } }
+				}
+			}
+			preferred_limit = { is_powerful_vassal = yes }
+			save_event_target_as = ateoe_opposition_leader
+		}
+	}
+
+	# A: Grant a Conclave Favor to Calm the Chamber
+	option = {
+		name = EVTOPTA_ateoe_cncl_100
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2 OR = { trait = gregarious diplomacy = 12 } }
+			modifier = { factor = 2 trait = content }
+		}
+		if = {
+			limit = { NOT = { owes_favor_to = event_target:ateoe_opposition_leader } }
+			reverse_add_favor = event_target:ateoe_opposition_leader
+		}
+		prestige = -50
+		event_target:ateoe_opposition_leader = {
+			opinion = { who = ROOT modifier = opinion_ateoe_council_concession years = 5 }
+		}
+	}
+
+	# B: Stand Firm -- Refuse Concessions (Risk Counter-Proposal / Crisis)
+	option = {
+		name = EVTOPTB_ateoe_cncl_100
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 3 OR = { trait = proud trait = wroth trait = stubborn } }
+		}
+		prestige = 30
+		any_courtier_or_vassal = {
+			limit = {
+				is_voter = yes
+				NOT = { has_position = loyalist }
+			}
+			opinion = { who = ROOT modifier = opinion_ateoe_veto_bypassed years = 3 }
+		}
+		hidden_tooltip = {
+			random = {
+				chance = 35
+				character_event = { id = ateoe_cncl.101 days = 10 }
+			}
+		}
+	}
+
+	# C: Buy Parliamentary Peace from the State Treasury
+	option = {
+		name = EVTOPTC_ateoe_cncl_100
+		trigger = { wealth = 75 }
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 0 NOT = { wealth = 150 } }
+		}
+		wealth = -75
+		event_target:ateoe_opposition_leader = {
+			wealth = 75
+			opinion = { who = ROOT modifier = opinion_ateoe_council_concession years = 5 }
+		}
+	}
+}
+
+# ateoe_cncl.101 -- Opposition Forces Counter-Proposal After Defiance
+character_event = {
+	id = ateoe_cncl.101
+	desc = EVTDESC_ateoe_cncl_101
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:ateoe_opposition_leader = {
+			is_alive = yes
+			prisoner = no
+			is_voter = yes
+		}
+	}
+
+	option = { # Yield to Institutional Expansion
+		name = EVTOPTA_ateoe_cncl_101
+		ai_chance = { factor = 45 }
+		ateoe_council_power_escalate_v2_effect = yes
+		event_target:ateoe_opposition_leader = {
+			opinion = { who = ROOT modifier = opinion_ateoe_council_concession years = 5 }
+		}
+	}
+	option = { # Dismiss Their Demand & Brave Constitutional Friction
+		name = EVTOPTB_ateoe_cncl_101
+		ai_chance = { factor = 55 }
+		add_character_modifier = { name = ateoe_council_crisis_mod duration = 730 }
+		prestige = 40
+	}
+}
+
+# ============================================================================
+# CHAIN 2 (200-212): THE SILK REGENCY (KAMPAKU / PESHWA / GRAND SEC. / VIZIER)
+# ============================================================================
+
+character_event = {
+	id = ateoe_cncl.200
+	only_rulers = yes
+	desc = EVTDESC_ateoe_cncl_200
+	picture = GFX_evt_ateoe_gov_privy_council
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Zeus"
+		higher_tier_than = COUNT
+		ateoe_has_silk_regency_government = yes
+		NOT = { has_character_modifier = ateoe_figurehead_monarch }
+		NOT = { has_character_modifier = ateoe_cncl_crisis_cd }
+		OR = {
+			is_adult = no
+			trait = incapable
+			AND = {
+				NOT = { diplomacy = 6 }
+				NOT = { stewardship = 6 }
+			}
+			has_character_flag = ateoe_junjichu_favorite_empowered
+		}
+		any_courtier_or_vassal = {
+			is_voter = yes
+			prisoner = no
+			is_adult = yes
+			NOT = { trait = incapable }
+			NOT = { has_character_modifier = ateoe_shadow_regent }
+			OR = {
+				trait = ambitious
+				trait = deceitful
+				intrigue = 14
+				stewardship = 14
+				ateoe_is_kampaku_trigger = yes
+				ateoe_is_peshwa_or_resident_trigger = yes
+				has_minor_title = title_grand_secretary
+				has_job_title = job_chancellor
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_cncl_crisis_cd duration = 1460 hidden = yes }
+		clr_character_flag = ateoe_junjichu_favorite_empowered
+		random_courtier_or_vassal = {
+			limit = {
+				is_voter = yes
+				prisoner = no
+				is_adult = yes
+				NOT = { trait = incapable }
+				NOT = { has_character_modifier = ateoe_shadow_regent }
+				OR = {
+					trait = ambitious
+					trait = deceitful
+					intrigue = 14
+					stewardship = 14
+					ateoe_is_kampaku_trigger = yes
+					ateoe_is_peshwa_or_resident_trigger = yes
+					has_minor_title = title_grand_secretary
+					has_job_title = job_chancellor
+				}
+			}
+			preferred_limit = {
+				OR = {
+					ateoe_is_kampaku_trigger = yes
+					ateoe_is_peshwa_or_resident_trigger = yes
+					has_minor_title = title_grand_secretary
+				}
+			}
+			save_event_target_as = ateoe_new_shadow_regent
+		}
+	}
+
+	# A: Submit to the Silk Regency (Bloodless Transfer of the Vermilion Seal)
+	option = {
+		name = EVTOPTA_ateoe_cncl_200
+		ai_chance = {
+			factor = 65
+			modifier = { factor = 2 OR = { is_adult = no trait = craven trait = content } }
+		}
+		add_character_modifier = { name = ateoe_figurehead_monarch duration = -1 }
+		event_target:ateoe_new_shadow_regent = {
+			add_character_modifier = { name = ateoe_shadow_regent duration = -1 }
+			prestige = 200
+		}
+		opinion = { who = event_target:ateoe_new_shadow_regent modifier = opinion_ateoe_shadow_usurper years = 10 }
+	}
+
+	# B: Defy the Favorite Immediately (Costly Treasury & Prestige Struggle)
+	option = {
+		name = EVTOPTB_ateoe_cncl_200
+		trigger = {
+			is_adult = yes
+			NOT = { trait = incapable }
+			OR = { prestige = 250 wealth = 150 intrigue = 10 }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 2 OR = { trait = brave trait = proud trait = stubborn } }
+		}
+		prestige = -200
+		wealth = -100
+		event_target:ateoe_new_shadow_regent = {
+			opinion = { who = ROOT modifier = opinion_ateoe_office_usurped years = 5 }
+		}
+		add_character_modifier = { name = ateoe_council_crisis_mod duration = 730 }
+	}
+}
+
+# ateoe_cncl.205 -- Yearly Silk Regency Tribute Transfer & Cleanup (Hidden)
+character_event = {
+	id = ateoe_cncl.205
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_modifier = ateoe_figurehead_monarch
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_courtier_or_vassal = {
+					has_character_modifier = ateoe_shadow_regent
+					is_alive = yes
+					prisoner = no
+					NOT = { trait = incapable }
+				}
+			}
+			random_courtier_or_vassal = {
+				limit = {
+					has_character_modifier = ateoe_shadow_regent
+					is_alive = yes
+					prisoner = no
+					NOT = { trait = incapable }
+				}
+				save_event_target_as = ateoe_active_shadow_regent
+			}
+			if = {
+				limit = { wealth = 30 }
+				wealth = -25
+				event_target:ateoe_active_shadow_regent = { wealth = 25 }
+			}
+		}
+		else = {
+			remove_character_modifier = ateoe_figurehead_monarch
+		}
+	}
+}
+
+# ateoe_cncl.210 -- Reclaim the Vermilion Seal (Decision Event)
+character_event = {
+	id = ateoe_cncl.210
+	desc = EVTDESC_ateoe_cncl_210
+	picture = GFX_evt_ateoe_gov_edo_castle
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_courtier_or_vassal = {
+			limit = {
+				has_character_modifier = ateoe_shadow_regent
+				is_alive = yes
+			}
+			save_event_target_as = ateoe_target_shadow_regent
+		}
+	}
+
+	# A: Launch Midnight Palace Counter-Coup (Intrigue & Prestige Contest)
+	option = {
+		name = EVTOPTA_ateoe_cncl_210
+		ai_chance = { factor = 60 }
+		if = {
+			limit = {
+				NOT = { event_target:ateoe_target_shadow_regent = { is_alive = yes } }
+			}
+			remove_character_modifier = ateoe_figurehead_monarch
+			prestige = 150
+		}
+		else = {
+			random_list = {
+				60 = {
+					modifier = { factor = 1.4 intrigue = 12 }
+					modifier = { factor = 1.3 diplomacy = 12 }
+					modifier = { factor = 1.3 prestige = 500 }
+					character_event = { id = ateoe_cncl.211 days = 3 }
+				}
+				40 = {
+					modifier = { factor = 1.4 event_target:ateoe_target_shadow_regent = { intrigue = 14 } }
+					character_event = { id = ateoe_cncl.212 days = 3 }
+				}
+			}
+		}
+	}
+
+	# B: Rally the Privy Treasury to Buy Off the Regent's Retainers
+	option = {
+		name = EVTOPTB_ateoe_cncl_210
+		trigger = { wealth = 200 }
+		ai_chance = { factor = 40 }
+		wealth = -200
+		character_event = { id = ateoe_cncl.211 days = 3 }
+	}
+}
+
+# ateoe_cncl.211 -- Vermilion Seal Reclaimed!
+character_event = {
+	id = ateoe_cncl.211
+	desc = EVTDESC_ateoe_cncl_211
+	picture = GFX_evt_ateoe_gov_supreme_harmony
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = { # Seize the Seal & Imprison the Usurper
+		name = EVTOPTA_ateoe_cncl_211
+		ai_chance = { factor = 70 }
+		remove_character_modifier = ateoe_figurehead_monarch
+		prestige = 250
+		if = {
+			limit = { event_target:ateoe_target_shadow_regent = { is_alive = yes } }
+			event_target:ateoe_target_shadow_regent = {
+				remove_character_modifier = ateoe_shadow_regent
+				imprison = ROOT
+			}
+		}
+	}
+	option = { # Strip the Seal & Retire the Minister with Honor
+		name = EVTOPTB_ateoe_cncl_211
+		ai_chance = { factor = 30 }
+		remove_character_modifier = ateoe_figurehead_monarch
+		prestige = 180
+		if = {
+			limit = { event_target:ateoe_target_shadow_regent = { is_alive = yes } }
+			event_target:ateoe_target_shadow_regent = {
+				remove_character_modifier = ateoe_shadow_regent
+				opinion = { who = ROOT modifier = opinion_ateoe_council_concession years = 5 }
+			}
+		}
+	}
+}
+
+# ateoe_cncl.212 -- Palace Counter-Coup Foiled
+character_event = {
+	id = ateoe_cncl.212
+	desc = EVTDESC_ateoe_cncl_212
+	picture = GFX_evt_ateoe_gov_privy_council
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_cncl_212
+		prestige = -150
+		add_character_modifier = { name = ateoe_council_crisis_mod duration = 730 }
+		if = {
+			limit = { event_target:ateoe_target_shadow_regent = { is_alive = yes } }
+			event_target:ateoe_target_shadow_regent = {
+				prestige = 100
+				opinion = { who = ROOT modifier = opinion_ateoe_veto_bypassed years = 5 }
+			}
+		}
+	}
+}
+
+# ============================================================================
+# CHAIN 3 (220-223): EXTRAORDINARY POLITBURO PLENARY ("LINE DEVIATION")
+# ============================================================================
+
+character_event = {
+	id = ateoe_cncl.220
+	only_rulers = yes
+	desc = EVTDESC_ateoe_cncl_220
+	picture = GFX_evt_ateoe_gov_nanjing_senate
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Zeus"
+		ateoe_cncl_gov_vanguard = yes
+		higher_tier_than = COUNT
+		NOT = { has_character_modifier = ateoe_cncl_crisis_cd }
+		primary_title = {
+			OR = {
+				has_law = vanguard_politburo_quorum_1
+				has_law = vanguard_rectification_veto_1
+			}
+		}
+		any_courtier_or_vassal = {
+			is_voter = yes
+			prisoner = no
+			is_adult = yes
+			NOT = { trait = incapable }
+			OR = {
+				ateoe_is_commissar_trigger = yes
+				has_job_title = job_spymaster
+				has_position = malcontent
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_cncl_crisis_cd duration = 1460 hidden = yes }
+		random_courtier_or_vassal = {
+			limit = {
+				is_voter = yes
+				prisoner = no
+				is_adult = yes
+				NOT = { trait = incapable }
+				OR = {
+					ateoe_is_commissar_trigger = yes
+					has_job_title = job_spymaster
+					has_position = malcontent
+				}
+			}
+			preferred_limit = { ateoe_is_commissar_trigger = yes }
+			save_event_target_as = ateoe_plenary_accuser
+		}
+	}
+
+	# A: Deliver Public Self-Criticism (Keep Seat, Concede Collective Leadership)
+	option = {
+		name = EVTOPTA_ateoe_cncl_220
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2 OR = { trait = humble trait = craven } }
+		}
+		prestige = -300
+		primary_title = {
+			if = { limit = { has_law = law_voting_power_0 } add_law = law_voting_power_1 }
+			if = { limit = { has_law = vanguard_politburo_quorum_0 } add_law = vanguard_politburo_quorum_1 }
+		}
+		event_target:ateoe_plenary_accuser = {
+			opinion = { who = ROOT modifier = opinion_ateoe_council_concession years = 5 }
+		}
+	}
+
+	# B: Midnight Purge (Intrigue + Marshal Loyalty Gamble)
+	option = {
+		name = EVTOPTB_ateoe_cncl_220
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 OR = { intrigue = 13 trait = ruthless trait = paranoid } }
+		}
+		random_list = {
+			55 = {
+				modifier = { factor = 1.4 intrigue = 12 }
+				modifier = {
+					factor = 1.3
+					any_courtier_or_vassal = {
+						has_job_title = job_marshal
+						opinion = { who = ROOT value = 25 }
+					}
+				}
+				character_event = { id = ateoe_cncl.222 days = 2 }
+			}
+			45 = {
+				modifier = { factor = 1.4 event_target:ateoe_plenary_accuser = { intrigue = 14 } }
+				character_event = { id = ateoe_cncl.223 days = 2 }
+			}
+		}
+	}
+
+	# C: Strike a Quota Pact with the Combine Engineers
+	option = {
+		name = EVTOPTC_ateoe_cncl_220
+		ai_chance = { factor = 30 }
+		wealth = -100
+		if = {
+			limit = { NOT = { owes_favor_to = event_target:ateoe_plenary_accuser } }
+			reverse_add_favor = event_target:ateoe_plenary_accuser
+		}
+		any_courtier_or_vassal = {
+			limit = { is_voter = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_council_concession years = 5 }
+		}
+	}
+}
+
+# ateoe_cncl.222 -- Midnight Purge Succeeds!
+character_event = {
+	id = ateoe_cncl.222
+	desc = EVTDESC_ateoe_cncl_222
+	picture = GFX_evt_ateoe_gov_nanjing_senate
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_cncl_222
+		prestige = 200
+		if = {
+			limit = { event_target:ateoe_plenary_accuser = { is_alive = yes } }
+			event_target:ateoe_plenary_accuser = {
+				imprison = ROOT
+				opinion = { who = ROOT modifier = opinion_ateoe_purge_victim years = 10 }
+			}
+		}
+		primary_title = {
+			if = { limit = { has_law = vanguard_politburo_quorum_1 } add_law = vanguard_politburo_quorum_0 }
+		}
+	}
+}
+
+# ateoe_cncl.223 -- Midnight Purge Backfires!
+character_event = {
+	id = ateoe_cncl.223
+	desc = EVTDESC_ateoe_cncl_223
+	picture = GFX_evt_ateoe_gov_nanjing_senate
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	option = { # Step Down Before the Central Committee
+		name = EVTOPTA_ateoe_cncl_223
+		ai_chance = { factor = 35 }
+		ateoe_enact_impeachment_reforms_effect = yes
+		if = {
+			limit = {
+				is_landed = yes
+				current_heir = { is_alive = yes }
+			}
+			abdicate = yes
+		}
+	}
+	option = { # Barricade the Presidium & Weather the Backlash
+		name = EVTOPTB_ateoe_cncl_223
+		ai_chance = { factor = 65 }
+		prestige = -250
+		add_character_modifier = { name = ateoe_council_crisis_mod duration = 1460 }
+		any_vassal = {
+			opinion = { who = ROOT modifier = opinion_tyrant years = 5 }
+		}
+		any_courtier_or_vassal = {
+			limit = { is_voter = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_veto_bypassed years = 5 }
+		}
+	}
+}
+
+# ============================================================================
+# CHAIN 4 (240-250): JUICIO DE RESIDENCIA (NUSANTARA) & FORM 44-B (SARKARI)
+# ============================================================================
+
+# ateoe_cncl.240 -- Juicio de Residencia (Manila Audiencia / Ruma Bichara)
+character_event = {
+	id = ateoe_cncl.240
+	only_playable = yes
+	desc = EVTDESC_ateoe_cncl_240
+	picture = GFX_evt_ateoe_gov_kraton_court
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Zeus"
+		ateoe_cncl_gov_nusantara = yes
+		higher_tier_than = BARON
+		primary_title = { has_law = nusantara_audiencia_residencia_1 }
+		NOT = { has_character_modifier = ateoe_cncl_residencia_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_cncl_residencia_cd duration = 3650 hidden = yes }
+	}
+
+	# A: Glorious Acquittal (Clean Ledger -- No Tyranny, Solvent, Not in Crisis)
+	option = {
+		name = EVTOPTA_ateoe_cncl_240
+		trigger = {
+			wealth = 0
+			NOT = { has_character_modifier = ateoe_council_crisis_mod }
+			NOT = { has_character_flag = ateoe_veto_defied_flag }
+		}
+		ai_chance = { factor = 100 }
+		prestige = 250
+		add_character_modifier = { name = ateoe_residencia_cleared_mod duration = 1825 }
+	}
+
+	# B: Pay the Audiencia Restitution Fine
+	option = {
+		name = EVTOPTB_ateoe_cncl_240
+		trigger = {
+			OR = {
+				NOT = { wealth = 0 }
+				has_character_modifier = ateoe_council_crisis_mod
+				has_character_flag = ateoe_veto_defied_flag
+			}
+		}
+		ai_chance = { factor = 55 }
+		wealth = -150
+		clr_character_flag = ateoe_veto_defied_flag
+		remove_character_modifier = ateoe_council_crisis_mod
+		any_courtier_or_vassal = {
+			limit = { is_voter = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_council_concession years = 3 }
+		}
+	}
+
+	# C: Concede the Syahbandar Port Charter to Close the Audit
+	option = {
+		name = EVTOPTC_ateoe_cncl_240
+		trigger = {
+			OR = {
+				NOT = { wealth = 0 }
+				has_character_modifier = ateoe_council_crisis_mod
+				has_character_flag = ateoe_veto_defied_flag
+			}
+		}
+		ai_chance = { factor = 45 }
+		primary_title = {
+			if = { limit = { has_law = law_voting_power_0 } add_law = law_voting_power_1 }
+			if = { limit = { has_law = nusantara_syahbandar_charter_0 } add_law = nusantara_syahbandar_charter_1 }
+		}
+		clr_character_flag = ateoe_veto_defied_flag
+		remove_character_modifier = ateoe_council_crisis_mod
+	}
+}
+
+# ateoe_cncl.245 -- Sarkari Gazette Paralysis: Misplaced Form 44-B
+character_event = {
+	id = ateoe_cncl.245
+	only_playable = yes
+	desc = EVTDESC_ateoe_cncl_245
+	picture = GFX_evt_ateoe_gov_calcutta_house
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Zeus"
+		ateoe_cncl_gov_sarkari = yes
+		higher_tier_than = BARON
+		primary_title = { has_law = sarkari_gazette_countersign_1 }
+		NOT = { has_character_modifier = ateoe_red_tape_paralysis }
+		NOT = { has_character_modifier = ateoe_cncl_crisis_cd }
+		OR = {
+			has_character_flag = ateoe_veto_defied_flag
+			any_courtier_or_vassal = {
+				is_voter = yes
+				OR = {
+					has_position = malcontent
+					NOT = { opinion = { who = ROOT value = 0 } }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_cncl_crisis_cd duration = 1460 hidden = yes }
+	}
+
+	option = { # Accept the Red-Tape Audit Blockade (Resolve via Decision)
+		name = EVTOPTA_ateoe_cncl_245
+		add_character_modifier = { name = ateoe_red_tape_paralysis duration = 730 }
+	}
+}
+
+# ateoe_cncl.250 -- Unblock Gazette Form 44-B (Resolution Event)
+character_event = {
+	id = ateoe_cncl.250
+	desc = EVTDESC_ateoe_cncl_250
+	picture = GFX_evt_ateoe_gov_calcutta_house
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	# A: Pass Triplicate Audit Cleanly (High Stewardship / Learning)
+	option = {
+		name = EVTOPTA_ateoe_cncl_250
+		trigger = {
+			OR = { stewardship = 12 learning = 12 }
+		}
+		ai_chance = { factor = 80 }
+		remove_character_modifier = ateoe_red_tape_paralysis
+		prestige = 75
+	}
+
+	# B: Grease the Secretariat Wheels (Bribe Collector / Clerks)
+	option = {
+		name = EVTOPTB_ateoe_cncl_250
+		trigger = { wealth = 80 }
+		ai_chance = { factor = 50 }
+		wealth = -80
+		remove_character_modifier = ateoe_red_tape_paralysis
+		any_courtier_or_vassal = {
+			limit = { ateoe_is_collector_trigger = yes }
+			wealth = 80
+			opinion = { who = ROOT modifier = opinion_ateoe_council_concession years = 5 }
+		}
+	}
+
+	# C: Purge the Secretariat Files by Executive Order
+	option = {
+		name = EVTOPTC_ateoe_cncl_250
+		ai_chance = { factor = 25 }
+		remove_character_modifier = ateoe_red_tape_paralysis
+		prestige = -50
+		any_courtier_or_vassal = {
+			limit = { is_voter = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_veto_bypassed years = 3 }
+		}
+	}
+}
+
+# ============================================================================
+# CHAIN 5 (260-270): KRUG OF THE BULAVA (VOISKO) & KURULTAI BOYCOTT (STEPPE)
+# ============================================================================
+
+# ateoe_cncl.260 -- Cossack Voisko: The Krug of the Bulava
+character_event = {
+	id = ateoe_cncl.260
+	desc = EVTDESC_ateoe_cncl_260
+	picture = GFX_evt_ateoe_gov_cossack_krug
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Zeus"
+		ateoe_cncl_gov_voisko = yes
+		higher_tier_than = BARON
+		primary_title = { has_law = voisko_krug_recall_1 }
+		NOT = { has_character_modifier = ateoe_cncl_crisis_cd }
+		any_courtier_or_vassal = {
+			is_voter = yes
+			prisoner = no
+			is_adult = yes
+			NOT = { trait = incapable }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_cncl_crisis_cd duration = 1460 hidden = yes }
+		random_courtier_or_vassal = {
+			limit = {
+				is_voter = yes
+				prisoner = no
+				is_adult = yes
+				NOT = { trait = incapable }
+			}
+			preferred_limit = {
+				OR = {
+					ateoe_is_starshyna_judge_trigger = yes
+					has_job_title = job_marshal
+				}
+			}
+			save_event_target_as = ateoe_krug_challenger
+		}
+	}
+
+	# A: Cast the Bulava & Hold the Circle (Martial / Prestige Authority)
+	option = {
+		name = EVTOPTA_ateoe_cncl_260
+		trigger = {
+			OR = {
+				martial = 13
+				prestige = 600
+				event_target:ateoe_krug_challenger = { owes_favor_to = ROOT }
+			}
+		}
+		ai_chance = { factor = 80 }
+		prestige = 150
+		event_target:ateoe_krug_challenger = {
+			opinion = { who = ROOT modifier = opinion_ateoe_council_concession years = 3 }
+		}
+	}
+
+	# B: Negotiate Starshyna Booty Share to Keep the Bulava
+	option = {
+		name = EVTOPTB_ateoe_cncl_260
+		ai_chance = { factor = 45 }
+		wealth = -100
+		prestige = -150
+		primary_title = {
+			if = { limit = { has_law = law_voting_power_0 } add_law = law_voting_power_1 }
+			if = { limit = { has_law = voisko_starshyna_booty_0 } add_law = voisko_starshyna_booty_1 }
+		}
+		if = {
+			limit = { NOT = { owes_favor_to = event_target:ateoe_krug_challenger } }
+			reverse_add_favor = event_target:ateoe_krug_challenger
+		}
+	}
+
+	# C: Lay Down the Bulava & Abdicate to the Next Ataman
+	option = {
+		name = EVTOPTC_ateoe_cncl_260
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 3 trait = content }
+		}
+		if = {
+			limit = {
+				is_landed = yes
+				current_heir = { is_alive = yes }
+			}
+			abdicate = yes
+		}
+	}
+
+	# D: Defy the Circle with Sabers Drawn (Tyranny & Crisis)
+	option = {
+		name = EVTOPTD_ateoe_cncl_260
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 2 trait = wroth }
+		}
+		add_character_modifier = { name = ateoe_council_crisis_mod duration = 1095 }
+		any_vassal = {
+			opinion = { who = ROOT modifier = opinion_tyrant years = 5 }
+		}
+	}
+}
+
+# ateoe_cncl.265 -- Steppe: Boycott of the Kurultai
+character_event = {
+	id = ateoe_cncl.265
+	only_playable = yes
+	desc = EVTDESC_ateoe_cncl_265
+	picture = GFX_evt_ateoe_gov_kurultai
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Zeus"
+		ateoe_cncl_gov_steppe = yes
+		higher_tier_than = BARON
+		primary_title = { has_law = steppe_kurultai_felt_1 }
+		NOT = { has_character_modifier = ateoe_kurultai_boycott }
+		NOT = { has_character_modifier = ateoe_cncl_crisis_cd }
+		OR = {
+			has_character_flag = ateoe_veto_defied_flag
+			any_courtier_or_vassal = {
+				is_voter = yes
+				OR = {
+					has_position = malcontent
+					NOT = { opinion = { who = ROOT value = -15 } }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_cncl_crisis_cd duration = 1460 hidden = yes }
+	}
+
+	option = { # Empty Felt Tents: Boycott Begins (Arbitrate via Decision)
+		name = EVTOPTA_ateoe_cncl_265
+		add_character_modifier = { name = ateoe_kurultai_boycott duration = 1095 }
+	}
+}
+
+# ateoe_cncl.270 -- Arbitrate Kurultai Boycott via Kun Restitution
+character_event = {
+	id = ateoe_cncl.270
+	desc = EVTDESC_ateoe_cncl_270
+	picture = GFX_evt_ateoe_gov_kurultai
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	# A: Pay Kun Restitution Arbitrated by the Great Biy
+	option = {
+		name = EVTOPTA_ateoe_cncl_270
+		trigger = { wealth = 75 }
+		ai_chance = { factor = 65 }
+		wealth = -75
+		remove_character_modifier = ateoe_kurultai_boycott
+		any_courtier_or_vassal = {
+			limit = { is_voter = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_biy_justice years = 5 }
+		}
+	}
+
+	# B: Ride into the Dissident Camps & Enforce the Yassa
+	option = {
+		name = EVTOPTB_ateoe_cncl_270
+		ai_chance = { factor = 35 }
+		prestige = -100
+		remove_character_modifier = ateoe_kurultai_boycott
+		any_courtier_or_vassal = {
+			limit = { is_voter = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_veto_bypassed years = 3 }
+		}
+	}
+}
+
+# ============================================================================
+# CHAIN 6 (280-290): MOTION OF NO-CONFIDENCE & KAVA FILIBUSTER (FRONTIER/FONO)
+# ============================================================================
+
+# ateoe_cncl.280 -- Frontier Assembly: Motion of No-Confidence
+character_event = {
+	id = ateoe_cncl.280
+	only_playable = yes
+	desc = EVTDESC_ateoe_cncl_280
+	picture = GFX_evt_ateoe_gov_aus_parliament
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Zeus"
+		ateoe_cncl_gov_frontier = yes
+		higher_tier_than = BARON
+		primary_title = { has_law = frontier_confidence_motion_1 }
+		NOT = { has_character_modifier = ateoe_cncl_crisis_cd }
+		OR = {
+			has_character_flag = ateoe_veto_defied_flag
+			any_courtier_or_vassal = {
+				is_voter = yes
+				has_position = malcontent
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_cncl_crisis_cd duration = 1460 hidden = yes }
+	}
+
+	# A: Dissolve the Cabinet & Call Fresh Appointments
+	option = {
+		name = EVTOPTA_ateoe_cncl_280
+		ai_chance = { factor = 40 }
+		prestige = -200
+		clr_character_flag = ateoe_veto_defied_flag
+		remove_character_modifier = ateoe_council_crisis_mod
+		any_courtier_or_vassal = {
+			limit = { is_voter = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_council_concession years = 3 }
+		}
+	}
+
+	# B: Pact the Federal Charter (frontier_compact_law_3)
+	option = {
+		name = EVTOPTB_ateoe_cncl_280
+		ai_chance = { factor = 35 }
+		primary_title = { add_law = frontier_compact_law_3 }
+		any_courtier_or_vassal = {
+			limit = {
+				is_voter = yes
+				has_position = malcontent
+				NOT = { ROOT = { owes_favor_to = PREV } }
+			}
+			add_favor = ROOT
+		}
+	}
+
+	# C: Face the Floor Confidence Vote!
+	option = {
+		name = EVTOPTC_ateoe_cncl_280
+		ai_chance = { factor = 25 }
+		character_event = { id = ateoe_cncl.282 days = 15 }
+	}
+}
+
+# ateoe_cncl.282 -- Confidence Vote Tally Outcome
+character_event = {
+	id = ateoe_cncl.282
+	desc = EVTDESC_ateoe_cncl_282
+	picture = GFX_evt_ateoe_gov_aus_parliament
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_character_flag = ateoe_bill_reform
+		ateoe_run_council_tally_effect = yes
+	}
+
+	option = { # Vote of Confidence Carried!
+		name = EVTOPTA_ateoe_cncl_282
+		trigger = { check_variable = { which = ateoe_votes_net value = 0 } }
+		ai_chance = { factor = 100 }
+		prestige = 200
+		remove_character_modifier = ateoe_council_crisis_mod
+		clr_character_flag = ateoe_veto_defied_flag
+		ateoe_clear_bill_flags_effect = yes
+	}
+
+	option = { # Vote Lost -- Resign Honorably to Constitutional Successor
+		name = EVTOPTB_ateoe_cncl_282
+		trigger = { NOT = { check_variable = { which = ateoe_votes_net value = 0 } } }
+		ai_chance = { factor = 40 }
+		ateoe_clear_bill_flags_effect = yes
+		ateoe_enact_impeachment_reforms_effect = yes
+		if = {
+			limit = {
+				is_landed = yes
+				current_heir = { is_alive = yes }
+			}
+			abdicate = yes
+		}
+	}
+
+	option = { # Vote Lost -- Prorogue the Assembly by Force!
+		name = EVTOPTC_ateoe_cncl_282
+		trigger = { NOT = { check_variable = { which = ateoe_votes_net value = 0 } } }
+		ai_chance = { factor = 60 }
+		ateoe_clear_bill_flags_effect = yes
+		ateoe_apply_veto_defiance_effect = yes
+	}
+}
+
+# ateoe_cncl.290 -- Pacific Fono: The Kava Filibuster
+character_event = {
+	id = ateoe_cncl.290
+	only_playable = yes
+	desc = EVTDESC_ateoe_cncl_290
+	picture = GFX_evt_ateoe_gov_aus_parliament
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Zeus"
+		ateoe_cncl_gov_frontier = yes
+		higher_tier_than = BARON
+		primary_title = { has_law = frontier_fono_consensus_1 }
+		NOT = { has_character_modifier = ateoe_fono_harmony_mod }
+		NOT = { has_character_modifier = ateoe_cncl_crisis_cd }
+		any_courtier_or_vassal = {
+			is_voter = yes
+			prisoner = no
+			is_adult = yes
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_cncl_crisis_cd duration = 1460 hidden = yes }
+		random_courtier_or_vassal = {
+			limit = {
+				is_voter = yes
+				prisoner = no
+				is_adult = yes
+			}
+			preferred_limit = { ateoe_is_fono_speaker_trigger = yes }
+			save_event_target_as = ateoe_kava_orator
+		}
+	}
+
+	# A: Share the Kava Bowl & Honor Ritual Mediation (5 Years of Fono Harmony!)
+	option = {
+		name = EVTOPTA_ateoe_cncl_290
+		ai_chance = { factor = 75 }
+		prestige = -50
+		add_character_modifier = { name = ateoe_fono_harmony_mod duration = 1825 }
+		any_courtier_or_vassal = {
+			limit = { is_voter = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_fono_harmony years = 5 }
+		}
+	}
+
+	# B: Cut Off the Orator & Force a Floor Roll-Call
+	option = {
+		name = EVTOPTB_ateoe_cncl_290
+		ai_chance = { factor = 25 }
+		prestige = 60
+		event_target:ateoe_kava_orator = {
+			opinion = { who = ROOT modifier = opinion_ateoe_veto_bypassed years = 5 }
+		}
+		add_character_modifier = { name = ateoe_council_crisis_mod duration = 730 }
+	}
+}
+
+# ============================================================================
+# CHAIN 7 (300): MEMORIAL OF REMONSTRANCE & DALIYI CONTROVERSY
+# ============================================================================
+
+character_event = {
+	id = ateoe_cncl.300
+	only_playable = yes
+	desc = EVTDESC_ateoe_cncl_300
+	picture = GFX_evt_ateoe_gov_tongzhi_edict
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Zeus"
+		higher_tier_than = BARON
+		OR = {
+			ateoe_cncl_gov_sinic = yes
+			ateoe_cncl_gov_five_yuan = yes
+			ateoe_cncl_gov_ritsuryo = yes
+		}
+		primary_title = {
+			OR = {
+				has_law = sinic_censorate_remonstrance_1
+				has_law = five_yuan_impeachment_1
+				has_law = ritsuryo_censor_audit_1
+			}
+		}
+		NOT = { has_character_modifier = ateoe_cncl_crisis_cd }
+		OR = {
+			trait = cruel
+			trait = arbitrary
+			trait = greedy
+			trait = drunkard
+			has_character_flag = ateoe_veto_defied_flag
+		}
+		any_courtier_or_vassal = {
+			is_voter = yes
+			prisoner = no
+			is_adult = yes
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_cncl_crisis_cd duration = 1460 hidden = yes }
+		random_courtier_or_vassal = {
+			limit = {
+				is_voter = yes
+				prisoner = no
+				is_adult = yes
+			}
+			preferred_limit = { ateoe_is_censor_trigger = yes }
+			save_event_target_as = ateoe_remonstrating_censor
+		}
+	}
+
+	# A: Heed the Memorial & Amend Conduct (+Piety, Remove Vice, Scholar Approval)
+	option = {
+		name = EVTOPTA_ateoe_cncl_300
+		ai_chance = { factor = 45 }
+		piety = 150
+		if = { limit = { trait = cruel } remove_trait = cruel }
+		else_if = { limit = { trait = arbitrary } remove_trait = arbitrary }
+		else_if = { limit = { trait = greedy } remove_trait = greedy }
+		else_if = { limit = { trait = drunkard } remove_trait = drunkard }
+		clr_character_flag = ateoe_veto_defied_flag
+		any_courtier_or_vassal = {
+			limit = { is_voter = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_censor_heeded years = 5 }
+		}
+	}
+
+	# B: Order Court Flogging & Imprison the Censor (Mandarin Strike!)
+	option = {
+		name = EVTOPTB_ateoe_cncl_300
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 OR = { trait = cruel trait = wroth } }
+		}
+		event_target:ateoe_remonstrating_censor = {
+			add_trait = wounded
+			imprison = ROOT
+			opinion = { who = ROOT modifier = opinion_ateoe_censor_flogged years = 5 }
+		}
+		add_character_modifier = { name = ateoe_mandarin_strike_mod duration = 1095 }
+		any_courtier_or_vassal = {
+			limit = { is_voter = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_veto_bypassed years = 5 }
+		}
+	}
+
+	# C: Quietly Bury the Memorial via the Junji Chu Privy Chamber
+	option = {
+		name = EVTOPTC_ateoe_cncl_300
+		trigger = {
+			primary_title = { has_law = sinic_junjichu_privy_1 }
+		}
+		ai_chance = { factor = 55 }
+		wealth = -75
+		prestige = -100
+		set_character_flag = ateoe_junjichu_favorite_empowered
+	}
+}
+
+# ============================================================================
+# CHAIN 8 (315-320): BAKUHAN ROJU DUTY MONTH ROTATION & OMETSUKE DOSSIER
+# ============================================================================
+
+# ateoe_cncl.315 -- Annual Roju Duty Month Rotation (Hidden -> Chance of Dossier)
+character_event = {
+	id = ateoe_cncl.315
+	only_playable = yes
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Zeus"
+		ateoe_cncl_gov_bakuhan = yes
+		higher_tier_than = BARON
+		primary_title = { has_law = bakuhan_roju_rotation_1 }
+		any_courtier_or_vassal = {
+			is_voter = yes
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+	}
+
+	immediate = {
+		# Rotate duty month away from previous holder
+		any_courtier_or_vassal = {
+			limit = { has_character_modifier = ateoe_roju_duty_month }
+			set_character_flag = ateoe_prev_roju_duty
+			remove_character_modifier = ateoe_roju_duty_month
+		}
+		random_courtier_or_vassal = {
+			limit = {
+				is_voter = yes
+				prisoner = no
+				NOT = { trait = incapable }
+			}
+			preferred_limit = { NOT = { has_character_flag = ateoe_prev_roju_duty } }
+			add_character_modifier = { name = ateoe_roju_duty_month duration = 400 }
+			save_event_target_as = ateoe_duty_roju
+		}
+		any_courtier_or_vassal = {
+			limit = { has_character_flag = ateoe_prev_roju_duty }
+			clr_character_flag = ateoe_prev_roju_duty
+		}
+
+		# 35% annual chance the duty Roju presents an Ometsuke dossier on another voter
+		if = {
+			limit = {
+				NOT = { has_character_modifier = ateoe_cncl_crisis_cd }
+				any_courtier_or_vassal = {
+					is_voter = yes
+					prisoner = no
+					NOT = { character = event_target:ateoe_duty_roju }
+				}
+			}
+			random = {
+				chance = 35
+				character_event = { id = ateoe_cncl.320 days = 20 }
+			}
+		}
+	}
+}
+
+# ateoe_cncl.320 -- The Ometsuke Dossier (Roju Intrigue)
+character_event = {
+	id = ateoe_cncl.320
+	desc = EVTDESC_ateoe_cncl_320
+	picture = GFX_evt_ateoe_gov_edo_castle
+	border = GFX_event_normal_frame_intrigue
+
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:ateoe_duty_roju = {
+			is_alive = yes
+			is_voter = yes
+		}
+		any_courtier_or_vassal = {
+			is_voter = yes
+			prisoner = no
+			NOT = { character = event_target:ateoe_duty_roju }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_cncl_crisis_cd duration = 1095 hidden = yes }
+		random_courtier_or_vassal = {
+			limit = {
+				is_voter = yes
+				prisoner = no
+				NOT = { character = event_target:ateoe_duty_roju }
+			}
+			save_event_target_as = ateoe_dossier_accused
+		}
+	}
+
+	# A: Blackmail the Accused Councillor for a Conclave Favor!
+	option = {
+		name = EVTOPTA_ateoe_cncl_320
+		ai_chance = { factor = 45 }
+		if = {
+			limit = { NOT = { event_target:ateoe_dossier_accused = { owes_favor_to = ROOT } } }
+			add_favor = event_target:ateoe_dossier_accused
+		}
+		event_target:ateoe_dossier_accused = {
+			opinion = { who = ROOT modifier = opinion_ateoe_dossier_extorted years = 5 }
+		}
+	}
+
+	# B: Confiscate Undeclared Koku Revenue for the Bakufu Treasury
+	option = {
+		name = EVTOPTB_ateoe_cncl_320
+		ai_chance = { factor = 30 }
+		wealth = 100
+		event_target:ateoe_dossier_accused = {
+			wealth = -75
+			opinion = { who = ROOT modifier = opinion_ateoe_dossier_extorted years = 5 }
+		}
+	}
+
+	# C: Burn the Dossier to Win the Accused's Devotion Against the Duty Roju
+	option = {
+		name = EVTOPTC_ateoe_cncl_320
+		ai_chance = { factor = 25 }
+		event_target:ateoe_dossier_accused = {
+			opinion = { who = ROOT modifier = opinion_ateoe_dossier_protected years = 5 }
+		}
+		event_target:ateoe_duty_roju = {
+			opinion = { who = ROOT modifier = opinion_ateoe_veto_bypassed years = 3 }
+		}
+	}
+}
+
+# ============================================================================
+# IMPEACHMENT FACTION ULTIMATUM CHAIN (400-403)
+# ============================================================================
+
+# ateoe_cncl.400 -- Liege Receives Constitutional Impeachment Ultimatum
+letter_event = {
+	id = ateoe_cncl.400
+	desc = EVTDESC_ateoe_cncl_400
+	border = GFX_event_letter_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { in_faction = faction_ateoe_impeach_ruler }
+	}
+
+	immediate = {
+		FROM = {
+			diplomatic_immunity = yes
+			any_faction_backer = {
+				faction = faction_ateoe_impeach_ruler
+				diplomatic_immunity = yes
+			}
+		}
+	}
+
+	# A: Negotiate Constitutional Settlement (Renounce Autocracy + 250 Gold + Favor -- Keep Throne!)
+	option = {
+		name = EVTOPTA_ateoe_cncl_400
+		trigger = { wealth = 250 }
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2
+				FROM = { faction_power = { faction = faction_ateoe_impeach_ruler power = 0.9 } }
+			}
+		}
+		wealth = -250
+		if = {
+			limit = { NOT = { owes_favor_to = FROM } }
+			reverse_add_favor = FROM
+		}
+		ateoe_enact_impeachment_reforms_effect = yes
+		FROM = {
+			wealth = 125
+			opinion = { who = ROOT modifier = opinion_ateoe_impeach_negotiated years = 5 }
+			add_character_modifier = { name = ateoe_impeach_ultimatum_cd duration = 1825 hidden = yes }
+			diplomatic_immunity = no
+			any_faction_backer = {
+				faction = faction_ateoe_impeach_ruler
+				opinion = { who = ROOT modifier = opinion_ateoe_impeach_negotiated years = 5 }
+				add_character_modifier = { name = ateoe_impeach_ultimatum_cd duration = 1825 hidden = yes }
+				diplomatic_immunity = no
+			}
+			letter_event = { id = ateoe_cncl.402 }
+		}
+	}
+
+	# B: Abdicate Peacefully to Constitutional Heir & Guarantee Council Rights
+	option = {
+		name = EVTOPTB_ateoe_cncl_400
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 3
+				FROM = { faction_power = { faction = faction_ateoe_impeach_ruler power = 1.5 } }
+			}
+			modifier = { factor = 2 trait = content }
+		}
+		ateoe_enact_impeachment_reforms_effect = yes
+		FROM = {
+			diplomatic_immunity = no
+			any_faction_backer = {
+				faction = faction_ateoe_impeach_ruler
+				diplomatic_immunity = no
+			}
+			letter_event = { id = ateoe_cncl.403 }
+		}
+		if = {
+			limit = {
+				is_landed = yes
+				current_heir = { is_alive = yes }
+			}
+			abdicate = yes
+		}
+	}
+
+	# C: Defy the Impeachment Articles -- Face Constitutional Revolt!
+	option = {
+		name = EVTOPTC_ateoe_cncl_400
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 2 OR = { trait = proud trait = brave trait = stubborn } }
+			modifier = {
+				factor = 0.4
+				FROM = { faction_power = { faction = faction_ateoe_impeach_ruler power = 1.25 } }
+			}
+		}
+		FROM = {
+			diplomatic_immunity = no
+			any_faction_backer = {
+				faction = faction_ateoe_impeach_ruler
+				diplomatic_immunity = no
+			}
+			letter_event = { id = ateoe_cncl.401 }
+		}
+	}
+}
+
+# ateoe_cncl.401 -- Faction Leader Launches Impeachment War (overthrow_ruler)
+letter_event = {
+	id = ateoe_cncl.401
+	desc = EVTDESC_ateoe_cncl_401
+	border = GFX_event_letter_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_cncl_401
+		clr_character_flag = faction_ateoe_impeach_ultimatum_taken
+		set_character_flag = ateoe_impeach_war_flag
+		war = {
+			target = FROM
+			casus_belli = overthrow_ruler
+			faction = faction_ateoe_impeach_ruler
+		}
+	}
+}
+
+# ateoe_cncl.402 -- Faction Leader Notified of Negotiated Settlement
+letter_event = {
+	id = ateoe_cncl.402
+	desc = EVTDESC_ateoe_cncl_402
+	border = GFX_event_letter_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_cncl_402
+		clr_character_flag = faction_ateoe_impeach_ultimatum_taken
+		prestige = 150
+	}
+}
+
+# ateoe_cncl.403 -- Faction Leader Notified of Peaceful Constitutional Abdication
+letter_event = {
+	id = ateoe_cncl.403
+	desc = EVTDESC_ateoe_cncl_403
+	border = GFX_event_letter_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_cncl_403
+		clr_character_flag = faction_ateoe_impeach_ultimatum_taken
+		prestige = 250
+	}
+}
+
+# ============================================================================
+# DISPATCHERS & ON-ACTION ROUTERS (500-503)
+# ============================================================================
+
+# ateoe_cncl.500 -- on_war_ended_victory (FROM = Winning Attacker, ROOT = Defeated Defender)
+character_event = {
+	id = ateoe_cncl.500
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		# If Winning Attacker won an Impeachment War, enforce constitutional laws on new liege!
+		if = {
+			limit = { FROM = { has_character_flag = ateoe_impeach_war_flag } }
+			FROM = {
+				clr_character_flag = ateoe_impeach_war_flag
+				liege = {
+					ateoe_enact_impeachment_reforms_effect = yes
+				}
+			}
+		}
+		# Defeated Defender checks: Cossack Krug of the Bulava or Vanguard Politburo Plenary
+		if = {
+			limit = {
+				ateoe_cncl_gov_voisko = yes
+				primary_title = { has_law = voisko_krug_recall_1 }
+				NOT = { has_character_modifier = ateoe_cncl_crisis_cd }
+			}
+			character_event = { id = ateoe_cncl.260 days = 12 }
+		}
+		else_if = {
+			limit = {
+				ateoe_cncl_gov_vanguard = yes
+				primary_title = {
+					OR = {
+						has_law = vanguard_politburo_quorum_1
+						has_law = vanguard_rectification_veto_1
+					}
+				}
+				NOT = { has_character_modifier = ateoe_cncl_crisis_cd }
+			}
+			random = {
+				chance = 50
+				character_event = { id = ateoe_cncl.220 days = 15 }
+			}
+		}
+	}
+}
+
+# ateoe_cncl.501 -- on_war_ended_defeat (FROM = Defeated Attacker, ROOT = Winning Defender)
+character_event = {
+	id = ateoe_cncl.501
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		FROM = {
+			clr_character_flag = ateoe_impeach_war_flag
+			if = {
+				limit = {
+					ateoe_cncl_gov_voisko = yes
+					primary_title = { has_law = voisko_krug_recall_1 }
+					NOT = { has_character_modifier = ateoe_cncl_crisis_cd }
+				}
+				character_event = { id = ateoe_cncl.260 days = 12 }
+			}
+			else_if = {
+				limit = {
+					ateoe_cncl_gov_vanguard = yes
+					primary_title = {
+						OR = {
+							has_law = vanguard_politburo_quorum_1
+							has_law = vanguard_rectification_veto_1
+						}
+					}
+					NOT = { has_character_modifier = ateoe_cncl_crisis_cd }
+				}
+				random = {
+					chance = 50
+					character_event = { id = ateoe_cncl.220 days = 15 }
+				}
+			}
+		}
+	}
+}
+
+# ateoe_cncl.502 -- on_new_holder_inheritance (ROOT = New Holder, FROM = Title)
+character_event = {
+	id = ateoe_cncl.502
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Zeus"
+		higher_tier_than = BARON
+		FROM = { is_primary_holder_title = yes }
+	}
+
+	immediate = {
+		ateoe_cleanup_council_state_effect = yes
+		# Inheritance Juicio de Residencia (Nusantara / Malaysia)
+		if = {
+			limit = {
+				ateoe_cncl_gov_nusantara = yes
+				primary_title = { has_law = nusantara_audiencia_residencia_1 }
+				NOT = { has_character_modifier = ateoe_cncl_residencia_cd }
+			}
+			character_event = { id = ateoe_cncl.240 days = 20 }
+		}
+		# Inheritance Silk Regency check for weak/minor heirs
+		if = {
+			limit = {
+				ateoe_has_silk_regency_government = yes
+				OR = {
+					is_adult = no
+					trait = incapable
+					AND = { NOT = { diplomacy = 6 } NOT = { stewardship = 6 } }
+				}
+			}
+			random = {
+				chance = 40
+				character_event = { id = ateoe_cncl.200 days = 30 }
+			}
+		}
+	}
+}
+
+# ateoe_cncl.503 -- Veto-Defiance Crisis Router (45% Roll After Option C Decree)
+character_event = {
+	id = ateoe_cncl.503
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Zeus"
+		NOT = { has_character_modifier = ateoe_cncl_crisis_cd }
+	}
+
+	immediate = {
+		if = {
+			limit = { ateoe_cncl_gov_vanguard = yes }
+			character_event = { id = ateoe_cncl.220 }
+		}
+		else_if = {
+			limit = { ateoe_cncl_gov_sarkari = yes }
+			character_event = { id = ateoe_cncl.245 }
+		}
+		else_if = {
+			limit = { ateoe_cncl_gov_nusantara = yes }
+			character_event = { id = ateoe_cncl.240 }
+		}
+		else_if = {
+			limit = { ateoe_cncl_gov_voisko = yes }
+			character_event = { id = ateoe_cncl.260 }
+		}
+		else_if = {
+			limit = { ateoe_cncl_gov_steppe = yes }
+			character_event = { id = ateoe_cncl.265 }
+		}
+		else_if = {
+			limit = { ateoe_cncl_gov_frontier = yes }
+			if = {
+				limit = { primary_title = { has_law = frontier_fono_consensus_1 } }
+				character_event = { id = ateoe_cncl.290 }
+			}
+			else = {
+				character_event = { id = ateoe_cncl.280 }
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					ateoe_cncl_gov_sinic = yes
+					ateoe_cncl_gov_five_yuan = yes
+					ateoe_cncl_gov_ritsuryo = yes
+				}
+			}
+			character_event = { id = ateoe_cncl.300 }
+		}
+		else_if = {
+			limit = { ateoe_has_silk_regency_government = yes }
+			character_event = { id = ateoe_cncl.200 }
+		}
+		else = {
+			character_event = { id = ateoe_cncl.100 }
+		}
+	}
+}

@@ -1,0 +1,153 @@
+# AWU - The Lantern Archive (map-wide society, prefix soc_lantern). Powers/quests/events: zz_ateoe_soc_lantern_* files.
+ateoe_lantern_archive = {
+	primary_attribute = learning
+	society_ranks_gfx = generic_ranks
+	opinion_to_other_members = +10
+	opinion_per_rank_above = +5
+	sound = hermetic_society_interface
+	society_influence = yes
+	active = { OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" } }
+	indestructible = yes
+
+	can_join_society = {
+		hidden_trigger = {
+			NAND = {
+				ai = yes
+				is_society_rank_full = { society = ateoe_lantern_archive rank = 1 }
+			}
+			NOT = { has_character_flag = society_join_block }
+			NOT = { trait = incapable }
+		}
+		age = 16
+		prisoner = no
+		OR = {
+			learning = 10
+			trait = scholar
+			trait = erudite
+			trait = genius
+			trait = quick
+			trait = theologian
+			trait = architect
+			trait = diligent
+		}
+	}
+
+	show_society = { age = 16 }
+	potential = {
+		age = 16
+		OR = {
+			society_member_of = ateoe_lantern_archive
+			ai = no
+			is_playable = yes
+			is_ruler = yes
+		}
+	}
+
+	society_rank = {
+		level = 1
+		limit = 100
+		startup_limit = 25
+		modifier = {
+			learning = 1
+			culture_techpoints = 0.05
+		}
+		decisions = {
+			ateoe_lantern_survey_ruins
+			ateoe_lantern_copy_texts
+			ateoe_soc_lantern_read_chronicle
+		}
+	}
+
+	society_rank = {
+		level = 2
+		limit = 120
+		startup_limit = 20
+		modifier = {
+			learning = 1
+			stewardship = 1
+			culture_techpoints = 0.08
+			economy_techpoints = 0.03
+		}
+		decisions = {
+			ateoe_lantern_lead_expedition
+			ateoe_lantern_teach_court
+		}
+	}
+
+	society_rank = {
+		level = 3
+		limit = 40
+		startup_limit = 8
+		modifier = {
+			learning = 2
+			culture_techpoints = 0.05
+			economy_techpoints = 0.05
+		}
+		decisions = {
+			ateoe_lantern_restore_machine
+			ateoe_lantern_open_black_shelf
+		}
+	}
+
+	society_rank = {
+		level = 4
+		limit = 5
+		startup_limit = 1
+		modifier = {
+			learning = 2
+			culture_techpoints = 0.05
+			economy_techpoints = 0.05
+			military_techpoints = 0.05
+		}
+		decisions = {
+			ateoe_lantern_great_unsealing
+		}
+	}
+
+	plots = { }
+
+	monthly_currency_gain = {
+		name = currency_name_ateoe_lantern_archive
+		per_attribute = { name = learning value = 0.5 }
+		has_trait = { trait = scholar value = 3 }
+		has_trait = { trait = erudite value = 3 }
+		has_trait = { trait = genius value = 3 }
+		has_trait = { trait = quick value = 2 }
+		has_trait = { trait = diligent value = 2 }
+		has_trait = { trait = patient value = 1 }
+		has_trait = { trait = humble value = 1 }
+		has_trait = { trait = architect value = 1 }
+		society_rank = { rank = 4 value = 10 }
+	}
+
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = { factor = 1.5 trait = scholar }
+		modifier = { factor = 1.5 trait = erudite }
+		modifier = { factor = 1.5 trait = genius }
+		modifier = { factor = 1.5 trait = quick }
+		modifier = { factor = 1.5 trait = diligent }
+	}
+
+	startup_populate = {
+		trigger = {
+			ai = yes
+			age = 16
+			is_in_society = no
+			controls_religion = no
+			prisoner = no
+			OR = {
+				learning = 10
+				trait = scholar
+				trait = erudite
+				trait = genius
+				trait = quick
+				trait = theologian
+				trait = architect
+				trait = diligent
+			}
+		}
+	}
+}

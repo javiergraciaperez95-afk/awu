@@ -1,0 +1,131 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_indonesia_targetted.txt)
+
+targetted_decisions = {
+	ateoe_indo_offer_kalosara = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = rivals
+		ai_check_interval = 60
+		from_potential = {
+			OR = {
+				culture = tolaki culture = sulawesi culture = buginese
+				culture = makassarese culture = butonese culture = banggai
+			}
+			is_landed = yes
+			age = 16
+			NOT = { trait = incapable }
+		}
+		potential = {
+			is_landed = yes
+			age = 16
+			NOT = { character = FROM }
+			OR = {
+				is_rival = FROM
+				NOT = { opinion = { who = FROM value = 10 } }
+			}
+		}
+		allow = {
+			is_within_diplo_range = FROM
+			prisoner = no
+			FROM = {
+				prisoner = no
+				prestige = 75
+				NOT = { has_character_modifier = ateoe_indo_cd_diplo }
+			}
+		}
+		effect = {
+			FROM = {
+				prestige = -75
+				add_character_modifier = { name = ateoe_indo_cd_diplo years = 5 hidden = yes }
+			}
+			character_event = { id = ateoe_indo.60 days = 3 }
+		}
+		ai_will_do = { factor = 0.15 }
+	}
+
+	ateoe_indo_alliance_exchange = {
+		only_playable = yes
+		filter = independent_rulers
+		ai_target_filter = independent_rulers
+		ai_check_interval = 60
+		from_potential = {
+			OR = {
+				culture = west_timor culture = east_timor culture = rotenese
+				culture = sumbanese culture = manggarai culture = sumba_flores culture = keiese
+			}
+			is_landed = yes
+			age = 16
+			NOT = { trait = incapable }
+		}
+		potential = {
+			is_landed = yes
+			age = 16
+			NOT = { character = FROM }
+			NOT = { war_with = FROM }
+			NOT = { has_non_aggression_pact_with = FROM }
+			OR = {
+				culture_group = timor
+				culture_group = maluku
+				culture_group = nusantaran
+			}
+		}
+		allow = {
+			is_within_diplo_range = FROM
+			prisoner = no
+			war = no
+			FROM = {
+				prisoner = no
+				war = no
+				wealth = 35
+				prestige = 50
+				NOT = { has_character_modifier = ateoe_indo_cd_diplo }
+			}
+		}
+		effect = {
+			FROM = {
+				wealth = -35
+				prestige = -50
+				add_character_modifier = { name = ateoe_indo_cd_diplo years = 6 hidden = yes }
+			}
+			character_event = { id = ateoe_indo.65 days = 3 }
+		}
+		ai_will_do = { factor = 0.1 }
+	}
+
+	ateoe_indo_host_megibung = {
+		only_playable = yes
+		filter = vassals
+		ai_target_filter = vassals
+		ai_check_interval = 60
+		from_potential = {
+			OR = {
+				culture = balinese culture = sasak_sumbawa culture = mbojo culture = osing
+			}
+			is_landed = yes
+			age = 16
+			NOT = { trait = incapable }
+		}
+		potential = {
+			vassal_of = FROM
+			age = 16
+			NOT = { character = FROM }
+		}
+		allow = {
+			prisoner = no
+			FROM = {
+				prisoner = no
+				wealth = 20
+				NOT = { has_character_modifier = ateoe_indo_cd_diplo }
+			}
+		}
+		effect = {
+			FROM = {
+				wealth = -20
+				prestige = 25
+				add_character_modifier = { name = ateoe_indo_cd_diplo years = 4 hidden = yes }
+			}
+			character_event = { id = ateoe_indo.70 days = 2 }
+		}
+		ai_will_do = { factor = 0.2 }
+	}
+}

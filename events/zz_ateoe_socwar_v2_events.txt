@@ -1,0 +1,603 @@
+# ATEO Expanded - Plan 07 Inter-Society Clashes v2 (namespace ateoe_socwar_v2)
+namespace = ateoe_socwar_v2
+
+character_event = {
+	id = ateoe_socwar_v2.1
+	hide_window = yes
+	is_triggered_only = yes
+	ai = no
+	prisoner = no
+	trigger = {
+		ai = no
+		prisoner = no
+		is_in_society = yes
+		NOT = { has_character_modifier = ateoe_socwar_v2_cd }
+		OR = {
+			society_member_of = ateoe_iron_barracoon
+			society_member_of = ateoe_green_smoke
+			society_member_of = ateoe_meridian_company
+			society_member_of = ateoe_crimson_mat
+			society_member_of = ateoe_sluice_seed
+			society_member_of = ateoe_parlor_seals
+			society_member_of = ateoe_painted_barge
+			society_member_of = ateoe_plumb_wedge
+			society_member_of = ateoe_spade_vein
+			society_member_of = ateoe_indigo_register
+			society_member_of = ateoe_escort_pennants
+			society_member_of = ateoe_white_thread
+			society_member_of = ateoe_lantern_archive
+			society_member_of = ateoe_tide_compact
+			society_member_of = ateoe_night_bazaar
+			society_member_of = banking_society
+			society_member_of = hermetics
+		}
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_socwar_v2_cd years = 5 hidden = yes }
+		random_list = {
+			30 = { }
+			15 = {
+				trigger = {
+					OR = {
+						society_member_of = ateoe_iron_barracoon
+						society_member_of = ateoe_escort_pennants
+						society_member_of = ateoe_white_thread
+					}
+				}
+				character_event = { id = ateoe_socwar_v2.10 days = 10 random = 20 }
+			}
+			15 = {
+				trigger = {
+					OR = {
+						society_member_of = ateoe_green_smoke
+						society_member_of = ateoe_sluice_seed
+					}
+				}
+				character_event = { id = ateoe_socwar_v2.11 days = 10 random = 20 }
+			}
+			15 = {
+				trigger = {
+					OR = {
+						society_member_of = ateoe_spade_vein
+						society_member_of = ateoe_lantern_archive
+					}
+				}
+				character_event = { id = ateoe_socwar_v2.12 days = 10 random = 20 }
+			}
+			15 = {
+				trigger = {
+					OR = {
+						society_member_of = ateoe_meridian_company
+						society_member_of = ateoe_tide_compact
+					}
+				}
+				character_event = { id = ateoe_socwar_v2.13 days = 10 random = 20 }
+			}
+			15 = {
+				trigger = {
+					OR = {
+						society_member_of = ateoe_crimson_mat
+						society_member_of = banking_society
+					}
+				}
+				character_event = { id = ateoe_socwar_v2.14 days = 10 random = 20 }
+			}
+			15 = {
+				trigger = {
+					OR = {
+						society_member_of = ateoe_painted_barge
+						society_member_of = ateoe_parlor_seals
+					}
+				}
+				character_event = { id = ateoe_socwar_v2.15 days = 10 random = 20 }
+			}
+			15 = {
+				trigger = {
+					OR = {
+						society_member_of = ateoe_night_bazaar
+						society_member_of = ateoe_escort_pennants
+					}
+				}
+				character_event = { id = ateoe_socwar_v2.16 days = 10 random = 20 }
+			}
+			15 = {
+				trigger = {
+					OR = {
+						society_member_of = ateoe_plumb_wedge
+						society_member_of = ateoe_spade_vein
+					}
+				}
+				character_event = { id = ateoe_socwar_v2.17 days = 10 random = 20 }
+			}
+			15 = {
+				trigger = {
+					OR = {
+						society_member_of = ateoe_indigo_register
+						society_member_of = hermetics
+					}
+				}
+				character_event = { id = ateoe_socwar_v2.18 days = 10 random = 20 }
+			}
+			15 = {
+				trigger = {
+					OR = {
+						society_member_of = ateoe_parlor_seals
+						society_member_of = ateoe_plumb_wedge
+						society_member_of = ateoe_escort_pennants
+					}
+				}
+				character_event = { id = ateoe_socwar_v2.19 days = 10 random = 20 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_socwar_v2.10
+	title = ateoe_socwar_v2_10_t
+	desc = ateoe_socwar_v2_10_d
+	picture = GFX_evt_ateoe_c2_socwar_intrigue
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_socwar_v2_10_a
+		random_list = {
+			65 = {
+				wealth = 110
+				piety = -60
+				change_society_currency = 40
+				ateoe_socwar_dislike_thread = yes
+				add_character_modifier = { name = ateoe_socwar_blacklisted years = 3 }
+			}
+			35 = {
+				wealth = -40
+				prestige = -50
+				piety = -60
+				ateoe_socwar_dislike_thread = yes
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2 trait = greedy }
+			modifier = { factor = 0.2 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_10_b
+		trigger = { wealth = 30 }
+		wealth = -30
+		prestige = 75
+		piety = 50
+		change_society_currency = 75
+		ateoe_socwar_like_thread = yes
+		add_character_modifier = { name = ateoe_socwar_thread_favour years = 4 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 1.5 trait = just }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_10_c
+		prestige = -15
+		change_society_currency = -20
+		ai_chance = { factor = 15 }
+	}
+}
+
+character_event = {
+	id = ateoe_socwar_v2.11
+	title = ateoe_socwar_v2_11_t
+	desc = ateoe_socwar_v2_11_d
+	picture = GFX_evt_ateoe_c2_thread_herbs
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_socwar_v2_11_a
+		random_list = {
+			60 = {
+				wealth = 120
+				piety = -50
+				add_character_modifier = { name = ateoe_socwar_bazaar_favour years = 4 }
+			}
+			40 = {
+				wealth = -35
+				piety = -40
+				add_character_modifier = { name = ateoe_socwar_blacklisted years = 3 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 1.8 trait = deceitful }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_11_b
+		trigger = { wealth = 35 }
+		wealth = -35
+		economy_techpoints = 30
+		change_society_currency = 70
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 1.5 trait = diligent }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_11_c
+		prestige = -15
+		change_society_currency = -15
+		ai_chance = { factor = 15 }
+	}
+}
+
+character_event = {
+	id = ateoe_socwar_v2.12
+	title = ateoe_socwar_v2_12_t
+	desc = ateoe_socwar_v2_12_d
+	picture = GFX_evt_ateoe_c2_ruins_vault
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_socwar_v2_12_a
+		random_list = {
+			65 = {
+				wealth = 125
+				culture_techpoints = 20
+				ateoe_socwar_dislike_lantern = yes
+				add_character_modifier = { name = ateoe_socwar_blacklisted years = 2 }
+			}
+			35 = {
+				wealth = -45
+				prestige = -40
+				ateoe_socwar_dislike_lantern = yes
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 1.8 trait = greedy }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_12_b
+		trigger = { wealth = 40 }
+		wealth = -40
+		culture_techpoints = 45
+		change_society_currency = 80
+		ateoe_socwar_like_lantern = yes
+		add_character_modifier = { name = ateoe_socwar_archive_favour years = 4 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 1.6 trait = scholar }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_12_c
+		prestige = -15
+		change_society_currency = -20
+		ai_chance = { factor = 15 }
+	}
+}
+
+character_event = {
+	id = ateoe_socwar_v2.13
+	title = ateoe_socwar_v2_13_t
+	desc = ateoe_socwar_v2_13_d
+	picture = GFX_evt_ateoe_casa_fleet
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_socwar_v2_13_a
+		random_list = {
+			60 = {
+				wealth = 115
+				prestige = 40
+				ateoe_socwar_dislike_tide = yes
+			}
+			40 = {
+				wealth = -50
+				prestige = -35
+				ateoe_socwar_dislike_tide = yes
+				add_character_modifier = { name = ateoe_socwar_blacklisted years = 3 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 1.6 trait = ambitious }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_13_b
+		trigger = { wealth = 35 }
+		wealth = -35
+		change_society_currency = 75
+		economy_techpoints = 25
+		ateoe_socwar_like_tide = yes
+		add_character_modifier = { name = ateoe_socwar_compact_favour years = 4 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 1.5 trait = patient }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_13_c
+		prestige = -15
+		change_society_currency = -15
+		ai_chance = { factor = 15 }
+	}
+}
+
+character_event = {
+	id = ateoe_socwar_v2.14
+	title = ateoe_socwar_v2_14_t
+	desc = ateoe_socwar_v2_14_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_socwar_v2_14_a
+		random_list = {
+			60 = {
+				wealth = 135
+				change_society_currency = 50
+				prestige = -25
+				add_character_modifier = { name = ateoe_socwar_blacklisted years = 2 }
+			}
+			40 = {
+				wealth = -60
+				prestige = -45
+				change_society_currency = -25
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 1.8 trait = greedy }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_14_b
+		trigger = { wealth = 45 }
+		wealth = -45
+		prestige = 70
+		economy_techpoints = 25
+		change_society_currency = 65
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 1.5 trait = just }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_14_c
+		prestige = -15
+		change_society_currency = -20
+		ai_chance = { factor = 15 }
+	}
+}
+
+character_event = {
+	id = ateoe_socwar_v2.15
+	title = ateoe_socwar_v2_15_t
+	desc = ateoe_socwar_v2_15_d
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_socwar_v2_15_a
+		trigger = { intrigue = 8 }
+		random_list = {
+			65 = {
+				prestige = 90
+				change_society_currency = 70
+			}
+			35 = {
+				prestige = -50
+				add_character_modifier = { name = ateoe_socwar_blacklisted years = 3 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 1.5 intrigue = 12 }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_15_b
+		trigger = { wealth = 30 }
+		wealth = -30
+		change_society_currency = 80
+		prestige = 45
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 1.5 diplomacy = 12 }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_15_c
+		prestige = -15
+		change_society_currency = -15
+		ai_chance = { factor = 15 }
+	}
+}
+
+character_event = {
+	id = ateoe_socwar_v2.16
+	title = ateoe_socwar_v2_16_t
+	desc = ateoe_socwar_v2_16_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_socwar_v2_16_a
+		random_list = {
+			60 = {
+				wealth = 110
+				change_society_currency = 60
+				ateoe_socwar_dislike_bazaar = yes
+				add_character_modifier = { name = ateoe_socwar_blacklisted years = 2 }
+			}
+			40 = {
+				wealth = -45
+				add_trait_wounded_effect = yes
+				ateoe_socwar_dislike_bazaar = yes
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 1.6 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_16_b
+		trigger = { wealth = 35 }
+		wealth = -35
+		prestige = 75
+		military_techpoints = 25
+		change_society_currency = 50
+		ateoe_socwar_like_bazaar = yes
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 1.4 trait = shrewd }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_16_c
+		prestige = -15
+		change_society_currency = -20
+		ai_chance = { factor = 15 }
+	}
+}
+
+character_event = {
+	id = ateoe_socwar_v2.17
+	title = ateoe_socwar_v2_17_t
+	desc = ateoe_socwar_v2_17_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_socwar_v2_17_a
+		random_list = {
+			65 = {
+				military_techpoints = 30
+				change_society_currency = 65
+				wealth = -25
+			}
+			35 = {
+				wealth = -50
+				prestige = -35
+				add_trait_wounded_effect = yes
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 1.5 martial = 12 }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_17_b
+		trigger = { wealth = 40 }
+		wealth = -40
+		culture_techpoints = 25
+		prestige = 60
+		change_society_currency = 55
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 1.5 stewardship = 12 }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_17_c
+		prestige = -15
+		change_society_currency = -15
+		ai_chance = { factor = 15 }
+	}
+}
+
+character_event = {
+	id = ateoe_socwar_v2.18
+	title = ateoe_socwar_v2_18_t
+	desc = ateoe_socwar_v2_18_d
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_socwar_v2_18_a
+		trigger = { learning = 8 }
+		random_list = {
+			65 = {
+				prestige = 95
+				culture_techpoints = 30
+				change_society_currency = 70
+			}
+			35 = {
+				prestige = -50
+				change_society_currency = -25
+				add_character_modifier = { name = ateoe_socwar_tainted_page years = 4 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 1.6 learning = 12 }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_18_b
+		trigger = { wealth = 40 }
+		wealth = -40
+		change_society_currency = 75
+		prestige = 50
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 1.4 trait = erudite }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_18_c
+		prestige = -15
+		change_society_currency = -20
+		ai_chance = { factor = 15 }
+	}
+}
+
+character_event = {
+	id = ateoe_socwar_v2.19
+	title = ateoe_socwar_v2_19_t
+	desc = ateoe_socwar_v2_19_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_socwar_v2_19_a
+		trigger = { wealth = 50 }
+		wealth = -50
+		add_character_modifier = { name = ateoe_socwar_v2_scourge_coalition years = 6 }
+		change_society_currency = 110
+		prestige = 80
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 1.5 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_19_b
+		random_list = {
+			60 = {
+				wealth = 100
+				prestige = 40
+				add_character_modifier = { name = ateoe_socwar_blacklisted years = 3 }
+			}
+			40 = {
+				wealth = -40
+				prestige = -60
+				add_character_modifier = { name = ateoe_socwar_blacklisted years = 4 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 1.8 trait = cynical }
+		}
+	}
+	option = {
+		name = ateoe_socwar_v2_19_c
+		prestige = -20
+		change_society_currency = -25
+		ai_chance = { factor = 15 }
+	}
+}

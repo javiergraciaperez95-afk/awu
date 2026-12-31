@@ -1,0 +1,235 @@
+# A World Unmade (AWU) - Gran Yong Survival & Imperial Restoration Decisions (3000-3002+)
+
+decisions = {
+
+	# 1. Seal the Northern Dikes (+15 Cohesion, removes Dike Crisis; 180-day cooldown)
+	awu_repair_yellow_dikes = {
+		ai = no
+		only_playable = yes
+		is_high_prio = yes
+
+		potential = {
+			has_landed_title = e_awu_yong
+			has_global_flag = awu_act1_dike_crisis
+			NOT = { has_global_flag = awu_china_shattered }
+			NOT = { has_global_flag = awu_yong_survived }
+			OR = {
+				NOT = { has_global_flag = awu_dec_dikes_repaired }
+				had_global_flag = { flag = awu_dec_dikes_repaired days = 180 }
+			}
+		}
+
+		allow = {
+			wealth = 200
+			is_incapable = no
+		}
+
+		effect = {
+			clr_global_flag = awu_dec_dikes_repaired
+			set_global_flag = awu_dec_dikes_repaired
+			wealth = -200
+			remove_character_modifier = awu_china_dike_crisis
+			1765 = {
+				change_variable = { which = awu_mandate_cohesion value = 15 }
+			}
+			custom_tooltip = { text = AWU_COHESION_PLUS_15 }
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# 2. Grant Yangtze Viceroy Charters (+15 Cohesion, fiscal concession, secures 1 viceroy; 150-day cooldown)
+	awu_concede_viceroy_charters = {
+		ai = no
+		only_playable = yes
+		is_high_prio = yes
+
+		potential = {
+			has_landed_title = e_awu_yong
+			has_global_flag = awu_yong_initialized
+			NOT = { has_global_flag = awu_china_shattered }
+			NOT = { has_global_flag = awu_yong_survived }
+			OR = {
+				NOT = { has_global_flag = awu_dec_charters_conceded }
+				had_global_flag = { flag = awu_dec_charters_conceded days = 150 }
+			}
+		}
+
+		allow = {
+			prestige = 150
+			is_incapable = no
+		}
+
+		effect = {
+			clr_global_flag = awu_dec_charters_conceded
+			set_global_flag = awu_dec_charters_conceded
+			prestige = -150
+			add_character_modifier = {
+				name = awu_viceroy_charter_conceded
+				years = 2
+			}
+			1765 = {
+				change_variable = { which = awu_mandate_cohesion value = 15 }
+			}
+			random_vassal = {
+				limit = {
+					tier = KING
+					NOT = { has_character_flag = awu_loyal_viceroy }
+				}
+				clr_character_flag = awu_rebel_autonomy
+				clr_character_flag = awu_conspirator_viceroy
+				set_character_flag = awu_loyal_viceroy
+			}
+			custom_tooltip = { text = AWU_COHESION_PLUS_15 }
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# 3. Purge the Court Factions (+12 Cohesion, clears Broken Regency; 120-day cooldown)
+	awu_purge_court_factions = {
+		ai = no
+		only_playable = yes
+		is_high_prio = yes
+
+		potential = {
+			has_landed_title = e_awu_yong
+			has_global_flag = awu_act2_succession
+			NOT = { has_global_flag = awu_china_shattered }
+			NOT = { has_global_flag = awu_yong_survived }
+			OR = {
+				NOT = { has_global_flag = awu_dec_court_purged }
+				had_global_flag = { flag = awu_dec_court_purged days = 120 }
+			}
+		}
+
+		allow = {
+			prestige = 150
+			piety = 100
+			is_incapable = no
+		}
+
+		effect = {
+			clr_global_flag = awu_dec_court_purged
+			set_global_flag = awu_dec_court_purged
+			prestige = -150
+			piety = -100
+			remove_character_modifier = awu_china_broken_regency
+			1765 = {
+				change_variable = { which = awu_mandate_cohesion value = 12 }
+			}
+			custom_tooltip = { text = AWU_COHESION_PLUS_12 }
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# 4. Rally the Loyal Banners (+8 Cohesion, raises Nanjing emergency guard; 150-day cooldown)
+	awu_rally_loyal_banners = {
+		ai = no
+		only_playable = yes
+		is_high_prio = yes
+
+		potential = {
+			has_landed_title = e_awu_yong
+			has_global_flag = awu_yong_initialized
+			NOT = { has_global_flag = awu_china_shattered }
+			NOT = { has_global_flag = awu_yong_survived }
+			OR = {
+				NOT = { has_global_flag = awu_dec_banners_rallied }
+				had_global_flag = { flag = awu_dec_banners_rallied days = 150 }
+			}
+		}
+
+		allow = {
+			wealth = 150
+			prestige = 100
+			is_incapable = no
+		}
+
+		effect = {
+			clr_global_flag = awu_dec_banners_rallied
+			set_global_flag = awu_dec_banners_rallied
+			wealth = -150
+			prestige = -100
+			1765 = {
+				change_variable = { which = awu_mandate_cohesion value = 8 }
+			}
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 1200 1200 }
+							pikemen = { 800 800 }
+							archers = { 1000 1000 }
+							light_cavalry = { 500 500 }
+						}
+						attrition = 0.5
+						maintenance_multiplier = 0.25
+						disband_on_peace = no
+					}
+				}
+			}
+			custom_tooltip = { text = AWU_COHESION_PLUS_8 }
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	# 5. Post-Collapse Imperial Restoration: Reforge the Celestial Mandate
+	awu_reforge_celestial_mandate = {
+		ai_check_interval = 60
+		only_independent = yes
+		is_high_prio = yes
+
+		potential = {
+			has_global_flag = awu_china_shattered
+			NOT = { has_global_flag = awu_mandate_reforged }
+			NOT = { has_landed_title = e_awu_yong }
+			independent = yes
+			higher_tier_than = DUKE
+			culture_group = han
+		}
+
+		allow = {
+			war = no
+			is_incapable = no
+			num_of_king_titles = 3
+			realm_size = 120
+			wealth = 500
+			OR = {
+				has_artifact = awu_broken_imperial_seal
+				prestige = 3000
+			}
+		}
+
+		effect = {
+			set_global_flag = awu_mandate_reforged
+			wealth = -500
+			prestige = 1000
+			e_awu_yong = {
+				grant_title = ROOT
+			}
+			add_character_modifier = {
+				name = awu_mandate_restored
+				years = 20
+			}
+			narrative_event = { id = awu_collapse.600 days = 1 }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

@@ -1,0 +1,779 @@
+# ATEO Expanded - clashes between the four societies (namespace ateoe_socwar)
+#   1 dispatcher (hidden)  10-19 clash events  91-94 balance decay (hidden)
+# Balance: global flags ateoe_socwar_<society>_1/_2/_3 mark each society's ascendancy. Rising a society lowers the odds of
+# its rivals' success in later clashes. Flags decay 10 years after each rise.
+
+namespace = ateoe_socwar
+
+character_event = {
+	id = ateoe_socwar.1
+	ai = no
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		NOT = { has_character_modifier = ateoe_socwar_cd }
+		ateoe_socwar_any_inv = yes
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_socwar_cd years = 4 hidden = yes }
+		random_list = {
+			10 = {
+				character_event = { id = ateoe_socwar.10 }
+				modifier = {
+					factor = 0
+					NOR = {
+						ateoe_socwar_inv_lantern = yes
+						ateoe_socwar_inv_bazaar = yes
+					}
+				}
+				modifier = { factor = 1.5 has_global_flag = ateoe_socwar_bazaar_2 }
+			}
+			10 = {
+				character_event = { id = ateoe_socwar.11 }
+				modifier = {
+					factor = 0
+					NOR = {
+						ateoe_socwar_inv_thread = yes
+						ateoe_socwar_inv_tide = yes
+					}
+				}
+				modifier = { factor = 1.5 has_global_flag = ateoe_socwar_thread_2 }
+				modifier = { factor = 1.5 has_global_flag = ateoe_socwar_tide_2 }
+			}
+			10 = {
+				character_event = { id = ateoe_socwar.12 }
+				modifier = {
+					factor = 0
+					NOR = {
+						ateoe_socwar_inv_bazaar = yes
+						ateoe_socwar_inv_tide = yes
+					}
+				}
+				modifier = { factor = 1.5 has_global_flag = ateoe_socwar_bazaar_2 }
+			}
+			10 = {
+				character_event = { id = ateoe_socwar.13 }
+				modifier = {
+					factor = 0
+					NOR = {
+						ateoe_socwar_inv_lantern = yes
+						ateoe_socwar_inv_thread = yes
+					}
+				}
+				modifier = { factor = 1.5 has_global_flag = ateoe_socwar_lantern_2 }
+				modifier = { factor = 1.5 has_global_flag = ateoe_socwar_thread_2 }
+			}
+			10 = {
+				character_event = { id = ateoe_socwar.14 }
+				modifier = {
+					factor = 0
+					NOR = {
+						ateoe_socwar_inv_tide = yes
+					}
+				}
+				modifier = { factor = 2 has_global_flag = ateoe_socwar_casa_foothold }
+			}
+			10 = {
+				character_event = { id = ateoe_socwar.15 }
+				modifier = {
+					factor = 0
+					NOR = {
+						ateoe_socwar_inv_lantern = yes
+						ateoe_socwar_inv_tide = yes
+						ateoe_socwar_inv_thread = yes
+					}
+				}
+			}
+			10 = {
+				character_event = { id = ateoe_socwar.16 }
+				modifier = {
+					factor = 0
+					NOR = {
+						ateoe_socwar_inv_thread = yes
+						ateoe_socwar_inv_bazaar = yes
+					}
+				}
+				modifier = { factor = 1.5 has_global_flag = ateoe_socwar_bazaar_2 }
+			}
+			10 = {
+				character_event = { id = ateoe_socwar.17 }
+				modifier = {
+					factor = 0
+					NOR = {
+						ateoe_socwar_inv_tide = yes
+						ateoe_socwar_inv_lantern = yes
+					}
+				}
+				modifier = { factor = 1.5 has_global_flag = ateoe_socwar_tide_2 }
+			}
+			10 = {
+				character_event = { id = ateoe_socwar.18 }
+				modifier = {
+					factor = 0
+					NOR = {
+						ateoe_socwar_inv_lantern = yes
+						ateoe_socwar_inv_tide = yes
+					}
+				}
+				modifier = { factor = 2 has_global_flag = ateoe_socwar_casa_foothold }
+			}
+			15 = {
+				character_event = { id = ateoe_socwar.19 }
+				modifier = {
+					factor = 0
+					NOT = { ateoe_socwar_any_high = yes }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_socwar.10
+	title = ateoe_socwar_10_t
+	desc = ateoe_socwar_10_desc
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		OR = {
+			ateoe_socwar_inv_lantern = yes
+			ateoe_socwar_inv_bazaar = yes
+		}
+	}
+	option = {
+		name = ateoe_socwar_10_a
+		random_list = {
+			60 = {
+				prestige = 9
+				culture_techpoints = 5
+				if = { limit = { society_member_of = ateoe_lantern_archive } change_society_currency = 40 }
+				ateoe_socwar_like_lantern = yes
+				ateoe_socwar_rise_lantern = yes
+				ateoe_socwar_fall_bazaar = yes
+				modifier = { factor = 0.6 has_global_flag = ateoe_socwar_bazaar_2 }
+			}
+			40 = {
+				prestige = -5
+				ateoe_socwar_rise_bazaar = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_10_b
+		trigger = { wealth = 60 }
+		wealth = -60
+		add_artifact = ateoe_ruins_atlas
+		culture_techpoints = 4
+		add_character_modifier = { name = ateoe_socwar_bazaar_favour years = 5 }
+		if = { limit = { society_member_of = ateoe_night_bazaar } change_society_currency = 30 }
+		ateoe_socwar_dislike_lantern = yes
+		ateoe_socwar_rise_bazaar = yes
+		if = { limit = { society_member_of = ateoe_lantern_archive } add_character_modifier = { name = ateoe_socwar_blacklisted years = 3 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_10_c
+		prestige = -2
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_socwar.11
+	title = ateoe_socwar_11_t
+	desc = ateoe_socwar_11_desc
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		OR = {
+			ateoe_socwar_inv_thread = yes
+			ateoe_socwar_inv_tide = yes
+		}
+	}
+	option = {
+		name = ateoe_socwar_11_a
+		if = {
+			limit = { capital_scope = { is_coastal = yes } }
+			capital_scope = { add_province_modifier = { name = ateoe_socwar_closed_port years = 5 } }
+		}
+		prestige = 6
+		if = { limit = { society_member_of = ateoe_white_thread } change_society_currency = 30 }
+		ateoe_socwar_like_thread = yes
+		ateoe_socwar_dislike_tide = yes
+		ateoe_socwar_rise_thread = yes
+		ateoe_socwar_fall_tide = yes
+		if = { limit = { society_member_of = ateoe_tide_compact } add_character_modifier = { name = ateoe_socwar_blacklisted years = 3 } }
+		add_character_modifier = { name = ateoe_socwar_thread_favour years = 3 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_11_b
+		if = {
+			limit = { capital_scope = { is_coastal = yes } }
+			capital_scope = { add_province_modifier = { name = ateoe_socwar_open_port years = 5 } }
+		}
+		if = { limit = { society_member_of = ateoe_tide_compact } change_society_currency = 30 }
+		ateoe_socwar_like_tide = yes
+		ateoe_socwar_dislike_thread = yes
+		ateoe_socwar_rise_tide = yes
+		ateoe_socwar_fall_thread = yes
+		if = { limit = { society_member_of = ateoe_white_thread } add_character_modifier = { name = ateoe_socwar_blacklisted years = 3 } }
+		random = {
+			chance = 30
+			modifier = { factor = 1.5 has_global_flag = ateoe_socwar_thread_2 }
+			add_character_modifier = { name = ateoe_socwar_fever_scare years = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_11_c
+		trigger = { wealth = 40 }
+		wealth = -40
+		prestige = 10
+		ateoe_socwar_like_thread = yes
+		ateoe_socwar_like_tide = yes
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_socwar.12
+	title = ateoe_socwar_12_t
+	desc = ateoe_socwar_12_desc
+	picture = GFX_evt_ateoe_c2_socwar_intrigue
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		OR = {
+			ateoe_socwar_inv_bazaar = yes
+			ateoe_socwar_inv_tide = yes
+		}
+	}
+	option = {
+		name = ateoe_socwar_12_a
+		prestige = 9
+		if = { limit = { society_member_of = ateoe_tide_compact } change_society_currency = 30 }
+		ateoe_socwar_like_tide = yes
+		ateoe_socwar_dislike_bazaar = yes
+		ateoe_socwar_rise_tide = yes
+		ateoe_socwar_fall_bazaar = yes
+		if = { limit = { society_member_of = ateoe_night_bazaar } add_character_modifier = { name = ateoe_socwar_blacklisted years = 3 } }
+		random = {
+			chance = 25
+			modifier = { factor = 1.6 has_global_flag = ateoe_socwar_bazaar_2 }
+			add_character_modifier = { name = ateoe_socwar_blacklisted years = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_12_b
+		trigger = { wealth = 50 }
+		wealth = -50
+		prestige = -4
+		add_character_modifier = { name = ateoe_socwar_bazaar_favour years = 5 }
+		if = { limit = { society_member_of = ateoe_night_bazaar } change_society_currency = 40 }
+		ateoe_socwar_like_bazaar = yes
+		ateoe_socwar_dislike_tide = yes
+		ateoe_socwar_rise_bazaar = yes
+		ateoe_socwar_fall_tide = yes
+		if = { limit = { society_member_of = ateoe_tide_compact } add_character_modifier = { name = ateoe_socwar_blacklisted years = 3 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_12_c
+		trigger = { capital_scope = { is_coastal = yes } }
+		random_list = {
+			55 = {
+				wealth = 36
+				prestige = 6
+				modifier = { factor = 0.7 has_global_flag = ateoe_socwar_bazaar_2 }
+			}
+			45 = {
+				wealth = -25
+				add_character_modifier = { name = ateoe_socwar_blacklisted years = 2 }
+			}
+		}
+		ateoe_socwar_dislike_bazaar = yes
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_socwar.13
+	title = ateoe_socwar_13_t
+	desc = ateoe_socwar_13_desc
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		OR = {
+			ateoe_socwar_inv_lantern = yes
+			ateoe_socwar_inv_thread = yes
+		}
+	}
+	option = {
+		name = ateoe_socwar_13_a
+		random_list = {
+			50 = {
+				add_character_modifier = { name = ateoe_socwar_thread_favour years = 5 }
+				if = { limit = { society_member_of = ateoe_white_thread } change_society_currency = 40 }
+				prestige = 8
+			}
+			50 = {
+				add_character_modifier = { name = ateoe_socwar_tainted_page years = 5 }
+				culture_techpoints = 6
+			}
+		}
+		ateoe_socwar_like_thread = yes
+		ateoe_socwar_dislike_lantern = yes
+		ateoe_socwar_rise_thread = yes
+		ateoe_socwar_fall_lantern = yes
+		if = { limit = { society_member_of = ateoe_lantern_archive } add_character_modifier = { name = ateoe_socwar_blacklisted years = 3 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_13_b
+		prestige = 9
+		if = { limit = { society_member_of = ateoe_lantern_archive } change_society_currency = 40 }
+		ateoe_socwar_like_lantern = yes
+		ateoe_socwar_dislike_thread = yes
+		ateoe_socwar_rise_lantern = yes
+		ateoe_socwar_fall_thread = yes
+		if = { limit = { society_member_of = ateoe_white_thread } add_character_modifier = { name = ateoe_socwar_blacklisted years = 3 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_13_c
+		trigger = { learning = 10 }
+		culture_techpoints = 5
+		prestige = 8
+		ateoe_socwar_like_lantern = yes
+		ateoe_socwar_like_thread = yes
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_socwar.14
+	title = ateoe_socwar_14_t
+	desc = ateoe_socwar_14_desc
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		OR = {
+			ateoe_socwar_inv_tide = yes
+		}
+	}
+	option = {
+		name = ateoe_socwar_14_a
+		wealth = 50
+		prestige = -8
+		ateoe_socwar_dislike_tide = yes
+		ateoe_socwar_fall_tide = yes
+		if = { limit = { society_member_of = ateoe_tide_compact } add_character_modifier = { name = ateoe_socwar_blacklisted years = 3 } }
+		set_global_flag = ateoe_socwar_casa_foothold
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_14_b
+		wealth = -20
+		prestige = 12
+		if = { limit = { society_member_of = ateoe_tide_compact } change_society_currency = 40 }
+		ateoe_socwar_like_tide = yes
+		ateoe_socwar_rise_tide = yes
+		clr_global_flag = ateoe_socwar_casa_foothold
+		add_character_modifier = { name = ateoe_socwar_compact_favour years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_14_c
+		wealth = 30
+		if = { limit = { society_member_of = ateoe_night_bazaar } change_society_currency = 40 }
+		ateoe_socwar_dislike_tide = yes
+		ateoe_socwar_rise_bazaar = yes
+		ateoe_socwar_fall_tide = yes
+		if = { limit = { society_member_of = ateoe_tide_compact } add_character_modifier = { name = ateoe_socwar_blacklisted years = 3 } }
+		set_global_flag = ateoe_socwar_casa_foothold
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_socwar.15
+	title = ateoe_socwar_15_t
+	desc = ateoe_socwar_15_desc
+	picture = GFX_evt_ateoe_c2_socwar_intrigue
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		OR = {
+			ateoe_socwar_inv_lantern = yes
+			ateoe_socwar_inv_tide = yes
+			ateoe_socwar_inv_thread = yes
+		}
+		any_realm_province = {
+			has_province_modifier = ateoe_ruins_site
+			NOT = { has_province_modifier = ateoe_ruins_underway }
+			NOT = { has_province_modifier = ateoe_ruins_cd }
+			NOT = { has_province_modifier = ateoe_ruins_archive }
+		}
+	}
+	immediate = {
+		random_realm_province = {
+			limit = {
+				has_province_modifier = ateoe_ruins_site
+				NOT = { has_province_modifier = ateoe_ruins_underway }
+				NOT = { has_province_modifier = ateoe_ruins_cd }
+				NOT = { has_province_modifier = ateoe_ruins_archive }
+			}
+			save_event_target_as = ateoe_socwar_prov
+			add_province_modifier = { name = ateoe_ruins_cd years = 10 }
+		}
+	}
+	option = {
+		name = ateoe_socwar_15_a
+		event_target:ateoe_socwar_prov = { add_province_modifier = { name = ateoe_ruins_archive duration = -1 } }
+		culture_techpoints = 8
+		prestige = 9
+		if = { limit = { society_member_of = ateoe_lantern_archive } change_society_currency = 40 }
+		ateoe_socwar_like_lantern = yes
+		ateoe_socwar_rise_lantern = yes
+		add_character_modifier = { name = ateoe_socwar_archive_favour years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_15_b
+		event_target:ateoe_socwar_prov = { add_province_modifier = { name = ateoe_ruins_market duration = -1 } }
+		wealth = 50
+		prestige = 5
+		if = { limit = { society_member_of = ateoe_tide_compact } change_society_currency = 40 }
+		ateoe_socwar_like_tide = yes
+		ateoe_socwar_rise_tide = yes
+		add_character_modifier = { name = ateoe_socwar_compact_favour years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_15_c
+		event_target:ateoe_socwar_prov = { add_province_modifier = { name = ateoe_ruins_pilgrims duration = -1 } }
+		prestige = 10
+		if = { limit = { society_member_of = ateoe_white_thread } change_society_currency = 40 }
+		ateoe_socwar_like_thread = yes
+		ateoe_socwar_rise_thread = yes
+		add_character_modifier = { name = ateoe_socwar_thread_favour years = 5 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_socwar.16
+	title = ateoe_socwar_16_t
+	desc = ateoe_socwar_16_desc
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		OR = {
+			ateoe_socwar_inv_thread = yes
+			ateoe_socwar_inv_bazaar = yes
+		}
+	}
+	option = {
+		name = ateoe_socwar_16_a
+		prestige = 8
+		if = { limit = { society_member_of = ateoe_white_thread } change_society_currency = 30 }
+		ateoe_socwar_like_thread = yes
+		ateoe_socwar_dislike_bazaar = yes
+		ateoe_socwar_rise_thread = yes
+		ateoe_socwar_fall_bazaar = yes
+		if = { limit = { society_member_of = ateoe_night_bazaar } add_character_modifier = { name = ateoe_socwar_blacklisted years = 3 } }
+		random = {
+			chance = 30
+			modifier = { factor = 1.5 has_global_flag = ateoe_socwar_bazaar_2 }
+			add_character_modifier = { name = ateoe_socwar_blacklisted years = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_16_b
+		wealth = 45
+		if = { limit = { society_member_of = ateoe_night_bazaar } change_society_currency = 40 }
+		ateoe_socwar_like_bazaar = yes
+		ateoe_socwar_dislike_thread = yes
+		ateoe_socwar_rise_bazaar = yes
+		ateoe_socwar_fall_thread = yes
+		if = { limit = { society_member_of = ateoe_white_thread } add_character_modifier = { name = ateoe_socwar_blacklisted years = 3 } }
+		if = {
+			limit = { always = yes }
+			capital_scope = { add_province_modifier = { name = ateoe_socwar_fake_cure years = 3 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_16_c
+		trigger = { wealth = 20 }
+		wealth = -20
+		culture_techpoints = 3
+		add_character_modifier = { name = ateoe_socwar_thread_favour years = 3 }
+		ateoe_socwar_like_thread = yes
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_socwar.17
+	title = ateoe_socwar_17_t
+	desc = ateoe_socwar_17_desc
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		OR = {
+			ateoe_socwar_inv_tide = yes
+			ateoe_socwar_inv_lantern = yes
+		}
+	}
+	option = {
+		name = ateoe_socwar_17_a
+		prestige = 8
+		if = { limit = { society_member_of = ateoe_lantern_archive } change_society_currency = 30 }
+		ateoe_socwar_like_lantern = yes
+		ateoe_socwar_dislike_tide = yes
+		ateoe_socwar_rise_lantern = yes
+		ateoe_socwar_fall_tide = yes
+		if = { limit = { society_member_of = ateoe_tide_compact } add_character_modifier = { name = ateoe_socwar_blacklisted years = 3 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_17_b
+		prestige = 8
+		if = { limit = { society_member_of = ateoe_tide_compact } change_society_currency = 30 }
+		ateoe_socwar_like_tide = yes
+		ateoe_socwar_dislike_lantern = yes
+		ateoe_socwar_rise_tide = yes
+		ateoe_socwar_fall_lantern = yes
+		if = { limit = { society_member_of = ateoe_lantern_archive } add_character_modifier = { name = ateoe_socwar_blacklisted years = 3 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_17_c
+		trigger = { wealth = 40 }
+		wealth = -40
+		culture_techpoints = 5
+		prestige = 10
+		ateoe_socwar_like_lantern = yes
+		ateoe_socwar_like_tide = yes
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_socwar.18
+	title = ateoe_socwar_18_t
+	desc = ateoe_socwar_18_desc
+	picture = GFX_evt_ateoe_c2_socwar_intrigue
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		OR = {
+			ateoe_socwar_inv_lantern = yes
+			ateoe_socwar_inv_tide = yes
+		}
+	}
+	option = {
+		name = ateoe_socwar_18_a
+		random_list = {
+			50 = {
+				random = { chance = 100 add_artifact = ateoe_ruins_compass }
+				prestige = 6
+				culture_techpoints = 4
+				ateoe_socwar_fall_bazaar = yes
+				ateoe_socwar_like_lantern = yes
+				ateoe_socwar_rise_lantern = yes
+				modifier = { factor = 0.6 has_global_flag = ateoe_socwar_bazaar_2 }
+			}
+			50 = {
+				prestige = -6
+				wealth = -15
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_18_b
+		if = {
+			limit = { has_global_flag = ateoe_socwar_casa_foothold }
+			wealth = 60
+		}
+		else = {
+			wealth = 36
+		}
+		prestige = -4
+		if = { limit = { society_member_of = ateoe_night_bazaar } change_society_currency = 30 }
+		ateoe_socwar_dislike_lantern = yes
+		ateoe_socwar_rise_bazaar = yes
+		ateoe_socwar_fall_lantern = yes
+		if = { limit = { society_member_of = ateoe_lantern_archive } add_character_modifier = { name = ateoe_socwar_blacklisted years = 3 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_18_c
+		culture_techpoints = 4
+		prestige = 5
+		if = { limit = { society_member_of = ateoe_lantern_archive } change_society_currency = 20 }
+		ateoe_socwar_like_lantern = yes
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_socwar.19
+	title = ateoe_socwar_19_t
+	desc = ateoe_socwar_19_desc
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		OR = {
+			ateoe_socwar_inv_lantern = yes
+			ateoe_socwar_inv_tide = yes
+			ateoe_socwar_inv_thread = yes
+			ateoe_socwar_inv_bazaar = yes
+		}
+		ateoe_socwar_any_high = yes
+	}
+	option = {
+		name = ateoe_socwar_19_a
+		prestige = 10
+		if = { limit = { has_global_flag = ateoe_socwar_lantern_3 } ateoe_socwar_fall_lantern = yes }
+		if = { limit = { has_global_flag = ateoe_socwar_tide_3 } ateoe_socwar_fall_tide = yes }
+		if = { limit = { has_global_flag = ateoe_socwar_thread_3 } ateoe_socwar_fall_thread = yes }
+		if = { limit = { has_global_flag = ateoe_socwar_bazaar_3 } ateoe_socwar_fall_bazaar = yes }
+		if = { limit = { has_global_flag = ateoe_socwar_lantern_3 } ateoe_socwar_dislike_lantern = yes }
+		if = { limit = { has_global_flag = ateoe_socwar_tide_3 } ateoe_socwar_dislike_tide = yes }
+		if = { limit = { has_global_flag = ateoe_socwar_thread_3 } ateoe_socwar_dislike_thread = yes }
+		if = { limit = { has_global_flag = ateoe_socwar_bazaar_3 } ateoe_socwar_dislike_bazaar = yes }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_19_b
+		wealth = 40
+		if = { limit = { has_global_flag = ateoe_socwar_lantern_3 } ateoe_socwar_like_lantern = yes }
+		if = { limit = { has_global_flag = ateoe_socwar_tide_3 } ateoe_socwar_like_tide = yes }
+		if = { limit = { has_global_flag = ateoe_socwar_thread_3 } ateoe_socwar_like_thread = yes }
+		if = { limit = { has_global_flag = ateoe_socwar_bazaar_3 } ateoe_socwar_like_bazaar = yes }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_socwar_19_c
+		prestige = 3
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Global yearly pulse decay check (survives player death via global flag timestamps)
+character_event = {
+	id = ateoe_socwar.90
+	hide_window = yes
+	is_triggered_only = yes
+	only_rulers = yes
+
+	trigger = {
+		OR = {
+			had_global_flag = { flag = ateoe_socwar_lantern_timer days = 3650 }
+			had_global_flag = { flag = ateoe_socwar_tide_timer days = 3650 }
+			had_global_flag = { flag = ateoe_socwar_thread_timer days = 3650 }
+			had_global_flag = { flag = ateoe_socwar_bazaar_timer days = 3650 }
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { had_global_flag = { flag = ateoe_socwar_lantern_timer days = 3650 } }
+			clr_global_flag = ateoe_socwar_lantern_timer
+			ateoe_socwar_fall_lantern = yes
+			if = {
+				limit = { has_global_flag = ateoe_socwar_lantern_1 }
+				set_global_flag = ateoe_socwar_lantern_timer
+			}
+		}
+		if = {
+			limit = { had_global_flag = { flag = ateoe_socwar_tide_timer days = 3650 } }
+			clr_global_flag = ateoe_socwar_tide_timer
+			ateoe_socwar_fall_tide = yes
+			if = {
+				limit = { has_global_flag = ateoe_socwar_tide_1 }
+				set_global_flag = ateoe_socwar_tide_timer
+			}
+		}
+		if = {
+			limit = { had_global_flag = { flag = ateoe_socwar_thread_timer days = 3650 } }
+			clr_global_flag = ateoe_socwar_thread_timer
+			ateoe_socwar_fall_thread = yes
+			if = {
+				limit = { has_global_flag = ateoe_socwar_thread_1 }
+				set_global_flag = ateoe_socwar_thread_timer
+			}
+		}
+		if = {
+			limit = { had_global_flag = { flag = ateoe_socwar_bazaar_timer days = 3650 } }
+			clr_global_flag = ateoe_socwar_bazaar_timer
+			ateoe_socwar_fall_bazaar = yes
+			if = {
+				limit = { has_global_flag = ateoe_socwar_bazaar_1 }
+				set_global_flag = ateoe_socwar_bazaar_timer
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_socwar.91
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		ateoe_socwar_fall_lantern = yes
+	}
+}
+
+character_event = {
+	id = ateoe_socwar.92
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		ateoe_socwar_fall_tide = yes
+	}
+}
+
+character_event = {
+	id = ateoe_socwar.93
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		ateoe_socwar_fall_thread = yes
+	}
+}
+
+character_event = {
+	id = ateoe_socwar.94
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		ateoe_socwar_fall_bazaar = yes
+	}
+}
+

@@ -1,0 +1,396 @@
+# A World Unmade- Zhen Mo Religious Events (Hong Kong & Macau)
+# Pure Christian theology of Living Water, Seventh-Day Sabbath, and the Golden Blade (Zhen Mo).
+namespace = ateoe_zhen_mo
+
+# 10: Face-Down Baptism in Living Water (Pearl Estuary)
+character_event = {
+	id = ateoe_zhen_mo.10
+	title = EVTNAME_ateoe_zhen_mo_10
+	desc = EVTDESC_ateoe_zhen_mo_10
+	picture = GFX_evt_ateoe_golden_dagger_legend
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Seek the Gift of Tongues beneath the tide
+		name = EVTOPTA_ateoe_zhen_mo_10
+		add_character_modifier = { name = ateoe_zm_baptized_living_water years = 5 }
+		piety = 60
+		random_list = {
+			40 = {
+				add_character_modifier = { name = ateoe_zm_gift_of_tongues years = 5 }
+				if = { limit = { trait = stressed } remove_trait = stressed }
+			}
+			60 = {
+				if = { limit = { trait = stressed } remove_trait = stressed }
+				prestige = 35
+			}
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	option = { # Humble penitence in the quiet current
+		name = EVTOPTB_ateoe_zhen_mo_10
+		add_character_modifier = { name = ateoe_zm_baptized_living_water years = 5 }
+		if = { limit = { trait = stressed } remove_trait = stressed }
+		if = { limit = { trait = depressed } remove_trait = depressed }
+		if = { limit = { NOT = { trait = humble } NOT = { trait = proud } } add_trait = humble }
+		piety = 80
+		ai_chance = { factor = 40 }
+	}
+}
+
+# 20: Sacrament of Foot Washing on the Seventh-Day Sabbath
+character_event = {
+	id = ateoe_zhen_mo.20
+	title = EVTNAME_ateoe_zhen_mo_20
+	desc = EVTDESC_ateoe_zhen_mo_20
+	picture = GFX_evt_bishop
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Wash the feet of vassals and harbour fishermen alike
+		name = EVTOPTA_ateoe_zhen_mo_20
+		add_character_modifier = { name = ateoe_zm_foot_washing_humility years = 5 }
+		piety = 50
+		any_vassal = {
+			limit = { religion = zhen_mo }
+			opinion = { modifier = opinion_zm_washed_feet who = ROOT }
+		}
+		ai_chance = { factor = 70 }
+	}
+
+	option = { # Keep the rite strictly among the deacons and elders
+		name = EVTOPTB_ateoe_zhen_mo_20
+		add_character_modifier = { name = ateoe_zm_foot_washing_humility years = 3 }
+		piety = 90
+		prestige = 40
+		ai_chance = { factor = 30 }
+	}
+}
+
+# 30: Vigil of the Latter Rain (Lantern Watch on the Drowned Piers)
+character_event = {
+	id = ateoe_zhen_mo.30
+	title = EVTNAME_ateoe_zhen_mo_30
+	desc = EVTDESC_ateoe_zhen_mo_30
+	picture = GFX_evt_ateoe_golden_dagger_legend
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Keep watch by the mangroves and pray for the Latter Rain
+		name = EVTOPTA_ateoe_zhen_mo_30
+		add_character_modifier = { name = ateoe_zm_latter_rain_watch years = 6 }
+		religion_authority = { modifier = ruler_converted_to years = 3 }
+		piety = 100
+		if = {
+			limit = { NOT = { has_artifact = ateoe_zm_gospel_living_water } }
+			random = {
+				chance = 25
+				add_artifact = ateoe_zm_gospel_living_water
+			}
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 40: Holy Communion of One Unleavened Loaf and Unfermented Cup
+character_event = {
+	id = ateoe_zhen_mo.40
+	title = EVTNAME_ateoe_zhen_mo_40
+	desc = EVTDESC_ateoe_zhen_mo_40
+	picture = GFX_evt_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Break the single loaf together with nobles and harbour commoners
+		name = EVTOPTA_ateoe_zhen_mo_40
+		add_character_modifier = { name = ateoe_zm_one_loaf_unity years = 5 }
+		piety = 60
+		prestige = 30
+		ai_chance = { factor = 60 }
+	}
+
+	option = { # Swear a sober covenant upon the pure cup of the grape
+		name = EVTOPTB_ateoe_zhen_mo_40
+		add_character_modifier = { name = ateoe_zm_sober_covenant years = 5 }
+		if = { limit = { trait = drunkard } remove_trait = drunkard }
+		if = { limit = { NOT = { trait = temperate } NOT = { trait = gluttonous } } add_trait = temperate }
+		piety = 75
+		ai_chance = { factor = 40 }
+	}
+}
+
+# 45: Courtier / Vassal River Baptism
+character_event = {
+	id = ateoe_zhen_mo.45
+	title = EVTNAME_ateoe_zhen_mo_45
+	desc = EVTDESC_ateoe_zhen_mo_45
+	picture = GFX_evt_bishop
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_zhen_mo_45
+		piety = 35
+		event_target:ateoe_zm_baptize_target = {
+			opinion = { modifier = opinion_zm_river_baptized who = ROOT }
+			if = {
+				limit = { NOT = { religion = zhen_mo } }
+				religion = zhen_mo
+			}
+			if = { limit = { trait = stressed } remove_trait = stressed }
+		}
+	}
+}
+
+# 50: Prophetic Reaction when The Second Otter rises! (Triggered from ateoe_conq_otter.1)
+narrative_event = {
+	id = ateoe_zhen_mo.50
+	title = EVTNAME_ateoe_zhen_mo_50
+	desc = EVTDESC_ateoe_zhen_mo_50
+	picture = GFX_evt_ateoe_golden_dagger_legend
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	option = { # Hail the Latter Rain and the Second Otter!
+		name = EVTOPTA_ateoe_zhen_mo_50
+		add_character_modifier = { name = ateoe_zm_hailed_second_otter years = 10 }
+		piety = 150
+		ai_chance = { factor = 50 }
+	}
+
+	option = { # The First Dagger still rests with the Two Flowers - guard our harbours!
+		name = EVTOPTB_ateoe_zhen_mo_50
+		add_character_modifier = { name = ateoe_zm_defended_house_ta years = 10 }
+		prestige = 150
+		ai_chance = { factor = 50 }
+	}
+}
+
+# 60: Yearly Flavor - Lanterns Along the Drowned Piers of Victoria & Macau
+character_event = {
+	id = ateoe_zhen_mo.60
+	title = EVTNAME_ateoe_zhen_mo_60
+	desc = EVTDESC_ateoe_zhen_mo_60
+	picture = GFX_evt_ateoe_golden_dagger_legend
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = zhen_mo
+		NOT = { has_character_flag = ateoe_zm_seen_piers_flavor }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_zm_seen_piers_flavor
+	}
+
+	option = { # Walk barefoot with the congregation to the water's edge
+		name = EVTOPTA_ateoe_zhen_mo_60
+		piety = 50
+		if = { limit = { NOT = { trait = humble } NOT = { trait = proud } } add_trait = humble }
+	}
+
+	option = { # Endow the harbour chapel with silver for the fishermen
+		name = EVTOPTB_ateoe_zhen_mo_60
+		wealth = -25
+		prestige = 50
+		piety = 40
+	}
+}
+
+# 70: Assembly of Prayer in Tongues (Baptism of the Holy Spirit)
+character_event = {
+	id = ateoe_zhen_mo.70
+	title = EVTNAME_ateoe_zhen_mo_70
+	desc = EVTDESC_ateoe_zhen_mo_70
+	picture = GFX_evt_cathedral
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Pray aloud until the chapel shakes with the Spirit
+		name = EVTOPTA_ateoe_zhen_mo_70
+		add_character_modifier = { name = ateoe_zm_spirit_revival years = 6 }
+		religion_authority = { modifier = ruler_converted_to years = 2 }
+		piety = 75
+		random = {
+			chance = 25
+			if = { limit = { NOT = { trait = zealous } NOT = { trait = cynical } } add_trait = zealous }
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	option = { # Listen in quiet discernment among the elders
+		name = EVTOPTB_ateoe_zhen_mo_70
+		if = { limit = { trait = stressed } remove_trait = stressed }
+		add_character_modifier = { name = ateoe_zm_gift_of_tongues years = 4 }
+		piety = 60
+		prestige = 25
+		ai_chance = { factor = 40 }
+	}
+}
+
+# 72: Compile the Estuary Cantonese & Macanese Hymnal
+character_event = {
+	id = ateoe_zhen_mo.72
+	title = EVTNAME_ateoe_zhen_mo_72
+	desc = EVTDESC_ateoe_zhen_mo_72
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Print the bilingual hymnal for every pier and parish of the capital
+		name = EVTOPTA_ateoe_zhen_mo_72
+		capital_scope = {
+			add_province_modifier = { name = ateoe_zm_estuary_hymnal_prov years = 10 }
+		}
+		prestige = 60
+		piety = 50
+		ai_chance = { factor = 65 }
+	}
+
+	option = { # Dedicate the new psalms to the Assembly and its deacons
+		name = EVTOPTB_ateoe_zhen_mo_72
+		piety = 110
+		prestige = 30
+		if = { limit = { NOT = { trait = scholar } } random = { chance = 20 add_trait = scholar } }
+		ai_chance = { factor = 35 }
+	}
+}
+
+# 74: Barefoot Pilgrimage to the Lantau Mangroves of the Golden Blade
+character_event = {
+	id = ateoe_zhen_mo.74
+	title = EVTNAME_ateoe_zhen_mo_74
+	desc = EVTDESC_ateoe_zhen_mo_74
+	picture = GFX_evt_ateoe_golden_dagger_legend
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Fast in stillness where the otter laid the Golden Blade before Ta Shun
+		name = EVTOPTA_ateoe_zhen_mo_74
+		add_character_modifier = { name = ateoe_zm_lantau_pilgrim years = 8 }
+		if = { limit = { trait = stressed } remove_trait = stressed }
+		piety = 100
+		ai_chance = { factor = 50 }
+	}
+
+	option = { # Swear the militant oath of Zhen Mo to guard Christian shores
+		name = EVTOPTB_ateoe_zhen_mo_74
+		add_character_modifier = { name = ateoe_zm_dagger_vow years = 8 }
+		prestige = 80
+		piety = 50
+		ai_chance = { factor = 50 }
+	}
+}
+
+# 76: Apostolic Epistle to Sister Christian Churches (Pure Christian Debate)
+character_event = {
+	id = ateoe_zhen_mo.76
+	title = EVTNAME_ateoe_zhen_mo_76
+	desc = EVTDESC_ateoe_zhen_mo_76
+	picture = GFX_evt_emissary
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Defend the Seventh-Day Sabbath and Oneness of the Living Lord without compromise
+		name = EVTOPTA_ateoe_zhen_mo_76
+		add_character_modifier = { name = ateoe_zm_apostolic_epistle years = 8 }
+		religion_authority = { modifier = ruler_converted_to years = 3 }
+		piety = 90
+		prestige = 40
+		ai_chance = { factor = 55 }
+	}
+
+	option = { # Extend brotherly greeting to other Christian rulers across the seas
+		name = EVTOPTB_ateoe_zhen_mo_76
+		piety = 50
+		prestige = 60
+		any_independent_ruler = {
+			limit = {
+				religion_group = christian
+				NOT = { religion = zhen_mo }
+				is_within_diplo_range = ROOT
+			}
+			opinion = { modifier = opinion_zm_christian_dialogue who = ROOT }
+		}
+		ai_chance = { factor = 45 }
+	}
+}
+
+# 78: Sanctify a Whitewashed Harbour Prayer Hall
+character_event = {
+	id = ateoe_zhen_mo.78
+	title = EVTNAME_ateoe_zhen_mo_78
+	desc = EVTDESC_ateoe_zhen_mo_78
+	picture = GFX_evt_cathedral
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Raise a plain whitewashed prayer hall over the tide with room for every sampan crew
+		name = EVTOPTA_ateoe_zhen_mo_78
+		capital_scope = {
+			add_province_modifier = { name = ateoe_zm_harbour_chapel years = 15 }
+		}
+		piety = 100
+		prestige = 80
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 80: Endow a Seminary of Deacons and Maritime Evangelists
+character_event = {
+	id = ateoe_zhen_mo.80
+	title = EVTNAME_ateoe_zhen_mo_80
+	desc = EVTDESC_ateoe_zhen_mo_80
+	picture = GFX_evt_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Charter the seminary and summon a gifted elder to teach Scripture
+		name = EVTOPTA_ateoe_zhen_mo_80
+		add_character_modifier = { name = ateoe_zm_deacon_seminary duration = -1 }
+		piety = 120
+		prestige = 75
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			religion = zhen_mo
+			culture = ROOT
+			female = no
+			age = 31
+			trait = mastermind_theologian
+			trait = scholar
+			trait = zealous
+			attributes = { learning = 12 diplomacy = 8 stewardship = 7 }
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 82: Proclaim the Ten Articles of True Faith (Dynastic Milestone)
+narrative_event = {
+	id = ateoe_zhen_mo.82
+	title = EVTNAME_ateoe_zhen_mo_82
+	desc = EVTDESC_ateoe_zhen_mo_82
+	picture = GFX_evt_ateoe_golden_dagger_legend
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	option = { # Seal the Ten Articles in brass and lacquer for all generations of our house
+		name = EVTOPTA_ateoe_zhen_mo_82
+		add_character_modifier = { name = ateoe_zm_ten_articles_keeper duration = -1 }
+		religion_authority = { modifier = ruler_converted_to years = 10 }
+		prestige = 250
+		piety = 200
+		if = {
+			limit = { NOT = { has_artifact = ateoe_zm_ten_articles_tablet } }
+			add_artifact = ateoe_zm_ten_articles_tablet
+		}
+		ai_chance = { factor = 100 }
+	}
+}

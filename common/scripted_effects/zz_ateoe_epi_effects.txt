@@ -1,0 +1,337 @@
+# ATEO Expanded - Epidemics & Public Health Overhaul v2
+# Shared scripted effects for unified cures, immunity, got_* cleanup, court physician summoning,
+# army contagion copying, vector cleanup, depopulation stepping, and Sanitary Reformer progress.
+
+ateoe_epi_clear_vector_flags_effect = {
+	clr_province_flag = ateoe_epi_vec_marmot_pelts
+	clr_province_flag = ateoe_epi_vec_river_snails
+	clr_province_flag = ateoe_epi_vec_flooded_wells
+	clr_province_flag = ateoe_epi_vec_bat_palm_sap
+	clr_province_flag = ateoe_epi_vec_foreign_ships
+	clr_province_flag = ateoe_epi_vec_paddy_mosquitoes
+	clr_province_flag = ateoe_epi_vec_ruin_scrub
+	clr_province_flag = ateoe_epi_vec_polished_rice
+	clr_province_flag = ateoe_epi_vec_taiga_ticks
+	clr_province_flag = ateoe_epi_vec_caravanserai_ticks
+	clr_province_flag = ateoe_epi_vec_sandfly_huts
+	clr_province_flag = ateoe_epi_vec_field_mice
+	clr_province_flag = ateoe_epi_vec_thawed_carcasses
+	clr_province_flag = ateoe_epi_vec_humid_contact
+	clr_province_flag = ateoe_epi_vec_anopheles_swamp
+	clr_province_flag = ateoe_epi_vec_camp_lice
+	clr_province_flag = ateoe_epi_vec_pig_bats
+	clr_province_flag = ateoe_epi_vec_monkey_ticks
+}
+
+ateoe_epi_clear_all_got_flags_effect = {
+	clr_character_flag = got_pacific_grippe
+	clr_character_flag = got_ganges_cholera
+	clr_character_flag = got_monsoon_malaria
+	clr_character_flag = got_siberian_typhus
+	clr_character_flag = got_nipah
+	clr_character_flag = got_kyasanur
+	clr_character_flag = got_siberian_anthrax
+	clr_character_flag = got_taiga_encephalitis
+	clr_character_flag = got_kala_azar
+	clr_character_flag = got_snail_fever
+	clr_character_flag = got_scrub_typhus
+	clr_character_flag = got_harvest_fever
+	clr_character_flag = got_kakke
+	clr_character_flag = got_melioidosis
+	clr_character_flag = got_miana_fever
+	clr_character_flag = got_yaws
+	clr_character_flag = got_paddy_encephalitis
+}
+
+ateoe_epi_remove_all_custom_diseases_effect = {
+	remove_trait = ateoe_has_pacific_grippe
+	remove_trait = ateoe_has_ganges_cholera
+	remove_trait = ateoe_has_monsoon_malaria
+	remove_trait = ateoe_has_siberian_typhus
+	remove_trait = ateoe_has_nipah
+	remove_trait = ateoe_has_kyasanur
+	remove_trait = ateoe_has_siberian_anthrax
+	remove_trait = ateoe_has_taiga_encephalitis
+	remove_trait = ateoe_has_kala_azar
+	remove_trait = ateoe_has_snail_fever
+	remove_trait = ateoe_has_scrub_typhus
+	remove_trait = ateoe_has_harvest_fever
+	remove_trait = ateoe_has_kakke
+	remove_trait = ateoe_has_melioidosis
+	remove_trait = ateoe_has_miana_fever
+	remove_trait = ateoe_has_yaws
+	remove_trait = ateoe_has_paddy_encephalitis
+}
+
+# Unified cure invoked by RIP.11040 (Experimental), RIP.11047 (Mystic), and pharmacological cures.
+# Guarantees every vanilla & custom disease is removed and proper immunity flags (including dual smallpox flags) are set.
+ateoe_epi_cure_all_diseases_with_immunity_effect = {
+	if = { limit = { trait = ill } remove_trait = ill }
+	if = { limit = { trait = flu } remove_trait = flu }
+	if = { limit = { trait = dysentery } remove_trait = dysentery }
+	if = { limit = { trait = gout } remove_trait = gout }
+	if = { limit = { trait = food_poisoning } remove_trait = food_poisoning }
+	if = { limit = { trait = rabies } remove_trait = rabies }
+	if = { limit = { trait = cancer } remove_trait = cancer }
+	if = { limit = { trait = pneumonic } remove_trait = pneumonic }
+	if = { limit = { trait = syphilitic } remove_trait = syphilitic set_character_flag = immune_syphilis }
+	if = { limit = { trait = has_tuberculosis } remove_trait = has_tuberculosis set_character_flag = immune_tuberculosis add_character_modifier = { name = ateoe_epi_immune_regional years = 10 } }
+	if = { limit = { trait = has_typhoid_fever } remove_trait = has_typhoid_fever set_character_flag = immune_typhoid_fever add_character_modifier = { name = ateoe_epi_immune_regional years = 10 } }
+	if = { limit = { trait = has_typhus } remove_trait = has_typhus set_character_flag = immune_typhus add_character_modifier = { name = ateoe_epi_immune_regional years = 10 } }
+	if = {
+		limit = { trait = has_bubonic_plague }
+		remove_trait = has_bubonic_plague
+		set_character_flag = immune_bubonic_plague
+		add_character_modifier = { name = ateoe_epi_immune_plague duration = -1 }
+		if = { limit = { ai = no } set_character_flag = achievement_i_got_better }
+	}
+	if = { limit = { trait = has_measles } remove_trait = has_measles set_character_flag = immune_measles add_character_modifier = { name = ateoe_epi_immune_regional years = 12 } }
+	if = {
+		limit = { trait = has_small_pox }
+		remove_trait = has_small_pox
+		set_character_flag = immune_smallpox
+		set_character_flag = immune_small_pox
+		add_character_modifier = { name = ateoe_epi_immune_pox duration = -1 }
+	}
+	if = { limit = { trait = has_aztec_disease } remove_trait = has_aztec_disease set_character_flag = immune_aztec_disease add_character_modifier = { name = ateoe_epi_immune_regional years = 12 } }
+
+	# All 17 custom Asia-Pacific epidemic traits
+	if = { limit = { trait = ateoe_has_pacific_grippe } remove_trait = ateoe_has_pacific_grippe set_character_flag = immune_pacific_grippe add_character_modifier = { name = ateoe_epi_immune_grippe duration = -1 } }
+	if = { limit = { trait = ateoe_has_ganges_cholera } remove_trait = ateoe_has_ganges_cholera set_character_flag = immune_ganges_cholera add_character_modifier = { name = ateoe_epi_immune_regional years = 12 } }
+	if = { limit = { trait = ateoe_has_monsoon_malaria } remove_trait = ateoe_has_monsoon_malaria set_character_flag = immune_monsoon_malaria add_character_modifier = { name = ateoe_epi_immune_regional years = 8 } }
+	if = { limit = { trait = ateoe_has_siberian_typhus } remove_trait = ateoe_has_siberian_typhus set_character_flag = immune_siberian_typhus add_character_modifier = { name = ateoe_epi_immune_regional years = 12 } }
+	if = { limit = { trait = ateoe_has_nipah } remove_trait = ateoe_has_nipah set_character_flag = immune_nipah add_character_modifier = { name = ateoe_epi_immune_regional years = 15 } }
+	if = { limit = { trait = ateoe_has_kyasanur } remove_trait = ateoe_has_kyasanur set_character_flag = immune_kyasanur add_character_modifier = { name = ateoe_epi_immune_regional years = 12 } }
+	if = { limit = { trait = ateoe_has_siberian_anthrax } remove_trait = ateoe_has_siberian_anthrax set_character_flag = immune_siberian_anthrax add_character_modifier = { name = ateoe_epi_immune_regional years = 15 } }
+	if = { limit = { trait = ateoe_has_taiga_encephalitis } remove_trait = ateoe_has_taiga_encephalitis set_character_flag = immune_taiga_encephalitis add_character_modifier = { name = ateoe_epi_immune_regional years = 12 } }
+	if = { limit = { trait = ateoe_has_kala_azar } remove_trait = ateoe_has_kala_azar set_character_flag = immune_kala_azar add_character_modifier = { name = ateoe_epi_immune_regional years = 10 } }
+	if = { limit = { trait = ateoe_has_snail_fever } remove_trait = ateoe_has_snail_fever set_character_flag = immune_snail_fever add_character_modifier = { name = ateoe_epi_immune_regional years = 10 } }
+	if = { limit = { trait = ateoe_has_scrub_typhus } remove_trait = ateoe_has_scrub_typhus set_character_flag = immune_scrub_typhus add_character_modifier = { name = ateoe_epi_immune_regional years = 10 } }
+	if = { limit = { trait = ateoe_has_harvest_fever } remove_trait = ateoe_has_harvest_fever set_character_flag = immune_harvest_fever add_character_modifier = { name = ateoe_epi_immune_regional years = 10 } }
+	if = { limit = { trait = ateoe_has_kakke } remove_trait = ateoe_has_kakke set_character_flag = immune_kakke add_character_modifier = { name = ateoe_epi_immune_regional years = 10 } }
+	if = { limit = { trait = ateoe_has_melioidosis } remove_trait = ateoe_has_melioidosis set_character_flag = immune_melioidosis add_character_modifier = { name = ateoe_epi_immune_regional years = 10 } }
+	if = { limit = { trait = ateoe_has_miana_fever } remove_trait = ateoe_has_miana_fever set_character_flag = immune_miana_fever add_character_modifier = { name = ateoe_epi_immune_regional years = 10 } }
+	if = { limit = { trait = ateoe_has_yaws } remove_trait = ateoe_has_yaws set_character_flag = immune_yaws add_character_modifier = { name = ateoe_epi_immune_regional years = 10 } }
+	if = { limit = { trait = ateoe_has_paddy_encephalitis } remove_trait = ateoe_has_paddy_encephalitis set_character_flag = immune_paddy_encephalitis add_character_modifier = { name = ateoe_epi_immune_regional years = 12 } }
+
+	ateoe_epi_clear_all_got_flags_effect = yes
+	remove_treatment_modifiers_effect = yes
+	clear_disease_level_effect = yes
+	remove_disease_flags_effect = yes
+}
+
+# Dispatches RIP.11031 onto the patient's (or host's) Court Physician / Court Weizza so custom diseases trigger diagnosis & treatment!
+ateoe_epi_summon_court_physician_effect = {
+	if = {
+		limit = {
+			is_alive = yes
+			prisoner = no
+		}
+		if = {
+			limit = { is_playable = yes }
+			random_courtier_or_vassal = {
+				limit = {
+					ateoe_is_court_healer_trigger = yes
+					prisoner = no
+					NOT = { trait = incapable }
+				}
+				character_event = { id = RIP.11031 days = 2 random = 3 }
+			}
+		}
+		else = {
+			host = {
+				random_courtier_or_vassal = {
+					limit = {
+						liege = { character = PREVPREV }
+						ateoe_is_court_healer_trigger = yes
+						prisoner = no
+						NOT = { trait = incapable }
+					}
+					character_event = { id = RIP.11031 days = 2 random = 3 }
+				}
+			}
+		}
+	}
+}
+
+ateoe_epi_step_down_depopulation_effect = {
+	if = {
+		limit = { has_province_modifier = depopulated_3 }
+		remove_province_modifier = depopulated_3
+		add_province_modifier = { name = depopulated_2 duration = -1 }
+	}
+	else_if = {
+		limit = { has_province_modifier = depopulated_2 }
+		remove_province_modifier = depopulated_2
+		add_province_modifier = { name = depopulated_1 duration = -1 }
+	}
+	else_if = {
+		limit = { has_province_modifier = depopulated_1 }
+		remove_province_modifier = depopulated_1
+	}
+}
+
+ateoe_epi_add_reformer_point_effect = {
+	change_variable = { which = ateoe_sanitary_reformer_pts value = 1 }
+	if = {
+		limit = {
+			has_dlc = "Holy Fury"
+			check_variable = { which = ateoe_sanitary_reformer_pts value = 6 }
+			NOT = { any_owned_bloodline = { has_bloodline_flag = ateoe_plague_breaker_bl } }
+			NOT = { has_character_flag = ateoe_epi_bloodline_forged }
+		}
+		set_character_flag = ateoe_epi_bloodline_forged
+		narrative_event = { id = ateoe_epi.215 days = 5 }
+	}
+}
+
+ateoe_epi_clear_army_carrier_flags_effect = {
+	clr_character_flag = ateoe_army_carrier_plague
+	clr_character_flag = ateoe_army_carrier_grippe
+	clr_character_flag = ateoe_army_carrier_ganges_cholera
+	clr_character_flag = ateoe_army_carrier_cholera
+	clr_character_flag = ateoe_army_carrier_pox
+	clr_character_flag = ateoe_army_carrier_measles
+	clr_character_flag = ateoe_army_carrier_anthrax
+	clr_character_flag = ateoe_army_carrier_harvest
+	clr_character_flag = ateoe_army_carrier_scrub
+	clr_character_flag = ateoe_army_carrier_malaria
+	clr_character_flag = ateoe_army_carrier_siberian_typhus
+	clr_character_flag = ateoe_army_carrier_nipah
+	clr_character_flag = ateoe_army_carrier_kyasanur
+	clr_character_flag = ateoe_army_carrier_typhus
+	remove_character_modifier = ateoe_epi_army_carrier
+}
+
+# Character scope (ROOT = commander, event_target:ateoe_carrier_prov = infected province):
+# Copies the ACTUAL disease present in the province onto the marching/sacking army!
+ateoe_epi_tag_army_carrier_effect = {
+	ateoe_epi_clear_army_carrier_flags_effect = yes
+	add_character_modifier = { name = ateoe_epi_army_carrier days = 90 }
+	if = { limit = { event_target:ateoe_carrier_prov = { disease = bubonic_plague } } set_character_flag = ateoe_army_carrier_plague }
+	else_if = { limit = { event_target:ateoe_carrier_prov = { disease = great_pacific_grippe } } set_character_flag = ateoe_army_carrier_grippe }
+	else_if = { limit = { event_target:ateoe_carrier_prov = { disease = ganges_great_cholera } } set_character_flag = ateoe_army_carrier_ganges_cholera }
+	else_if = { limit = { event_target:ateoe_carrier_prov = { disease = small_pox } } set_character_flag = ateoe_army_carrier_pox }
+	else_if = { limit = { event_target:ateoe_carrier_prov = { disease = measles } } set_character_flag = ateoe_army_carrier_measles }
+	else_if = { limit = { event_target:ateoe_carrier_prov = { disease = typhoid_fever } } set_character_flag = ateoe_army_carrier_cholera }
+	else_if = { limit = { event_target:ateoe_carrier_prov = { disease = monsoon_malaria } } set_character_flag = ateoe_army_carrier_malaria }
+	else_if = { limit = { event_target:ateoe_carrier_prov = { disease = siberian_louse_typhus } } set_character_flag = ateoe_army_carrier_siberian_typhus }
+	else_if = { limit = { event_target:ateoe_carrier_prov = { disease = siberian_anthrax } } set_character_flag = ateoe_army_carrier_anthrax }
+	else_if = { limit = { event_target:ateoe_carrier_prov = { disease = autumn_harvest_fever } } set_character_flag = ateoe_army_carrier_harvest }
+	else_if = { limit = { event_target:ateoe_carrier_prov = { disease = scrub_typhus } } set_character_flag = ateoe_army_carrier_scrub }
+	else_if = { limit = { event_target:ateoe_carrier_prov = { disease = nipah_bat_fever } } set_character_flag = ateoe_army_carrier_nipah }
+	else_if = { limit = { event_target:ateoe_carrier_prov = { disease = kyasanur_forest_fever } } set_character_flag = ateoe_army_carrier_kyasanur }
+	else = { set_character_flag = ateoe_army_carrier_typhus }
+}
+
+# Province scope: depopulation tick honoring hospitals, regional medical schools, sanitary_law_1 & sanitary_law_2, and Virgin-Soil shock
+ateoe_epi_province_depop_pulse_effect = {
+	random_list = {
+		90 = {
+			modifier = { factor = 1.1 hospital_level = 1 }
+			modifier = { factor = 1.1 hospital_level = 2 }
+			modifier = { factor = 1.1 hospital_level = 3 }
+			modifier = { factor = 1.1 hospital_level = 4 }
+			modifier = { factor = 1.1 hospital_level = 5 }
+			modifier = { factor = 1.1 hospital_level = 6 }
+			modifier = { factor = 1.25 hospital_has_building = ateoe_hosp_crematorium_1 }
+			modifier = { factor = 1.15 hospital_has_building = ateoe_hosp_barefoot_guild_1 }
+			modifier = { factor = 1.10 hospital_has_building = ateoe_hosp_ayurveda_arogyashala_1 }
+			modifier = {
+				factor = 1.25
+				hospital_has_building = ateoe_hosp_ayurveda_arogyashala_1
+				OR = {
+					has_wonder = wonder_ateoe_grand_stepwell
+					has_global_flag = ateoe_clim_strong_monsoon
+				}
+			}
+			modifier = { factor = 1.15 hospital_has_building = ateoe_hosp_unani_bimaristan_1 }
+			modifier = { factor = 1.15 hospital_has_building = ateoe_hosp_sowa_sanctuary_1 }
+			modifier = { factor = 1.15 hospital_has_building = ateoe_hosp_maritime_hygeia_1 }
+			modifier = { factor = 1.2 has_wonder = wonder_ateoe_grand_stepwell }
+			modifier = { factor = 1.15 has_province_modifier = ateoe_restore_work_pumphouse }
+			modifier = { factor = 1.25 has_province_modifier = ateoe_epi_cordon }
+			modifier = {
+				factor = 1.5
+				owner = { primary_title = { has_law = sanitary_law_1 } }
+			}
+			modifier = {
+				factor = 1.30
+				owner = { primary_title = { has_law = sanitary_law_2 } }
+			}
+			modifier = {
+				factor = 0.8
+				OR = {
+					has_province_modifier = ateoe_ruins_miasma
+					has_province_modifier = ateoe_ds_miasma
+					has_province_modifier = ateoe_ds_flood
+					has_province_modifier = typhoon_flooded_farmland
+				}
+			}
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				has_province_modifier = depopulated_2
+				hospital_has_building = ateoe_hosp_crematorium_1
+			}
+			modifier = {
+				factor = 0.5
+				owner = { primary_title = { has_law = sanitary_law_1 } }
+			}
+			modifier = {
+				factor = 0.75
+				owner = { primary_title = { has_law = sanitary_law_2 } }
+			}
+			modifier = {
+				factor = 2.2
+				has_province_modifier = ateoe_epi_virgin_soil_shock
+			}
+			increase_depopulation_effect = yes
+		}
+	}
+}
+
+# Assigns an authentic ATEOE Regional Medical School flag to a newly generated Court Physician / Healer
+ateoe_epi_assign_physician_school_effect = {
+	if = {
+		limit = {
+			NOR = {
+				has_character_flag = ateoe_school_ayurveda
+				has_character_flag = ateoe_school_tcm
+				has_character_flag = ateoe_school_kampo
+				has_character_flag = ateoe_school_unani
+				has_character_flag = ateoe_school_sowa
+				has_character_flag = ateoe_school_jamu
+				has_character_flag = ateoe_school_empirical
+			}
+		}
+		if = {
+			limit = { OR = { religion_group = indian_group culture_group = indo_aryan_group culture_group = dravidian_group } NOT = { religion = sarkari } }
+			set_character_flag = ateoe_school_ayurveda
+		}
+		else_if = {
+			limit = { OR = { religion_group = eastern culture_group = han culture_group = korean culture_group = viet } }
+			set_character_flag = ateoe_school_tcm
+		}
+		else_if = {
+			limit = { OR = { religion_group = japonic culture_group = japonic } }
+			set_character_flag = ateoe_school_kampo
+		}
+		else_if = {
+			limit = { OR = { religion_group = muslim religion_group = zoroastrian_group culture_group = turkic culture_group = pamiri_group } }
+			set_character_flag = ateoe_school_unani
+		}
+		else_if = {
+			limit = { OR = { religion_group = buddhist_group culture_group = tibetan culture_group = burmic } }
+			set_character_flag = ateoe_school_sowa
+		}
+		else_if = {
+			limit = { OR = { culture_group = nusantaran culture_group = malayan culture_group = philippine culture_group = pacific_islander culture_group = melanesian culture_group = papuan } }
+			set_character_flag = ateoe_school_jamu
+		}
+		else = {
+			set_character_flag = ateoe_school_empirical
+		}
+	}
+}

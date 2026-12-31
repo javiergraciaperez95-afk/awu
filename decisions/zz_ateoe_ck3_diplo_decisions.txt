@@ -1,0 +1,410 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_ck3_diplo_decisions.txt)
+
+targetted_decisions = {
+	ateoe_ck3_find_secrets = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = vassals
+		ai_check_interval = 90
+
+		from_potential = {
+			is_playable = yes
+			is_adult = yes
+			NOT = { trait = incapable }
+		}
+
+		potential = {
+			age = 16
+			is_alive = yes
+			NOT = { character = FROM }
+		}
+
+		allow = {
+			FROM = {
+				prisoner = no
+				is_inaccessible_trigger = no
+				wealth = 25
+				NOT = { has_character_modifier = ateoe_ck3_find_secrets_cd }
+			}
+			NOT = { owes_favor_to = FROM }
+			NOT = {
+				has_opinion_modifier = {
+					who = FROM
+					modifier = opinion_ateoe_ck3_strong_hook
+				}
+			}
+		}
+
+		effect = {
+			save_event_target_as = ateoe_secret_target
+			FROM = {
+				wealth = -25
+				remove_character_modifier = ateoe_ck3_find_secrets_cd
+				add_character_modifier = { name = ateoe_ck3_find_secrets_cd years = 4 hidden = yes }
+				custom_tooltip = { text = ateoe_ck3_find_secrets_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_ck3_diplo.10 days = 7 }
+				}
+			}
+		}
+
+		revoke_allowed = {
+			always = no
+		}
+
+		ai_will_do = {
+			factor = 0.08
+			modifier = {
+				factor = 0
+				NOT = { FROM = { wealth = 100 } }
+			}
+			modifier = {
+				factor = 2
+				FROM = { intrigue = 12 }
+			}
+			modifier = {
+				factor = 2
+				FROM = { trait = deceitful }
+			}
+		}
+	}
+
+	ateoe_ck3_cash_hook = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = vassals
+		ai_check_interval = 90
+
+		from_potential = {
+			is_playable = yes
+			is_adult = yes
+			NOT = { trait = incapable }
+		}
+
+		potential = {
+			is_alive = yes
+			NOT = { character = FROM }
+			OR = {
+				owes_favor_to = FROM
+				has_opinion_modifier = {
+					who = FROM
+					modifier = opinion_ateoe_ck3_strong_hook
+				}
+			}
+		}
+
+		allow = {
+			FROM = {
+				prisoner = no
+				is_inaccessible_trigger = no
+			}
+			wealth = 60
+			NOT = { has_character_modifier = ateoe_ck3_hook_cashed_cd }
+		}
+
+		effect = {
+			save_event_target_as = ateoe_hook_target
+			remove_character_modifier = ateoe_ck3_hook_cashed_cd
+			add_character_modifier = { name = ateoe_ck3_hook_cashed_cd years = 5 hidden = yes }
+			FROM = {
+				custom_tooltip = { text = ateoe_ck3_cash_hook_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_ck3_diplo.20 }
+				}
+			}
+		}
+
+		revoke_allowed = {
+			always = no
+		}
+
+		ai_will_do = {
+			factor = 0.25
+			modifier = {
+				factor = 0
+				ai = no
+			}
+			modifier = {
+				factor = 2
+				FROM = { trait = greedy }
+			}
+			modifier = {
+				factor = 0.2
+				FROM = { trait = charitable }
+			}
+		}
+	}
+
+	ateoe_ck3_vassal_contract = {
+		only_playable = yes
+		filter = vassals
+		ai_target_filter = vassals
+		ai_check_interval = 120
+
+		from_potential = {
+			is_playable = yes
+			is_adult = yes
+			NOT = { trait = incapable }
+		}
+
+		potential = {
+			is_vassal_or_below = FROM
+			is_playable = yes
+			NOT = { character = FROM }
+		}
+
+		allow = {
+			FROM = {
+				prisoner = no
+				is_inaccessible_trigger = no
+			}
+			NOT = { has_character_modifier = ateoe_ck3_contract_cd }
+		}
+
+		effect = {
+			save_event_target_as = ateoe_contract_vassal
+			remove_character_modifier = ateoe_ck3_contract_cd
+			add_character_modifier = { name = ateoe_ck3_contract_cd years = 10 hidden = yes }
+			FROM = {
+				custom_tooltip = { text = ateoe_ck3_vassal_contract_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_ck3_diplo.30 }
+				}
+			}
+		}
+
+		revoke_allowed = {
+			always = no
+		}
+
+		ai_will_do = {
+			factor = 0.05
+			modifier = {
+				factor = 0
+				ai = no
+			}
+			modifier = {
+				factor = 0
+				NOT = { FROM = { prestige = 100 } }
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					has_character_modifier = ateoe_ck3_contract_tax
+					has_character_modifier = ateoe_ck3_contract_march
+					has_character_modifier = ateoe_ck3_contract_council
+					has_character_modifier = ateoe_ck3_contract_religion
+					has_character_modifier = ateoe_ck3_contract_title
+				}
+			}
+		}
+	}
+
+	ateoe_ck3_demand_hostage = {
+		only_playable = yes
+		filter = vassals
+		ai_target_filter = vassals
+		ai_check_interval = 120
+
+		from_potential = {
+			is_playable = yes
+			is_adult = yes
+			NOT = { trait = incapable }
+		}
+
+		potential = {
+			is_ruler = yes
+			NOT = { character = FROM }
+			any_child = {
+				is_alive = yes
+				age = 6
+				NOT = { age = 16 }
+				is_ruler = no
+				prisoner = no
+				NOT = { has_minor_title = title_ateoe_ck3_hostage }
+			}
+		}
+
+		allow = {
+			FROM = {
+				prisoner = no
+				is_inaccessible_trigger = no
+				prestige = 50
+				NOT = {
+					any_courtier = {
+						count = 5
+						has_minor_title = title_ateoe_ck3_hostage
+					}
+				}
+			}
+			NOT = { war_with = FROM }
+			NOT = { has_character_modifier = ateoe_ck3_hostage_cd }
+			any_child = {
+				is_alive = yes
+				age = 6
+				NOT = { age = 16 }
+				is_ruler = no
+				prisoner = no
+				NOT = { has_minor_title = title_ateoe_ck3_hostage }
+			}
+		}
+
+		effect = {
+			remove_character_modifier = ateoe_ck3_hostage_cd
+			add_character_modifier = { name = ateoe_ck3_hostage_cd years = 10 hidden = yes }
+			FROM = {
+				save_event_target_as = ateoe_hostage_demander
+				prestige = -50
+				custom_tooltip = { text = ateoe_ck3_demand_hostage_tt }
+			}
+			hidden_tooltip = {
+				character_event = { id = ateoe_ck3_diplo.40 days = 5 }
+			}
+		}
+
+		revoke_allowed = {
+			always = no
+		}
+
+		ai_will_do = {
+			factor = 0.04
+			modifier = {
+				factor = 0
+				NOT = { FROM = { prestige = 150 } }
+			}
+		}
+	}
+
+	ateoe_ck3_demand_hostage_rival = {
+		only_playable = yes
+		filter = rivals
+		ai_target_filter = rivals
+		ai_check_interval = 120
+
+		from_potential = {
+			is_playable = yes
+			is_adult = yes
+			NOT = { trait = incapable }
+		}
+
+		potential = {
+			is_ruler = yes
+			NOT = { character = FROM }
+			any_child = {
+				is_alive = yes
+				age = 6
+				NOT = { age = 16 }
+				is_ruler = no
+				prisoner = no
+				NOT = { has_minor_title = title_ateoe_ck3_hostage }
+			}
+		}
+
+		allow = {
+			FROM = {
+				prisoner = no
+				is_inaccessible_trigger = no
+				prestige = 50
+				NOT = {
+					any_courtier = {
+						count = 5
+						has_minor_title = title_ateoe_ck3_hostage
+					}
+				}
+			}
+			NOT = { war_with = FROM }
+			NOT = { has_character_modifier = ateoe_ck3_hostage_cd }
+			any_child = {
+				is_alive = yes
+				age = 6
+				NOT = { age = 16 }
+				is_ruler = no
+				prisoner = no
+				NOT = { has_minor_title = title_ateoe_ck3_hostage }
+			}
+		}
+
+		effect = {
+			remove_character_modifier = ateoe_ck3_hostage_cd
+			add_character_modifier = { name = ateoe_ck3_hostage_cd years = 10 hidden = yes }
+			FROM = {
+				save_event_target_as = ateoe_hostage_demander
+				prestige = -50
+				custom_tooltip = { text = ateoe_ck3_demand_hostage_tt }
+			}
+			hidden_tooltip = {
+				character_event = { id = ateoe_ck3_diplo.40 days = 5 }
+			}
+		}
+
+		revoke_allowed = {
+			always = no
+		}
+
+		ai_will_do = {
+			factor = 0.04
+			modifier = {
+				factor = 0
+				NOT = { FROM = { prestige = 150 } }
+			}
+		}
+	}
+
+	ateoe_ck3_declare_feud = {
+		only_playable = yes
+		filter = rivals
+		ai_target_filter = rivals
+		ai_check_interval = 120
+
+		from_potential = {
+			is_playable = yes
+			is_adult = yes
+			NOT = { trait = incapable }
+		}
+
+		potential = {
+			is_ruler = yes
+			is_adult = yes
+			NOT = { character = FROM }
+			NOT = { dynasty = FROM }
+		}
+
+		allow = {
+			FROM = {
+				prisoner = no
+				is_inaccessible_trigger = no
+				prestige = 75
+				NOT = { has_character_modifier = ateoe_ck3_house_feud }
+				NOT = { has_character_modifier = ateoe_ck3_feud_cd }
+			}
+			NOT = { has_character_modifier = ateoe_ck3_house_feud }
+		}
+
+		effect = {
+			save_event_target_as = ateoe_feud_target
+			FROM = {
+				prestige = -75
+				custom_tooltip = { text = ateoe_ck3_declare_feud_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_ck3_diplo.52 }
+				}
+			}
+		}
+
+		revoke_allowed = {
+			always = no
+		}
+
+		ai_will_do = {
+			factor = 0.08
+			modifier = {
+				factor = 0
+				NOT = { FROM = { prestige = 200 } }
+			}
+			modifier = {
+				factor = 2
+				FROM = { trait = wroth }
+			}
+		}
+	}
+}

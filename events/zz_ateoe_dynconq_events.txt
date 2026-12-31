@@ -1,0 +1,839 @@
+# A World Unmade - Dynamic Conquerors (Bloque 2, Overhauled): emergent AI warlords.
+#   1   Global yearly spawner (1-year global flag guard, max 4 active, 25%/yr or 6y pity timer)
+#   5   Awakening of a Dynamic Conqueror (trait, modifier, 16k army, 180-galley fleet, alert)
+#   10  Active Conqueror 60-day multi-front war, Kingdom CB upgrade, maritime & realm engine
+#   20  on_death cleanup (disbands earmarked troops/fleet/landings, removes modifiers)
+#   30  Regional narrative alert to human players in diplo range
+#   50  Console test launcher (event ateoe_dynconq.50)
+
+namespace = ateoe_dynconq
+
+# Global Yearly Spawner. Gated by 1-year global flag ateoe_dynconq_tick.
+character_event = {
+	id = ateoe_dynconq.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			NOT = { has_global_flag = ateoe_dynconq_tick }
+			had_global_flag = { flag = ateoe_dynconq_tick days = 365 }
+		}
+	}
+
+	immediate = {
+		clr_global_flag = ateoe_dynconq_tick
+		set_global_flag = ateoe_dynconq_tick
+
+		if = {
+			limit = { NOT = { has_global_flag = ateoe_dynconq_clock } }
+			set_global_flag = ateoe_dynconq_clock
+		}
+		else_if = {
+			limit = {
+				had_global_flag = { flag = ateoe_dynconq_clock days = 730 }
+				NOT = {
+					any_independent_ruler = {
+						count = 4
+						trait = ateoe_dynconq_trait
+						is_alive = yes
+					}
+				}
+			}
+			# Track wait timer when 0 dynamic conquerors are active on the map
+			if = {
+				limit = {
+					NOT = {
+						any_independent_ruler = {
+							trait = ateoe_dynconq_trait
+							is_alive = yes
+						}
+					}
+				}
+				if = {
+					limit = { NOT = { has_global_flag = ateoe_dynconq_wait_start } }
+					set_global_flag = ateoe_dynconq_wait_start
+				}
+			}
+			else = {
+				clr_global_flag = ateoe_dynconq_wait_start
+			}
+
+			# Guaranteed pity timer after 6 years with 0 dynamic conquerors, else 25%/year random roll
+			if = {
+				limit = {
+					has_global_flag = ateoe_dynconq_wait_start
+					had_global_flag = { flag = ateoe_dynconq_wait_start days = 2190 }
+				}
+				clr_global_flag = ateoe_dynconq_wait_start
+				random_independent_ruler = {
+					limit = {
+						ai = yes
+						is_playable = yes
+						independent = yes
+						is_adult = yes
+						NOT = { age = 38 }
+						prisoner = no
+						mercenary = no
+						holy_order = no
+						NOT = { trait = incapable }
+						NOT = { trait = content }
+						NOT = { trait = craven }
+						NOT = { has_character_flag = ateoe_conq_scourge }
+						NOT = { trait = ateoe_dynconq_trait }
+						realm_size = 3
+						NOT = { realm_size = 50 }
+						martial = 10
+					}
+					preferred_limit = {
+						martial = 14
+						OR = {
+							trait = ambitious
+							trait = brave
+							trait = brilliant_strategist
+							trait = wroth
+							trait = diligent
+						}
+					}
+					character_event = { id = ateoe_dynconq.5 }
+				}
+			}
+			else = {
+				random = {
+					chance = 25
+					clr_global_flag = ateoe_dynconq_wait_start
+					random_independent_ruler = {
+						limit = {
+							ai = yes
+							is_playable = yes
+							independent = yes
+							is_adult = yes
+							NOT = { age = 38 }
+							prisoner = no
+							mercenary = no
+							holy_order = no
+							NOT = { trait = incapable }
+							NOT = { trait = content }
+							NOT = { trait = craven }
+							NOT = { has_character_flag = ateoe_conq_scourge }
+							NOT = { trait = ateoe_dynconq_trait }
+							realm_size = 3
+							NOT = { realm_size = 50 }
+							martial = 14 # min martial trigger
+							OR = {
+								trait = ambitious
+								trait = brave
+								trait = brilliant_strategist
+								trait = wroth
+								trait = diligent
+							}
+						}
+						character_event = { id = ateoe_dynconq.5 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Awakening of a Dynamic Conqueror. ROOT = newly chosen AI warlord.
+character_event = {
+	id = ateoe_dynconq.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		ai = yes
+		independent = yes
+		NOT = { trait = ateoe_dynconq_trait }
+	}
+
+	immediate = {
+		add_trait = ateoe_dynconq_trait
+		add_character_modifier = {
+			name = ateoe_dynconq_mod
+			duration = -1
+		}
+		wealth = 500
+		prestige = 800
+
+		capital_scope = {
+			save_event_target_as = ateoe_dynconq_cap
+		}
+
+		spawn_unit = {
+			province = event_target:ateoe_dynconq_cap
+			home = event_target:ateoe_dynconq_cap
+			owner = ROOT
+			troops = {
+				heavy_infantry = { 5500 5500 }
+				light_cavalry = { 4000 4000 }
+				archers = { 3500 3500 }
+				pikemen = { 3000 3000 }
+			}
+			attrition = 0
+			maintenance_multiplier = 0
+			cannot_inherit = yes
+			disband_on_peace = no
+			reinforces = yes
+			earmark = ateoe_dynconq_troops
+		}
+
+		if = {
+			limit = {
+				any_realm_province = {
+					is_coastal = yes
+				}
+			}
+			set_character_flag = ateoe_dynconq_has_fleet
+			spawn_fleet = {
+				province = closest
+				owner = ROOT
+				disband_on_peace = no
+				cannot_inherit = yes
+				earmark = ateoe_dynconq_fleet
+				troops = {
+					galleys = { 180 180 }
+				}
+			}
+		}
+
+		any_player = {
+			limit = {
+				is_within_diplo_range = ROOT
+			}
+			narrative_event = { id = ateoe_dynconq.30 }
+		}
+
+		character_event = { id = ateoe_dynconq.10 days = 25 }
+	}
+}
+
+# Dynamic Conqueror War & Realm Engine. ROOT = active Conqueror.
+character_event = {
+	id = ateoe_dynconq.10
+	only_rulers = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+	ai = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		trait = ateoe_dynconq_trait
+		ai = yes
+		is_alive = yes
+		independent = yes
+		mercenary = no
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+
+	immediate = {
+		# Loop-safe 60-90 day self-chaining pulse (on_yearly_pulse acts as self-heal without multiplying loops).
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_character_flag = ateoe_dynconq_loop_ping }
+					had_character_flag = { flag = ateoe_dynconq_loop_ping days = 115 }
+				}
+			}
+			clr_character_flag = ateoe_dynconq_loop_ping
+			set_character_flag = ateoe_dynconq_loop_ping
+			character_event = { id = ateoe_dynconq.10 days = 120 random = 30 }
+		}
+
+		# Keep the Conqueror modifier active for life.
+		if = {
+			limit = { NOT = { has_character_modifier = ateoe_dynconq_mod } }
+			add_character_modifier = {
+				name = ateoe_dynconq_mod
+				duration = -1
+			}
+		}
+
+		capital_scope = {
+			save_event_target_as = ateoe_dynconq_cap
+		}
+
+		# Unlock a 180-galley war fleet once an inland Dynamic Conqueror reaches the coast.
+		if = {
+			limit = {
+				NOT = { has_character_flag = ateoe_dynconq_has_fleet }
+				any_realm_province = { is_coastal = yes }
+			}
+			set_character_flag = ateoe_dynconq_has_fleet
+			spawn_fleet = {
+				province = closest
+				owner = ROOT
+				disband_on_peace = no
+				cannot_inherit = yes
+				earmark = ateoe_dynconq_fleet
+				troops = {
+					galleys = { 180 180 }
+				}
+			}
+		}
+
+		# Consolidate spare duchies to loyal feudal vassals once King/Emperor tier.
+		if = {
+			limit = {
+				higher_tier_than = DUKE
+			}
+			while = {
+				count = 4
+				limit = {
+					any_demesne_title = {
+						tier = DUKE
+						can_be_given_away = yes
+						is_titular = no
+						NOT = {
+							any_direct_de_jure_vassal_title = {
+								location = { is_capital = yes }
+							}
+						}
+					}
+					any_vassal = {
+						is_alive = yes
+						higher_tier_than = BARON
+						NOT = { higher_tier_than = DUKE }
+						is_feudal = yes
+						prisoner = no
+						NOT = { trait = incapable }
+					}
+				}
+				random_demesne_title = {
+					limit = {
+						tier = DUKE
+						can_be_given_away = yes
+						is_titular = no
+						NOT = {
+							any_direct_de_jure_vassal_title = {
+								location = { is_capital = yes }
+							}
+						}
+					}
+					save_event_target_as = ateoe_dynconq_duchy
+				}
+				random_vassal = {
+					limit = {
+						is_alive = yes
+						higher_tier_than = BARON
+						NOT = { higher_tier_than = DUKE }
+						is_feudal = yes
+						prisoner = no
+						NOT = { trait = incapable }
+					}
+					preferred_limit = {
+						tier = COUNT
+						any_demesne_title = {
+							tier = COUNT
+							de_jure_liege = event_target:ateoe_dynconq_duchy
+						}
+					}
+					event_target:ateoe_dynconq_duchy = {
+						grant_title = PREV
+					}
+				}
+			}
+		}
+
+		# Auto-manage excess demesne: grant surplus non-capital counties to loyal governors.
+		if = {
+			limit = {
+				higher_tier_than = COUNT
+				over_max_demesne_size = 1
+			}
+			while = {
+				count = 14
+				limit = {
+					over_max_demesne_size = 1
+					any_demesne_title = {
+						tier = COUNT
+						can_be_given_away = yes
+						location = { is_capital = no }
+					}
+				}
+				random_demesne_title = {
+					limit = {
+						tier = COUNT
+						can_be_given_away = yes
+						location = { is_capital = no }
+					}
+					save_event_target_as = ateoe_dynconq_fief
+				}
+				if = {
+					limit = {
+						primary_title = { has_law = enatic_succession }
+					}
+					create_character = {
+						random_traits = yes
+						dynasty = random
+						religion = ROOT
+						culture = ROOT
+						female = yes
+						age = 26
+						trait = content
+					}
+				}
+				else = {
+					create_character = {
+						random_traits = yes
+						dynasty = random
+						religion = ROOT
+						culture = ROOT
+						female = no
+						age = 26
+						trait = content
+					}
+				}
+				new_character = {
+					event_target:ateoe_dynconq_fief = {
+						grant_title = PREV
+					}
+					set_defacto_liege = ROOT
+				}
+			}
+		}
+
+		# Maintain a healthy war chest so armies never stall on bankruptcy.
+		if = {
+			limit = { NOT = { wealth = 200 } }
+			wealth = 250
+		}
+		else_if = {
+			limit = {
+				ai = yes
+				wealth = 3500
+			}
+			wealth = -1500
+			prestige = 150
+		}
+
+		# Front-line reinforcements: 8,000 troops every 2.5 years if realm levies drop below 28,000.
+		if = {
+			limit = {
+				NOT = { realm_levies = 28000 }
+				NOT = { has_character_modifier = ateoe_dynconq_reinforce_cd }
+			}
+			if = {
+				limit = {
+					war = yes
+					any_realm_province = {
+						any_neighbor_province = {
+							owner = { war_with = ROOT }
+						}
+					}
+				}
+				random_realm_province = {
+					limit = {
+						any_neighbor_province = {
+							owner = { war_with = ROOT }
+						}
+					}
+					save_event_target_as = ateoe_dynconq_reinf_prov
+				}
+			}
+			else = {
+				event_target:ateoe_dynconq_cap = {
+					save_event_target_as = ateoe_dynconq_reinf_prov
+				}
+			}
+			spawn_unit = {
+				province = event_target:ateoe_dynconq_reinf_prov
+				home = event_target:ateoe_dynconq_cap
+				owner = ROOT
+				troops = {
+					heavy_infantry = { 3000 3000 }
+					light_cavalry = { 2000 2000 }
+					archers = { 1500 1500 }
+					pikemen = { 1500 1500 }
+				}
+				attrition = 0
+				maintenance_multiplier = 0
+				cannot_inherit = yes
+				disband_on_peace = no
+				reinforces = yes
+				merge = yes
+				earmark = ateoe_dynconq_troops
+			}
+			add_character_modifier = {
+				name = ateoe_dynconq_reinforce_cd
+				duration = 912
+				hidden = yes
+			}
+		}
+
+		# Multi-front offensive war engine: 1 war early, 2 simultaneous offensive wars once realm_size >= 25.
+		# Automatically upgrades to Kingdom CB (ateoe_dynconq_kingdom_cb) once realm_size >= 35 or tier > DUKE.
+		set_variable = { which = ateoe_dynconq_off_wars value = 0 }
+		any_war = {
+			limit = {
+				attacker = { character = ROOT }
+			}
+			ROOT = { change_variable = { which = ateoe_dynconq_off_wars value = 1 } }
+		}
+		if = {
+			limit = {
+				OR = {
+					NOT = { check_variable = { which = ateoe_dynconq_off_wars value = 1 } }
+					AND = {
+						realm_size = 25
+						NOT = { check_variable = { which = ateoe_dynconq_off_wars value = 2 } }
+					}
+				}
+			}
+			clr_character_flag = ateoe_dynconq_found
+			clr_character_flag = ateoe_dynconq_use_king
+			clr_character_flag = ateoe_dynconq_is_sea_attack
+
+			# Pass 1: Land-bordering independent neighbor (prefers realm_size >= 5).
+			random_neighbor_independent_ruler = {
+				limit = {
+					is_alive = yes
+					independent = yes
+					mercenary = no
+					holy_order = no
+					in_revolt = no
+					NOT = { character = ROOT }
+					NOT = { war_with = ROOT }
+					NOT = { is_allied_with = ROOT }
+					NOT = { has_non_aggression_pact_with = ROOT }
+					NOT = { has_character_flag = ateoe_conq_scourge }
+					NOT = { reverse_has_truce = ROOT }
+					NOT = { is_tributary = { suzerain = ROOT } }
+					any_realm_province = {
+						any_neighbor_province = {
+							owner = {
+								same_realm = ROOT
+							}
+						}
+					}
+				}
+				preferred_limit = {
+					realm_size = 5
+				}
+				save_event_target_as = ateoe_dynconq_target
+				random_realm_province = {
+					limit = {
+						any_neighbor_province = {
+							owner = {
+								same_realm = ROOT
+							}
+						}
+					}
+					if = {
+						limit = {
+							ROOT = {
+								OR = {
+									realm_size = 35
+									higher_tier_than = DUKE
+								}
+							}
+						}
+						kingdom = {
+							save_event_target_as = ateoe_dynconq_prize_k
+							ROOT = {
+								set_character_flag = ateoe_dynconq_found
+								set_character_flag = ateoe_dynconq_use_king
+							}
+						}
+					}
+					if = {
+						limit = {
+							ROOT = { NOT = { has_character_flag = ateoe_dynconq_found } }
+						}
+						duchy = {
+							save_event_target_as = ateoe_dynconq_prize
+							ROOT = {
+								set_character_flag = ateoe_dynconq_found
+							}
+						}
+					}
+				}
+			}
+
+			# Pass 2: Maritime fallback for coastal Dynamic Conquerors (allows archipelago/sea expansion).
+			if = {
+				limit = {
+					NOT = { has_character_flag = ateoe_dynconq_found }
+					has_character_flag = ateoe_dynconq_has_fleet
+				}
+				random_independent_ruler = {
+					limit = {
+						is_alive = yes
+						independent = yes
+						is_within_diplo_range = ROOT
+						mercenary = no
+						holy_order = no
+						in_revolt = no
+						NOT = { character = ROOT }
+						NOT = { war_with = ROOT }
+						NOT = { is_allied_with = ROOT }
+						NOT = { has_non_aggression_pact_with = ROOT }
+						NOT = { has_character_flag = ateoe_conq_scourge }
+						NOT = { reverse_has_truce = ROOT }
+						NOT = { is_tributary = { suzerain = ROOT } }
+						any_realm_province = { is_coastal = yes }
+					}
+					preferred_limit = {
+						realm_size = 5
+					}
+					save_event_target_as = ateoe_dynconq_target
+					random_realm_province = {
+						limit = { is_coastal = yes }
+						save_event_target_as = ateoe_dynconq_sea_drop
+						ROOT = { set_character_flag = ateoe_dynconq_is_sea_attack }
+						if = {
+							limit = {
+								ROOT = {
+									OR = {
+										realm_size = 35
+										higher_tier_than = DUKE
+									}
+								}
+							}
+							kingdom = {
+								save_event_target_as = ateoe_dynconq_prize_k
+								ROOT = {
+									set_character_flag = ateoe_dynconq_found
+									set_character_flag = ateoe_dynconq_use_king
+								}
+							}
+						}
+						if = {
+							limit = {
+								ROOT = { NOT = { has_character_flag = ateoe_dynconq_found } }
+							}
+							duchy = {
+								save_event_target_as = ateoe_dynconq_prize
+								ROOT = {
+									set_character_flag = ateoe_dynconq_found
+								}
+							}
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = { has_character_flag = ateoe_dynconq_found }
+				clr_character_flag = ateoe_dynconq_found
+				if = {
+					limit = { has_character_flag = ateoe_dynconq_use_king }
+					clr_character_flag = ateoe_dynconq_use_king
+					unsafe_war = {
+						target = event_target:ateoe_dynconq_target
+						casus_belli = ateoe_dynconq_kingdom_cb
+						thirdparty_title = event_target:ateoe_dynconq_prize_k
+						tier = KING
+					}
+				}
+				else = {
+					unsafe_war = {
+						target = event_target:ateoe_dynconq_target
+						casus_belli = ateoe_dynconq_cb
+						thirdparty_title = event_target:ateoe_dynconq_prize
+						tier = DUKE
+					}
+				}
+				# Beachhead vanguard on maritime invasions so naval AI never stalls offshore.
+				if = {
+					limit = {
+						has_character_flag = ateoe_dynconq_is_sea_attack
+						OR = {
+							NOT = { has_character_flag = ateoe_dynconq_landing_cd }
+							had_character_flag = { flag = ateoe_dynconq_landing_cd days = 365 }
+						}
+					}
+					clr_character_flag = ateoe_dynconq_landing_cd
+					set_character_flag = ateoe_dynconq_landing_cd
+					spawn_unit = {
+						province = event_target:ateoe_dynconq_sea_drop
+						home = event_target:ateoe_dynconq_cap
+						owner = ROOT
+						troops = {
+							heavy_infantry = { 2000 2000 }
+							light_cavalry = { 1500 1500 }
+							archers = { 1500 1500 }
+						}
+						attrition = 0
+						maintenance_multiplier = 0
+						cannot_inherit = yes
+						disband_on_peace = yes
+						earmark = ateoe_dynconq_landing
+					}
+				}
+				clr_character_flag = ateoe_dynconq_is_sea_attack
+			}
+		}
+	}
+}
+
+# on_death cleanup. Disbands earmarked event forces and removes Conqueror modifiers.
+character_event = {
+	id = ateoe_dynconq.20
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		trait = ateoe_dynconq_trait
+	}
+
+	immediate = {
+		disband_event_forces = ateoe_dynconq_troops
+		disband_event_forces = ateoe_dynconq_fleet
+		disband_event_forces = ateoe_dynconq_landing
+		remove_character_modifier = ateoe_dynconq_mod
+		remove_character_modifier = ateoe_dynconq_war_cd
+		remove_character_modifier = ateoe_dynconq_reinforce_cd
+		clr_character_flag = ateoe_dynconq_loop_ping
+		clr_character_flag = ateoe_dynconq_has_fleet
+		clr_character_flag = ateoe_dynconq_landing_cd
+	}
+}
+
+# Regional narrative alert to human players in diplo range. ROOT = player, FROM = Conqueror.
+narrative_event = {
+	id = ateoe_dynconq.30
+	title = ateoe_dynconq_30_title
+	desc = ateoe_dynconq_30_desc
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_narrative_frame_war
+
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_dynconq_30_a
+	}
+}
+
+# Console test launcher (event ateoe_dynconq.50): awakens a nearby eligible AI ruler immediately.
+character_event = {
+	id = ateoe_dynconq.50
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				any_independent_ruler = {
+					is_within_diplo_range = ROOT
+					ai = yes
+					is_playable = yes
+					independent = yes
+					is_adult = yes
+					NOT = { age = 40 }
+					prisoner = no
+					mercenary = no
+					holy_order = no
+					NOT = { trait = incapable }
+					NOT = { trait = content }
+					NOT = { trait = craven }
+					NOT = { has_character_flag = ateoe_conq_scourge }
+					NOT = { trait = ateoe_dynconq_trait }
+					realm_size = 3
+					NOT = { realm_size = 50 }
+					martial = 14 # min martial trigger
+					OR = {
+						trait = ambitious
+						trait = brave
+						trait = brilliant_strategist
+						trait = wroth
+						trait = diligent
+					}
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_within_diplo_range = ROOT
+					ai = yes
+					is_playable = yes
+					independent = yes
+					is_adult = yes
+					NOT = { age = 40 }
+					prisoner = no
+					mercenary = no
+					holy_order = no
+					NOT = { trait = incapable }
+					NOT = { trait = content }
+					NOT = { trait = craven }
+					NOT = { has_character_flag = ateoe_conq_scourge }
+					NOT = { trait = ateoe_dynconq_trait }
+					realm_size = 3
+					NOT = { realm_size = 50 }
+					martial = 14 # min martial trigger
+					OR = {
+						trait = ambitious
+						trait = brave
+						trait = brilliant_strategist
+						trait = wroth
+						trait = diligent
+					}
+				}
+				character_event = { id = ateoe_dynconq.5 }
+			}
+		}
+		else_if = {
+			limit = {
+				any_independent_ruler = {
+					is_within_diplo_range = ROOT
+					ai = yes
+					is_playable = yes
+					independent = yes
+					is_adult = yes
+					prisoner = no
+					mercenary = no
+					holy_order = no
+					NOT = { trait = incapable }
+					NOT = { has_character_flag = ateoe_conq_scourge }
+					NOT = { trait = ateoe_dynconq_trait }
+					realm_size = 3
+					NOT = { realm_size = 50 }
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					is_within_diplo_range = ROOT
+					ai = yes
+					is_playable = yes
+					independent = yes
+					is_adult = yes
+					prisoner = no
+					mercenary = no
+					holy_order = no
+					NOT = { trait = incapable }
+					NOT = { has_character_flag = ateoe_conq_scourge }
+					NOT = { trait = ateoe_dynconq_trait }
+					realm_size = 3
+					NOT = { realm_size = 50 }
+				}
+				character_event = { id = ateoe_dynconq.5 }
+			}
+		}
+		else = {
+			random_independent_ruler = {
+				limit = {
+					ai = yes
+					is_playable = yes
+					independent = yes
+					is_adult = yes
+					prisoner = no
+					mercenary = no
+					holy_order = no
+					NOT = { trait = incapable }
+					NOT = { has_character_flag = ateoe_conq_scourge }
+					NOT = { trait = ateoe_dynconq_trait }
+				}
+				character_event = { id = ateoe_dynconq.5 }
+			}
+		}
+	}
+}

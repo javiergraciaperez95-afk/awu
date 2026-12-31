@@ -1,0 +1,394 @@
+# A World Unmade (AWU) - The Night Bazaar decisions (zz_ateoe_soc_bazaar_decisions.txt)
+
+society_decisions = {
+	ateoe_bazaar_buy_secret = {
+		is_in_society = yes
+		ai_check_interval = 180
+		potential = {
+			society_member_of = ateoe_night_bazaar
+			society_rank >= 1
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_bazaar_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_bazaar_cd_buy_secret } }
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 100
+			any_playable_ruler = {
+				is_within_diplo_range = ROOT
+				NOT = { character = ROOT }
+				is_adult = yes
+				prisoner = no
+				NOT = { society_member_of = ateoe_night_bazaar }
+			}
+		}
+		effect = {
+			change_society_currency = -100
+			custom_tooltip = { text = ateoe_bazaar_buy_secret_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_bazaar_cd_buy_secret years = 5 hidden = yes }
+				character_event = { id = ateoe_soc_bazaar.10 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.08
+		}
+	}
+
+	ateoe_bazaar_fence_goods = {
+		is_in_society = yes
+		ai_check_interval = 48
+		potential = {
+			society_member_of = ateoe_night_bazaar
+			society_rank >= 1
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_bazaar_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_bazaar_cd_fence_goods } }
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 60
+		}
+		effect = {
+			change_society_currency = -60
+			custom_tooltip = { text = ateoe_bazaar_fence_goods_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_bazaar_cd_fence_goods years = 5 hidden = yes }
+				character_event = { id = ateoe_soc_bazaar.20 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.15
+		}
+	}
+
+	ateoe_bazaar_launder_coin = {
+		is_in_society = yes
+		ai_check_interval = 48
+		potential = {
+			society_member_of = ateoe_night_bazaar
+			society_rank >= 2
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_bazaar_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_bazaar_cd_launder_coin } }
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 150
+		}
+		effect = {
+			change_society_currency = -150
+			custom_tooltip = { text = ateoe_bazaar_launder_coin_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_bazaar_cd_launder_coin years = 5 hidden = yes }
+				character_event = { id = ateoe_soc_bazaar.40 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.1
+		}
+	}
+
+	ateoe_bazaar_masked_auction = {
+		is_in_society = yes
+		ai_check_interval = 72
+		potential = {
+			society_member_of = ateoe_night_bazaar
+			society_rank >= 2
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_bazaar_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_bazaar_cd_masked_auction } }
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 120
+		}
+		effect = {
+			change_society_currency = -120
+			custom_tooltip = { text = ateoe_bazaar_masked_auction_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_bazaar_cd_masked_auction years = 4 hidden = yes }
+				character_event = { id = ateoe_soc_bazaar.80 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.06
+		}
+	}
+
+	ateoe_bazaar_bribe_councillor = {
+		is_in_society = yes
+		ai_check_interval = 48
+		potential = {
+			society_member_of = ateoe_night_bazaar
+			society_rank >= 3
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_bazaar_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_bazaar_cd_bribe_councillor } }
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 300
+			OR = {
+				AND = {
+					independent = no
+					liege = {
+						any_courtier = {
+							is_councillor = yes
+							is_adult = yes
+							prisoner = no
+							NOT = { character = ROOT }
+							NOT = { society_member_of = ateoe_night_bazaar }
+						}
+					}
+				}
+				any_courtier = {
+					is_councillor = yes
+					is_adult = yes
+					prisoner = no
+					NOT = { character = ROOT }
+					NOT = { society_member_of = ateoe_night_bazaar }
+				}
+			}
+		}
+		effect = {
+			change_society_currency = -300
+			custom_tooltip = { text = ateoe_bazaar_bribe_councillor_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_bazaar_cd_bribe_councillor years = 8 hidden = yes }
+				character_event = { id = ateoe_soc_bazaar.50 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.06
+		}
+	}
+
+	ateoe_bazaar_forge_claim = {
+		is_in_society = yes
+		ai_check_interval = 48
+		potential = {
+			society_member_of = ateoe_night_bazaar
+			society_rank >= 3
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_bazaar_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_bazaar_cd_forge_claim } }
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 400
+			is_ruler = yes
+			any_neighbor_independent_ruler = { NOT = { character = ROOT } }
+		}
+		effect = {
+			change_society_currency = -400
+			custom_tooltip = { text = ateoe_bazaar_forge_claim_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_bazaar_cd_forge_claim years = 8 hidden = yes }
+				character_event = { id = ateoe_soc_bazaar.60 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.04
+		}
+	}
+
+	ateoe_bazaar_market_panic = {
+		is_in_society = yes
+		ai_check_interval = 120
+		potential = {
+			society_member_of = ateoe_night_bazaar
+			society_rank == 4
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_bazaar_panic_cd_tt
+				hidden_trigger = {
+					NOT = { has_character_modifier = ateoe_bazaar_cd_panic }
+					NOT = { has_global_flag = ateoe_soc_bazaar_panic_cd }
+				}
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 650
+		}
+		effect = {
+			change_society_currency = -650
+			add_character_modifier = { name = ateoe_bazaar_cd_panic years = 10 hidden = yes }
+			custom_tooltip = { text = ateoe_bazaar_market_panic_tt }
+			hidden_effect = {
+				character_event = { id = ateoe_soc_bazaar.70 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.05
+			modifier = {
+				factor = 0
+				war = no
+				NOT = { any_rival = { is_ruler = yes } }
+			}
+		}
+	}
+
+	ateoe_soc_bazaar_read_chronicle = {
+		ai = no
+		ai_check_interval = 120
+		potential = {
+			ai = no
+			society_member_of = ateoe_night_bazaar
+			society_rank >= 1
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_bazaar_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_bazaar_cd_chronicle } }
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+		}
+		effect = {
+			custom_tooltip = { text = ateoe_soc_bazaar_read_chronicle_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_bazaar_cd_chronicle years = 10 hidden = yes }
+				character_event = { id = ateoe_soc_bazaar.300 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+	}
+}
+
+targeted_decisions = {
+	ateoe_bazaar_hire_knife = {
+		is_in_society = yes
+		filter = all
+		ai_target_filter = rivals
+		ai_check_interval = 120
+		from_potential = {
+			society_member_of = ateoe_night_bazaar
+			society_rank = {
+				society = ateoe_night_bazaar
+				rank >= 2
+			}
+			prisoner = no
+			is_adult = yes
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_adult = yes
+			prisoner = no
+			NOT = { society_member_of = ateoe_night_bazaar }
+			is_within_diplo_range = FROM
+			OR = {
+				FROM = { ai = no }
+				is_rival = FROM
+			}
+		}
+		allow = {
+			is_inaccessible_trigger = no
+			NOT = { is_close_relative = FROM }
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 250
+				custom_tooltip = {
+					text = ateoe_bazaar_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = ateoe_bazaar_cd_hire_knife } }
+				}
+			}
+		}
+		effect = {
+			save_event_target_as = baz_knife_target
+			FROM = {
+				change_society_currency = -250
+				custom_tooltip = { text = ateoe_bazaar_hire_knife_tt }
+				hidden_effect = {
+					add_character_modifier = { name = ateoe_bazaar_cd_hire_knife years = 5 hidden = yes }
+					character_event = { id = ateoe_soc_bazaar.30 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.02
+			modifier = {
+				factor = 0
+				FROM = { NOT = { trait = cruel } NOT = { trait = ambitious } NOT = { trait = schemer } }
+			}
+		}
+	}
+
+	ateoe_bazaar_call_cord = {
+		is_in_society = yes
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 84
+		from_potential = {
+			society_member_of = ateoe_night_bazaar
+			society_rank = {
+				society = ateoe_night_bazaar
+				rank >= 1
+			}
+			prisoner = no
+			is_adult = yes
+		}
+		potential = {
+			NOT = { character = FROM }
+			has_character_modifier = ateoe_bazaar_debt_knot
+			is_adult = yes
+			is_within_diplo_range = FROM
+		}
+		allow = {
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 40
+				custom_tooltip = {
+					text = ateoe_bazaar_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = ateoe_bazaar_cd_call_cord } }
+				}
+			}
+		}
+		effect = {
+			save_event_target_as = baz_cord_debtor
+			FROM = {
+				change_society_currency = -40
+				custom_tooltip = { text = ateoe_bazaar_call_cord_tt }
+				hidden_effect = {
+					add_character_modifier = { name = ateoe_bazaar_cd_call_cord years = 3 hidden = yes }
+					character_event = { id = ateoe_soc_bazaar.90 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.05
+			modifier = { factor = 2 FROM = { trait = greedy } }
+		}
+	}
+}

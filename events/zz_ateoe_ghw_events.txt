@@ -1,0 +1,924 @@
+# AWU Dynamic Crusade Era Unlockers, Tier I/II/III GHW Engine & 8 Holy War Callbacks
+# Zero any_character, zero heavy MTTH, zero gunpowder, zero invalid modifiers.
+namespace = ateoe_ghw
+
+# ==============================================================================
+# PART 1: DYNAMIC CRUSADE ERA UNLOCKER (on_yearly_pulse -- runs once/yr on d_awu_catholic_primacy, d_rel_gelugpa, or c_manila fallback)
+# ==============================================================================
+character_event = {
+	id = ateoe_ghw.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = d_awu_catholic_primacy
+			has_landed_title = d_rel_gelugpa
+			AND = {
+				d_awu_catholic_primacy = { has_holder = no }
+				d_rel_gelugpa = { has_holder = no }
+				has_landed_title = c_manila
+			}
+		}
+		NAND = {
+			has_global_flag = christian_crusades_unlocked
+			has_global_flag = muslim_jihads_unlocked
+			has_global_flag = eastern_ghws_unlocked
+			has_global_flag = oldworld_ghws_unlocked
+			has_global_flag = pagan_ghws_unlocked
+		}
+	}
+
+	immediate = {
+		# 1. Christian Crusades (Year 3060 OR early crisis from 3050)
+		if = {
+			limit = {
+				NOT = { has_global_flag = christian_crusades_unlocked }
+				OR = {
+					year = 3060
+					AND = {
+						year = 3050
+						OR = {
+							c_manila = { holder_scope = { NOT = { religion_group = christian } } }
+							c_cebu = { holder_scope = { NOT = { religion_group = christian } } }
+							c_macau = { holder_scope = { NOT = { religion_group = christian } } }
+							c_dili = { holder_scope = { NOT = { religion_group = christian } } }
+							c_shanghai = { holder_scope = { NOT = { religion_group = christian } } }
+						}
+					}
+				}
+			}
+			set_global_flag = christian_crusades_unlocked
+			any_playable_ruler = {
+				limit = { ai = no }
+				narrative_event = { id = ateoe_ghw.2 }
+			}
+		}
+
+		# 2. Muslim Jihads / Perang Sabil (Year 3060 OR early crisis from 3050)
+		if = {
+			limit = {
+				NOT = { has_global_flag = muslim_jihads_unlocked }
+				OR = {
+					year = 3060
+					AND = {
+						year = 3050
+						OR = {
+							has_global_flag = christian_crusades_unlocked
+							c_banda_aceh = { holder_scope = { NOT = { religion_group = muslim } } }
+							c_surabaya = { holder_scope = { NOT = { religion_group = muslim } } }
+							c_yogyakarta = { holder_scope = { NOT = { religion_group = muslim } } }
+							c_george_town = { holder_scope = { NOT = { religion_group = muslim } } }
+							c_lanzhou = { holder_scope = { NOT = { religion_group = muslim } } }
+						}
+					}
+				}
+			}
+			set_global_flag = muslim_jihads_unlocked
+			any_playable_ruler = {
+				limit = { ai = no }
+				narrative_event = { id = ateoe_ghw.3 days = 5 }
+			}
+		}
+
+		# 3. Eastern / Buddhist / Japonic / Dharmic GHWs (Year 3068 OR early crisis from 3050)
+		if = {
+			limit = {
+				NOT = { has_global_flag = eastern_ghws_unlocked }
+				OR = {
+					year = 3068
+					AND = {
+						year = 3050
+						OR = {
+							c_lhasa = { holder_scope = { NOT = { religion_group = buddhist_group } } }
+							c_kyoto = { holder_scope = { NOT = { religion_group = japonic } } }
+							c_ise = { holder_scope = { NOT = { religion_group = japonic } } }
+							c_tokyo = { holder_scope = { NOT = { religion_group = japonic } NOT = { religion = soka_gakkai } } }
+							c_tay_ninh = { holder_scope = { NOT = { religion = cao_dai } } }
+							c_qufu = { holder_scope = { NOT = { religion_group = eastern } } }
+							c_yingtan = { holder_scope = { NOT = { religion_group = eastern } } }
+							c_phra_nakhon = { holder_scope = { NOT = { religion_group = buddhist_group } } }
+						}
+					}
+				}
+			}
+			set_global_flag = eastern_ghws_unlocked
+			any_playable_ruler = {
+				limit = { ai = no }
+				narrative_event = { id = ateoe_ghw.4 days = 10 }
+			}
+		}
+
+		# 4. Civic-Relic Great Campaigns (Year 3065 OR early crisis from 3050)
+		if = {
+			limit = {
+				NOT = { has_global_flag = oldworld_ghws_unlocked }
+				OR = {
+					year = 3065
+					AND = {
+						year = 3050
+						OR = {
+							c_beijing = { holder_scope = { NOT = { religion_group = civic_relic_group } } }
+							c_dhaka = { holder_scope = { NOT = { religion = ekushey } } }
+							c_pyongsong = { holder_scope = { NOT = { religion = yuilsasang } } }
+							c_shenyang = { holder_scope = { NOT = { religion = gongye_shenjiao } } }
+							c_jakarta = { holder_scope = { NOT = { religion_group = civic_relic_group } } }
+							c_taipei = { holder_scope = { NOT = { religion_group = civic_relic_group } } }
+							any_independent_ruler = { realm_size = 120 }
+						}
+					}
+				}
+			}
+			set_global_flag = oldworld_ghws_unlocked
+			any_playable_ruler = {
+				limit = { ai = no }
+				narrative_event = { id = ateoe_ghw.5 days = 15 }
+			}
+		}
+
+		# 5. Pagan Great Holy Wars (Year 3050 OR reformed pagan present alongside another unlocked era)
+		if = {
+			limit = {
+				NOT = { has_global_flag = pagan_ghws_unlocked }
+				OR = {
+					year = 3050
+					AND = {
+						OR = {
+							has_global_flag = christian_crusades_unlocked
+							has_global_flag = muslim_jihads_unlocked
+							has_global_flag = eastern_ghws_unlocked
+							has_global_flag = oldworld_ghws_unlocked
+						}
+						any_independent_ruler = {
+							is_reformed_religion = yes
+							OR = {
+								religion_group = pagan_group
+								religion = kamuy_michi
+							}
+						}
+					}
+				}
+			}
+			set_global_flag = pagan_ghws_unlocked
+			any_playable_ruler = {
+				limit = { ai = no }
+				narrative_event = { id = ateoe_ghw.6 days = 20 }
+			}
+		}
+	}
+}
+
+narrative_event = {
+	id = ateoe_ghw.2
+	title = EVTNAME_ATEOE_GHW_2
+	desc = EVTDESC_ATEOE_GHW_2
+	picture = GFX_evt_crusaders
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = { name = EVTOPTA_ATEOE_GHW_2 }
+}
+
+narrative_event = {
+	id = ateoe_ghw.3
+	title = EVTNAME_ATEOE_GHW_3
+	desc = EVTDESC_ATEOE_GHW_3
+	picture = GFX_evt_battle
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = { name = EVTOPTA_ATEOE_GHW_3 }
+}
+
+narrative_event = {
+	id = ateoe_ghw.4
+	title = EVTNAME_ATEOE_GHW_4
+	desc = EVTDESC_ATEOE_GHW_4
+	picture = GFX_evt_buddhist_thai_old_temple
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = { name = EVTOPTA_ATEOE_GHW_4 }
+}
+
+narrative_event = {
+	id = ateoe_ghw.5
+	title = EVTNAME_ATEOE_GHW_5
+	desc = EVTDESC_ATEOE_GHW_5
+	picture = GFX_evt_crusaders
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+	option = { name = EVTOPTA_ATEOE_GHW_5 }
+}
+
+narrative_event = {
+	id = ateoe_ghw.6
+	title = EVTNAME_ATEOE_GHW_6
+	desc = EVTDESC_ATEOE_GHW_6
+	picture = GFX_evt_tribal_shrine
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = { name = EVTOPTA_ATEOE_GHW_6 }
+}
+
+# ==============================================================================
+# PART 2: TIER-I HOLY ORDER AUTO-PLEDGE & CHINA SEA MERCHANT DIVERSION
+# ==============================================================================
+character_event = {
+	id = ateoe_ghw.50
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		uses_new_crusade = yes
+	}
+
+	immediate = {
+		if = {
+			limit = { religion = catholic d_knights_of_lavang = { has_holder = yes } }
+			d_knights_of_lavang = { holder_scope = { pledge_crusade_participation = yes } }
+			add_to_crusade_gold_pot = 500
+			add_to_crusade_piety_pot = 250
+		}
+		else_if = {
+			limit = { religion = pugang d_ho_tianzhu = { has_holder = yes } }
+			d_ho_tianzhu = { holder_scope = { pledge_crusade_participation = yes } }
+			add_to_crusade_gold_pot = 500
+			add_to_crusade_piety_pot = 250
+		}
+		else_if = {
+			limit = { religion = ekushey d_ho_ekushey = { has_holder = yes } }
+			d_ho_ekushey = { holder_scope = { pledge_crusade_participation = yes } }
+			add_to_crusade_gold_pot = 500
+			add_to_crusade_piety_pot = 250
+		}
+		else_if = {
+			limit = { religion = gelugpa d_ho_gelugpa = { has_holder = yes } }
+			d_ho_gelugpa = { holder_scope = { pledge_crusade_participation = yes } }
+			add_to_crusade_gold_pot = 500
+			add_to_crusade_piety_pot = 250
+		}
+		else_if = {
+			limit = { religion = soka_gakkai d_ho_soka_gakkai = { has_holder = yes } }
+			d_ho_soka_gakkai = { holder_scope = { pledge_crusade_participation = yes } }
+			add_to_crusade_gold_pot = 500
+			add_to_crusade_piety_pot = 250
+		}
+		else_if = {
+			limit = { religion = wali_songo d_ho_nusantara = { has_holder = yes } }
+			d_ho_nusantara = { holder_scope = { pledge_crusade_participation = yes } }
+			add_to_crusade_gold_pot = 500
+			add_to_crusade_piety_pot = 250
+		}
+		else_if = {
+			limit = { religion = cao_dai d_ho_cao_dai = { has_holder = yes } }
+			d_ho_cao_dai = { holder_scope = { pledge_crusade_participation = yes } }
+			add_to_crusade_gold_pot = 500
+			add_to_crusade_piety_pot = 250
+		}
+	}
+}
+
+# China Sea Merchant Diversion (triggered on_crusade_preparation_starts for catholic/nusantara/cao_dai)
+character_event = {
+	id = ateoe_ghw.80
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		uses_new_crusade = yes
+		OR = {
+			religion = catholic
+			religion = wali_songo
+			religion = cao_dai
+		}
+		NOT = { has_global_flag = ateoe_merchant_diversion_done }
+	}
+
+	immediate = {
+		random = {
+			chance = 35
+			random_playable_ruler = {
+				limit = {
+					religion = ROOT
+					is_merchant_republic = yes
+					wealth = 350
+				}
+				save_event_target_as = ateoe_diversion_doge
+				character_event = { id = ateoe_ghw.81 days = 30 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_ghw.81
+	desc = EVTDESC_ATEOE_GHW_81
+	picture = GFX_evt_busy_trading_dock_republic
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_GHW_81 # Bankroll & Divert Crusade toward rival China Sea Emporium
+		wealth = -350
+		piety = -200
+		set_global_flag = ateoe_merchant_diversion_active
+		set_global_flag = ateoe_merchant_diversion_done
+		add_to_crusade_gold_pot = 1500
+		pledge_crusade_participation = yes
+		if = {
+			limit = { c_singapore = { holder_scope = { top_liege = { NOT = { character = ROOT } NOT = { religion = ROOT } } } } }
+			c_singapore = { holder_scope = { top_liege = { set_character_flag = ateoe_merchant_diversion_target } } }
+		}
+		else_if = {
+			limit = { c_shanghai = { holder_scope = { top_liege = { NOT = { character = ROOT } NOT = { religion = ROOT } } } } }
+			c_shanghai = { holder_scope = { top_liege = { set_character_flag = ateoe_merchant_diversion_target } } }
+		}
+		else_if = {
+			limit = { c_hong_kong = { holder_scope = { top_liege = { NOT = { character = ROOT } NOT = { religion = ROOT } } } } }
+			c_hong_kong = { holder_scope = { top_liege = { set_character_flag = ateoe_merchant_diversion_target } } }
+		}
+		else_if = {
+			limit = { c_surabaya = { holder_scope = { top_liege = { NOT = { character = ROOT } NOT = { religion = ROOT } } } } }
+			c_surabaya = { holder_scope = { top_liege = { set_character_flag = ateoe_merchant_diversion_target } } }
+		}
+		rightful_religious_head_scope = {
+			opinion = { who = ROOT modifier = opinion_ateoe_merchant_diversion_betrayal years = 15 }
+		}
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_GHW_81 # Refuse -- Honor the Sacred Purpose
+		piety = 150
+		ai_chance = { factor = 65 }
+	}
+}
+
+# ==============================================================================
+# PART 3: TIER-II SCRIPTED GREAT HOLY WAR ENGINE (180d Prep, Pot, Beneficiary)
+# ==============================================================================
+# 100: Religious Head proclaims Great Banner (opens 180-day prep)
+character_event = {
+	id = ateoe_ghw.100
+	desc = EVTDESC_ATEOE_GHW_100
+	picture = GFX_evt_crusaders
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	immediate = {
+		set_character_flag = ateoe_ghw_active
+		add_character_modifier = { name = ateoe_ghw_preparing days = 180 }
+		primary_title = {
+			set_variable = { which = ateoe_ghw_pot value = 500 }
+		}
+		any_playable_ruler = {
+			limit = {
+				religion = ROOT
+				NOT = { character = ROOT }
+				independent = yes
+			}
+			character_event = { id = ateoe_ghw.110 days = 5 }
+		}
+		character_event = { id = ateoe_ghw.120 days = 180 }
+	}
+
+	option = {
+		name = EVTOPTA_ATEOE_GHW_100
+		prestige = 200
+		piety = 150
+	}
+}
+
+# 110: Coreligionist rulers pledge troops & contribute to ateoe_ghw_pot
+character_event = {
+	id = ateoe_ghw.110
+	desc = EVTDESC_ATEOE_GHW_110
+	picture = GFX_evt_crusaders
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_GHW_110 # Pledge Troops & Donate 250 Gold
+		trigger = { wealth = 250 }
+		wealth = -250
+		piety = 200
+		set_character_flag = ateoe_ghw_pledged
+		FROM = {
+			primary_title = { change_variable = { which = ateoe_ghw_pot value = 250 } }
+			opinion = { who = ROOT modifier = opinion_ateoe_ghw_donor years = 10 }
+		}
+		character_event = { id = ateoe_ghw.115 days = 3 }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2.0 trait = zealous }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_GHW_110 # Pledge Troops & Donate 100 Gold
+		trigger = { wealth = 100 }
+		wealth = -100
+		piety = 100
+		set_character_flag = ateoe_ghw_pledged
+		FROM = {
+			primary_title = { change_variable = { which = ateoe_ghw_pot value = 100 } }
+			opinion = { who = ROOT modifier = opinion_ateoe_ghw_donor years = 10 }
+		}
+		character_event = { id = ateoe_ghw.115 days = 3 }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTC_ATEOE_GHW_110 # Decline
+		piety = -50
+		ai_chance = { factor = 20 modifier = { factor = 2.5 trait = cynical } }
+	}
+}
+
+# 115: Designate Unlanded Dynastic Beneficiary
+character_event = {
+	id = ateoe_ghw.115
+	desc = EVTDESC_ATEOE_GHW_115
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	immediate = {
+		random_dynasty_member = {
+			limit = {
+				is_adult = yes
+				is_ruler = no
+				religion = ROOT
+				prisoner = no
+				NOT = { character = ROOT }
+			}
+			save_event_target_as = ateoe_cand_beneficiary
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ATEOE_GHW_115 # Designate Kin as Beneficiary
+		trigger = { event_target:ateoe_cand_beneficiary = { is_alive = yes } }
+		save_persistent_event_target = {
+			name = ateoe_ghw_beneficiary
+			scope = event_target:ateoe_cand_beneficiary
+		}
+		piety = 50
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_GHW_115 # Fight for Personal Glory
+		prestige = 50
+	}
+}
+
+# 120: Day 180 -- Campaign Banner Unfurled & Allies Join + Flavor
+character_event = {
+	id = ateoe_ghw.120
+	desc = EVTDESC_ATEOE_GHW_120
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_GHW_120
+		add_character_modifier = { name = ateoe_ghw_flavor_morale years = 3 }
+		any_playable_ruler = {
+			limit = {
+				religion = ROOT
+				has_character_flag = ateoe_ghw_pledged
+				NOT = { character = ROOT }
+			}
+			add_character_modifier = { name = ateoe_ghw_flavor_morale years = 3 }
+			if = {
+				limit = { ROOT = { any_war = { using_cb = crusade } } }
+				join_attacker_wars = ROOT
+			}
+			character_event = { id = ateoe_ghw.130 days = 20 }
+		}
+	}
+}
+
+# 130: Regional Campaign Flavor Event (Monsoon / Jungle / Taiga / Ancient Ruins)
+character_event = {
+	id = ateoe_ghw.130
+	desc = EVTDESC_ATEOE_GHW_130
+	picture = GFX_evt_pilgrims_epic_journey
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_GHW_130 # Press Forward Through the Elements
+		prestige = 100
+		piety = 75
+		add_crusade_trait_effect = yes
+	}
+}
+
+# 140: Tier-II Victory Distribution (War Chest + Keep / Beneficiary "Play as Him" / Holy Order)
+character_event = {
+	id = ateoe_ghw.140
+	desc = EVTDESC_ATEOE_GHW_140
+	picture = GFX_evt_coronation
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = ateoe_ghw_active
+		# Pay out war chest shares to pledged participants
+		any_playable_ruler = {
+			limit = {
+				religion = ROOT
+				has_character_flag = ateoe_ghw_pledged
+			}
+			clr_character_flag = ateoe_ghw_pledged
+			wealth = 200
+			piety = 200
+			prestige = 150
+			add_crusade_trait_effect = yes
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ATEOE_GHW_140 # Option A: Retain Direct Rule & Claim War Chest
+		wealth = 400
+		prestige = 300
+		piety = 200
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_GHW_140 # Option B: Install Beneficiary as Crusader State
+		trigger = {
+			persistent_event_target:ateoe_ghw_beneficiary = {
+				is_alive = yes
+				is_ruler = no
+			}
+			any_demesne_title = {
+				tier = COUNT
+				NOT = { is_primary_holder_title = yes }
+			}
+		}
+		persistent_event_target:ateoe_ghw_beneficiary = {
+			save_event_target_as = ateoe_new_crusader_king
+			wealth = 500
+			prestige = 300
+			piety = 250
+			add_crusade_trait_effect = yes
+			add_character_modifier = { name = ateoe_ghw_crusader_garrison years = 5 }
+		}
+		random_demesne_title = {
+			limit = { tier = COUNT NOT = { is_primary_holder_title = yes } }
+			grant_title = event_target:ateoe_new_crusader_king
+		}
+		event_target:ateoe_new_crusader_king = {
+			set_defacto_liege = THIS
+			capital_scope = {
+				PREV = {
+					spawn_unit = {
+						owner = PREV
+						province = PREV
+						home = PREV
+						troops = {
+							heavy_infantry = { 1000 1000 }
+							light_infantry = { 1000 1000 }
+							archers = { 500 500 }
+						}
+						attrition = 1.0
+						maintenance_multiplier = 0.0
+					}
+				}
+			}
+		}
+		piety = 400
+		if = {
+			limit = { ai = no }
+			character_event = { id = ateoe_ghw.141 days = 2 }
+		}
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTC_ATEOE_GHW_140 # Option C: Endow the Faith's Holy Order
+		piety = 500
+		prestige = 200
+		religion_authority = { modifier = won_crusade years = 10 }
+		ai_chance = { factor = 20 }
+	}
+}
+
+# 141: Optional "Play as Beneficiary" Switch (like Holy Fury!)
+character_event = {
+	id = ateoe_ghw.141
+	desc = EVTDESC_ATEOE_GHW_141
+	picture = GFX_evt_coronation
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_GHW_141 # Play as the New Crusader Sovereign!
+		trigger = {
+			ai = no
+			event_target:ateoe_new_crusader_king = { is_alive = yes is_playable = yes }
+		}
+		set_player_character = event_target:ateoe_new_crusader_king
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_GHW_141 # Continue Ruling My Current Realm
+		prestige = 100
+	}
+}
+
+# ==============================================================================
+# PART 4: TIER-III PAPACY-FREE GREAT CAMPAIGN EVENTS
+# ==============================================================================
+# 210/211: Ashvamedha Victory Pillar & Coreligionist Call-to-Arms
+character_event = {
+	id = ateoe_ghw.210
+	desc = EVTDESC_ATEOE_GHW_210
+	picture = GFX_evt_buddhist_thai_old_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_GHW_210
+		capital_scope = {
+			add_province_modifier = { name = ateoe_ashvamedha_pillar years = 50 }
+		}
+		add_trait = ateoe_trait_dharmapala
+		if = {
+			limit = { has_nickname = no }
+			give_nickname = nick_ateoe_sun_chakravartin
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_ghw.211
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		any_independent_ruler = {
+			limit = {
+				religion = ROOT
+				NOT = { character = ROOT }
+				war = no
+			}
+			join_attacker_wars = ROOT
+		}
+	}
+}
+
+# 220/221: Chakravartin / White Lotus Expedition Victory & Call-to-Arms
+character_event = {
+	id = ateoe_ghw.220
+	desc = EVTDESC_ATEOE_GHW_220
+	picture = GFX_evt_buddhist_thai_old_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_GHW_220
+		add_trait = ateoe_dharmaraja
+		if = {
+			limit = { has_nickname = no }
+			give_nickname = nick_ateoe_chakravartin
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_ghw.221
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		any_independent_ruler = {
+			limit = {
+				religion = ROOT
+				NOT = { character = ROOT }
+				war = no
+			}
+			join_attacker_wars = ROOT
+		}
+	}
+}
+
+# 230/231: Wokou Grand Armada Victory & Pirate Captain Call-to-Arms
+character_event = {
+	id = ateoe_ghw.230
+	desc = EVTDESC_ATEOE_GHW_230
+	picture = GFX_evt_vikings_arriving_oldgods
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_GHW_230
+		add_trait = ateoe_trait_pacific_liberator
+		wealth = 400
+		if = {
+			limit = { has_nickname = no }
+			give_nickname = nick_ateoe_fifth_admiral
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_ghw.231
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		any_independent_ruler = {
+			limit = {
+				religion = wokou
+				NOT = { character = ROOT }
+				war = no
+			}
+			join_attacker_wars = ROOT
+		}
+	}
+}
+
+# ==============================================================================
+# PART 5: EIGHT (8) DIVERSIFIED HOLY WAR CALLBACK EVENTS (310..380)
+# ==============================================================================
+# 310: Mandala Digvijaya Altar Established
+character_event = {
+	id = ateoe_ghw.310
+	desc = EVTDESC_ATEOE_GHW_310
+	picture = GFX_evt_buddhist_thai_old_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_GHW_310 # Acknowledge the Radiance
+		piety = 50
+	}
+}
+
+# 320: Shakubuku Mentor & Disciple 10-Year Non-Aggression Pact
+character_event = {
+	id = ateoe_ghw.320
+	desc = EVTDESC_ATEOE_GHW_320
+	picture = GFX_evt_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_GHW_320
+		opinion = { who = FROM modifier = opinion_ateoe_mentor_disciple years = 10 origin_description = EVTDESC_ATEOE_GHW_320 }
+		FROM = {
+			opinion = { who = ROOT modifier = opinion_ateoe_mentor_disciple years = 10 origin_description = EVTDESC_ATEOE_GHW_320 }
+		}
+	}
+}
+
+# 330: Perang Sabil Pesantren / Ulama Volunteers
+character_event = {
+	id = ateoe_ghw.330
+	desc = EVTDESC_ATEOE_GHW_330
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_GHW_330
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					owner = ROOT
+					province = PREV
+					home = PREV
+					troops = {
+						light_infantry = { 900 900 }
+						archers = { 450 450 }
+					}
+					attrition = 1.0
+					disband_on_peace = yes
+					maintenance_multiplier = 0.0
+				}
+			}
+		}
+	}
+}
+
+# 340: Millenarian Purge -- Peasant Commissar / Prophet Installation
+character_event = {
+	id = ateoe_ghw.340
+	desc = EVTDESC_ATEOE_GHW_340
+	picture = GFX_evt_peasants
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_GHW_340 # Install Zealous Peasant Commissars
+		piety = 150
+		any_demesne_province = {
+			limit = { NOT = { religion = ROOT } }
+			religion = ROOT
+			add_province_modifier = { name = ateoe_peasant_commissar_fervor years = 10 }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_GHW_340 # Preserve Conventional Tax Order
+		wealth = 150
+	}
+}
+
+# 350: Harae Sacred Soil Purification Complete
+character_event = {
+	id = ateoe_ghw.350
+	desc = EVTDESC_ATEOE_GHW_350
+	picture = GFX_evt_buddhist_thai_old_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_GHW_350
+		piety = 100
+		prestige = 100
+	}
+}
+
+# 360: Relic & Wonder Reclamation Follow-up
+character_event = {
+	id = ateoe_ghw.360
+	desc = EVTDESC_ATEOE_GHW_360
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_GHW_360 # Restore the Captured Relic & Archive
+		wealth = -100
+		piety = 150
+		economy_techpoints = 50
+		culture_techpoints = 50
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_GHW_360 # Salvage Immediately
+		wealth = 120
+		military_techpoints = 40
+	}
+}
+
+# 370: Kindred Liberation -- Keep vs Invest Local Liberator Duke
+character_event = {
+	id = ateoe_ghw.370
+	desc = EVTDESC_ATEOE_GHW_370
+	picture = GFX_evt_coronation
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_GHW_370 # Keep Liberated Lands Under Direct Protection
+		prestige = 150
+		ai_chance = { factor = 55 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_GHW_370 # Invest a Local Kindred Champion
+		piety = 350
+		religion_authority = { modifier = won_holy_war years = 15 }
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			religion = ROOT
+			culture = ROOT
+			age = 28
+			attributes = { martial = 12 diplomacy = 10 }
+			trait = brave
+		}
+		new_character = {
+			opinion = { who = ROOT modifier = opinion_ateoe_liberator years = 20 }
+		}
+		ai_chance = { factor = 45 }
+	}
+}
+
+# 380: Sacred Raid Campaign -- Capture Enemy Noble Courtiers as Trophies
+character_event = {
+	id = ateoe_ghw.380
+	desc = EVTDESC_ATEOE_GHW_380
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_GHW_380
+		FROM = {
+			random_courtier = {
+				limit = { is_adult = yes prisoner = no is_ruler = no }
+				imprison = ROOT
+			}
+			random_courtier = {
+				limit = { is_adult = yes prisoner = no is_ruler = no }
+				imprison = ROOT
+			}
+		}
+		prestige = 100
+	}
+}

@@ -1,0 +1,464 @@
+# ATEO Expanded - Regional depth events (Insulindia, Mekong, Tibet/Siberia, Pacific Outer Rim)
+# Namespace: ateoe_reg
+#   10-12  Insulindia: Spice Harvest Brokerage & Ring of Fire Volcanic Ash -> Fertility cycle
+#   20-21  Indochina: Mekong Floodpulse Sluices & Highland Jade/Teak Envoys
+#   30-31  Tibet/Steppe/Siberia: High-Pass Salt Caravans & Thawing Permafrost Depots
+#   40-41  Pacific Outer Rim: Palu Stick-Chart Navigators & Typhoon Shelter Reefs
+
+namespace = ateoe_reg
+
+################################################################################
+# 1. INSULINDIA - SPICE HARVEST & RING OF FIRE (10-12)
+################################################################################
+
+# 10: Broker the Spice Harvest (Decision)
+character_event = {
+	id = ateoe_reg.10
+	title = ateoe_reg_10_t
+	desc = ateoe_reg_10_d
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_reg_10_a # Consign the clove and nutmeg crop to Bugis pinisi skippers
+		wealth = 75
+		prestige = 25
+		economy_techpoints = 20
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_reg_10_b # Sell directly to factors of the Casa de Contratacion
+		trigger = {
+			has_dlc = "Jade Dragon"
+			offmap_china = { NOT = { has_policy = china_isolationist } }
+		}
+		wealth = 60
+		add_offmap_currency = { offmap = offmap_china value = 45 }
+		prestige = 20
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_reg_10_c # Enforce a royal spice monopoly over our own quays
+		wealth = 40
+		capital_scope = {
+			add_province_modifier = { name = ateoe_reg_spice_monopoly years = 6 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 11: Ash on the Volcano Slopes (Insulindia periodic pulse -> leads to 12 years of Volcanic Fertility!)
+character_event = {
+	id = ateoe_reg.11
+	only_playable = yes
+	title = ateoe_reg_11_t
+	desc = ateoe_reg_11_d
+	picture = GFX_evt_ateoe_c2_dis_volcano
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		age = 16
+		prisoner = no
+		NOT = { trait = incapable }
+		higher_real_tier_than = BARON
+		NOT = { has_character_modifier = ateoe_reg_event_cd }
+		any_demesne_province = {
+			NOT = { has_province_modifier = ateoe_reg_volcanic_ash }
+			NOT = { has_province_modifier = ateoe_reg_volcanic_fertility }
+			OR = {
+				region = custom_sumatra
+				empire = { title = e_awu_jawadwipa }
+				empire = { title = e_awu_suvarnadvipa }
+				empire = { title = e_awu_banda_especias }
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_reg_event_cd years = 6 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				NOT = { has_province_modifier = ateoe_reg_volcanic_ash }
+				NOT = { has_province_modifier = ateoe_reg_volcanic_fertility }
+				OR = {
+					region = custom_sumatra
+					empire = { title = e_awu_jawadwipa }
+					empire = { title = e_awu_suvarnadvipa }
+					empire = { title = e_awu_banda_especias }
+				}
+			}
+			save_event_target_as = ateoe_reg_volc_prov
+		}
+	}
+
+	weight_multiplier = {
+		days = 1
+		modifier = { factor = 0.4 ai = yes }
+	}
+
+	option = {
+		name = ateoe_reg_11_a # Open the rice granaries and clear the ash terraces
+		trigger = { wealth = 35 }
+		wealth = -35
+		piety = 40
+		add_character_modifier = { name = ateoe_reg_volcano_relief years = 5 }
+		event_target:ateoe_reg_volc_prov = {
+			add_province_modifier = { name = ateoe_reg_volcanic_ash years = 2 }
+		}
+		custom_tooltip = { text = ateoe_reg_11_fertility_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_reg.12 days = 730 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_reg_11_b # Let the villages weather the ashfall on their own
+		event_target:ateoe_reg_volc_prov = {
+			add_province_modifier = { name = ateoe_reg_volcanic_ash years = 2 }
+		}
+		custom_tooltip = { text = ateoe_reg_11_fertility_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_reg.12 days = 730 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 12: Rich Volcanic Soil Blooms (2 years after ashfall -> 12 years of fertile rice terraces)
+character_event = {
+	id = ateoe_reg.12
+	title = ateoe_reg_12_t
+	desc = ateoe_reg_12_d
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		is_landed = yes
+		event_target:ateoe_reg_volc_prov = {
+			owner = { character = ROOT }
+		}
+	}
+
+	option = {
+		name = ateoe_reg_12_a # Bless the mountain's black soil!
+		prestige = 25
+		event_target:ateoe_reg_volc_prov = {
+			remove_province_modifier = ateoe_reg_volcanic_ash
+			add_province_modifier = { name = ateoe_reg_volcanic_fertility years = 12 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+################################################################################
+# 2. INDOCHINA & MEKONG - FLOODPULSE SLUICES & HIGHLAND JADE (20-21)
+################################################################################
+
+# 20: Maintain Monsoon Sluices & Floodpulse Weirs (Decision)
+character_event = {
+	id = ateoe_reg.20
+	title = ateoe_reg_20_t
+	desc = ateoe_reg_20_d
+	picture = GFX_evt_ateoe_c2_restore_dam
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_reg_20_a # Dredge the sluices and expand the seasonal fish weirs
+		wealth = -40
+		prestige = 25
+		economy_techpoints = 25
+		capital_scope = {
+			add_province_modifier = { name = ateoe_reg_mekong_sluices years = 8 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_reg_20_b # Build timber wharves for highland teak and jade barges
+		wealth = -40
+		prestige = 30
+		capital_scope = {
+			add_province_modifier = { name = ateoe_reg_jade_caravan_post years = 8 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+}
+
+# 21: Highland Jade & Teak Envoys (Indochina periodic pulse)
+character_event = {
+	id = ateoe_reg.21
+	only_playable = yes
+	title = ateoe_reg_21_t
+	desc = ateoe_reg_21_d
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		age = 16
+		prisoner = no
+		NOT = { trait = incapable }
+		higher_real_tier_than = BARON
+		NOT = { has_character_modifier = ateoe_reg_event_cd }
+		capital_scope = {
+			OR = {
+				region = world_indochina
+				region = custom_old_burma
+				region = custom_old_siam
+				region = custom_old_laos
+				region = custom_old_cambodia
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_reg_event_cd years = 6 hidden = yes }
+	}
+
+	weight_multiplier = {
+		days = 1
+		modifier = { factor = 0.4 ai = yes }
+	}
+
+	option = {
+		name = ateoe_reg_21_a # Exchange lowland salt and cloth for their uncut jade
+		trigger = { wealth = 30 }
+		wealth = -30
+		prestige = 40
+		economy_techpoints = 25
+		capital_scope = {
+			add_province_modifier = { name = ateoe_reg_jade_caravan_post years = 8 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_reg_21_b # Levy river-crossing customs on their teak rafts
+		wealth = 65
+		prestige = 15
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_reg_21_c # Invite their hill-chief's scout into my service
+		prestige = 15
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			culture = ROOT
+			religion = ROOT
+			female = no
+			age = 29
+			attributes = {
+				martial = 12
+				stewardship = 9
+			}
+			trait = brave
+			trait = rough_terrain_leader
+		}
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+################################################################################
+# 3. TIBET / STEPPE / SIBERIA - SALT PASSES & PERMAFROST DEPOTS (30-31)
+################################################################################
+
+# 30: Charter High-Pass Salt & Tea Caravans (Decision)
+character_event = {
+	id = ateoe_reg.30
+	title = ateoe_reg_30_t
+	desc = ateoe_reg_30_d
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_reg_30_a # Fund monastery waystations along the snow passes
+		trigger = { wealth = 35 }
+		wealth = -35
+		piety = 45
+		culture_techpoints = 25
+		capital_scope = {
+			add_province_modifier = { name = ateoe_reg_salt_pass_shelter years = 8 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_reg_30_b # Station toll-collectors at the yak-salt crossings
+		wealth = 60
+		prestige = 20
+		ai_chance = { factor = 1.5 }
+	}
+}
+
+# 31: Thawing Permafrost Depot (Siberia / Sakha / Kamchatka / Baikal / Mongolia periodic pulse)
+character_event = {
+	id = ateoe_reg.31
+	only_playable = yes
+	title = ateoe_reg_31_t
+	desc = ateoe_reg_31_d
+	picture = GFX_evt_ateoe_c2_ruins_vault
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		age = 16
+		prisoner = no
+		NOT = { trait = incapable }
+		higher_real_tier_than = BARON
+		NOT = { has_character_modifier = ateoe_reg_event_cd }
+		capital_scope = {
+			OR = {
+				empire = { title = e_awu_ural_tobol }
+				empire = { title = e_awu_baikal_angara }
+				empire = { title = e_awu_lena_arctic }
+				empire = { title = e_awu_bering_okhotsk }
+				empire = { title = e_awu_primorie_sajalin }
+				empire = { title = e_awu_ob_altai }
+				empire = { title = e_awu_khangai }
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_reg_event_cd years = 6 hidden = yes }
+	}
+
+	weight_multiplier = {
+		days = 1
+		modifier = { factor = 0.4 ai = yes }
+	}
+
+	option = {
+		name = ateoe_reg_31_a # Excavate the frozen steel vault methodically
+		trigger = { wealth = 35 }
+		wealth = -35
+		military_techpoints = 35
+		economy_techpoints = 35
+		capital_scope = {
+			add_province_modifier = { name = ateoe_reg_permafrost_depot years = 10 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_reg_31_b # Strip the canned brass and wire quickly before the freeze returns
+		wealth = 85
+		random = {
+			chance = 20
+			add_trait = ill
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_reg_31_c # Leave the frozen tomb sealed against Old World sickness
+		piety = 35
+		prestige = 15
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+################################################################################
+# 4. PACIFIC OUTER RIM - STICK-CHART NAVIGATORS & TYPHOON REEFS (40-41)
+################################################################################
+
+# 40: Commission Palu Stick-Chart Navigators (Decision)
+character_event = {
+	id = ateoe_reg.40
+	title = ateoe_reg_40_t
+	desc = ateoe_reg_40_d
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_reg_40_a # Map the outer typhoon corridors and shell-laced reefs
+		prestige = 30
+		economy_techpoints = 30
+		add_character_modifier = { name = ateoe_reg_stick_charts years = 8 }
+		random_demesne_province = {
+			limit = { is_coastal = yes }
+			add_province_modifier = { name = ateoe_reg_palu_navigators years = 8 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_reg_40_b # Send double-hulled canoes to salvage drifting steel off the trench
+		wealth = 75
+		military_techpoints = 25
+		prestige = 20
+		ai_chance = { factor = 1.5 }
+	}
+}
+
+# 41: Typhoon Shelter on the Outer Reef (Pacific periodic pulse)
+character_event = {
+	id = ateoe_reg.41
+	only_playable = yes
+	title = ateoe_reg_41_t
+	desc = ateoe_reg_41_d
+	picture = GFX_evt_ateoe_c2_dis_typhoon
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		age = 16
+		prisoner = no
+		NOT = { trait = incapable }
+		higher_real_tier_than = BARON
+		any_demesne_province = { is_coastal = yes }
+		NOT = { has_character_modifier = ateoe_reg_event_cd }
+		capital_scope = {
+			OR = {
+				region = custom_okinawa
+				region = custom_taiwan
+				region = world_the_philippines
+				empire = { title = e_awu_papua_bismarck }
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_reg_event_cd years = 6 hidden = yes }
+	}
+
+	weight_multiplier = {
+		days = 1
+		modifier = { factor = 0.4 ai = yes }
+	}
+
+	option = {
+		name = ateoe_reg_41_a # Light reef beacons to guide battered junks and canoes safely in
+		piety = 30
+		prestige = 35
+		wealth = 35
+		if = {
+			limit = { has_dlc = "Jade Dragon" }
+			add_offmap_currency = { offmap = offmap_china value = 25 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_reg_41_b # Claim salvage rights on cargo washed onto the shoals
+		wealth = 80
+		economy_techpoints = 20
+		ai_chance = { factor = 1 }
+	}
+}

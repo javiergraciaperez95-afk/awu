@@ -1,0 +1,940 @@
+# A World Unmade- Update 2 Old World Events (PKG-3)
+# Namespace: ateoe_u2_ow (IDs 1..999) - 29 unique multi-option events across 9 Old World faiths.
+
+namespace = ateoe_u2_ow
+
+# altin_khanjar - Pour Kumis at the Well (ateoe_c4_dec_altin_kumis_truce)
+character_event = {
+	id = ateoe_u2_ow.11
+	title = EVTTITLE_ateoe_u2_ow_11
+	desc = EVTDESC_ateoe_u2_ow_11
+	picture = GFX_evt_ateoe_c4_altin_khanjar
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_11
+		ai_chance = { factor = 55 }
+		piety = 45
+		capital_scope = { add_province_modifier = { name = c4_pm_shared_well years = 8 } }
+		any_vassal = { opinion = { modifier = c4_op_kumis_truce who = ROOT years = 8 } }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_11
+		ai_chance = { factor = 20 modifier = { factor = 2 trait = greedy } }
+		wealth = 45
+		prestige = 30
+		piety = -30
+		capital_scope = { add_province_modifier = { name = ateoe_u2_ow_altin_well_toll years = 6 } }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_11
+		ai_chance = { factor = 25 }
+		prestige = 25
+		military_techpoints = 15
+		add_character_modifier = { name = ateoe_u2_ow_altin_reed_scouts years = 6 }
+	}
+}
+
+# altin_khanjar - Ride Clanless Brotherhood (ateoe_c4_dec_altin_horse_brotherhood)
+character_event = {
+	id = ateoe_u2_ow.12
+	title = EVTTITLE_ateoe_u2_ow_12
+	desc = EVTDESC_ateoe_u2_ow_12
+	picture = GFX_evt_ateoe_jby3_steppe
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_12
+		ai_chance = { factor = 55 modifier = { factor = 3 war = yes } }
+		add_character_modifier = { name = c4_dm_steppe_brotherhood years = 5 }
+		if = {
+			limit = { war = yes }
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_cavalry = { 240 240 }
+							horse_archers = { 140 140 }
+						}
+						attrition = 0.5
+						disband_on_peace = yes
+						maintenance_multiplier = 0.3
+					}
+				}
+			}
+		}
+		else = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						earmark = c4_altin_patrol
+						troops = {
+							light_cavalry = { 140 140 }
+							horse_archers = { 90 90 }
+						}
+						attrition = 0.5
+						disband_on_peace = no
+						cannot_inherit = yes
+						maintenance_multiplier = 0.3
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_12
+		ai_chance = { factor = 25 }
+		wealth = 35
+		prestige = 40
+		add_character_modifier = { name = ateoe_u2_ow_altin_steppe_outriders years = 6 }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_12
+		ai_chance = { factor = 20 }
+		piety = 50
+		prestige = 35
+		any_vassal = { opinion = { modifier = opinion_impressed who = ROOT years = 5 } }
+	}
+}
+
+# altin_khanjar - Offer Kumis Truce Cup TD (ateoe_c4_td_altin_kumis_pact)
+character_event = {
+	id = ateoe_u2_ow.13
+	title = EVTTITLE_ateoe_u2_ow_13
+	desc = EVTDESC_ateoe_u2_ow_13
+	picture = GFX_evt_ateoe_c4_altin_khanjar
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_13
+		ai_chance = { factor = 55 }
+		piety = 35
+		if = {
+			limit = { OR = { any_courtier_or_vassal = { has_minor_title = title_c4_cncl_altin_sakhshy } any_courtier_or_vassal = { has_minor_title = title_c4_mt_altin_oath } } }
+			wealth = 10
+			piety = 15
+		}
+		event_target:ateoe_u2_ow_target = {
+			if = { limit = { is_rival = ROOT } remove_rival = ROOT }
+			opinion = { modifier = opinion_grateful who = ROOT years = 5 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_13
+		ai_chance = { factor = 20 modifier = { factor = 2 trait = greedy } }
+		wealth = 35
+		prestige = 30
+		piety = -15
+		event_target:ateoe_u2_ow_target = {
+			opinion = { modifier = opinion_mildly_disappointed who = ROOT years = 4 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_13
+		ai_chance = { factor = 25 }
+		prestige = 35
+		piety = 20
+		add_character_modifier = { name = ateoe_u2_ow_altin_oath_bond years = 5 }
+		if = {
+			limit = { OR = { any_courtier_or_vassal = { has_minor_title = title_c4_cncl_altin_sakhshy } any_courtier_or_vassal = { has_minor_title = title_c4_mt_altin_oath } } }
+			wealth = 10
+			piety = 15
+		}
+		event_target:ateoe_u2_ow_target = {
+			if = { limit = { is_rival = ROOT } remove_rival = ROOT }
+		}
+	}
+}
+
+# altin_khanjar - NEW Summon the Bakhsy Kobyz-Chant
+character_event = {
+	id = ateoe_u2_ow.14
+	title = EVTTITLE_ateoe_u2_ow_14
+	desc = EVTDESC_ateoe_u2_ow_14
+	picture = GFX_evt_ateoe_c4_altin_khanjar
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_14
+		ai_chance = { factor = 45 }
+		piety = 55
+		add_character_modifier = { name = ateoe_u2_ow_altin_bakhsy_ward years = 6 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_14
+		ai_chance = { factor = 35 modifier = { factor = 2 war = yes } }
+		wealth = -15
+		prestige = 45
+		add_character_modifier = { name = ateoe_u2_ow_altin_war_lay years = 5 }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_14
+		ai_chance = { factor = 20 modifier = { factor = 2 trait = cynical } }
+		wealth = 20
+		prestige = 20
+		piety = -30
+	}
+}
+
+# altin_khanjar - NEW Sweep the Balkhash Reed-Beds
+character_event = {
+	id = ateoe_u2_ow.15
+	title = EVTTITLE_ateoe_u2_ow_15
+	desc = EVTDESC_ateoe_u2_ow_15
+	picture = GFX_evt_ateoe_fuyi_horse
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_15
+		ai_chance = { factor = 35 modifier = { factor = 2 trait = brave } }
+		prestige = 55
+		add_character_modifier = { name = ateoe_u2_ow_altin_reed_rider years = 6 }
+		random = { chance = 15 add_trait = wounded }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_15
+		ai_chance = { factor = 45 }
+		piety = 30
+		capital_scope = { add_province_modifier = { name = ateoe_u2_ow_altin_clear_reeds years = 7 } }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_15
+		ai_chance = { factor = 20 modifier = { factor = 2 trait = greedy } }
+		wealth = 55
+		prestige = 25
+		piety = -15
+	}
+}
+
+# bintang_belati - Read Coral-Head Currents (ateoe_c4_dec_bintang_coral_chart)
+character_event = {
+	id = ateoe_u2_ow.21
+	title = EVTTITLE_ateoe_u2_ow_21
+	desc = EVTDESC_ateoe_u2_ow_21
+	picture = GFX_evt_ateoe_c4_bintang_belati
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_21
+		ai_chance = { factor = 55 }
+		piety = 45
+		capital_scope = { add_province_modifier = { name = c4_pm_lagoon_ward years = 9 } }
+		any_vassal = { opinion = { modifier = c4_op_widows_catch who = ROOT years = 6 } }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_21
+		ai_chance = { factor = 20 modifier = { factor = 2 trait = greedy } }
+		wealth = 65
+		prestige = 30
+		piety = -25
+		random = {
+			chance = 20
+			capital_scope = { add_province_modifier = { name = ateoe_u2_ow_bintang_angry_tide years = 4 } }
+		}
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_21
+		ai_chance = { factor = 25 }
+		military_techpoints = 15
+		add_character_modifier = { name = ateoe_u2_ow_bintang_reef_stakes years = 6 }
+	}
+}
+
+# bintang_belati - NEW Turn Drowned Kin to the Strait
+character_event = {
+	id = ateoe_u2_ow.22
+	title = EVTTITLE_ateoe_u2_ow_22
+	desc = EVTDESC_ateoe_u2_ow_22
+	picture = GFX_evt_ateoe_stock_canoe_reef_light
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_22
+		ai_chance = { factor = 50 }
+		piety = 65
+		add_character_modifier = { name = ateoe_u2_ow_bintang_strait_peace years = 6 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_22
+		ai_chance = { factor = 35 modifier = { factor = 2 trait = charitable } }
+		wealth = -30
+		piety = 40
+		prestige = 35
+		any_vassal = { opinion = { modifier = c4_op_widows_catch who = ROOT years = 6 } }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_22
+		ai_chance = { factor = 15 modifier = { factor = 3 trait = greedy } }
+		wealth = 50
+		piety = -35
+		prestige = -15
+	}
+}
+
+# bintang_belati - NEW Muster the Monsoon Outrigger Watch
+character_event = {
+	id = ateoe_u2_ow.23
+	title = EVTTITLE_ateoe_u2_ow_23
+	desc = EVTDESC_ateoe_u2_ow_23
+	picture = GFX_evt_ateoe_stock_canoe_waiting_boats
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_23
+		ai_chance = { factor = 40 modifier = { factor = 2 war = yes } }
+		prestige = 45
+		add_character_modifier = { name = ateoe_u2_ow_bintang_skiff_watch years = 6 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_23
+		ai_chance = { factor = 35 }
+		wealth = 55
+		capital_scope = { add_province_modifier = { name = ateoe_u2_ow_bintang_coral_toll years = 6 } }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_23
+		ai_chance = { factor = 25 }
+		piety = 55
+		add_character_modifier = { name = ateoe_u2_ow_bintang_calm_swell years = 5 }
+	}
+}
+
+# kogane_no_yaiba - Hang Copper Fleet Blades (ateoe_c4_dec_kogane_kelp_fleet_blessing)
+character_event = {
+	id = ateoe_u2_ow.31
+	title = EVTTITLE_ateoe_u2_ow_31
+	desc = EVTDESC_ateoe_u2_ow_31
+	picture = GFX_evt_ateoe_c4_kogane_no_yaiba
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_31
+		ai_chance = { factor = 55 }
+		prestige = 30
+		add_character_modifier = { name = c4_dm_kelp_strait_blessing years = 7 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_31
+		ai_chance = { factor = 25 }
+		wealth = 50
+		piety = -15
+		capital_scope = { add_province_modifier = { name = ateoe_u2_ow_kogane_kelp_stores years = 6 } }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_31
+		ai_chance = { factor = 20 }
+		piety = 60
+		add_character_modifier = { name = ateoe_u2_ow_kogane_fog_clarity years = 6 }
+	}
+}
+
+# kogane_no_yaiba - NEW Sound the Kuril Drift-Ice Watch
+character_event = {
+	id = ateoe_u2_ow.32
+	title = EVTTITLE_ateoe_u2_ow_32
+	desc = EVTDESC_ateoe_u2_ow_32
+	picture = GFX_evt_ateoe_conq_canoe_shipwreck
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_32
+		ai_chance = { factor = 40 modifier = { factor = 2 trait = brave } }
+		prestige = 55
+		piety = 40
+		add_character_modifier = { name = ateoe_u2_ow_kogane_ice_pilots years = 6 }
+		random = { chance = 15 add_trait = wounded }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_32
+		ai_chance = { factor = 45 }
+		wealth = -20
+		capital_scope = { add_province_modifier = { name = ateoe_u2_ow_kogane_cape_beacons years = 7 } }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_32
+		ai_chance = { factor = 15 modifier = { factor = 3 trait = greedy } }
+		wealth = 65
+		piety = -40
+		prestige = -15
+	}
+}
+
+# kogane_no_yaiba - NEW Render Whale-Oil for Cape Lamps
+character_event = {
+	id = ateoe_u2_ow.33
+	title = EVTTITLE_ateoe_u2_ow_33
+	desc = EVTDESC_ateoe_u2_ow_33
+	picture = GFX_evt_ateoe_stock_canoe_misty_bay
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_33
+		ai_chance = { factor = 50 }
+		piety = 60
+		capital_scope = { add_province_modifier = { name = ateoe_u2_ow_kogane_full_cisterns years = 8 } }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_33
+		ai_chance = { factor = 25 modifier = { factor = 2 trait = greedy } }
+		wealth = 75
+		prestige = 25
+		piety = -20
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_33
+		ai_chance = { factor = 25 modifier = { factor = 2 trait = charitable } }
+		piety = 35
+		add_character_modifier = { name = ateoe_u2_ow_kogane_kind_keeper years = 5 }
+		any_vassal = { opinion = { modifier = opinion_grateful who = ROOT years = 6 } }
+	}
+}
+
+# ser_phurba - Boil Caravan Butter-Tea (ateoe_c4_dec_ser_phurba_butter_tea)
+character_event = {
+	id = ateoe_u2_ow.41
+	title = EVTTITLE_ateoe_u2_ow_41
+	desc = EVTDESC_ateoe_u2_ow_41
+	picture = GFX_evt_ateoe_c4_ser_phurba
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_41
+		ai_chance = { factor = 55 }
+		piety = 65
+		capital_scope = { add_province_modifier = { name = c4_pm_caravan_refuge years = 8 } }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_41
+		ai_chance = { factor = 20 modifier = { factor = 2 trait = greedy } }
+		wealth = 55
+		prestige = 25
+		piety = -25
+		capital_scope = { add_province_modifier = { name = ateoe_u2_ow_ser_pass_toll years = 6 } }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_41
+		ai_chance = { factor = 25 }
+		piety = 45
+		add_character_modifier = { name = ateoe_u2_ow_ser_hearth_mercy years = 6 }
+	}
+}
+
+# ser_phurba - NEW Carve Pass-Slates for the Blind Pilgrim
+character_event = {
+	id = ateoe_u2_ow.42
+	title = EVTTITLE_ateoe_u2_ow_42
+	desc = EVTDESC_ateoe_u2_ow_42
+	picture = GFX_evt_mountaintop_castle_hf
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_42
+		ai_chance = { factor = 50 }
+		piety = 55
+		capital_scope = { add_province_modifier = { name = ateoe_u2_ow_ser_slate_ward years = 7 } }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_42
+		ai_chance = { factor = 20 modifier = { factor = 2 trait = proud } }
+		prestige = 65
+		piety = -20
+		culture_techpoints = 15
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_42
+		ai_chance = { factor = 30 }
+		wealth = 35
+		capital_scope = { add_province_modifier = { name = ateoe_u2_ow_ser_slate_roofs years = 6 } }
+	}
+}
+
+# ser_phurba - NEW Escort the Frozen-Gorge Yak Train
+character_event = {
+	id = ateoe_u2_ow.43
+	title = EVTTITLE_ateoe_u2_ow_43
+	desc = EVTDESC_ateoe_u2_ow_43
+	picture = GFX_evt_merchant_caravan
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_43
+		ai_chance = { factor = 35 modifier = { factor = 2 trait = brave } }
+		prestige = 55
+		add_character_modifier = { name = ateoe_u2_ow_ser_ice_march years = 6 }
+		random = { chance = 15 add_trait = wounded }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_43
+		ai_chance = { factor = 40 }
+		wealth = 65
+		economy_techpoints = 15
+		piety = 20
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_43
+		ai_chance = { factor = 25 modifier = { factor = 2 trait = charitable } }
+		wealth = -20
+		piety = 65
+		any_vassal = { opinion = { modifier = opinion_pleased who = ROOT years = 5 } }
+	}
+}
+
+# zolotoy_kinzhal - Bless Thawing Gold-Creek (ateoe_c4_dec_zolotoy_gold_creek)
+character_event = {
+	id = ateoe_u2_ow.51
+	title = EVTTITLE_ateoe_u2_ow_51
+	desc = EVTDESC_ateoe_u2_ow_51
+	picture = GFX_evt_ateoe_c4_zolotoy_kinzhal
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_51
+		ai_chance = { factor = 55 }
+		piety = 30
+		add_character_modifier = { name = c4_dm_taiga_sluice years = 6 }
+		capital_scope = { add_province_modifier = { name = c4_pm_gold_creek years = 9 } }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_51
+		ai_chance = { factor = 20 modifier = { factor = 2 trait = greedy } }
+		wealth = 85
+		prestige = 25
+		piety = -30
+		capital_scope = { add_province_modifier = { name = ateoe_u2_ow_zolotoy_hard_sluice years = 5 } }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_51
+		ai_chance = { factor = 25 modifier = { factor = 2 trait = charitable } }
+		piety = 65
+		add_character_modifier = { name = c4_dm_taiga_sluice years = 5 }
+		any_vassal = { opinion = { modifier = opinion_grateful who = ROOT years = 6 } }
+	}
+}
+
+# zolotoy_kinzhal - NEW Stoke the Taiga Log Banya
+character_event = {
+	id = ateoe_u2_ow.52
+	title = EVTTITLE_ateoe_u2_ow_52
+	desc = EVTDESC_ateoe_u2_ow_52
+	picture = GFX_evt_ateoe_conq_parma_fire
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_52
+		ai_chance = { factor = 50 }
+		piety = 60
+		add_character_modifier = { name = ateoe_u2_ow_zolotoy_warm_stove years = 6 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_52
+		ai_chance = { factor = 35 }
+		prestige = 40
+		add_character_modifier = { name = ateoe_u2_ow_zolotoy_banya_truce years = 5 }
+		any_vassal = { opinion = { modifier = opinion_pleased who = ROOT years = 5 } }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_52
+		ai_chance = { factor = 15 modifier = { factor = 3 trait = greedy } }
+		wealth = 45
+		piety = -30
+		prestige = -10
+	}
+}
+
+# zolotoy_kinzhal - NEW Sew Brass Knives into Winter Linings
+character_event = {
+	id = ateoe_u2_ow.53
+	title = EVTTITLE_ateoe_u2_ow_53
+	desc = EVTDESC_ateoe_u2_ow_53
+	picture = GFX_evt_ateoe_conq_parma_snow
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_53
+		ai_chance = { factor = 45 modifier = { factor = 2 war = yes } }
+		prestige = 35
+		add_character_modifier = { name = ateoe_u2_ow_zolotoy_frost_steel years = 6 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_53
+		ai_chance = { factor = 35 }
+		wealth = -20
+		piety = 40
+		capital_scope = { add_province_modifier = { name = ateoe_u2_ow_zolotoy_camp_ward years = 7 } }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_53
+		ai_chance = { factor = 20 modifier = { factor = 2 trait = greedy } }
+		wealth = 65
+		prestige = 15
+		piety = -20
+	}
+}
+
+# fon_luang - Enact 30-30-30-10 Sufficiency Mandala (ateoe_th_dec_mandala_30)
+character_event = {
+	id = ateoe_u2_ow.61
+	title = EVTTITLE_ateoe_u2_ow_61
+	desc = EVTDESC_ateoe_u2_ow_61
+	picture = GFX_evt_ateoe_epi_rice_paddies
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_61
+		ai_chance = { factor = 50 }
+		piety = 45
+		add_character_modifier = { name = ateoe_u2_ow_fon_pond_master years = 6 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_61
+		ai_chance = { factor = 30 }
+		wealth = -30
+		economy_techpoints = 15
+		any_vassal = { opinion = { modifier = opinion_pleased who = ROOT years = 6 } }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_61
+		ai_chance = { factor = 20 modifier = { factor = 2 trait = wroth } }
+		prestige = 45
+		wealth = 40
+		piety = -20
+	}
+}
+
+# fon_luang - NEW Open the Kaem Ling Flood-Basins
+character_event = {
+	id = ateoe_u2_ow.62
+	title = EVTTITLE_ateoe_u2_ow_62
+	desc = EVTDESC_ateoe_u2_ow_62
+	picture = GFX_evt_ateoe_c2_restore_dam
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_62
+		ai_chance = { factor = 50 }
+		piety = 50
+		capital_scope = { add_province_modifier = { name = ateoe_u2_ow_fon_kaem_ling_safe years = 7 } }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_62
+		ai_chance = { factor = 30 }
+		prestige = 45
+		military_techpoints = 10
+		add_character_modifier = { name = ateoe_u2_ow_fon_sluice_warden years = 6 }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_62
+		ai_chance = { factor = 20 modifier = { factor = 2 trait = greedy } }
+		wealth = 90
+		piety = -30
+		any_vassal = { opinion = { modifier = opinion_mildly_disappointed who = ROOT years = 4 } }
+	}
+}
+
+# fon_luang - NEW Turn the Chaipattana Aeration Wheels
+character_event = {
+	id = ateoe_u2_ow.63
+	title = EVTTITLE_ateoe_u2_ow_63
+	desc = EVTDESC_ateoe_u2_ow_63
+	picture = GFX_evt_ateoe_c2_dis_flood
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_63
+		ai_chance = { factor = 50 }
+		piety = 45
+		capital_scope = { add_province_modifier = { name = ateoe_u2_ow_fon_clear_canals years = 7 } }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_63
+		ai_chance = { factor = 35 }
+		economy_techpoints = 25
+		add_character_modifier = { name = ateoe_u2_ow_fon_hydro_guild years = 6 }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_63
+		ai_chance = { factor = 15 modifier = { factor = 2 trait = greedy } }
+		wealth = 55
+		prestige = 15
+		piety = -25
+	}
+}
+
+# fon_luang - NEW Offer Eight Black Foods to Phra Rahu
+character_event = {
+	id = ateoe_u2_ow.64
+	title = EVTTITLE_ateoe_u2_ow_64
+	desc = EVTDESC_ateoe_u2_ow_64
+	picture = GFX_evt_ateoe_c2_lantern_night
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_64
+		ai_chance = { factor = 45 }
+		piety = 40
+		add_character_modifier = { name = ateoe_u2_ow_fon_rahu_shield years = 6 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_64
+		ai_chance = { factor = 35 }
+		prestige = 30
+		add_character_modifier = { name = ateoe_u2_ow_fon_weekday_oracle years = 6 }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_64
+		ai_chance = { factor = 20 }
+		prestige = 35
+		any_vassal = { opinion = { modifier = opinion_pleased who = ROOT years = 5 } }
+	}
+}
+
+# sadet_tia - Ignite a Firecracker Salvo (ateoe_th_dec_firecracker_salvo)
+character_event = {
+	id = ateoe_u2_ow.71
+	title = EVTTITLE_ateoe_u2_ow_71
+	desc = EVTDESC_ateoe_u2_ow_71
+	picture = GFX_evt_ateoe_c2_restore_harbor
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_71
+		ai_chance = { factor = 45 modifier = { factor = 2 war = yes } }
+		military_techpoints = 15
+		add_character_modifier = { name = ateoe_u2_ow_sadet_boarding_drill years = 5 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_71
+		ai_chance = { factor = 35 }
+		wealth = -25
+		prestige = 65
+		piety = 25
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_71
+		ai_chance = { factor = 20 modifier = { factor = 2 trait = greedy } }
+		wealth = 35
+		piety = -15
+	}
+}
+
+# sadet_tia - NEW Open a Mo Phon Naval Dispensary
+character_event = {
+	id = ateoe_u2_ow.72
+	title = EVTTITLE_ateoe_u2_ow_72
+	desc = EVTDESC_ateoe_u2_ow_72
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_72
+		ai_chance = { factor = 45 }
+		piety = 55
+		capital_scope = { add_province_modifier = { name = ateoe_u2_ow_sadet_mophon_clinic years = 7 } }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_72
+		ai_chance = { factor = 35 }
+		piety = 20
+		add_character_modifier = { name = ateoe_u2_ow_sadet_mophon_tonic years = 6 }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_72
+		ai_chance = { factor = 20 modifier = { factor = 2 trait = greedy } }
+		wealth = 75
+		prestige = 20
+		piety = -15
+	}
+}
+
+# sadet_tia - NEW Inspect the Log of the Two Arks
+character_event = {
+	id = ateoe_u2_ow.73
+	title = EVTTITLE_ateoe_u2_ow_73
+	desc = EVTDESC_ateoe_u2_ow_73
+	picture = GFX_evt_ateoe_conq_canoe_grey_hull
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_73
+		ai_chance = { factor = 45 }
+		piety = 40
+		add_character_modifier = { name = ateoe_u2_ow_sadet_admiralty_order years = 6 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_73
+		ai_chance = { factor = 35 }
+		wealth = -35
+		prestige = 45
+		capital_scope = { add_province_modifier = { name = ateoe_u2_ow_sadet_refit_yards years = 7 } }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_73
+		ai_chance = { factor = 20 modifier = { factor = 2 trait = greedy } }
+		wealth = 60
+		any_vassal = { opinion = { modifier = opinion_irritated who = ROOT years = 4 } }
+	}
+}
+
+# sadet_tia - NEW Sail the Gulf of Siam Patrol
+character_event = {
+	id = ateoe_u2_ow.74
+	title = EVTTITLE_ateoe_u2_ow_74
+	desc = EVTDESC_ateoe_u2_ow_74
+	picture = GFX_evt_ateoe_conq_canoe_macarthur_fleet
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_74
+		ai_chance = { factor = 35 modifier = { factor = 2 trait = brave } }
+		prestige = 60
+		add_character_modifier = { name = ateoe_u2_ow_sadet_squall_admiral years = 6 }
+		random = { chance = 15 add_trait = wounded }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_74
+		ai_chance = { factor = 40 }
+		wealth = 75
+		capital_scope = { add_province_modifier = { name = ateoe_u2_ow_sadet_safe_gulf years = 6 } }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_74
+		ai_chance = { factor = 25 }
+		piety = 60
+		prestige = 25
+		any_vassal = { opinion = { modifier = opinion_pleased who = ROOT years = 5 } }
+	}
+}
+
+# satsana_pha_lek - Bind the Thirty-Two Khwan (ateoe_pha_lek_baci_khwan)
+character_event = {
+	id = ateoe_u2_ow.81
+	title = EVTTITLE_ateoe_u2_ow_81
+	desc = EVTDESC_ateoe_u2_ow_81
+	picture = GFX_evt_ateoe_c2_culture_feast
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_81
+		ai_chance = { factor = 40 modifier = { factor = 2 war = yes } }
+		prestige = 35
+		add_character_modifier = { name = ateoe_u2_ow_phalek_bound_warriors years = 5 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_81
+		ai_chance = { factor = 35 }
+		piety = 30
+		any_vassal = { opinion = { modifier = opinion_pleased who = ROOT years = 6 } }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_81
+		ai_chance = { factor = 25 modifier = { factor = 2 trait = charitable } }
+		wealth = -20
+		piety = 55
+		capital_scope = { add_province_modifier = { name = ateoe_u2_ow_phalek_khwan_hearth years = 6 } }
+	}
+}
+
+# satsana_pha_lek - NEW Disarm the Sleeping Shells
+character_event = {
+	id = ateoe_u2_ow.82
+	title = EVTTITLE_ateoe_u2_ow_82
+	desc = EVTDESC_ateoe_u2_ow_82
+	picture = GFX_evt_ateoe_gov_iron_mill
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_82
+		ai_chance = { factor = 50 }
+		piety = 60
+		economy_techpoints = 15
+		capital_scope = { add_province_modifier = { name = ateoe_u2_ow_phalek_cleared_fields years = 8 } }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_82
+		ai_chance = { factor = 35 modifier = { factor = 2 war = yes } }
+		prestige = 45
+		military_techpoints = 15
+		add_character_modifier = { name = ateoe_u2_ow_phalek_skyiron_arms years = 6 }
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_82
+		ai_chance = { factor = 15 modifier = { factor = 3 trait = greedy } }
+		wealth = 35
+		piety = -30
+		prestige = -15
+	}
+}
+
+# satsana_pha_lek - NEW Honor Phaya Nak and the City Pillar
+character_event = {
+	id = ateoe_u2_ow.83
+	title = EVTTITLE_ateoe_u2_ow_83
+	desc = EVTDESC_ateoe_u2_ow_83
+	picture = GFX_evt_ateoe_c2_oldworld_bridge
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_83
+		ai_chance = { factor = 50 }
+		piety = 55
+		capital_scope = { add_province_modifier = { name = ateoe_u2_ow_phalek_pillar_oath years = 7 } }
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_83
+		ai_chance = { factor = 20 modifier = { factor = 2 trait = greedy } }
+		wealth = 65
+		prestige = 25
+		piety = -20
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_83
+		ai_chance = { factor = 30 }
+		prestige = 40
+		add_character_modifier = { name = ateoe_u2_ow_phalek_naga_ferry years = 6 }
+		any_vassal = { opinion = { modifier = opinion_pleased who = ROOT years = 5 } }
+	}
+}
+
+# bac_ca_cult - Extend the Common Surname TD (ateoe_bac_ca_adopt_common_surname)
+character_event = {
+	id = ateoe_u2_ow.91
+	title = EVTTITLE_ateoe_u2_ow_91
+	desc = EVTDESC_ateoe_u2_ow_91
+	picture = GFX_evt_ateoe_bac_ca_hidden_divine
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_u2_ow_91
+		ai_chance = { factor = 50 }
+		piety = 45
+		add_character_modifier = { name = ateoe_u2_ow_bac_ca_one_family years = 6 }
+		event_target:ateoe_u2_ow_target = {
+			opinion = { modifier = opinion_grateful who = ROOT years = 6 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ateoe_u2_ow_91
+		ai_chance = { factor = 30 }
+		wealth = -30
+		prestige = 45
+		piety = 30
+		event_target:ateoe_u2_ow_target = {
+			opinion = { modifier = opinion_very_grateful who = ROOT years = 8 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ateoe_u2_ow_91
+		ai_chance = { factor = 20 modifier = { factor = 2 trait = greedy } }
+		wealth = 35
+		add_character_modifier = { name = ateoe_u2_ow_bac_ca_shared_tally years = 5 }
+		event_target:ateoe_u2_ow_target = {
+			opinion = { modifier = opinion_mildly_disappointed who = ROOT years = 4 }
+		}
+	}
+}

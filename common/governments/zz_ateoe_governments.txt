@@ -1,0 +1,1189 @@
+# ============================================================================
+# A World Unmade - 10 Existing Playable Constitutional Governments
+# Synchronized with v2 Strict Acyclic Topological DAG (Rank 2 -> Rank 4 -> feudal)
+# and Plan 05 + Plan 14 compatibility matrices & Plan 04 retinue balance.
+# ============================================================================
+
+feudal_governments = {
+
+	# ------------------------------------------------------------------------
+	# 1. RITSURYO IMPERIAL COURT (Rank 2 #8 - Japan Civil Court Pole)
+	# ------------------------------------------------------------------------
+	ritsuryo_government = {
+		preferred_holdings = { CASTLE }
+		allowed_holdings = {
+			CASTLE
+			CITY
+			TEMPLE
+			FORT
+			HOSPITAL
+		}
+		allowed_holdings_culture = {
+			TRIBAL
+		}
+		accepts_liege_governments = {
+			bakuhan_government
+			feudal_government
+			sinic_bureaucracy_government
+			chinese_mandate_government
+			five_yuan_republic_government
+			civic_republic_government
+			corporate_zaibatsu_government
+			militant_sangha_government
+			cenobitic_government
+			theocratic_feudal_government
+			mandala_government
+			guild_oligarchy_government
+			merchant_republic_government
+			order_government
+			pirate_government
+			republic_government
+			strait_emporium_government
+			theocracy_government
+			tributary_maritime_government
+			warlord_clique_government
+		}
+		free_revoke_on_tiers = {
+			duke
+		}
+		free_revoke_on_governments_religion = {
+			tribal_government
+			zomia_tusi_government
+		}
+		frame_suffix = "_bureaucratic"
+		title_prefix = "ritsuryo_"
+		potential = {
+			NOT = { is_offmap_tag = offmap_china }
+			is_republic = no
+			is_theocracy = no
+			is_nomadic = no
+			NOT = { capital_holding = { holding_type = tribal } }
+			OR = {
+				controls_religion = no
+				religion_group = muslim
+				religion = tenrikyo
+				religion = taoist
+				religion = unificationist
+				religion = vissarionite
+				religion = kohhran_thianghlim
+				religion = restorationist
+				has_religion_feature = religion_temporal_head
+			}
+			is_patrician = no
+			mercenary = no
+			holy_order = no
+			higher_tier_than = BARON
+			OR = {
+				primary_title = {
+					OR = {
+						has_title_flag = ateoe_ritsuryo_court
+						has_law = yamato_dual_power_law_0
+					}
+				}
+				AND = {
+					top_liege = { government = ritsuryo_government }
+					NOT = { primary_title = { has_title_flag = ateoe_bakuhan_realm } }
+				}
+			}
+			NOR = {
+				ateoe_raw_pot_temporary_fake_theocracy_government = yes
+				ateoe_raw_pot_order_government = yes
+				ateoe_raw_pot_chinese_imperial_government = yes
+				ateoe_raw_pot_malaysian_confederacy = yes
+				ateoe_raw_pot_chinese_mandate_government = yes
+				ateoe_raw_pot_confederation_government = yes
+			}
+		}
+
+		color = { 196 42 74 }
+
+		uses_piety_for_law_change = yes
+		dukes_called_kings = no
+		barons_need_dynasty = yes
+		can_build_tribal = no
+		free_retract_vassalage = yes
+		vassal_government_opinion_penalties = no
+		gets_religion_opinion_penalties = no
+		gives_religion_opinion_penalties = no
+
+		ignore_in_vassal_limit_calculation = {
+			tribal_government
+			zomia_tusi_government
+		}
+		capital_move_delay = 200
+		vassal_limit = 8
+		court_size_modifier = 15
+		character_modifier = {
+			learning = 1
+			stewardship = 1
+		}
+	}
+
+	# ------------------------------------------------------------------------
+	# 2. BAKUHAN SHOGUNATE (Rank 2 #11 - Japan Warrior Bakufu & Daimyo Domains)
+	# ------------------------------------------------------------------------
+	bakuhan_government = {
+		preferred_holdings = { CASTLE }
+		allowed_holdings = {
+			CASTLE
+			CITY
+			FORT
+			HOSPITAL
+		}
+		allowed_holdings_culture = {
+			TRIBAL
+		}
+		accepts_liege_governments = {
+			ritsuryo_government
+			feudal_government
+			sinic_bureaucracy_government
+			chinese_mandate_government
+			vanguard_party_government
+			five_yuan_republic_government
+			civic_republic_government
+			corporate_zaibatsu_government
+			militant_sangha_government
+			cenobitic_government
+			mandala_government
+			guild_oligarchy_government
+			merchant_republic_government
+			order_government
+			pirate_government
+			republic_government
+			strait_emporium_government
+			theocracy_government
+			tributary_maritime_government
+			warlord_clique_government
+		}
+		free_revoke_on_governments_religion = {
+			tribal_government
+			zomia_tusi_government
+		}
+		frame_suffix = "_chineseimperial"
+		title_prefix = "bakuhan_"
+		potential = {
+			NOT = { is_offmap_tag = offmap_china }
+			is_republic = no
+			is_theocracy = no
+			is_nomadic = no
+			NOT = { capital_holding = { holding_type = tribal } }
+			OR = {
+				controls_religion = no
+				religion_group = muslim
+				religion = tenrikyo
+				religion = taoist
+				religion = unificationist
+				religion = vissarionite
+				religion = kohhran_thianghlim
+				religion = restorationist
+				has_religion_feature = religion_temporal_head
+			}
+			is_patrician = no
+			mercenary = no
+			holy_order = no
+			higher_tier_than = BARON
+			NOT = { primary_title = { has_title_flag = ateoe_corporate_hong } }
+			NOT = { primary_title = { has_title_flag = ateoe_civic_republic } }
+			NOT = { primary_title = { has_title_flag = ateoe_communal_realm } }
+			NOT = { primary_title = { has_title_flag = ateoe_five_yuan_republic } }
+			NOT = { primary_title = { has_title_flag = ateoe_vanguard_state } }
+			OR = {
+				culture_group = japonic
+				primary_title = { has_title_flag = ateoe_bakuhan_realm }
+				top_liege = { government = bakuhan_government }
+			}
+			NOR = {
+				ateoe_raw_pot_civic_republic_government = yes
+				ateoe_raw_pot_communal_government = yes
+				ateoe_raw_pot_temporary_fake_theocracy_government = yes
+				ateoe_raw_pot_order_government = yes
+				ateoe_raw_pot_chinese_imperial_government = yes
+				ateoe_raw_pot_malaysian_confederacy = yes
+				ateoe_raw_pot_chinese_mandate_government = yes
+				ateoe_raw_pot_confederation_government = yes
+				ateoe_raw_pot_ritsuryo_government = yes
+				ateoe_raw_pot_militant_sangha_government = yes
+				ateoe_raw_pot_cenobitic_government = yes
+			}
+		}
+
+		color = { 176 28 46 }
+
+		dukes_called_kings = no
+		barons_need_dynasty = yes
+		can_build_tribal = no
+		vassal_government_opinion_penalties = no
+		max_consorts = 3
+
+		ignore_in_vassal_limit_calculation = {
+			tribal_government
+			zomia_tusi_government
+		}
+		capital_move_delay = 400
+		court_size_modifier = 12
+		character_modifier = {
+			martial = 1
+			land_morale = 0.05
+			retinuesize_perc = 0.15
+		}
+	}
+
+	# ------------------------------------------------------------------------
+	# 3. VANGUARD PARTY-STATE (Rank 2 #12 - Juche Korea & Maoist China)
+	# ------------------------------------------------------------------------
+	vanguard_party_government = {
+		preferred_holdings = { CASTLE }
+		allowed_holdings = {
+			CASTLE
+			TEMPLE
+			CITY
+			FORT
+			HOSPITAL
+		}
+		allowed_holdings_culture = {
+			TRIBAL
+		}
+		accepts_liege_governments = {
+			sinic_bureaucracy_government
+			chinese_mandate_government
+			industrial_syndicate_government
+			five_yuan_republic_government
+			civic_republic_government
+			communal_government
+			kongsi_republic_government
+			corporate_zaibatsu_government
+			warlord_clique_government
+			railway_corridor_government
+			cossack_voisko_government
+			kurultai_ulus_government
+			feudal_government
+			bakuhan_government
+			guild_oligarchy_government
+			merchant_republic_government
+			order_government
+			republic_government
+			theocracy_government
+		}
+		free_revoke_on_tiers = {
+			duke
+		}
+		free_revoke_on_governments_religion = {
+			tribal_government
+			zomia_tusi_government
+		}
+		frame_suffix = "_bureaucratic"
+		title_prefix = "vanguard_"
+		potential = {
+			NOT = { is_offmap_tag = offmap_china }
+			is_republic = no
+			is_theocracy = no
+			is_nomadic = no
+			NOT = { capital_holding = { holding_type = tribal } }
+			OR = {
+				controls_religion = no
+				religion_group = muslim
+				religion = tenrikyo
+				religion = taoist
+				religion = unificationist
+				religion = vissarionite
+				religion = kohhran_thianghlim
+				religion = restorationist
+				has_religion_feature = religion_temporal_head
+			}
+			is_patrician = no
+			mercenary = no
+			holy_order = no
+			higher_tier_than = BARON
+			NOT = { primary_title = { has_title_flag = ateoe_five_yuan_republic } }
+			NOT = { primary_title = { has_title_flag = ateoe_industrial_syndicate } }
+			NOT = { primary_title = { has_title_flag = ateoe_sinic_restored } }
+			NOT = { primary_title = { has_title_flag = ateoe_corporate_hong } }
+			NOT = { primary_title = { has_title_flag = ateoe_kongsi_republic } }
+			NOT = { primary_title = { has_title_flag = ateoe_civic_republic } }
+			NOT = { primary_title = { has_title_flag = ateoe_communal_realm } }
+			NOT = { primary_title = { has_title_flag = ateoe_warlord_clique } }
+			NOT = { primary_title = { has_title_flag = ateoe_railway_corridor } }
+			OR = {
+				primary_title = { has_title_flag = ateoe_vanguard_state }
+				top_liege = { government = vanguard_party_government }
+			}
+			NOR = {
+				ateoe_raw_pot_civic_republic_government = yes
+				ateoe_raw_pot_communal_government = yes
+				ateoe_raw_pot_temporary_fake_theocracy_government = yes
+				ateoe_raw_pot_order_government = yes
+				ateoe_raw_pot_chinese_imperial_government = yes
+				ateoe_raw_pot_malaysian_confederacy = yes
+				ateoe_raw_pot_chinese_mandate_government = yes
+				ateoe_raw_pot_confederation_government = yes
+				ateoe_raw_pot_ritsuryo_government = yes
+				ateoe_raw_pot_militant_sangha_government = yes
+				ateoe_raw_pot_cenobitic_government = yes
+				ateoe_raw_pot_bakuhan_government = yes
+			}
+		}
+
+		color = { 184 18 24 }
+
+		uses_piety_for_law_change = yes
+		dukes_called_kings = no
+		barons_need_dynasty = no
+		can_build_tribal = no
+		free_retract_vassalage = yes
+		vassal_government_opinion_penalties = no
+
+		ignore_in_vassal_limit_calculation = {
+			tribal_government
+			zomia_tusi_government
+		}
+		capital_move_delay = 200
+		vassal_limit = 8
+		court_size_modifier = 15
+		character_modifier = {
+			intrigue = 1
+			levy_reinforce_rate = 0.08
+			retinue_maintenence_cost = -0.10
+		}
+	}
+
+	# ------------------------------------------------------------------------
+	# 4. INDUSTRIAL SYNDICATE (Rank 2 #13 - Gongye China & Planned Industrial)
+	# ------------------------------------------------------------------------
+	industrial_syndicate_government = {
+		preferred_holdings = { CASTLE }
+		allowed_holdings = {
+			CASTLE
+			CITY
+			FORT
+			HOSPITAL
+		}
+		allowed_holdings_culture = {
+			TRIBAL
+		}
+		accepts_liege_governments = {
+			sinic_bureaucracy_government
+			chinese_mandate_government
+			vanguard_party_government
+			five_yuan_republic_government
+			civic_republic_government
+			communal_government
+			kongsi_republic_government
+			corporate_zaibatsu_government
+			warlord_clique_government
+			railway_corridor_government
+			cossack_voisko_government
+			kurultai_ulus_government
+			feudal_government
+			guild_oligarchy_government
+			merchant_republic_government
+			order_government
+			republic_government
+			theocracy_government
+		}
+		free_revoke_on_governments_religion = {
+			tribal_government
+			zomia_tusi_government
+		}
+		frame_suffix = "_confucian"
+		title_prefix = "syndicate_"
+		potential = {
+			NOT = { is_offmap_tag = offmap_china }
+			is_republic = no
+			is_theocracy = no
+			is_nomadic = no
+			NOT = { capital_holding = { holding_type = tribal } }
+			OR = {
+				controls_religion = no
+				religion_group = muslim
+				religion = tenrikyo
+				religion = taoist
+				religion = unificationist
+				religion = vissarionite
+				religion = kohhran_thianghlim
+				religion = restorationist
+				has_religion_feature = religion_temporal_head
+			}
+			is_patrician = no
+			mercenary = no
+			holy_order = no
+			higher_tier_than = BARON
+			NOT = { primary_title = { has_title_flag = ateoe_five_yuan_republic } }
+			NOT = { primary_title = { has_title_flag = ateoe_sinic_restored } }
+			NOT = { primary_title = { has_title_flag = ateoe_corporate_hong } }
+			NOT = { primary_title = { has_title_flag = ateoe_kongsi_republic } }
+			NOT = { primary_title = { has_title_flag = ateoe_civic_republic } }
+			NOT = { primary_title = { has_title_flag = ateoe_communal_realm } }
+			NOT = { primary_title = { has_title_flag = ateoe_warlord_clique } }
+			NOT = { primary_title = { has_title_flag = ateoe_railway_corridor } }
+			OR = {
+				religion = gongye_shenjiao
+				primary_title = { has_title_flag = ateoe_industrial_syndicate }
+				top_liege = { government = industrial_syndicate_government }
+			}
+			NOR = {
+				ateoe_raw_pot_civic_republic_government = yes
+				ateoe_raw_pot_communal_government = yes
+				ateoe_raw_pot_temporary_fake_theocracy_government = yes
+				ateoe_raw_pot_order_government = yes
+				ateoe_raw_pot_chinese_imperial_government = yes
+				ateoe_raw_pot_malaysian_confederacy = yes
+				ateoe_raw_pot_chinese_mandate_government = yes
+				ateoe_raw_pot_confederation_government = yes
+				ateoe_raw_pot_ritsuryo_government = yes
+				ateoe_raw_pot_militant_sangha_government = yes
+				ateoe_raw_pot_cenobitic_government = yes
+				ateoe_raw_pot_bakuhan_government = yes
+				ateoe_raw_pot_vanguard_party_government = yes
+			}
+		}
+
+		color = { 168 92 38 }
+
+		dukes_called_kings = no
+		barons_need_dynasty = no
+		can_build_tribal = no
+		vassal_government_opinion_penalties = no
+		gets_religion_opinion_penalties = no
+		gives_religion_opinion_penalties = no
+		marriage_ignore_religion = yes
+
+		ignore_in_vassal_limit_calculation = {
+			tribal_government
+			zomia_tusi_government
+		}
+		capital_move_delay = 200
+		vassal_limit = 8
+		court_size_modifier = 15
+		character_modifier = {
+			stewardship = 1
+			build_cost_modifier = -0.08
+		}
+	}
+
+	# ------------------------------------------------------------------------
+	# 5. FIVE-YUAN CONSTITUTIONAL REPUBLIC (Rank 2 #15 - legacy_faith & Sinic Republic)
+	# ------------------------------------------------------------------------
+	five_yuan_republic_government = {
+		preferred_holdings = { CASTLE }
+		allowed_holdings = {
+			CASTLE
+			CITY
+			FORT
+			HOSPITAL
+		}
+		allowed_holdings_culture = {
+			TRIBAL
+		}
+		accepts_liege_governments = {
+			sinic_bureaucracy_government
+			chinese_mandate_government
+			industrial_syndicate_government
+			vanguard_party_government
+			corporate_zaibatsu_government
+			kongsi_republic_government
+			civic_republic_government
+			communal_government
+			warlord_clique_government
+			railway_corridor_government
+			confederation_government
+			strait_emporium_government
+			merchant_republic_government
+			cossack_voisko_government
+			kurultai_ulus_government
+			feudal_government
+			bakuhan_government
+			frontier_assembly_government
+			guild_oligarchy_government
+			order_government
+			republic_government
+			ritsuryo_government
+			sarkari_collectorate_government
+			theocracy_government
+			tributary_maritime_government
+		}
+		free_revoke_on_governments_religion = {
+			tribal_government
+			zomia_tusi_government
+		}
+		frame_suffix = "_merchantrepublic"
+		title_prefix = "five_yuan_"
+		potential = {
+			NOT = { is_offmap_tag = offmap_china }
+			is_republic = no
+			is_theocracy = no
+			is_nomadic = no
+			NOT = { capital_holding = { holding_type = tribal } }
+			OR = {
+				controls_religion = no
+				religion_group = muslim
+				religion = tenrikyo
+				religion = taoist
+				religion = unificationist
+				religion = vissarionite
+				religion = kohhran_thianghlim
+				religion = restorationist
+				has_religion_feature = religion_temporal_head
+			}
+			is_patrician = no
+			mercenary = no
+			holy_order = no
+			higher_tier_than = BARON
+			NOT = { primary_title = { has_title_flag = ateoe_sinic_restored } }
+			NOT = { primary_title = { has_title_flag = ateoe_kongsi_republic } }
+			NOT = { primary_title = { has_title_flag = ateoe_civic_republic } }
+			NOT = { primary_title = { has_title_flag = ateoe_communal_realm } }
+			NOT = { primary_title = { has_title_flag = ateoe_warlord_clique } }
+			OR = {
+				primary_title = { has_title_flag = ateoe_five_yuan_republic }
+				top_liege = { government = five_yuan_republic_government }
+			}
+			NOR = {
+				ateoe_raw_pot_civic_republic_government = yes
+				ateoe_raw_pot_communal_government = yes
+				ateoe_raw_pot_temporary_fake_theocracy_government = yes
+				ateoe_raw_pot_order_government = yes
+				ateoe_raw_pot_chinese_imperial_government = yes
+				ateoe_raw_pot_malaysian_confederacy = yes
+				ateoe_raw_pot_chinese_mandate_government = yes
+				ateoe_raw_pot_confederation_government = yes
+				ateoe_raw_pot_ritsuryo_government = yes
+				ateoe_raw_pot_militant_sangha_government = yes
+				ateoe_raw_pot_cenobitic_government = yes
+				ateoe_raw_pot_bakuhan_government = yes
+				ateoe_raw_pot_vanguard_party_government = yes
+				ateoe_raw_pot_industrial_syndicate_government = yes
+				ateoe_raw_pot_corporate_zaibatsu_government = yes
+			}
+		}
+
+		color = { 34 94 176 }
+
+		dukes_called_kings = no
+		barons_need_dynasty = no
+		can_build_tribal = no
+		vassal_government_opinion_penalties = no
+		gets_religion_opinion_penalties = no
+		gives_religion_opinion_penalties = no
+		can_demand_religious_conversion = no
+		marriage_ignore_religion = yes
+
+		ignore_in_vassal_limit_calculation = {
+			tribal_government
+			zomia_tusi_government
+		}
+		capital_move_delay = 200
+		vassal_limit = 8
+		court_size_modifier = 15
+		character_modifier = {
+			diplomacy = 1
+			tech_growth_modifier = 0.08
+		}
+	}
+
+	# ------------------------------------------------------------------------
+	# 6. SARKARI COLLECTORATE (Rank 2 #21 - Sarkari India & Bureaucratic Reforms)
+	# ------------------------------------------------------------------------
+	sarkari_collectorate_government = {
+		preferred_holdings = { CASTLE }
+		allowed_holdings = {
+			CASTLE
+			CITY
+			FORT
+			HOSPITAL
+		}
+		allowed_holdings_culture = {
+			TRIBAL
+		}
+		accepts_liege_governments = {
+			indian_raj_government
+			feudal_government
+			ghazi_government
+			diwan_government
+			mandala_government
+			sinic_bureaucracy_government
+			chinese_mandate_government
+			corporate_zaibatsu_government
+			civic_republic_government
+			five_yuan_republic_government
+			barangay_thalassocracy_government
+			chinese_imperial_government
+			guild_oligarchy_government
+			merchant_republic_government
+			order_government
+			republic_government
+			strait_emporium_government
+			theocracy_government
+			theocratic_feudal_government
+			tributary_maritime_government
+		}
+		free_revoke_on_tiers = {
+			duke
+		}
+		free_revoke_on_governments_religion = {
+			tribal_government
+			zomia_tusi_government
+		}
+		frame_suffix = "_confucian"
+		title_prefix = "sarkari_"
+		potential = {
+			NOT = { is_offmap_tag = offmap_china }
+			is_republic = no
+			is_theocracy = no
+			is_nomadic = no
+			NOT = { capital_holding = { holding_type = tribal } }
+			OR = {
+				controls_religion = no
+				religion_group = muslim
+				religion = tenrikyo
+				religion = taoist
+				religion = unificationist
+				religion = vissarionite
+				religion = kohhran_thianghlim
+				religion = restorationist
+				has_religion_feature = religion_temporal_head
+			}
+			is_patrician = no
+			mercenary = no
+			holy_order = no
+			higher_tier_than = BARON
+			NOT = { primary_title = { has_title_flag = ateoe_raj_realm } }
+			OR = {
+				religion = sarkari
+				primary_title = { has_title_flag = ateoe_sarkari_collectorate }
+				AND = {
+					independent = no
+					top_liege = { government = sarkari_collectorate_government }
+				}
+			}
+			NOR = {
+				ateoe_raw_pot_temporary_fake_theocracy_government = yes
+				ateoe_raw_pot_order_government = yes
+				ateoe_raw_pot_chinese_imperial_government = yes
+				ateoe_raw_pot_malaysian_confederacy = yes
+				ateoe_raw_pot_chinese_mandate_government = yes
+				ateoe_raw_pot_confederation_government = yes
+				ateoe_raw_pot_ritsuryo_government = yes
+				ateoe_raw_pot_militant_sangha_government = yes
+				ateoe_raw_pot_cenobitic_government = yes
+				ateoe_raw_pot_bakuhan_government = yes
+				ateoe_raw_pot_vanguard_party_government = yes
+				ateoe_raw_pot_industrial_syndicate_government = yes
+				ateoe_raw_pot_corporate_zaibatsu_government = yes
+				ateoe_raw_pot_five_yuan_republic_government = yes
+				ateoe_raw_pot_civic_republic_government = yes
+				ateoe_raw_pot_communal_government = yes
+				ateoe_raw_pot_warlord_clique_government = yes
+				ateoe_raw_pot_railway_corridor_government = yes
+			}
+		}
+
+		color = { 188 122 36 }
+
+		uses_piety_for_law_change = yes
+		dukes_called_kings = no
+		barons_need_dynasty = no
+		can_build_tribal = no
+		free_retract_vassalage = yes
+		vassal_government_opinion_penalties = no
+		gets_religion_opinion_penalties = no
+		gives_religion_opinion_penalties = no
+
+		ignore_in_vassal_limit_calculation = {
+			tribal_government
+			zomia_tusi_government
+		}
+		capital_move_delay = 200
+		vassal_limit = 10
+		court_size_modifier = 15
+		character_modifier = {
+			stewardship = 1
+			global_tax_modifier = 0.05
+		}
+	}
+
+	# ------------------------------------------------------------------------
+	# 7. PARAMOUNT RAJ (Rank 4 #27 - India Hindu, Jagannathi, Ekushey, Himalayan)
+	# ------------------------------------------------------------------------
+	indian_raj_government = {
+		preferred_holdings = { CASTLE }
+		allowed_holdings = {
+			CASTLE
+			TEMPLE
+			CITY
+			FORT
+			HOSPITAL
+		}
+		allowed_holdings_culture = {
+			TRIBAL
+		}
+		accepts_liege_governments = {
+			sarkari_collectorate_government
+			mandala_government
+			theocratic_feudal_government
+			cenobitic_government
+			corporate_zaibatsu_government
+			civic_republic_government
+			ghazi_government
+			diwan_government
+			feudal_government
+			chinese_imperial_government
+			barangay_thalassocracy_government
+			guild_oligarchy_government
+			merchant_republic_government
+			militant_sangha_government
+			order_government
+			republic_government
+			strait_emporium_government
+			theocracy_government
+			tributary_maritime_government
+		}
+		free_revoke_on_governments_religion = {
+			tribal_government
+			zomia_tusi_government
+		}
+		frame_suffix = "_mandala"
+		title_prefix = "raj_"
+		potential = {
+			NOT = { is_offmap_tag = offmap_china }
+			is_republic = no
+			is_theocracy = no
+			is_nomadic = no
+			NOT = { capital_holding = { holding_type = tribal } }
+			OR = {
+				controls_religion = no
+				religion_group = muslim
+				religion = tenrikyo
+				religion = taoist
+				religion = unificationist
+				religion = vissarionite
+				religion = kohhran_thianghlim
+				religion = restorationist
+				has_religion_feature = religion_temporal_head
+			}
+			is_patrician = no
+			mercenary = no
+			holy_order = no
+			higher_tier_than = BARON
+			OR = {
+				religion_group = indian_group
+				culture_group = indo_aryan_group
+				culture_group = dravidian_group
+				culture_group = advasi
+				culture_group = kachin
+				primary_title = { has_title_flag = ateoe_raj_realm }
+			}
+			NOR = {
+				ateoe_raw_pot_temporary_fake_theocracy_government = yes
+				ateoe_raw_pot_order_government = yes
+				ateoe_raw_pot_chinese_imperial_government = yes
+				ateoe_raw_pot_malaysian_confederacy = yes
+				ateoe_raw_pot_chinese_mandate_government = yes
+				ateoe_raw_pot_confederation_government = yes
+				ateoe_raw_pot_ritsuryo_government = yes
+				ateoe_raw_pot_militant_sangha_government = yes
+				ateoe_raw_pot_cenobitic_government = yes
+				ateoe_raw_pot_bakuhan_government = yes
+				ateoe_raw_pot_vanguard_party_government = yes
+				ateoe_raw_pot_industrial_syndicate_government = yes
+				ateoe_raw_pot_corporate_zaibatsu_government = yes
+				ateoe_raw_pot_five_yuan_republic_government = yes
+				ateoe_raw_pot_civic_republic_government = yes
+				ateoe_raw_pot_communal_government = yes
+				ateoe_raw_pot_warlord_clique_government = yes
+				ateoe_raw_pot_railway_corridor_government = yes
+				ateoe_raw_pot_sarkari_collectorate_government = yes
+				ateoe_raw_pot_mandala_government = yes
+				ateoe_raw_pot_theocratic_feudal_government = yes
+				ateoe_raw_pot_diwan_government = yes
+				ateoe_raw_pot_ghazi_government = yes
+				ateoe_raw_pot_sinic_bureaucracy_government = yes
+			}
+		}
+
+		color = { 232 132 28 }
+
+		dukes_called_kings = yes
+		barons_need_dynasty = yes
+		uses_bride_price = yes
+		max_consorts = 3
+		can_build_tribal = no
+		marriage_ignore_religion = yes
+
+		ignore_in_vassal_limit_calculation = {
+			tribal_government
+			zomia_tusi_government
+		}
+		capital_move_delay = 400
+		court_size_modifier = 12
+		character_modifier = {
+			monthly_character_prestige = 0.25
+		}
+	}
+
+	# ------------------------------------------------------------------------
+	# 8. BARANGAY & MARITIME KERAJAAN (Rank 4 #28 - Philippines & Nusantara)
+	# ------------------------------------------------------------------------
+	barangay_thalassocracy_government = {
+		preferred_holdings = { CASTLE }
+		allowed_holdings = {
+			CASTLE
+			CITY
+			TRADE_POST
+			FORT
+			HOSPITAL
+		}
+		allowed_holdings_culture = {
+			TRIBAL
+		}
+		accepts_liege_governments = {
+			malaysian_confederacy
+			mandala_government
+			ghazi_government
+			diwan_government
+			kongsi_republic_government
+			corporate_zaibatsu_government
+			strait_emporium_government
+			merchant_republic_government
+			pirate_government
+			civic_republic_government
+			frontier_assembly_government
+			bigman_wantok_government
+			indian_raj_government
+			sarkari_collectorate_government
+			sinic_bureaucracy_government
+			chinese_mandate_government
+			feudal_government
+			order_government
+			republic_government
+			theocracy_government
+			tributary_maritime_government
+		}
+		free_revoke_on_governments_religion = {
+			tribal_government
+			zomia_tusi_government
+		}
+		frame_suffix = "_malaysia"
+		title_prefix = "barangay_"
+		potential = {
+			NOT = { is_offmap_tag = offmap_china }
+			is_republic = no
+			is_theocracy = no
+			is_nomadic = no
+			NOT = { capital_holding = { holding_type = tribal } }
+			OR = {
+				controls_religion = no
+				religion_group = muslim
+				religion = tenrikyo
+				religion = taoist
+				religion = unificationist
+				religion = vissarionite
+				religion = kohhran_thianghlim
+				religion = restorationist
+				has_religion_feature = religion_temporal_head
+			}
+			is_patrician = no
+			mercenary = no
+			holy_order = no
+			higher_tier_than = BARON
+			OR = {
+				is_nusantaran_sphere = yes
+				culture_group = kadazandusun
+				primary_title = { has_title_flag = ateoe_barangay_realm }
+			}
+			NOR = {
+				ateoe_raw_pot_temporary_fake_theocracy_government = yes
+				ateoe_raw_pot_order_government = yes
+				ateoe_raw_pot_chinese_imperial_government = yes
+				ateoe_raw_pot_malaysian_confederacy = yes
+				ateoe_raw_pot_chinese_mandate_government = yes
+				ateoe_raw_pot_confederation_government = yes
+				ateoe_raw_pot_ritsuryo_government = yes
+				ateoe_raw_pot_militant_sangha_government = yes
+				ateoe_raw_pot_cenobitic_government = yes
+				ateoe_raw_pot_bakuhan_government = yes
+				ateoe_raw_pot_vanguard_party_government = yes
+				ateoe_raw_pot_industrial_syndicate_government = yes
+				ateoe_raw_pot_corporate_zaibatsu_government = yes
+				ateoe_raw_pot_five_yuan_republic_government = yes
+				ateoe_raw_pot_civic_republic_government = yes
+				ateoe_raw_pot_communal_government = yes
+				ateoe_raw_pot_warlord_clique_government = yes
+				ateoe_raw_pot_railway_corridor_government = yes
+				ateoe_raw_pot_sarkari_collectorate_government = yes
+				ateoe_raw_pot_mandala_government = yes
+				ateoe_raw_pot_theocratic_feudal_government = yes
+				ateoe_raw_pot_diwan_government = yes
+				ateoe_raw_pot_ghazi_government = yes
+				ateoe_raw_pot_sinic_bureaucracy_government = yes
+				ateoe_raw_pot_indian_raj_government = yes
+			}
+		}
+
+		color = { 28 158 164 }
+
+		dukes_called_kings = yes
+		barons_need_dynasty = yes
+		uses_bride_price = yes
+		can_build_tribal = no
+		vassal_government_opinion_penalties = no
+
+		ignore_in_vassal_limit_calculation = {
+			tribal_government
+			zomia_tusi_government
+		}
+		capital_move_delay = 400
+		court_size_modifier = 10
+		character_modifier = {
+			days_of_supply = 30
+			town_opinion = 5
+		}
+	}
+
+	# ------------------------------------------------------------------------
+	# 9. COSSACK VOISKO (Rank 4 #30 - Siberia & Far East Frontier Hosts)
+	# ------------------------------------------------------------------------
+	cossack_voisko_government = {
+		preferred_holdings = { CASTLE }
+		allowed_holdings = {
+			CASTLE
+			TRIBAL
+			FORT
+			HOSPITAL
+		}
+		allowed_holdings_culture = {
+			TRIBAL
+		}
+		accepts_liege_governments = {
+			feudal_government
+			vanguard_party_government
+			industrial_syndicate_government
+			five_yuan_republic_government
+			civic_republic_government
+			communal_government
+			corporate_zaibatsu_government
+			warlord_clique_government
+			railway_corridor_government
+			militant_sangha_government
+			kurultai_ulus_government
+			strait_emporium_government
+			merchant_republic_government
+			sinic_bureaucracy_government
+			chinese_mandate_government
+			nomadic_tribal_government
+			nomadic_government
+			diwan_government
+			ghazi_government
+			order_government
+			republic_government
+			theocracy_government
+			theocratic_feudal_government
+		}
+		free_revoke_on_governments_religion = {
+			tribal_government
+			nomadic_tribal_government
+		}
+		frame_suffix = "_nomadic"
+		title_prefix = "voisko_"
+		potential = {
+			NOT = { is_offmap_tag = offmap_china }
+			is_republic = no
+			is_theocracy = no
+			is_nomadic = no
+			NOT = { capital_holding = { holding_type = tribal } }
+			OR = {
+				controls_religion = no
+				religion_group = muslim
+				religion = tenrikyo
+				religion = taoist
+				religion = unificationist
+				religion = vissarionite
+				religion = kohhran_thianghlim
+				religion = restorationist
+				has_religion_feature = religion_temporal_head
+			}
+			is_patrician = no
+			mercenary = no
+			holy_order = no
+			higher_tier_than = BARON
+			NOT = { primary_title = { has_title_flag = ateoe_settled_ulus } }
+			OR = {
+				culture_group = dal_nevostochnyy
+				primary_title = { has_title_flag = ateoe_voisko_realm }
+				top_liege = { government = cossack_voisko_government }
+			}
+			NOR = {
+				ateoe_raw_pot_temporary_fake_theocracy_government = yes
+				ateoe_raw_pot_order_government = yes
+				ateoe_raw_pot_chinese_imperial_government = yes
+				ateoe_raw_pot_malaysian_confederacy = yes
+				ateoe_raw_pot_chinese_mandate_government = yes
+				ateoe_raw_pot_confederation_government = yes
+				ateoe_raw_pot_ritsuryo_government = yes
+				ateoe_raw_pot_militant_sangha_government = yes
+				ateoe_raw_pot_cenobitic_government = yes
+				ateoe_raw_pot_bakuhan_government = yes
+				ateoe_raw_pot_vanguard_party_government = yes
+				ateoe_raw_pot_industrial_syndicate_government = yes
+				ateoe_raw_pot_corporate_zaibatsu_government = yes
+				ateoe_raw_pot_five_yuan_republic_government = yes
+				ateoe_raw_pot_civic_republic_government = yes
+				ateoe_raw_pot_communal_government = yes
+				ateoe_raw_pot_warlord_clique_government = yes
+				ateoe_raw_pot_railway_corridor_government = yes
+				ateoe_raw_pot_sarkari_collectorate_government = yes
+				ateoe_raw_pot_mandala_government = yes
+				ateoe_raw_pot_theocratic_feudal_government = yes
+				ateoe_raw_pot_diwan_government = yes
+				ateoe_raw_pot_ghazi_government = yes
+				ateoe_raw_pot_sinic_bureaucracy_government = yes
+				ateoe_raw_pot_indian_raj_government = yes
+				ateoe_raw_pot_barangay_thalassocracy_government = yes
+				ateoe_raw_pot_bigman_wantok_government = yes
+			}
+		}
+
+		color = { 84 128 96 }
+
+		dukes_called_kings = no
+		barons_need_dynasty = yes
+		allow_looting = yes
+		can_build_tribal = no
+
+		ignore_in_vassal_limit_calculation = {
+			tribal_government
+			nomadic_tribal_government
+		}
+		capital_move_delay = 400
+		court_size_modifier = 10
+		unit_home_modifier = {
+			supply_limit = 3
+		}
+		character_modifier = {
+			retinuesize_perc = 0.25
+			martial = 1
+		}
+	}
+
+	# ------------------------------------------------------------------------
+	# 10. FRONTIER ASSEMBLY & PACIFIC FONO (Rank 4 #32 - Purified for Australia
+	#     & Pacific Fono; Papua/Melanesia moved cleanly to bigman_wantok_government)
+	# ------------------------------------------------------------------------
+	frontier_assembly_government = {
+		preferred_holdings = { CASTLE }
+		allowed_holdings = {
+			CASTLE
+			CITY
+			TRIBAL
+			FORT
+			HOSPITAL
+		}
+		allowed_holdings_culture = {
+			TRIBAL
+		}
+		accepts_liege_governments = {
+			feudal_government
+			barangay_thalassocracy_government
+			bigman_wantok_government
+			strait_emporium_government
+			merchant_republic_government
+			five_yuan_republic_government
+			civic_republic_government
+			communal_government
+			corporate_zaibatsu_government
+			malaysian_confederacy
+			confederation_government
+			order_government
+			pirate_government
+			republic_government
+			theocracy_government
+			tributary_maritime_government
+		}
+		free_revoke_on_governments_religion = {
+			tribal_government
+		}
+		frame_suffix = "_republic"
+		title_prefix = "assembly_"
+		potential = {
+			NOT = { has_character_flag = awu_force_feudal }
+			NOT = { primary_title = { has_title_flag = awu_force_feudal } }
+			NOT = { top_liege = { has_character_flag = awu_force_feudal } }
+			NOT = { top_liege = { primary_title = { has_title_flag = awu_force_feudal } } }
+			NOT = { is_offmap_tag = offmap_china }
+			is_republic = no
+			is_theocracy = no
+			is_nomadic = no
+			NOT = { capital_holding = { holding_type = tribal } }
+			OR = {
+				controls_religion = no
+				religion_group = muslim
+				religion = tenrikyo
+				religion = taoist
+				religion = unificationist
+				religion = vissarionite
+				religion = kohhran_thianghlim
+				religion = restorationist
+				has_religion_feature = religion_temporal_head
+			}
+			is_patrician = no
+			mercenary = no
+			holy_order = no
+			higher_tier_than = BARON
+			OR = {
+				culture_group = ozzi
+				culture_group = pacific_islander
+				culture_group = andaman
+				culture_group = american
+				primary_title = { has_title_flag = ateoe_frontier_assembly }
+				top_liege = { government = frontier_assembly_government }
+			}
+			NOR = {
+				ateoe_raw_pot_temporary_fake_theocracy_government = yes
+				ateoe_raw_pot_order_government = yes
+				ateoe_raw_pot_chinese_imperial_government = yes
+				ateoe_raw_pot_malaysian_confederacy = yes
+				ateoe_raw_pot_chinese_mandate_government = yes
+				ateoe_raw_pot_confederation_government = yes
+				ateoe_raw_pot_ritsuryo_government = yes
+				ateoe_raw_pot_militant_sangha_government = yes
+				ateoe_raw_pot_cenobitic_government = yes
+				ateoe_raw_pot_bakuhan_government = yes
+				ateoe_raw_pot_vanguard_party_government = yes
+				ateoe_raw_pot_industrial_syndicate_government = yes
+				ateoe_raw_pot_corporate_zaibatsu_government = yes
+				ateoe_raw_pot_five_yuan_republic_government = yes
+				ateoe_raw_pot_civic_republic_government = yes
+				ateoe_raw_pot_communal_government = yes
+				ateoe_raw_pot_warlord_clique_government = yes
+				ateoe_raw_pot_railway_corridor_government = yes
+				ateoe_raw_pot_sarkari_collectorate_government = yes
+				ateoe_raw_pot_mandala_government = yes
+				ateoe_raw_pot_theocratic_feudal_government = yes
+				ateoe_raw_pot_diwan_government = yes
+				ateoe_raw_pot_ghazi_government = yes
+				ateoe_raw_pot_sinic_bureaucracy_government = yes
+				ateoe_raw_pot_indian_raj_government = yes
+				ateoe_raw_pot_barangay_thalassocracy_government = yes
+				ateoe_raw_pot_bigman_wantok_government = yes
+				ateoe_raw_pot_cossack_voisko_government = yes
+				ateoe_raw_pot_kurultai_ulus_government = yes
+			}
+		}
+
+		color = { 46 138 112 }
+
+		dukes_called_kings = no
+		barons_need_dynasty = no
+		can_build_tribal = no
+		vassal_government_opinion_penalties = no
+
+		ignore_in_vassal_limit_calculation = {
+			tribal_government
+		}
+		capital_move_delay = 400
+		court_size_modifier = 10
+		character_modifier = {
+			days_of_supply = 30
+			diplomacy = 1
+		}
+	}
+}

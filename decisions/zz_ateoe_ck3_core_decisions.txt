@@ -1,0 +1,64 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_ck3_core_decisions.txt)
+
+targetted_decisions = {
+	ateoe_ck3_intimidate_vassal = {
+		only_playable = yes
+		filter = vassals
+		ai_target_filter = vassals
+		ai_check_interval = 60
+
+		from_potential = {
+			is_playable = yes
+			is_landed = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+		potential = {
+			ROOT = {
+				is_vassal_or_below = FROM
+				age = 16
+				NOT = { character = FROM }
+			}
+		}
+		allow = {
+			FROM = {
+				check_variable = { which = ateoe_ck3_dread value = 40 }
+				is_inaccessible_trigger = no
+				NOT = { has_character_modifier = ateoe_ck3_intimidate_cd }
+			}
+			ROOT = {
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { trait = brave }
+				NOT = { owes_favor_to = FROM }
+			}
+		}
+		effect = {
+			FROM = {
+				remove_character_modifier = ateoe_ck3_intimidate_cd
+				add_character_modifier = { name = ateoe_ck3_intimidate_cd years = 5 hidden = yes }
+			}
+			custom_tooltip = { text = ateoe_ck3_intimidate_vassal_tt }
+			hidden_tooltip = {
+				ROOT = { save_event_target_as = ateoe_ck3_target }
+				FROM = { character_event = { id = ateoe_ck3_core.400 } }
+			}
+		}
+		ai_will_do = {
+			factor = 0.25
+			modifier = {
+				factor = 0
+				ai = no
+			}
+			modifier = {
+				factor = 2
+				FROM = { trait = cruel }
+			}
+			modifier = {
+				factor = 0
+				FROM = { trait = kind }
+			}
+		}
+	}
+}

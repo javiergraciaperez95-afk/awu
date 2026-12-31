@@ -1,0 +1,1833 @@
+# ATEO Expanded - The Lantern Archive society (zz_ateoe_soc_lantern_*).
+# namespace ateoe_soc_lantern
+#   1-3    joining (on_character_ask_to_join_society): router, ping, Lamp-Hall Oath
+#   4      welcome (players)         5  rank-up       6  seeding of the current save (hidden, one-shot)
+#   10-15  powers: survey, copy, expedition, teach, restore machine, Black Shelf
+#   16-18  Great Unsealing (rank 4), notification, hidden end-of-age
+#   30-36  Chronicle of the Lantern (decision ateoe_soc_lantern_read_chronicle)
+#   40-50  random society events (on_society_bi_yearly_pulse)
+#   70-82  quest tombola, offers, completions
+
+namespace = ateoe_soc_lantern
+
+character_event = {
+	id = ateoe_soc_lantern.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_in_society = no
+		FROM = { is_society = ateoe_lantern_archive }
+	}
+
+	immediate = {
+		if = {
+			limit = { FROM = { society_has_members = yes } }
+			FROM = { leader = { character_event = { id = ateoe_soc_lantern.2 } } }
+		}
+		else = {
+			character_event = { id = ateoe_soc_lantern.3 }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		FROM = { character_event = { id = ateoe_soc_lantern.3 } }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.3
+	title = ateoe_lantern_3_title
+	desc = ateoe_lantern_3_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	immediate = {
+		set_character_flag = society_join_block
+	}
+
+	option = {
+		name = ateoe_lantern_3_a
+		join_society = ateoe_lantern_archive
+		clr_character_flag = society_join_block
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_3_b
+		clr_character_flag = society_join_block
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.4
+	title = ateoe_lantern_4_title
+	desc = ateoe_lantern_4_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		society_member_of = ateoe_lantern_archive
+		has_game_started = yes
+	}
+
+	option = {
+		name = ateoe_lantern_4_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.5
+	title = ateoe_lantern_5_title
+	desc = {
+		text = ateoe_lantern_5_desc_1
+		trigger = {
+			society_rank == 2
+		}
+	}
+	desc = {
+		text = ateoe_lantern_5_desc_2
+		trigger = {
+			society_rank == 3
+		}
+	}
+	desc = {
+		text = ateoe_lantern_5_desc_3
+		trigger = {
+			society_rank == 4
+		}
+	}
+	desc = {
+		text = ateoe_lantern_5_desc_4
+		trigger = {
+			NOR = { society_rank == 2 society_rank == 3 society_rank == 4 }
+		}
+	}
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		society_member_of = ateoe_lantern_archive
+	}
+
+	option = {
+		name = ateoe_lantern_5_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+	ai = yes
+	trigger = {
+		NOT = { has_global_flag = ateoe_soc_lantern_seeded }
+		ai = yes
+		ateoe_lantern_archive = { num_of_society_members < 10 }
+	}
+
+	immediate = {
+		set_global_flag = ateoe_soc_lantern_seeded
+		random_playable_ruler = {
+			limit = {
+				ai = yes
+				age = 16
+				is_in_society = no
+				prisoner = no
+				controls_religion = no
+				can_join_society = ateoe_lantern_archive
+				learning = 14
+			}
+			join_society = ateoe_lantern_archive
+			set_society_grandmaster = yes
+		}
+		if = {
+			limit = { ateoe_lantern_archive = { num_of_society_members < 1 } }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					prisoner = no
+					can_join_society = ateoe_lantern_archive
+				}
+				join_society = ateoe_lantern_archive
+				set_society_grandmaster = yes
+			}
+		}
+		while = {
+			count = 20
+			limit = { always = yes }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					prisoner = no
+					controls_religion = no
+					can_join_society = ateoe_lantern_archive
+				}
+				join_society = ateoe_lantern_archive
+			}
+		}
+	}
+
+	option = {
+		name = OK
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.10
+	title = ateoe_lantern_10_title
+	desc = ateoe_lantern_10_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_site NOT = { has_province_modifier = ateoe_ruins_underway } }
+			save_event_target_as = ateoe_soc_lantern_prov
+		}
+		if = {
+			limit = { NOT = { event_target:ateoe_soc_lantern_prov = { always = yes } } }
+			random_realm_province = {
+				limit = { has_province_modifier = ateoe_ruins_site }
+				save_event_target_as = ateoe_soc_lantern_prov
+			}
+		}
+		if = {
+			limit = { NOT = { event_target:ateoe_soc_lantern_prov = { always = yes } } }
+			random_realm_province = {
+				limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+				add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				save_event_target_as = ateoe_soc_lantern_prov
+			}
+		}
+	}
+
+	option = {
+		name = ateoe_lantern_10_a
+		if = {
+			limit = { event_target:ateoe_soc_lantern_prov = { always = yes } }
+			event_target:ateoe_soc_lantern_prov = {
+				remove_province_modifier = ateoe_ruins_cd
+				add_province_modifier = { name = ateoe_soc_lantern_mapped years = 8 }
+			}
+		}
+		culture_techpoints = 5
+		prestige = 3
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_lantern_10_b
+		scaled_wealth = { value = 0.07 min = 6 max = 42 }
+		change_society_currency = 20
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_10_c
+		change_society_currency = 45
+		culture_techpoints = 2
+		ai_chance = { factor = 0.7 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.11
+	title = ateoe_lantern_11_title
+	desc = ateoe_lantern_11_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	immediate = {
+		random_independent_ruler = {
+			limit = { NOT = { character = ROOT } prisoner = no is_within_diplo_range = ROOT NOT = { society_member_of = ateoe_lantern_archive } }
+			save_event_target_as = ateoe_soc_lantern_stranger
+		}
+		set_character_flag = ateoe_soc_lantern_gave_copy
+	}
+
+	option = {
+		name = ateoe_lantern_11_a
+		culture_techpoints = 6
+		prestige = 6
+		if = {
+			limit = { event_target:ateoe_soc_lantern_stranger = { always = yes } }
+			event_target:ateoe_soc_lantern_stranger = { opinion = { who = ROOT modifier = opinion_grateful years = 10 } }
+		}
+		if = { limit = { has_quest = quest_ateoe_lantern_stranger } character_event = { id = ateoe_soc_lantern.74 } }
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_lantern_11_b
+		prestige = 12
+		change_society_currency = 15
+		set_character_flag = ateoe_soc_lantern_f_open
+		clr_character_flag = ateoe_soc_lantern_f_keeper
+		remove_character_modifier = ateoe_soc_lantern_keepers_vault
+		add_character_modifier = { name = ateoe_soc_lantern_open_diffusion years = 6 }
+		if = {
+			limit = { event_target:ateoe_soc_lantern_stranger = { always = yes } }
+			event_target:ateoe_soc_lantern_stranger = { opinion = { who = ROOT modifier = opinion_very_grateful years = 10 } }
+		}
+		if = { limit = { has_quest = quest_ateoe_lantern_stranger } character_event = { id = ateoe_soc_lantern.74 } }
+		ai_chance = { factor = 0.5 }
+	}
+
+	option = {
+		name = ateoe_lantern_11_c
+		economy_techpoints = 4
+		culture_techpoints = 4
+		set_character_flag = ateoe_soc_lantern_f_keeper
+		clr_character_flag = ateoe_soc_lantern_f_open
+		remove_character_modifier = ateoe_soc_lantern_open_diffusion
+		add_character_modifier = { name = ateoe_soc_lantern_keepers_vault years = 6 }
+		clr_character_flag = ateoe_soc_lantern_gave_copy
+		add_character_modifier = { name = ateoe_soc_lantern_hoarder years = 4 }
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.12
+	title = ateoe_lantern_12_title
+	desc = ateoe_lantern_12_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_site NOT = { has_province_modifier = ateoe_ruins_underway } NOT = { has_province_modifier = ateoe_ruins_cd } }
+			save_event_target_as = ateoe_soc_lantern_prov
+			add_province_modifier = { name = ateoe_ruins_cd years = 10 }
+		}
+	}
+
+	option = {
+		name = ateoe_lantern_12_a
+		random_list = {
+			55 = {
+				event_target:ateoe_soc_lantern_prov = {
+					remove_province_modifier = ateoe_ruins_site
+					add_province_modifier = { name = ateoe_ruins_archive duration = -1 }
+				}
+				culture_techpoints = 12
+				economy_techpoints = 6
+				prestige = 24
+				random = { chance = 60 add_artifact = ateoe_ruins_data_slate }
+			}
+			30 = {
+				event_target:ateoe_soc_lantern_prov = {
+					remove_province_modifier = ateoe_ruins_site
+					add_province_modifier = { name = ateoe_ruins_cleared duration = -1 }
+				}
+				culture_techpoints = 7
+				prestige = 12
+				random = { chance = 60 add_artifact = ateoe_ruins_atlas }
+			}
+			15 = {
+				culture_techpoints = 3
+				prestige = 3
+				add_character_modifier = { name = ateoe_soc_lantern_fever years = 3 }
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_lantern_12_b
+		culture_techpoints = 5
+		prestige = 6
+		change_society_currency = 30
+		event_target:ateoe_soc_lantern_prov = {
+			remove_province_modifier = ateoe_ruins_site
+			add_province_modifier = { name = ateoe_ruins_cleared duration = -1 }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_12_c
+		scaled_wealth = { value = 0.30 min = 24 max = 180 }
+		event_target:ateoe_soc_lantern_prov = { add_province_modifier = { name = ateoe_ruins_collapsed years = 15 } }
+		prestige = -15
+		change_society_currency = -50
+		add_character_modifier = { name = ateoe_soc_lantern_hoarder years = 5 }
+		ai_chance = { factor = 0.05 }
+	}
+	after = {
+		if = {
+			limit = {
+				has_quest = quest_ateoe_lantern_ruin
+				any_realm_province = { OR = { has_province_modifier = ateoe_ruins_cleared has_province_modifier = ateoe_ruins_archive } }
+			}
+			character_event = { id = ateoe_soc_lantern.72 days = 2 }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.13
+	title = ateoe_lantern_13_title
+	desc = ateoe_lantern_13_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	immediate = {
+		random_courtier = {
+			limit = { age = 12 prisoner = no is_alive = yes NOT = { trait = quick } }
+			save_event_target_as = ateoe_soc_lantern_pupil
+		}
+	}
+
+	option = {
+		name = ateoe_lantern_13_a
+		if = {
+			limit = { event_target:ateoe_soc_lantern_pupil = { always = yes } }
+			event_target:ateoe_soc_lantern_pupil = {
+				random = { chance = 35 add_trait = quick }
+				add_character_modifier = { name = ateoe_soc_lantern_lecture years = 8 }
+			}
+			add_friend = event_target:ateoe_soc_lantern_pupil
+		}
+		prestige = 6
+		change_society_currency = 10
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_lantern_13_b
+		prestige = 15
+		culture_techpoints = 5
+		capital_scope = { add_province_modifier = { name = ateoe_soc_lantern_school years = 10 } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_13_c
+		any_courtier = {
+			limit = { age = 16 prisoner = no }
+			add_character_modifier = { name = ateoe_soc_lantern_lecture years = 5 }
+		}
+		culture_techpoints = 4
+		add_character_modifier = { name = ateoe_soc_lantern_lecture years = 5 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.14
+	title = ateoe_lantern_14_title
+	desc = ateoe_lantern_14_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_cleared NOT = { has_province_modifier = ateoe_ruins_archive } }
+			save_event_target_as = ateoe_soc_lantern_prov
+		}
+	}
+
+	option = {
+		name = ateoe_lantern_14_a
+		trigger = {
+			any_realm_province = { has_province_modifier = ateoe_ruins_cleared NOT = { has_province_modifier = ateoe_ruins_archive } }
+		}
+		event_target:ateoe_soc_lantern_prov = {
+			remove_province_modifier = ateoe_ruins_cleared
+			add_province_modifier = { name = ateoe_ruins_archive duration = -1 }
+		}
+		prestige = 18
+		culture_techpoints = 6
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_lantern_14_b
+		random_list = {
+			70 = {
+				economy_techpoints = 12
+				culture_techpoints = 6
+				prestige = 12
+			}
+			30 = {
+				military_techpoints = 9
+				economy_techpoints = 5
+				add_character_modifier = { name = ateoe_soc_lantern_fever years = 2 }
+			}
+		}
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_lantern_14_c
+		random_list = {
+			25 = { add_artifact = ateoe_ruins_solar_lamp }
+			25 = { add_artifact = ateoe_ruins_medkit }
+			25 = { add_artifact = ateoe_ruins_compass }
+			25 = { add_artifact = ateoe_ruins_wristwatch }
+		}
+		prestige = 6
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.15
+	title = ateoe_lantern_15_title
+	desc = ateoe_lantern_15_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lantern_15_a
+		random_list = {
+			60 = {
+				culture_techpoints = 12
+				military_techpoints = 5
+				prestige = 15
+				if = {
+					limit = { NOT = { has_artifact = ateoe_art_lantern_black_seal } }
+					add_artifact = ateoe_art_lantern_black_seal
+				}
+			}
+			40 = {
+				culture_techpoints = 5
+				add_character_modifier = { name = ateoe_soc_lantern_shelf_scar years = 6 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+
+	option = {
+		name = ateoe_lantern_15_b
+		piety = 24
+		prestige = 9
+		change_society_currency = 60
+		set_character_flag = ateoe_soc_lantern_f_keeper
+		clr_character_flag = ateoe_soc_lantern_f_open
+		remove_character_modifier = ateoe_soc_lantern_open_diffusion
+		add_character_modifier = { name = ateoe_soc_lantern_keepers_vault years = 6 }
+		if = {
+			limit = {
+				society_rank >= 3
+				NOT = { has_artifact = ateoe_art_lantern_black_seal }
+			}
+			add_artifact = ateoe_art_lantern_black_seal
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_15_c
+		culture_techpoints = 18
+		economy_techpoints = 12
+		military_techpoints = 12
+		prestige = -40
+		change_society_currency = -200
+		add_character_modifier = { name = ateoe_soc_lantern_shelf_scar years = 10 }
+		add_trait = cruel
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.16
+	title = ateoe_lantern_16_title
+	desc = ateoe_lantern_16_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lantern_16_a
+		prestige = 100
+		culture_techpoints = 50
+		economy_techpoints = 50
+		add_character_modifier = { name = ateoe_soc_lantern_unsealing_open years = 10 }
+		set_character_flag = ateoe_soc_lantern_f_open
+		clr_character_flag = ateoe_soc_lantern_f_keeper
+		remove_character_modifier = ateoe_soc_lantern_keepers_vault
+		add_character_modifier = { name = ateoe_soc_lantern_open_diffusion years = 10 }
+		hidden_tooltip = {
+			capital_scope = {
+				add_province_modifier = { name = ateoe_soc_lantern_school years = 10 }
+			}
+			random_demesne_province = {
+				limit = { NOT = { has_province_modifier = ateoe_soc_lantern_school } }
+				add_province_modifier = { name = ateoe_soc_lantern_school years = 10 }
+			}
+			random_demesne_province = {
+				limit = { NOT = { has_province_modifier = ateoe_soc_lantern_school } }
+				add_province_modifier = { name = ateoe_soc_lantern_school years = 10 }
+			}
+			society = { any_society_member = { prestige = 15 } }
+		}
+		custom_tooltip = { text = ateoe_soc_lantern_unsealing_tt_open }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0.2 has_character_flag = ateoe_soc_lantern_f_keeper }
+		}
+	}
+
+	option = {
+		name = ateoe_lantern_16_b
+		prestige = 75
+		culture_techpoints = 75
+		add_character_modifier = { name = ateoe_soc_lantern_unsealing_keepers years = 10 }
+		set_character_flag = ateoe_soc_lantern_f_keeper
+		clr_character_flag = ateoe_soc_lantern_f_open
+		remove_character_modifier = ateoe_soc_lantern_open_diffusion
+		add_character_modifier = { name = ateoe_soc_lantern_keepers_vault years = 10 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_lantern_black_seal } }
+			add_artifact = ateoe_art_lantern_black_seal
+		}
+		hidden_tooltip = {
+			create_character = {
+				random_traits = yes
+				dynasty = none
+				religion = ROOT
+				culture = ROOT
+				age = 32
+				attributes = {
+					learning = 14
+				}
+				trait = mastermind_theologian
+				trait = scholar
+			}
+			society = { any_society_member = { prestige = 15 } }
+		}
+		custom_tooltip = { text = ateoe_soc_lantern_unsealing_tt_keepers }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0.2 has_character_flag = ateoe_soc_lantern_f_open }
+		}
+	}
+}
+
+# Targeted Power: Deliver the Threefold Copy (.20)
+character_event = {
+	id = ateoe_soc_lantern.20
+	title = ateoe_lantern_20_title
+	desc = ateoe_lantern_20_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		# Open Stacks delivery: share widely for tech diffusion, opinion & potential recruit
+		name = ateoe_lantern_20_a
+		set_character_flag = ateoe_soc_lantern_gave_copy
+		set_character_flag = ateoe_soc_lantern_f_open
+		clr_character_flag = ateoe_soc_lantern_f_keeper
+		remove_character_modifier = ateoe_soc_lantern_keepers_vault
+		add_character_modifier = { name = ateoe_soc_lantern_open_diffusion years = 6 }
+		culture_techpoints = 18
+		economy_techpoints = 10
+		prestige = 25
+		if = {
+			limit = { event_target:ateoe_lantern_copy_recipient = { is_alive = yes } }
+			event_target:ateoe_lantern_copy_recipient = {
+				opinion = { who = ROOT modifier = opinion_very_grateful years = 10 }
+				add_character_modifier = { name = ateoe_soc_lantern_threefold_received years = 5 }
+				culture_techpoints = 12
+				if = {
+					limit = {
+						ai = yes
+						is_in_society = no
+						can_join_society = ateoe_lantern_archive
+					}
+					random = {
+						chance = 35
+						join_society = ateoe_lantern_archive
+					}
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_lantern_threefold_folio } }
+			add_artifact = ateoe_art_lantern_threefold_folio
+		}
+		random = {
+			chance = 20
+			add_character_modifier = { name = ateoe_soc_lantern_open_leak years = 3 }
+		}
+		if = { limit = { has_quest = quest_ateoe_lantern_stranger } character_event = { id = ateoe_soc_lantern.74 days = 2 } }
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		# Keepers delivery: encrypted copy with iron-seal vows, safe vault bonus
+		name = ateoe_lantern_20_b
+		set_character_flag = ateoe_soc_lantern_gave_copy
+		set_character_flag = ateoe_soc_lantern_f_keeper
+		clr_character_flag = ateoe_soc_lantern_f_open
+		remove_character_modifier = ateoe_soc_lantern_open_diffusion
+		add_character_modifier = { name = ateoe_soc_lantern_keepers_vault years = 6 }
+		culture_techpoints = 12
+		change_society_currency = 35
+		prestige = 15
+		if = {
+			limit = { event_target:ateoe_lantern_copy_recipient = { is_alive = yes } }
+			event_target:ateoe_lantern_copy_recipient = {
+				opinion = { who = ROOT modifier = opinion_grateful years = 10 }
+				add_character_modifier = { name = ateoe_soc_lantern_threefold_received years = 4 }
+			}
+		}
+		if = {
+			limit = {
+				society_rank >= 2
+				NOT = { has_artifact = ateoe_art_lantern_threefold_folio }
+			}
+			add_artifact = ateoe_art_lantern_threefold_folio
+		}
+		if = { limit = { has_quest = quest_ateoe_lantern_stranger } character_event = { id = ateoe_soc_lantern.74 days = 2 } }
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.30
+	title = ateoe_lantern_30_title
+	desc = ateoe_lantern_30_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lantern_30_a
+		character_event = { id = ateoe_soc_lantern.31 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_30_b
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.31
+	title = ateoe_lantern_31_title
+	desc = ateoe_lantern_31_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lantern_31_a
+		character_event = { id = ateoe_soc_lantern.32 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_31_b
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.32
+	title = ateoe_lantern_32_title
+	desc = ateoe_lantern_32_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lantern_32_a
+		character_event = { id = ateoe_soc_lantern.33 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_32_b
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.33
+	title = ateoe_lantern_33_title
+	desc = ateoe_lantern_33_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lantern_33_a
+		character_event = { id = ateoe_soc_lantern.34 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_33_b
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.34
+	title = ateoe_lantern_34_title
+	desc = ateoe_lantern_34_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lantern_34_a
+		character_event = { id = ateoe_soc_lantern.35 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_34_b
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.35
+	title = ateoe_lantern_35_title
+	desc = ateoe_lantern_35_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lantern_35_a
+		character_event = { id = ateoe_soc_lantern.36 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_35_b
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.36
+	title = ateoe_lantern_36_title
+	desc = ateoe_lantern_36_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lantern_36_a
+		set_character_flag = ateoe_soc_lantern_f_open
+		clr_character_flag = ateoe_soc_lantern_f_keeper
+		remove_character_modifier = ateoe_soc_lantern_keepers_vault
+		add_character_modifier = { name = ateoe_soc_lantern_open_diffusion years = 6 }
+		change_society_currency = 15
+		culture_techpoints = 3
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_lantern_threefold_folio } }
+			add_artifact = ateoe_art_lantern_threefold_folio
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_36_b
+		set_character_flag = ateoe_soc_lantern_f_keeper
+		clr_character_flag = ateoe_soc_lantern_f_open
+		remove_character_modifier = ateoe_soc_lantern_open_diffusion
+		add_character_modifier = { name = ateoe_soc_lantern_keepers_vault years = 6 }
+		change_society_currency = 15
+		culture_techpoints = 3
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_lantern_threefold_folio } }
+			add_artifact = ateoe_art_lantern_threefold_folio
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_36_c
+		change_society_currency = 25
+		culture_techpoints = 3
+		ai_chance = { factor = 0.5 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.69
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_1 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_1
+				society_quest_event = { id = ateoe_soc_lantern.71 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_2 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_2
+				society_quest_event = { id = ateoe_soc_lantern.73 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_3 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_3
+				society_quest_event = { id = ateoe_soc_lantern.75 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_4 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_4
+				society_quest_event = { id = ateoe_soc_lantern.77 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_5 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_5
+				society_quest_event = { id = ateoe_soc_lantern.79 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_6 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_6
+				society_quest_event = { id = ateoe_soc_lantern.81 days = 5 random = 10 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.70
+	hide_window = yes
+	is_triggered_only = yes
+	ai = no
+	capable_only = yes
+
+	trigger = {
+		society_member_of = ateoe_lantern_archive
+		has_any_quest = no
+		NOT = { has_character_modifier = quest_cooldown_timer }
+		prisoner = no
+		NOT = { is_inaccessible_trigger = yes }
+	}
+
+	immediate = {
+		if = {
+			limit = { society = { any_society_member = { is_society_grandmaster = yes NOT = { character = ROOT } } } }
+			society = { random_society_member = { limit = { is_society_grandmaster = yes NOT = { character = ROOT } } save_event_target_as = ateoe_soc_sender } }
+		}
+		else_if = {
+			limit = { society = { any_society_member = { NOT = { character = ROOT } } } }
+			society = { random_society_member = { limit = { NOT = { character = ROOT } } save_event_target_as = ateoe_soc_sender } }
+		}
+		else = {
+			save_event_target_as = ateoe_soc_sender
+		}
+		random_list = {
+			20 = {
+				trigger = {
+					is_landed = yes
+					any_realm_province = { has_province_modifier = ateoe_ruins_site }
+					NOT = { any_realm_province = { OR = { has_province_modifier = ateoe_ruins_cleared has_province_modifier = ateoe_ruins_archive } } }
+				}
+				set_character_flag = ateoe_qpick_1 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_lantern.69 } }
+			}
+			20 = { set_character_flag = ateoe_qpick_2 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_lantern.69 } } }
+			15 = {
+				trigger = { NOT = { any_courtier_or_vassal = { society_member_of = ateoe_lantern_archive } } }
+				set_character_flag = ateoe_qpick_3 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_lantern.69 } }
+			}
+			20 = { set_character_flag = ateoe_qpick_4 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_lantern.69 } } }
+			15 = {
+				trigger = { NOT = { society_rank < 2 } }
+				set_character_flag = ateoe_qpick_5 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_lantern.69 } }
+			}
+			10 = {
+				trigger = { NOT = { society_rank < 3 } }
+				set_character_flag = ateoe_qpick_6 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_lantern.69 } }
+			}
+		}
+	}
+
+}
+
+society_quest_event = {
+	id = ateoe_soc_lantern.71
+	title = ateoe_lantern_71_title
+	desc = ateoe_lantern_71_desc
+	border = GFX_event_letter_frame_religion
+	is_triggered_only = yes
+	is_in_society = yes
+
+	option = {
+		name = ateoe_lantern_71_a
+		set_quest = quest_ateoe_lantern_ruin
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_71_b
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 700 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.72
+	title = ateoe_lantern_72_title
+	desc = ateoe_lantern_72_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		has_quest = quest_ateoe_lantern_ruin
+		any_realm_province = { OR = { has_province_modifier = ateoe_ruins_cleared has_province_modifier = ateoe_ruins_archive } }
+	}
+
+	option = {
+		name = ateoe_lantern_72_a
+		clr_quest = quest_ateoe_lantern_ruin
+		change_society_currency = 120
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 900 }
+		culture_techpoints = 6
+		prestige = 9
+		ai_chance = { factor = 1 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_lantern.73
+	title = ateoe_lantern_73_title
+	desc = ateoe_lantern_73_desc
+	border = GFX_event_letter_frame_religion
+	is_triggered_only = yes
+	is_in_society = yes
+
+	option = {
+		name = ateoe_lantern_73_a
+		set_quest = quest_ateoe_lantern_stranger
+		clr_character_flag = ateoe_soc_lantern_gave_copy
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_73_b
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 700 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.74
+	title = ateoe_lantern_74_title
+	desc = ateoe_lantern_74_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	has_character_flag = ateoe_soc_lantern_gave_copy
+	trigger = {
+		has_quest = quest_ateoe_lantern_stranger
+		has_character_flag = ateoe_soc_lantern_gave_copy
+	}
+
+	option = {
+		name = ateoe_lantern_74_a
+		clr_quest = quest_ateoe_lantern_stranger
+		change_society_currency = 90
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 900 }
+		clr_character_flag = ateoe_soc_lantern_gave_copy
+		ai_chance = { factor = 1 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_lantern.75
+	title = ateoe_lantern_75_title
+	desc = ateoe_lantern_75_desc
+	border = GFX_event_letter_frame_religion
+	is_triggered_only = yes
+	is_in_society = yes
+
+	option = {
+		name = ateoe_lantern_75_a
+		set_quest = quest_ateoe_lantern_recruit
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_75_b
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 700 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.76
+	title = ateoe_lantern_76_title
+	desc = ateoe_lantern_76_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		has_quest = quest_ateoe_lantern_recruit
+		any_courtier_or_vassal = { society_member_of = ateoe_lantern_archive }
+	}
+
+	option = {
+		name = ateoe_lantern_76_a
+		clr_quest = quest_ateoe_lantern_recruit
+		change_society_currency = 100
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 900 }
+		prestige = 6
+		ai_chance = { factor = 1 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_lantern.77
+	title = ateoe_lantern_77_title
+	desc = ateoe_lantern_77_desc
+	border = GFX_event_letter_frame_religion
+	is_triggered_only = yes
+	is_in_society = yes
+
+	option = {
+		name = ateoe_lantern_77_a
+		set_quest = quest_ateoe_lantern_wicks
+		character_event = { id = ateoe_soc_lantern.78 days = 200 random = 200 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_77_b
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 700 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.78
+	title = ateoe_lantern_78_title
+	desc = ateoe_lantern_78_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		has_quest = quest_ateoe_lantern_wicks
+	}
+
+	option = {
+		name = ateoe_lantern_78_a
+		clr_quest = quest_ateoe_lantern_wicks
+		change_society_currency = 110
+		prestige = 9
+		piety = 9
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 900 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_78_b
+		clr_quest = { id = quest_ateoe_lantern_wicks failure = yes }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 500 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_lantern.79
+	title = ateoe_lantern_79_title
+	desc = ateoe_lantern_79_desc
+	border = GFX_event_letter_frame_religion
+	is_triggered_only = yes
+	is_in_society = yes
+
+	option = {
+		name = ateoe_lantern_79_a
+		set_quest = quest_ateoe_lantern_auction
+		character_event = { id = ateoe_soc_lantern.80 days = 250 random = 150 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_79_b
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 700 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.80
+	title = ateoe_lantern_80_title
+	desc = ateoe_lantern_80_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		has_quest = quest_ateoe_lantern_auction
+	}
+
+	option = {
+		name = ateoe_lantern_80_a
+		trigger = {
+			scaled_wealth = { value = 0.3 min = 25 max = 180 }
+		}
+		scaled_wealth = { value = -0.3 min = -25 max = -180 }
+		clr_quest = quest_ateoe_lantern_auction
+		change_society_currency = 140
+		prestige = 6
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 900 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_80_b
+		random_list = {
+			50 = {
+				clr_quest = quest_ateoe_lantern_auction
+				change_society_currency = 140
+				prestige = 15
+				add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 900 }
+			}
+			50 = {
+				clr_quest = { id = quest_ateoe_lantern_auction failure = yes }
+				prestige = -15
+				add_character_modifier = { name = ateoe_soc_lantern_marked years = 4 }
+				add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 900 }
+			}
+		}
+		ai_chance = { factor = 0.6 }
+	}
+
+	option = {
+		name = ateoe_lantern_80_c
+		clr_quest = { id = quest_ateoe_lantern_auction failure = yes }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 500 }
+		ai_chance = { factor = 0.1 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_lantern.81
+	title = ateoe_lantern_81_title
+	desc = ateoe_lantern_81_desc
+	border = GFX_event_letter_frame_religion
+	is_triggered_only = yes
+	is_in_society = yes
+
+	option = {
+		name = ateoe_lantern_81_a
+		set_quest = quest_ateoe_lantern_shelf
+		character_event = { id = ateoe_soc_lantern.82 days = 180 random = 120 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_81_b
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 700 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.82
+	title = ateoe_lantern_82_title
+	desc = ateoe_lantern_82_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		has_quest = quest_ateoe_lantern_shelf
+	}
+
+	option = {
+		name = ateoe_lantern_82_a
+		clr_quest = quest_ateoe_lantern_shelf
+		change_society_currency = 180
+		piety = 15
+		prestige = 15
+		set_character_flag = ateoe_soc_lantern_f_keeper
+		clr_character_flag = ateoe_soc_lantern_f_open
+		remove_character_modifier = ateoe_soc_lantern_open_diffusion
+		add_character_modifier = { name = ateoe_soc_lantern_keepers_vault years = 6 }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 1000 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_82_b
+		clr_quest = { id = quest_ateoe_lantern_shelf failure = yes }
+		add_character_modifier = { name = ateoe_soc_lantern_shelf_scar years = 5 }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 700 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.40
+	title = ateoe_lantern_40_title
+	desc = ateoe_lantern_40_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		society_member_of = ateoe_lantern_archive
+		NOT = { has_character_modifier = ateoe_soc_lantern_event_cd }
+		prisoner = no
+		NOT = { is_inaccessible_trigger = yes }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_lantern_event_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_lantern_40_a
+		prestige = 6
+		change_society_currency = 25
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_40_b
+		culture_techpoints = 2
+		change_society_currency = 10
+		add_character_modifier = { name = ateoe_soc_lantern_lecture years = 3 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_40_c
+		change_society_currency = -10
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.41
+	title = ateoe_lantern_41_title
+	desc = ateoe_lantern_41_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		society_member_of = ateoe_lantern_archive
+		NOT = { has_character_modifier = ateoe_soc_lantern_event_cd }
+		prisoner = no
+		NOT = { is_inaccessible_trigger = yes }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_lantern_event_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_lantern_41_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		culture_techpoints = 3
+		prestige = 3
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_41_b
+		random_list = {
+			60 = { prestige = 9 culture_techpoints = 5 }
+			40 = { add_trait = wounded prestige = 5 }
+		}
+		ai_chance = { factor = 0.7 }
+	}
+
+	option = {
+		name = ateoe_lantern_41_c
+		prestige = -10
+		change_society_currency = -20
+		ai_chance = { factor = 0.1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.42
+	title = ateoe_lantern_42_title
+	desc = ateoe_lantern_42_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		society_member_of = ateoe_lantern_archive
+		NOT = { has_character_modifier = ateoe_soc_lantern_event_cd }
+		prisoner = no
+		NOT = { is_inaccessible_trigger = yes }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_lantern_event_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_lantern_42_a
+		piety = 9
+		change_society_currency = 30
+		prestige = 3
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_42_b
+		culture_techpoints = 2
+		prestige = 6
+		ai_chance = { factor = 0.8 }
+	}
+
+	option = {
+		name = ateoe_lantern_42_c
+		change_society_currency = -20
+		prestige = -10
+		ai_chance = { factor = 0.1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.43
+	title = ateoe_lantern_43_title
+	desc = ateoe_lantern_43_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		society_member_of = ateoe_lantern_archive
+		NOT = { has_character_modifier = ateoe_soc_lantern_event_cd }
+		prisoner = no
+		NOT = { is_inaccessible_trigger = yes }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_lantern_event_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_lantern_43_a
+		prestige = 3
+		change_society_currency = 15
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_43_b
+		piety = 6
+		culture_techpoints = 1
+		ai_chance = { factor = 0.7 }
+	}
+
+	option = {
+		name = ateoe_lantern_43_c
+		change_society_currency = 10
+		add_character_modifier = { name = ateoe_soc_lantern_lecture years = 3 }
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.44
+	title = ateoe_lantern_44_title
+	desc = ateoe_lantern_44_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		society_member_of = ateoe_lantern_archive
+		NOT = { has_character_modifier = ateoe_soc_lantern_event_cd }
+		prisoner = no
+		NOT = { is_inaccessible_trigger = yes }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_lantern_event_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_lantern_44_a
+		set_character_flag = ateoe_soc_lantern_f_open
+		clr_character_flag = ateoe_soc_lantern_f_keeper
+		remove_character_modifier = ateoe_soc_lantern_keepers_vault
+		add_character_modifier = { name = ateoe_soc_lantern_open_diffusion years = 6 }
+		prestige = 6
+		change_society_currency = 20
+		culture_techpoints = 2
+		random = { chance = 15 add_character_modifier = { name = ateoe_soc_lantern_open_leak years = 2 } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_44_b
+		set_character_flag = ateoe_soc_lantern_f_keeper
+		clr_character_flag = ateoe_soc_lantern_f_open
+		remove_character_modifier = ateoe_soc_lantern_open_diffusion
+		add_character_modifier = { name = ateoe_soc_lantern_keepers_vault years = 6 }
+		piety = 9
+		change_society_currency = 20
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_44_c
+		prestige = 2
+		ai_chance = { factor = 0.4 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.45
+	title = ateoe_lantern_45_title
+	desc = ateoe_lantern_45_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		society_member_of = ateoe_lantern_archive
+		NOT = { has_character_modifier = ateoe_soc_lantern_event_cd }
+		prisoner = no
+		NOT = { is_inaccessible_trigger = yes }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_lantern_event_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_lantern_45_a
+		set_character_flag = ateoe_soc_lantern_f_keeper
+		clr_character_flag = ateoe_soc_lantern_f_open
+		remove_character_modifier = ateoe_soc_lantern_open_diffusion
+		add_character_modifier = { name = ateoe_soc_lantern_keepers_vault years = 6 }
+		piety = 6
+		prestige = 3
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_45_b
+		set_character_flag = ateoe_soc_lantern_f_open
+		clr_character_flag = ateoe_soc_lantern_f_keeper
+		remove_character_modifier = ateoe_soc_lantern_keepers_vault
+		add_character_modifier = { name = ateoe_soc_lantern_open_diffusion years = 6 }
+		culture_techpoints = 2
+		change_society_currency = 15
+		random = { chance = 15 add_character_modifier = { name = ateoe_soc_lantern_open_leak years = 2 } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_45_c
+		prestige = 5
+		ai_chance = { factor = 0.4 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.46
+	title = ateoe_lantern_46_title
+	desc = ateoe_lantern_46_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		society_member_of = ateoe_lantern_archive
+		NOT = { has_character_modifier = ateoe_soc_lantern_event_cd }
+		prisoner = no
+		NOT = { is_inaccessible_trigger = yes }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_lantern_event_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_lantern_46_a
+		change_society_currency = 20
+		prestige = 6
+		add_character_modifier = { name = ateoe_soc_lantern_thread_gift years = 5 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_46_b
+		culture_techpoints = 4
+		change_society_currency = 15
+		ai_chance = { factor = 0.8 }
+	}
+
+	option = {
+		name = ateoe_lantern_46_c
+		prestige = -5
+		ai_chance = { factor = 0.1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.47
+	title = ateoe_lantern_47_title
+	desc = ateoe_lantern_47_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		society_member_of = ateoe_lantern_archive
+		NOT = { has_character_modifier = ateoe_soc_lantern_event_cd }
+		prisoner = no
+		NOT = { is_inaccessible_trigger = yes }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_lantern_event_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_lantern_47_a
+		trigger = {
+			scaled_wealth = { value = 0.08 min = 6 max = 50 }
+		}
+		scaled_wealth = { value = -0.08 min = -6 max = -50 }
+		culture_techpoints = 2
+		change_society_currency = 10
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_47_b
+		prestige = 6
+		change_society_currency = -10
+		ai_chance = { factor = 0.7 }
+	}
+
+	option = {
+		name = ateoe_lantern_47_c
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 120 }
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -120 }
+		random = { chance = 60 add_artifact = ateoe_ruins_compass }
+		ai_chance = { factor = 0.4 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.48
+	title = ateoe_lantern_48_title
+	desc = ateoe_lantern_48_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		society_member_of = ateoe_lantern_archive
+		NOT = { has_character_modifier = ateoe_soc_lantern_event_cd }
+		prisoner = no
+		NOT = { is_inaccessible_trigger = yes }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_lantern_event_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_lantern_48_a
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 12 max = 90 }
+		}
+		scaled_wealth = { value = -0.15 min = -12 max = -90 }
+		random = { chance = 60 add_artifact = ateoe_ruins_data_slate }
+		change_society_currency = 20
+		ai_chance = { factor = 0.6 }
+	}
+
+	option = {
+		name = ateoe_lantern_48_b
+		prestige = 6
+		add_character_modifier = { name = ateoe_soc_lantern_marked years = 3 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_48_c
+		prestige = 3
+		random = { chance = 50 change_society_currency = 30 }
+		ai_chance = { factor = 0.5 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.49
+	title = ateoe_lantern_49_title
+	desc = ateoe_lantern_49_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		society_member_of = ateoe_lantern_archive
+		NOT = { has_character_modifier = ateoe_soc_lantern_event_cd }
+		prisoner = no
+		NOT = { is_inaccessible_trigger = yes }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_lantern_event_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_lantern_49_a
+		trigger = {
+			scaled_wealth = { value = 0.06 min = 5 max = 40 }
+		}
+		scaled_wealth = { value = -0.06 min = -5 max = -40 }
+		piety = 12
+		prestige = 9
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_49_b
+		change_society_currency = -25
+		prestige = 6
+		culture_techpoints = 2
+		ai_chance = { factor = 0.8 }
+	}
+
+	option = {
+		name = ateoe_lantern_49_c
+		prestige = -15
+		add_character_modifier = { name = ateoe_soc_lantern_hoarder years = 3 }
+		ai_chance = { factor = 0.1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_lantern.50
+	title = ateoe_lantern_50_title
+	desc = ateoe_lantern_50_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		society_member_of = ateoe_lantern_archive
+		NOT = { has_character_modifier = ateoe_soc_lantern_event_cd }
+		prisoner = no
+		NOT = { is_inaccessible_trigger = yes }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_lantern_event_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_lantern_50_a
+		prestige = 6
+		change_society_currency = 20
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_lantern_50_b
+		scaled_wealth = { value = 0.12 min = 9 max = 72 }
+		change_society_currency = -25
+		ai_chance = { factor = 0.5 }
+	}
+
+	option = {
+		name = ateoe_lantern_50_c
+		culture_techpoints = 2
+		prestige = 3
+		change_society_currency = 10
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+# Leave-society cleanup (.901)
+character_event = {
+	id = ateoe_soc_lantern.901
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		FROM = { is_society = ateoe_lantern_archive }
+	}
+	immediate = {
+		clr_character_flag = ateoe_soc_lantern_gave_copy
+		clr_character_flag = ateoe_soc_lantern_f_open
+		clr_character_flag = ateoe_soc_lantern_f_keeper
+		clr_character_flag = ateoe_qpick_1
+		clr_character_flag = ateoe_qpick_2
+		clr_character_flag = ateoe_qpick_3
+		clr_character_flag = ateoe_qpick_4
+		clr_character_flag = ateoe_qpick_5
+		clr_character_flag = ateoe_qpick_6
+		remove_character_modifier = ateoe_soc_lantern_open_diffusion
+		remove_character_modifier = ateoe_soc_lantern_keepers_vault
+	}
+}

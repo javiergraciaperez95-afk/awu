@@ -1,0 +1,1837 @@
+# ============================================================================
+# A World Unmade- Succession v2 Event Engine (Plan 01)
+# Namespace: ateoe_succ (IDs 101-1302, organized by Law #1 through Law #13)
+# Strict guarantees: 0 global char scans, 100% medieval melee/cavalry, R1-R8 safe.
+# ============================================================================
+
+namespace = ateoe_succ
+
+# ============================================================================
+# LAW 1: GOSANKE ADOPTIVE - MUKOYOSHI & INSEI / THAI THUONG HOANG (100s)
+# ============================================================================
+
+# ateoe_succ.101: Mukoyoshi Adoption Ceremony Confirmation
+character_event = {
+	id = ateoe_succ.101
+	desc = EVTDESC_ateoe_succ_101
+	picture = GFX_evt_ateoe_gov_edo_castle
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Welcome the adopted heir into the ancestral house
+		name = EVTOPTA_ateoe_succ_101
+		ai_chance = { factor = 100 }
+		prestige = 50
+	}
+}
+
+# ateoe_succ.102: Cloistered Sovereign Investiture (5 days after ateoe_retire_insei)
+character_event = {
+	id = ateoe_succ.102
+	desc = EVTDESC_ateoe_succ_102
+	picture = GFX_evt_ateoe_gov_daimyo_parade
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Honor the retired sovereign as Cloistered Emeritus
+		name = EVTOPTA_ateoe_succ_102
+		ai_chance = { factor = 100 }
+		prestige = 100
+		add_character_modifier = { name = ateoe_insei_tutelage_mod duration = 3650 }
+		if = {
+			limit = {
+				event_target:ateoe_insei_elder = {
+					is_alive = yes
+					trait = ateoe_insei_retired
+				}
+			}
+			event_target:ateoe_insei_elder = {
+				give_minor_title = title_ateoe_insei_emeritus
+			}
+		}
+	}
+}
+
+# ateoe_succ.105: Bi-yearly pulse - Cloistered Sovereign Court Meddling
+character_event = {
+	id = ateoe_succ.105
+	only_playable = yes
+	desc = EVTDESC_ateoe_succ_105
+	picture = GFX_evt_ateoe_gov_edo_castle
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	min_age = 16
+	prisoner = no
+	war = no
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		war = no
+		prisoner = no
+		any_courtier_or_vassal = {
+			is_alive = yes
+			has_minor_title = title_ateoe_insei_emeritus
+			trait = ateoe_insei_retired
+		}
+	}
+
+	immediate = {
+		random_courtier_or_vassal = {
+			limit = {
+				is_alive = yes
+				has_minor_title = title_ateoe_insei_emeritus
+				trait = ateoe_insei_retired
+			}
+			save_event_target_as = ateoe_meddling_insei
+		}
+	}
+
+	option = { # Defer with filial piety to the Cloistered Elder's counsel
+		name = EVTOPTA_ateoe_succ_105
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 2.0 trait = humble }
+			modifier = { factor = 2.0 trait = content }
+		}
+		piety = 75
+		prestige = -40
+		add_character_modifier = { name = ateoe_insei_tutelage_mod duration = 1825 }
+		event_target:ateoe_meddling_insei = {
+			opinion = { modifier = opinion_ateoe_mukoyoshi_grateful who = ROOT }
+		}
+	}
+	option = { # Assert that only one brush signs decrees in this palace
+		name = EVTOPTB_ateoe_succ_105
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2.5 trait = ambitious }
+			modifier = { factor = 2.0 trait = proud }
+		}
+		prestige = 120
+		remove_character_modifier = ateoe_insei_tutelage_mod
+		event_target:ateoe_meddling_insei = {
+			opinion = { modifier = opinion_ateoe_displaced_by_mukoyoshi who = ROOT }
+		}
+	}
+}
+
+# ============================================================================
+# LAW 2: SECRET BOX EDICT (MIMI LICHU) & YANGJA ADOPTION (200s)
+# ============================================================================
+
+# ateoe_succ.200: Secret Box Sealed behind the Hall Plaque
+character_event = {
+	id = ateoe_succ.200
+	desc = EVTDESC_ateoe_succ_200
+	picture = GFX_evt_ateoe_gov_supreme_harmony
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = { # Let the princes serve in dutiful uncertainty
+		name = EVTOPTA_ateoe_succ_200
+		ai_chance = { factor = 100 }
+		piety = 25
+	}
+}
+
+# ateoe_succ.201: Opening the Secret Box (on_new_holder_inheritance)
+character_event = {
+	id = ateoe_succ.201
+	desc = EVTDESC_ateoe_succ_201
+	picture = GFX_evt_ateoe_gov_tongzhi_edict
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	only_playable = yes
+	trigger = {
+		higher_tier_than = BARON
+		FROM = {
+			is_primary_holder_title = yes
+			has_law = succ_secret_box
+		}
+		NOT = { has_character_flag = ateoe_box_opened_check }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_box_opened_check
+		clr_character_flag = ateoe_sealed_edict_pick
+		any_dynasty_member = {
+			limit = { has_character_flag = ateoe_sealed_edict_pick }
+			clr_character_flag = ateoe_sealed_edict_pick
+		}
+		# Check for hostile high-intrigue Spymaster or Yushitai Censor tampering
+		if = {
+			limit = {
+				any_courtier_or_vassal = {
+					is_alive = yes
+					is_adult = yes
+					OR = {
+						has_job_title = job_spymaster
+						has_minor_title = title_ateoe_yushitai_censor
+					}
+					intrigue = 14
+					NOT = { opinion = { who = ROOT value = -15 } }
+				}
+			}
+			random_courtier_or_vassal = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					OR = {
+						has_job_title = job_spymaster
+						has_minor_title = title_ateoe_yushitai_censor
+					}
+					intrigue = 14
+					NOT = { opinion = { who = ROOT value = -15 } }
+				}
+				save_event_target_as = ateoe_box_tamperer
+			}
+			set_character_flag = ateoe_box_tamper_risk
+		}
+	}
+
+	option = { # Proclaim the authentic vermilion edict before the Court!
+		name = EVTOPTA_ateoe_succ_201
+		trigger = { NOT = { has_character_flag = ateoe_box_tamper_risk } }
+		ai_chance = { factor = 100 }
+		prestige = 150
+		piety = 75
+	}
+	option = { # Wait-why is the vermilion seal smudged?!
+		name = EVTOPTB_ateoe_succ_201
+		trigger = { has_character_flag = ateoe_box_tamper_risk }
+		ai_chance = { factor = 100 }
+		clr_character_flag = ateoe_box_tamper_risk
+		character_event = { id = ateoe_succ.202 days = 3 }
+	}
+}
+
+# ateoe_succ.202: Scandal of the Tampered Red-Ink Secret Box
+character_event = {
+	id = ateoe_succ.202
+	desc = EVTDESC_ateoe_succ_202
+	picture = GFX_evt_ateoe_gov_tongzhi_edict
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = { # Commission an imperial calligraphic audit to certify the seal
+		name = EVTOPTA_ateoe_succ_202
+		trigger = {
+			wealth = 120
+			piety = 75
+		}
+		ai_chance = { factor = 60 }
+		wealth = -120
+		piety = -75
+		prestige = 100
+		if = {
+			limit = { event_target:ateoe_box_tamperer = { is_alive = yes } }
+			event_target:ateoe_box_tamperer = {
+				opinion = { modifier = opinion_ateoe_box_tampered who = ROOT }
+			}
+		}
+	}
+	option = { # Arrest the schemer immediately for forging the Heavenly Edict!
+		name = EVTOPTB_ateoe_succ_202
+		trigger = {
+			event_target:ateoe_box_tamperer = {
+				is_alive = yes
+				same_realm = ROOT
+			}
+		}
+		ai_chance = { factor = 30 }
+		prestige = -50
+		event_target:ateoe_box_tamperer = {
+			imprison = ROOT
+			opinion = { modifier = opinion_ateoe_box_tampered who = ROOT }
+		}
+	}
+	option = { # Bury the whispers and endure the shadow of doubt
+		name = EVTOPTC_ateoe_succ_202
+		ai_chance = { factor = 10 }
+		add_character_modifier = { name = ateoe_tainted_edict duration = 1825 }
+		if = {
+			limit = {
+				any_sibling = {
+					is_alive = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+				}
+			}
+			random_sibling = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					NOT = { character = ROOT }
+				}
+				ROOT = { primary_title = { add_claim = PREVPREV } }
+			}
+		}
+	}
+}
+
+# ateoe_succ.205: Bi-yearly pulse - Ambitious Prince Bribes Scribe to Spy on the Secret Box
+character_event = {
+	id = ateoe_succ.205
+	only_playable = yes
+	desc = EVTDESC_ateoe_succ_205
+	picture = GFX_evt_ateoe_gov_supreme_harmony
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	min_age = 16
+	prisoner = no
+	war = no
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		war = no
+		prisoner = no
+		has_character_modifier = ateoe_secret_box_sealed
+		primary_title = { has_law = succ_secret_box }
+		any_child = {
+			is_alive = yes
+			is_adult = yes
+			same_realm = ROOT
+			OR = { intrigue = 11 trait = ambitious trait = deceitful }
+		}
+	}
+
+	immediate = {
+		random_child = {
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				same_realm = ROOT
+				OR = { intrigue = 11 trait = ambitious trait = deceitful }
+			}
+			save_event_target_as = ateoe_spying_prince
+		}
+	}
+
+	option = { # Execute the bribed scribe and publicly rebuke the prince
+		name = EVTOPTA_ateoe_succ_205
+		ai_chance = { factor = 55 }
+		prestige = 75
+		event_target:ateoe_spying_prince = {
+			clr_character_flag = ateoe_sealed_edict_pick
+			opinion = { modifier = opinion_ateoe_box_tampered who = ROOT }
+		}
+	}
+	option = { # Quietly switch the scroll inside and leave him guessing
+		name = EVTOPTB_ateoe_succ_205
+		ai_chance = { factor = 45 }
+		wealth = -40
+		add_character_modifier = { name = ateoe_secret_box_sealed duration = 3650 }
+	}
+}
+
+# ateoe_succ.210: Yangja Agnatic Collateral Adoption Confirmation
+character_event = {
+	id = ateoe_succ.210
+	desc = EVTDESC_ateoe_succ_210
+	picture = GFX_evt_ateoe_gov_hwaseong
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # The ancestral jesa rites of our clan shall never cease
+		name = EVTOPTA_ateoe_succ_210
+		ai_chance = { factor = 100 }
+		piety = 50
+	}
+}
+
+# ============================================================================
+# LAW 3: FRONT PALACE (WANG NA / UPARAJA) (300s)
+# ============================================================================
+
+# ateoe_succ.301: Front Palace Inheritance Check (on_new_holder_inheritance)
+character_event = {
+	id = ateoe_succ.301
+	desc = EVTDESC_ateoe_succ_301
+	picture = GFX_evt_ateoe_gov_angkor_mandala
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		higher_tier_than = BARON
+		FROM = {
+			is_primary_holder_title = yes
+			has_law = succ_uparaja_front_palace
+		}
+		NOT = { has_character_flag = ateoe_uparaja_succ_checked }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_uparaja_succ_checked
+		if = {
+			limit = { has_character_flag = ateoe_was_uparaja }
+			character_event = { id = ateoe_succ.302 days = 10 }
+		}
+	}
+
+	option = { # The Front Palace enters the Grand Palace without bloodshed!
+		name = EVTOPTA_ateoe_succ_301
+		trigger = { has_character_flag = ateoe_was_uparaja }
+		ai_chance = { factor = 100 }
+		prestige = 150
+		piety = 50
+	}
+	option = { # No Uparaja was named-pacify the Hluttaw and Sangha with silver
+		name = EVTOPTB_ateoe_succ_301
+		trigger = {
+			NOT = { has_character_flag = ateoe_was_uparaja }
+			wealth = 100
+		}
+		ai_chance = { factor = 65 }
+		wealth = -100
+		prestige = 50
+	}
+	option = { # Endure the shadow of an unguided Mandala interregnum
+		name = EVTOPTC_ateoe_succ_301
+		trigger = { NOT = { has_character_flag = ateoe_was_uparaja } }
+		ai_chance = { factor = 35 }
+		add_character_modifier = { name = ateoe_mandala_eclipse duration = 1460 }
+	}
+}
+
+# ateoe_succ.302: Hidden cleanup of ateoe_was_uparaja flag after 10 days
+character_event = {
+	id = ateoe_succ.302
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = ateoe_was_uparaja
+	}
+}
+
+# ateoe_succ.305: Bi-yearly pulse - Rivalry of the Two Palaces
+character_event = {
+	id = ateoe_succ.305
+	only_playable = yes
+	desc = EVTDESC_ateoe_succ_305
+	picture = GFX_evt_ateoe_gov_angkor_mandala
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	min_age = 16
+	prisoner = no
+	war = no
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		war = no
+		prisoner = no
+		primary_title = { has_law = succ_uparaja_front_palace }
+		any_courtier_or_vassal = {
+			is_alive = yes
+			has_minor_title = title_ateoe_uparaja
+			OR = {
+				trait = ambitious
+				NOT = { opinion = { who = ROOT value = 0 } }
+			}
+		}
+	}
+
+	immediate = {
+		random_courtier_or_vassal = {
+			limit = {
+				is_alive = yes
+				has_minor_title = title_ateoe_uparaja
+			}
+			save_event_target_as = ateoe_rival_uparaja
+		}
+	}
+
+	option = { # Placate the Front Palace with royal elephants and silver
+		name = EVTOPTA_ateoe_succ_305
+		trigger = { wealth = 80 }
+		ai_chance = { factor = 50 }
+		wealth = -80
+		event_target:ateoe_rival_uparaja = {
+			wealth = 80
+			opinion = { modifier = opinion_ateoe_takht_submitted who = ROOT }
+		}
+	}
+	option = { # Strip the insolent prince of the Front Palace title!
+		name = EVTOPTB_ateoe_succ_305
+		ai_chance = { factor = 30 }
+		prestige = 75
+		event_target:ateoe_rival_uparaja = {
+			remove_title = title_ateoe_uparaja
+			clr_character_flag = ateoe_was_uparaja
+			add_rival = ROOT
+			opinion = { modifier = opinion_ateoe_roll_purged who = ROOT }
+		}
+	}
+	option = { # Summon the Sangha abbots to arbitrate peace between both palaces
+		name = EVTOPTC_ateoe_succ_305
+		trigger = { piety = 75 }
+		ai_chance = { factor = 20 }
+		piety = -75
+		prestige = 50
+		event_target:ateoe_rival_uparaja = {
+			opinion = { modifier = opinion_ateoe_moka_gifted who = ROOT }
+		}
+	}
+}
+
+# ============================================================================
+# LAW 4: MATRILINEAL AVUNCULAR (PUSAKO / MARUMAKKATHAYAM) (400s)
+# ============================================================================
+
+# ateoe_succ.401 & 402: Hidden AI Matrilineal Marriage Continuity Helper
+character_event = {
+	id = ateoe_succ.401
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+	ai = yes
+
+	trigger = {
+		FROM = {
+			is_primary_holder_title = yes
+			has_law = succ_pusako_avuncular
+		}
+	}
+
+	immediate = {
+		character_event = { id = ateoe_succ.402 days = 15 }
+	}
+}
+
+character_event = {
+	id = ateoe_succ.402
+	only_playable = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	ai = yes
+	prisoner = no
+	min_age = 16
+	trigger = {
+		ai = yes
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		primary_title = { has_law = succ_pusako_avuncular }
+		any_sibling = {
+			is_alive = yes
+			is_female = yes
+			is_adult = yes
+			NOT = { age = 40 }
+			is_married = no
+			is_betrothed = no
+			dynasty = ROOT
+			same_realm = ROOT
+			NOR = { trait = incapable trait = nun trait = celibate }
+		}
+	}
+
+	immediate = {
+		random_sibling = {
+			limit = {
+				is_alive = yes
+				is_female = yes
+				is_adult = yes
+				NOT = { age = 40 }
+				is_married = no
+				is_betrothed = no
+				dynasty = ROOT
+				same_realm = ROOT
+				NOR = { trait = incapable trait = nun trait = celibate }
+			}
+			save_event_target_as = ateoe_pusako_sister
+			create_character = {
+				random_traits = yes
+				dynasty = random
+				female = no
+				age = 22
+				religion = ROOT
+				culture = ROOT
+			}
+			new_character = {
+				add_spouse_matrilineal = event_target:ateoe_pusako_sister
+			}
+		}
+	}
+}
+
+# ============================================================================
+# LAW 5: KA KHADDUH HEARTH - MATRILINEAL ULTIMOGENITURE (500s)
+# ============================================================================
+
+# ateoe_succ.501: The Fire of the Iing (on_new_holder_inheritance)
+character_event = {
+	id = ateoe_succ.501
+	desc = EVTDESC_ateoe_succ_501
+	picture = GFX_evt_ateoe_gov_kraton_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		higher_tier_than = BARON
+		FROM = {
+			is_primary_holder_title = yes
+			has_law = succ_ka_khadduh
+		}
+		NOT = { has_character_flag = ateoe_khadduh_checked }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_khadduh_checked
+		add_character_modifier = { name = ateoe_khadduh_custodian duration = -1 }
+		# Find living maternal uncle (Kni) if any in realm
+		if = {
+			limit = {
+				mother_even_if_dead = {
+					any_sibling = {
+						is_alive = yes
+						is_female = no
+						is_adult = yes
+						same_realm = ROOT
+						NOT = { trait = incapable }
+					}
+				}
+			}
+			mother_even_if_dead = {
+				random_sibling = {
+					limit = {
+						is_alive = yes
+						is_female = no
+						is_adult = yes
+						same_realm = ROOT
+						NOT = { trait = incapable }
+					}
+					save_event_target_as = ateoe_khadduh_kni
+				}
+			}
+			set_character_flag = ateoe_has_kni_uncle
+		}
+	}
+
+	option = { # Endow elder sisters generously and honor the ancestral Iing!
+		name = EVTOPTA_ateoe_succ_501
+		trigger = { wealth = 80 }
+		ai_chance = { factor = 60 }
+		wealth = -80
+		piety = 150
+		any_sibling = {
+			limit = {
+				is_alive = yes
+				is_female = yes
+				NOT = { character = ROOT }
+			}
+			wealth = 30
+			opinion = { modifier = opinion_ateoe_khadduh_generous who = ROOT }
+		}
+		clr_character_flag = ateoe_has_kni_uncle
+	}
+	option = { # Appoint our maternal uncle (Kni) to counsel the household
+		name = EVTOPTB_ateoe_succ_501
+		trigger = { has_character_flag = ateoe_has_kni_uncle }
+		ai_chance = { factor = 55 }
+		piety = 75
+		add_character_modifier = { name = ateoe_khadduh_kni_counsel duration = 3650 }
+		event_target:ateoe_khadduh_kni = {
+			opinion = { modifier = opinion_ateoe_khadduh_generous who = ROOT }
+		}
+		clr_character_flag = ateoe_has_kni_uncle
+	}
+	option = { # Retain every coin of the Iing strictly for the Hearth
+		name = EVTOPTC_ateoe_succ_501
+		ai_chance = { factor = 15 }
+		if = {
+			limit = { trait = just }
+			remove_trait = just
+		}
+		any_sibling = {
+			limit = {
+				is_alive = yes
+				NOT = { character = ROOT }
+			}
+			opinion = { modifier = opinion_ateoe_khadduh_stingy who = ROOT }
+		}
+		clr_character_flag = ateoe_has_kni_uncle
+	}
+}
+
+# ============================================================================
+# LAW 6: GILIRAN ROTATIONAL - MAJLIS RAJA-RAJA (600s)
+# ============================================================================
+
+# ateoe_succ.601: Stamp Rotational Turn Memory & Schedule 10-Year Term (on_new_holder_inheritance)
+character_event = {
+	id = ateoe_succ.601
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+	trigger = {
+		higher_tier_than = COUNT
+		FROM = {
+			is_primary_holder_title = yes
+			has_law = succ_giliran_rotational
+		}
+	}
+
+	immediate = {
+		# Mark outgoing sovereign's house as having served its rotational turn (25 years)
+		if = {
+			limit = {
+				FROMFROM = {
+					NOT = { dynasty = ROOT }
+				}
+			}
+			FROMFROM = {
+				if = {
+					limit = { is_alive = yes }
+					add_character_modifier = { name = ateoe_giliran_turn_served years = 25 }
+				}
+				any_dynasty_member = {
+					limit = {
+						is_alive = yes
+						same_realm = ROOT
+					}
+					add_character_modifier = { name = ateoe_giliran_turn_served years = 25 }
+				}
+			}
+		}
+		# Schedule 10-year Majlis Raja-Raja term completion check
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_giliran_term_scheduled } }
+			set_character_flag = ateoe_giliran_term_scheduled
+			character_event = { id = ateoe_succ.610 days = 3650 }
+		}
+	}
+}
+
+# ateoe_succ.610: Ten-Year Rotational Mandate Completed (Majlis Raja-Raja)
+character_event = {
+	id = ateoe_succ.610
+	desc = EVTDESC_ateoe_succ_610
+	picture = GFX_evt_ateoe_gov_kraton_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		higher_tier_than = COUNT
+		primary_title = { has_law = succ_giliran_rotational }
+	}
+
+	immediate = {
+		clr_character_flag = ateoe_giliran_term_scheduled
+		# Identify next rotational sovereign (prefer Raja Muda, else current_heir)
+		if = {
+			limit = {
+				any_vassal = {
+					is_alive = yes
+					has_minor_title = title_ateoe_raja_muda
+					NOT = { dynasty = ROOT }
+				}
+			}
+			random_vassal = {
+				limit = {
+					is_alive = yes
+					has_minor_title = title_ateoe_raja_muda
+					NOT = { dynasty = ROOT }
+				}
+				save_event_target_as = ateoe_next_agong
+			}
+		}
+		else_if = {
+			limit = {
+				current_heir = {
+					is_alive = yes
+					NOT = { character = ROOT }
+				}
+			}
+			current_heir = {
+				save_event_target_as = ateoe_next_agong
+			}
+		}
+	}
+
+	option = { # Yield the Confederation Crown with Honor (R1-safe: keeps patrimonial lands!)
+		name = EVTOPTA_ateoe_succ_610
+		trigger = {
+			event_target:ateoe_next_agong = { is_alive = yes }
+			# Risk R1 safeguard: only transfer primary rotational title when player keeps a landed title
+			any_demesne_title = {
+				lower_tier_than = ROOT
+				is_landless_type_title = no
+				OR = { tier = COUNT tier = DUKE tier = KING }
+			}
+		}
+		ai_chance = {
+			factor = 75
+			modifier = { factor = 2.0 trait = just }
+			modifier = { factor = 2.0 trait = content }
+			modifier = { factor = 0.25 trait = ambitious }
+		}
+		prestige = 400
+		piety = 250
+		change_variable = { which = ateoe_ck3_renown value = 25 }
+		add_trait = ateoe_former_agong
+		add_character_modifier = { name = ateoe_giliran_turn_served years = 25 }
+		any_dynasty_member = {
+			limit = {
+				is_alive = yes
+				same_realm = ROOT
+			}
+			add_character_modifier = { name = ateoe_giliran_turn_served years = 25 }
+		}
+		primary_title = {
+			gain_title = { target = event_target:ateoe_next_agong type = faction_demand }
+		}
+	}
+	option = { # Usurp a Second Term - risk Derhaka shame and elector claims!
+		name = EVTOPTB_ateoe_succ_610
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 3.0 trait = ambitious }
+			modifier = { factor = 2.0 trait = greedy }
+		}
+		add_character_modifier = { name = ateoe_derhaka_shame duration = 3650 }
+		primary_title = { save_event_target_as = ateoe_giliran_title }
+		any_vassal = {
+			limit = {
+				is_alive = yes
+				higher_real_tier_than = COUNT
+				NOT = { dynasty = ROOT }
+			}
+			add_weak_claim = event_target:ateoe_giliran_title
+		}
+		set_character_flag = ateoe_giliran_term_scheduled
+		character_event = { id = ateoe_succ.610 days = 3650 }
+	}
+}
+
+# ============================================================================
+# LAW 7: HADAT CONTRACTUAL - SIRI' CORONATION OATH & DEPOSITION (700s)
+# ============================================================================
+
+# ateoe_succ.701: Coronation Siri' Oath (on_new_holder_inheritance)
+character_event = {
+	id = ateoe_succ.701
+	desc = EVTDESC_ateoe_succ_701
+	picture = GFX_evt_ateoe_gov_diponegoro
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		higher_tier_than = BARON
+		FROM = {
+			is_primary_holder_title = yes
+			has_law = succ_hadat_contractual
+		}
+		NOT = { has_character_flag = ateoe_hadat_oath_sworn }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_hadat_oath_sworn
+	}
+
+	option = { # Pact of the Free Port (respect merchant charters & low maritime tariffs)
+		name = EVTOPTA_ateoe_succ_701
+		ai_chance = { factor = 35 }
+		add_character_modifier = { name = ateoe_hadat_oath_port duration = 5475 }
+	}
+	option = { # Pact of Just Siri' (govern without cruelty or arbitrary tyranny)
+		name = EVTOPTB_ateoe_succ_701
+		ai_chance = { factor = 40 }
+		add_character_modifier = { name = ateoe_hadat_oath_siri duration = 5475 }
+	}
+	option = { # Pact of the Safe Sea (uphold realm security and naval honor)
+		name = EVTOPTC_ateoe_succ_701
+		ai_chance = { factor = 25 }
+		add_character_modifier = { name = ateoe_hadat_oath_sea duration = 5475 }
+	}
+}
+
+# ateoe_succ.705: Yearly Audit of the Hadat Siri' Oath (on_yearly_pulse)
+character_event = {
+	id = ateoe_succ.705
+	only_playable = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	min_age = 16
+	prisoner = no
+	war = no
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		war = no
+		higher_tier_than = BARON
+		primary_title = { has_law = succ_hadat_contractual }
+		NOT = { has_character_flag = ateoe_hadat_ultimatum_fired }
+		OR = {
+			AND = {
+				has_character_modifier = ateoe_hadat_oath_port
+				primary_title = { has_law = nusantara_maritime_law_3 }
+			}
+			AND = {
+				has_character_modifier = ateoe_hadat_oath_siri
+				OR = { trait = cruel trait = arbitrary trait = kinslayer }
+			}
+			has_character_modifier = ateoe_derhaka_shame
+		}
+	}
+
+	immediate = {
+		set_character_flag = ateoe_hadat_ultimatum_fired
+		remove_character_modifier = ateoe_hadat_oath_port
+		remove_character_modifier = ateoe_hadat_oath_siri
+		remove_character_modifier = ateoe_hadat_oath_sea
+		add_character_modifier = { name = ateoe_hadat_oath_broken duration = 3650 }
+		character_event = { id = ateoe_succ.710 days = 10 }
+	}
+}
+
+# ateoe_succ.710: Ultimatum of Deposition from the Hadat Council
+character_event = {
+	id = ateoe_succ.710
+	desc = EVTDESC_ateoe_succ_710
+	picture = GFX_evt_ateoe_gov_diponegoro
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				current_heir = {
+					is_alive = yes
+					NOT = { character = ROOT }
+				}
+			}
+			current_heir = { save_event_target_as = ateoe_hadat_successor }
+		}
+		if = {
+			limit = {
+				any_vassal = {
+					is_alive = yes
+					is_adult = yes
+					higher_real_tier_than = BARON
+					NOT = { opinion = { who = ROOT value = 10 } }
+				}
+			}
+			random_vassal = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					higher_real_tier_than = BARON
+					NOT = { opinion = { who = ROOT value = 10 } }
+				}
+				save_event_target_as = ateoe_hadat_challenger
+			}
+		}
+	}
+
+	option = { # Respect the Siri' and step down peacefully (R1-safe!)
+		name = EVTOPTA_ateoe_succ_710
+		trigger = {
+			event_target:ateoe_hadat_successor = { is_alive = yes }
+			OR = {
+				event_target:ateoe_hadat_successor = { dynasty = ROOT }
+				any_demesne_title = {
+					lower_tier_than = ROOT
+					is_landless_type_title = no
+					OR = { tier = COUNT tier = DUKE tier = KING }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2.0 trait = just }
+			modifier = { factor = 2.0 trait = craven }
+		}
+		prestige = 100
+		if = {
+			limit = { event_target:ateoe_hadat_successor = { dynasty = ROOT } }
+			abdicate_to = event_target:ateoe_hadat_successor
+		}
+		else = {
+			primary_title = {
+				gain_title = { target = event_target:ateoe_hadat_successor type = faction_demand }
+			}
+		}
+	}
+	option = { # Pay heavy Siri' blood-compensation to appease the Hadat elders
+		name = EVTOPTB_ateoe_succ_710
+		trigger = { wealth = 150 }
+		ai_chance = { factor = 35 }
+		wealth = -150
+		prestige = -200
+		any_vassal = {
+			limit = { higher_real_tier_than = BARON }
+			opinion = { modifier = opinion_ateoe_moka_gifted who = ROOT }
+		}
+	}
+	option = { # Defy the Hadat Council-let steel judge our crown!
+		name = EVTOPTC_ateoe_succ_710
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 2.5 trait = proud }
+			modifier = { factor = 2.5 trait = brave }
+		}
+		add_character_modifier = { name = ateoe_derhaka_shame duration = 3650 }
+		if = {
+			limit = { event_target:ateoe_hadat_challenger = { is_alive = yes } }
+			event_target:ateoe_hadat_challenger = {
+				ROOT = { primary_title = { add_claim = PREVPREV } }
+				opinion = { modifier = opinion_ateoe_hadat_deposed who = ROOT }
+			}
+		}
+	}
+}
+
+# ============================================================================
+# LAW 8: ROLLKRAM SENIORITY - CLASS C PURGE & KATHMANDU CONSPIRACY (800s)
+# ============================================================================
+
+# ateoe_succ.801: Rollkram Registry Purge Notification
+character_event = {
+	id = ateoe_succ.801
+	desc = EVTDESC_ateoe_succ_801
+	picture = GFX_evt_ateoe_gov_ranjit_durbar
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = { # The Roll of Succession is purged and sealed
+		name = EVTOPTA_ateoe_succ_801
+		ai_chance = { factor = 100 }
+		prestige = 25
+	}
+}
+
+# ateoe_succ.805: Bi-yearly pulse - Conspiracy of the Class C Kinsmen
+character_event = {
+	id = ateoe_succ.805
+	only_playable = yes
+	desc = EVTDESC_ateoe_succ_805
+	picture = GFX_evt_ateoe_gov_ranjit_durbar
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	min_age = 16
+	prisoner = no
+	war = no
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		war = no
+		prisoner = no
+		primary_title = { has_law = succ_rollkram_seniority }
+		any_dynasty_member = {
+			is_alive = yes
+			is_adult = yes
+			same_realm = ROOT
+			trait = ateoe_roll_class_c
+			NOT = { character = ROOT }
+			prisoner = no
+		}
+	}
+
+	immediate = {
+		random_dynasty_member = {
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				same_realm = ROOT
+				trait = ateoe_roll_class_c
+				NOT = { character = ROOT }
+				prisoner = no
+			}
+			save_event_target_as = ateoe_class_c_plotter
+		}
+	}
+
+	option = { # Strike first and throw the Class C ringleader in irons!
+		name = EVTOPTA_ateoe_succ_805
+		trigger = { OR = { intrigue = 11 martial = 12 } }
+		ai_chance = { factor = 55 }
+		prestige = 75
+		event_target:ateoe_class_c_plotter = {
+			imprison = ROOT
+		}
+	}
+	option = { # Restore him to Class B to defuse the palace conspiracy
+		name = EVTOPTB_ateoe_succ_805
+		ai_chance = { factor = 25 }
+		prestige = -100
+		event_target:ateoe_class_c_plotter = {
+			remove_trait = ateoe_roll_class_c
+			remove_rival = ROOT
+			opinion = { modifier = opinion_ateoe_takht_submitted who = ROOT }
+		}
+	}
+	option = { # Tighten the palace guard and scatter his followers with silver
+		name = EVTOPTC_ateoe_succ_805
+		ai_chance = { factor = 20 }
+		wealth = -75
+		prestige = -25
+	}
+}
+
+# ============================================================================
+# LAW 9: TAKHT YA TABUT - TIMURID-MUGHAL OPEN & WAR OF THE PRINCES (900s)
+# ============================================================================
+
+# ateoe_succ.901: Trial of the Princes Dispatch (on_new_holder_inheritance)
+character_event = {
+	id = ateoe_succ.901
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		higher_tier_than = COUNT
+		FROM = {
+			is_primary_holder_title = yes
+			has_law = succ_timurid_open
+		}
+		NOT = { has_character_flag = ateoe_takht_checked }
+		any_sibling = {
+			is_alive = yes
+			is_adult = yes
+			is_landed = yes
+			same_realm = ROOT
+			prisoner = no
+			NOT = { trait = incapable }
+			NOT = { character = ROOT }
+		}
+	}
+
+	immediate = {
+		set_character_flag = ateoe_takht_checked
+		save_event_target_as = ateoe_takht_monarch
+		primary_title = { save_event_target_as = ateoe_takht_title }
+		any_sibling = {
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				is_landed = yes
+				same_realm = ROOT
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { character = ROOT }
+			}
+			character_event = { id = ateoe_succ.902 days = 12 }
+		}
+	}
+}
+
+# ateoe_succ.902: Ya Takht, Ya Tabut - The Rival Prince's Choice
+character_event = {
+	id = ateoe_succ.902
+	desc = EVTDESC_ateoe_succ_902
+	picture = GFX_evt_ateoe_gov_delhi_entry
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		is_landed = yes
+		prisoner = no
+		event_target:ateoe_takht_monarch = { is_alive = yes }
+	}
+
+	option = { # Bow before the Throne and keep your Subah province
+		name = EVTOPTA_ateoe_succ_902
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 2.5 trait = content }
+			modifier = { factor = 2.0 trait = craven }
+			modifier = { factor = 2.0 opinion = { who = event_target:ateoe_takht_monarch value = 25 } }
+			modifier = { factor = 0.25 trait = ambitious }
+		}
+		event_target:ateoe_takht_title = {
+			remove_claim = ROOT
+		}
+		add_weak_claim = event_target:ateoe_takht_title
+		opinion = { modifier = opinion_ateoe_takht_submitted who = event_target:ateoe_takht_monarch }
+		event_target:ateoe_takht_monarch = {
+			prestige = 100
+			set_character_flag = ateoe_takht_sub_notify
+			character_event = { id = ateoe_succ.903 days = 2 }
+		}
+	}
+	option = { # Raise the banners - Either the Throne, or the Coffin!
+		name = EVTOPTB_ateoe_succ_902
+		trigger = {
+			war = no
+			event_target:ateoe_takht_monarch = {
+				NOT = { is_allied_with = ROOT }
+			}
+		}
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 3.0 trait = ambitious }
+			modifier = { factor = 2.0 trait = brave }
+			modifier = { factor = 2.5 NOT = { opinion = { who = event_target:ateoe_takht_monarch value = 10 } } }
+			modifier = { factor = 0.1 trait = content }
+		}
+		event_target:ateoe_takht_title = {
+			add_claim = ROOT
+		}
+		set_character_flag = ateoe_takht_war_active
+		event_target:ateoe_takht_monarch = {
+			set_character_flag = ateoe_takht_war_active
+		}
+		# Strictly medieval veteran retinue (infantry, cavalry, and archers)
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					disband_on_peace = yes
+					maintenance_multiplier = 0.25
+					attrition = 0.5
+					troops = {
+						light_infantry = { 350 350 }
+						heavy_infantry = { 250 250 }
+						light_cavalry = { 250 250 }
+						archers = { 150 150 }
+					}
+				}
+			}
+		}
+		unsafe_war = {
+			target = event_target:ateoe_takht_monarch
+			casus_belli = claim
+			thirdparty_title = event_target:ateoe_takht_title
+		}
+	}
+	option = { # Flee into exile at a rival court with a burning claim
+		name = EVTOPTC_ateoe_succ_902
+		trigger = {
+			ai = yes
+			event_target:ateoe_takht_monarch = {
+				any_neighbor_independent_ruler = {
+					is_alive = yes
+					NOT = { character = PREV }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 15
+			modifier = { factor = 2.0 trait = paranoid }
+		}
+		event_target:ateoe_takht_title = {
+			add_claim = ROOT
+		}
+		any_demesne_title = {
+			limit = { is_landless_type_title = no }
+			grant_title = event_target:ateoe_takht_monarch
+		}
+		event_target:ateoe_takht_monarch = {
+			random_neighbor_independent_ruler = {
+				limit = {
+					is_alive = yes
+					NOT = { character = PREV }
+				}
+				ROOT = { move_character = PREV }
+			}
+			set_character_flag = ateoe_takht_exile_notify
+			character_event = { id = ateoe_succ.903 days = 2 }
+		}
+	}
+}
+
+# ateoe_succ.903: Monarch Notification (Prince Submits or Flees)
+character_event = {
+	id = ateoe_succ.903
+	desc = EVTDESC_ateoe_succ_903
+	picture = GFX_evt_ateoe_gov_delhi_entry
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # The Throne stands secure
+		name = EVTOPTA_ateoe_succ_903
+		ai_chance = { factor = 100 }
+		clr_character_flag = ateoe_takht_sub_notify
+		clr_character_flag = ateoe_takht_exile_notify
+	}
+}
+
+# ateoe_succ.904: Victor of the War of the Princes (on_war_ended_victory)
+character_event = {
+	id = ateoe_succ.904
+	desc = EVTDESC_ateoe_succ_904
+	picture = GFX_evt_ateoe_gov_delhi_entry
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = ateoe_takht_war_active
+		primary_title = { has_law = succ_timurid_open }
+	}
+
+	immediate = {
+		clr_character_flag = ateoe_takht_war_active
+	}
+
+	option = { # The Throne is won in iron and blood!
+		name = EVTOPTA_ateoe_succ_904
+		ai_chance = { factor = 100 }
+		prestige = 200
+		add_character_modifier = { name = ateoe_takht_victor duration = 5475 }
+	}
+}
+
+# ============================================================================
+# LAW 10: MERIT GAZETTE EXAM - ICS & INDUSTRIAL ENGINEERING EXAMS (1000s)
+# ============================================================================
+
+# ateoe_succ.1001: Gazette Merit Examination Adjudication
+character_event = {
+	id = ateoe_succ.1001
+	desc = EVTDESC_ateoe_succ_1001
+	picture = GFX_evt_ateoe_gov_exam_hall
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = { # Certify by strict merit (high chance if stewardship/learning >= 10)
+		name = EVTOPTA_ateoe_succ_1001
+		ai_chance = { factor = 75 }
+		event_target:ateoe_exam_candidate = {
+			random_list = {
+				65 = {
+					modifier = { factor = 1.6 OR = { stewardship = 12 learning = 12 } }
+					modifier = { factor = 1.6 OR = { stewardship = 15 learning = 15 } }
+					modifier = { factor = 1.4 OR = { trait = diligent trait = erudite trait = quick trait = genius trait = scholar } }
+					modifier = { factor = 0.35 NOT = { stewardship = 8 } NOT = { learning = 8 } }
+					modifier = { factor = 0.25 OR = { trait = slothful trait = slow trait = imbecile } }
+					prestige = 100
+					remove_character_modifier = ateoe_exam_failed
+					if = {
+						limit = { ROOT = { government = industrial_syndicate_government } }
+						add_character_modifier = { name = ateoe_hero_of_labor duration = -1 }
+					}
+					else = {
+						add_character_modifier = { name = ateoe_sarkari_ics_badge duration = -1 }
+					}
+				}
+				35 = {
+					prestige = -50
+					add_character_modifier = { name = ateoe_exam_failed duration = 1825 }
+				}
+			}
+		}
+	}
+	option = { # Slip altered triplicate ledgers past the Examining Board (Intrigue >= 12)
+		name = EVTOPTB_ateoe_succ_1001
+		trigger = { intrigue = 12 }
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 2.0 trait = deceitful }
+			modifier = { factor = 0.1 trait = just }
+		}
+		event_target:ateoe_exam_candidate = {
+			remove_character_modifier = ateoe_exam_failed
+			if = {
+				limit = { ROOT = { government = industrial_syndicate_government } }
+				add_character_modifier = { name = ateoe_hero_of_labor duration = -1 }
+			}
+			else = {
+				add_character_modifier = { name = ateoe_sarkari_ics_badge duration = -1 }
+			}
+		}
+		random = {
+			chance = 30
+			add_character_modifier = { name = ateoe_missing_triplicate duration = 1825 }
+			prestige = -100
+		}
+	}
+}
+
+# ============================================================================
+# LAW 11: GOLDEN URN TULKU - REINCARNATION & TRIPLE EMANATION SCHISM (1100s)
+# ============================================================================
+
+# ateoe_succ.1101: Drawing Lots from the Golden Urn (on_new_holder_inheritance)
+character_event = {
+	id = ateoe_succ.1101
+	desc = EVTDESC_ateoe_succ_1101
+	picture = GFX_evt_ateoe_gov_lhasa_potala
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	trigger = {
+		higher_tier_than = BARON
+		FROM = {
+			is_primary_holder_title = yes
+			has_law = succ_tulku_urna
+		}
+		NOT = { has_character_flag = ateoe_tulku_urna_checked }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_tulku_urna_checked
+		set_character_flag = ateoe_tulku_checked # Prevents duplicate ateoe_gov.305 popup (R5)
+		# Check if tributary or vassal of a Sinic overlord (Amban supervision)
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						is_tributary = yes
+						suzerain = {
+							OR = {
+								government = chinese_mandate_government
+								government = sinic_bureaucracy_government
+								government = chinese_imperial_government
+							}
+						}
+					}
+					AND = {
+						independent = no
+						top_liege = {
+							OR = {
+								government = chinese_mandate_government
+								government = sinic_bureaucracy_government
+								government = chinese_imperial_government
+							}
+						}
+					}
+				}
+			}
+			set_character_flag = ateoe_amban_present
+			if = {
+				limit = { is_tributary = yes }
+				suzerain = { save_event_target_as = ateoe_amban_suzerain }
+			}
+			else = {
+				top_liege = { save_event_target_as = ateoe_amban_suzerain }
+			}
+		}
+		# Chance of Bhutanese Triple Emanation Schism if another young kinsman lives in realm
+		if = {
+			limit = {
+				any_dynasty_member = {
+					is_alive = yes
+					NOT = { character = ROOT }
+					NOT = { age = 22 }
+					same_realm = ROOT
+					NOT = { trait = incapable }
+				}
+			}
+			random = {
+				chance = 35
+				random_dynasty_member = {
+					limit = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { age = 22 }
+						same_realm = ROOT
+						NOT = { trait = incapable }
+					}
+					save_event_target_as = ateoe_rival_tulku_child
+				}
+				character_event = { id = ateoe_succ.1102 days = 45 }
+			}
+		}
+	}
+
+	option = { # Consecrate the child before the Golden Urn and sacred relics!
+		name = EVTOPTA_ateoe_succ_1101
+		trigger = { NOT = { has_character_flag = ateoe_amban_present } }
+		ai_chance = { factor = 100 }
+		piety = 150
+		add_trait = ateoe_recognized_tulku
+		add_character_modifier = { name = ateoe_tulku_enlightenment duration = -1 }
+	}
+	option = { # Permit the Imperial Amban to witness the Golden Urn lottery
+		name = EVTOPTB_ateoe_succ_1101
+		trigger = { has_character_flag = ateoe_amban_present }
+		ai_chance = { factor = 55 }
+		clr_character_flag = ateoe_amban_present
+		wealth = -50
+		piety = 100
+		add_trait = ateoe_recognized_tulku
+		add_character_modifier = { name = ateoe_tulku_enlightenment duration = -1 }
+		event_target:ateoe_amban_suzerain = {
+			opinion = { modifier = opinion_ateoe_amban_endorsed who = ROOT }
+		}
+	}
+	option = { # Reject Amban meddling-only the High Oracle names the Tulku!
+		name = EVTOPTC_ateoe_succ_1101
+		trigger = { has_character_flag = ateoe_amban_present }
+		ai_chance = { factor = 45 }
+		clr_character_flag = ateoe_amban_present
+		piety = 250
+		add_trait = ateoe_recognized_tulku
+		add_character_modifier = { name = ateoe_tulku_enlightenment duration = -1 }
+		event_target:ateoe_amban_suzerain = {
+			opinion = { modifier = opinion_ateoe_amban_meddling who = ROOT }
+		}
+	}
+}
+
+# ateoe_succ.1102: Schism of the Three Emanations (Ku / Sung / Thug Rival Tulku)
+character_event = {
+	id = ateoe_succ.1102
+	desc = EVTDESC_ateoe_succ_1102
+	picture = GFX_evt_ateoe_gov_kampa_dzong
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		event_target:ateoe_rival_tulku_child = {
+			is_alive = yes
+			NOT = { character = ROOT }
+		}
+	}
+
+	option = { # Denounce the rival emanation-there is only one true vessel!
+		name = EVTOPTA_ateoe_succ_1102
+		ai_chance = { factor = 60 }
+		piety = 75
+		primary_title = { save_event_target_as = ateoe_tulku_title }
+		event_target:ateoe_rival_tulku_child = {
+			add_trait = ateoe_rival_tulku
+			add_weak_claim = event_target:ateoe_tulku_title
+		}
+	}
+	option = { # Recognize him as a junior Speech/Body emanation to preserve harmony
+		name = EVTOPTB_ateoe_succ_1102
+		trigger = { wealth = 60 }
+		ai_chance = { factor = 40 }
+		wealth = -60
+		piety = 120
+		event_target:ateoe_rival_tulku_child = {
+			add_trait = ateoe_rival_tulku
+			opinion = { modifier = opinion_ateoe_khadduh_generous who = ROOT }
+		}
+	}
+}
+
+# ============================================================================
+# LAW 12: OTCHIGIN ULUS HEARTH - O(1) YOUNGEST CHILD TRACKER & BLESSING (1200s)
+# ============================================================================
+
+# ateoe_succ.1201: on_birth - Mark newborn as Otchigin Hearth-Keeper for parent(s) with succ_otchigin_ulus
+character_event = {
+	id = ateoe_succ.1201
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			father_even_if_dead = {
+				is_alive = yes
+				is_playable = yes
+				primary_title = { has_law = succ_otchigin_ulus }
+			}
+			mother_even_if_dead = {
+				is_alive = yes
+				is_playable = yes
+				primary_title = { has_law = succ_otchigin_ulus }
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				father_even_if_dead = {
+					is_alive = yes
+					is_playable = yes
+					primary_title = { has_law = succ_otchigin_ulus }
+				}
+			}
+			father_even_if_dead = {
+				character_event = { id = ateoe_succ.1203 days = 1 }
+			}
+		}
+		if = {
+			limit = {
+				mother_even_if_dead = {
+					is_alive = yes
+					is_playable = yes
+					primary_title = { has_law = succ_otchigin_ulus }
+				}
+			}
+			mother_even_if_dead = {
+				character_event = { id = ateoe_succ.1203 days = 1 }
+			}
+		}
+	}
+}
+
+# ateoe_succ.1202: on_death - Re-sync parent's Otchigin Hearth flag if the marked child dies
+character_event = {
+	id = ateoe_succ.1202
+	hide_window = yes
+	is_triggered_only = yes
+
+	has_character_flag = ateoe_otchigin_hearth
+	trigger = {
+		has_character_flag = ateoe_otchigin_hearth
+	}
+
+	immediate = {
+		clr_character_flag = ateoe_otchigin_hearth
+		if = {
+			limit = {
+				father_even_if_dead = {
+					is_alive = yes
+					is_playable = yes
+					primary_title = { has_law = succ_otchigin_ulus }
+				}
+			}
+			father_even_if_dead = {
+				character_event = { id = ateoe_succ.1203 days = 1 }
+			}
+		}
+		if = {
+			limit = {
+				mother_even_if_dead = {
+					is_alive = yes
+					is_playable = yes
+					primary_title = { has_law = succ_otchigin_ulus }
+				}
+			}
+			mother_even_if_dead = {
+				character_event = { id = ateoe_succ.1203 days = 1 }
+			}
+		}
+	}
+}
+
+# ateoe_succ.1203: O(1) Youngest-Eligible-Child Otchigin Flag Sync (called by 1201, 1202 & yearly pulse)
+character_event = {
+	id = ateoe_succ.1203
+	only_playable = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		primary_title = { has_law = succ_otchigin_ulus }
+		any_child = {
+			is_alive = yes
+			dynasty = ROOT
+			is_theocracy = no
+			NOT = { trait = incapable }
+		}
+	}
+
+	immediate = {
+		any_child = {
+			limit = { has_character_flag = ateoe_otchigin_hearth }
+			clr_character_flag = ateoe_otchigin_hearth
+		}
+		# Pick youngest eligible child respecting gender law (twin-safe: no other eligible child is strictly younger)
+		if = {
+			limit = {
+				primary_title = { has_law = agnatic_succession }
+				any_child = {
+					is_alive = yes
+					is_female = no
+					dynasty = ROOT
+					is_theocracy = no
+					NOT = { trait = incapable }
+				}
+			}
+			random_child = {
+				limit = {
+					is_alive = yes
+					is_female = no
+					dynasty = ROOT
+					is_theocracy = no
+					NOT = { trait = incapable }
+					NOT = {
+						ROOT = {
+							any_child = {
+								is_alive = yes
+								is_female = no
+								dynasty = ROOT
+								is_theocracy = no
+								NOT = { trait = incapable }
+								NOT = { character = PREVPREV }
+								PREVPREV = { is_older_than = PREV }
+							}
+						}
+					}
+				}
+				set_character_flag = ateoe_otchigin_hearth
+			}
+		}
+		else_if = {
+			limit = {
+				primary_title = { OR = { has_law = enatic_succession has_law = enatic_cognatic_succession } }
+				any_child = {
+					is_alive = yes
+					is_female = yes
+					dynasty = ROOT
+					is_theocracy = no
+					NOT = { trait = incapable }
+				}
+			}
+			random_child = {
+				limit = {
+					is_alive = yes
+					is_female = yes
+					dynasty = ROOT
+					is_theocracy = no
+					NOT = { trait = incapable }
+					NOT = {
+						ROOT = {
+							any_child = {
+								is_alive = yes
+								is_female = yes
+								dynasty = ROOT
+								is_theocracy = no
+								NOT = { trait = incapable }
+								NOT = { character = PREVPREV }
+								PREVPREV = { is_older_than = PREV }
+							}
+						}
+					}
+				}
+				set_character_flag = ateoe_otchigin_hearth
+			}
+		}
+		else = {
+			random_child = {
+				limit = {
+					is_alive = yes
+					dynasty = ROOT
+					is_theocracy = no
+					NOT = { trait = incapable }
+					NOT = {
+						ROOT = {
+							any_child = {
+								is_alive = yes
+								dynasty = ROOT
+								is_theocracy = no
+								NOT = { trait = incapable }
+								NOT = { character = PREVPREV }
+								PREVPREV = { is_older_than = PREV }
+							}
+						}
+					}
+				}
+				set_character_flag = ateoe_otchigin_hearth
+			}
+		}
+	}
+}
+
+# ateoe_succ.1205: Otchigin Hearth-Keeper Succession Blessing (on_new_holder_inheritance)
+character_event = {
+	id = ateoe_succ.1205
+	desc = EVTDESC_ateoe_succ_1205
+	picture = GFX_evt_ateoe_gov_kurultai
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	has_character_flag = ateoe_otchigin_hearth
+	trigger = {
+		higher_tier_than = BARON
+		has_character_flag = ateoe_otchigin_hearth
+		FROM = {
+			is_primary_holder_title = yes
+			has_law = succ_otchigin_ulus
+		}
+		NOT = { has_character_modifier = ateoe_otchigin_hearth_guard }
+	}
+
+	option = { # Guard the ancestral fire and the heart of the Ulus!
+		name = EVTOPTA_ateoe_succ_1205
+		ai_chance = { factor = 100 }
+		prestige = 120
+		add_character_modifier = { name = ateoe_otchigin_hearth_guard duration = 3650 }
+		clr_character_flag = ateoe_otchigin_hearth
+	}
+}
+
+# ============================================================================
+# LAW 13: BIG MAN MOKA FEAST & FA'AMATAI (1300s)
+# ============================================================================
+
+# ateoe_succ.1301: Host the Great Moka Feast (Redistributive Prestige Ladder)
+character_event = {
+	id = ateoe_succ.1301
+	desc = EVTDESC_ateoe_succ_1301
+	picture = GFX_evt_ateoe_gov_aus_parliament
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = { # Shower the clans with ceremonial shells, livestock, and gold!
+		name = EVTOPTA_ateoe_succ_1301
+		ai_chance = { factor = 100 }
+		prestige = 150
+		# Distribute gifts to landed vassals
+		any_vassal = {
+			limit = {
+				is_alive = yes
+				higher_real_tier_than = BARON
+			}
+			wealth = 20
+			opinion = { modifier = opinion_ateoe_moka_gifted who = ROOT }
+		}
+		# Climb Moka Donor ladder (1 -> 2 -> 3)
+		if = {
+			limit = { has_character_modifier = ateoe_moka_donor_3 }
+			prestige = 100
+			add_character_modifier = { name = ateoe_moka_donor_3 duration = 4380 }
+		}
+		else_if = {
+			limit = { has_character_modifier = ateoe_moka_donor_2 }
+			remove_character_modifier = ateoe_moka_donor_2
+			add_character_modifier = { name = ateoe_moka_donor_3 duration = 4380 }
+		}
+		else_if = {
+			limit = { has_character_modifier = ateoe_moka_donor_1 }
+			remove_character_modifier = ateoe_moka_donor_1
+			add_character_modifier = { name = ateoe_moka_donor_2 duration = 3650 }
+		}
+		else = {
+			add_character_modifier = { name = ateoe_moka_donor_1 duration = 3650 }
+		}
+	}
+}
+
+# ateoe_succ.1302: Sponsor Heir's Moka Feast (Elevate Dynastic Candidate)
+character_event = {
+	id = ateoe_succ.1302
+	desc = EVTDESC_ateoe_succ_1302
+	picture = GFX_evt_ateoe_gov_aus_parliament
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Let our kinsman distribute our wealth and win the assembly!
+		name = EVTOPTA_ateoe_succ_1302
+		ai_chance = { factor = 100 }
+		event_target:ateoe_moka_heir = {
+			prestige = 200
+			if = {
+				limit = { has_character_modifier = ateoe_moka_donor_2 }
+				remove_character_modifier = ateoe_moka_donor_2
+				add_character_modifier = { name = ateoe_moka_donor_3 duration = 4380 }
+			}
+			else = {
+				remove_character_modifier = ateoe_moka_donor_1
+				add_character_modifier = { name = ateoe_moka_donor_2 duration = 3650 }
+			}
+		}
+		any_vassal = {
+			limit = {
+				is_alive = yes
+				higher_real_tier_than = BARON
+			}
+			wealth = 15
+			opinion = { modifier = opinion_ateoe_moka_gifted who = event_target:ateoe_moka_heir }
+		}
+	}
+}

@@ -1,0 +1,170 @@
+# A World Unmade - Fifty Stars: Little Star (Pequena Estrella) Events
+# Low-overhead state updater + atmospheric narrative events.
+
+namespace = awu_ls
+
+# Silent state updater (on_startup, on_yearly_pulse, and after Little Star decisions)
+character_event = {
+	id = awu_ls.1
+	only_playable = yes
+	religion = fifty_stars
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		religion = fifty_stars
+		is_playable = yes
+		is_alive = yes
+	}
+
+	immediate = {
+		# Find eldest living capable child (male or female)
+		random_child = {
+			limit = {
+				is_alive = yes
+				NOT = { trait = incapable }
+				NOT = {
+					any_sibling = {
+						is_child_of = ROOT
+						is_alive = yes
+						NOT = { trait = incapable }
+						is_older_than = PREV
+					}
+				}
+			}
+			save_event_target_as = awu_eldest_star
+		}
+
+		# Clear all mutually exclusive states before applying current one
+		remove_character_modifier = awu_ls_blessed_star
+		remove_character_modifier = awu_ls_steady_star
+		remove_character_modifier = awu_ls_sulking_star
+		remove_character_modifier = awu_ls_no_star
+
+		if = {
+			limit = { event_target:awu_eldest_star = { is_alive = yes } }
+			# Move minor title to the eldest living child
+			any_child = {
+				limit = {
+					has_minor_title = title_little_star
+					NOT = { character = event_target:awu_eldest_star }
+				}
+				remove_title = title_little_star
+			}
+			if = {
+				limit = { event_target:awu_eldest_star = { NOT = { has_minor_title = title_little_star } } }
+				event_target:awu_eldest_star = {
+					give_minor_title = title_little_star
+				}
+			}
+			clr_character_flag = awu_ls_no_star_warned
+
+			# Apply modifier based on Little Star's opinion of ruler
+			if = {
+				limit = { event_target:awu_eldest_star = { opinion = { who = ROOT value = 25 } } }
+				add_character_modifier = { name = awu_ls_blessed_star duration = -1 }
+			}
+			else_if = {
+				limit = { event_target:awu_eldest_star = { opinion = { who = ROOT value = 0 } } }
+				add_character_modifier = { name = awu_ls_steady_star duration = -1 }
+			}
+			else = {
+				add_character_modifier = { name = awu_ls_sulking_star duration = -1 }
+			}
+		}
+		else = {
+			# No living child: heavy debuff!
+			add_character_modifier = { name = awu_ls_no_star duration = -1 }
+			if = {
+				limit = {
+					ai = no
+					year = 3001
+					NOT = { has_character_flag = awu_ls_no_star_warned }
+				}
+				set_character_flag = awu_ls_no_star_warned
+				character_event = { id = awu_ls.2 }
+			}
+		}
+	}
+}
+
+# Narrative warning: Sky Without a Star (no living children)
+character_event = {
+	id = awu_ls.2
+	title = awu_ls_2_title
+	desc = awu_ls_2_desc
+	picture = GFX_evt_china_golden_age
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_ls_2_opt_a
+		piety = -15
+	}
+}
+
+# Mediation outcome (Little Star resolves realm disputes)
+character_event = {
+	id = awu_ls.3
+	title = awu_ls_3_title
+	desc = awu_ls_3_desc
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_ls_3_opt_a
+		add_character_modifier = { name = awu_ls_mediation_peace duration = 1095 }
+		prestige = 60
+		piety = 30
+		any_vassal = {
+			limit = { is_playable = yes }
+			opinion = { modifier = opinion_little_star_mediator who = ROOT }
+		}
+	}
+	option = {
+		name = awu_ls_3_opt_b
+		add_character_modifier = { name = awu_ls_mediation_peace duration = 1095 }
+		random_child = {
+			limit = { has_minor_title = title_little_star }
+			opinion = { modifier = opinion_honored_little_star who = ROOT }
+			prestige = 50
+		}
+	}
+}
+
+# Starlight Decree outcome (Papal & Little Star blessing)
+character_event = {
+	id = awu_ls.4
+	title = awu_ls_4_title
+	desc = awu_ls_4_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_ls_4_opt_a
+		add_character_modifier = { name = awu_ls_starlight_decree duration = 1460 }
+		prestige = 80
+	}
+}
+
+# Honor the Little Star outcome
+character_event = {
+	id = awu_ls.5
+	title = awu_ls_5_title
+	desc = awu_ls_5_desc
+	picture = GFX_evt_feast
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_ls_5_opt_a
+		random_child = {
+			limit = { has_minor_title = title_little_star }
+			opinion = { modifier = opinion_honored_little_star who = ROOT }
+			prestige = 40
+		}
+		character_event = { id = awu_ls.1 days = 1 }
+	}
+}

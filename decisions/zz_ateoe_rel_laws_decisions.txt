@@ -1,0 +1,610 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_rel_laws_decisions.txt)
+
+targetted_decisions = {
+	ateoe_rellaw_appoint_abbot = {
+		ai_check_interval = 60
+		only_playable = yes
+		filter = vassals
+		ai_target_filter = vassals
+		from_potential = {
+			primary_title = {
+				OR = {
+					has_law = state_temple_charter_2
+					has_law = state_temple_charter_3
+				}
+			}
+		}
+		potential = {
+			is_theocracy = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { has_opinion_modifier = { who = FROM modifier = opinion_ateoe_loyal_abbot } }
+		}
+		allow = {
+			FROM = {
+				OR = {
+					piety = 100
+					prestige = 150
+				}
+			}
+		}
+		effect = {
+			FROM = {
+				if = {
+					limit = { piety = 100 }
+					piety = -100
+				}
+				else = {
+					prestige = -150
+				}
+			}
+			if = {
+				limit = { NOT = { religion = FROM } }
+				religion = FROM
+			}
+			opinion = { who = FROM modifier = opinion_ateoe_loyal_abbot years = 10 }
+		}
+		ai_will_do = {
+			factor = 0.2
+			modifier = { factor = 4 NOT = { religion = FROM } }
+		}
+	}
+
+	ateoe_rellaw_subjugate_tribunal = {
+		ai_check_interval = 60
+		only_playable = yes
+		filter = vassals
+		ai_target_filter = vassals
+		from_potential = {
+			primary_title = { has_law = state_temple_charter_3 }
+		}
+		potential = {
+			is_theocracy = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { opinion = { who = FROM value = 10 } }
+		}
+		allow = {
+			FROM = { prestige = 75 }
+		}
+		effect = {
+			FROM = { prestige = -75 }
+			imprison = FROM
+			opinion = { who = FROM modifier = opinion_ateoe_tribunal_subjugated years = 10 }
+		}
+		ai_will_do = {
+			factor = 0.1
+			modifier = { factor = 3 NOT = { opinion = { who = FROM value = -30 } } }
+			modifier = { factor = 0 FROM = { trait = kind } }
+		}
+	}
+
+	ateoe_rellaw_doctrinal_interrogation = {
+		ai_check_interval = 60
+		only_playable = yes
+		filter = realm
+		ai_target_filter = vassals
+		from_potential = {
+			primary_title = {
+				OR = {
+					has_law = orthodoxy_censorship_law_2
+					has_law = orthodoxy_censorship_law_3
+				}
+			}
+		}
+		potential = {
+			is_adult = yes
+			prisoner = no
+			NOT = { character = FROM }
+			NOT = { has_character_modifier = ateoe_interrogate_cd }
+		}
+		allow = {
+			FROM = { piety = 25 }
+		}
+		effect = {
+			FROM = { piety = -25 }
+			add_character_modifier = { name = ateoe_interrogate_cd duration = 1825 hidden = yes }
+			character_event = { id = ateoe_rellaw.50 days = 3 }
+		}
+		ai_will_do = {
+			factor = 0.12
+			modifier = { factor = 4 FROM = { trait = paranoid } }
+			modifier = { factor = 3 NOT = { religion = FROM } }
+		}
+	}
+
+	ateoe_rellaw_fumie_test = {
+		ai_check_interval = 60
+		only_playable = yes
+		filter = realm
+		ai_target_filter = vassals
+		from_potential = {
+			primary_title = { has_law = yamato_terauke_law_2 }
+		}
+		potential = {
+			is_adult = yes
+			prisoner = no
+			NOT = { character = FROM }
+			NOT = { has_character_modifier = ateoe_fumie_cleared }
+		}
+		allow = {
+			FROM = { piety = 25 }
+		}
+		effect = {
+			FROM = { piety = -25 }
+			character_event = { id = ateoe_rellaw.120 days = 3 }
+		}
+		ai_will_do = {
+			factor = 0.15
+			modifier = { factor = 4 FROM = { trait = paranoid } }
+			modifier = { factor = 3 NOT = { religion = FROM } }
+		}
+	}
+
+	ateoe_rellaw_oracle_veto = {
+		ai_check_interval = 60
+		only_playable = yes
+		filter = vassals
+		ai_target_filter = vassals
+		from_potential = {
+			primary_title = { has_law = vajra_choyon_law_3 }
+		}
+		potential = {
+			is_adult = yes
+			prisoner = no
+			in_faction = yes
+			NOT = { has_opinion_modifier = { who = FROM modifier = opinion_coerced_into_leaving_faction } }
+		}
+		allow = {
+			FROM = {
+				piety = 100
+				NOT = { has_character_modifier = ateoe_oracle_veto_cd }
+			}
+		}
+		effect = {
+			FROM = {
+				piety = -100
+				add_character_modifier = { name = ateoe_oracle_veto_cd duration = 1095 hidden = yes }
+			}
+			character_event = { id = ateoe_rellaw.55 days = 2 }
+		}
+		ai_will_do = {
+			factor = 0.35
+		}
+	}
+
+	ateoe_rellaw_grant_tarkhan = {
+		ai_check_interval = 60
+		only_playable = yes
+		filter = vassals
+		ai_target_filter = vassals
+		from_potential = {
+			primary_title = { has_law = steppe_tarkhan_law_1 }
+		}
+		potential = {
+			is_adult = yes
+			NOT = { religion = FROM }
+			NOT = { has_character_modifier = ateoe_tarkhan_charter_holder }
+		}
+		allow = {
+			FROM = { wealth = 30 }
+		}
+		effect = {
+			FROM = {
+				wealth = -30
+				prestige = 40
+				piety = 25
+			}
+			add_character_modifier = { name = ateoe_tarkhan_charter_holder duration = 3650 }
+			opinion = { who = FROM modifier = opinion_ateoe_tarkhan_charter years = 10 }
+		}
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 2 is_theocracy = yes }
+			modifier = { factor = 0 FROM = { NOT = { wealth = 80 } } }
+		}
+	}
+}
+
+title_decisions = {
+	ateoe_rellaw_auto_censura = {
+		ai_check_interval = 60
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		from_potential = {
+			primary_title = { has_law = orthodoxy_censorship_law_3 }
+		}
+		potential = {
+			tier = COUNT
+			location = {
+				NOT = { has_province_modifier = ateoe_auto_censura_mod }
+			}
+		}
+		allow = {
+			FROM = { piety = 40 }
+		}
+		effect = {
+			FROM = { piety = -40 }
+			location = {
+				add_province_modifier = { name = ateoe_auto_censura_mod duration = 1825 }
+				decrease_prosperity_effect = yes
+			}
+		}
+		ai_will_do = {
+			factor = 0.1
+			modifier = { factor = 4 location = { NOT = { religion = FROM } } }
+		}
+	}
+
+	ateoe_rellaw_exempt_conversion = {
+		ai_check_interval = 60
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		from_potential = {
+			primary_title = { has_law = confessional_fiscal_law_2 }
+		}
+		potential = {
+			tier = COUNT
+			location = {
+				NOT = { religion = FROM }
+				NOT = { has_province_modifier = ateoe_rel_exempt_conv }
+			}
+		}
+		allow = {
+			FROM = { prestige = 25 }
+		}
+		effect = {
+			FROM = { prestige = -25 }
+			location = {
+				add_province_modifier = { name = ateoe_rel_exempt_conv duration = 1825 }
+				province_event = { id = ateoe_rellaw.60 days = 180 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.25
+		}
+	}
+
+	ateoe_rellaw_seize_dissident = {
+		ai_check_interval = 60
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		from_potential = {
+			primary_title = { has_law = confessional_fiscal_law_3 }
+		}
+		potential = {
+			tier = COUNT
+			location = {
+				NOT = { religion = FROM }
+				NOT = { has_province_modifier = ateoe_rel_seized_goods }
+			}
+		}
+		allow = {
+			FROM = { prestige = 30 }
+		}
+		effect = {
+			FROM = {
+				prestige = -30
+				wealth = 100
+			}
+			location = {
+				add_province_modifier = { name = ateoe_rel_seized_goods duration = 1825 }
+				decrease_prosperity_effect = yes
+			}
+		}
+		ai_will_do = {
+			factor = 0.15
+			modifier = { factor = 3 FROM = { NOT = { wealth = 50 } } }
+		}
+	}
+
+	ateoe_rellaw_consecrate_waqf = {
+		ai_check_interval = 60
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		from_potential = {
+			primary_title = { has_law = sacred_endowment_obligations_0 }
+		}
+		potential = {
+			tier = COUNT
+			location = {
+				NOT = { has_province_modifier = ateoe_waqf_perpetual_fund }
+			}
+		}
+		allow = {
+			FROM = { wealth = 120 }
+		}
+		effect = {
+			FROM = {
+				wealth = -120
+				piety = 80
+			}
+			location = {
+				add_province_modifier = { name = ateoe_waqf_perpetual_fund duration = 5475 }
+				increase_prosperity_effect = yes
+			}
+		}
+		ai_will_do = {
+			factor = 0.2
+			modifier = { factor = 0 FROM = { NOT = { wealth = 250 } } }
+		}
+	}
+
+	ateoe_rellaw_canonize_sidian = {
+		ai_check_interval = 60
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		from_potential = {
+			primary_title = { has_law = sinic_rites_register_1 }
+		}
+		potential = {
+			tier = COUNT
+			location = {
+				NOT = { has_province_modifier = ateoe_sidian_canonized }
+			}
+		}
+		allow = {
+			FROM = { wealth = 50 }
+		}
+		effect = {
+			FROM = {
+				wealth = -50
+				prestige = 40
+				piety = 40
+			}
+			location = {
+				add_province_modifier = { name = ateoe_sidian_canonized duration = 3650 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.2
+			modifier = { factor = 0 FROM = { NOT = { wealth = 150 } } }
+		}
+	}
+
+	ateoe_rellaw_demolish_yinci = {
+		ai_check_interval = 60
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		from_potential = {
+			primary_title = {
+				OR = {
+					has_law = sinic_rites_register_1
+					has_law = sinic_rites_register_3
+				}
+			}
+		}
+		potential = {
+			tier = COUNT
+			location = {
+				NOT = { religion = FROM }
+				NOT = { has_province_modifier = ateoe_yinci_demolished }
+			}
+		}
+		allow = {
+			FROM = { prestige = 30 }
+		}
+		effect = {
+			FROM = {
+				prestige = -30
+				piety = 35
+			}
+			location = {
+				add_province_modifier = { name = ateoe_yinci_demolished duration = 1825 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.2
+			modifier = { factor = 2 FROM = { trait = zealous } }
+		}
+	}
+
+	ateoe_rellaw_purify_bunri = {
+		ai_check_interval = 60
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		from_potential = {
+			primary_title = { has_law = yamato_terauke_law_3 }
+		}
+		potential = {
+			tier = COUNT
+			location = {
+				NOT = { has_province_modifier = ateoe_bunri_purified }
+			}
+		}
+		allow = {
+			FROM = { piety = 40 }
+		}
+		effect = {
+			FROM = { piety = -40 }
+			location = {
+				add_province_modifier = { name = ateoe_bunri_purified duration = 1825 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.2
+			modifier = { factor = 3 location = { NOT = { religion = FROM } } }
+		}
+	}
+
+	ateoe_rellaw_ashoka_pillar = {
+		ai_check_interval = 60
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		from_potential = {
+			primary_title = { has_law = indian_dharma_charter_0 }
+		}
+		potential = {
+			tier = COUNT
+			location = {
+				NOT = { has_province_modifier = ateoe_ashoka_pillar }
+			}
+		}
+		allow = {
+			FROM = {
+				wealth = 60
+				piety = 30
+			}
+		}
+		effect = {
+			FROM = {
+				wealth = -60
+				piety = -30
+				prestige = 50
+			}
+			location = {
+				add_province_modifier = { name = ateoe_ashoka_pillar duration = 3650 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.2
+			modifier = { factor = 0 FROM = { NOT = { wealth = 150 } } }
+		}
+	}
+
+	ateoe_rellaw_certify_agama = {
+		ai_check_interval = 60
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		from_potential = {
+			primary_title = { has_law = oldworld_ideology_charter_1 }
+		}
+		potential = {
+			tier = COUNT
+			location = {
+				NOT = { religion = FROM }
+				NOT = { has_province_modifier = ateoe_agama_certified }
+			}
+		}
+		allow = {
+			FROM = { prestige = 40 }
+		}
+		effect = {
+			FROM = { prestige = -40 }
+			location = {
+				add_province_modifier = { name = ateoe_agama_certified duration = 3650 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.25
+		}
+	}
+
+	ateoe_rellaw_rectify_county = {
+		ai_check_interval = 60
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		from_potential = {
+			primary_title = { has_law = oldworld_ideology_charter_3 }
+		}
+		potential = {
+			tier = COUNT
+			location = {
+				NOT = { religion = FROM }
+				NOT = { has_province_modifier = ateoe_rectification_campaign }
+			}
+		}
+		allow = {
+			FROM = { prestige = 40 }
+		}
+		effect = {
+			FROM = {
+				prestige = -40
+				wealth = 65
+				any_neighbor_independent_ruler = {
+					limit = { NOT = { religion_group = FROM } }
+					opinion = { who = FROM modifier = opinion_ateoe_rectification_outrage years = 5 }
+				}
+			}
+			location = {
+				add_province_modifier = { name = ateoe_rectification_campaign duration = 1825 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.2
+		}
+	}
+
+	ateoe_rellaw_raskol_tax = {
+		ai_check_interval = 60
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		from_potential = {
+			primary_title = { has_law = synodal_ecclesia_law_3 }
+		}
+		potential = {
+			tier = COUNT
+			location = {
+				NOT = { religion = FROM }
+				NOT = { has_province_modifier = ateoe_raskol_double_tax }
+			}
+		}
+		allow = {
+			FROM = { prestige = 25 }
+		}
+		effect = {
+			FROM = {
+				prestige = -25
+				wealth = 55
+			}
+			location = {
+				add_province_modifier = { name = ateoe_raskol_double_tax duration = 1825 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.2
+		}
+	}
+
+	ateoe_rellaw_declare_rahui = {
+		ai_check_interval = 60
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		from_potential = {
+			primary_title = { has_law = oceanic_tapu_law_1 }
+		}
+		potential = {
+			tier = COUNT
+			location = {
+				NOT = { has_province_modifier = ateoe_rahui_active }
+				NOT = { has_province_modifier = ateoe_rahui_bounty }
+			}
+		}
+		allow = {
+			FROM = { piety = 40 }
+		}
+		effect = {
+			FROM = { piety = -40 }
+			location = {
+				set_province_flag = ateoe_rahui_ongoing
+				add_province_modifier = { name = ateoe_rahui_active duration = 1095 }
+				province_event = { id = ateoe_rellaw.155 days = 1095 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.25
+			modifier = {
+				factor = 4
+				location = {
+					OR = {
+						has_province_modifier = depopulated_1
+						has_province_modifier = depopulated_2
+						has_province_modifier = depopulated_3
+					}
+				}
+			}
+		}
+	}
+}

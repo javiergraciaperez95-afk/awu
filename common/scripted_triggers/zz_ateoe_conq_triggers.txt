@@ -1,0 +1,491 @@
+# A World Unmade - Great Conquerors / Scourges, core (zz_ateoe_conq_*).
+
+# Character scope: this character is the living, not yet collapsed Scourge.
+ateoe_conq_is_active_scourge = {
+	has_character_flag = ateoe_conq_scourge
+	NOT = { has_character_flag = ateoe_conq_collapsed }
+	is_alive = yes
+}
+
+# Any character: a living, uncollapsed Scourge, or a hero still in Act I (type flag, not a lieutenant).
+ateoe_conq_story_char_live = {
+	is_alive = yes
+	NOT = { has_character_flag = ateoe_conq_collapsed }
+	OR = {
+		has_character_flag = ateoe_conq_scourge
+		AND = {
+			NOT = { has_character_flag = ateoe_conq_lieutenant }
+			OR = {
+				has_character_flag = ateoe_conq_kim
+				has_character_flag = ateoe_conq_sanmin
+				has_character_flag = ateoe_conq_otter
+				has_character_flag = ateoe_conq_canoe
+				has_character_flag = ateoe_conq_kelly
+				has_character_flag = ateoe_conq_deer
+				has_character_flag = ateoe_conq_madan
+				has_character_flag = ateoe_conq_parma
+			}
+		}
+	}
+}
+
+# Any scope: TRUE if a living, uncollapsed Conqueror of that specific type already exists on the map.
+ateoe_conq_type_live_kim = {
+	any_playable_ruler = {
+		has_character_flag = ateoe_conq_kim
+		is_alive = yes
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_lieutenant }
+	}
+}
+ateoe_conq_type_live_sanmin = {
+	any_playable_ruler = {
+		has_character_flag = ateoe_conq_sanmin
+		is_alive = yes
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_lieutenant }
+	}
+}
+ateoe_conq_type_live_otter = {
+	any_playable_ruler = {
+		has_character_flag = ateoe_conq_otter
+		is_alive = yes
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_lieutenant }
+	}
+}
+ateoe_conq_type_live_canoe = {
+	any_playable_ruler = {
+		has_character_flag = ateoe_conq_canoe
+		is_alive = yes
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_lieutenant }
+	}
+}
+ateoe_conq_type_live_kelly = {
+	any_playable_ruler = {
+		has_character_flag = ateoe_conq_kelly
+		is_alive = yes
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_lieutenant }
+	}
+}
+ateoe_conq_type_live_deer = {
+	any_playable_ruler = {
+		has_character_flag = ateoe_conq_deer
+		is_alive = yes
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_lieutenant }
+	}
+}
+ateoe_conq_type_live_madan = {
+	any_playable_ruler = {
+		has_character_flag = ateoe_conq_madan
+		is_alive = yes
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_lieutenant }
+	}
+}
+ateoe_conq_type_live_parma = {
+	any_playable_ruler = {
+		has_character_flag = ateoe_conq_parma
+		is_alive = yes
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_lieutenant }
+	}
+}
+
+# Character scope, PREV = the Scourge: an independent ruler the war engine may attack.
+ateoe_conq_valid_victim_trigger = {
+	is_alive = yes
+	independent = yes
+	is_landed = yes
+	mercenary = no
+	in_revolt = no
+	NOT = { has_character_flag = ateoe_conq_scourge }
+	NOT = { ateoe_conq_story_char_live = yes }
+	NOT = { character = PREV }
+	NOT = { is_allied_with = PREV }
+	NOT = { war_with = PREV }
+	NOT = { is_tributary = { suzerain = PREV } }
+	any_realm_title = { tier = COUNT }
+}
+
+# --- Seed provinces for the random launcher (ateoe_conq.60): province scope, owned by an AI, not its owner's capital ---
+ateoe_conq_seed_prov_base = {
+	# capitals allowed too: island realms are often a single county
+	owner = {
+		ai = yes
+		is_alive = yes
+		NOT = { has_character_flag = ateoe_conq_scourge }
+		NOT = { ateoe_conq_story_char_live = yes }
+		top_liege = { ai = yes }
+	}
+}
+ateoe_conq_seed_prov_kim = {
+	has_global_flag = awu_china_shattered
+	ateoe_conq_seed_prov_base = yes
+	kingdom = { title = k_samhan_gwanbuk }
+}
+ateoe_conq_seed_prov_sanmin = { ateoe_conq_seed_prov_base = yes kingdom = { title = k_min_taiwan } }
+ateoe_conq_seed_prov_canoe = {
+	ateoe_conq_seed_prov_base = yes
+	OR = { empire = { title = e_awu_papua_bismarck } empire = { title = e_awu_maharlika } }
+}
+ateoe_conq_seed_prov_kelly = {
+	ateoe_conq_seed_prov_base = yes
+	empire = { title = e_awu_terra_australis }
+}
+ateoe_conq_seed_prov_deer = {
+	ateoe_conq_seed_prov_base = yes
+	empire = { title = e_awu_turan }
+}
+ateoe_conq_seed_prov_madan = {
+	ateoe_conq_seed_prov_base = yes
+	OR = {
+		kingdom = { title = k_nepal }
+		empire = { title = e_himalaya }
+	}
+}
+ateoe_conq_seed_prov_parma = {
+	ateoe_conq_seed_prov_base = yes
+	OR = {
+		empire = { title = e_awu_ural_tobol }
+		empire = { title = e_awu_baikal_angara }
+	}
+	OR = {
+		culture = tobolskiy
+		culture = sibiri
+		culture = baikalsky
+		culture = irtysh
+		culture = starozhil
+		culture = kolymchan
+		culture = amursky
+		culture = guran
+		culture = zelenoklyn
+		culture = sajalinski
+	}
+}
+ateoe_conq_seed_prov_parma_fallback = {
+	ateoe_conq_seed_prov_base = yes
+	OR = {
+		empire = { title = e_awu_ural_tobol }
+		empire = { title = e_awu_baikal_angara }
+	}
+}
+
+# --- v2 ---
+# Scourge scope: every lieutenant is lost (counters are character flags ateoe_conq_lt_count_N / ateoe_conq_lt_lost_N).
+ateoe_conq_all_lost_trigger = {
+	OR = {
+		AND = {
+			has_character_flag = ateoe_conq_lt_count_1
+			has_character_flag = ateoe_conq_lt_lost_1
+			NOT = { has_character_flag = ateoe_conq_lt_count_2 }
+		}
+		AND = {
+			has_character_flag = ateoe_conq_lt_count_2
+			has_character_flag = ateoe_conq_lt_lost_2
+			NOT = { has_character_flag = ateoe_conq_lt_count_3 }
+		}
+		AND = {
+			has_character_flag = ateoe_conq_lt_count_3
+			has_character_flag = ateoe_conq_lt_lost_3
+			NOT = { has_character_flag = ateoe_conq_lt_count_4 }
+		}
+		AND = {
+			has_character_flag = ateoe_conq_lt_count_4
+			has_character_flag = ateoe_conq_lt_lost_4
+			NOT = { has_character_flag = ateoe_conq_lt_count_5 }
+		}
+		AND = {
+			has_character_flag = ateoe_conq_lt_count_5
+			has_character_flag = ateoe_conq_lt_lost_5
+			NOT = { has_character_flag = ateoe_conq_lt_count_6 }
+		}
+		AND = {
+			has_character_flag = ateoe_conq_lt_count_6
+			has_character_flag = ateoe_conq_lt_lost_6
+		}
+	}
+}
+
+# Lieutenant scope: this lieutenant is lost (dead, or a prisoner of someone other than the Scourge).
+ateoe_conq_lt_lost_trigger = {
+	OR = {
+		is_alive = no
+		AND = {
+			prisoner = yes
+			NOT = { host = { has_character_flag = ateoe_conq_scourge } }
+		}
+	}
+}
+
+# Lieutenant scope: serves a currently living Scourge of the matching type (multi-Conqueror safe).
+ateoe_conq_lt_serves_trigger = {
+	OR = {
+		AND = { has_character_flag = ateoe_conq_lt_kim ateoe_conq_type_live_kim = yes }
+		AND = { has_character_flag = ateoe_conq_lt_sanmin ateoe_conq_type_live_sanmin = yes }
+		AND = { has_character_flag = ateoe_conq_lt_otter ateoe_conq_type_live_otter = yes }
+		AND = { has_character_flag = ateoe_conq_lt_canoe ateoe_conq_type_live_canoe = yes }
+		AND = { has_character_flag = ateoe_conq_lt_kelly ateoe_conq_type_live_kelly = yes }
+		AND = { has_character_flag = ateoe_conq_lt_deer ateoe_conq_type_live_deer = yes }
+		AND = { has_character_flag = ateoe_conq_lt_madan ateoe_conq_type_live_madan = yes }
+		AND = { has_character_flag = ateoe_conq_lt_parma ateoe_conq_type_live_parma = yes }
+	}
+}
+
+# Lieutenant scope: belongs specifically to event_target:ateoe_conq_fallen (for Diadochi partition at Rotura).
+ateoe_conq_lt_matches_fallen_trigger = {
+	OR = {
+		AND = { has_character_flag = ateoe_conq_lt_kim event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_kim } }
+		AND = { has_character_flag = ateoe_conq_lt_sanmin event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_sanmin } }
+		AND = { has_character_flag = ateoe_conq_lt_otter event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_otter } }
+		AND = { has_character_flag = ateoe_conq_lt_canoe event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_canoe } }
+		AND = { has_character_flag = ateoe_conq_lt_kelly event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_kelly } }
+		AND = { has_character_flag = ateoe_conq_lt_deer event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_deer } }
+		AND = { has_character_flag = ateoe_conq_lt_madan event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_madan } }
+		AND = { has_character_flag = ateoe_conq_lt_parma event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_parma } }
+	}
+}
+
+# Lieutenant scope: a living lieutenant who can inherit in the Rotura.
+ateoe_conq_lt_living_trigger = {
+	has_character_flag = ateoe_conq_lieutenant
+	is_alive = yes
+	prisoner = no
+	NOT = { has_character_flag = ateoe_conq_lt_gone }
+}
+
+# Victim scope, PREV = the Scourge: size scaling. Early he prefers rulers up to realm_size 80; unlimited once >= 40.
+ateoe_conq_victim_size_ok = {
+	OR = {
+		PREV = { realm_size = 40 }
+		NOT = { realm_size = 80 }
+	}
+}
+
+# Victim scope: coastal realm (canoe raids).
+ateoe_conq_victim_coastal = {
+	any_realm_province = { is_coastal = yes }
+}
+
+# Victim preferences per type (first and second choice).
+ateoe_conq_pref_kim_1 = { culture_group = korean }
+ateoe_conq_pref_kim_2 = {
+	OR = {
+		culture = chaoxianzu
+		culture = dongbei
+		culture_group = tungusic
+	}
+}
+ateoe_conq_pref_sanmin_1 = {
+	culture_group = han
+	capital_scope = {
+		OR = {
+			region = custom_shandong
+			region = custom_zhili
+			region = custom_henan
+			region = custom_shanxi
+			region = custom_shaanxi
+			region = custom_liaoning
+			region = custom_jilin
+			region = custom_heilongjiang
+			region = custom_inner_mongolia
+			region = custom_gansu
+			region = custom_ningxia
+			region = custom_xibei
+			region = custom_jiangsu
+			region = custom_anhui
+		}
+	}
+}
+ateoe_conq_pref_sanmin_2 = { culture_group = han }
+
+# Kelly: Australia first, then Indonesia and adjacent archipelagos.
+ateoe_conq_pref_kelly_1 = {
+	capital_scope = { empire = { title = e_awu_terra_australis } }
+}
+ateoe_conq_pref_kelly_2 = {
+	capital_scope = {
+		OR = {
+			empire = { title = e_awu_banda_especias }
+			empire = { title = e_awu_papua_bismarck }
+			empire = { title = e_awu_tanjungpura }
+			empire = { title = e_awu_jawadwipa }
+			empire = { title = e_awu_suvarnadvipa }
+			empire = { title = e_awu_malaka_peninsula }
+		}
+	}
+}
+
+# Deer: Kazakhstan/Xinjiang first, then straight for any coastal realm, marching through the Eurasia corridor.
+ateoe_conq_pref_deer_1 = {
+	capital_scope = {
+		OR = {
+			empire = { title = e_awu_turan }
+			empire = { title = e_awu_tarim }
+		}
+	}
+}
+ateoe_conq_pref_deer_2 = {
+	any_realm_province = { is_coastal = yes }
+}
+ateoe_conq_pref_deer_3 = {
+	capital_scope = {
+		OR = {
+			empire = { title = e_awu_khangai }
+			empire = { title = e_awu_ob_altai }
+			empire = { title = e_awu_bod }
+			empire = { title = e_himalaya }
+			empire = { title = e_awu_ural_tobol }
+			empire = { title = e_magadha }
+			empire = { title = e_awu_vanga_brahmaputra }
+			empire = { title = e_kalinga }
+			empire = { title = e_awu_guanzhong_hexi }
+			empire = { title = e_awu_yanyun }
+			empire = { title = e_awu_jiangnan }
+		}
+	}
+}
+
+# Madan: Himalaya and Tibet first, then northern and eastern India and Burma.
+ateoe_conq_pref_madan_1 = {
+	capital_scope = {
+		OR = {
+			empire = { title = e_himalaya }
+			empire = { title = e_awu_bod }
+		}
+	}
+}
+ateoe_conq_pref_madan_2 = {
+	capital_scope = {
+		OR = {
+			empire = { title = e_magadha }
+			empire = { title = e_awu_vanga_brahmaputra }
+			empire = { title = e_kalinga }
+			empire = { title = e_awu_irrawaddy }
+		}
+	}
+}
+
+# Parma: Russian Siberia first, then Steppe, Manchuria, Korea, North China, Kamchatka.
+ateoe_conq_pref_parma_1 = {
+	capital_scope = {
+		OR = {
+			empire = { title = e_awu_ural_tobol }
+			empire = { title = e_awu_baikal_angara }
+			empire = { title = e_awu_primorie_sajalin }
+			empire = { title = e_awu_ob_altai }
+			empire = { title = e_awu_lena_arctic }
+		}
+	}
+}
+ateoe_conq_pref_parma_2 = {
+	capital_scope = {
+		OR = {
+			empire = { title = e_awu_turan }
+			empire = { title = e_awu_khangai }
+			empire = { title = e_awu_liao_songhua }
+			empire = { title = e_awu_samhan }
+			empire = { title = e_awu_yanyun }
+			empire = { title = e_awu_bering_okhotsk }
+		}
+	}
+}
+
+# Province scope: the twice-baptized rise here first (pugang provinces or flood-afflicted ones).
+ateoe_conq_otter_pref_prov = {
+	OR = {
+		religion = zhen_mo
+		religion = catholic
+		religion = pugang
+		has_province_modifier = ateoe_ds_flood
+		has_province_modifier = ateoe_ds_afflicted
+	}
+}
+
+# Player scope: a player who should be offered a posture.
+ateoe_conq_posture_candidate = {
+	ai = no
+	independent = yes
+	is_ruler = yes
+	NOT = { has_character_flag = ateoe_conq_p_asked }
+	NOT = { has_character_flag = ateoe_conq_scourge }
+}
+
+# Controller scope (any character): disaster-linked weights.
+ateoe_conq_disaster_kim = {
+	any_province = {
+		OR = {
+			has_province_modifier = ateoe_ds_drought
+			has_province_modifier = ateoe_ds_locust
+			has_province_modifier = ateoe_ds_crater
+		}
+		culture_group = korean
+	}
+}
+ateoe_conq_disaster_otter = {
+	any_province = { has_province_modifier = ateoe_ds_flood }
+}
+ateoe_conq_disaster_canoe = {
+	any_province = {
+		OR = {
+			has_province_modifier = ateoe_ds_typhoon
+			has_province_modifier = ateoe_ds_tsunami
+		}
+		OR = {
+			empire = { title = e_awu_papua_bismarck }
+			empire = { title = e_awu_maharlika }
+		}
+	}
+}
+ateoe_conq_disaster_sanmin = {
+	any_independent_ruler = {
+		culture_group = han
+		war = yes
+	}
+}
+ateoe_conq_disaster_kelly = {
+	any_province = {
+		OR = {
+			has_province_modifier = ateoe_ds_drought
+			has_province_modifier = ateoe_ds_rust
+		}
+		empire = { title = e_awu_terra_australis }
+	}
+}
+ateoe_conq_disaster_deer = {
+	any_province = {
+		OR = {
+			has_province_modifier = ateoe_ds_drought
+			has_province_modifier = ateoe_ds_locust
+		}
+		empire = { title = e_awu_turan }
+	}
+}
+ateoe_conq_disaster_madan = {
+	any_province = {
+		OR = {
+			has_province_modifier = ateoe_ds_quake
+			has_province_modifier = ateoe_ds_flood
+		}
+		OR = {
+			kingdom = { title = k_nepal }
+			empire = { title = e_himalaya }
+		}
+	}
+}
+ateoe_conq_disaster_parma = {
+	any_province = {
+		OR = {
+			has_province_modifier = ateoe_ds_miasma
+			has_province_modifier = ateoe_ds_acidrain
+			has_province_modifier = ateoe_ds_drought
+		}
+		OR = {
+			empire = { title = e_awu_ural_tobol }
+			empire = { title = e_awu_baikal_angara }
+		}
+	}
+}

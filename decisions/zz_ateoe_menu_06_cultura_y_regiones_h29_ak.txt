@@ -1,0 +1,332 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_menu_06_cultura_y_regiones_h29_ak.txt)
+
+decisions = {
+	ateoe_h29_ak_cult_alaskan_taps_salvage = {
+		only_playable = yes
+		ai_check_interval = 60
+		potential = {
+			culture = alaskan
+			OR = { ai = yes has_character_flag = ateoe_ui_show_cultura }
+			is_landed = yes
+			age = 16
+		}
+		allow = {
+			prisoner = no
+			war = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			scaled_wealth = { value = 0.15 min = 25 max = 95 }
+			NOT = { has_character_modifier = ateoe_h29_ak_cd_taps_salvage }
+		}
+		effect = {
+			scaled_wealth = { value = -0.15 min = -25 max = -95 }
+			add_character_modifier = { name = ateoe_h29_ak_cd_taps_salvage years = 10 hidden = yes }
+			custom_tooltip = { text = ateoe_h29_ak_cult_alaskan_taps_salvage_tt }
+			hidden_tooltip = { character_event = { id = ateoe_h29_ak.60 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 1.6 trait = diligent }
+		}
+	}
+
+	ateoe_h29_ak_cult_unangan_iqyax_raid = {
+		only_playable = yes
+		ai_check_interval = 60
+		potential = {
+			culture = unangan
+			OR = { ai = yes has_character_flag = ateoe_ui_show_cultura }
+			is_landed = yes
+			age = 16
+		}
+		allow = {
+			prisoner = no
+			war = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			any_demesne_province = { port = yes }
+			prestige = 50
+			scaled_wealth = { value = 0.12 min = 20 max = 80 }
+			NOT = { has_character_modifier = ateoe_h29_ak_cd_iqyax_raid }
+		}
+		effect = {
+			scaled_wealth = { value = -0.12 min = -20 max = -80 }
+			add_character_modifier = { name = ateoe_h29_ak_cd_iqyax_raid years = 10 hidden = yes }
+			custom_tooltip = { text = ateoe_h29_ak_cult_unangan_iqyax_raid_tt }
+			hidden_tooltip = { character_event = { id = ateoe_h29_ak.70 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 1.8 trait = brave }
+		}
+	}
+
+	ateoe_h29_ak_cult_alutiiq_kamleika_guild = {
+		only_playable = yes
+		ai_check_interval = 60
+		potential = {
+			culture = alutiiq
+			OR = { ai = yes has_character_flag = ateoe_ui_show_cultura }
+			is_landed = yes
+			age = 16
+		}
+		allow = {
+			prisoner = no
+			war = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			any_demesne_province = { port = yes }
+			scaled_wealth = { value = 0.12 min = 20 max = 80 }
+			NOT = { has_character_modifier = ateoe_h29_ak_cd_kamleika_guild }
+		}
+		effect = {
+			scaled_wealth = { value = -0.12 min = -20 max = -80 }
+			add_character_modifier = { name = ateoe_h29_ak_cd_kamleika_guild years = 10 hidden = yes }
+			custom_tooltip = { text = ateoe_h29_ak_cult_alutiiq_kamleika_guild_tt }
+			hidden_tooltip = { character_event = { id = ateoe_h29_ak.80 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 1.6 trait = diligent }
+		}
+	}
+}
+
+targetted_decisions = {
+	ateoe_h29_ak_cult_alaskan_ice_wager = {
+		only_playable = yes
+		filter = vassals
+		ai_target_filter = vassals
+		ai_check_interval = 60
+		from_potential = {
+			is_playable = yes
+			prisoner = no
+			culture = alaskan
+		}
+		potential = {
+			is_adult = yes
+			NOT = { character = FROM }
+			prisoner = no
+		}
+		allow = {
+			FROM = {
+				prisoner = no
+				NOT = { trait = incapable }
+				wealth = 20
+				month = 1
+				NOT = { month = 5 }
+				NOT = { has_character_modifier = ateoe_h29_ak_cd_ice_wager }
+			}
+		}
+		effect = {
+			save_event_target_as = ak_td_target
+			FROM = {
+				wealth = -20
+				add_character_modifier = { name = ateoe_h29_ak_cd_ice_wager years = 4 hidden = yes }
+				character_event = { id = ateoe_h29_ak.65 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.15
+		}
+	}
+
+	ateoe_h29_ak_cult_unangan_drift_beach = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = vassals
+		ai_check_interval = 60
+		from_potential = {
+			is_playable = yes
+			prisoner = no
+			culture = unangan
+		}
+		potential = {
+			is_adult = yes
+			NOT = { character = FROM }
+			prisoner = no
+		}
+		allow = {
+			FROM = {
+				prisoner = no
+				NOT = { trait = incapable }
+				wealth = 30
+				any_demesne_province = { port = yes }
+				NOT = { has_character_modifier = ateoe_h29_ak_cd_drift_beach }
+			}
+		}
+		effect = {
+			save_event_target_as = ak_td_target
+			FROM = {
+				wealth = -30
+				add_character_modifier = { name = ateoe_h29_ak_cd_drift_beach years = 8 hidden = yes }
+				character_event = { id = ateoe_h29_ak.74 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.15
+		}
+	}
+
+	ateoe_h29_ak_cult_alutiiq_visor_carver = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = vassals
+		ai_check_interval = 60
+		from_potential = {
+			is_playable = yes
+			prisoner = no
+			culture = alutiiq
+		}
+		potential = {
+			is_adult = yes
+			NOT = { character = FROM }
+			prisoner = no
+			NOT = { has_character_modifier = ateoe_h29_ak_dm_alutiiq_visor_honor }
+		}
+		allow = {
+			FROM = {
+				prisoner = no
+				NOT = { trait = incapable }
+				wealth = 30
+				prestige = 30
+				NOT = { has_character_modifier = ateoe_h29_ak_cd_visor_carver }
+			}
+		}
+		effect = {
+			save_event_target_as = ak_td_target
+			FROM = {
+				wealth = -30
+				prestige = -30
+				add_character_modifier = { name = ateoe_h29_ak_cd_visor_carver years = 7 hidden = yes }
+				character_event = { id = ateoe_h29_ak.84 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.15
+		}
+	}
+}
+
+title_decisions = {
+	ateoe_h29_ak_cult_alaskan_sled_relay = {
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		ai_check_interval = 60
+		from_potential = {
+			is_playable = yes
+			culture = alaskan
+		}
+		potential = {
+			tier = COUNT
+			holder_scope = { character = FROM }
+			location = {
+				NOT = { has_province_modifier = ateoe_h29_ak_pm_sled_relay }
+			}
+		}
+		allow = {
+			FROM = {
+				prisoner = no
+				NOT = { trait = incapable }
+				wealth = 45
+			}
+		}
+		effect = {
+			location = { save_event_target_as = ak_prov_target }
+			FROM = {
+				wealth = -45
+				character_event = { id = ateoe_h29_ak.63 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.15
+		}
+	}
+
+	ateoe_h29_ak_cult_unangan_oil_cairns = {
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		ai_check_interval = 60
+		from_potential = {
+			is_playable = yes
+			culture = unangan
+		}
+		potential = {
+			tier = COUNT
+			holder_scope = { character = FROM }
+			location = {
+				port = yes
+				NOT = { has_province_modifier = ateoe_h29_ak_pm_oil_cairns }
+			}
+		}
+		allow = {
+			FROM = {
+				prisoner = no
+				NOT = { trait = incapable }
+				wealth = 40
+			}
+		}
+		effect = {
+			location = { save_event_target_as = ak_prov_target }
+			FROM = {
+				wealth = -40
+				character_event = { id = ateoe_h29_ak.73 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.15
+		}
+	}
+}
+
+settlement_decisions = {
+	ateoe_h29_ak_cult_alutiiq_alder_smokehouse = {
+		only_playable = yes
+		filter = sub_realm_owned
+		ai_target_filter = sub_realm_owned
+		ai_check_interval = 60
+		from_potential = {
+			is_playable = yes
+			culture = alutiiq
+		}
+		potential = {
+			OR = {
+				holding_type = city
+				holding_type = castle
+				holding_type = tribal
+			}
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_vassal_or_below = FROM
+				}
+			}
+			location = {
+				port = yes
+				NOT = { has_province_modifier = ateoe_h29_ak_pm_alder_smokehouse }
+			}
+		}
+		allow = {
+			FROM = {
+				prisoner = no
+				NOT = { trait = incapable }
+				wealth = 40
+			}
+		}
+		effect = {
+			location = { save_event_target_as = ak_prov_target }
+			FROM = {
+				wealth = -40
+				character_event = { id = ateoe_h29_ak.83 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.15
+		}
+	}
+}

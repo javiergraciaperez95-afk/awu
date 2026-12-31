@@ -1,0 +1,68 @@
+# ATEOE: Founding / Enthronement of the Ekushey Papacy (The Bangla Academy)
+namespace = ateoe_ekushey_papacy
+
+narrative_event = {
+	id = ateoe_ekushey_papacy.1
+	title = ateoe_ekushey_papacy.1.t
+	desc = ateoe_ekushey_papacy.1.desc
+	picture = GFX_evt_ateoe_eku_shaheed_minar
+	border = GFX_event_narrative_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = {
+		activate_title = { title = k_ekushey status = yes }
+		religion_authority = {
+			modifier = ateoe_eku_academy_founded
+			years = 30
+		}
+		create_random_priest = {
+			random_traits = yes
+			religion = ekushey
+			culture = bengali
+			dynasty = random
+			age = 42
+			attributes = {
+				learning = 12
+				diplomacy = 8
+			}
+		}
+		new_character = {
+			add_trait = scholarly_theologian
+			add_trait = zealous
+			k_ekushey = {
+				grant_title = PREV
+			}
+			set_government_type = theocracy_government
+			opinion = {
+				who = ROOT
+				modifier = opinion_my_reformer
+				years = 50
+			}
+			save_event_target_as = new_grand_lipikar
+		}
+		prestige = 500
+	}
+
+	option = {
+		name = ateoe_ekushey_papacy.1.a
+		ai_chance = { factor = 60 }
+		piety = 250
+		prestige = 250
+		event_target:new_grand_lipikar = {
+			set_defacto_liege = THIS
+		}
+	}
+
+	option = {
+		name = ateoe_ekushey_papacy.1.b
+		trigger = {
+			tier = EMPEROR
+		}
+		ai_chance = { factor = 40 }
+		piety = 150
+		event_target:new_grand_lipikar = {
+			set_defacto_liege = ROOT
+		}
+	}
+}

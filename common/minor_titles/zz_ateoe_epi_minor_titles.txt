@@ -1,0 +1,59 @@
+# ATEO Expanded - Epidemics & Public Health Overhaul
+# Sanitary Commissioner / Quarantine Warden minor title.
+
+title_ateoe_sanitary_warden = {
+	dignity = 1.0
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 12
+	monthly_salary = 0.15
+	monthly_prestige = 0.45
+	is_high_prio = yes
+	attribute = stewardship
+	revoke_allowed = yes
+	message = yes
+
+	allowed_to_grant = {
+		OR = {
+			higher_real_tier_than = BARON
+			is_patrician = yes
+		}
+	}
+
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+		NOT = { trait = in_hiding }
+		NOT = { primary_title = { temporary = yes } }
+		OR = {
+			male_can_hold_minor_title_trigger = yes
+			female_can_hold_minor_title_trigger = yes
+		}
+		OR = {
+			stewardship = 8
+			learning = 8
+			trait = physician
+			society_member_of = ateoe_white_thread
+			society_member_of = ateoe_lantern_archive
+		}
+	}
+
+	revoke_trigger = {
+		always = yes
+	}
+
+	gain_effect = {
+		remove_character_modifier = ateoe_epi_warden_office
+		add_character_modifier = { name = ateoe_epi_warden_office duration = -1 }
+	}
+	lose_effect = {
+		remove_character_modifier = ateoe_epi_warden_office
+	}
+	retire_effect = {
+		remove_character_modifier = ateoe_epi_warden_office
+	}
+	death_effect = {
+		remove_character_modifier = ateoe_epi_warden_office
+	}
+}

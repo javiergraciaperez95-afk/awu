@@ -1,0 +1,2325 @@
+# ATEO Expanded - The Night Bazaar (secret society, zz_ateoe_soc_bazaar_*).
+#   1-5     Join: interest dispatcher (1), welcome (2), initiation rite (3), ask-to-join gate (4), rank-up (5)
+#   10-73   Powers: buy secret (10-12), fence goods (20), hire the knife (30-33), launder coin (40),
+#           bribe a councillor (50), forge a claim (60), Market Panic (70-73, world-wide, 10-year global cooldown)
+#   200-212 Discovery: member exposed (200), member notified (201), liege purge (210), covered up by a member liege (212)
+#   300-306 The Chronicle of the Night Bazaar (decision ateoe_soc_bazaar_read_chronicle)
+#   399-415 Quests: tombola (399), offers (401-406), completions (410-415)
+#   490     Backup completion check for the targeted knot quest (bi-yearly pulse)
+#   500-511 Random member events (named list ateoe_bazaar_pulse on on_society_bi_yearly_pulse)
+#   900     One-shot seeding of ~25 AI members into an existing save (on_yearly_pulse, global flag ateoe_soc_bazaar_seeded)
+
+namespace = ateoe_soc_bazaar
+
+character_event = {
+	id = ateoe_soc_bazaar.1
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		is_in_society = no
+		interested_in_society = ateoe_night_bazaar
+		NOT = { has_character_flag = ateoe_baz_invite_sent }
+	}
+	immediate = {
+		set_character_flag = ateoe_baz_invite_sent
+		set_character_flag = ateoe_secinit_target_bazaar
+		character_event = { id = ateoe_secinit.10 days = 12 random = 15 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.4
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		is_in_society = no
+		NOT = { has_character_flag = ateoe_secinit_active }
+		FROM = { is_society = ateoe_night_bazaar }
+	}
+	immediate = {
+		set_character_flag = ateoe_baz_via_ask
+		set_character_flag = ateoe_secinit_target_bazaar
+		character_event = { id = ateoe_secinit.10 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.3
+	title = ateoe_soc_bazaar_3_t
+	desc = ateoe_soc_bazaar_3_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		is_in_society = no
+		prisoner = no
+		can_join_society = ateoe_night_bazaar
+		OR = {
+			interested_in_society = ateoe_night_bazaar
+			has_character_flag = ateoe_baz_via_ask
+		}
+	}
+	fail_trigger_effect = {
+		clr_character_flag = ateoe_baz_invite_sent
+		clr_character_flag = ateoe_baz_via_ask
+	}
+	immediate = {
+		set_character_flag = society_join_block
+	}
+	option = {
+		name = ateoe_soc_bazaar_3_a
+		join_society = ateoe_night_bazaar
+		clr_character_flag = society_join_block
+		clr_character_flag = ateoe_baz_invite_sent
+		clr_character_flag = ateoe_baz_via_ask
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_3_b
+		clr_character_flag = society_join_block
+		clr_character_flag = ateoe_baz_invite_sent
+		clr_character_flag = ateoe_baz_via_ask
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.2
+	title = ateoe_soc_bazaar_2_t
+	desc = ateoe_soc_bazaar_2_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		has_game_started = yes
+		society_member_of = ateoe_night_bazaar
+	}
+	option = {
+		name = ateoe_soc_bazaar_2_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.5
+	title = ateoe_soc_bazaar_5_t
+	desc = {
+		trigger = { society_rank == 2 }
+		text = ateoe_soc_bazaar_5_d0
+	}
+	desc = {
+		trigger = { society_rank == 3 }
+		text = ateoe_soc_bazaar_5_d1
+	}
+	desc = {
+		trigger = { society_rank == 4 }
+		text = ateoe_soc_bazaar_5_d2
+	}
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		society_member_of = ateoe_night_bazaar
+	}
+	option = {
+		name = ateoe_soc_bazaar_5_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.8
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		FROM = { is_society = ateoe_night_bazaar }
+	}
+	immediate = {
+		clr_character_flag = ateoe_baz_invite_sent
+		clr_character_flag = ateoe_baz_via_ask
+		clr_character_flag = ateoe_secinit_target_bazaar
+		clr_character_flag = ateoe_baz_knife_sent
+		clr_character_flag = ateoe_baz_auctioned_one
+		clr_character_flag = ateoe_qpick_1
+		clr_character_flag = ateoe_qpick_2
+		clr_character_flag = ateoe_qpick_3
+		clr_character_flag = ateoe_qpick_4
+		clr_character_flag = ateoe_qpick_5
+		clr_character_flag = ateoe_qpick_6
+		if = { limit = { has_quest = ateoe_bazaar_q_fence } clr_quest = { id = ateoe_bazaar_q_fence failure = yes } }
+		if = { limit = { has_quest = ateoe_bazaar_q_secret } clr_quest = { id = ateoe_bazaar_q_secret failure = yes } }
+		if = { limit = { has_quest = ateoe_bazaar_q_knot } clr_quest = { id = ateoe_bazaar_q_knot failure = yes } }
+		if = { limit = { has_quest = ateoe_bazaar_q_auction } clr_quest = { id = ateoe_bazaar_q_auction failure = yes } }
+		if = { limit = { has_quest = ateoe_bazaar_q_knife } clr_quest = { id = ateoe_bazaar_q_knife failure = yes } }
+		if = { limit = { has_quest = ateoe_bazaar_q_claim } clr_quest = { id = ateoe_bazaar_q_claim failure = yes } }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.10
+	title = ateoe_soc_bazaar_10_t
+	desc = ateoe_soc_bazaar_10_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_quest = ateoe_bazaar_q_knot }
+			random_quest_target = { save_event_target_as = baz_mark }
+		}
+		if = {
+			limit = { NOT = { event_target:baz_mark = { always = yes } } }
+			random_playable_ruler = {
+				limit = {
+					NOT = { character = ROOT }
+					is_within_diplo_range = ROOT
+					is_adult = yes
+					prisoner = no
+					NOT = { society_member_of = ateoe_night_bazaar }
+				}
+				save_event_target_as = baz_mark
+			}
+		}
+	}
+	option = {
+		name = ateoe_soc_bazaar_10_a
+		custom_tooltip = { text = ateoe_soc_bazaar_blackmail_tt }
+		hidden_effect = {
+			random_list = {
+				60 = {
+					character_event = { id = ateoe_soc_bazaar.11 }
+					modifier = { factor = 1.3 intrigue = 14 }
+					modifier = { factor = 0.6 event_target:baz_mark = { intrigue = 14 } }
+				}
+				40 = { character_event = { id = ateoe_soc_bazaar.12 } }
+			}
+		}
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_10_b
+		wealth = 36
+		change_society_currency = 20
+		event_target:baz_mark = { opinion = { who = ROOT modifier = opinion_improved_relations years = 3 } }
+		ai_chance = { factor = 30 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_10_c
+		add_character_modifier = { name = ateoe_bazaar_secret_kept years = 5 }
+		ai_chance = { factor = 10 }
+	}
+	after = {
+		if = {
+			limit = { has_quest = ateoe_bazaar_q_secret }
+			clr_quest = ateoe_bazaar_q_secret
+			character_event = { id = ateoe_soc_bazaar.411 days = 2 }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.11
+	title = ateoe_soc_bazaar_11_t
+	desc = ateoe_soc_bazaar_11_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	immediate = {
+		event_target:baz_mark = {
+			wealth = -90
+			add_character_modifier = { name = ateoe_bazaar_debt_knot years = 10 }
+			opinion = { who = ROOT modifier = opinion_threatened_me years = 5 }
+		}
+		wealth = 54
+		add_favor = event_target:baz_mark
+		if = {
+			limit = {
+				has_quest = ateoe_bazaar_q_knot
+				event_target:baz_mark = { is_quest_target_of = ROOT }
+			}
+			clr_quest = ateoe_bazaar_q_knot
+			character_event = { id = ateoe_soc_bazaar.412 }
+		}
+	}
+	option = {
+		name = ateoe_soc_bazaar_11_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.12
+	title = ateoe_soc_bazaar_12_t
+	desc = ateoe_soc_bazaar_12_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_bazaar_12_a
+		wealth = -70
+		event_target:baz_mark = { opinion = { who = ROOT modifier = opinion_betrayed years = 5 } }
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_12_b
+		event_target:baz_mark = { opinion = { who = ROOT modifier = opinion_betrayed years = 5 } }
+		random = { chance = 35 character_event = { id = ateoe_soc_bazaar.200 days = 10 random = 20 } }
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.20
+	title = ateoe_soc_bazaar_20_t
+	desc = ateoe_soc_bazaar_20_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_bazaar_20_a
+		wealth = 48
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_20_b
+		custom_tooltip = { text = ateoe_soc_bazaar_20_b_tt }
+		hidden_effect = {
+			random_list = {
+				70 = { wealth = 102 }
+				30 = {
+					wealth = 54
+					character_event = { id = ateoe_soc_bazaar.200 days = 10 random = 30 }
+				}
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_20_c
+		change_society_currency = 50
+		ai_chance = { factor = 20 }
+	}
+	after = {
+		if = {
+			limit = { has_quest = ateoe_bazaar_q_fence }
+			clr_quest = ateoe_bazaar_q_fence
+			character_event = { id = ateoe_soc_bazaar.410 days = 2 }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.30
+	title = ateoe_soc_bazaar_30_t
+	desc = ateoe_soc_bazaar_30_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_bazaar_30_a
+		custom_tooltip = { text = ateoe_soc_bazaar_30_a_tt }
+		hidden_effect = {
+			random_list = {
+				40 = {
+					character_event = { id = ateoe_soc_bazaar.31 days = 3 random = 10 }
+					modifier = { factor = 0.6 event_target:baz_knife_target = { higher_tier_than = DUKE } }
+					modifier = { factor = 0.7 event_target:baz_knife_target = { intrigue = 15 } }
+					modifier = { factor = 1.3 intrigue = 14 }
+				}
+				25 = {
+					character_event = { id = ateoe_soc_bazaar.32 days = 3 random = 10 }
+				}
+				25 = {
+					character_event = { id = ateoe_soc_bazaar.33 days = 3 random = 10 }
+					modifier = { factor = 1.4 event_target:baz_knife_target = { higher_tier_than = DUKE } }
+				}
+				10 = {
+					change_society_currency = 125
+				}
+			}
+		}
+		ai_chance = { factor = 85 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_30_b
+		change_society_currency = 200
+		remove_character_modifier = ateoe_bazaar_cd_hire_knife
+		ai_chance = { factor = 15 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.31
+	title = ateoe_soc_bazaar_31_t
+	desc = ateoe_soc_bazaar_31_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		event_target:baz_knife_target = { is_alive = yes }
+	}
+	immediate = {
+		event_target:baz_knife_target = { if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_murder_unknown killer = ROOT } } }
+		prestige = 6
+		if = {
+			limit = { has_quest = ateoe_bazaar_q_knife }
+			clr_quest = ateoe_bazaar_q_knife
+			character_event = { id = ateoe_soc_bazaar.414 days = 2 }
+		}
+	}
+	option = {
+		name = ateoe_soc_bazaar_31_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.32
+	title = ateoe_soc_bazaar_32_t
+	desc = ateoe_soc_bazaar_32_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		event_target:baz_knife_target = { is_alive = yes }
+	}
+	immediate = {
+		event_target:baz_knife_target = {
+			add_trait = wounded
+			opinion = { who = ROOT modifier = opinion_furious years = 3 }
+		}
+		if = {
+			limit = { has_quest = ateoe_bazaar_q_knife }
+			clr_quest = ateoe_bazaar_q_knife
+			character_event = { id = ateoe_soc_bazaar.414 days = 2 }
+		}
+	}
+	option = {
+		name = ateoe_soc_bazaar_32_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.33
+	title = ateoe_soc_bazaar_33_t
+	desc = ateoe_soc_bazaar_33_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	immediate = {
+		event_target:baz_knife_target = { opinion = { who = ROOT modifier = opinion_betrayed years = 10 } }
+		random = { chance = 50 character_event = { id = ateoe_soc_bazaar.200 days = 5 random = 15 } }
+		if = {
+			limit = { has_quest = ateoe_bazaar_q_knife }
+			clr_quest = ateoe_bazaar_q_knife
+			character_event = { id = ateoe_soc_bazaar.414 days = 2 }
+		}
+	}
+	option = {
+		name = ateoe_soc_bazaar_33_a
+		wealth = -60
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.40
+	title = ateoe_soc_bazaar_40_t
+	desc = ateoe_soc_bazaar_40_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_bazaar_40_a
+		wealth = 78
+		add_character_modifier = { name = ateoe_bazaar_clean_books years = 5 }
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_40_b
+		trigger = {
+			is_society_discovered = yes
+		}
+		clr_discovered_society = yes
+		remove_character_modifier = ateoe_bazaar_exposed
+		remove_character_modifier = under_suspicion
+		remove_character_modifier = highly_suspect
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_40_c
+		custom_tooltip = { text = ateoe_soc_bazaar_40_c_tt }
+		hidden_effect = {
+			random_list = {
+				70 = { wealth = 138 }
+				30 = {
+					wealth = 60
+					character_event = { id = ateoe_soc_bazaar.200 days = 20 random = 30 }
+				}
+			}
+		}
+		ai_chance = { factor = 15 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.50
+	title = ateoe_soc_bazaar_50_t
+	desc = ateoe_soc_bazaar_50_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { independent = no }
+			liege = {
+				random_courtier = {
+					limit = {
+						is_councillor = yes
+						is_adult = yes
+						prisoner = no
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_night_bazaar }
+					}
+					save_event_target_as = baz_councillor
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { event_target:baz_councillor = { always = yes } } }
+			random_courtier = {
+				limit = {
+					is_councillor = yes
+					is_adult = yes
+					prisoner = no
+					NOT = { character = ROOT }
+					NOT = { society_member_of = ateoe_night_bazaar }
+				}
+				save_event_target_as = baz_councillor
+			}
+		}
+	}
+	option = {
+		name = ateoe_soc_bazaar_50_a
+		event_target:baz_councillor = {
+			add_character_modifier = { name = ateoe_bazaar_debt_knot years = 10 }
+			opinion = { who = ROOT modifier = opinion_improved_relations years = 5 }
+		}
+		add_favor = event_target:baz_councillor
+		add_character_modifier = { name = ateoe_bazaar_friends_at_court years = 5 }
+		ai_chance = { factor = 70 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_50_b
+		trigger = {
+			wealth = 120
+		}
+		wealth = -120
+		event_target:baz_councillor = {
+			add_character_modifier = { name = ateoe_bazaar_debt_knot years = 10 }
+			opinion = { who = ROOT modifier = opinion_convinced years = 10 }
+		}
+		add_favor = event_target:baz_councillor
+		add_character_modifier = { name = ateoe_bazaar_friends_at_court years = 8 }
+		ai_chance = { factor = 25 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_50_c
+		change_society_currency = 200
+		ai_chance = { factor = 5 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.60
+	title = ateoe_soc_bazaar_60_t
+	desc = ateoe_soc_bazaar_60_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	immediate = {
+		random_neighbor_independent_ruler = {
+			limit = { NOT = { character = ROOT } }
+			save_event_target_as = baz_neighbour
+			random_realm_title = {
+				limit = { tier = COUNT }
+				save_event_target_as = baz_claim_title
+			}
+		}
+	}
+	option = {
+		name = ateoe_soc_bazaar_60_a
+		trigger = {
+			event_target:baz_claim_title = { always = yes }
+		}
+		event_target:baz_claim_title = { ROOT = { add_weak_claim = PREV } }
+		custom_tooltip = { text = ateoe_soc_bazaar_60_a_tt }
+		hidden_effect = {
+			random = {
+				chance = 30
+				event_target:baz_neighbour = { opinion = { who = ROOT modifier = opinion_claimed_my_title years = 10 } }
+			}
+			add_character_modifier = { name = ateoe_bazaar_forger_mark years = 5 }
+		}
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_60_b
+		change_society_currency = 200
+		ai_chance = { factor = 1 }
+	}
+	after = {
+		if = {
+			limit = { has_quest = ateoe_bazaar_q_claim }
+			clr_quest = ateoe_bazaar_q_claim
+			character_event = { id = ateoe_soc_bazaar.415 days = 2 }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.70
+	title = ateoe_soc_bazaar_70_t
+	desc = ateoe_soc_bazaar_70_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	immediate = {
+		set_global_flag = ateoe_soc_bazaar_panic_active
+		set_global_flag = ateoe_soc_bazaar_panic_cd
+		character_event = { id = ateoe_soc_bazaar.72 days = 1095 }
+		character_event = { id = ateoe_soc_bazaar.73 days = 3650 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_70_a
+		wealth = 240
+		add_character_modifier = { name = ateoe_bazaar_panic_profit years = 10 }
+		custom_tooltip = { text = ateoe_soc_bazaar_70_a_tt }
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					is_within_diplo_range = ROOT
+					NOT = { character = ROOT }
+					NOT = { has_character_modifier = ateoe_bazaar_panic_tax }
+					OR = { war_with = ROOT is_rival = ROOT }
+				}
+				wealth = -80
+				add_character_modifier = { name = ateoe_bazaar_panic_tax years = 5 }
+				character_event = { id = ateoe_soc_bazaar.71 }
+			}
+			while = {
+				count = 4
+				limit = { always = yes }
+				random_neighbor_independent_ruler = {
+					limit = {
+						NOT = { character = ROOT }
+						NOT = { has_character_modifier = ateoe_bazaar_panic_tax }
+					}
+					wealth = -60
+					add_character_modifier = { name = ateoe_bazaar_panic_tax years = 5 }
+					character_event = { id = ateoe_soc_bazaar.71 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 80
+			modifier = {
+				factor = 0
+				war = no
+				NOT = { any_rival = { is_ruler = yes } }
+			}
+		}
+	}
+	option = {
+		name = ateoe_soc_bazaar_70_b
+		wealth = 160
+		add_character_modifier = { name = ateoe_bazaar_panic_profit years = 6 }
+		add_character_modifier = { name = ateoe_bazaar_forger_mark years = 5 }
+		random = { chance = 35 character_event = { id = ateoe_soc_bazaar.200 days = 15 random = 20 } }
+		custom_tooltip = { text = ateoe_soc_bazaar_70_b_tt }
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.71
+	title = ateoe_soc_bazaar_71_t
+	desc = ateoe_soc_bazaar_71_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+	}
+	option = {
+		name = ateoe_soc_bazaar_71_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.72
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		clr_global_flag = ateoe_soc_bazaar_panic_active
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.73
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		clr_global_flag = ateoe_soc_bazaar_panic_cd
+	}
+}
+
+# Yearly-pulse safety net: clear global panic flags even if initiator died early
+character_event = {
+	id = ateoe_soc_bazaar.74
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+	ai = yes
+	trigger = {
+		ai = yes
+		OR = {
+			had_global_flag = { flag = ateoe_soc_bazaar_panic_active days = 1095 }
+			had_global_flag = { flag = ateoe_soc_bazaar_panic_cd days = 3650 }
+		}
+	}
+	immediate = {
+		if = {
+			limit = { had_global_flag = { flag = ateoe_soc_bazaar_panic_active days = 1095 } }
+			clr_global_flag = ateoe_soc_bazaar_panic_active
+		}
+		if = {
+			limit = { had_global_flag = { flag = ateoe_soc_bazaar_panic_cd days = 3650 } }
+			clr_global_flag = ateoe_soc_bazaar_panic_cd
+		}
+	}
+}
+
+# Interactive Masked Auction Chain (.80-.84) - awards 3 Bazaar artifacts!
+character_event = {
+	id = ateoe_soc_bazaar.80
+	title = ateoe_soc_bazaar_80_t
+	desc = ateoe_soc_bazaar_80_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_bazaar_80_a
+		trigger = {
+			NOT = { has_artifact = ateoe_art_bazaar_black_cord }
+		}
+		character_event = { id = ateoe_soc_bazaar.81 days = 5 }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_80_b
+		trigger = {
+			society_rank >= 3
+			NOT = { has_artifact = ateoe_art_bazaar_auction_mask }
+		}
+		character_event = { id = ateoe_soc_bazaar.82 days = 5 }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_80_c
+		trigger = {
+			society_rank >= 4
+			NOT = { has_artifact = ateoe_art_bazaar_debtors_ledger }
+		}
+		character_event = { id = ateoe_soc_bazaar.83 days = 5 }
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_80_d_opt
+		character_event = { id = ateoe_soc_bazaar.84 days = 5 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# Lot 1: Black Cord of Three Knots
+character_event = {
+	id = ateoe_soc_bazaar.81
+	title = ateoe_soc_bazaar_81_t
+	desc = ateoe_soc_bazaar_81_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_bazaar_81_a
+		trigger = { society_currency >= 100 }
+		change_society_currency = -100
+		custom_tooltip = { text = ateoe_soc_bazaar_81_a_tt }
+		hidden_effect = {
+			random_list = {
+				70 = {
+					modifier = { factor = 1.3 intrigue = 14 }
+					add_artifact = ateoe_art_bazaar_black_cord
+					if = {
+						limit = { has_quest = ateoe_bazaar_q_auction }
+						clr_quest = ateoe_bazaar_q_auction
+						character_event = { id = ateoe_soc_bazaar.413 days = 2 }
+					}
+				}
+				30 = {
+					change_society_currency = 40
+					character_event = { id = ateoe_soc_bazaar.200 days = 10 random = 15 }
+					if = {
+						limit = { has_quest = ateoe_bazaar_q_auction }
+						clr_quest = ateoe_bazaar_q_auction
+						character_event = { id = ateoe_soc_bazaar.413 days = 2 }
+					}
+				}
+			}
+		}
+		ai_chance = { factor = 65 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_81_b
+		trigger = { wealth = 80 }
+		wealth = -80
+		add_artifact = ateoe_art_bazaar_black_cord
+		random = { chance = 30 character_event = { id = ateoe_soc_bazaar.200 days = 12 random = 15 } }
+		if = {
+			limit = { has_quest = ateoe_bazaar_q_auction }
+			clr_quest = ateoe_bazaar_q_auction
+			character_event = { id = ateoe_soc_bazaar.413 days = 2 }
+		}
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_81_c
+		change_society_currency = 60
+		if = {
+			limit = { has_quest = ateoe_bazaar_q_auction }
+			clr_quest = { id = ateoe_bazaar_q_auction failure = yes }
+			add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+		}
+		ai_chance = { factor = 10 }
+	}
+}
+
+# Lot 2: Porcelain Auction Mask
+character_event = {
+	id = ateoe_soc_bazaar.82
+	title = ateoe_soc_bazaar_82_t
+	desc = ateoe_soc_bazaar_82_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_bazaar_82_a
+		trigger = { society_currency >= 180 }
+		change_society_currency = -180
+		custom_tooltip = { text = ateoe_soc_bazaar_82_a_tt }
+		hidden_effect = {
+			random_list = {
+				70 = {
+					modifier = { factor = 1.3 intrigue = 15 }
+					add_artifact = ateoe_art_bazaar_auction_mask
+					if = {
+						limit = { has_quest = ateoe_bazaar_q_auction }
+						clr_quest = ateoe_bazaar_q_auction
+						character_event = { id = ateoe_soc_bazaar.413 days = 2 }
+					}
+				}
+				30 = {
+					change_society_currency = 60
+					character_event = { id = ateoe_soc_bazaar.200 days = 10 random = 15 }
+					if = {
+						limit = { has_quest = ateoe_bazaar_q_auction }
+						clr_quest = ateoe_bazaar_q_auction
+						character_event = { id = ateoe_soc_bazaar.413 days = 2 }
+					}
+				}
+			}
+		}
+		ai_chance = { factor = 65 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_82_b
+		trigger = { wealth = 140 }
+		wealth = -140
+		add_artifact = ateoe_art_bazaar_auction_mask
+		random = { chance = 35 character_event = { id = ateoe_soc_bazaar.200 days = 12 random = 15 } }
+		if = {
+			limit = { has_quest = ateoe_bazaar_q_auction }
+			clr_quest = ateoe_bazaar_q_auction
+			character_event = { id = ateoe_soc_bazaar.413 days = 2 }
+		}
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_82_c
+		change_society_currency = 80
+		if = {
+			limit = { has_quest = ateoe_bazaar_q_auction }
+			clr_quest = { id = ateoe_bazaar_q_auction failure = yes }
+			add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+		}
+		ai_chance = { factor = 10 }
+	}
+}
+
+# Lot 3: The First Debtor's Ledger
+character_event = {
+	id = ateoe_soc_bazaar.83
+	title = ateoe_soc_bazaar_83_t
+	desc = ateoe_soc_bazaar_83_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_bazaar_83_a
+		trigger = { society_currency >= 280 }
+		change_society_currency = -280
+		custom_tooltip = { text = ateoe_soc_bazaar_83_a_tt }
+		hidden_effect = {
+			random_list = {
+				70 = {
+					modifier = { factor = 1.4 intrigue = 16 }
+					add_artifact = ateoe_art_bazaar_debtors_ledger
+					if = {
+						limit = { has_quest = ateoe_bazaar_q_auction }
+						clr_quest = ateoe_bazaar_q_auction
+						character_event = { id = ateoe_soc_bazaar.413 days = 2 }
+					}
+				}
+				30 = {
+					change_society_currency = 100
+					character_event = { id = ateoe_soc_bazaar.200 days = 10 random = 15 }
+					if = {
+						limit = { has_quest = ateoe_bazaar_q_auction }
+						clr_quest = ateoe_bazaar_q_auction
+						character_event = { id = ateoe_soc_bazaar.413 days = 2 }
+					}
+				}
+			}
+		}
+		ai_chance = { factor = 65 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_83_b
+		trigger = { wealth = 220 }
+		wealth = -220
+		add_artifact = ateoe_art_bazaar_debtors_ledger
+		random = { chance = 40 character_event = { id = ateoe_soc_bazaar.200 days = 12 random = 15 } }
+		if = {
+			limit = { has_quest = ateoe_bazaar_q_auction }
+			clr_quest = ateoe_bazaar_q_auction
+			character_event = { id = ateoe_soc_bazaar.413 days = 2 }
+		}
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_83_c
+		change_society_currency = 100
+		if = {
+			limit = { has_quest = ateoe_bazaar_q_auction }
+			clr_quest = { id = ateoe_bazaar_q_auction failure = yes }
+			add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+		}
+		ai_chance = { factor = 10 }
+	}
+}
+
+# Lot 4: Contraband & Immunity (fallback / repeatable)
+character_event = {
+	id = ateoe_soc_bazaar.84
+	title = ateoe_soc_bazaar_84_t
+	desc = ateoe_soc_bazaar_84_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_bazaar_84_a
+		wealth = 140
+		add_character_modifier = { name = ateoe_bazaar_clean_books years = 5 }
+		if = {
+			limit = { has_quest = ateoe_bazaar_q_auction }
+			clr_quest = ateoe_bazaar_q_auction
+			character_event = { id = ateoe_soc_bazaar.413 days = 2 }
+		}
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_84_b
+		clr_discovered_society = yes
+		remove_character_modifier = ateoe_bazaar_exposed
+		remove_character_modifier = under_suspicion
+		remove_character_modifier = highly_suspect
+		add_character_modifier = { name = ateoe_bazaar_secret_kept years = 4 }
+		if = {
+			limit = { has_quest = ateoe_bazaar_q_auction }
+			clr_quest = ateoe_bazaar_q_auction
+			character_event = { id = ateoe_soc_bazaar.413 days = 2 }
+		}
+		ai_chance = { factor = 50 }
+	}
+}
+
+# Targeted: Call in the Cord (.90)
+character_event = {
+	id = ateoe_soc_bazaar.90
+	title = ateoe_soc_bazaar_90_t
+	desc = ateoe_soc_bazaar_90_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_bazaar_90_a
+		wealth = 120
+		event_target:baz_cord_debtor = {
+			wealth = -120
+			remove_character_modifier = ateoe_bazaar_debt_knot
+			opinion = { who = ROOT modifier = opinion_ateoe_bazaar_called_cord years = 10 }
+		}
+		ai_chance = { factor = 45 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_90_b
+		add_favor = event_target:baz_cord_debtor
+		event_target:baz_cord_debtor = {
+			remove_character_modifier = ateoe_bazaar_debt_knot
+			opinion = { who = ROOT modifier = opinion_ateoe_bazaar_called_cord years = 10 }
+		}
+		add_character_modifier = { name = ateoe_bazaar_friends_at_court years = 5 }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_90_c
+		change_society_currency = 95
+		event_target:baz_cord_debtor = {
+			prestige = -120
+			remove_character_modifier = ateoe_bazaar_debt_knot
+			opinion = { who = ROOT modifier = opinion_ateoe_bazaar_called_cord years = 10 }
+		}
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.200
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		is_society_discovered = no
+	}
+	immediate = {
+		if = {
+			limit = {
+				independent = no
+				liege = { society_member_of = ateoe_night_bazaar }
+			}
+			liege = { change_society_currency = 25 }
+			character_event = { id = ateoe_soc_bazaar.212 }
+		}
+		if = {
+			limit = {
+				OR = {
+					independent = yes
+					liege = { NOT = { society_member_of = ateoe_night_bazaar } }
+				}
+			}
+			set_discovered_society = yes
+			add_character_modifier = { name = ateoe_bazaar_exposed years = 10 }
+			character_event = { id = ateoe_soc_bazaar.201 }
+			if = {
+				limit = { independent = no }
+				liege = { character_event = { id = ateoe_soc_bazaar.210 days = 3 random = 5 } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.201
+	title = ateoe_soc_bazaar_201_t
+	desc = ateoe_soc_bazaar_201_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+	}
+	option = {
+		name = ateoe_soc_bazaar_201_a
+		trigger = {
+			society_currency >= 150
+		}
+		change_society_currency = -150
+		clr_discovered_society = yes
+		remove_character_modifier = ateoe_bazaar_exposed
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_201_b
+		trigger = {
+			wealth = 100
+		}
+		wealth = -100
+		custom_tooltip = { text = ateoe_soc_bazaar_201_b_tt }
+		hidden_effect = {
+			random = {
+				chance = 50
+				clr_discovered_society = yes
+				remove_character_modifier = ateoe_bazaar_exposed
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_201_c
+		prestige = -25
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.212
+	title = ateoe_soc_bazaar_212_t
+	desc = ateoe_soc_bazaar_212_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+	}
+	option = {
+		name = ateoe_soc_bazaar_212_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.210
+	title = ateoe_soc_bazaar_210_t
+	desc = ateoe_soc_bazaar_210_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		FROM = {
+			society_member_of = ateoe_night_bazaar
+			is_society_discovered = yes
+		}
+	}
+	option = {
+		name = ateoe_soc_bazaar_210_a
+		FROM = {
+			imprison = ROOT
+			leave_society = yes
+		}
+		prestige = 12
+		hidden_effect = {
+			any_realm_character = {
+				limit = {
+					society_member_of = ateoe_night_bazaar
+					is_society_discovered = no
+					NOT = { character = FROM }
+				}
+				random = { chance = 30 character_event = { id = ateoe_soc_bazaar.200 days = 20 random = 30 } }
+			}
+		}
+		ai_chance = {
+			factor = 70
+			modifier = { factor = 0.3 trait = cynical }
+			modifier = { factor = 0.4 trait = greedy }
+			modifier = { factor = 1.5 trait = zealous }
+			modifier = { factor = 1.5 trait = just }
+		}
+	}
+	option = {
+		name = ateoe_soc_bazaar_210_b
+		FROM = {
+			add_character_modifier = { name = ateoe_bazaar_debt_knot years = 10 }
+			clr_discovered_society = yes
+			remove_character_modifier = ateoe_bazaar_exposed
+			change_society_currency = -100
+		}
+		add_favor = FROM
+		wealth = 36
+		ai_chance = {
+			factor = 15
+			modifier = { factor = 2 trait = schemer }
+			modifier = { factor = 2 trait = ambitious }
+		}
+	}
+	option = {
+		name = ateoe_soc_bazaar_210_c
+		ai_chance = {
+			factor = 15
+			modifier = { factor = 3 trait = cynical }
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_bazaar.401
+	title = ateoe_soc_bazaar_401_t
+	desc = ateoe_soc_bazaar_401_d
+	border = GFX_event_letter_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_bazaar_401_a
+		set_quest = ateoe_bazaar_q_fence
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_401_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_bazaar.402
+	title = ateoe_soc_bazaar_402_t
+	desc = ateoe_soc_bazaar_402_d
+	border = GFX_event_letter_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_bazaar_402_a
+		set_quest = ateoe_bazaar_q_secret
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_402_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_bazaar.403
+	title = ateoe_soc_bazaar_403_t
+	desc = ateoe_soc_bazaar_403_d
+	border = GFX_event_letter_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		has_any_quest = no
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:baz_quest_target = { is_alive = yes } } }
+			random_playable_ruler = {
+				limit = {
+					is_within_diplo_range = ROOT
+					NOT = { character = ROOT }
+					NOT = { society_member_of = ateoe_night_bazaar }
+					NOT = { has_character_modifier = ateoe_bazaar_debt_knot }
+					is_adult = yes
+					prisoner = no
+				}
+				save_event_target_as = baz_quest_target
+			}
+		}
+	}
+	option = {
+		name = ateoe_soc_bazaar_403_a
+		event_target:baz_quest_target = {
+			set_quest_target = { id = ateoe_bazaar_q_knot holder = ROOT society = ateoe_night_bazaar }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_403_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_bazaar.404
+	title = ateoe_soc_bazaar_404_t
+	desc = ateoe_soc_bazaar_404_d
+	border = GFX_event_letter_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_bazaar_404_a
+		set_quest = ateoe_bazaar_q_auction
+		hidden_effect = {
+			if = {
+				limit = { any_courtier = { is_adult = yes prisoner = no is_heir = no NOT = { is_primary_heir = ROOT } is_married = no is_councillor = no NOT = { is_close_relative = ROOT } NOT = { society_member_of = ateoe_night_bazaar } } }
+				character_event = { id = ateoe_soc_bazaar.502 days = 90 random = 90 }
+			}
+			else_if = {
+				limit = { any_society_member = { NOT = { character = ROOT } is_within_diplo_range = ROOT prisoner = no ai = yes } }
+				character_event = { id = ateoe_soc_bazaar.509 days = 90 random = 90 }
+			}
+			else = {
+				character_event = { id = ateoe_soc_bazaar.80 days = 45 random = 30 }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_404_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_bazaar.405
+	title = ateoe_soc_bazaar_405_t
+	desc = ateoe_soc_bazaar_405_d
+	border = GFX_event_letter_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_bazaar_405_a
+		set_quest = ateoe_bazaar_q_knife
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_405_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_bazaar.406
+	title = ateoe_soc_bazaar_406_t
+	desc = ateoe_soc_bazaar_406_d
+	border = GFX_event_letter_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_bazaar_406_a
+		set_quest = ateoe_bazaar_q_claim
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_406_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.398
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_1 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_1
+				society_quest_event = { id = ateoe_soc_bazaar.401 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_2 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_2
+				society_quest_event = { id = ateoe_soc_bazaar.402 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_3 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_3
+				society_quest_event = { id = ateoe_soc_bazaar.403 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_4 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_4
+				society_quest_event = { id = ateoe_soc_bazaar.404 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_5 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_5
+				society_quest_event = { id = ateoe_soc_bazaar.405 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_6 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_6
+				society_quest_event = { id = ateoe_soc_bazaar.406 days = 5 random = 10 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.399
+	hide_window = yes
+	is_triggered_only = yes
+	capable_only = yes
+	ai = no
+	prisoner = no
+	trigger = {
+		ai = no
+		society_member_of = ateoe_night_bazaar
+		has_any_quest = no
+		NOT = { has_character_modifier = quest_cooldown_timer }
+		is_inaccessible_trigger = no
+		prisoner = no
+	}
+	immediate = {
+		if = {
+			limit = { society = { any_society_member = { is_society_grandmaster = yes NOT = { character = ROOT } } } }
+			society = { random_society_member = { limit = { is_society_grandmaster = yes NOT = { character = ROOT } } save_event_target_as = ateoe_soc_sender } }
+		}
+		else_if = {
+			limit = { society = { any_society_member = { NOT = { character = ROOT } } } }
+			society = { random_society_member = { limit = { NOT = { character = ROOT } } save_event_target_as = ateoe_soc_sender } }
+		}
+		else = {
+			save_event_target_as = ateoe_soc_sender
+		}
+		random_list = {
+			20 = { set_character_flag = ateoe_qpick_1 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_bazaar.398 } } }
+			20 = { set_character_flag = ateoe_qpick_2 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_bazaar.398 } } }
+			15 = {
+				trigger = {
+					any_playable_ruler = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_night_bazaar }
+						NOT = { has_character_modifier = ateoe_bazaar_debt_knot }
+						is_adult = yes
+						prisoner = no
+					}
+				}
+				random_playable_ruler = {
+					limit = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_night_bazaar }
+						NOT = { has_character_modifier = ateoe_bazaar_debt_knot }
+						is_adult = yes
+						prisoner = no
+					}
+					save_event_target_as = baz_quest_target
+				}
+				set_character_flag = ateoe_qpick_3 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_bazaar.398 } }
+			}
+			15 = {
+				trigger = { society_rank >= 2 }
+				set_character_flag = ateoe_qpick_4 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_bazaar.398 } }
+			}
+			15 = {
+				trigger = { society_rank >= 2 }
+				set_character_flag = ateoe_qpick_5 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_bazaar.398 } }
+			}
+			15 = {
+				trigger = {
+					society_rank >= 3
+					is_ruler = yes
+				}
+				set_character_flag = ateoe_qpick_6 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_bazaar.398 } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.410
+	title = ateoe_soc_bazaar_410_t
+	desc = ateoe_soc_bazaar_410_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+	}
+	immediate = {
+		change_society_currency = 150
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_410_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.411
+	title = ateoe_soc_bazaar_411_t
+	desc = ateoe_soc_bazaar_411_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+	}
+	immediate = {
+		change_society_currency = 150
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_411_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.412
+	title = ateoe_soc_bazaar_412_t
+	desc = ateoe_soc_bazaar_412_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+	}
+	immediate = {
+		change_society_currency = 200
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_412_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.413
+	title = ateoe_soc_bazaar_413_t
+	desc = ateoe_soc_bazaar_413_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+	}
+	immediate = {
+		change_society_currency = 250
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_413_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.414
+	title = ateoe_soc_bazaar_414_t
+	desc = ateoe_soc_bazaar_414_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+	}
+	immediate = {
+		change_society_currency = 250
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_414_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.415
+	title = ateoe_soc_bazaar_415_t
+	desc = ateoe_soc_bazaar_415_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+	}
+	immediate = {
+		change_society_currency = 300
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_415_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.490
+	hide_window = yes
+	is_triggered_only = yes
+	ai = no
+	trigger = {
+		ai = no
+		society_member_of = ateoe_night_bazaar
+		has_quest = ateoe_bazaar_q_knot
+	}
+	immediate = {
+		if = {
+			limit = { quest_target = { has_character_modifier = ateoe_bazaar_debt_knot } }
+			clr_quest = ateoe_bazaar_q_knot
+			character_event = { id = ateoe_soc_bazaar.412 days = 1 }
+		}
+		else_if = {
+			limit = { NOT = { quest_target = { is_alive = yes } } }
+			clr_quest = { id = ateoe_bazaar_q_knot failure = yes }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.300
+	title = ateoe_soc_bazaar_300_t
+	desc = ateoe_soc_bazaar_300_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_bazaar_300_a
+		character_event = { id = ateoe_soc_bazaar.301 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.301
+	title = ateoe_soc_bazaar_301_t
+	desc = ateoe_soc_bazaar_301_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_bazaar_301_a
+		character_event = { id = ateoe_soc_bazaar.302 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.302
+	title = ateoe_soc_bazaar_302_t
+	desc = ateoe_soc_bazaar_302_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_bazaar_302_a
+		character_event = { id = ateoe_soc_bazaar.303 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.303
+	title = ateoe_soc_bazaar_303_t
+	desc = ateoe_soc_bazaar_303_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_bazaar_303_a
+		character_event = { id = ateoe_soc_bazaar.304 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.304
+	title = ateoe_soc_bazaar_304_t
+	desc = ateoe_soc_bazaar_304_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_bazaar_304_a
+		character_event = { id = ateoe_soc_bazaar.305 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.305
+	title = ateoe_soc_bazaar_305_t
+	desc = ateoe_soc_bazaar_305_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_bazaar_305_a
+		character_event = { id = ateoe_soc_bazaar.306 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.306
+	title = ateoe_soc_bazaar_306_t
+	desc = ateoe_soc_bazaar_306_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_bazaar_306_a
+		change_society_currency = 40
+		add_character_modifier = { name = ateoe_bazaar_secret_kept years = 3 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.500
+	title = ateoe_soc_bazaar_500_t
+	desc = ateoe_soc_bazaar_500_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		prisoner = no
+		is_inaccessible_trigger = no
+		NOT = { has_character_modifier = ateoe_bazaar_event_cd }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_bazaar_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_bazaar_500_a
+		trigger = {
+			society_currency >= 60
+		}
+		change_society_currency = -60
+		prestige = 36
+		add_character_modifier = { name = ateoe_bazaar_secret_kept years = 3 }
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_500_b
+		trigger = {
+			wealth = 80
+			society_currency >= 100
+		}
+		wealth = -80
+		prestige = 24
+		change_society_currency = -100
+		random = { chance = 30 character_event = { id = ateoe_soc_bazaar.200 days = 30 random = 60 } }
+		ai_chance = { factor = 10 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_500_c
+		change_society_currency = 30
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.501
+	title = ateoe_soc_bazaar_501_t
+	desc = ateoe_soc_bazaar_501_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		prisoner = no
+		is_inaccessible_trigger = no
+		NOT = { has_character_modifier = ateoe_bazaar_event_cd }
+		any_society_member = {
+			NOT = { character = ROOT }
+			is_within_diplo_range = ROOT
+			prisoner = no
+		}
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_bazaar_event_cd years = 3 hidden = yes }
+			random_society_member = {
+				limit = {
+					NOT = { character = ROOT }
+					is_within_diplo_range = ROOT
+					prisoner = no
+				}
+				save_event_target_as = baz_peer
+			}
+	}
+	option = {
+		name = ateoe_soc_bazaar_501_a
+		change_society_currency = 150
+		event_target:baz_peer = { add_favor = ROOT }
+		add_character_modifier = { name = ateoe_bazaar_debt_knot years = 5 }
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_501_b
+		event_target:baz_peer = { opinion = { who = ROOT modifier = opinion_unimpressed years = 3 } }
+		ai_chance = { factor = 30 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_501_c
+		change_society_currency = 50
+		event_target:baz_peer = { opinion = { who = ROOT modifier = opinion_agreed_with_opinion years = 5 } }
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.502
+	title = ateoe_soc_bazaar_502_t
+	desc = ateoe_soc_bazaar_502_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		prisoner = no
+		is_inaccessible_trigger = no
+		OR = { has_quest = ateoe_bazaar_q_auction NOT = { has_character_modifier = ateoe_bazaar_event_cd } }
+		any_courtier = {
+			is_adult = yes
+			prisoner = no
+			is_heir = no
+			NOT = { is_primary_heir = ROOT }
+			is_married = no
+			is_councillor = no
+			NOT = { is_close_relative = ROOT }
+			NOT = { society_member_of = ateoe_night_bazaar }
+		}
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_bazaar_event_cd years = 3 hidden = yes }
+			random_courtier = {
+				limit = {
+					is_adult = yes
+					prisoner = no
+					is_heir = no
+					NOT = { is_primary_heir = ROOT }
+					is_married = no
+					is_councillor = no
+					NOT = { is_close_relative = ROOT }
+					NOT = { society_member_of = ateoe_night_bazaar }
+				}
+				save_event_target_as = baz_talker
+			}
+	}
+	option = {
+		name = ateoe_soc_bazaar_502_a
+		wealth = -60
+		event_target:baz_talker = { opinion = { who = ROOT modifier = opinion_used years = 3 } }
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_502_b
+		event_target:baz_talker = { banish = yes }
+		change_society_currency = 80
+		set_character_flag = ateoe_baz_auctioned_one
+		ai_chance = { factor = 30 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_502_c
+		random = { chance = 35 character_event = { id = ateoe_soc_bazaar.200 days = 30 random = 60 } }
+		ai_chance = { factor = 20 }
+	}
+	after = {
+		if = {
+			limit = { has_character_flag = ateoe_baz_auctioned_one has_quest = ateoe_bazaar_q_auction }
+			clr_quest = ateoe_bazaar_q_auction
+			clr_character_flag = ateoe_baz_auctioned_one
+			character_event = { id = ateoe_soc_bazaar.413 days = 2 }
+		}
+		else_if = {
+			limit = { has_quest = ateoe_bazaar_q_auction }
+			clr_quest = { id = ateoe_bazaar_q_auction failure = yes }
+			add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.503
+	title = ateoe_soc_bazaar_503_t
+	desc = ateoe_soc_bazaar_503_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		prisoner = no
+		is_inaccessible_trigger = no
+		NOT = { has_character_modifier = ateoe_bazaar_event_cd }
+		NOT = { has_character_flag = ateoe_baz_old }
+		NOT = { has_character_flag = ateoe_baz_red }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_bazaar_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_bazaar_503_a
+		set_character_flag = ateoe_baz_old
+		add_character_modifier = { name = ateoe_bazaar_old_bazaar years = 15 }
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_503_b
+		set_character_flag = ateoe_baz_red
+		add_character_modifier = { name = ateoe_bazaar_red_ledger years = 15 }
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_503_c
+		change_society_currency = 40
+		ai_chance = { factor = 10 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.504
+	title = ateoe_soc_bazaar_504_t
+	desc = ateoe_soc_bazaar_504_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		prisoner = no
+		is_inaccessible_trigger = no
+		NOT = { has_character_modifier = ateoe_bazaar_event_cd }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_bazaar_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_bazaar_504_a
+		trigger = {
+			wealth = 60
+		}
+		wealth = -60
+		change_society_currency = 20
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_504_b
+		change_society_currency = 50
+		random = { chance = 30 character_event = { id = ateoe_soc_bazaar.200 days = 30 random = 60 } }
+		ai_chance = { factor = 30 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_504_c
+		trigger = {
+			wealth = 30
+		}
+		wealth = -30
+		prestige = 15
+		add_character_modifier = { name = ateoe_bazaar_clean_books years = 3 }
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.505
+	title = ateoe_soc_bazaar_505_t
+	desc = ateoe_soc_bazaar_505_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		prisoner = no
+		is_inaccessible_trigger = no
+		NOT = { has_character_modifier = ateoe_bazaar_event_cd }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_bazaar_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_bazaar_505_a
+		wealth = 114
+		change_society_currency = 20
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_505_b
+		wealth = 42
+		prestige = 24
+		ai_chance = { factor = 25 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_505_c
+		add_character_modifier = { name = ateoe_bazaar_secret_kept years = 5 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.506
+	title = ateoe_soc_bazaar_506_t
+	desc = ateoe_soc_bazaar_506_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		prisoner = no
+		is_inaccessible_trigger = no
+		NOT = { has_character_modifier = ateoe_bazaar_event_cd }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_bazaar_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_bazaar_506_a
+		wealth = 72
+		add_character_modifier = { name = ateoe_bazaar_clean_books years = 3 }
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_506_b
+		change_society_currency = 80
+		add_character_modifier = { name = ateoe_bazaar_friends_at_court years = 3 }
+		ai_chance = { factor = 30 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_506_c
+		prestige = 9
+		ai_chance = { factor = 10 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.507
+	title = ateoe_soc_bazaar_507_t
+	desc = ateoe_soc_bazaar_507_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		prisoner = no
+		is_inaccessible_trigger = no
+		NOT = { has_character_modifier = ateoe_bazaar_event_cd }
+		wealth = 60
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_bazaar_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_bazaar_507_a
+		wealth = -100
+		custom_tooltip = { text = ateoe_soc_bazaar_507_a_tt }
+		hidden_effect = {
+			random_list = {
+				60 = { wealth = 156 }
+				40 = { wealth = 12 }
+			}
+		}
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_507_b
+		change_society_currency = 30
+		ai_chance = { factor = 50 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.508
+	title = ateoe_soc_bazaar_508_t
+	desc = ateoe_soc_bazaar_508_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		prisoner = no
+		is_inaccessible_trigger = no
+		NOT = { has_character_modifier = ateoe_bazaar_event_cd }
+		has_character_modifier = ateoe_bazaar_debt_knot
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_bazaar_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_bazaar_508_a
+		trigger = {
+			wealth = 120
+		}
+		wealth = -120
+		remove_character_modifier = ateoe_bazaar_debt_knot
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_508_b
+		remove_character_modifier = ateoe_bazaar_debt_knot
+		change_society_currency = -50
+		prestige = -20
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.509
+	title = ateoe_soc_bazaar_509_t
+	desc = ateoe_soc_bazaar_509_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		prisoner = no
+		is_inaccessible_trigger = no
+		OR = { has_quest = ateoe_bazaar_q_auction NOT = { has_character_modifier = ateoe_bazaar_event_cd } }
+		any_society_member = {
+			NOT = { character = ROOT }
+			is_within_diplo_range = ROOT
+			prisoner = no
+			ai = yes
+		}
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_bazaar_event_cd years = 3 hidden = yes }
+			random_society_member = {
+				limit = {
+					NOT = { character = ROOT }
+					is_within_diplo_range = ROOT
+					prisoner = no
+					ai = yes
+				}
+				save_event_target_as = baz_traitor
+			}
+	}
+	option = {
+		name = ateoe_soc_bazaar_509_a
+		event_target:baz_traitor = {
+			leave_society = yes
+			add_character_modifier = { name = ateoe_bazaar_auctioned years = 10 }
+		}
+		wealth = 54
+		change_society_currency = 120
+		set_character_flag = ateoe_baz_auctioned_one
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_509_b
+		event_target:baz_traitor = {
+			add_character_modifier = { name = ateoe_bazaar_debt_knot years = 10 }
+		}
+		add_favor = event_target:baz_traitor
+		ai_chance = { factor = 25 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_509_c
+		prestige = 18
+		event_target:baz_traitor = { opinion = { who = ROOT modifier = opinion_convinced years = 10 } }
+		ai_chance = { factor = 15 }
+	}
+	after = {
+		if = {
+			limit = { has_character_flag = ateoe_baz_auctioned_one has_quest = ateoe_bazaar_q_auction }
+			clr_quest = ateoe_bazaar_q_auction
+			clr_character_flag = ateoe_baz_auctioned_one
+			character_event = { id = ateoe_soc_bazaar.413 days = 2 }
+		}
+		else_if = {
+			limit = { has_quest = ateoe_bazaar_q_auction }
+			clr_quest = { id = ateoe_bazaar_q_auction failure = yes }
+			add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.510
+	title = ateoe_soc_bazaar_510_t
+	desc = ateoe_soc_bazaar_510_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		prisoner = no
+		is_inaccessible_trigger = no
+		NOT = { has_character_modifier = ateoe_bazaar_event_cd }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_bazaar_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_bazaar_510_a
+		change_society_currency = -50
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_510_b
+		trigger = {
+			wealth = 80
+		}
+		wealth = -80
+		random = { chance = 20 character_event = { id = ateoe_soc_bazaar.200 days = 30 random = 60 } }
+		ai_chance = { factor = 30 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_510_c
+		trigger = {
+			martial = 10
+		}
+		custom_tooltip = { text = ateoe_soc_bazaar_510_c_tt }
+		hidden_effect = {
+			random_list = {
+				50 = { prestige = 24 change_society_currency = 40 }
+				50 = { add_trait = wounded prestige = -20 }
+			}
+		}
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.511
+	title = ateoe_soc_bazaar_511_t
+	desc = ateoe_soc_bazaar_511_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		prisoner = no
+		is_inaccessible_trigger = no
+		NOT = { has_character_modifier = ateoe_bazaar_event_cd }
+		is_society_discovered = no
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_bazaar_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_bazaar_511_a
+		trigger = {
+			society_currency >= 50
+		}
+		change_society_currency = -50
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ateoe_soc_bazaar_511_b
+		custom_tooltip = { text = ateoe_soc_bazaar_511_b_tt }
+		hidden_effect = {
+			random_list = {
+				70 = { }
+				30 = { character_event = { id = ateoe_soc_bazaar.200 days = 10 random = 30 } }
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_bazaar.900
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+	ai = yes
+	trigger = {
+		NOT = { has_global_flag = ateoe_soc_bazaar_seeded }
+		ai = yes
+	}
+	immediate = {
+		set_global_flag = ateoe_soc_bazaar_seeded
+		random_playable_ruler = {
+			limit = {
+				ai = yes
+				age = 16
+				is_in_society = no
+				controls_religion = no
+				prisoner = no
+				can_join_society = ateoe_night_bazaar
+			}
+			join_society = ateoe_night_bazaar
+			change_society_currency = 150
+			if = {
+				limit = { NOT = { any_society_member = { is_society_grandmaster = yes } } }
+				set_society_grandmaster = yes
+			}
+		}
+		while = {
+			count = 3
+			limit = { always = yes }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					controls_religion = no
+					prisoner = no
+					can_join_society = ateoe_night_bazaar
+				}
+				join_society = ateoe_night_bazaar
+				change_society_currency = 100
+				society_rank_up = 2
+			}
+		}
+		while = {
+			count = 6
+			limit = { always = yes }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					controls_religion = no
+					prisoner = no
+					can_join_society = ateoe_night_bazaar
+				}
+				join_society = ateoe_night_bazaar
+				change_society_currency = 100
+				society_rank_up = 1
+			}
+		}
+		while = {
+			count = 20
+			limit = { always = yes }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					controls_religion = no
+					prisoner = no
+					can_join_society = ateoe_night_bazaar
+				}
+				join_society = ateoe_night_bazaar
+				change_society_currency = 100
+			}
+		}
+	}
+}

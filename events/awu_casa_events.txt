@@ -1,0 +1,1533 @@
+# A World Unmade (Year 3000) - Roaming Casa de Contratacion maritime interactions, Cartaz diplomacy & moderate coastal raids
+# Namespace: ateoe_casa
+#   10, 15, 20  Proactive player decisions (Cartaz accord, Harbour Fair, Maritime Parley / Privateer Letter)
+#   30-33       Calm periodic maritime encounters (Trading Caravel, Cartaz Demand, Smugglers, Shipwreck)
+#   40          Pre-raid harbour parley (negotiate, pay safe-conduct, or defend)
+#   41-42       Engine-safe moderate coastal raider spawner + 18-month automatic cleanup
+#   43-44       Victory over Casa corsairs & landing notification
+#   50-54       Monsoon Wintering (1-year temporary port enclave + harbour dilemmas + spring departure)
+#   60-64       Distant-Seas Salvage Auction (2-round sealed crate auction against coastal rivals)
+
+namespace = ateoe_casa
+
+################################################################################
+# 1. PROACTIVE DECISIONS (10, 15, 20)
+################################################################################
+
+# Negotiate a 10-year Cartaz Trade Accord
+character_event = {
+	id = ateoe_casa.10
+	title = ateoe_casa_10_t
+	desc = ateoe_casa_10_d
+	picture = GFX_evt_ateoe_casa_charter
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_casa_10_a # Pay modest gold fee
+		trigger = {
+			scaled_wealth = { value = 0.20 min = 30 max = 120 }
+		}
+		scaled_wealth = { value = -0.20 min = -30 max = -120 }
+		add_offmap_currency = { offmap = offmap_china value = 25 }
+		remove_character_modifier = ateoe_casa_hostile_waters
+		add_character_modifier = { name = ateoe_casa_cartaz_truce years = 10 }
+		prestige = 25
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_casa_10_b # Spend 50 Grace
+		trigger = {
+			has_offmap_currency = { offmap = offmap_china value = 50 }
+		}
+		add_offmap_currency = { offmap = offmap_china value = -50 }
+		remove_character_modifier = ateoe_casa_hostile_waters
+		add_character_modifier = { name = ateoe_casa_cartaz_truce years = 10 }
+		prestige = 35
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_casa_10_c # Diplomatic bargaining (Diplomacy 14+)
+		tooltip_info = diplomacy
+		trigger = {
+			diplomacy = 14
+			scaled_wealth = { value = 0.10 min = 15 max = 60 }
+		}
+		scaled_wealth = { value = -0.10 min = -15 max = -60 }
+		add_offmap_currency = { offmap = offmap_china value = 35 }
+		remove_character_modifier = ateoe_casa_hostile_waters
+		add_character_modifier = { name = ateoe_casa_cartaz_truce years = 10 }
+		prestige = 50
+		ai_chance = { factor = 4 }
+	}
+
+	option = {
+		name = ateoe_casa_10_d_opt # Withdraw from talks
+		ai_chance = { factor = 0 }
+	}
+}
+
+# Host a Casa Harbour Fair
+character_event = {
+	id = ateoe_casa.15
+	title = ateoe_casa_15_t
+	desc = ateoe_casa_15_d
+	picture = GFX_evt_ateoe_casa_quay
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_casa_15_a # Silver & Spices boom
+		wealth = 65
+		prestige = 25
+		add_offmap_currency = { offmap = offmap_china value = 20 }
+		random_demesne_province = {
+			limit = { is_coastal = yes }
+			add_province_modifier = { name = ateoe_casa_port_fair years = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_casa_15_b # Portolan Charts & Firearms manuals
+		economy_techpoints = 30
+		military_techpoints = 30
+		add_character_modifier = { name = ateoe_casa_portolan_charts years = 10 }
+		add_offmap_currency = { offmap = offmap_china value = 15 }
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_casa_15_c # Recruit an Iberian navigator / specialist
+		add_offmap_currency = { offmap = offmap_china value = 10 }
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			culture = portuguese
+			religion = catholic
+			female = no
+			age = 31
+			attributes = {
+				stewardship = 12
+				learning = 11
+				martial = 9
+			}
+			trait = diligent
+			trait = fortune_builder
+		}
+		custom_tooltip = { text = ateoe_casa_15_c_tt }
+		ai_chance = { factor = 0.8 }
+	}
+
+	option = {
+		name = ateoe_casa_15_d_opt # Send rare local wares to the Provedor-Mor
+		add_offmap_currency = { offmap = offmap_china value = 80 }
+		prestige = 30
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Maritime Parley (Make Amends OR Commission a Moderate Privateer Raid on 1 Rival/Enemy)
+character_event = {
+	id = ateoe_casa.20
+	title = ateoe_casa_20_t
+	desc = ateoe_casa_20_d
+	picture = GFX_evt_ateoe_casa_ledger
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_casa_20_a # Pay modest restitution & restore peaceful waters
+		trigger = {
+			OR = {
+				has_character_modifier = ateoe_casa_hostile_waters
+				has_character_modifier = ateoe_court_casa_displeased
+			}
+			scaled_wealth = { value = 0.25 min = 40 max = 150 }
+		}
+		scaled_wealth = { value = -0.25 min = -40 max = -150 }
+		add_character_modifier = { name = ateoe_casa_parley_cd years = 10 hidden = yes }
+		remove_character_modifier = ateoe_casa_hostile_waters
+		remove_character_modifier = ateoe_court_casa_displeased
+		add_offmap_currency = { offmap = offmap_china value = 30 }
+		add_character_modifier = { name = ateoe_casa_cartaz_truce years = 8 }
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_casa_20_b # Commission a moderate privateer raid against 1 coastal rival/war enemy
+		trigger = {
+			has_offmap_currency = { offmap = offmap_china value = 150 }
+			wealth = 80
+			any_independent_ruler = {
+				is_within_diplo_range = ROOT
+				NOT = { character = ROOT }
+				NOT = { has_character_modifier = ateoe_casa_raid_cd }
+				OR = {
+					war_with = ROOT
+					is_rival = ROOT
+				}
+				any_realm_province = { is_coastal = yes }
+			}
+		}
+		wealth = -80
+		add_offmap_currency = { offmap = offmap_china value = -150 }
+		add_character_modifier = { name = ateoe_casa_parley_cd years = 10 hidden = yes }
+		prestige = 40
+		custom_tooltip = { text = ateoe_casa_20_b_tt }
+		hidden_tooltip = {
+			random_independent_ruler = {
+				limit = {
+					is_within_diplo_range = ROOT
+					NOT = { character = ROOT }
+					NOT = { has_character_modifier = ateoe_casa_raid_cd }
+					OR = {
+						war_with = ROOT
+						is_rival = ROOT
+					}
+					any_realm_province = { is_coastal = yes }
+				}
+				add_character_modifier = { name = ateoe_casa_raid_cd years = 8 hidden = yes }
+				character_event = { id = ateoe_casa.41 days = 20 random = 15 }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_casa_20_c # Close the parley for now
+		ai_chance = { factor = 0 }
+	}
+}
+
+################################################################################
+# 2. PERIODIC MARITIME ENCOUNTERS (30-33, calm 4-year cooldown)
+################################################################################
+
+# 30: Peaceful Trading Caravel Docks
+character_event = {
+	id = ateoe_casa.30
+	only_playable = yes
+	title = ateoe_casa_30_t
+	desc = ateoe_casa_30_d
+	picture = GFX_evt_ateoe_casa_fleet
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Jade Dragon"
+		is_landed = yes
+		age = 16
+		prisoner = no
+		NOT = { trait = incapable }
+		is_inaccessible_trigger = no
+		higher_real_tier_than = BARON
+		any_demesne_province = { is_coastal = yes }
+		NOT = { has_character_modifier = ateoe_casa_visit_cd }
+		offmap_china = {
+			NOT = { has_policy = china_isolationist }
+			NOT = { has_status = china_famine }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_casa_visit_cd years = 4 hidden = yes }
+	}
+
+	weight_multiplier = {
+		days = 1
+		modifier = { factor = 1.6 offmap_china = { has_policy = china_open } }
+		modifier = { factor = 1.5 offmap_china = { has_status = china_golden_age } }
+		modifier = { factor = 1.4 has_character_modifier = ateoe_casa_cartaz_truce }
+		modifier = { factor = 0.5 ai = yes }
+	}
+
+	option = {
+		name = ateoe_casa_30_a # Buy silver wares & open the quay
+		trigger = { wealth = 40 }
+		wealth = -40
+		add_offmap_currency = { offmap = offmap_china value = 30 }
+		prestige = 20
+		random_demesne_province = {
+			limit = { is_coastal = yes }
+			add_province_modifier = { name = ateoe_casa_port_fair years = 5 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_casa_30_b # Purchase portolan charts & matchlock treatises
+		trigger = { wealth = 50 }
+		wealth = -50
+		economy_techpoints = 25
+		military_techpoints = 25
+		add_character_modifier = { name = ateoe_casa_gunsmith_manual years = 8 }
+		ai_chance = { factor = 1.2 }
+	}
+
+	option = {
+		name = ateoe_casa_30_c # Acquire a rare Atlantic brass instrument (artifact)
+		trigger = {
+			wealth = 120
+			has_offmap_currency = { offmap = offmap_china value = 25 }
+			OR = {
+				NOT = { has_artifact = ateoe_casa_art_03 }
+				NOT = { has_artifact = ateoe_casa_art_01 }
+			}
+		}
+		wealth = -120
+		add_offmap_currency = { offmap = offmap_china value = -25 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_casa_art_03 } }
+			add_artifact = ateoe_casa_art_03
+		}
+		else = {
+			add_artifact = ateoe_casa_art_01
+		}
+		prestige = 30
+		ai_chance = { factor = 0.5 }
+	}
+
+	option = {
+		name = ateoe_casa_30_d_opt # Collect standard harbour duties and bid them fair winds
+		wealth = 35
+		add_offmap_currency = { offmap = offmap_china value = 10 }
+		ai_chance = { factor = 2 }
+	}
+}
+
+# 31: The Cartaz Demand in the Roads (Interactive negotiation or defiance)
+character_event = {
+	id = ateoe_casa.31
+	only_playable = yes
+	title = ateoe_casa_31_t
+	desc = ateoe_casa_31_d
+	picture = GFX_evt_ateoe_casa_charter
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Jade Dragon"
+		is_landed = yes
+		age = 16
+		prisoner = no
+		NOT = { trait = incapable }
+		is_inaccessible_trigger = no
+		higher_real_tier_than = BARON
+		any_demesne_province = { is_coastal = yes }
+		NOT = { has_character_modifier = ateoe_casa_visit_cd }
+		NOT = { has_character_modifier = ateoe_casa_cartaz_truce }
+		NOT = { has_character_modifier = peace_deal_with_china }
+		offmap_china = {
+			NOT = { has_policy = china_isolationist }
+			NOT = { has_status = china_famine }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_casa_visit_cd years = 4 hidden = yes }
+	}
+
+	weight_multiplier = {
+		days = 1
+		modifier = { factor = 1.8 offmap_china = { has_policy = china_expansionist } }
+		modifier = { factor = 1.6 has_character_modifier = ateoe_casa_hostile_waters }
+		modifier = { factor = 0.4 ai = yes }
+	}
+
+	option = {
+		name = ateoe_casa_31_a # Negotiate balanced mutual terms (Diplomacy or Stewardship 12+)
+		tooltip_info = diplomacy
+		trigger = {
+			OR = {
+				diplomacy = 12
+				stewardship = 12
+			}
+		}
+		add_offmap_currency = { offmap = offmap_china value = 30 }
+		add_character_modifier = { name = ateoe_casa_cartaz_truce years = 10 }
+		prestige = 25
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_casa_31_b # Pay a modest Cartaz safe-conduct fee
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 25 max = 90 }
+		}
+		scaled_wealth = { value = -0.15 min = -25 max = -90 }
+		add_offmap_currency = { offmap = offmap_china value = 25 }
+		add_character_modifier = { name = ateoe_casa_cartaz_truce years = 10 }
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_casa_31_c # Demand harbour customs from them instead
+		wealth = 45
+		random_list = {
+			60 = {
+				add_offmap_currency = { offmap = offmap_china value = -15 }
+				prestige = 20
+			}
+			40 = {
+				add_offmap_currency = { offmap = offmap_china value = -30 }
+				add_character_modifier = { name = ateoe_casa_hostile_waters years = 5 }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_casa_31_d_opt # Drive the armed ship out of our roads!
+		prestige = 50
+		add_offmap_currency = { offmap = offmap_china value = -35 }
+		add_character_modifier = { name = ateoe_casa_hostile_waters years = 6 }
+		custom_tooltip = { text = ateoe_casa_31_reprisal_tt }
+		hidden_tooltip = {
+			if = {
+				limit = { NOT = { has_character_modifier = ateoe_casa_raid_cd } }
+				random = {
+					chance = 45
+					add_character_modifier = { name = ateoe_casa_raid_cd years = 8 hidden = yes }
+					character_event = { id = ateoe_casa.41 days = 35 random = 25 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 0.5
+			modifier = { factor = 2 trait = wroth }
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+}
+
+# 32: Smugglers Under a Blank Sail
+character_event = {
+	id = ateoe_casa.32
+	only_playable = yes
+	title = ateoe_casa_32_t
+	desc = ateoe_casa_32_d
+	picture = GFX_evt_ateoe_casa_treasure
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Jade Dragon"
+		is_landed = yes
+		age = 16
+		prisoner = no
+		NOT = { trait = incapable }
+		is_inaccessible_trigger = no
+		higher_real_tier_than = BARON
+		any_demesne_province = { is_coastal = yes }
+		NOT = { has_character_modifier = ateoe_casa_visit_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_casa_visit_cd years = 4 hidden = yes }
+	}
+
+	weight_multiplier = {
+		days = 1
+		modifier = {
+			factor = 2.0
+			offmap_china = {
+				OR = {
+					has_status = china_unrest
+					has_status = china_civil_war
+				}
+			}
+		}
+		modifier = { factor = 0.5 ai = yes }
+	}
+
+	option = {
+		name = ateoe_casa_32_a # Quietly buy the untaxed cargo
+		trigger = { wealth = 35 }
+		wealth = -35
+		military_techpoints = 20
+		add_character_modifier = { name = ateoe_casa_contraband_profit years = 5 }
+		random = {
+			chance = 20
+			add_offmap_currency = { offmap = offmap_china value = -30 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_casa_32_b # Report the rogue captain to the Provedor-Mor
+		add_offmap_currency = { offmap = offmap_china value = 65 }
+		prestige = 25
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_casa_32_c # Confiscate the ship and cargo!
+		wealth = 110
+		prestige = 30
+		add_offmap_currency = { offmap = offmap_china value = -60 }
+		add_character_modifier = { name = ateoe_casa_hostile_waters years = 6 }
+		custom_tooltip = { text = ateoe_casa_32_reprisal_tt }
+		hidden_tooltip = {
+			if = {
+				limit = { NOT = { has_character_modifier = ateoe_casa_raid_cd } }
+				random = {
+					chance = 55
+					add_character_modifier = { name = ateoe_casa_raid_cd years = 8 hidden = yes }
+					character_event = { id = ateoe_casa.41 days = 40 random = 30 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+}
+
+# 33: Stranded Iberian Galleon on the Reef
+character_event = {
+	id = ateoe_casa.33
+	only_playable = yes
+	title = ateoe_casa_33_t
+	desc = ateoe_casa_33_d
+	picture = GFX_evt_ateoe_casa_iberia
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Jade Dragon"
+		is_landed = yes
+		age = 16
+		prisoner = no
+		NOT = { trait = incapable }
+		is_inaccessible_trigger = no
+		higher_real_tier_than = BARON
+		any_demesne_province = { is_coastal = yes }
+		NOT = { has_character_modifier = ateoe_casa_visit_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_casa_visit_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_casa_33_a # Shelter and repatriate the crew
+		trigger = { wealth = 25 }
+		wealth = -25
+		add_offmap_currency = { offmap = offmap_china value = 85 }
+		prestige = 40
+		remove_character_modifier = ateoe_casa_hostile_waters
+		add_character_modifier = { name = ateoe_casa_cartaz_truce years = 10 }
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_casa_33_b # Offer their master pilot a berth at court
+		add_offmap_currency = { offmap = offmap_china value = -15 }
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			culture = portuguese
+			religion = catholic
+			female = no
+			age = 34
+			attributes = {
+				martial = 13
+				learning = 11
+				stewardship = 9
+			}
+			trait = brave
+			trait = skilled_tactician
+		}
+		custom_tooltip = { text = ateoe_casa_33_b_tt }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_casa_33_c # Salvage the silver and instruments for ourselves
+		wealth = 90
+		economy_techpoints = 35
+		add_offmap_currency = { offmap = offmap_china value = -45 }
+		hidden_tooltip = {
+			if = {
+				limit = {
+					NOT = { has_character_modifier = ateoe_casa_cartaz_truce }
+					NOT = { has_character_modifier = ateoe_casa_raid_cd }
+				}
+				random = {
+					chance = 35
+					add_character_modifier = { name = ateoe_casa_raid_cd years = 8 hidden = yes }
+					character_event = { id = ateoe_casa.41 days = 45 random = 30 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 0.6
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+}
+
+################################################################################
+# 3. MODERATE HOSTILE RAIDS, HARBOUR PARLEY & CLEANUP (40-43)
+################################################################################
+
+# 40: Armed Sails Off the Breakwater (Pre-raid negotiation or defence)
+character_event = {
+	id = ateoe_casa.40
+	only_playable = yes
+	title = ateoe_casa_40_t
+	desc = ateoe_casa_40_d
+	picture = GFX_evt_ateoe_casa_corsair
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Jade Dragon"
+		is_landed = yes
+		age = 16
+		prisoner = no
+		NOT = { trait = incapable }
+		is_inaccessible_trigger = no
+		higher_real_tier_than = BARON
+		any_demesne_province = { is_coastal = yes }
+		NOT = { has_character_modifier = ateoe_casa_visit_cd }
+		NOT = { has_character_modifier = ateoe_casa_raid_cd }
+		# Full immunity if protected by accord, factory, peace deal, tributary, or high grace
+		NOT = { has_character_modifier = ateoe_casa_cartaz_truce }
+		NOT = { has_character_modifier = peace_deal_with_china }
+		NOT = { any_demesne_province = { has_province_modifier = ateoe_court_factory_chartered } }
+		NOT = { has_offmap_currency = { offmap = offmap_china value = 300 } }
+		NOT = { is_tributary = { type = offmap } }
+		offmap_china = {
+			NOT = { has_policy = china_isolationist }
+			NOT = { has_status = china_famine }
+		}
+		# Keep map calm: focus real coastal raids on player or occasional rich coastal AI
+		OR = {
+			ai = no
+			has_character_modifier = ateoe_casa_hostile_waters
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_casa_visit_cd years = 4 hidden = yes }
+		add_character_modifier = { name = ateoe_casa_raid_cd years = 8 hidden = yes }
+	}
+
+	weight_multiplier = {
+		days = 1
+		modifier = { factor = 2.2 offmap_china = { has_policy = china_expansionist } }
+		modifier = { factor = 2.0 has_character_modifier = ateoe_casa_hostile_waters }
+		modifier = { factor = 0.6 offmap_china = { has_policy = china_open } }
+		modifier = { factor = 0.25 ai = yes }
+	}
+
+	option = {
+		name = ateoe_casa_40_a # Parley on the pier and turn them into peaceful traders (Diplomacy 13+)
+		tooltip_info = diplomacy
+		trigger = { diplomacy = 13 }
+		add_offmap_currency = { offmap = offmap_china value = 20 }
+		add_character_modifier = { name = ateoe_casa_cartaz_truce years = 8 }
+		prestige = 30
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_casa_40_b # Pay modest harbour toll to send them peacefully on their way
+		trigger = {
+			scaled_wealth = { value = 0.20 min = 30 max = 100 }
+		}
+		scaled_wealth = { value = -0.20 min = -30 max = -100 }
+		add_offmap_currency = { offmap = offmap_china value = 15 }
+		add_character_modifier = { name = ateoe_casa_cartaz_truce years = 8 }
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_casa_40_c # Sound the harbour bells and defend our coast!
+		prestige = 40
+		custom_tooltip = { text = ateoe_casa_40_c_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_casa.41 days = 5 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = brave }
+		}
+	}
+}
+
+# 41: Spawn a Moderate, Engine-Safe Temporary Casa Raider Squadron on a Coastal Province
+character_event = {
+	id = ateoe_casa.41
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		any_realm_province = { is_coastal = yes }
+	}
+
+	immediate = {
+		if = {
+			limit = { any_demesne_province = { is_coastal = yes } }
+			random_demesne_province = {
+				limit = { is_coastal = yes }
+				save_event_target_as = ateoe_casa_raid_prov
+			}
+		}
+		else = {
+			random_realm_province = {
+				limit = { is_coastal = yes }
+				save_event_target_as = ateoe_casa_raid_prov
+			}
+		}
+
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			culture = portuguese
+			religion = catholic
+			female = no
+			age = 33
+			attributes = {
+				martial = 11
+				stewardship = 7
+			}
+			trait = brave
+			trait = tough_soldier
+		}
+		new_character = {
+			set_character_flag = ateoe_casa_raider
+			create_title = {
+				tier = DUKE
+				landless = yes
+				adventurer = yes
+				culture = portuguese
+				name = "ATEOE_CASA_RAIDER_TITLE"
+				holder = THIS
+			}
+			set_defacto_liege = THIS
+
+			# Moderate, non-reinforcing landing force scaled cleanly to target's tier
+			if = {
+				limit = { ROOT = { tier = emperor } }
+				spawn_unit = {
+					province = event_target:ateoe_casa_raid_prov
+					home = event_target:ateoe_casa_raid_prov
+					owner = THIS
+					earmark = ateoe_casa_raider_army
+					attrition = 0
+					reinforces = no
+					is_looter = yes
+					can_toggle_looting = no
+					cannot_inherit = yes
+					troops = {
+						light_infantry = { 820 820 }
+						archers = { 440 440 }
+						heavy_infantry = { 240 240 }
+					}
+				}
+				spawn_fleet = {
+					province = closest
+					owner = THIS
+					earmark = ateoe_casa_raider_fleet
+					cannot_inherit = yes
+					troops = { galleys = { 20 20 } }
+				}
+			}
+			else_if = {
+				limit = { ROOT = { tier = king } }
+				spawn_unit = {
+					province = event_target:ateoe_casa_raid_prov
+					home = event_target:ateoe_casa_raid_prov
+					owner = THIS
+					earmark = ateoe_casa_raider_army
+					attrition = 0
+					reinforces = no
+					is_looter = yes
+					can_toggle_looting = no
+					cannot_inherit = yes
+					troops = {
+						light_infantry = { 620 620 }
+						archers = { 320 320 }
+						heavy_infantry = { 160 160 }
+					}
+				}
+				spawn_fleet = {
+					province = closest
+					owner = THIS
+					earmark = ateoe_casa_raider_fleet
+					cannot_inherit = yes
+					troops = { galleys = { 16 16 } }
+				}
+			}
+			else_if = {
+				limit = { ROOT = { tier = duke } }
+				spawn_unit = {
+					province = event_target:ateoe_casa_raid_prov
+					home = event_target:ateoe_casa_raid_prov
+					owner = THIS
+					earmark = ateoe_casa_raider_army
+					attrition = 0
+					reinforces = no
+					is_looter = yes
+					can_toggle_looting = no
+					cannot_inherit = yes
+					troops = {
+						light_infantry = { 440 440 }
+						archers = { 220 220 }
+						heavy_infantry = { 90 90 }
+					}
+				}
+				spawn_fleet = {
+					province = closest
+					owner = THIS
+					earmark = ateoe_casa_raider_fleet
+					cannot_inherit = yes
+					troops = { galleys = { 12 12 } }
+				}
+			}
+			else = {
+				spawn_unit = {
+					province = event_target:ateoe_casa_raid_prov
+					home = event_target:ateoe_casa_raid_prov
+					owner = THIS
+					earmark = ateoe_casa_raider_army
+					attrition = 0
+					reinforces = no
+					is_looter = yes
+					can_toggle_looting = no
+					cannot_inherit = yes
+					troops = {
+						light_infantry = { 240 240 }
+						archers = { 120 120 }
+						heavy_infantry = { 40 40 }
+					}
+				}
+				spawn_fleet = {
+					province = closest
+					owner = THIS
+					earmark = ateoe_casa_raider_fleet
+					cannot_inherit = yes
+					troops = { galleys = { 8 8 } }
+				}
+			}
+
+			# Automatic sail-away & title cleanup after 18 months so no stray bands linger
+			character_event = { id = ateoe_casa.42 days = 540 }
+		}
+
+		# Notify player if the raid was a delayed reprisal or rival commission
+		if = {
+			limit = { ai = no }
+			character_event = { id = ateoe_casa.44 }
+		}
+	}
+}
+
+# 42: Automatic 18-month Cleanup of Temporary Casa Raider Captain & Fleet
+character_event = {
+	id = ateoe_casa.42
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		NOT = { has_character_flag = ateoe_casa_raider_cleaned }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_casa_raider_cleaned
+		clr_character_flag = ateoe_casa_raider
+		disband_event_forces = ateoe_casa_raider_army
+		disband_event_forces = ateoe_casa_raider_fleet
+		if = {
+			limit = {
+				is_landed = no
+				primary_title = {
+					adventurer = yes
+					is_landless_type_title = yes
+					temporary = no
+				}
+			}
+			primary_title = {
+				activate_title = { title = THIS status = no }
+				destroy_landed_title = THIS
+			}
+		}
+	}
+}
+
+# 43: Victory Over Casa Corsairs (on_battle_won_owner: ROOT = winner, FROM = defeated raider)
+character_event = {
+	id = ateoe_casa.43
+	title = ateoe_casa_43_t
+	desc = ateoe_casa_43_d
+	picture = GFX_evt_ateoe_casa_corsair
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { has_character_flag = ateoe_casa_raider }
+	}
+
+	immediate = {
+		FROM = {
+			clr_character_flag = ateoe_casa_raider
+			character_event = { id = ateoe_casa.42 days = 5 }
+		}
+	}
+
+	option = {
+		name = ateoe_casa_43_a # Ransom the captured officers back to the Casa for Grace & truce
+		wealth = 60
+		prestige = 75
+		add_offmap_currency = { offmap = offmap_china value = 75 }
+		remove_character_modifier = ateoe_casa_hostile_waters
+		add_character_modifier = { name = ateoe_casa_cartaz_truce years = 8 }
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_casa_43_b # Seize their silver chests, charts and firearms!
+		wealth = 110
+		prestige = 100
+		military_techpoints = 35
+		economy_techpoints = 35
+		ai_chance = { factor = 1.5 }
+	}
+}
+
+# 44: Coastal Raid Landing Notification (player notice when raiders make landfall)
+character_event = {
+	id = ateoe_casa.44
+	title = ateoe_casa_44_t
+	desc = ateoe_casa_44_d
+	picture = GFX_evt_ateoe_casa_corsair
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_casa_44_a # Muster the garrison and drive them back to the sea!
+		ai_chance = { factor = 1 }
+	}
+}
+
+################################################################################
+# 4. MONSOON WINTERING - TEMPORARY PORT ENCLAVE & HARBOUR DILEMMAS (50-54)
+################################################################################
+
+# 50: Sails Seeking Monsoon Shelter (1-year wintering request)
+character_event = {
+	id = ateoe_casa.50
+	only_playable = yes
+	title = ateoe_casa_50_t
+	desc = ateoe_casa_50_d
+	picture = GFX_evt_ateoe_casa_fleet
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Jade Dragon"
+		is_landed = yes
+		age = 16
+		prisoner = no
+		war = no
+		NOT = { trait = incapable }
+		is_inaccessible_trigger = no
+		higher_real_tier_than = BARON
+		any_demesne_province = {
+			is_coastal = yes
+			NOT = { has_province_modifier = ateoe_casa_winter_enclave }
+		}
+		NOT = { has_character_modifier = ateoe_casa_visit_cd }
+		NOT = { has_character_modifier = ateoe_casa_winter_cd }
+		NOT = { has_character_modifier = ateoe_casa_hostile_waters }
+		offmap_china = {
+			NOT = { has_policy = china_isolationist }
+			NOT = { has_status = china_famine }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_casa_visit_cd years = 4 hidden = yes }
+		add_character_modifier = { name = ateoe_casa_winter_cd years = 10 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				is_coastal = yes
+				NOT = { has_province_modifier = ateoe_casa_winter_enclave }
+			}
+			save_event_target_as = ateoe_casa_winter_prov
+		}
+	}
+
+	weight_multiplier = {
+		days = 1
+		modifier = { factor = 1.6 has_character_modifier = ateoe_casa_cartaz_truce }
+		modifier = { factor = 1.4 offmap_china = { has_policy = china_open } }
+		modifier = { factor = 0.35 ai = yes }
+	}
+
+	option = {
+		name = ateoe_casa_50_a # Grant them winter anchorage for the monsoon season
+		add_offmap_currency = { offmap = offmap_china value = 30 }
+		prestige = 20
+		event_target:ateoe_casa_winter_prov = {
+			add_province_modifier = { name = ateoe_casa_winter_enclave years = 1 }
+		}
+		custom_tooltip = { text = ateoe_casa_50_a_tt }
+		hidden_tooltip = {
+			set_variable = { which = ateoe_casa_winter_score value = 0 }
+			random_list = {
+				50 = { character_event = { id = ateoe_casa.51 days = 100 random = 30 } }
+				50 = { character_event = { id = ateoe_casa.52 days = 100 random = 30 } }
+			}
+			character_event = { id = ateoe_casa.53 days = 225 random = 30 }
+			character_event = { id = ateoe_casa.54 days = 350 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_casa_50_b # Let them anchor, but levy stiff mooring dues upfront
+		wealth = 55
+		add_offmap_currency = { offmap = offmap_china value = -10 }
+		event_target:ateoe_casa_winter_prov = {
+			add_province_modifier = { name = ateoe_casa_winter_enclave years = 1 }
+		}
+		custom_tooltip = { text = ateoe_casa_50_b_tt }
+		hidden_tooltip = {
+			set_variable = { which = ateoe_casa_winter_score value = -1 }
+			random_list = {
+				50 = { character_event = { id = ateoe_casa.51 days = 100 random = 30 } }
+				50 = { character_event = { id = ateoe_casa.52 days = 100 random = 30 } }
+			}
+			character_event = { id = ateoe_casa.53 days = 225 random = 30 }
+			character_event = { id = ateoe_casa.54 days = 350 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+
+	option = {
+		name = ateoe_casa_50_c # Turn their sails away before the squalls hit
+		prestige = 20
+		add_offmap_currency = { offmap = offmap_china value = -20 }
+		ai_chance = {
+			factor = 0.5
+			modifier = { factor = 2 trait = paranoid }
+		}
+	}
+}
+
+# 51: Dilemma 1A - Midnight Brawl on the Waterfront
+character_event = {
+	id = ateoe_casa.51
+	title = ateoe_casa_51_t
+	desc = ateoe_casa_51_d
+	picture = GFX_evt_ateoe_casa_quay
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		is_landed = yes
+		prisoner = no
+	}
+
+	option = {
+		name = ateoe_casa_51_a # Back your harbour watch and fine the Portuguese
+		wealth = 25
+		prestige = 25
+		add_offmap_currency = { offmap = offmap_china value = -25 }
+		add_character_modifier = { name = ateoe_casa_sailor_watch_pleased years = 5 }
+		hidden_tooltip = { change_variable = { which = ateoe_casa_winter_score value = -1 } }
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_casa_51_b # Release the sailors to their captain's discipline
+		add_offmap_currency = { offmap = offmap_china value = 40 }
+		add_character_modifier = { name = ateoe_casa_sailor_watch_slighted years = 5 }
+		hidden_tooltip = { change_variable = { which = ateoe_casa_winter_score value = 1 } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_casa_51_c # Convene a joint quay court and split the damages fairly
+		tooltip_info = diplomacy
+		trigger = {
+			OR = {
+				diplomacy = 12
+				stewardship = 12
+			}
+		}
+		prestige = 30
+		add_offmap_currency = { offmap = offmap_china value = 20 }
+		hidden_tooltip = { change_variable = { which = ateoe_casa_winter_score value = 1 } }
+		ai_chance = { factor = 3 }
+	}
+}
+
+# 52: Dilemma 1B - A Friar Among the Stevedores
+character_event = {
+	id = ateoe_casa.52
+	title = ateoe_casa_52_t
+	desc = ateoe_casa_52_d
+	picture = GFX_evt_ateoe_casa_iberia
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		is_landed = yes
+		prisoner = no
+	}
+
+	option = {
+		name = ateoe_casa_52_a # Allow a small mariners' chapel by the fish quay
+		add_offmap_currency = { offmap = offmap_china value = 35 }
+		piety = -25
+		if = {
+			limit = { event_target:ateoe_casa_winter_prov = { owner = { character = ROOT } } }
+			event_target:ateoe_casa_winter_prov = {
+				add_province_modifier = { name = ateoe_casa_friar_chapel years = 5 }
+			}
+		}
+		else = {
+			random_demesne_province = {
+				limit = { is_coastal = yes }
+				add_province_modifier = { name = ateoe_casa_friar_chapel years = 5 }
+			}
+		}
+		hidden_tooltip = { change_variable = { which = ateoe_casa_winter_score value = 1 } }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+
+	option = {
+		name = ateoe_casa_52_b # Confine his sermons strictly to the anchored ships
+		piety = 25
+		prestige = 15
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_casa_52_c # Seize his tracts and escort him back aboard at spearpoint
+		piety = 45
+		add_offmap_currency = { offmap = offmap_china value = -30 }
+		hidden_tooltip = { change_variable = { which = ateoe_casa_winter_score value = -1 } }
+		ai_chance = {
+			factor = 0.8
+			modifier = { factor = 3 trait = zealous }
+		}
+	}
+}
+
+# 53: Dilemma 2 - The Iberian Shipwright & Gunsmith
+character_event = {
+	id = ateoe_casa.53
+	title = ateoe_casa_53_t
+	desc = ateoe_casa_53_d
+	picture = GFX_evt_ateoe_casa_ledger
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		is_landed = yes
+		prisoner = no
+	}
+
+	option = {
+		name = ateoe_casa_53_a # Supply seasoned timber and salt rations for the slipway
+		trigger = { wealth = 45 }
+		wealth = -45
+		military_techpoints = 35
+		economy_techpoints = 35
+		add_offmap_currency = { offmap = offmap_china value = 25 }
+		if = {
+			limit = { event_target:ateoe_casa_winter_prov = { owner = { character = ROOT } } }
+			event_target:ateoe_casa_winter_prov = {
+				add_province_modifier = { name = ateoe_casa_shipwright_yard years = 8 }
+			}
+		}
+		else = {
+			random_demesne_province = {
+				limit = { is_coastal = yes }
+				add_province_modifier = { name = ateoe_casa_shipwright_yard years = 8 }
+			}
+		}
+		hidden_tooltip = { change_variable = { which = ateoe_casa_winter_score value = 1 } }
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_casa_53_b # Trade harbour exemptions for their firearms notes only
+		military_techpoints = 30
+		add_character_modifier = { name = ateoe_casa_gunsmith_manual years = 8 }
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_casa_53_c # Tax their timber purchases heavily instead
+		wealth = 50
+		add_offmap_currency = { offmap = offmap_china value = -15 }
+		hidden_tooltip = { change_variable = { which = ateoe_casa_winter_score value = -1 } }
+		ai_chance = {
+			factor = 0.8
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+}
+
+# 54: The Spring Monsoon Turns (Departure Finale based on winter hospitality score)
+character_event = {
+	id = ateoe_casa.54
+	title = ateoe_casa_54_t
+	desc = {
+		text = ateoe_casa_54_d_warm
+		trigger = { check_variable = { which = ateoe_casa_winter_score value = 1 } }
+	}
+	desc = {
+		text = ateoe_casa_54_d_neutral
+		trigger = {
+			NOT = { check_variable = { which = ateoe_casa_winter_score value = 1 } }
+			check_variable = { which = ateoe_casa_winter_score value = 0 }
+		}
+	}
+	desc = {
+		text = ateoe_casa_54_d_bitter
+		trigger = { NOT = { check_variable = { which = ateoe_casa_winter_score value = 0 } } }
+	}
+	picture = GFX_evt_ateoe_casa_fleet
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		is_landed = yes
+	}
+
+	option = {
+		name = ateoe_casa_54_a_warm
+		trigger = { check_variable = { which = ateoe_casa_winter_score value = 1 } }
+		wealth = 85
+		prestige = 50
+		add_offmap_currency = { offmap = offmap_china value = 60 }
+		add_character_modifier = { name = ateoe_casa_winter_goodwill years = 8 }
+		add_character_modifier = { name = ateoe_casa_cartaz_truce years = 10 }
+		hidden_tooltip = { set_variable = { which = ateoe_casa_winter_score value = 0 } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_casa_54_a_neutral
+		trigger = {
+			NOT = { check_variable = { which = ateoe_casa_winter_score value = 1 } }
+			check_variable = { which = ateoe_casa_winter_score value = 0 }
+		}
+		wealth = 45
+		prestige = 25
+		add_offmap_currency = { offmap = offmap_china value = 30 }
+		hidden_tooltip = { set_variable = { which = ateoe_casa_winter_score value = 0 } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_casa_54_a_bitter
+		trigger = { NOT = { check_variable = { which = ateoe_casa_winter_score value = 0 } } }
+		add_offmap_currency = { offmap = offmap_china value = -30 }
+		add_character_modifier = { name = ateoe_casa_hostile_waters years = 4 }
+		hidden_tooltip = { set_variable = { which = ateoe_casa_winter_score value = 0 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+################################################################################
+# 5. DISTANT-SEAS SALVAGE AUCTION - 2-ROUND SEALED CRATE BIDDING (60-64)
+################################################################################
+
+# 60: The Wax-Sealed Salvage Crate (Round 1)
+character_event = {
+	id = ateoe_casa.60
+	only_playable = yes
+	title = ateoe_casa_60_t
+	desc = ateoe_casa_60_d
+	picture = GFX_evt_ateoe_casa_treasure
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Jade Dragon"
+		is_landed = yes
+		age = 16
+		prisoner = no
+		NOT = { trait = incapable }
+		is_inaccessible_trigger = no
+		higher_real_tier_than = BARON
+		any_demesne_province = { is_coastal = yes }
+		NOT = { has_character_modifier = ateoe_casa_visit_cd }
+		NOT = { has_character_modifier = ateoe_casa_auction_cd }
+		offmap_china = {
+			NOT = { has_policy = china_isolationist }
+			NOT = { has_status = china_famine }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_casa_visit_cd years = 4 hidden = yes }
+		add_character_modifier = { name = ateoe_casa_auction_cd years = 8 hidden = yes }
+		clr_character_flag = ateoe_casa_inspected_crate
+		random_independent_ruler = {
+			limit = {
+				is_within_diplo_range = ROOT
+				NOT = { character = ROOT }
+				age = 16
+				prisoner = no
+				any_realm_province = { is_coastal = yes }
+			}
+			save_event_target_as = ateoe_casa_bidder
+		}
+	}
+
+	weight_multiplier = {
+		days = 1
+		modifier = { factor = 1.5 offmap_china = { has_policy = china_open } }
+		modifier = { factor = 1.4 has_character_modifier = ateoe_casa_cartaz_truce }
+		modifier = { factor = 0.25 ai = yes }
+	}
+
+	option = {
+		name = ateoe_casa_60_a # Place the opening bid (50 gold)
+		trigger = { wealth = 50 }
+		wealth = -50
+		custom_tooltip = { text = ateoe_casa_60_bid_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_casa.61 days = 10 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 150 } }
+		}
+	}
+
+	option = {
+		name = ateoe_casa_60_b # Inspect the serial markings discreetly before bidding (Stewardship or Learning 13+)
+		tooltip_info = learning
+		trigger = {
+			wealth = 50
+			OR = {
+				learning = 13
+				stewardship = 13
+			}
+		}
+		wealth = -50
+		set_character_flag = ateoe_casa_inspected_crate
+		custom_tooltip = { text = ateoe_casa_60_inspect_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_casa.61 days = 10 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 0 NOT = { wealth = 150 } }
+		}
+	}
+
+	option = {
+		name = ateoe_casa_60_c # Pass on the auction
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 61: Counter-Bid Across the Pier (Round 2)
+character_event = {
+	id = ateoe_casa.61
+	title = ateoe_casa_61_t
+	desc = ateoe_casa_61_d
+	picture = GFX_evt_ateoe_casa_treasure
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		is_landed = yes
+	}
+
+	option = {
+		name = ateoe_casa_61_a # Raise the bid by 60 gold and take the crate!
+		trigger = { wealth = 60 }
+		wealth = -60
+		prestige = 30
+		if = {
+			limit = { event_target:ateoe_casa_bidder = { is_alive = yes } }
+			event_target:ateoe_casa_bidder = {
+				opinion = { modifier = opinion_ateoe_casa_auction_outbid who = ROOT }
+			}
+		}
+		hidden_tooltip = {
+			if = {
+				limit = { has_character_flag = ateoe_casa_inspected_crate }
+				character_event = { id = ateoe_casa.62 days = 3 }
+			}
+			else = {
+				random_list = {
+					75 = { character_event = { id = ateoe_casa.62 days = 3 } }
+					15 = { character_event = { id = ateoe_casa.63 days = 3 } }
+					10 = { character_event = { id = ateoe_casa.64 days = 3 } }
+				}
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_casa_61_b # Pull rank with the Casa auctioneer (60 Grace instead of extra gold)
+		trigger = {
+			has_offmap_currency = { offmap = offmap_china value = 60 }
+		}
+		add_offmap_currency = { offmap = offmap_china value = -60 }
+		prestige = 40
+		if = {
+			limit = { event_target:ateoe_casa_bidder = { is_alive = yes } }
+			event_target:ateoe_casa_bidder = {
+				opinion = { modifier = opinion_ateoe_casa_auction_outbid who = ROOT }
+			}
+		}
+		hidden_tooltip = {
+			if = {
+				limit = { has_character_flag = ateoe_casa_inspected_crate }
+				character_event = { id = ateoe_casa.62 days = 3 }
+			}
+			else = {
+				random_list = {
+					75 = { character_event = { id = ateoe_casa.62 days = 3 } }
+					15 = { character_event = { id = ateoe_casa.63 days = 3 } }
+					10 = { character_event = { id = ateoe_casa.64 days = 3 } }
+				}
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_casa_61_c # Step back and recover your 50 gold stake
+		wealth = 50
+		clr_character_flag = ateoe_casa_inspected_crate
+		if = {
+			limit = { event_target:ateoe_casa_bidder = { is_alive = yes } }
+			opinion = { modifier = opinion_ateoe_casa_auction_rival who = event_target:ateoe_casa_bidder }
+		}
+		ai_chance = { factor = 0.5 }
+	}
+}
+
+# 62: Breaking the Wax Seal - Genuine Iberian Sea-Relic!
+character_event = {
+	id = ateoe_casa.62
+	title = ateoe_casa_62_t
+	desc = ateoe_casa_62_d
+	picture = GFX_evt_ateoe_casa_treasure
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = ateoe_casa_inspected_crate
+	}
+
+	option = {
+		name = ateoe_casa_62_a # Place the relic in my treasury!
+		prestige = 50
+		if = {
+			limit = { NOT = { has_artifact = ateoe_casa_art_48 } }
+			add_artifact = ateoe_casa_art_48
+		}
+		else_if = {
+			limit = { NOT = { has_artifact = ateoe_casa_art_35 } }
+			add_artifact = ateoe_casa_art_35
+		}
+		else_if = {
+			limit = { NOT = { has_artifact = ateoe_casa_art_01 } }
+			add_artifact = ateoe_casa_art_01
+		}
+		else_if = {
+			limit = { NOT = { has_artifact = ateoe_casa_art_03 } }
+			add_artifact = ateoe_casa_art_03
+		}
+		else_if = {
+			limit = { NOT = { has_artifact = ateoe_casa_art_34 } }
+			add_artifact = ateoe_casa_art_34
+		}
+		else_if = {
+			limit = { NOT = { has_artifact = ateoe_casa_art_49 } }
+			add_artifact = ateoe_casa_art_49
+		}
+		else_if = {
+			limit = { NOT = { has_artifact = ateoe_casa_art_37 } }
+			add_artifact = ateoe_casa_art_37
+		}
+		else_if = {
+			limit = { NOT = { has_artifact = ateoe_casa_art_39 } }
+			add_artifact = ateoe_casa_art_39
+		}
+		else = {
+			wealth = 140
+			economy_techpoints = 60
+			culture_techpoints = 60
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 63: Breaking the Wax Seal - Salvageable Blueprints & Brass Bullion
+character_event = {
+	id = ateoe_casa.63
+	title = ateoe_casa_63_t
+	desc = ateoe_casa_63_d
+	picture = GFX_evt_ateoe_casa_ledger
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = ateoe_casa_inspected_crate
+	}
+
+	option = {
+		name = ateoe_casa_63_a # Put the schematics and brass to work!
+		wealth = 80
+		economy_techpoints = 45
+		military_techpoints = 45
+		add_character_modifier = { name = ateoe_casa_portolan_charts years = 5 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 64: Breaking the Wax Seal - Waterlogged Salvage Junk (mildly funny salvage!)
+character_event = {
+	id = ateoe_casa.64
+	title = ateoe_casa_64_t
+	desc = ateoe_casa_64_d
+	picture = GFX_evt_ateoe_casa_quay
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = ateoe_casa_inspected_crate
+	}
+
+	option = {
+		name = ateoe_casa_64_a # At least the scrap brass and faded diagrams are worth something...
+		wealth = 15
+		culture_techpoints = 20
+		ai_chance = { factor = 1 }
+	}
+}

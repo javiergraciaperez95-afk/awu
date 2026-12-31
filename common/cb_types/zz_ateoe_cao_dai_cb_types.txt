@@ -1,0 +1,383 @@
+# A World Unmade (AWU) - Casus Belli (zz_ateoe_cao_dai_cb_types.txt)
+
+ateoe_cd_reclaim_temple = {
+	name = CB_NAME_ATEOE_CD_RECLAIM_TEMPLE
+	war_name = WAR_NAME_ATEOE_CD_RECLAIM_TEMPLE
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	check_de_jure_tier = COUNT
+	allow_distant = yes
+	allowed_to_target_tributaries = no
+	can_ask_to_join_war = yes
+
+	sort_priority = 750
+
+	can_use = {
+		ROOT = {
+			religion = cao_dai
+			mercenary = no
+			is_nomadic = no
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			NOT = { religion = cao_dai }
+		}
+	}
+
+	can_use_title = {
+		tier = count
+		OR = {
+			title = c_tay_ninh
+			title = c_sai_gon
+			title = c_ha_noi
+			title = c_phu_quoc
+			title = c_manila
+		}
+		holder_scope = {
+			NOT = { religion = cao_dai }
+			OR = {
+				character = FROM
+				is_vassal_or_below = FROM
+			}
+		}
+	}
+
+	is_valid_title = {
+		holder_scope = {
+			NOT = { religion = cao_dai }
+			OR = {
+				character = FROM
+				is_vassal_or_below = FROM
+			}
+		}
+	}
+
+	on_success = {
+		ROOT = {
+			show_scope_change = no
+			participation_scaled_piety = 100
+			hidden_tooltip = {
+				any_courtier = {
+					limit = { has_minor_title = title_ateoe_ho_phap }
+					change_variable = { which = ateoe_cd_ho_phap_merit value = 2 }
+					character_event = { id = ateoe_caodai.141 days = 7 }
+				}
+			}
+		}
+		any_attacker = {
+			limit = { NOT = { character = ROOT } }
+			hidden_tooltip = { participation_scaled_piety = 50 }
+		}
+	}
+
+	on_success_title = {
+		usurp_title_plus_barony_if_unlanded = { target = ROOT type = invasion }
+		any_de_jure_vassal_title = {
+			limit = {
+				has_holder = yes
+				holder_scope = { character = FROM }
+			}
+			show_scope_change = no
+			usurp_title = ROOT
+		}
+		ROOT = {
+			show_scope_change = no
+			participation_scaled_prestige = 100
+		}
+	}
+
+	on_fail = {
+		ROOT = {
+			show_scope_change = no
+			prestige = -100
+		}
+		FROM = {
+			show_scope_change = no
+			participation_scaled_prestige = 50
+		}
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			show_scope_change = no
+			prestige = -200
+			piety = -50
+			transfer_scaled_wealth = {
+				to = FROM
+				value = 2.0
+			}
+		}
+		FROM = {
+			show_scope_change = no
+			participation_scaled_prestige = 100
+		}
+	}
+
+	attacker_ai_victory_worth = {
+		factor = -1 # always accept
+	}
+	attacker_ai_defeat_worth = {
+		factor = 100
+	}
+	defender_ai_victory_worth = {
+		factor = -1 # always accept
+	}
+	defender_ai_defeat_worth = {
+		factor = 100
+	}
+}
+
+ateoe_cd_three_teachings = {
+	name = CB_NAME_ATEOE_CD_THREE_TEACHINGS
+	war_name = WAR_NAME_ATEOE_CD_THREE_TEACHINGS
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	check_de_jure_tier = COUNT
+	allowed_to_target_tributaries = no
+	can_ask_to_join_war = yes
+
+	sort_priority = 740
+
+	can_use_gui = {
+		ROOT = {
+			piety = 100
+		}
+	}
+
+	can_use = {
+		ROOT = {
+			religion = cao_dai
+			mercenary = no
+			is_nomadic = no
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			OR = {
+				religion_group = buddhist_group
+				religion = taoist
+				religion = quanzhen
+				religion = ruist
+			}
+		}
+	}
+
+	can_use_title = {
+		tier = count
+		holder_scope = {
+			OR = {
+				character = FROM
+				is_vassal_or_below = FROM
+			}
+		}
+		location = {
+			OR = {
+				religion_group = buddhist_group
+				religion = taoist
+				religion = quanzhen
+				religion = ruist
+			}
+			any_neighbor_province = {
+				owner = {
+					OR = {
+						character = ROOT
+						is_vassal_or_below = ROOT
+					}
+				}
+			}
+		}
+	}
+
+	is_valid_title = {
+		holder_scope = {
+			OR = {
+				character = FROM
+				is_vassal_or_below = FROM
+			}
+		}
+	}
+
+	on_add = {
+		ROOT = {
+			show_scope_change = no
+			piety = -100
+		}
+	}
+
+	on_success = {
+		ROOT = {
+			show_scope_change = no
+			participation_scaled_prestige = 100
+			hidden_tooltip = {
+				any_courtier = {
+					limit = { has_minor_title = title_ateoe_ho_phap }
+					change_variable = { which = ateoe_cd_ho_phap_merit value = 2 }
+					character_event = { id = ateoe_caodai.141 days = 7 }
+				}
+			}
+		}
+		any_attacker = {
+			limit = { NOT = { character = ROOT } }
+			hidden_tooltip = { participation_scaled_prestige = 50 }
+		}
+	}
+
+	on_success_title = {
+		usurp_title_plus_barony_if_unlanded = { target = ROOT type = invasion }
+		any_de_jure_vassal_title = {
+			limit = {
+				has_holder = yes
+				holder_scope = { character = FROM }
+			}
+			show_scope_change = no
+			usurp_title = ROOT
+		}
+		location = {
+			show_scope_change = no
+			remove_province_modifier = ateoe_cd_three_teachings_harmony
+			add_province_modifier = { name = ateoe_cd_three_teachings_harmony years = 15 }
+			custom_tooltip = { text = ateoe_cd_three_teachings_push_tt }
+			hidden_tooltip = {
+				province_event = { id = ateoe_caodai.150 days = 1825 random = 1095 }
+			}
+		}
+	}
+
+	on_fail = {
+		ROOT = {
+			show_scope_change = no
+			prestige = -100
+		}
+		FROM = {
+			show_scope_change = no
+			participation_scaled_prestige = 50
+		}
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			show_scope_change = no
+			prestige = -200
+			transfer_scaled_wealth = {
+				to = FROM
+				value = 2.0
+			}
+		}
+		FROM = {
+			show_scope_change = no
+			participation_scaled_prestige = 100
+		}
+	}
+
+	attacker_ai_victory_worth = {
+		factor = -1 # always accept
+	}
+	attacker_ai_defeat_worth = {
+		factor = 100
+	}
+	defender_ai_victory_worth = {
+		factor = -1 # always accept
+	}
+	defender_ai_defeat_worth = {
+		factor = 100
+	}
+}
+
+ateoe_cd_avenge_spirits = {
+	name = CB_NAME_ATEOE_CD_AVENGE_SPIRITS
+	war_name = WAR_NAME_ATEOE_CD_AVENGE_SPIRITS
+	sprite = 7
+	truce_days = 3650
+	is_permanent = yes
+	can_ask_to_join_war = yes
+	allowed_to_target_tributaries = no
+
+	sort_priority = 730
+
+	can_use = {
+		ROOT = {
+			religion = cao_dai
+			mercenary = no
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			has_character_modifier = ateoe_cd_desecrator
+			NOT = { religion = cao_dai }
+		}
+	}
+
+	is_valid = {
+		FROM = {
+			has_character_modifier = ateoe_cd_desecrator
+		}
+	}
+
+	on_success = {
+		ROOT = {
+			show_scope_change = no
+			participation_scaled_piety = 150
+			participation_scaled_prestige = 100
+			hidden_tooltip = {
+				any_courtier = {
+					limit = { has_minor_title = title_ateoe_ho_phap }
+					change_variable = { which = ateoe_cd_ho_phap_merit value = 2 }
+					character_event = { id = ateoe_caodai.141 days = 7 }
+				}
+			}
+		}
+		any_attacker = {
+			limit = { NOT = { character = ROOT } }
+			hidden_tooltip = { participation_scaled_piety = 50 }
+		}
+		FROM = {
+			show_scope_change = no
+			prestige = -150
+			transfer_scaled_wealth = {
+				to = ROOT
+				value = 2.0
+			}
+			remove_character_modifier = ateoe_cd_desecrator
+		}
+	}
+
+	on_fail = {
+		ROOT = {
+			show_scope_change = no
+			prestige = -100
+		}
+		FROM = {
+			show_scope_change = no
+			prestige = 50
+		}
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			show_scope_change = no
+			prestige = -150
+			transfer_scaled_wealth = {
+				to = FROM
+				value = 2.0
+			}
+		}
+		FROM = {
+			show_scope_change = no
+			participation_scaled_prestige = 100
+			remove_character_modifier = ateoe_cd_desecrator
+		}
+	}
+
+	attacker_ai_victory_worth = {
+		factor = -1 # always accept
+	}
+	attacker_ai_defeat_worth = {
+		factor = 100
+	}
+	defender_ai_victory_worth = {
+		factor = -1 # always accept
+	}
+	defender_ai_defeat_worth = {
+		factor = 100
+	}
+}

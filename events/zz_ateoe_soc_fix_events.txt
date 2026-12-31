@@ -1,0 +1,541 @@
+# ATEO Expanded - Unified 3-Step Secret Initiation Chain (8 secret societies)
+# + Join & Playable Missions for the 4 Regional Warrior Lodges and Banking Society.
+# Note: hermetics uses vanilla MNM.100 (join) and MNM.1000 (quests); banking_society uses its own rotating quests.
+
+namespace = ateoe_secinit
+
+# 1. Ask-to-join dispatcher for Banking Society and the 4 Regional Warrior Lodges (hermetics handled by MNM.100)
+character_event = {
+	id = ateoe_secinit.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_in_society = no
+		prisoner = no
+		NOT = { has_character_flag = ateoe_secinit_active }
+	}
+
+	immediate = {
+		if = {
+			limit = { FROM = { is_society = banking_society } NOT = { has_character_flag = ateoe_fix_join_banking } }
+			set_character_flag = ateoe_fix_join_banking
+			character_event = { id = ateoe_secinit.20 }
+		}
+		else_if = {
+			limit = { FROM = { is_society = ateoe_lodge_steppe } NOT = { has_character_flag = ateoe_fix_join_steppe } }
+			set_character_flag = ateoe_fix_join_steppe
+			character_event = { id = ateoe_secinit.21 }
+		}
+		else_if = {
+			limit = { FROM = { is_society = ateoe_lodge_eastasia } NOT = { has_character_flag = ateoe_fix_join_eastasia } }
+			set_character_flag = ateoe_fix_join_eastasia
+			character_event = { id = ateoe_secinit.21 }
+		}
+		else_if = {
+			limit = { FROM = { is_society = ateoe_lodge_nusantara } NOT = { has_character_flag = ateoe_fix_join_nusantara } }
+			set_character_flag = ateoe_fix_join_nusantara
+			character_event = { id = ateoe_secinit.21 }
+		}
+		else_if = {
+			limit = { FROM = { is_society = ateoe_lodge_himalaya } NOT = { has_character_flag = ateoe_fix_join_himalaya } }
+			set_character_flag = ateoe_fix_join_himalaya
+			character_event = { id = ateoe_secinit.21 }
+		}
+		else_if = {
+			limit = { FROM = { is_society = weizza_society society_has_members = no } }
+			join_society = weizza_society
+			change_society_currency = 50
+			set_society_grandmaster = yes
+		}
+	}
+}
+
+# 2. Deprecated yearly interest dispatcher (hermetics uses MNM.100)
+character_event = {
+	id = ateoe_secinit.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = no
+	}
+
+	immediate = {
+	}
+}
+
+# STEP 1 (Secret Chain): A Ciphered Note at Midnight
+character_event = {
+	id = ateoe_secinit.10
+	title = ateoe_secinit_10_t
+	desc = ateoe_secinit_10_d
+	picture = GFX_evt_ateoe_secret_contact
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		is_in_society = no
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_secinit_active
+		set_character_flag = society_join_block
+	}
+
+	option = {
+		name = ateoe_secinit_10_a
+		character_event = { id = ateoe_secinit.11 days = 12 random = 8 }
+		ai_chance = { factor = 90 }
+	}
+	option = {
+		name = ateoe_secinit_10_b
+		clr_character_flag = ateoe_secinit_active
+		clr_character_flag = society_join_block
+		clr_character_flag = ateoe_mat_invite_sent
+		clr_character_flag = ateoe_mat_via_ask
+		clr_character_flag = ateoe_smoke_invite_sent
+		clr_character_flag = ateoe_smoke_via_ask
+		clr_character_flag = ateoe_reg_invite_sent
+		clr_character_flag = ateoe_reg_via_ask
+		clr_character_flag = ateoe_register_invite_sent
+		clr_character_flag = ateoe_register_via_ask
+		clr_character_flag = ateoe_bar_invite_sent
+		clr_character_flag = ateoe_bar_via_ask
+		clr_character_flag = ateoe_barracoon_invite_sent
+		clr_character_flag = ateoe_barracoon_via_ask
+		clr_character_flag = ateoe_baz_invite_sent
+		clr_character_flag = ateoe_baz_via_ask
+		clr_character_flag = ateoe_barge_invite_sent
+		clr_character_flag = ateoe_barge_via_ask
+		clr_character_flag = ateoe_seals_invite_sent
+		clr_character_flag = ateoe_seals_via_ask
+		clr_character_flag = ateoe_spade_invite_sent
+		clr_character_flag = ateoe_spade_via_ask
+		clr_character_flag = ateoe_secinit_target_mat
+		clr_character_flag = ateoe_secinit_target_smoke
+		clr_character_flag = ateoe_secinit_target_register
+		clr_character_flag = ateoe_secinit_target_barracoon
+		clr_character_flag = ateoe_secinit_target_bazaar
+		clr_character_flag = ateoe_secinit_target_barge
+		clr_character_flag = ateoe_secinit_target_seals
+		clr_character_flag = ateoe_secinit_target_spade
+		clr_character_flag = ateoe_secinit_target_illuminati
+		ai_chance = { factor = 10 }
+	}
+}
+
+# STEP 2 (Secret Chain): The Hidden Trial
+character_event = {
+	id = ateoe_secinit.11
+	title = ateoe_secinit_11_t
+	desc = ateoe_secinit_11_d
+	picture = GFX_evt_ateoe_secret_trial
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		is_in_society = no
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+
+	option = {
+		name = ateoe_secinit_11_a
+		if = {
+			limit = { NOT = { intrigue = 10 } }
+			prestige = -50
+		}
+		character_event = { id = ateoe_secinit.12 days = 14 random = 8 }
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = ateoe_secinit_11_b
+		wealth = -40
+		character_event = { id = ateoe_secinit.12 days = 14 random = 8 }
+		ai_chance = { factor = 45 }
+	}
+	option = {
+		name = ateoe_secinit_11_c
+		clr_character_flag = ateoe_secinit_active
+		clr_character_flag = society_join_block
+		clr_character_flag = ateoe_mat_invite_sent
+		clr_character_flag = ateoe_mat_via_ask
+		clr_character_flag = ateoe_smoke_invite_sent
+		clr_character_flag = ateoe_smoke_via_ask
+		clr_character_flag = ateoe_reg_invite_sent
+		clr_character_flag = ateoe_reg_via_ask
+		clr_character_flag = ateoe_register_invite_sent
+		clr_character_flag = ateoe_register_via_ask
+		clr_character_flag = ateoe_bar_invite_sent
+		clr_character_flag = ateoe_bar_via_ask
+		clr_character_flag = ateoe_barracoon_invite_sent
+		clr_character_flag = ateoe_barracoon_via_ask
+		clr_character_flag = ateoe_baz_invite_sent
+		clr_character_flag = ateoe_baz_via_ask
+		clr_character_flag = ateoe_barge_invite_sent
+		clr_character_flag = ateoe_barge_via_ask
+		clr_character_flag = ateoe_seals_invite_sent
+		clr_character_flag = ateoe_seals_via_ask
+		clr_character_flag = ateoe_spade_invite_sent
+		clr_character_flag = ateoe_spade_via_ask
+		clr_character_flag = ateoe_secinit_target_mat
+		clr_character_flag = ateoe_secinit_target_smoke
+		clr_character_flag = ateoe_secinit_target_register
+		clr_character_flag = ateoe_secinit_target_barracoon
+		clr_character_flag = ateoe_secinit_target_bazaar
+		clr_character_flag = ateoe_secinit_target_barge
+		clr_character_flag = ateoe_secinit_target_seals
+		clr_character_flag = ateoe_secinit_target_spade
+		clr_character_flag = ateoe_secinit_target_illuminati
+		ai_chance = { factor = 5 }
+	}
+}
+
+# STEP 3 (Secret Chain): The Oath in the Shadow (Initiation & Join)
+character_event = {
+	id = ateoe_secinit.12
+	title = ateoe_secinit_12_t
+	desc = ateoe_secinit_12_d
+	picture = GFX_evt_ateoe_secret_oath
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		is_in_society = no
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+
+	option = {
+		name = ateoe_secinit_12_a
+		if = {
+			limit = { has_character_flag = ateoe_secinit_target_mat can_join_society = ateoe_crimson_mat }
+			clr_character_flag = ateoe_secinit_target_mat
+			join_society = ateoe_crimson_mat
+			change_society_currency = 100
+		}
+		if = {
+			limit = { has_character_flag = ateoe_secinit_target_smoke can_join_society = ateoe_green_smoke }
+			clr_character_flag = ateoe_secinit_target_smoke
+			join_society = ateoe_green_smoke
+			change_society_currency = 100
+		}
+		if = {
+			limit = { has_character_flag = ateoe_secinit_target_register can_join_society = ateoe_indigo_register }
+			clr_character_flag = ateoe_secinit_target_register
+			join_society = ateoe_indigo_register
+			change_society_currency = 100
+		}
+		if = {
+			limit = { has_character_flag = ateoe_secinit_target_barracoon can_join_society = ateoe_iron_barracoon }
+			clr_character_flag = ateoe_secinit_target_barracoon
+			join_society = ateoe_iron_barracoon
+			change_society_currency = 100
+		}
+		if = {
+			limit = { has_character_flag = ateoe_secinit_target_bazaar can_join_society = ateoe_night_bazaar }
+			clr_character_flag = ateoe_secinit_target_bazaar
+			join_society = ateoe_night_bazaar
+			change_society_currency = 100
+		}
+		if = {
+			limit = { has_character_flag = ateoe_secinit_target_barge can_join_society = ateoe_painted_barge }
+			clr_character_flag = ateoe_secinit_target_barge
+			join_society = ateoe_painted_barge
+			change_society_currency = 100
+		}
+		if = {
+			limit = { has_character_flag = ateoe_secinit_target_seals can_join_society = ateoe_parlor_seals }
+			clr_character_flag = ateoe_secinit_target_seals
+			join_society = ateoe_parlor_seals
+			change_society_currency = 100
+		}
+		if = {
+			limit = { has_character_flag = ateoe_secinit_target_spade can_join_society = ateoe_spade_vein }
+			clr_character_flag = ateoe_secinit_target_spade
+			join_society = ateoe_spade_vein
+			change_society_currency = 100
+		}
+		clr_character_flag = ateoe_secinit_target_mat
+		clr_character_flag = ateoe_secinit_target_smoke
+		clr_character_flag = ateoe_secinit_target_register
+		clr_character_flag = ateoe_secinit_target_barracoon
+		clr_character_flag = ateoe_secinit_target_bazaar
+		clr_character_flag = ateoe_secinit_target_barge
+		clr_character_flag = ateoe_secinit_target_seals
+		clr_character_flag = ateoe_secinit_target_spade
+		clr_character_flag = ateoe_secinit_target_illuminati
+		clr_character_flag = ateoe_secinit_active
+		clr_character_flag = society_join_block
+		clr_character_flag = ateoe_mat_invite_sent
+		clr_character_flag = ateoe_mat_via_ask
+		clr_character_flag = ateoe_smoke_invite_sent
+		clr_character_flag = ateoe_smoke_via_ask
+		clr_character_flag = ateoe_reg_invite_sent
+		clr_character_flag = ateoe_reg_via_ask
+		clr_character_flag = ateoe_register_invite_sent
+		clr_character_flag = ateoe_register_via_ask
+		clr_character_flag = ateoe_bar_invite_sent
+		clr_character_flag = ateoe_bar_via_ask
+		clr_character_flag = ateoe_barracoon_invite_sent
+		clr_character_flag = ateoe_barracoon_via_ask
+		clr_character_flag = ateoe_baz_invite_sent
+		clr_character_flag = ateoe_baz_via_ask
+		clr_character_flag = ateoe_barge_invite_sent
+		clr_character_flag = ateoe_barge_via_ask
+		clr_character_flag = ateoe_seals_invite_sent
+		clr_character_flag = ateoe_seals_via_ask
+		clr_character_flag = ateoe_spade_invite_sent
+		clr_character_flag = ateoe_spade_via_ask
+		prestige = 50
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = ateoe_secinit_12_b
+		clr_character_flag = ateoe_secinit_active
+		clr_character_flag = society_join_block
+		clr_character_flag = ateoe_mat_invite_sent
+		clr_character_flag = ateoe_mat_via_ask
+		clr_character_flag = ateoe_smoke_invite_sent
+		clr_character_flag = ateoe_smoke_via_ask
+		clr_character_flag = ateoe_reg_invite_sent
+		clr_character_flag = ateoe_reg_via_ask
+		clr_character_flag = ateoe_register_invite_sent
+		clr_character_flag = ateoe_register_via_ask
+		clr_character_flag = ateoe_bar_invite_sent
+		clr_character_flag = ateoe_bar_via_ask
+		clr_character_flag = ateoe_barracoon_invite_sent
+		clr_character_flag = ateoe_barracoon_via_ask
+		clr_character_flag = ateoe_baz_invite_sent
+		clr_character_flag = ateoe_baz_via_ask
+		clr_character_flag = ateoe_barge_invite_sent
+		clr_character_flag = ateoe_barge_via_ask
+		clr_character_flag = ateoe_seals_invite_sent
+		clr_character_flag = ateoe_seals_via_ask
+		clr_character_flag = ateoe_spade_invite_sent
+		clr_character_flag = ateoe_spade_via_ask
+		clr_character_flag = ateoe_secinit_target_mat
+		clr_character_flag = ateoe_secinit_target_smoke
+		clr_character_flag = ateoe_secinit_target_register
+		clr_character_flag = ateoe_secinit_target_barracoon
+		clr_character_flag = ateoe_secinit_target_bazaar
+		clr_character_flag = ateoe_secinit_target_barge
+		clr_character_flag = ateoe_secinit_target_seals
+		clr_character_flag = ateoe_secinit_target_spade
+		clr_character_flag = ateoe_secinit_target_illuminati
+		ai_chance = { factor = 0 }
+	}
+}
+
+# 20. Banking Society Admission
+character_event = {
+	id = ateoe_secinit.20
+	title = ateoe_secinit_20_t
+	desc = ateoe_secinit_20_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_in_society = no
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+
+	fail_trigger_effect = {
+		clr_character_flag = ateoe_fix_join_banking
+	}
+
+	option = {
+		name = ateoe_secinit_20_a
+		clr_character_flag = ateoe_fix_join_banking
+		join_society = banking_society
+		change_society_currency = 75
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = ateoe_secinit_20_b
+		clr_character_flag = ateoe_fix_join_banking
+		ai_chance = { factor = 0 }
+	}
+}
+
+# 21. Regional Warrior Lodge Admission (Steppe, Himalaya, East Asia, Nusantara)
+character_event = {
+	id = ateoe_secinit.21
+	title = ateoe_secinit_21_t
+	desc = ateoe_secinit_21_d
+	picture = GFX_evt_melee
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		is_in_society = no
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+
+	fail_trigger_effect = {
+		clr_character_flag = ateoe_fix_join_steppe
+		clr_character_flag = ateoe_fix_join_himalaya
+		clr_character_flag = ateoe_fix_join_eastasia
+		clr_character_flag = ateoe_fix_join_nusantara
+	}
+
+	option = {
+		name = ateoe_secinit_21_a
+		if = { limit = { has_character_flag = ateoe_fix_join_steppe } clr_character_flag = ateoe_fix_join_steppe join_society = ateoe_lodge_steppe }
+		if = { limit = { has_character_flag = ateoe_fix_join_himalaya } clr_character_flag = ateoe_fix_join_himalaya join_society = ateoe_lodge_himalaya }
+		if = { limit = { has_character_flag = ateoe_fix_join_eastasia } clr_character_flag = ateoe_fix_join_eastasia join_society = ateoe_lodge_eastasia }
+		if = { limit = { has_character_flag = ateoe_fix_join_nusantara } clr_character_flag = ateoe_fix_join_nusantara join_society = ateoe_lodge_nusantara }
+		change_society_currency = 75
+		prestige = 50
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = ateoe_secinit_21_b
+		clr_character_flag = ateoe_fix_join_steppe
+		clr_character_flag = ateoe_fix_join_himalaya
+		clr_character_flag = ateoe_fix_join_eastasia
+		clr_character_flag = ateoe_fix_join_nusantara
+		ai_chance = { factor = 0 }
+	}
+}
+
+# 30. Bi-yearly mission dispatcher for the 4 Regional Warrior Lodges (hermetics uses MNM.1000; banking uses its own rotating quests)
+character_event = {
+	id = ateoe_secinit.30
+	hide_window = yes
+	is_triggered_only = yes
+
+	ai = no
+	prisoner = no
+	trigger = {
+		ai = no
+		is_in_society = yes
+		has_any_quest = no
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					society_member_of = ateoe_lodge_steppe
+					society_member_of = ateoe_lodge_eastasia
+					society_member_of = ateoe_lodge_nusantara
+					society_member_of = ateoe_lodge_himalaya
+				}
+			}
+			character_event = { id = ateoe_secinit.33 }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_secinit.31
+	title = ateoe_secinit_31_t
+	desc = ateoe_secinit_31_d
+	picture = GFX_evt_ateoe_secret_mask
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_secinit_accept
+		set_quest = quest_ateoe_illuminati_cipher
+		ai_chance = { factor = 90 }
+	}
+	option = {
+		name = ateoe_secinit_decline
+		change_society_currency = -25
+		ai_chance = { factor = 10 }
+	}
+}
+
+character_event = {
+	id = ateoe_secinit.32
+	title = ateoe_secinit_32_t
+	desc = ateoe_secinit_32_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_secinit_accept
+		set_quest = quest_ateoe_banking_audit
+		ai_chance = { factor = 90 }
+	}
+	option = {
+		name = ateoe_secinit_decline
+		change_society_currency = -25
+		ai_chance = { factor = 10 }
+	}
+}
+
+character_event = {
+	id = ateoe_secinit.33
+	title = ateoe_secinit_33_t
+	desc = ateoe_secinit_33_d
+	picture = GFX_evt_melee
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = ateoe_secinit_accept
+		set_quest = quest_ateoe_lodge_trial
+		ai_chance = { factor = 90 }
+	}
+	option = {
+		name = ateoe_secinit_decline
+		change_society_currency = -25
+		ai_chance = { factor = 10 }
+	}
+}
+
+# 41-43. Completion events
+character_event = {
+	id = ateoe_secinit.41
+	title = ateoe_secinit_41_t
+	desc = ateoe_secinit_41_d
+	picture = GFX_evt_ateoe_secret_oath
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	option = {
+		name = ateoe_secinit_done
+		clr_quest = quest_ateoe_illuminati_cipher
+		change_society_currency = 220
+		prestige = 80
+	}
+}
+
+character_event = {
+	id = ateoe_secinit.42
+	title = ateoe_secinit_42_t
+	desc = ateoe_secinit_42_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_secinit_done
+		clr_quest = quest_ateoe_banking_audit
+		change_society_currency = 200
+		economy_techpoints = 20
+		prestige = 40
+	}
+}
+
+character_event = {
+	id = ateoe_secinit.43
+	title = ateoe_secinit_43_t
+	desc = ateoe_secinit_43_d
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = ateoe_secinit_done
+		clr_quest = quest_ateoe_lodge_trial
+		change_society_currency = 200
+		prestige = 120
+	}
+}

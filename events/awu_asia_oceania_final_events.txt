@@ -1,0 +1,795 @@
+# A World Unmade - Final Asia & Oceania Events
+# Covers Tibet, Xinjiang, Mongolia, Turan Tribal, Persia/Afghanistan/Balochistan,
+# the 6 Guangzhou Merchant Republics, and Nomadic Australia (Polynesia untouched).
+# 100% is_triggered_only = yes (ZERO MTTH, ZERO decisions, ZERO global character loops).
+
+namespace = awu_aofinal
+
+# ============================================================================
+# 100 - POST-YONG TRIBUTARY EMANCIPATION (Triggered by awu_collapse.300)
+# ============================================================================
+character_event = {
+	id = awu_aofinal.100
+	title = EVTNAME_awu_aofinal_100
+	desc = EVTDESC_awu_aofinal_100
+	picture = GFX_evt_awu_57_conqueror_war_banner
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	option = {
+		name = EVTOPTA_awu_aofinal_100
+		ai_chance = { factor = 100 }
+		wealth = 180
+		prestige = 220
+		add_character_modifier = { name = awu_ao_post_yong_emancipation years = 8 }
+	}
+}
+
+# ============================================================================
+# 200 - SACRED EMPIRE OF TIBET (e_awu_bod)
+# ============================================================================
+character_event = {
+	id = awu_aofinal.200
+	title = EVTNAME_awu_aofinal_200
+	desc = EVTDESC_awu_aofinal_200
+	picture = GFX_evt_awu_07_temple_misty_mountain
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		has_landed_title = e_awu_bod
+		NOT = { has_character_modifier = awu_ao_bod_potala_mandate }
+		NOT = { has_character_modifier = awu_ao_bod_monastic_accord }
+	}
+
+	option = {
+		name = EVTOPTA_awu_aofinal_200
+		ai_chance = { factor = 55 }
+		piety = 140
+		prestige = 120
+		add_character_modifier = { name = awu_ao_bod_potala_mandate years = 6 }
+		any_vassal = {
+			limit = {
+				OR = {
+					has_landed_title = d_xigaze
+					has_landed_title = d_nyingchi
+					has_landed_title = d_nagqu
+				}
+			}
+			opinion = { modifier = opinion_awu_ao_bod_potala_friction who = ROOT }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_aofinal_200
+		ai_chance = { factor = 45 }
+		wealth = 120
+		add_character_modifier = { name = awu_ao_bod_monastic_accord years = 6 }
+	}
+}
+
+# ============================================================================
+# 210 - XINJIANG / TARIM 9 INDEPENDENT OASIS & STEPPE DUCHIES
+# ============================================================================
+character_event = {
+	id = awu_aofinal.210
+	title = EVTNAME_awu_aofinal_210
+	desc = EVTDESC_awu_aofinal_210
+	picture = GFX_evt_awu_40_caravan_leaving_oasis
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		capital_scope = { empire = { title = e_awu_tarim } }
+		NOT = { has_character_modifier = awu_ao_tarim_oasis_caravans }
+		NOT = { has_character_modifier = awu_ao_tarim_frontier_march }
+	}
+
+	option = {
+		name = EVTOPTA_awu_aofinal_210
+		ai_chance = { factor = 55 }
+		prestige = 120
+		add_character_modifier = { name = awu_ao_tarim_frontier_march years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_aofinal_210
+		ai_chance = { factor = 45 }
+		wealth = 140
+		add_character_modifier = { name = awu_ao_tarim_oasis_caravans years = 6 }
+	}
+}
+
+# ============================================================================
+# 220 - MONGOLIA CORE & CHINESE-RUSSIAN BORDER DUCHIES (e_awu_khangai)
+# ============================================================================
+character_event = {
+	id = awu_aofinal.220
+	title = EVTNAME_awu_aofinal_220
+	desc = EVTDESC_awu_aofinal_220
+	picture = GFX_evt_awu_16_steppe_horse_stable_white
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		capital_scope = { empire = { title = e_awu_khangai } }
+		NOT = { has_character_modifier = awu_ao_khangai_kurultai_host }
+		NOT = { has_character_modifier = awu_ao_khangai_steppe_trade }
+	}
+
+	option = {
+		name = EVTOPTA_awu_aofinal_220
+		ai_chance = { factor = 60 }
+		prestige = 130
+		add_character_modifier = { name = awu_ao_khangai_kurultai_host years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_aofinal_220
+		ai_chance = { factor = 40 }
+		wealth = 130
+		add_character_modifier = { name = awu_ao_khangai_steppe_trade years = 6 }
+	}
+}
+
+# ============================================================================
+# 230 - KAZAKHSTAN & TURAN 17 TRIBAL DUCHIES (e_awu_turan)
+# ============================================================================
+character_event = {
+	id = awu_aofinal.230
+	title = EVTNAME_awu_aofinal_230
+	desc = EVTDESC_awu_aofinal_230
+	picture = GFX_evt_awu_17_steppe_horse_stable_dark
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		capital_scope = { empire = { title = e_awu_turan } }
+		NOT = { has_character_modifier = awu_ao_turan_tribal_confederacy }
+		NOT = { has_character_modifier = awu_ao_turan_silk_tolls }
+	}
+
+	option = {
+		name = EVTOPTA_awu_aofinal_230
+		ai_chance = { factor = 60 }
+		prestige = 140
+		add_character_modifier = { name = awu_ao_turan_tribal_confederacy years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_aofinal_230
+		ai_chance = { factor = 40 }
+		wealth = 120
+		add_character_modifier = { name = awu_ao_turan_silk_tolls years = 6 }
+	}
+}
+
+# ============================================================================
+# 300 - PERSIA: ASTAN QUDS RAZAVI & FIRE OF LUT (Khorasan, Kerman-Yazd, Sistan)
+# ============================================================================
+character_event = {
+	id = awu_aofinal.300
+	title = EVTNAME_awu_aofinal_300
+	desc = EVTDESC_awu_aofinal_300
+	picture = GFX_evt_awu_10_temple_islamic_dome
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_jorasan_khorasan
+			has_landed_title = k_jorasan_sistan
+			has_landed_title = d_jorasan_mashhad_qaenat
+			has_landed_title = d_jorasan_sistan_lut
+			has_landed_title = d_jorasan_makran_saravan
+		}
+		NOT = { has_character_modifier = awu_ao_jorasan_qanat_patronage }
+		NOT = { has_character_modifier = awu_ao_jorasan_lut_fire_fervor }
+	}
+
+	option = {
+		name = EVTOPTA_awu_aofinal_300
+		ai_chance = { factor = 55 }
+		piety = 120
+		wealth = 130
+		add_character_modifier = { name = awu_ao_jorasan_qanat_patronage years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_aofinal_300
+		ai_chance = { factor = 45 }
+		prestige = 140
+		add_character_modifier = { name = awu_ao_jorasan_lut_fire_fervor years = 6 }
+	}
+}
+
+# ============================================================================
+# 310 - AFGHANISTAN & BALOCHISTAN FRONTIER (Hindu Kush, Kabul, Kandahar, Makran)
+# ============================================================================
+character_event = {
+	id = awu_aofinal.310
+	title = EVTNAME_awu_aofinal_310
+	desc = EVTDESC_awu_aofinal_310
+	picture = GFX_evt_awu_32_warrior_cairo_skirmish
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		capital_scope = { empire = { title = e_awu_jorasan } }
+		NOT = { has_landed_title = k_jorasan_khorasan }
+		NOT = { has_landed_title = k_jorasan_sistan }
+		NOT = { has_landed_title = d_jorasan_mashhad_qaenat }
+		NOT = { has_landed_title = d_jorasan_sistan_lut }
+		NOT = { has_landed_title = d_jorasan_makran_saravan }
+		NOT = { has_character_modifier = awu_ao_jorasan_lashkar_watch }
+		NOT = { has_character_modifier = awu_ao_jorasan_qanat_patronage }
+	}
+
+	option = {
+		name = EVTOPTA_awu_aofinal_310
+		ai_chance = { factor = 60 }
+		prestige = 130
+		add_character_modifier = { name = awu_ao_jorasan_lashkar_watch years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_aofinal_310
+		ai_chance = { factor = 40 }
+		wealth = 130
+		add_character_modifier = { name = awu_ao_jorasan_qanat_patronage years = 6 }
+	}
+}
+
+# ============================================================================
+# 400 - GUANGZHOU & PEARL RIVER DELTA 6 COASTAL MERCHANT REPUBLICS
+# ============================================================================
+character_event = {
+	id = awu_aofinal.400
+	title = EVTNAME_awu_aofinal_400
+	desc = EVTDESC_awu_aofinal_400
+	picture = GFX_evt_awu_15_maritime_canton_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_shuanghua
+			has_landed_title = k_lng_guangzhou
+			has_landed_title = k_lng_macau
+			has_landed_title = k_lng_siyi
+			has_landed_title = k_lng_chaoshan
+			has_landed_title = k_lng_leizhou
+			has_landed_title = d_lng_beihai
+		}
+		NOT = { has_character_modifier = awu_ao_gz_pearl_river_fleet }
+		NOT = { has_character_modifier = awu_ao_gz_pearl_consortium }
+	}
+
+	option = {
+		name = EVTOPTA_awu_aofinal_400
+		ai_chance = { factor = 55 }
+		prestige = 120
+		add_character_modifier = { name = awu_ao_gz_pearl_river_fleet years = 6 }
+		if = {
+			limit = { NOT = { has_landed_title = k_shuanghua } k_shuanghua = { has_holder = yes holder_scope = { independent = yes NOT = { character = ROOT } } } }
+			k_shuanghua = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_ao_gz_trade_rivalry who = ROOT }
+					reverse_opinion = { modifier = opinion_awu_ao_gz_trade_rivalry who = ROOT }
+				}
+			}
+		}
+		else_if = {
+			limit = { k_lng_guangzhou = { has_holder = yes holder_scope = { independent = yes NOT = { character = ROOT } } } }
+			k_lng_guangzhou = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_ao_gz_trade_rivalry who = ROOT }
+					reverse_opinion = { modifier = opinion_awu_ao_gz_trade_rivalry who = ROOT }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_aofinal_400
+		ai_chance = { factor = 45 }
+		wealth = 160
+		add_character_modifier = { name = awu_ao_gz_pearl_consortium years = 6 }
+		if = {
+			limit = { NOT = { has_landed_title = k_lng_macau } k_lng_macau = { has_holder = yes holder_scope = { independent = yes NOT = { character = ROOT } } } }
+			k_lng_macau = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_ao_gz_delta_pact who = ROOT origin_description = opinion_awu_ao_gz_delta_pact }
+					reverse_opinion = { modifier = opinion_awu_ao_gz_delta_pact who = ROOT origin_description = opinion_awu_ao_gz_delta_pact }
+				}
+			}
+		}
+	}
+}
+
+# ============================================================================
+# 500 & 501 - NOMADIC AUSTRALIA (4 Realms, Polynesia 100% Untouched)
+# ============================================================================
+character_event = {
+	id = awu_aofinal.500
+	title = EVTNAME_awu_aofinal_500
+	desc = EVTDESC_awu_aofinal_500
+	picture = GFX_evt_awu_18_steppe_kamo_horse_race
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		capital_scope = { empire = { title = e_awu_terra_australis } }
+		NOT = { has_character_modifier = awu_ao_australis_outback_raiders }
+		NOT = { has_character_modifier = awu_ao_australis_saltway_truce }
+	}
+
+	option = {
+		name = EVTOPTA_awu_aofinal_500
+		ai_chance = { factor = 60 }
+		prestige = 130
+		add_character_modifier = { name = awu_ao_australis_outback_raiders years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_aofinal_500
+		ai_chance = { factor = 40 }
+		piety = 120
+		wealth = 110
+		add_character_modifier = { name = awu_ao_australis_saltway_truce years = 6 }
+	}
+}
+
+# awu_aofinal.501 retired: historical_nomad = yes in title history already handles nomadic_government
+# natively under Horse Lords. Calling set_government_type = nomadic_government via script on a ruler
+# without a NOMAD holding / CClan object causes a fatal CK2 3.3.5.1 NULL-pointer CTD.
+character_event = {
+	id = awu_aofinal.501
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = no
+	}
+
+	immediate = {
+		set_global_flag = awu_australis_nomad_checked
+	}
+}
+
+# ============================================================================
+# 110 & 111 - COLLAPSE OF THE SACRED EMPIRE OF TIBET (Triggered by awu_collapse.300)
+# Releases Bhutan, Arunachal, Xigaze, Nagqu, Ngari & Nyingchi; destroys e_awu_bod!
+# ============================================================================
+character_event = {
+	id = awu_aofinal.110
+	title = EVTNAME_awu_aofinal_110
+	desc = EVTDESC_awu_aofinal_110
+	picture = GFX_evt_awu_07_temple_misty_mountain
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = e_awu_bod
+		NOT = { has_global_flag = awu_tibet_collapsed }
+	}
+
+	immediate = {
+		set_global_flag = awu_tibet_collapsed
+		# Ensure Lhasa retains k_u_tsang as its sacred core kingdom
+		if = {
+			limit = { NOT = { has_landed_title = k_u_tsang } }
+			k_u_tsang = { grant_title_no_opinion = ROOT }
+		}
+		# Release Bhutan and Arunachal cleanly
+		k_bhutan = {
+			if = {
+				limit = { has_holder = yes holder_scope = { is_liege_or_above = ROOT NOT = { character = ROOT } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 150 }
+			}
+		}
+		k_arunachal = {
+			if = {
+				limit = { has_holder = yes holder_scope = { is_liege_or_above = ROOT NOT = { character = ROOT } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 150 }
+			}
+		}
+		# Release peripheral Tibetan duchies (Xigaze, Nagqu, Ngari, Nyingchi) and grant Lhasa strong claims
+		d_xigaze = {
+			if = {
+				limit = { has_holder = yes holder_scope = { is_liege_or_above = ROOT NOT = { character = ROOT } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 120 }
+				add_claim = ROOT
+			}
+		}
+		d_nagqu = {
+			if = {
+				limit = { has_holder = yes holder_scope = { is_liege_or_above = ROOT NOT = { character = ROOT } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 120 }
+				add_claim = ROOT
+			}
+		}
+		d_ngari = {
+			if = {
+				limit = { has_holder = yes holder_scope = { is_liege_or_above = ROOT NOT = { character = ROOT } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 120 }
+				add_claim = ROOT
+			}
+		}
+		d_nyingchi = {
+			if = {
+				limit = { has_holder = yes holder_scope = { is_liege_or_above = ROOT NOT = { character = ROOT } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 120 }
+				add_claim = ROOT
+			}
+		}
+		# Dissolve the Sacred Empire title e_awu_bod
+		e_awu_bod = { destroy_landed_title = THIS }
+
+		# Notify human players in Tibet, India, China and Tarim
+		any_playable_ruler = {
+			limit = {
+				ai = no
+				NOT = { character = ROOT }
+				capital_scope = {
+					OR = {
+						empire = { title = e_awu_bod }
+						empire = { title = e_awu_tarim }
+						empire = { title = e_himalaya }
+						empire = { title = e_awu_indo }
+						empire = { title = e_awu_vanga_brahmaputra }
+						region = world_china
+					}
+				}
+			}
+			character_event = { id = awu_aofinal.111 days = 2 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_awu_aofinal_110
+		prestige = -200
+	}
+}
+
+character_event = {
+	id = awu_aofinal.111
+	title = EVTNAME_awu_aofinal_111
+	desc = EVTDESC_awu_aofinal_111
+	picture = GFX_evt_awu_07_temple_misty_mountain
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_aofinal_111
+	}
+}
+
+# ============================================================================
+# 120 & 121 - POST-YONG FRONTIER DUCHY AFTERSHOCKS IN INDIA, JORASAN & SE ASIA
+# Releases peripheral AI-vassal duchies across the Indian subcontinent (16),
+# Jorasan (2), and Mainland/Maritime Southeast Asia (22) when Gran Yong falls.
+# Vietnam (e_awu_dai_viet) and all human player realms stay 100% INTACT!
+# ============================================================================
+character_event = {
+	id = awu_aofinal.120
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# Indian Subcontinent (16 peripheral frontier duchies across Pakistan, India & Bangladesh)
+		d_raj_gujarat_rann_of_kutch = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_dec_vidarbha = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_indo_multan_bahawalpur = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_indo_gandhara_punjab_swat = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_ladakh = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_raj_marwar_thar = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_rohilkhand = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_purvanchal = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_mithila = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_duars = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_chattogram = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_manipur = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_dandakaranya = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_dec_telangana_eluru = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_dec_tulu_mysuru = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_dra_chola_pandya = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+
+		# Persia / Afghanistan / Balochistan (2 highland frontier duchies)
+		d_jorasan_herat_pasaband = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_jorasan_baloch_makran_loralai = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+
+		# Southeast Asia & Nusantara (22 peripheral & island duchies; Vietnam 100% untouched!)
+		d_ira_sagaing = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_ira_ayeyarwady = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_ira_kungtung = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_sia_sukhothai = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_sia_ratchaburi = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_sia_ubon = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_sia_chiang_rai = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_kam_luang_prabang = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_kam_siem_reap = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_mlc_pattani = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_mlc_terengganu = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_sri_lampung = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_sri_medan = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_jaw_madura = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_jaw_banyumas = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_tan_tawau = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_tan_sandakan = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_tan_kotawaringin = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_mal_kolaka = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_mal_gorontalo = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_mah_cordillera = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+		d_mah_negros_occidental = {
+			if = {
+				limit = { has_holder = yes holder_scope = { independent = no top_liege = { ai = yes NOT = { has_landed_title = e_awu_dai_viet } } } }
+				holder_scope = { set_defacto_liege = THIS prestige = 100 }
+			}
+		}
+
+		# Notify human players across India, Jorasan and Southeast Asia
+		any_playable_ruler = {
+			limit = {
+				ai = no
+				capital_scope = {
+					OR = {
+						empire = { title = e_awu_indo }
+						empire = { title = e_awu_rajput_madhya }
+						empire = { title = e_awu_deccan }
+						empire = { title = e_awu_dravidam }
+						empire = { title = e_awu_vanga_brahmaputra }
+						empire = { title = e_himalaya }
+						empire = { title = e_kalinga }
+						empire = { title = e_magadha }
+						empire = { title = e_awu_jorasan }
+						empire = { title = e_awu_irrawaddy }
+						empire = { title = e_awu_chao_phraya }
+						empire = { title = e_awu_mekong_kambuja }
+						empire = { title = e_awu_malaka_peninsula }
+						empire = { title = e_awu_suvarnadvipa }
+						empire = { title = e_awu_jawadwipa }
+						empire = { title = e_awu_tanjungpura }
+						empire = { title = e_awu_banda_especias }
+						empire = { title = e_awu_maharlika }
+					}
+				}
+			}
+			character_event = { id = awu_aofinal.121 days = 2 }
+		}
+	}
+}
+
+character_event = {
+	id = awu_aofinal.121
+	title = EVTNAME_awu_aofinal_121
+	desc = EVTDESC_awu_aofinal_121
+	picture = GFX_evt_awu_33_warrior_chronicle_clash
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_aofinal_121
+	}
+}

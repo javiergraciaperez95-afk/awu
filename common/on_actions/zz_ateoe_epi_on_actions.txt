@@ -1,0 +1,108 @@
+# ATEO Expanded - Epidemics & Public Health Overhaul v2
+# O(1) zero-lag event dispatch via named on_actions blocks (zero province_event MTTH loops!).
+# Includes CleanSlate seclusion safety hooks (RIP.12095 / RIP.12096) and dynastic case-notes inheritance (on_death).
+
+on_startup = {
+	events = {
+		ateoe_epi.615 # Initialize Virgin-Soil zones (Micronesia, Papua, Top End, Ainu Hokkaido, Arctic Siberia)
+		ateoe_epi.700 # Initialize annual Asia-Pacific Hydro-Meteorological cycle (ENSO / Monsoon / Boreal)
+	}
+}
+
+on_yearly_pulse = {
+	events = {
+		ateoe_epi.700 # Global O(1) annual Hydro-Meteorological cycle tick (guarded by 350-day global flag)
+		ateoe_epi.702 # Global O(1) pandemic Wave II transitions (Tarbagan / Pale-Sail / Ganges Cholera)
+		ateoe_epi.400 # Yearly maintenance: immunity sync, bloodline ward, hill-station upkeep, tropical spoilage, vector cleanup
+		ateoe_epi.705 # Post-outbreak Herd Immunity Memory & Trade Route Collapse check
+	}
+	random_events = {
+		ateoe_epi_pulse = {
+			delay = 45
+			420 = 0
+			18 = ateoe_epi.315 # Court Allocation Crisis (scarce medicine petitions)
+			15 = ateoe_epi.271 # Cordon Smugglers / Checkpoints
+			14 = ateoe_epi.272 # The Defiant Grandee (Dr. Mesny mask defiance)
+			14 = ateoe_epi.235 # The Frozen Pyres (mass cremation dilemma)
+			6 = ateoe_epi.276 # The Defiant Foreign Galleon (1879 Hesperia / Casa fleet)
+			14 = ateoe_epi.355 # Patent-Medicine Scam (catch vs 40% royal cut)
+			12 = ateoe_epi.365 # Bread & Remedy Compliance Crisis
+			12 = ateoe_epi.375 # Post-Plague Estate Speculation ("Blood in the Streets")
+			14 = ateoe_epi.440 # Authentic Regional Faith Medical Response
+			10 = ateoe_epi.450 # Set-Piece 1: The Bamboo Hut & Bribed Morgue (Kitasato vs Yersin)
+			10 = ateoe_epi.455 # Set-Piece 2: The Boiled Plague Broth (Waldemar Haffkine)
+			10 = ateoe_epi.460 # Set-Piece 3: The Barley Baron (Takaki Kanehiro)
+			10 = ateoe_epi.465 # Set-Piece 4: Farewell to the God of Plague (Snail-Burying)
+			10 = ateoe_epi.485 # Lev Zilber Frontier Taiga Expedition
+			12 = ateoe_epi.160 # Hill-Station Decameron & Lowland Power-Vacuum
+			12 = ateoe_epi.230 # Chapekar / Rand Revenge Assassination Plot (under Martial Act)
+			12 = ateoe_epi.530 # Surviving Labor Leverage (Post-Plague Wage Revolution)
+			5 = ateoe_epi.490 # Casa Treasure-Fleet Plague / Ruins Hospital Raid
+			10 = ateoe_epi.265 # Mercenary Hazard-Pay Extortion during outbreak war
+			# v2 Narrative Chains (Plan 13)
+			16 = ateoe_epi.600 # Chain 1: Harbin Winter - Pneumonic Mutation
+			16 = ateoe_epi.620 # Chain 2: The Ganges Mela & Brackish Water
+			6 = ateoe_epi.630 # Chain 3: The Uncertified Steamship (SS Talune vs Shield of Samoa)
+			14 = ateoe_epi.640 # Chain 4: Silver Tubes - Rendou Variolization (physician offer)
+			16 = ateoe_epi.650 # Chain 5: Night of the Flying Foxes (Nipah ENSO Spillover)
+			16 = ateoe_epi.660 # Chain 6: The Kolyma Thaw (Permafrost Anthrax)
+			14 = ateoe_epi.670 # Chain 7: The Scalpel Controversy (Clash of Medical Schools)
+			14 = ateoe_epi.680 # Chain 8: After the Tide (Quinine/Artemisia Cartel & Wasteland Settlement)
+			10 = ateoe_epi.701 # Optional Seasonal Climate Anomaly Bulletin
+		}
+	}
+}
+
+on_siege_pulse = {
+	random_events = {
+		ateoe_epi_siege_pulse = {
+			850 = 0
+			35 = ateoe_epi.250 # Military Camp Squalor & Fever Dilemma
+			25 = ateoe_epi.255 # Plague March: Army Contagion Pickup / Spread
+			25 = ateoe_epi.260 # Plague-Ravaged Garrison Early Surrender Parley
+		}
+	}
+}
+
+on_siege_over_winner = {
+	events = {
+		ateoe_epi.256 # Winning host sacks plague-ridden holding and copies exact local disease
+	}
+}
+
+on_hospital_construction_completed = {
+	events = {
+		ateoe_epi.550 # Hospital construction milestone, sanitary_law_1 refund & Sanitary Reformer progress
+	}
+}
+
+on_death = {
+	events = {
+		ateoe_epi.405 # Dynastic inheritance of ateoe_epi_case_notes to qualified heir
+	}
+}
+
+# CleanSlate Seclusion Safety Hooks (prevent eternal in_seclusion & starving_food_shortage)
+on_new_holder = {
+	events = {
+		RIP.12095 # Clear courtier seclusion when new holder is not in seclusion
+	}
+}
+
+on_new_holder_inheritance = {
+	events = {
+		RIP.12095 # Clear courtier seclusion upon inheritance when heir is not in seclusion
+	}
+}
+
+on_employer_change = {
+	events = {
+		RIP.12096 # Clear seclusion & food shortage when moving to non-secluded employer
+	}
+}
+
+on_host_change = {
+	events = {
+		RIP.12096 # Clear seclusion & food shortage when moving to non-secluded host
+	}
+}

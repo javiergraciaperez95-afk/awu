@@ -1,0 +1,581 @@
+# A World Unmade (AWU) - Hermetics / Schools of Learning Decisions
+# Restores all 6 rank decisions + hold_grand_debate (MNM.1980) + awu_hermetics_scholarly_disputation
+# Supports both Mystics and Holy Fury DLCs; no ateoe_ui_show_sociedades gate.
+
+society_decisions = {
+	hermetics_write_theory_paper = {
+		is_in_society = yes
+		ai_check_interval = 48
+
+		potential = {
+			OR = {
+				has_dlc = "Mystics"
+				has_dlc = "Holy Fury"
+			}
+			society_member_of = hermetics
+			society_rank >= 1
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { is_inaccessible_trigger = yes }
+			NOT = { trait = incapable }
+			custom_tooltip = {
+				text = write_theory_paper_decision_cooldown_timer_tt
+				hidden_trigger = {
+					NOT = { has_character_modifier = write_theory_paper_decision_cooldown_timer }
+				}
+			}
+		}
+
+		effect = {
+			custom_tooltip = {
+				text = write_theory_paper_decision_effect_tt
+				add_character_modifier = {
+					modifier = write_theory_paper_decision_cooldown_timer
+					years = 5
+					hidden = yes
+				}
+				character_event = { id = MNM.1630 }
+			}
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 0.2
+			modifier = {
+				factor = 0.05
+				NOT = { learning = 10 }
+			}
+			modifier = {
+				factor = 2
+				trait = scholar
+			}
+		}
+	}
+
+	hold_grand_debate = {
+		only_playable = yes
+		is_high_prio = yes
+		ai_check_interval = 48
+
+		potential = {
+			OR = {
+				has_dlc = "Mystics"
+				has_dlc = "Holy Fury"
+			}
+			is_playable = yes
+			is_adult = yes
+			society_member_of = hermetics
+			society_rank == 4
+		}
+
+		allow = {
+			wealth = 100
+			prestige = 400
+			prisoner = no
+			NOT = { is_inaccessible_trigger = yes }
+			NOT = { trait = incapable }
+			custom_tooltip = {
+				text = is_not_busy_trigger_tooltip
+				hidden_tooltip = { NOT = { has_character_flag = do_not_disturb } }
+			}
+			custom_tooltip = {
+				text = GRAND_DEBATE_HOLDING_TOOLTIP
+				OR = {
+					NOT = { has_global_flag = holding_grand_debate }
+					had_global_flag = { flag = holding_grand_debate days = 150 }
+				}
+			}
+			custom_tooltip = {
+				text = GRAND_DEBATE_COOLDOWN_TOOLTIP
+				OR = {
+					NOT = { has_global_flag = held_grand_debate }
+					had_global_flag = { flag = held_grand_debate days = 3650 }
+				}
+			}
+		}
+
+		effect = {
+			character_event = { id = MNM.1980 tooltip = GRAND_DEBATE_INVITE_TOOLTIP }
+			wealth = -100
+			hidden_tooltip = {
+				clr_character_flag = grand_debate_has_ended
+				set_character_flag = do_not_disturb
+				set_global_flag = holding_grand_debate
+				character_event = { id = MNM.1982 days = 300 }
+			}
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 0.25
+			modifier = {
+				factor = 0.1
+				NOT = { wealth = 250 }
+			}
+		}
+	}
+}
+
+targeted_decisions = {
+	brew_happiness_potion = {
+		is_in_society = yes
+		filter = realm_including_me
+		ai_target_filter = realm_including_me
+		ai_check_interval = 48
+
+		from_potential = {
+			OR = {
+				has_dlc = "Mystics"
+				has_dlc = "Holy Fury"
+			}
+			society_member_of = hermetics
+			society_rank >= 2
+		}
+
+		potential = {
+			OR = {
+				trait = stressed
+				trait = depressed
+			}
+			OR = {
+				liege = { character = FROM }
+				character = FROM
+			}
+			OR = {
+				FROM = { ai = no }
+				character = FROM
+				is_close_relative = FROM
+				is_friend = FROM
+				is_lover = FROM
+			}
+		}
+
+		allow = {
+			FROM = { has_society_currency_minor_trigger = yes }
+			OR = {
+				trait = stressed
+				trait = depressed
+			}
+			custom_tooltip = {
+				text = must_have_ingredients_tt
+				hidden_tooltip = {
+					FROM = {
+						any_artifact = {
+							count = 2
+							has_artifact_flag = ingredient
+						}
+					}
+				}
+			}
+			custom_tooltip = {
+				text = must_not_already_be_preparing_potion_tt
+				hidden_tooltip = { FROM = { NOT = { has_character_flag = preparing_potion } } }
+			}
+		}
+
+		effect = {
+			FROM = { detract_society_currency_minor_effect = yes }
+			FROM = { set_character_flag = preparing_potion }
+
+			if = {
+				limit = { character = FROM }
+				custom_tooltip = {
+					text = brew_happiness_potion_effect_self
+					set_character_flag = potion_target_is_self
+					character_event = { id = MNM.5115 }
+				}
+			}
+
+			if = {
+				limit = { NOT = { character = FROM } }
+				save_event_target_as = potion_target
+				custom_tooltip = {
+					text = brew_happiness_potion_effect_other
+					FROM = { character_event = { id = MNM.5115 } }
+				}
+			}
+
+			tooltip = {
+				if = {
+					limit = { trait = stressed }
+					remove_trait = stressed
+				}
+				if = {
+					limit = { trait = depressed }
+					remove_trait = depressed
+				}
+				if = {
+					limit = { has_character_modifier = apathetic }
+					remove_character_modifier = apathetic
+				}
+			}
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 0.05
+			modifier = {
+				factor = 50
+				character = FROM
+			}
+			modifier = {
+				factor = 5
+				reverse_opinion = {
+					who = FROM
+					value = 30
+				}
+			}
+		}
+	}
+
+	hermetics_perform_scrying = {
+		is_in_society = yes
+		filter = self
+		ai_target_filter = self
+		ai_check_interval = 48
+
+		potential = {
+			character = FROM
+			OR = {
+				has_dlc = "Mystics"
+				has_dlc = "Holy Fury"
+			}
+			society_member_of = hermetics
+			society_rank >= 2
+		}
+
+		allow = {
+			has_society_currency_minor_trigger = yes
+			custom_tooltip = {
+				text = hermetics_scrying_cooldown_tooltip
+				has_an_omen_modifier_trigger = no
+				NOT = { has_character_modifier = scrying_cooldown }
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				add_character_modifier = {
+					name = scrying_cooldown
+					years = 1
+					hidden = yes
+				}
+				character_event = { id = MNM.1200 days = 1 }
+			}
+			detract_society_currency_minor_effect = yes
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 0.5
+			modifier = {
+				factor = 0.5
+				is_dumb_trigger = yes
+			}
+			modifier = {
+				factor = 0.5
+				trait = content
+			}
+			modifier = {
+				factor = 0.5
+				trait = cynical
+			}
+			modifier = {
+				factor = 1.5
+				trait = ambitious
+			}
+			modifier = {
+				factor = 1.5
+				trait = trusting
+			}
+		}
+	}
+
+	hermetics_make_horoscope = {
+		is_in_society = yes
+		ai_target_filter = court
+		ai_check_interval = 48
+
+		from_potential = {
+			OR = {
+				has_dlc = "Mystics"
+				has_dlc = "Holy Fury"
+			}
+			society_member_of = hermetics
+			society_rank >= 3
+		}
+
+		potential = {
+			is_child_of = FROM
+		}
+
+		allow = {
+			is_adult = no
+			custom_tooltip = {
+				text = hermetics_horoscope_cooldown_tooltip
+				NOT = { has_character_modifier = horoscope_cooldown }
+			}
+			FROM = { has_society_currency_medium_trigger = yes }
+		}
+
+		effect = {
+			hidden_effect = {
+				add_character_modifier = {
+					name = horoscope_cooldown
+					duration = -1
+					hidden = yes
+				}
+				save_event_target_as = horoscope_child
+				FROM = { character_event = { id = MNM.1250 days = 5 } }
+			}
+			FROM = { detract_society_currency_medium_effect = yes }
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 0.1
+			modifier = {
+				factor = 1.5
+				is_smart_trigger = yes
+			}
+			modifier = {
+				factor = 10
+				is_primary_heir = FROM
+			}
+			modifier = {
+				factor = 0.5
+				FROM = { trait = cynical }
+			}
+		}
+	}
+
+	choose_hermetic_art = {
+		only_playable = yes
+		filter = self
+		ai_target_filter = self
+		ai_check_interval = 60
+
+		potential = {
+			character = FROM
+			OR = {
+				has_dlc = "Mystics"
+				has_dlc = "Holy Fury"
+			}
+			is_playable = yes
+			is_adult = yes
+			society_member_of = hermetics
+			society_rank == 4
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = choose_hermetic_art_allow_tooltip
+				NOT = { has_character_flag = choosing_hermetic_art }
+			}
+			OR = {
+				NOT = { lifestyle_traits = 1 }
+				trait = scholar
+				trait = mystic
+				trait = theologian
+			}
+			has_society_currency_minor_trigger = yes
+		}
+
+		effect = {
+			hidden_tooltip = {
+				if = {
+					limit = { NOT = { lifestyle_traits = 1 } }
+					character_event = { id = MNM.1900 }
+				}
+				if = {
+					limit = {
+						OR = {
+							trait = scholar
+							trait = mystic
+							trait = theologian
+						}
+					}
+					character_event = { id = MNM.1901 }
+				}
+			}
+			set_character_flag = choosing_hermetic_art
+			detract_society_currency_minor_effect = yes
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				lifestyle_traits = 1
+			}
+		}
+	}
+
+	hermetics_write_magnum_opus = {
+		is_in_society = yes
+		filter = self
+		ai_target_filter = self
+		ai_check_interval = 48
+
+		potential = {
+			character = FROM
+			OR = {
+				has_dlc = "Mystics"
+				has_dlc = "Holy Fury"
+			}
+			society_member_of = hermetics
+			society_rank == 4
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+
+		allow = {
+			FROM = {
+				custom_tooltip = {
+					text = hermetics_wrote_magnum_opus_cd_tooltip
+					NOT = { has_character_flag = wrote_magnum_opus }
+				}
+				has_society_currency_major_trigger = yes
+				custom_tooltip = {
+					text = hermetics_wrote_magnum_opus_duplicate
+					OR = {
+						NOR = {
+							has_artifact = magnum_opus_theurgy_ritual_1
+							has_artifact = magnum_opus_theurgy_ritual_2
+							has_artifact = magnum_opus_theurgy_ritual_3
+							has_artifact = magnum_opus_theurgy_ritual_4
+						}
+						NOR = {
+							has_artifact = magnum_opus_theurgy_contemplation_1
+							has_artifact = magnum_opus_theurgy_contemplation_2
+							has_artifact = magnum_opus_theurgy_contemplation_3
+							has_artifact = magnum_opus_theurgy_contemplation_4
+						}
+						NOR = {
+							has_artifact = magnum_opus_astrology_stars_1
+							has_artifact = magnum_opus_astrology_stars_2
+							has_artifact = magnum_opus_astrology_stars_3
+							has_artifact = magnum_opus_astrology_stars_4
+						}
+						NOR = {
+							has_artifact = magnum_opus_astrology_planets_1
+							has_artifact = magnum_opus_astrology_planets_2
+							has_artifact = magnum_opus_astrology_planets_3
+							has_artifact = magnum_opus_astrology_planets_4
+						}
+						NOR = {
+							has_artifact = magnum_opus_alchemy_panacea_1
+							has_artifact = magnum_opus_alchemy_panacea_2
+							has_artifact = magnum_opus_alchemy_panacea_3
+							has_artifact = magnum_opus_alchemy_panacea_4
+						}
+						NOR = {
+							has_artifact = magnum_opus_alchemy_transmutation_1
+							has_artifact = magnum_opus_alchemy_transmutation_2
+							has_artifact = magnum_opus_alchemy_transmutation_3
+							has_artifact = magnum_opus_alchemy_transmutation_4
+						}
+					}
+				}
+			}
+		}
+
+		effect = {
+			hidden_effect = {
+				character_event = { id = MNM.1610 days = 1 }
+				set_character_flag = wrote_magnum_opus
+			}
+			detract_society_currency_major_effect = yes
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	# AWU targeted R1 decision: challenge a fellow scholar or ruler to a formal disputation
+	awu_hermetics_scholarly_disputation = {
+		is_in_society = yes
+		filter = all
+		ai_target_filter = realm
+		ai_check_interval = 60
+
+		from_potential = {
+			OR = {
+				has_dlc = "Mystics"
+				has_dlc = "Holy Fury"
+			}
+			society_member_of = hermetics
+			society_rank >= 1
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+
+		potential = {
+			NOT = { character = FROM }
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			is_within_diplo_range = FROM
+			OR = {
+				society_member_of = hermetics
+				learning = 10
+				trait = scholar
+				trait = erudite
+			}
+		}
+
+		allow = {
+			FROM = {
+				custom_tooltip = {
+					text = awu_hermetics_disputation_cd_tt
+					hidden_trigger = {
+						NOT = { has_character_modifier = awu_hermetics_disputation_cd }
+					}
+				}
+			}
+		}
+
+		effect = {
+			FROM = {
+				add_character_modifier = {
+					name = awu_hermetics_disputation_cd
+					years = 3
+					hidden = yes
+				}
+				save_event_target_as = awu_disputation_challenger
+			}
+			save_event_target_as = awu_disputation_opponent
+			custom_tooltip = { text = awu_hermetics_scholarly_disputation_tt }
+			hidden_tooltip = {
+				FROM = { character_event = { id = awu_arcdark.1 } }
+			}
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 0.1
+			modifier = {
+				factor = 2
+				FROM = { learning = 14 }
+			}
+			modifier = {
+				factor = 0.5
+				FROM = { trait = humble }
+			}
+		}
+	}
+}

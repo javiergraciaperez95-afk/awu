@@ -1,0 +1,636 @@
+# ATEOE Plan 06 -- Expanded Reformation Events (Natures, Doctrines, Unique Doctrines, Leaderships)
+# Zero any_character, zero heavy MTTH, zero gunpowder, zero invalid modifiers.
+namespace = ateoe_rfm
+
+# ==============================================================================
+# 1. MILLENARIAN NATURE: Low Moral Authority False Prophet Unrest (on_yearly_pulse)
+# ==============================================================================
+character_event = {
+	id = ateoe_rfm.10
+	desc = EVTDESC_ATEOE_RFM_10
+	picture = GFX_evt_peasants
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		has_religion_feature = religion_ateoe_millenarian
+		NOT = { religion_authority = 0.40 }
+		NOT = { has_character_modifier = ateoe_millenarian_disillusion }
+	}
+
+	option = {
+		name = EVTOPTA_ATEOE_RFM_10
+		piety = -75
+		prestige = -50
+		add_character_modifier = { name = ateoe_millenarian_disillusion years = 3 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_RFM_10
+		wealth = -100
+		piety = 50
+		religion_authority = { modifier = ruler_converted_from years = 2 }
+	}
+}
+
+# ==============================================================================
+# 2. MANDALA NATURE: Tributary Peaceful Conversion Pulse (on_yearly_pulse)
+# ==============================================================================
+character_event = {
+	id = ateoe_rfm.20
+	desc = EVTDESC_ATEOE_RFM_20
+	picture = GFX_evt_buddhist_thai_old_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		has_religion_feature = religion_ateoe_mandala
+		religion_authority = 0.50
+		any_tributary = {
+			NOT = { religion = ROOT }
+			is_ruler = yes
+		}
+	}
+
+	immediate = {
+		random_tributary = {
+			limit = { NOT = { religion = ROOT } is_ruler = yes }
+			save_event_target_as = ateoe_mandala_trib
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ATEOE_RFM_20
+		piety = 75
+		event_target:ateoe_mandala_trib = {
+			capital_scope = { religion = ROOT }
+			opinion = { who = ROOT modifier = opinion_ateoe_synod_ally years = 5 }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_RFM_20
+		prestige = 75
+		wealth = 50
+	}
+}
+
+# ==============================================================================
+# 3. SALVAGER NATURE: Ruin / Wonder Looting Tech & Relic Recovery (on_loot_settlement)
+# ==============================================================================
+character_event = {
+	id = ateoe_rfm.30
+	desc = EVTDESC_ATEOE_RFM_30
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		has_religion_feature = religion_ateoe_salvager
+		FROM = {
+			location = {
+				OR = {
+					has_wonder = yes
+					has_province_modifier = prosperity_modifier_2
+					has_province_modifier = prosperity_modifier_3
+				}
+			}
+		}
+		NOT = { has_character_modifier = ateoe_rfm_decision_cd }
+	}
+
+	option = {
+		name = EVTOPTA_ATEOE_RFM_30
+		military_techpoints = 35
+		economy_techpoints = 35
+		piety = 75
+		add_character_modifier = { name = ateoe_rfm_decision_cd days = 365 hidden = yes }
+		random = {
+			chance = 15
+			piety = 100
+			wealth = 75
+		}
+	}
+}
+
+# ==============================================================================
+# 4. COVENANTAL NATURE: Landscape Curse on Foreign Siege Winner (on_siege_over_winner)
+# ==============================================================================
+character_event = {
+	id = ateoe_rfm.40
+	desc = EVTDESC_ATEOE_RFM_40
+	picture = GFX_evt_siege
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = {
+			location = {
+				has_religion_feature = religion_ateoe_covenantal
+				NOT = { religion = ROOT }
+				NOT = { has_province_modifier = ateoe_covenant_landscape_curse }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ATEOE_RFM_40
+		FROM = {
+			location = {
+				add_province_modifier = { name = ateoe_covenant_landscape_curse years = 2 }
+			}
+		}
+		prestige = -25
+	}
+}
+
+# ==============================================================================
+# 5. RESCUED DOCTRINE: ARCHIVES -- Bamboo Register Succession (on_death)
+# ==============================================================================
+character_event = {
+	id = ateoe_rfm.45
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		has_religion_feature = religion_feature_ateoe_archives
+		current_heir = {
+			is_alive = yes
+			religion = ROOT
+		}
+	}
+
+	immediate = {
+		current_heir = {
+			character_event = { id = ateoe_rfm.46 days = 3 }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_rfm.46
+	desc = EVTDESC_ATEOE_RFM_46
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_RFM_46
+		prestige = 150
+		piety = 50
+		if = {
+			limit = { NOT = { trait = diligent } NOT = { trait = slothful } }
+			add_trait = diligent
+		}
+		else_if = {
+			limit = { NOT = { trait = just } NOT = { trait = arbitrary } }
+			add_trait = just
+		}
+	}
+}
+
+# ==============================================================================
+# 6. RESCUED DOCTRINE: STORM -- Invoke Typhoon Effect
+# ==============================================================================
+character_event = {
+	id = ateoe_rfm.50
+	desc = EVTDESC_ATEOE_RFM_50
+	picture = GFX_evt_vikings_arriving_oldgods
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_RFM_50
+		add_character_modifier = { name = ateoe_typhoon_ward years = 2 }
+		any_demesne_province = {
+			limit = { port = yes }
+			add_province_modifier = { name = ateoe_coastal_typhoon_attrition years = 1 }
+		}
+	}
+}
+
+# ==============================================================================
+# 7. SACRED GROVES DOCTRINE: Forest / Jungle Sanctuary Pulse (on_yearly_pulse)
+# ==============================================================================
+character_event = {
+	id = ateoe_rfm.60
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		OR = {
+			has_religion_feature = religion_ateoe_sacred_groves
+			has_religion_feature = religion_feature_sarna
+		}
+	}
+
+	immediate = {
+		random_demesne_province = {
+			limit = {
+				religion = ROOT
+				OR = { terrain = forest terrain = jungle terrain = woods }
+				NOT = { has_province_modifier = ateoe_sacred_grove_sanctuary }
+			}
+			add_province_modifier = { name = ateoe_sacred_grove_sanctuary years = 10 }
+		}
+	}
+}
+
+# ==============================================================================
+# 8. THREE-GATE SYNCRETIC PANTHEON: Choose Communion Group (on_reform_religion)
+# ==============================================================================
+character_event = {
+	id = ateoe_rfm.70
+	desc = EVTDESC_ATEOE_RFM_70
+	picture = GFX_evt_buddhist_thai_old_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		has_religion_feature = religion_ateoe_syncretic_pantheon
+	}
+
+	option = {
+		name = EVTOPTA_ATEOE_RFM_70 # Buddhist Communion
+		set_global_flag = ateoe_syncretic_buddhist
+		any_playable_ruler = {
+			limit = { religion_group = buddhist_group }
+			add_intermarry = ROOT
+			ROOT = { add_intermarry = PREV }
+		}
+		piety = 100
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_RFM_70 # Eastern / Dharmic Communion
+		set_global_flag = ateoe_syncretic_eastern
+		set_global_flag = ateoe_syncretic_indian
+		any_playable_ruler = {
+			limit = { OR = { religion_group = eastern religion_group = indian_group } }
+			add_intermarry = ROOT
+			ROOT = { add_intermarry = PREV }
+		}
+		piety = 100
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_ATEOE_RFM_70 # Islamic Communion
+		set_global_flag = ateoe_syncretic_muslim
+		any_playable_ruler = {
+			limit = { religion_group = muslim }
+			add_intermarry = ROOT
+			ROOT = { add_intermarry = PREV }
+		}
+		piety = 100
+		ai_chance = { factor = 20 }
+	}
+
+	option = {
+		name = EVTOPTD_ATEOE_RFM_70 # Christian Communion
+		set_global_flag = ateoe_syncretic_christian
+		any_playable_ruler = {
+			limit = { religion_group = christian }
+			add_intermarry = ROOT
+			ROOT = { add_intermarry = PREV }
+		}
+		piety = 100
+		ai_chance = { factor = 20 }
+	}
+}
+
+# ==============================================================================
+# 9. SACRED EXAMINATIONS: Triennial Pavilion Exam (3 Jinshi Cleric Candidates)
+# ==============================================================================
+character_event = {
+	id = ateoe_rfm.75
+	desc = EVTDESC_ATEOE_RFM_75
+	picture = GFX_evt_china_diplomatic_success
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_RFM_75 # Recruit Scholar-Cleric
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			religion = ROOT
+			culture = ROOT
+			age = 24
+			attributes = { learning = 12 stewardship = 8 }
+			trait = mastermind_theologian
+			trait = ateoe_jinshi_cleric
+		}
+		culture_techpoints = 25
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_RFM_75 # Recruit Bureaucrat-Steward
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			religion = ROOT
+			culture = ROOT
+			age = 26
+			attributes = { stewardship = 12 learning = 8 }
+			trait = midas_touched
+			trait = ateoe_jinshi_cleric
+		}
+		economy_techpoints = 25
+	}
+
+	option = {
+		name = EVTOPTC_ATEOE_RFM_75 # Recruit Strategist-Marshal
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			religion = ROOT
+			culture = ROOT
+			age = 25
+			attributes = { martial = 12 learning = 8 }
+			trait = brilliant_strategist
+			trait = ateoe_jinshi_cleric
+		}
+		military_techpoints = 25
+	}
+}
+
+# ==============================================================================
+# 10. SPIRIT POSSESSION: Oracular Trance Session
+# ==============================================================================
+character_event = {
+	id = ateoe_rfm.80
+	desc = EVTDESC_ATEOE_RFM_80
+	picture = GFX_evt_tribal_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_RFM_80 # Battle Vision
+		add_character_modifier = { name = ateoe_trance_oracle_war years = 3 }
+		random = {
+			chance = 15
+			if = { limit = { NOT = { trait = stressed } } add_trait = stressed }
+			else_if = { limit = { NOT = { trait = possessed } } add_trait = possessed }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_RFM_80 # Court Plots Vision
+		add_character_modifier = { name = ateoe_trance_oracle_intrigue years = 3 }
+		random = {
+			chance = 15
+			if = { limit = { NOT = { trait = stressed } } add_trait = stressed }
+			else_if = { limit = { NOT = { trait = possessed } } add_trait = possessed }
+		}
+	}
+}
+
+# ==============================================================================
+# 11. CARGO COVENANT / CARGO: Periodic Container Arrival (on_yearly_pulse)
+# ==============================================================================
+character_event = {
+	id = ateoe_rfm.85
+	desc = EVTDESC_ATEOE_RFM_85
+	picture = GFX_evt_busy_trading_dock_republic
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		OR = {
+			has_religion_feature = religion_ateoe_cargo_covenant
+			has_religion_feature = religion_feature_ateoe_cargo
+		}
+		any_demesne_province = {
+			has_province_modifier = ateoe_cargo_return_wharf
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ATEOE_RFM_85 # Claim Trade Goods
+		wealth = 120
+		economy_techpoints = 30
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_RFM_85 # Dedicate Relics to the Faith
+		piety = 120
+		culture_techpoints = 30
+	}
+}
+
+# ==============================================================================
+# 12. LEADERSHIP 1: CONCILIAR SYNOD -- Decennial General Synod (4 Canons)
+# ==============================================================================
+character_event = {
+	id = ateoe_rfm.200
+	desc = EVTDESC_ATEOE_RFM_200
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_RFM_200 # Missionary Canon
+		add_character_modifier = { name = ateoe_canon_missionary years = 10 }
+		any_playable_ruler = {
+			limit = { religion = ROOT NOT = { character = ROOT } }
+			add_character_modifier = { name = ateoe_canon_missionary years = 10 }
+			opinion = { who = ROOT modifier = opinion_ateoe_synod_ally years = 10 }
+		}
+		ai_chance = { factor = 25 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_RFM_200 # Mercantile Canon
+		add_character_modifier = { name = ateoe_canon_mercantile years = 10 }
+		any_playable_ruler = {
+			limit = { religion = ROOT NOT = { character = ROOT } }
+			add_character_modifier = { name = ateoe_canon_mercantile years = 10 }
+			opinion = { who = ROOT modifier = opinion_ateoe_synod_ally years = 10 }
+		}
+		ai_chance = { factor = 25 }
+	}
+
+	option = {
+		name = EVTOPTC_ATEOE_RFM_200 # Defensive Canon
+		add_character_modifier = { name = ateoe_canon_defensive years = 10 }
+		any_playable_ruler = {
+			limit = { religion = ROOT NOT = { character = ROOT } }
+			add_character_modifier = { name = ateoe_canon_defensive years = 10 }
+			opinion = { who = ROOT modifier = opinion_ateoe_synod_ally years = 10 }
+		}
+		ai_chance = { factor = 25 }
+	}
+
+	option = {
+		name = EVTOPTD_ATEOE_RFM_200 # Hospitaller Canon
+		add_character_modifier = { name = ateoe_canon_hospitaller years = 10 }
+		any_playable_ruler = {
+			limit = { religion = ROOT NOT = { character = ROOT } }
+			add_character_modifier = { name = ateoe_canon_hospitaller years = 10 }
+			opinion = { who = ROOT modifier = opinion_ateoe_synod_ally years = 10 }
+		}
+		ai_chance = { factor = 25 }
+	}
+}
+
+# ==============================================================================
+# 13. LEADERSHIP 2: AVATAR DYNASTY -- Reincarnation Recognition Rite (on_death)
+# ==============================================================================
+character_event = {
+	id = ateoe_rfm.220
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		controls_religion = yes
+		has_religion_feature = religion_ateoe_avatar_dynasty
+		current_heir = {
+			is_alive = yes
+			religion = ROOT
+		}
+	}
+
+	immediate = {
+		current_heir = {
+			character_event = { id = ateoe_rfm.221 days = 5 }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_rfm.221
+	desc = EVTDESC_ATEOE_RFM_221
+	picture = GFX_evt_coronation
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_RFM_221 # Recognized True Avatar
+		trigger = {
+			OR = {
+				learning = 12
+				piety = 300
+				trait = zealous
+				trait = charitable
+				trait = temperate
+				trait = humble
+				trait = kind
+				trait = patient
+				trait = diligent
+				trait = just
+			}
+			NOR = {
+				trait = incapable
+				trait = cruel
+				trait = cynical
+				trait = kinslayer
+			}
+		}
+		add_trait = ateoe_recognized_avatar
+		piety = 150
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_RFM_221 # False Incarnation Crisis
+		trigger = {
+			OR = {
+				trait = incapable
+				trait = cruel
+				trait = cynical
+				trait = kinslayer
+				AND = {
+					NOT = { learning = 12 }
+					NOT = { piety = 300 }
+					NOR = { trait = zealous trait = charitable trait = temperate trait = humble trait = kind trait = patient trait = diligent trait = just }
+				}
+			}
+		}
+		add_character_modifier = { name = ateoe_false_incarnation_crisis years = 10 }
+		piety = -150
+		any_dynasty_member = {
+			limit = {
+				is_adult = yes
+				religion = ROOT
+				piety = 250
+				NOT = { character = ROOT }
+			}
+			ROOT = {
+				primary_title = { add_claim = PREVPREV }
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# 14. LEADERSHIP 3: MONASTIC ORDER HEAD -- Transfer Reformed Head to d_ho_<rel>
+# ==============================================================================
+character_event = {
+	id = ateoe_rfm.240
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_religion_feature = religion_ateoe_monastic_order_head
+	}
+
+	immediate = {
+		# Wait 2 days so ateoe_ho.1 converts d_ho_<rel> to <rel>_reformed first
+		character_event = { id = ateoe_rfm.241 days = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_rfm.241
+	desc = EVTDESC_ATEOE_RFM_241
+	picture = GFX_evt_crusaders
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	immediate = {
+		if = { limit = { religion = ua_dab_reformed } d_ho_ua_dab = { holder_scope = { grant_title = d_ua_dab_reformed } } }
+		else_if = { limit = { religion = kanenone_reformed } d_ho_seirei = { holder_scope = { grant_title = d_kanenone_reformed } } }
+		else_if = { limit = { religion = remembrancer } d_ho_americanist = { holder_scope = { grant_title = d_rel_remembrancer } } }
+		else_if = { limit = { religion = muist_reformed } d_ho_muist = { holder_scope = { grant_title = d_muist_reformed } } }
+		else_if = { limit = { religion = donyi_polo_reformed } d_ho_donyi_polo = { holder_scope = { grant_title = d_donyi_polo_reformed } } }
+		else_if = { limit = { religion = khanist_reformed } d_ho_khanist = { holder_scope = { grant_title = d_khanist_reformed } } }
+		else_if = { limit = { religion = mo_reformed } d_ho_mo = { holder_scope = { grant_title = d_mo_reformed } } }
+		else_if = { limit = { religion = chuma_reformed } d_ho_chuma = { holder_scope = { grant_title = d_chuma_reformed } } }
+		else_if = { limit = { religion = heilong_reformed } d_ho_heilong = { holder_scope = { grant_title = d_heilong_reformed } } }
+		else_if = { limit = { religion = shamanist_reformed } d_ho_shamanist = { holder_scope = { grant_title = d_shamanist_reformed } } }
+		else_if = { limit = { religion = ak_jeng_reformed } d_ho_ak_jeng = { holder_scope = { grant_title = d_ak_jeng_reformed } } }
+		else_if = { limit = { religion = kaharingan_reformed } d_ho_kaharingan = { holder_scope = { grant_title = d_kaharingan_reformed } } }
+		else_if = { limit = { religion = dayawist_reformed } d_ho_dayawist = { holder_scope = { grant_title = d_dayawist_reformed } } }
+		else_if = { limit = { religion = sogdon_reformed } d_ho_holchu = { holder_scope = { grant_title = d_sogdon_reformed } } }
+		else_if = { limit = { religion = diwata_reformed } d_ho_diwata = { holder_scope = { grant_title = d_diwata_reformed } } }
+		else_if = { limit = { religion = momolian_reformed } d_ho_momolian = { holder_scope = { grant_title = d_momolian_reformed } } }
+		else_if = { limit = { religion = animist_reformed } d_ho_animist = { holder_scope = { grant_title = d_animist_reformed } } }
+		else_if = { limit = { religion = makasol_reformed } d_ho_makasol = { holder_scope = { grant_title = d_makasol_reformed } } }
+		else_if = { limit = { religion = dreaming_reformed } d_ho_dreaming = { holder_scope = { grant_title = d_dreaming_reformed } } }
+		else_if = { limit = { religion = bungan_reformed } d_ho_bungan = { holder_scope = { grant_title = d_bungan_reformed } } }
+		else_if = { limit = { religion = darimo_reformed } d_ho_darimo = { holder_scope = { grant_title = d_darimo_reformed } } }
+		else_if = { limit = { religion = kheglun_reformed } d_ho_kheglun = { holder_scope = { grant_title = d_kheglun_reformed } } }
+		else_if = { limit = { religion = torumism_reformed } d_ho_torumism = { holder_scope = { grant_title = d_torumism_reformed } } }
+		else_if = { limit = { religion = ka_niam_reformed } d_ho_ka_niam = { holder_scope = { grant_title = d_ka_niam_reformed } } }
+		else_if = { limit = { religion = sarna_reformed } d_ho_sarna = { holder_scope = { grant_title = d_sarna_reformed } } }
+		else_if = { limit = { religion = manaschi_reformed } d_ho_manaschi = { holder_scope = { grant_title = d_manaschi_reformed } } }
+	}
+
+	option = {
+		name = EVTOPTA_ATEOE_RFM_241
+		piety = 200
+		prestige = 150
+	}
+}

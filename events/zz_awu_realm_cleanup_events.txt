@@ -1,0 +1,68 @@
+# A World Unmade - Annual Dwarf Empire Cleanup
+# Runs once per year globally via awu_realm_cleanup_tick (zero per-character CPU spam).
+# Dissolves AI non-titular landed empires that have shrunk below 12 counties while at peace,
+# keeping all lower-tier titles intact. Never touches human players, Gran Yong, Casa, revolts,
+# nomads, religious heads, holy orders, mercenaries, or active conquerors.
+
+namespace = awu_realm_cleanup
+
+character_event = {
+	id = awu_realm_cleanup.1
+	only_independent = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	ai = yes
+	trigger = {
+		ai = yes
+		independent = yes
+		OR = {
+			NOT = { has_global_flag = awu_realm_cleanup_tick }
+			had_global_flag = { flag = awu_realm_cleanup_tick days = 365 }
+		}
+	}
+
+	immediate = {
+		clr_global_flag = awu_realm_cleanup_tick
+		set_global_flag = awu_realm_cleanup_tick
+
+		any_independent_ruler = {
+			limit = {
+				ai = yes
+				tier = EMPEROR
+				war = no
+				NOT = { realm_size = 12 }
+				is_nomadic = no
+				controls_religion = no
+				mercenary = no
+				holy_order = no
+				rebel = no
+				NOT = { has_character_flag = ateoe_conq_scourge }
+				NOT = { trait = ateoe_dynconq_trait }
+				any_demesne_title = {
+					lower_tier_than = EMPEROR
+				}
+				primary_title = {
+					tier = EMPEROR
+					is_landless_type_title = no
+					is_titular = no
+					controls_religion = no
+					holy_order = no
+					mercenary = no
+					rebel = no
+					temporary = no
+					NOR = {
+						title = e_awu_yong
+						title = e_awu_deseret_union
+						title = e_casa_governor
+						title = e_rebels
+						title = e_pirates
+					}
+				}
+			}
+			primary_title = {
+				destroy_landed_title = THIS
+			}
+		}
+	}
+}

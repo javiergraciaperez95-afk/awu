@@ -1,0 +1,897 @@
+# ============================================================================
+# A World Unmade- Universal & Regional Coronation Events
+# Multi-stage coronation chain awarding 16 confessional/regional traits.
+# ============================================================================
+namespace = ateoe_v3_cor
+
+# Stage 1: Choosing the Officiant & Regional Rite
+character_event = {
+	id = ateoe_v3_cor.1
+	title = EVTTITLE_ATEOE_V3_COR_1
+	desc = EVTDESC_ATEOE_V3_COR_1
+	picture = GFX_evt_coronation
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_COR_1
+		trigger = { wealth = 150 }
+		wealth = -150
+		piety = 100
+		prestige = 200
+		set_character_flag = ateoe_v3_cor_mode_regional
+		hidden_tooltip = { character_event = { id = ateoe_v3_cor.2 days = 7 } }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_V3_COR_1
+		trigger = { wealth = 80 }
+		wealth = -80
+		piety = 120
+		prestige = 120
+		set_character_flag = ateoe_v3_cor_mode_supreme
+		hidden_tooltip = { character_event = { id = ateoe_v3_cor.2 days = 7 } }
+		ai_chance = { factor = 25 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_V3_COR_1
+		piety = 60
+		prestige = 80
+		set_character_flag = ateoe_v3_cor_mode_lesser
+		hidden_tooltip = { character_event = { id = ateoe_v3_cor.2 days = 7 } }
+		ai_chance = { factor = 15 }
+	}
+	option = {
+		name = EVTOPTD_ATEOE_V3_COR_1
+		prestige = 180
+		piety = -50
+		set_character_flag = ateoe_v3_cor_mode_self
+		hidden_tooltip = { character_event = { id = ateoe_v3_cor.2 days = 7 } }
+		ai_chance = { factor = 5 modifier = { factor = 4 OR = { trait = proud trait = ambitious trait = cynical } } }
+	}
+}
+
+# Stage 2: The Coronation Vow
+character_event = {
+	id = ateoe_v3_cor.2
+	title = EVTTITLE_ATEOE_V3_COR_2
+	desc = EVTDESC_ATEOE_V3_COR_2
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_COR_2
+		trigger = { wealth = 50 }
+		wealth = -50
+		add_character_modifier = { name = ateoe_v3_coron_vow_peace days = 3650 }
+		any_vassal = {
+			limit = { is_theocracy = yes religion = ROOT }
+			opinion = { who = ROOT modifier = opinion_ateoe_v3_coron_officiant }
+		}
+		hidden_tooltip = { character_event = { id = ateoe_v3_cor.3 days = 7 } }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_V3_COR_2
+		prestige = 50
+		add_character_modifier = { name = ateoe_v3_coron_vow_war days = 3650 }
+		hidden_tooltip = { character_event = { id = ateoe_v3_cor.3 days = 7 } }
+		ai_chance = { factor = 30 modifier = { factor = 2 trait = brave } }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_V3_COR_2
+		trigger = { wealth = 40 }
+		wealth = -40
+		piety = 50
+		add_character_modifier = { name = ateoe_v3_coron_vow_wisdom days = 3650 }
+		hidden_tooltip = { character_event = { id = ateoe_v3_cor.3 days = 7 } }
+		ai_chance = { factor = 25 modifier = { factor = 2 learning = 12 } }
+	}
+	option = {
+		name = EVTOPTD_ATEOE_V3_COR_2
+		prestige = 100
+		any_vassal = {
+			limit = { is_theocracy = yes religion = ROOT }
+			opinion = { who = ROOT modifier = opinion_ateoe_v3_coron_snubbed }
+		}
+		hidden_tooltip = { character_event = { id = ateoe_v3_cor.3 days = 7 } }
+		ai_chance = { factor = 10 }
+	}
+}
+
+# Stage 3: Coronation Banquet & Dispatch to Cultural Narrative Proclamation
+character_event = {
+	id = ateoe_v3_cor.3
+	title = EVTTITLE_ATEOE_V3_COR_3
+	desc = EVTDESC_ATEOE_V3_COR_3
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	after = {
+		hidden_tooltip = {
+			if = {
+				limit = { OR = { religion_group = eastern religion_group = japonic religion = xianghuo religion = soka_gakkai religion = shingon_shu } }
+				narrative_event = { id = ateoe_v3_cor.10 days = 5 }
+			}
+			else_if = {
+				limit = { OR = { religion_group = buddhist_group religion_group = indian_group } }
+				narrative_event = { id = ateoe_v3_cor.11 days = 5 }
+			}
+			else_if = {
+				limit = { religion_group = muslim }
+				narrative_event = { id = ateoe_v3_cor.12 days = 5 }
+			}
+			else_if = {
+				limit = { OR = { religion_group = christian religion_group = civic_relic_group religion_group = christian religion_group = jewish_group religion_group = zoroastrian_group } }
+				narrative_event = { id = ateoe_v3_cor.13 days = 5 }
+			}
+			else = {
+				narrative_event = { id = ateoe_v3_cor.14 days = 5 }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTA_ATEOE_V3_COR_3
+		trigger = { wealth = 100 }
+		wealth = -100
+		add_character_modifier = { name = ateoe_v3_coron_splendor days = 3650 }
+		any_vassal = {
+			limit = { is_adult = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_v3_coron_impressed }
+		}
+		ai_chance = { factor = 45 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_V3_COR_3
+		trigger = { wealth = 40 }
+		wealth = -40
+		piety = 100
+		prestige = 75
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_V3_COR_3
+		prestige = 120
+		ai_chance = { factor = 20 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_v3_cor.10
+	title = EVTTITLE_ATEOE_V3_COR_10
+	desc = EVTDESC_ATEOE_V3_COR_10
+	picture = GFX_evt_ateoe_gov_supreme_harmony
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_COR_10
+		prestige = 150
+		piety = 75
+		if = {
+			limit = { has_character_flag = ateoe_v3_cor_mode_regional }
+				if = {
+					limit = {
+						OR = {
+							religion = ruist
+							religion = taoist
+							religion = quanzhen
+							religion = shanrendao
+							religion = lixian
+							religion = cheondoist
+							religion = xianghuo
+						}
+					}
+					add_trait = ateoe_coron_heaven_mandate
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = japonic
+							religion = soka_gakkai
+							religion = shingon_shu
+						}
+					}
+					add_trait = ateoe_coron_sokui_enthroned
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion = gelugpa
+							religion = rime
+							religion = ligmincha
+							religion = ngocholugspa
+							religion = dorje_shugden
+							religion = vajracharya
+						}
+					}
+					add_trait = ateoe_coron_vajra_abhisheka
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion = tirthaist
+							religion = maha_nikaya
+							religion = dharmayuttika
+							religion = dhamsoc
+							religion = weizzane
+							religion = vipassana
+							religion = cao_dai
+							religion = hoa_hao
+						}
+					}
+					add_trait = ateoe_coron_mandala_devaraja
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = buddhist_group
+							religion_group = indian_group
+						}
+					}
+					add_trait = ateoe_coron_chakravartin
+				}
+				else_if = {
+					limit = { religion_group = muslim }
+					add_trait = ateoe_coron_ulema_bayah
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = christian
+							religion_group = christian
+						}
+					}
+					add_trait = ateoe_coron_patriarch_anointed
+				}
+				else_if = {
+					limit = { religion_group = civic_relic_group }
+					add_trait = ateoe_coron_congress_charter
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = zoroastrian_group
+							religion_group = jewish_group
+						}
+					}
+					add_trait = ateoe_coron_sacred_fire
+				}
+				else_if = {
+					limit = { religion_group = nautical }
+					add_trait = ateoe_coron_sea_sovereign
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion = khanist_reformed
+							religion = ak_jeng_reformed
+							religion = manaschi_reformed
+							religion = shamanist_reformed
+							religion = kheglun_reformed
+							religion = torumism_reformed
+							religion = chuma_reformed
+							religion = heilong_reformed
+						}
+					}
+					add_trait = ateoe_coron_great_kurultai
+				}
+				else = {
+					add_trait = ateoe_coron_songline_covenant
+				}
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_v3_cor_mode_supreme }
+			add_trait = ateoe_coron_supreme_clergy
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_v3_cor_mode_lesser }
+			add_trait = ateoe_coron_lesser_clergy
+		}
+		else = {
+			if = {
+				limit = { OR = { martial = 12 trait = ambitious trait = wroth } }
+				add_trait = ateoe_coron_iron_usurper
+			}
+			else = {
+				add_trait = ateoe_coron_self_crowned
+			}
+		}
+		clr_character_flag = ateoe_v3_coronation_in_progress
+		clr_character_flag = ateoe_v3_cor_mode_regional
+		clr_character_flag = ateoe_v3_cor_mode_supreme
+		clr_character_flag = ateoe_v3_cor_mode_lesser
+		clr_character_flag = ateoe_v3_cor_mode_self
+	}
+}
+
+narrative_event = {
+	id = ateoe_v3_cor.11
+	title = EVTTITLE_ATEOE_V3_COR_11
+	desc = EVTDESC_ATEOE_V3_COR_11
+	picture = GFX_evt_buddha_parade
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_COR_11
+		prestige = 150
+		piety = 75
+		if = {
+			limit = { has_character_flag = ateoe_v3_cor_mode_regional }
+				if = {
+					limit = {
+						OR = {
+							religion = ruist
+							religion = taoist
+							religion = quanzhen
+							religion = shanrendao
+							religion = lixian
+							religion = cheondoist
+							religion = xianghuo
+						}
+					}
+					add_trait = ateoe_coron_heaven_mandate
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = japonic
+							religion = soka_gakkai
+							religion = shingon_shu
+						}
+					}
+					add_trait = ateoe_coron_sokui_enthroned
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion = gelugpa
+							religion = rime
+							religion = ligmincha
+							religion = ngocholugspa
+							religion = dorje_shugden
+							religion = vajracharya
+						}
+					}
+					add_trait = ateoe_coron_vajra_abhisheka
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion = tirthaist
+							religion = maha_nikaya
+							religion = dharmayuttika
+							religion = dhamsoc
+							religion = weizzane
+							religion = vipassana
+							religion = cao_dai
+							religion = hoa_hao
+						}
+					}
+					add_trait = ateoe_coron_mandala_devaraja
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = buddhist_group
+							religion_group = indian_group
+						}
+					}
+					add_trait = ateoe_coron_chakravartin
+				}
+				else_if = {
+					limit = { religion_group = muslim }
+					add_trait = ateoe_coron_ulema_bayah
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = christian
+							religion_group = christian
+						}
+					}
+					add_trait = ateoe_coron_patriarch_anointed
+				}
+				else_if = {
+					limit = { religion_group = civic_relic_group }
+					add_trait = ateoe_coron_congress_charter
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = zoroastrian_group
+							religion_group = jewish_group
+						}
+					}
+					add_trait = ateoe_coron_sacred_fire
+				}
+				else_if = {
+					limit = { religion_group = nautical }
+					add_trait = ateoe_coron_sea_sovereign
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion = khanist_reformed
+							religion = ak_jeng_reformed
+							religion = manaschi_reformed
+							religion = shamanist_reformed
+							religion = kheglun_reformed
+							religion = torumism_reformed
+							religion = chuma_reformed
+							religion = heilong_reformed
+						}
+					}
+					add_trait = ateoe_coron_great_kurultai
+				}
+				else = {
+					add_trait = ateoe_coron_songline_covenant
+				}
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_v3_cor_mode_supreme }
+			add_trait = ateoe_coron_supreme_clergy
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_v3_cor_mode_lesser }
+			add_trait = ateoe_coron_lesser_clergy
+		}
+		else = {
+			if = {
+				limit = { OR = { martial = 12 trait = ambitious trait = wroth } }
+				add_trait = ateoe_coron_iron_usurper
+			}
+			else = {
+				add_trait = ateoe_coron_self_crowned
+			}
+		}
+		clr_character_flag = ateoe_v3_coronation_in_progress
+		clr_character_flag = ateoe_v3_cor_mode_regional
+		clr_character_flag = ateoe_v3_cor_mode_supreme
+		clr_character_flag = ateoe_v3_cor_mode_lesser
+		clr_character_flag = ateoe_v3_cor_mode_self
+	}
+}
+
+narrative_event = {
+	id = ateoe_v3_cor.12
+	title = EVTTITLE_ATEOE_V3_COR_12
+	desc = EVTDESC_ATEOE_V3_COR_12
+	picture = GFX_evt_ateoe_c2_faith_mosque
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_COR_12
+		prestige = 150
+		piety = 75
+		if = {
+			limit = { has_character_flag = ateoe_v3_cor_mode_regional }
+				if = {
+					limit = {
+						OR = {
+							religion = ruist
+							religion = taoist
+							religion = quanzhen
+							religion = shanrendao
+							religion = lixian
+							religion = cheondoist
+							religion = xianghuo
+						}
+					}
+					add_trait = ateoe_coron_heaven_mandate
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = japonic
+							religion = soka_gakkai
+							religion = shingon_shu
+						}
+					}
+					add_trait = ateoe_coron_sokui_enthroned
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion = gelugpa
+							religion = rime
+							religion = ligmincha
+							religion = ngocholugspa
+							religion = dorje_shugden
+							religion = vajracharya
+						}
+					}
+					add_trait = ateoe_coron_vajra_abhisheka
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion = tirthaist
+							religion = maha_nikaya
+							religion = dharmayuttika
+							religion = dhamsoc
+							religion = weizzane
+							religion = vipassana
+							religion = cao_dai
+							religion = hoa_hao
+						}
+					}
+					add_trait = ateoe_coron_mandala_devaraja
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = buddhist_group
+							religion_group = indian_group
+						}
+					}
+					add_trait = ateoe_coron_chakravartin
+				}
+				else_if = {
+					limit = { religion_group = muslim }
+					add_trait = ateoe_coron_ulema_bayah
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = christian
+							religion_group = christian
+						}
+					}
+					add_trait = ateoe_coron_patriarch_anointed
+				}
+				else_if = {
+					limit = { religion_group = civic_relic_group }
+					add_trait = ateoe_coron_congress_charter
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = zoroastrian_group
+							religion_group = jewish_group
+						}
+					}
+					add_trait = ateoe_coron_sacred_fire
+				}
+				else_if = {
+					limit = { religion_group = nautical }
+					add_trait = ateoe_coron_sea_sovereign
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion = khanist_reformed
+							religion = ak_jeng_reformed
+							religion = manaschi_reformed
+							religion = shamanist_reformed
+							religion = kheglun_reformed
+							religion = torumism_reformed
+							religion = chuma_reformed
+							religion = heilong_reformed
+						}
+					}
+					add_trait = ateoe_coron_great_kurultai
+				}
+				else = {
+					add_trait = ateoe_coron_songline_covenant
+				}
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_v3_cor_mode_supreme }
+			add_trait = ateoe_coron_supreme_clergy
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_v3_cor_mode_lesser }
+			add_trait = ateoe_coron_lesser_clergy
+		}
+		else = {
+			if = {
+				limit = { OR = { martial = 12 trait = ambitious trait = wroth } }
+				add_trait = ateoe_coron_iron_usurper
+			}
+			else = {
+				add_trait = ateoe_coron_self_crowned
+			}
+		}
+		clr_character_flag = ateoe_v3_coronation_in_progress
+		clr_character_flag = ateoe_v3_cor_mode_regional
+		clr_character_flag = ateoe_v3_cor_mode_supreme
+		clr_character_flag = ateoe_v3_cor_mode_lesser
+		clr_character_flag = ateoe_v3_cor_mode_self
+	}
+}
+
+narrative_event = {
+	id = ateoe_v3_cor.13
+	title = EVTTITLE_ATEOE_V3_COR_13
+	desc = EVTDESC_ATEOE_V3_COR_13
+	picture = GFX_evt_ateoe_gov_nanjing_senate
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_COR_13
+		prestige = 150
+		piety = 75
+		if = {
+			limit = { has_character_flag = ateoe_v3_cor_mode_regional }
+				if = {
+					limit = {
+						OR = {
+							religion = ruist
+							religion = taoist
+							religion = quanzhen
+							religion = shanrendao
+							religion = lixian
+							religion = cheondoist
+							religion = xianghuo
+						}
+					}
+					add_trait = ateoe_coron_heaven_mandate
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = japonic
+							religion = soka_gakkai
+							religion = shingon_shu
+						}
+					}
+					add_trait = ateoe_coron_sokui_enthroned
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion = gelugpa
+							religion = rime
+							religion = ligmincha
+							religion = ngocholugspa
+							religion = dorje_shugden
+							religion = vajracharya
+						}
+					}
+					add_trait = ateoe_coron_vajra_abhisheka
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion = tirthaist
+							religion = maha_nikaya
+							religion = dharmayuttika
+							religion = dhamsoc
+							religion = weizzane
+							religion = vipassana
+							religion = cao_dai
+							religion = hoa_hao
+						}
+					}
+					add_trait = ateoe_coron_mandala_devaraja
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = buddhist_group
+							religion_group = indian_group
+						}
+					}
+					add_trait = ateoe_coron_chakravartin
+				}
+				else_if = {
+					limit = { religion_group = muslim }
+					add_trait = ateoe_coron_ulema_bayah
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = christian
+							religion_group = christian
+						}
+					}
+					add_trait = ateoe_coron_patriarch_anointed
+				}
+				else_if = {
+					limit = { religion_group = civic_relic_group }
+					add_trait = ateoe_coron_congress_charter
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = zoroastrian_group
+							religion_group = jewish_group
+						}
+					}
+					add_trait = ateoe_coron_sacred_fire
+				}
+				else_if = {
+					limit = { religion_group = nautical }
+					add_trait = ateoe_coron_sea_sovereign
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion = khanist_reformed
+							religion = ak_jeng_reformed
+							religion = manaschi_reformed
+							religion = shamanist_reformed
+							religion = kheglun_reformed
+							religion = torumism_reformed
+							religion = chuma_reformed
+							religion = heilong_reformed
+						}
+					}
+					add_trait = ateoe_coron_great_kurultai
+				}
+				else = {
+					add_trait = ateoe_coron_songline_covenant
+				}
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_v3_cor_mode_supreme }
+			add_trait = ateoe_coron_supreme_clergy
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_v3_cor_mode_lesser }
+			add_trait = ateoe_coron_lesser_clergy
+		}
+		else = {
+			if = {
+				limit = { OR = { martial = 12 trait = ambitious trait = wroth } }
+				add_trait = ateoe_coron_iron_usurper
+			}
+			else = {
+				add_trait = ateoe_coron_self_crowned
+			}
+		}
+		clr_character_flag = ateoe_v3_coronation_in_progress
+		clr_character_flag = ateoe_v3_cor_mode_regional
+		clr_character_flag = ateoe_v3_cor_mode_supreme
+		clr_character_flag = ateoe_v3_cor_mode_lesser
+		clr_character_flag = ateoe_v3_cor_mode_self
+	}
+}
+
+narrative_event = {
+	id = ateoe_v3_cor.14
+	title = EVTTITLE_ATEOE_V3_COR_14
+	desc = EVTDESC_ATEOE_V3_COR_14
+	picture = GFX_evt_tengri_throneroom_oldgods
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ATEOE_V3_COR_14
+		prestige = 150
+		piety = 75
+		if = {
+			limit = { has_character_flag = ateoe_v3_cor_mode_regional }
+				if = {
+					limit = {
+						OR = {
+							religion = ruist
+							religion = taoist
+							religion = quanzhen
+							religion = shanrendao
+							religion = lixian
+							religion = cheondoist
+							religion = xianghuo
+						}
+					}
+					add_trait = ateoe_coron_heaven_mandate
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = japonic
+							religion = soka_gakkai
+							religion = shingon_shu
+						}
+					}
+					add_trait = ateoe_coron_sokui_enthroned
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion = gelugpa
+							religion = rime
+							religion = ligmincha
+							religion = ngocholugspa
+							religion = dorje_shugden
+							religion = vajracharya
+						}
+					}
+					add_trait = ateoe_coron_vajra_abhisheka
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion = tirthaist
+							religion = maha_nikaya
+							religion = dharmayuttika
+							religion = dhamsoc
+							religion = weizzane
+							religion = vipassana
+							religion = cao_dai
+							religion = hoa_hao
+						}
+					}
+					add_trait = ateoe_coron_mandala_devaraja
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = buddhist_group
+							religion_group = indian_group
+						}
+					}
+					add_trait = ateoe_coron_chakravartin
+				}
+				else_if = {
+					limit = { religion_group = muslim }
+					add_trait = ateoe_coron_ulema_bayah
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = christian
+							religion_group = christian
+						}
+					}
+					add_trait = ateoe_coron_patriarch_anointed
+				}
+				else_if = {
+					limit = { religion_group = civic_relic_group }
+					add_trait = ateoe_coron_congress_charter
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion_group = zoroastrian_group
+							religion_group = jewish_group
+						}
+					}
+					add_trait = ateoe_coron_sacred_fire
+				}
+				else_if = {
+					limit = { religion_group = nautical }
+					add_trait = ateoe_coron_sea_sovereign
+				}
+				else_if = {
+					limit = {
+						OR = {
+							religion = khanist_reformed
+							religion = ak_jeng_reformed
+							religion = manaschi_reformed
+							religion = shamanist_reformed
+							religion = kheglun_reformed
+							religion = torumism_reformed
+							religion = chuma_reformed
+							religion = heilong_reformed
+						}
+					}
+					add_trait = ateoe_coron_great_kurultai
+				}
+				else = {
+					add_trait = ateoe_coron_songline_covenant
+				}
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_v3_cor_mode_supreme }
+			add_trait = ateoe_coron_supreme_clergy
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_v3_cor_mode_lesser }
+			add_trait = ateoe_coron_lesser_clergy
+		}
+		else = {
+			if = {
+				limit = { OR = { martial = 12 trait = ambitious trait = wroth } }
+				add_trait = ateoe_coron_iron_usurper
+			}
+			else = {
+				add_trait = ateoe_coron_self_crowned
+			}
+		}
+		clr_character_flag = ateoe_v3_coronation_in_progress
+		clr_character_flag = ateoe_v3_cor_mode_regional
+		clr_character_flag = ateoe_v3_cor_mode_supreme
+		clr_character_flag = ateoe_v3_cor_mode_lesser
+		clr_character_flag = ateoe_v3_cor_mode_self
+	}
+}
+

@@ -1,0 +1,2031 @@
+# =============================================================================
+# ATEO Expanded - H29 Shard dr (Dravidian South India & Indian Ocean Creoles)
+# Events: namespace = ateoe_h29_dr
+# Religions: lingayat (1-8), shaiva_siddhanta (10-16), nasrani (20-28)
+# Cultures: telangana (40-42), malayali (50-52), rayalaseema (60-62),
+#           kongu (70), brahui (80-84), eelam_tamil (90-92), kodava (100-102),
+#           moor_lankan (110-111), tulu (120-121), chagossian (130-134),
+#           rodriguais (140-142)
+# =============================================================================
+
+namespace = ateoe_h29_dr
+
+# =============================================================================
+# 1. LINGAYAT (1-8)
+# =============================================================================
+
+# TP3: Open the Dasoha Granary Ledger
+character_event = {
+	id = ateoe_h29_dr.1
+	title = EVTTITLE_ATEOE_H29_DR_1
+	desc = EVTDESC_ATEOE_H29_DR_1
+	picture = GFX_evt_india_rural_scene
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_1
+		set_character_flag = ateoe_h29_dr_dasoha_open
+		piety = 35
+		character_event = { id = ateoe_h29_dr.2 days = 45 random = 25 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_1
+		set_character_flag = ateoe_h29_dr_dasoha_strict
+		prestige = 25
+		character_event = { id = ateoe_h29_dr.2 days = 45 random = 25 }
+	}
+}
+
+# TP4: Setback - Bailiff discovers runaway debt-serfs & tax-resisters sheltered in the Virakta Matha
+character_event = {
+	id = ateoe_h29_dr.2
+	title = EVTTITLE_ATEOE_H29_DR_2
+	desc = EVTDESC_ATEOE_H29_DR_2
+	picture = GFX_evt_bishop_hindu
+	is_triggered_only = yes
+
+	# A: Uphold matha sanctuary against vassal bailiffs
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_2
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2.0 trait = charitable }
+			modifier = { factor = 1.6 trait = just }
+		}
+		prestige = -40
+		character_event = { id = ateoe_h29_dr.3 days = 16 random = 10 }
+	}
+	# B: Raid the matha before dawn and seize arrears
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_2
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2.0 trait = cruel }
+			modifier = { factor = 1.8 trait = greedy }
+		}
+		piety = -60
+		character_event = { id = ateoe_h29_dr.4 days = 12 random = 8 }
+	}
+	# C: Buy out the debt-contracts under Kayaka and settle them at the looms
+	option = {
+		name = EVTOPTC_ATEOE_H29_DR_2
+		trigger = {
+			wealth = 55
+		}
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 1.8 stewardship = 10 }
+		}
+		wealth = -55
+		character_event = { id = ateoe_h29_dr.5 days = 20 random = 10 }
+	}
+}
+
+# TP5A: Matha Sanctuary Defended
+character_event = {
+	id = ateoe_h29_dr.3
+	title = EVTTITLE_ATEOE_H29_DR_3
+	desc = EVTDESC_ATEOE_H29_DR_3
+	picture = GFX_evt_dharmic_pilgrims
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_3
+		clr_character_flag = ateoe_h29_dr_dasoha_open
+		clr_character_flag = ateoe_h29_dr_dasoha_strict
+		piety = 85
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_dr_pm_dasoha_sanctuary years = 8 }
+		}
+		any_vassal = {
+			limit = { is_feudal = yes }
+			opinion = { modifier = ateoe_h29_dr_op_matha_asylum_resented who = ROOT years = 8 }
+		}
+		if = {
+			limit = { NOT = { trait = charitable } NOT = { trait = greedy } }
+			random = { chance = 35 add_trait = charitable }
+		}
+	}
+}
+
+# TP5B: Dawn Raid on the Granary
+character_event = {
+	id = ateoe_h29_dr.4
+	title = EVTTITLE_ATEOE_H29_DR_4
+	desc = EVTDESC_ATEOE_H29_DR_4
+	picture = GFX_evt_awu_33_warrior_chronicle_clash
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_4
+		clr_character_flag = ateoe_h29_dr_dasoha_open
+		clr_character_flag = ateoe_h29_dr_dasoha_strict
+		scaled_wealth = { value = 0.25 min = 35 max = 140 }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_dr_pm_broken_dasoha years = 6 }
+		}
+		any_vassal = {
+			limit = { is_theocracy = yes religion = lingayat }
+			opinion = { modifier = ateoe_h29_dr_op_violated_dasoha who = ROOT years = 10 }
+		}
+		if = {
+			limit = { NOT = { trait = arbitrary } NOT = { trait = just } }
+			random = { chance = 30 add_trait = arbitrary }
+		}
+	}
+}
+
+# TP5C: Kayaka Debt Redemption - Vachana Poet-Steward & Palm-Leaf Bundle
+character_event = {
+	id = ateoe_h29_dr.5
+	title = EVTTITLE_ATEOE_H29_DR_5
+	desc = EVTDESC_ATEOE_H29_DR_5
+	picture = GFX_evt_awu_28_scholar_indian_manuscript
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_5
+		clr_character_flag = ateoe_h29_dr_dasoha_open
+		clr_character_flag = ateoe_h29_dr_dasoha_strict
+		piety = 60
+		prestige = 40
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_dr_pm_kayaka_workshops years = 8 }
+		}
+		create_character = {
+			name = "Devendra"
+			female = no
+			age = 31
+			culture = rayalaseema
+			religion = lingayat
+			dynasty = none
+			random_traits = no
+			attributes = { martial = 4 diplomacy = 9 stewardship = 12 intrigue = 6 learning = 11 }
+			trait = fortune_builder
+			trait = poet
+			trait = diligent
+			trait = humble
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_dr_art_vachana_palm_bundle } }
+			add_artifact = ateoe_h29_dr_art_vachana_palm_bundle
+		}
+		else = {
+			culture_techpoints = 35
+		}
+	}
+}
+
+# Lingayat Targetted Decision (Step 1): Anubhava Mantapa Ishtalinga Initiation
+character_event = {
+	id = ateoe_h29_dr.6
+	title = EVTTITLE_ATEOE_H29_DR_6
+	desc = EVTDESC_ATEOE_H29_DR_6
+	picture = GFX_evt_awu_02_imperial_indian_pavilion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_6
+		piety = 30
+		if = {
+			limit = { event_target:h29_dr_mantapa_initiate = { is_alive = yes } }
+			event_target:h29_dr_mantapa_initiate = {
+				if = {
+					limit = { NOT = { religion = lingayat } }
+					religion = lingayat
+				}
+				add_character_modifier = { name = ateoe_h29_dr_dm_vachana_speaker years = 12 }
+				opinion = { modifier = ateoe_h29_dr_op_mantapa_patron who = ROOT years = 12 }
+			}
+		}
+		character_event = { id = ateoe_h29_dr.7 days = 25 random = 15 }
+	}
+}
+
+# Lingayat Targetted Decision (Step 2): Aristocratic Backlash in the Hall
+character_event = {
+	id = ateoe_h29_dr.7
+	title = EVTTITLE_ATEOE_H29_DR_7
+	desc = EVTDESC_ATEOE_H29_DR_7
+	picture = GFX_evt_awu_03_imperial_king_bana_court
+	is_triggered_only = yes
+
+	# A: Stand with the initiated lowborn artisan against proud nobles
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_7
+		ai_chance = { factor = 45 modifier = { factor = 1.8 trait = just } }
+		add_character_modifier = { name = ateoe_h29_dr_dm_mantapa_patron years = 8 }
+		random_vassal = {
+			limit = { is_feudal = yes }
+			opinion = { modifier = ateoe_h29_dr_op_caste_slight who = ROOT years = 8 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_dr_art_silver_karadige } }
+			add_artifact = ateoe_h29_dr_art_silver_karadige
+		}
+		else = {
+			piety = 50
+		}
+	}
+	# B: Order a public Vachana verse debate on the spot
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_7
+		ai_chance = { factor = 35 modifier = { factor = 1.6 learning = 11 } }
+		random_list = {
+			65 = {
+				modifier = { factor = 1.5 learning = 12 }
+				prestige = 70
+				piety = 45
+				culture_techpoints = 30
+			}
+			35 = {
+				prestige = -45
+				random_vassal = {
+					limit = { is_feudal = yes }
+					opinion = { modifier = ateoe_h29_dr_op_caste_slight who = ROOT years = 8 }
+				}
+			}
+		}
+	}
+	# C: Quietly seat the initiate in the back row to appease the lords
+	option = {
+		name = EVTOPTC_ATEOE_H29_DR_7
+		ai_chance = { factor = 20 modifier = { factor = 1.8 trait = craven } }
+		piety = -40
+		prestige = 20
+		if = {
+			limit = { event_target:h29_dr_mantapa_initiate = { is_alive = yes } }
+			event_target:h29_dr_mantapa_initiate = {
+				opinion = { modifier = ateoe_h29_dr_op_caste_slight who = ROOT years = 8 }
+			}
+		}
+	}
+}
+
+# Lingayat Menu 02 (Decision 2): Kayaka Sacred Labor Audit
+character_event = {
+	id = ateoe_h29_dr.8
+	title = EVTTITLE_ATEOE_H29_DR_8
+	desc = EVTDESC_ATEOE_H29_DR_8
+	picture = GFX_evt_market
+	is_triggered_only = yes
+
+	# A: Cut idle sinecures across palace and matha
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_8
+		add_character_modifier = { name = ateoe_h29_dr_dm_kayaka_discipline years = 8 }
+		piety = 35
+		random = { chance = 25 add_trait = diligent }
+		random = { chance = 20 add_trait = stressed }
+	}
+	# B: Put court artisans to Bidriware and handloom benches
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_8
+		trigger = { wealth = 35 }
+		wealth = -35
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_dr_pm_kayaka_workshops years = 8 }
+		}
+		economy_techpoints = 25
+	}
+	# C: Spare the senior elders and settle for token penance
+	option = {
+		name = EVTOPTC_ATEOE_H29_DR_8
+		prestige = 30
+		piety = -20
+	}
+}
+
+# =============================================================================
+# 2. SHAIVA SIDDHANTA (10-16)
+# =============================================================================
+
+# TP3: Chidambaram Agama vs Tirumurai Synod Opens
+character_event = {
+	id = ateoe_h29_dr.10
+	title = EVTTITLE_ATEOE_H29_DR_10
+	desc = EVTDESC_ATEOE_H29_DR_10
+	picture = GFX_evt_india_temple
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_10
+		set_character_flag = ateoe_h29_dr_agama_open
+		prestige = 30
+		character_event = { id = ateoe_h29_dr.11 days = 40 random = 25 }
+	}
+}
+
+# TP4: Setback - Oduvar elder accuses Shivacharya priest of skimming Kaveri sluice dues
+character_event = {
+	id = ateoe_h29_dr.11
+	title = EVTTITLE_ATEOE_H29_DR_11
+	desc = EVTDESC_ATEOE_H29_DR_11
+	picture = GFX_evt_awu_06_temple_summer_winter
+	is_triggered_only = yes
+
+	# A: Back the non-Brahmin Adheenam abbots and Tamil Oduvar chorus
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_11
+		ai_chance = { factor = 40 modifier = { factor = 1.6 trait = gregarious } }
+		character_event = { id = ateoe_h29_dr.12 days = 20 random = 10 }
+	}
+	# B: Uphold Shivacharya Sanskrit sanctum exclusivity
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_11
+		ai_chance = { factor = 30 modifier = { factor = 1.7 trait = zealous } }
+		character_event = { id = ateoe_h29_dr.13 days = 20 random = 10 }
+	}
+	# C: Force a joint Diksha charter auditing every temple irrigation ledger
+	option = {
+		name = EVTOPTC_ATEOE_H29_DR_11
+		trigger = {
+			OR = {
+				learning = 11
+				stewardship = 11
+				prestige = 150
+			}
+		}
+		ai_chance = { factor = 40 modifier = { factor = 2.0 learning = 12 } }
+		prestige = -60
+		character_event = { id = ateoe_h29_dr.14 days = 22 random = 10 }
+	}
+}
+
+# TP5A: Tirumurai Chorus & Adheenam Charter
+character_event = {
+	id = ateoe_h29_dr.12
+	title = EVTTITLE_ATEOE_H29_DR_12
+	desc = EVTDESC_ATEOE_H29_DR_12
+	picture = GFX_evt_awu_49_festival_indian_grove
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_12
+		clr_character_flag = ateoe_h29_dr_agama_open
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_dr_pm_tirumurai_chorus years = 10 }
+		}
+		culture_techpoints = 40
+		any_vassal = {
+			limit = { is_theocracy = yes religion = shaiva_siddhanta }
+			opinion = { modifier = ateoe_h29_dr_op_agama_slighted who = ROOT years = 8 }
+		}
+		create_character = {
+			name = "Arumugam"
+			female = no
+			age = 38
+			culture = kongu
+			religion = shaiva_siddhanta
+			dynasty = none
+			random_traits = no
+			attributes = { martial = 3 diplomacy = 10 stewardship = 7 intrigue = 5 learning = 13 }
+			trait = scholarly_theologian
+			trait = poet
+			trait = patient
+			trait = erudite
+		}
+	}
+}
+
+# TP5B: Shivacharya Sanskrit Exclusivity & Oduvar Walkout
+character_event = {
+	id = ateoe_h29_dr.13
+	title = EVTTITLE_ATEOE_H29_DR_13
+	desc = EVTDESC_ATEOE_H29_DR_13
+	picture = GFX_evt_bishop_hindu
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_13
+		clr_character_flag = ateoe_h29_dr_agama_open
+		add_character_modifier = { name = ateoe_h29_dr_dm_agamic_orthodoxy years = 10 }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_dr_pm_silenced_oduvars years = 8 }
+		}
+		any_vassal = {
+			limit = { is_theocracy = yes religion = shaiva_siddhanta }
+			opinion = { modifier = ateoe_h29_dr_op_agama_upheld who = ROOT years = 8 }
+		}
+	}
+}
+
+# TP5C: Joint Diksha Sluice Accord & Tirumurai Codex
+character_event = {
+	id = ateoe_h29_dr.14
+	title = EVTTITLE_ATEOE_H29_DR_14
+	desc = EVTDESC_ATEOE_H29_DR_14
+	picture = GFX_evt_awu_28_scholar_indian_manuscript
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_14
+		clr_character_flag = ateoe_h29_dr_agama_open
+		add_character_modifier = { name = ateoe_h29_dr_dm_kaveri_adheenam_accord years = 10 }
+		piety = 75
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_dr_art_tirumurai_olai } }
+			add_artifact = ateoe_h29_dr_art_tirumurai_olai
+		}
+		else = {
+			culture_techpoints = 50
+		}
+	}
+}
+
+# Shaiva Siddhanta Settlement Decision: Lost-Wax Panchaloha Bronze Foundry
+character_event = {
+	id = ateoe_h29_dr.15
+	title = EVTTITLE_ATEOE_H29_DR_15
+	desc = EVTDESC_ATEOE_H29_DR_15
+	picture = GFX_evt_india_temple
+	is_triggered_only = yes
+
+	# A: Pour the full five-metal panchaloha alloy and risk the clay mold
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_15
+		random_list = {
+			65 = {
+				modifier = { factor = 1.4 stewardship = 11 }
+				piety = 70
+				prestige = 60
+				if = {
+					limit = { event_target:h29_dr_bronze_prov = { has_owner = yes } }
+					event_target:h29_dr_bronze_prov = {
+						add_province_modifier = { name = ateoe_h29_dr_pm_bronze_foundry years = 12 }
+					}
+				}
+				else = {
+					capital_scope = {
+						add_province_modifier = { name = ateoe_h29_dr_pm_bronze_foundry years = 12 }
+					}
+				}
+				if = {
+					limit = {
+						event_target:h29_dr_bronze_priest = { is_alive = yes NOT = { character = ROOT } }
+					}
+					event_target:h29_dr_bronze_priest = {
+						opinion = { modifier = ateoe_h29_dr_op_bronze_patron who = ROOT years = 10 }
+					}
+				}
+				if = {
+					limit = { NOT = { has_artifact = ateoe_h29_dr_art_nataraja_bronze } }
+					add_artifact = ateoe_h29_dr_art_nataraja_bronze
+				}
+			}
+			35 = {
+				prestige = -25
+				wealth = -20
+				if = {
+					limit = { event_target:h29_dr_bronze_prov = { has_owner = yes } }
+					event_target:h29_dr_bronze_prov = {
+						add_province_modifier = { name = ateoe_h29_dr_pm_bronze_foundry years = 6 }
+					}
+				}
+				else = {
+					capital_scope = {
+						add_province_modifier = { name = ateoe_h29_dr_pm_bronze_foundry years = 6 }
+					}
+				}
+			}
+		}
+	}
+	# B: Cast plain brass lamp-standards instead of a full Nataraja
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_15
+		piety = 35
+		if = {
+			limit = { event_target:h29_dr_bronze_prov = { has_owner = yes } }
+			event_target:h29_dr_bronze_prov = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_bronze_foundry years = 8 }
+			}
+		}
+		else = {
+			capital_scope = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_bronze_foundry years = 8 }
+			}
+		}
+	}
+}
+
+# Shaiva Siddhanta Title Decision: Roll the Teak Ther Temple Chariot
+character_event = {
+	id = ateoe_h29_dr.16
+	title = EVTTITLE_ATEOE_H29_DR_16
+	desc = EVTDESC_ATEOE_H29_DR_16
+	picture = GFX_evt_awu_04_imperial_rajput_procession
+	is_triggered_only = yes
+
+	# A: Lay timber planks and pay carpenters to brace the groaning axle
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_16
+		trigger = { wealth = 25 }
+		wealth = -25
+		piety = 60
+		prestige = 40
+		if = {
+			limit = { event_target:h29_dr_ther_prov = { has_owner = yes } }
+			event_target:h29_dr_ther_prov = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_ther_blessing years = 10 }
+			}
+		}
+		else = {
+			capital_scope = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_ther_blessing years = 10 }
+			}
+		}
+	}
+	# B: Haul hard through the mud without slowing
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_16
+		random_list = {
+			55 = {
+				piety = 50
+				prestige = 55
+				if = {
+					limit = { event_target:h29_dr_ther_prov = { has_owner = yes } }
+					event_target:h29_dr_ther_prov = {
+						add_province_modifier = { name = ateoe_h29_dr_pm_ther_blessing years = 8 }
+					}
+				}
+				else = {
+					capital_scope = {
+						add_province_modifier = { name = ateoe_h29_dr_pm_ther_blessing years = 8 }
+					}
+				}
+			}
+			45 = {
+				prestige = -45
+				piety = -30
+			}
+		}
+	}
+}
+
+# =============================================================================
+# 3. NASRANI (20-28)
+# =============================================================================
+
+# TP3: Palliyogam Pepper-Ledger Audit Opens
+character_event = {
+	id = ateoe_h29_dr.20
+	title = EVTTITLE_ATEOE_H29_DR_20
+	desc = EVTDESC_ATEOE_H29_DR_20
+	picture = GFX_evt_ateoe_casa_ledger
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_20
+		set_character_flag = ateoe_h29_dr_palliyogam_open
+		prestige = 20
+		character_event = { id = ateoe_h29_dr.21 days = 35 random = 25 }
+	}
+}
+
+# TP4: Setback - Syriac Metran accuses Palliyogam elders of usury & damp Malabar pepper
+character_event = {
+	id = ateoe_h29_dr.21
+	title = EVTTITLE_ATEOE_H29_DR_21
+	desc = EVTDESC_ATEOE_H29_DR_21
+	picture = GFX_evt_church_council
+	is_triggered_only = yes
+
+	# A: Side with the Palliyogam lay elders and keep warehouses open
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_21
+		ai_chance = { factor = 35 modifier = { factor = 1.7 trait = greedy } }
+		piety = -50
+		character_event = { id = ateoe_h29_dr.22 days = 18 random = 10 }
+	}
+	# B: Back the Syriac Metran and impound the tainted pepper sacks
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_21
+		ai_chance = { factor = 30 modifier = { factor = 1.8 trait = zealous } }
+		character_event = { id = ateoe_h29_dr.23 days = 18 random = 10 }
+	}
+	# C: Engrave a Chepped copper-plate compromise dividing keys and scales
+	option = {
+		name = EVTOPTC_ATEOE_H29_DR_21
+		trigger = { wealth = 60 }
+		ai_chance = { factor = 40 modifier = { factor = 1.8 stewardship = 11 } }
+		wealth = -60
+		character_event = { id = ateoe_h29_dr.24 days = 20 random = 10 }
+	}
+}
+
+# TP5A: Palliyogam Lay Charter Enforced
+character_event = {
+	id = ateoe_h29_dr.22
+	title = EVTTITLE_ATEOE_H29_DR_22
+	desc = EVTDESC_ATEOE_H29_DR_22
+	picture = GFX_evt_ateoe_casa_quay
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_22
+		clr_character_flag = ateoe_h29_dr_palliyogam_open
+		scaled_wealth = { value = 0.28 min = 45 max = 160 }
+		add_character_modifier = { name = ateoe_h29_dr_dm_palliyogam_credit years = 8 }
+		any_vassal = {
+			limit = { is_theocracy = yes religion = nasrani }
+			opinion = { modifier = ateoe_h29_dr_op_bishop_defied who = ROOT years = 8 }
+		}
+		create_character = {
+			name = "Varghese"
+			female = no
+			age = 36
+			culture = malayali
+			religion = nasrani
+			dynasty = none
+			random_traits = no
+			attributes = { martial = 4 diplomacy = 8 stewardship = 13 intrigue = 9 learning = 7 }
+			trait = midas_touched
+			trait = shrewd
+			trait = greedy
+			trait = diligent
+		}
+	}
+}
+
+# TP5B: Metran's Canonical Audit & Peshitta Codex
+character_event = {
+	id = ateoe_h29_dr.23
+	title = EVTTITLE_ATEOE_H29_DR_23
+	desc = EVTDESC_ATEOE_H29_DR_23
+	picture = GFX_evt_stone_church
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_23
+		clr_character_flag = ateoe_h29_dr_palliyogam_open
+		piety = 110
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_dr_pm_pepper_embargo years = 5 }
+		}
+		any_vassal = {
+			limit = { OR = { is_republic = yes is_merchant_republic = yes } }
+			opinion = { modifier = ateoe_h29_dr_op_guild_audited who = ROOT years = 8 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_dr_art_peshitta_codex } }
+			add_artifact = ateoe_h29_dr_art_peshitta_codex
+		}
+		else = {
+			culture_techpoints = 35
+		}
+	}
+}
+
+# TP5C: Chepped Copper-Plate Compromise
+character_event = {
+	id = ateoe_h29_dr.24
+	title = EVTTITLE_ATEOE_H29_DR_24
+	desc = EVTDESC_ATEOE_H29_DR_24
+	picture = GFX_evt_ateoe_casa_charter
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_24
+		clr_character_flag = ateoe_h29_dr_palliyogam_open
+		prestige = 60
+		piety = 50
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_dr_pm_nasrani_spice_quay years = 10 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_dr_art_chepped_plates } }
+			add_artifact = ateoe_h29_dr_art_chepped_plates
+		}
+		else = {
+			economy_techpoints = 45
+		}
+	}
+}
+
+# Nasrani Targetted Decision (Step 1): Malabar Chepped Charter Granted
+character_event = {
+	id = ateoe_h29_dr.25
+	title = EVTTITLE_ATEOE_H29_DR_25
+	desc = EVTDESC_ATEOE_H29_DR_25
+	picture = GFX_evt_ateoe_casa_charter
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_25
+		add_character_modifier = { name = ateoe_h29_dr_dm_merchant_favoritism years = 8 }
+		if = {
+			limit = { event_target:h29_dr_chepped_vassal = { is_alive = yes } }
+			event_target:h29_dr_chepped_vassal = {
+				opinion = { modifier = ateoe_h29_dr_op_chepped_grant who = ROOT years = 12 }
+				capital_scope = {
+					add_province_modifier = { name = ateoe_h29_dr_pm_chepped_warehouse years = 12 }
+				}
+			}
+		}
+		character_event = { id = ateoe_h29_dr.26 days = 55 random = 25 }
+	}
+}
+
+# Nasrani Targetted Decision (Step 2): First Monsoon Spice Dividend Arrives
+character_event = {
+	id = ateoe_h29_dr.26
+	title = EVTTITLE_ATEOE_H29_DR_26
+	desc = EVTDESC_ATEOE_H29_DR_26
+	picture = GFX_evt_awu_12_maritime_port_merchants
+	is_triggered_only = yes
+
+	# A: Take your dividend in silver and spice-tolls
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_26
+		scaled_wealth = { value = 0.25 min = 45 max = 140 }
+		economy_techpoints = 25
+	}
+	# B: Demand outfitted escort galleys for the coast instead of cash
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_26
+		trigger = {
+			capital_scope = { port = yes }
+		}
+		prestige = 40
+		spawn_fleet = {
+			province = closest
+			owner = ROOT
+			earmark = ateoe_h29_dr_nasrani_escort
+			cannot_inherit = yes
+			troops = { galleys = { 12 12 } }
+		}
+	}
+}
+
+# Nasrani Menu 02 (Decision 2, Step 1): Perunnal Blessing of the Monsoon Pepper Convoy
+character_event = {
+	id = ateoe_h29_dr.27
+	title = EVTTITLE_ATEOE_H29_DR_27
+	desc = EVTDESC_ATEOE_H29_DR_27
+	picture = GFX_evt_ateoe_casa_fleet
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_27
+		piety = 25
+		character_event = { id = ateoe_h29_dr.28 days = 65 random = 40 }
+	}
+}
+
+# Nasrani Menu 02 (Decision 2, Step 2): Convoy Returns from the Arabian Sea
+character_event = {
+	id = ateoe_h29_dr.28
+	title = EVTTITLE_ATEOE_H29_DR_28
+	desc = EVTDESC_ATEOE_H29_DR_28
+	picture = GFX_evt_awu_11_maritime_southern_ships
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_28
+		random_list = {
+			50 = {
+				modifier = { factor = 1.4 stewardship = 11 }
+				scaled_wealth = { value = 0.45 min = 85 max = 280 }
+				prestige = 65
+				if = {
+					limit = { capital_scope = { port = yes } }
+					spawn_fleet = {
+						province = closest
+						owner = ROOT
+						earmark = ateoe_h29_dr_pepper_convoy
+						cannot_inherit = yes
+						troops = { galleys = { 10 10 } }
+					}
+				}
+			}
+			30 = {
+				scaled_wealth = { value = 0.22 min = 35 max = 120 }
+				economy_techpoints = 35
+				create_character = {
+					name = "Kurien"
+					female = no
+					age = 33
+					culture = malayali
+					religion = nasrani
+					dynasty = none
+					random_traits = no
+					attributes = { martial = 9 diplomacy = 10 stewardship = 9 intrigue = 7 learning = 8 }
+					trait = charismatic_negotiator
+					trait = brave
+					trait = shrewd
+				}
+			}
+			20 = {
+				prestige = -40
+				wealth = -25
+				piety = 30
+			}
+		}
+	}
+}
+
+# =============================================================================
+# 4. TELANGANA (40-42)
+# =============================================================================
+
+# Telangana Title Decision (Step 1): Desilting the Stepped Kunta Tanks
+character_event = {
+	id = ateoe_h29_dr.40
+	title = EVTTITLE_ATEOE_H29_DR_40
+	desc = EVTDESC_ATEOE_H29_DR_40
+	picture = GFX_evt_india_rural_scene
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_40
+		prestige = 20
+		character_event = { id = ateoe_h29_dr.41 days = 45 random = 30 }
+	}
+}
+
+# Telangana Title Decision (Step 2): Setback - Upstream Villages Cut the Bund
+character_event = {
+	id = ateoe_h29_dr.41
+	title = EVTTITLE_ATEOE_H29_DR_41
+	desc = EVTDESC_ATEOE_H29_DR_41
+	picture = GFX_evt_awu_22_monsoon_deluge_clouds
+	is_triggered_only = yes
+
+	# A: Enforce strict Kudimaramath sluice rotation for downstream dyers
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_41
+		prestige = -30
+		if = {
+			limit = { event_target:h29_dr_kunta_prov = { has_owner = yes } }
+			event_target:h29_dr_kunta_prov = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_kunta_cascade years = 12 }
+			}
+		}
+		else = {
+			capital_scope = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_kunta_cascade years = 12 }
+			}
+		}
+		if = {
+			limit = { NOT = { trait = just } NOT = { trait = arbitrary } }
+			random = { chance = 30 add_trait = just }
+		}
+	}
+	# B: Sell upstream landlords priority water shares for silver
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_41
+		scaled_wealth = { value = 0.25 min = 40 max = 140 }
+		if = {
+			limit = { event_target:h29_dr_kunta_prov = { has_owner = yes } }
+			event_target:h29_dr_kunta_prov = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_kunta_hoarded years = 8 }
+			}
+		}
+		else = {
+			capital_scope = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_kunta_hoarded years = 8 }
+			}
+		}
+	}
+	# C: Hire a veteran tank-engineer to cut a masonry spill-channel
+	option = {
+		name = EVTOPTC_ATEOE_H29_DR_41
+		trigger = { wealth = 50 }
+		wealth = -50
+		economy_techpoints = 35
+		if = {
+			limit = { event_target:h29_dr_kunta_prov = { has_owner = yes } }
+			event_target:h29_dr_kunta_prov = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_kunta_cascade years = 15 }
+			}
+		}
+		else = {
+			capital_scope = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_kunta_cascade years = 15 }
+			}
+		}
+		create_character = {
+			name = "Chandrashekhar"
+			female = no
+			age = 41
+			culture = telangana
+			religion = ROOT
+			dynasty = none
+			random_traits = no
+			attributes = { martial = 5 diplomacy = 7 stewardship = 13 intrigue = 5 learning = 10 }
+			trait = fortune_builder
+			trait = architect
+			trait = diligent
+			trait = patient
+		}
+	}
+}
+
+# Telangana Menu 06: Pochampally Ikat Court Commission
+character_event = {
+	id = ateoe_h29_dr.42
+	title = EVTTITLE_ATEOE_H29_DR_42
+	desc = EVTDESC_ATEOE_H29_DR_42
+	picture = GFX_evt_awu_02_imperial_indian_pavilion
+	is_triggered_only = yes
+
+	# A: Keep the finest crimson-and-indigo ikat robe for your own court
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_42
+		prestige = 45
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_dr_art_pochampally_robe } }
+			add_artifact = ateoe_h29_dr_art_pochampally_robe
+		}
+		else = {
+			add_character_modifier = { name = ateoe_h29_dr_dm_pochampally_envoys years = 8 }
+		}
+	}
+	# B: Send matched bolts to key vassals and neighboring envoys
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_42
+		add_character_modifier = { name = ateoe_h29_dr_dm_pochampally_envoys years = 8 }
+		any_vassal = {
+			limit = { higher_tier_than = BARON }
+			opinion = { modifier = ateoe_h29_dr_op_pochampally_gift who = ROOT years = 8 }
+		}
+	}
+}
+
+# =============================================================================
+# 5. MALAYALI (50-52)
+# =============================================================================
+
+# Malayali Menu 06 (Step 1): Endowing the Red-Clay Sunken Kalari Pit
+character_event = {
+	id = ateoe_h29_dr.50
+	title = EVTTITLE_ATEOE_H29_DR_50
+	desc = EVTDESC_ATEOE_H29_DR_50
+	picture = GFX_evt_awu_31_warrior_durga_battle
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_50
+		prestige = 20
+		character_event = { id = ateoe_h29_dr.51 days = 35 random = 25 }
+	}
+}
+
+# Malayali Menu 06 (Step 2): The Gurukkal's Oil-Season Trial
+character_event = {
+	id = ateoe_h29_dr.51
+	title = EVTTITLE_ATEOE_H29_DR_51
+	desc = EVTDESC_ATEOE_H29_DR_51
+	picture = GFX_evt_melee
+	is_triggered_only = yes
+
+	# A: Step into the red-clay pit against the flexible urumi blade yourself
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_51
+		random_list = {
+			65 = {
+				modifier = { factor = 1.5 martial = 12 }
+				modifier = { factor = 1.3 trait = brave }
+				add_character_modifier = { name = ateoe_h29_dr_dm_kalari_blade years = 10 }
+				prestige = 75
+				if = {
+					limit = { NOT = { has_artifact = ateoe_h29_dr_art_urumi_blade } }
+					add_artifact = ateoe_h29_dr_art_urumi_blade
+				}
+			}
+			35 = {
+				add_trait = wounded
+				prestige = 25
+				military_techpoints = 25
+			}
+		}
+	}
+	# B: Recruit the Gurukkal as court commander and bone-setter
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_51
+		create_character = {
+			name = "Karunakaran"
+			female = no
+			age = 35
+			culture = malayali
+			religion = ROOT
+			dynasty = none
+			random_traits = no
+			attributes = { martial = 14 diplomacy = 6 stewardship = 5 intrigue = 7 learning = 11 }
+			trait = skilled_tactician
+			trait = duelist
+			trait = brave
+			trait = temperate
+		}
+	}
+	# C: Open the pit to train the county garrison instead
+	option = {
+		name = EVTOPTC_ATEOE_H29_DR_51
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_dr_pm_kalari_levy years = 10 }
+		}
+	}
+}
+
+# Malayali Settlement Decision: Beypore Sewn-Plank Uru Shipyard
+character_event = {
+	id = ateoe_h29_dr.52
+	title = EVTTITLE_ATEOE_H29_DR_52
+	desc = EVTDESC_ATEOE_H29_DR_52
+	picture = GFX_evt_awu_11_maritime_southern_ships
+	is_triggered_only = yes
+
+	# A: Launch ocean-going teak Urus for the royal fleet
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_52
+		prestige = 50
+		if = {
+			limit = { event_target:h29_dr_uru_prov = { has_owner = yes } }
+			event_target:h29_dr_uru_prov = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_uru_yards years = 12 }
+			}
+		}
+		else = {
+			capital_scope = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_uru_yards years = 12 }
+			}
+		}
+		spawn_fleet = {
+			province = closest
+			owner = ROOT
+			earmark = ateoe_h29_dr_uru_fleet
+			cannot_inherit = yes
+			troops = { galleys = { 16 16 } }
+		}
+	}
+	# B: Sell two hulls to Malabar timber brokers for quick profit
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_52
+		scaled_wealth = { value = 0.30 min = 55 max = 160 }
+		if = {
+			limit = { event_target:h29_dr_uru_prov = { has_owner = yes } }
+			event_target:h29_dr_uru_prov = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_uru_yards years = 8 }
+			}
+		}
+		else = {
+			capital_scope = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_uru_yards years = 8 }
+			}
+		}
+	}
+}
+
+# =============================================================================
+# 6. RAYALASEEMA (60-62)
+# =============================================================================
+
+# Rayalaseema Settlement Decision (Step 1): Chiseling Gandikota Dry-Rock Ramparts
+character_event = {
+	id = ateoe_h29_dr.60
+	title = EVTTITLE_ATEOE_H29_DR_60
+	desc = EVTDESC_ATEOE_H29_DR_60
+	picture = GFX_evt_awu_50_siege_kangra_fortress
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_60
+		prestige = 25
+		character_event = { id = ateoe_h29_dr.61 days = 40 random = 25 }
+	}
+}
+
+# Rayalaseema Settlement Decision (Step 2): Setback - Factional Feud over the Rock-Cut Cistern Key
+character_event = {
+	id = ateoe_h29_dr.61
+	title = EVTTITLE_ATEOE_H29_DR_61
+	desc = EVTDESC_ATEOE_H29_DR_61
+	picture = GFX_evt_awu_33_warrior_chronicle_clash
+	is_triggered_only = yes
+
+	# A: Disarm both rival Reddy headmen and keep the cistern key in your own garrison
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_61
+		random_list = {
+			65 = {
+				modifier = { factor = 1.5 martial = 11 }
+				prestige = 60
+				if = {
+					limit = { event_target:h29_dr_rock_prov = { has_owner = yes } }
+					event_target:h29_dr_rock_prov = {
+						add_province_modifier = { name = ateoe_h29_dr_pm_gandikota_bastion years = 14 }
+					}
+				}
+				else = {
+					capital_scope = {
+						add_province_modifier = { name = ateoe_h29_dr_pm_gandikota_bastion years = 14 }
+					}
+				}
+			}
+			35 = {
+				if = {
+					limit = { event_target:h29_dr_rock_prov = { has_owner = yes } }
+					event_target:h29_dr_rock_prov = {
+						add_province_modifier = { name = ateoe_h29_dr_pm_faction_vendetta years = 8 }
+					}
+				}
+				else = {
+					capital_scope = {
+						add_province_modifier = { name = ateoe_h29_dr_pm_faction_vendetta years = 8 }
+					}
+				}
+			}
+		}
+	}
+	# B: Hand the cistern key to the louder clan in exchange for immediate hill spearmen
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_61
+		if = {
+			limit = { event_target:h29_dr_rock_prov = { has_owner = yes } }
+			event_target:h29_dr_rock_prov = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_faction_vendetta years = 6 }
+				save_event_target_as = h29_dr_unit_prov
+			}
+		}
+		else = {
+			capital_scope = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_faction_vendetta years = 6 }
+				save_event_target_as = h29_dr_unit_prov
+			}
+		}
+		spawn_unit = {
+			province = event_target:h29_dr_unit_prov
+			home = event_target:h29_dr_unit_prov
+			owner = ROOT
+			earmark = ateoe_h29_dr_rayalaseema_levy
+			attrition = 0.5
+			reinforces = no
+			maintenance_multiplier = 0.25
+			cannot_inherit = yes
+			troops = {
+				light_infantry = { 260 260 }
+				pikemen = { 120 120 }
+				archers = { 120 120 }
+			}
+		}
+	}
+}
+
+# Rayalaseema Menu 06: Palegar Dryland Muster
+character_event = {
+	id = ateoe_h29_dr.62
+	title = EVTTITLE_ATEOE_H29_DR_62
+	desc = EVTDESC_ATEOE_H29_DR_62
+	picture = GFX_evt_awu_04_imperial_rajput_procession
+	is_triggered_only = yes
+
+	# A: Bind the hill palegars with a stern oath and take their militia
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_62
+		add_character_modifier = { name = ateoe_h29_dr_dm_palegar_truce years = 8 }
+		capital_scope = { save_event_target_as = h29_dr_unit_prov }
+		spawn_unit = {
+			province = event_target:h29_dr_unit_prov
+			home = event_target:h29_dr_unit_prov
+			owner = ROOT
+			earmark = ateoe_h29_dr_palegar_band
+			attrition = 0.5
+			reinforces = no
+			maintenance_multiplier = 0.25
+			cannot_inherit = yes
+			troops = {
+				light_infantry = { 220 220 }
+				archers = { 140 140 }
+			}
+		}
+	}
+	# B: Force the absentee palegars to pay grain-commutation coin instead
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_62
+		scaled_wealth = { value = 0.22 min = 35 max = 120 }
+		random_vassal = {
+			limit = { is_feudal = yes }
+			opinion = { modifier = ateoe_h29_dr_op_palegar_humiliated who = ROOT years = 8 }
+		}
+	}
+}
+
+# =============================================================================
+# 7. KONGU (70)
+# =============================================================================
+
+# Kongu Menu 06: Deep Gneiss Bedrock Wells & Handloom Guild
+character_event = {
+	id = ateoe_h29_dr.70
+	title = EVTTITLE_ATEOE_H29_DR_70
+	desc = EVTDESC_ATEOE_H29_DR_70
+	picture = GFX_evt_india_rural_scene
+	is_triggered_only = yes
+
+	# A: Pay extra silver for iron wedges and black powder to break the gneiss shelf
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_70
+		trigger = { wealth = 35 }
+		wealth = -35
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_dr_pm_kongu_deep_wells years = 12 }
+		}
+		economy_techpoints = 30
+	}
+	# B: Shift funds into Tiruppur cotton looms and iron smithy credit
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_70
+		add_character_modifier = { name = ateoe_h29_dr_dm_kongu_looms years = 10 }
+		prestige = 30
+	}
+	# C: Impress village kavalai bullock-teams without extra pay
+	option = {
+		name = EVTOPTC_ATEOE_H29_DR_70
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_dr_pm_pressed_kavalai years = 8 }
+		}
+		random = { chance = 25 add_trait = greedy }
+	}
+}
+
+# =============================================================================
+# 8. BRAHUI (80-84)
+# =============================================================================
+
+# TP3: Kalat Winter Diwan around Charcoal Braziers
+character_event = {
+	id = ateoe_h29_dr.80
+	title = EVTTITLE_ATEOE_H29_DR_80
+	desc = EVTDESC_ATEOE_H29_DR_80
+	picture = GFX_evt_awu_36_nature_cloudy_mountains
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_80
+		set_character_flag = ateoe_h29_dr_brahui_diwan
+		prestige = 25
+		character_event = { id = ateoe_h29_dr.81 days = 35 random = 25 }
+	}
+}
+
+# TP4: Setback - Early Freeze Traps Caravan in Mula Gorge & Collapses Karez Shaft
+character_event = {
+	id = ateoe_h29_dr.81
+	title = EVTTITLE_ATEOE_H29_DR_81
+	desc = EVTDESC_ATEOE_H29_DR_81
+	picture = GFX_evt_awu_41_caravan_road_to_shu
+	is_triggered_only = yes
+
+	# A: Escort the frozen caravan safely down to Kachhi at your own expense
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_81
+		trigger = { wealth = 30 }
+		ai_chance = { factor = 40 modifier = { factor = 1.6 trait = just } }
+		wealth = -30
+		character_event = { id = ateoe_h29_dr.82 days = 16 random = 10 }
+	}
+	# B: Declare highland snow-toll salvage and seize half the date and brassware bales
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_81
+		ai_chance = { factor = 30 modifier = { factor = 1.9 trait = greedy } }
+		character_event = { id = ateoe_h29_dr.83 days = 14 random = 8 }
+	}
+	# C: Trade free pass-escort for their muqanni tunnelers to shore up your collapsed karez
+	option = {
+		name = EVTOPTC_ATEOE_H29_DR_81
+		ai_chance = { factor = 40 modifier = { factor = 1.7 stewardship = 10 } }
+		character_event = { id = ateoe_h29_dr.84 days = 20 random = 12 }
+	}
+}
+
+# TP5A: Caravan Escorted - Pass Warden & Brahui Scout-Commander
+character_event = {
+	id = ateoe_h29_dr.82
+	title = EVTTITLE_ATEOE_H29_DR_82
+	desc = EVTDESC_ATEOE_H29_DR_82
+	picture = GFX_evt_awu_40_caravan_leaving_oasis
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_82
+		clr_character_flag = ateoe_h29_dr_brahui_diwan
+		add_character_modifier = { name = ateoe_h29_dr_dm_pass_warden years = 10 }
+		scaled_wealth = { value = 0.25 min = 45 max = 140 }
+		random_vassal = {
+			limit = { is_feudal = yes }
+			opinion = { modifier = ateoe_h29_dr_op_denied_salvage who = ROOT years = 6 }
+		}
+		create_character = {
+			name = "Mehrab"
+			female = no
+			age = 29
+			culture = brahui
+			religion = ROOT
+			dynasty = none
+			random_traits = no
+			attributes = { martial = 13 diplomacy = 7 stewardship = 6 intrigue = 9 learning = 5 }
+			trait = skilled_tactician
+			trait = hunter
+			trait = brave
+			trait = stubborn
+		}
+		capital_scope = { save_event_target_as = h29_dr_unit_prov }
+		spawn_unit = {
+			province = event_target:h29_dr_unit_prov
+			home = event_target:h29_dr_unit_prov
+			owner = ROOT
+			earmark = ateoe_h29_dr_brahui_scouts
+			attrition = 0.5
+			reinforces = no
+			maintenance_multiplier = 0.25
+			cannot_inherit = yes
+			troops = {
+				light_cavalry = { 160 160 }
+				archers = { 120 120 }
+			}
+		}
+	}
+}
+
+# TP5B: Snow-Toll Seizure Ruins Winter Trade
+character_event = {
+	id = ateoe_h29_dr.83
+	title = EVTTITLE_ATEOE_H29_DR_83
+	desc = EVTDESC_ATEOE_H29_DR_83
+	picture = GFX_evt_awu_33_warrior_chronicle_clash
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_83
+		clr_character_flag = ateoe_h29_dr_brahui_diwan
+		scaled_wealth = { value = 0.40 min = 75 max = 220 }
+		prestige = -45
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_dr_pm_closed_pass years = 8 }
+		}
+		if = {
+			limit = { NOT = { trait = greedy } NOT = { trait = charitable } }
+			random = { chance = 30 add_trait = greedy }
+		}
+	}
+}
+
+# TP5C: Muqanni Repair the Karez & Gift Bronze Fanjan Bowl
+character_event = {
+	id = ateoe_h29_dr.84
+	title = EVTTITLE_ATEOE_H29_DR_84
+	desc = EVTDESC_ATEOE_H29_DR_84
+	picture = GFX_evt_awu_40_caravan_leaving_oasis
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_84
+		clr_character_flag = ateoe_h29_dr_brahui_diwan
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_dr_pm_kalat_karez years = 12 }
+		}
+		economy_techpoints = 30
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_dr_art_karez_fanjan } }
+			add_artifact = ateoe_h29_dr_art_karez_fanjan
+		}
+		else = {
+			prestige = 55
+		}
+	}
+}
+
+# =============================================================================
+# 9. EELAM TAMIL (90-92)
+# =============================================================================
+
+# Eelam Tamil Menu 06: Thesavalamai Preemption Code Dispute
+character_event = {
+	id = ateoe_h29_dr.90
+	title = EVTTITLE_ATEOE_H29_DR_90
+	desc = EVTDESC_ATEOE_H29_DR_90
+	picture = GFX_evt_awu_28_scholar_indian_manuscript
+	is_triggered_only = yes
+
+	# A: Uphold mudusam kinship preemption over the limestone-well palmyrah grove
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_90
+		prestige = 40
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_dr_pm_thesavalamai_deeds years = 10 }
+		}
+		if = {
+			limit = { NOT = { trait = just } NOT = { trait = arbitrary } }
+			random = { chance = 25 add_trait = just }
+		}
+	}
+	# B: Waive preemption for a mainland spice-broker's silver
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_90
+		scaled_wealth = { value = 0.28 min = 50 max = 160 }
+		any_vassal = {
+			limit = { culture = eelam_tamil }
+			opinion = { modifier = ateoe_h29_dr_op_sold_mudusam who = ROOT years = 8 }
+		}
+	}
+}
+
+# Eelam Tamil Title Decision (Step 1): Leasing the Mannar Pearl Banks
+character_event = {
+	id = ateoe_h29_dr.91
+	title = EVTTITLE_ATEOE_H29_DR_91
+	desc = EVTDESC_ATEOE_H29_DR_91
+	picture = GFX_evt_awu_14_maritime_shellfish_tide
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_91
+		prestige = 20
+		character_event = { id = ateoe_h29_dr.92 days = 40 random = 20 }
+	}
+}
+
+# Eelam Tamil Title Decision (Step 2): Forty-Day Pearl Harvest Outcome
+character_event = {
+	id = ateoe_h29_dr.92
+	title = EVTTITLE_ATEOE_H29_DR_92
+	desc = EVTDESC_ATEOE_H29_DR_92
+	picture = GFX_evt_ateoe_stock_canoe_reef_light
+	is_triggered_only = yes
+
+	# A: Auction the royal oyster share on the beach
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_92
+		random_list = {
+			60 = {
+				modifier = { factor = 1.4 stewardship = 11 }
+				scaled_wealth = { value = 0.40 min = 70 max = 230 }
+				if = {
+					limit = { event_target:h29_dr_pearl_prov = { has_owner = yes } }
+					event_target:h29_dr_pearl_prov = {
+						add_province_modifier = { name = ateoe_h29_dr_pm_mannar_pearls years = 10 }
+					}
+				}
+				else = {
+					capital_scope = {
+						add_province_modifier = { name = ateoe_h29_dr_pm_mannar_pearls years = 10 }
+					}
+				}
+				if = {
+					limit = { NOT = { has_artifact = ateoe_h29_dr_art_mannar_pearl_collar } }
+					add_artifact = ateoe_h29_dr_art_mannar_pearl_collar
+				}
+			}
+			25 = {
+				prestige = -30
+				wealth = -20
+			}
+			15 = {
+				scaled_wealth = { value = 0.20 min = 35 max = 110 }
+				economy_techpoints = 30
+			}
+		}
+	}
+	# B: Let the boat-captains pay their royal fifth in diving-craft and crews
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_92
+		if = {
+			limit = { event_target:h29_dr_pearl_prov = { has_owner = yes } }
+			event_target:h29_dr_pearl_prov = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_mannar_pearls years = 8 }
+			}
+		}
+		else = {
+			capital_scope = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_mannar_pearls years = 8 }
+			}
+		}
+		spawn_fleet = {
+			province = closest
+			owner = ROOT
+			earmark = ateoe_h29_dr_pearl_boats
+			cannot_inherit = yes
+			troops = { galleys = { 10 10 } }
+		}
+	}
+}
+
+# =============================================================================
+# 10. KODAVA (100-102)
+# =============================================================================
+
+# Kodava Targetted Decision (Step 1): Peeche Kathi Clan Oath at the Ainmane
+character_event = {
+	id = ateoe_h29_dr.100
+	title = EVTTITLE_ATEOE_H29_DR_100
+	desc = EVTDESC_ATEOE_H29_DR_100
+	picture = GFX_evt_awu_07_temple_misty_mountain
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_100
+		prestige = 20
+		character_event = { id = ateoe_h29_dr.101 days = 12 random = 10 }
+	}
+}
+
+# Kodava Targetted Decision (Step 2): Sealed Blood-Truce or Coconut-Target Duel
+character_event = {
+	id = ateoe_h29_dr.101
+	title = EVTTITLE_ATEOE_H29_DR_101
+	desc = EVTDESC_ATEOE_H29_DR_101
+	picture = GFX_evt_awu_20_steppe_tiger_hunt
+	is_triggered_only = yes
+
+	# A: Drink toddy over crossed peeche kathi blades and seal the okka truce
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_101
+		add_character_modifier = { name = ateoe_h29_dr_dm_okka_bond years = 10 }
+		if = {
+			limit = { event_target:h29_dr_peeche_partner = { is_alive = yes } }
+			event_target:h29_dr_peeche_partner = {
+				opinion = { modifier = ateoe_h29_dr_op_peeche_oath who = ROOT years = 12 }
+				reverse_opinion = { modifier = ateoe_h29_dr_op_peeche_oath who = ROOT years = 12 }
+			}
+		}
+	}
+	# B: Settle the slight with a matchlock-and-blade trial in the courtyard
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_101
+		random_list = {
+			65 = {
+				modifier = { factor = 1.5 martial = 12 }
+				modifier = { factor = 1.3 trait = brave }
+				prestige = 80
+				military_techpoints = 30
+				if = {
+					limit = { NOT = { has_artifact = ateoe_h29_dr_art_peeche_kathi } }
+					add_artifact = ateoe_h29_dr_art_peeche_kathi
+				}
+			}
+			35 = {
+				add_trait = wounded
+				prestige = -35
+				if = {
+					limit = { event_target:h29_dr_peeche_partner = { is_alive = yes } }
+					event_target:h29_dr_peeche_partner = {
+						opinion = { modifier = ateoe_h29_dr_op_okka_feud who = ROOT years = 10 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Kodava Menu 06: Kailpodh Arms Blessing & Highland Muster
+character_event = {
+	id = ateoe_h29_dr.102
+	title = EVTTITLE_ATEOE_H29_DR_102
+	desc = EVTDESC_ATEOE_H29_DR_102
+	picture = GFX_evt_awu_36_nature_cloudy_mountains
+	is_triggered_only = yes
+
+	# A: Muster the okka hunters under your banner for the season
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_102
+		prestige = 40
+		capital_scope = { save_event_target_as = h29_dr_unit_prov }
+		spawn_unit = {
+			province = event_target:h29_dr_unit_prov
+			home = event_target:h29_dr_unit_prov
+			owner = ROOT
+			earmark = ateoe_h29_dr_kodava_hunters
+			attrition = 0.5
+			reinforces = no
+			maintenance_multiplier = 0.25
+			cannot_inherit = yes
+			troops = {
+				archers = { 220 220 }
+				light_infantry = { 180 180 }
+			}
+		}
+	}
+	# B: Fortify the misty hill passes with standing okka watches
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_102
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_dr_pm_kodagu_okka_levy years = 10 }
+		}
+		if = {
+			limit = { NOT = { trait = hunter } }
+			random = { chance = 30 add_trait = hunter }
+		}
+	}
+}
+
+# =============================================================================
+# 11. MOOR LANKAN / SONAKAR (110-111)
+# =============================================================================
+
+# Moor Lankan Menu 06 (Step 1): Lagoon Cinnamon Quills & Sapphire Crates
+character_event = {
+	id = ateoe_h29_dr.110
+	title = EVTTITLE_ATEOE_H29_DR_110
+	desc = EVTDESC_ATEOE_H29_DR_110
+	picture = GFX_evt_awu_12_maritime_port_merchants
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_110
+		prestige = 20
+		character_event = { id = ateoe_h29_dr.111 days = 35 random = 20 }
+	}
+}
+
+# Moor Lankan Menu 06 (Step 2): Setback - Hill Peelers Hold Back Second Harvest over Kudi Marriage-Debt
+character_event = {
+	id = ateoe_h29_dr.111
+	title = EVTTITLE_ATEOE_H29_DR_111
+	desc = EVTDESC_ATEOE_H29_DR_111
+	picture = GFX_evt_awu_59_casa_maritime_council
+	is_triggered_only = yes
+
+	# A: Arbitrate the matrilineal kudi marriage-debt and recruit the lead Marikkar broker
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_111
+		prestige = -35
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_dr_pm_sonakar_spice_lagoon years = 10 }
+		}
+		create_character = {
+			name = "Marikkar"
+			female = no
+			age = 39
+			culture = moor_lankan
+			religion = ROOT
+			dynasty = none
+			random_traits = no
+			attributes = { martial = 5 diplomacy = 11 stewardship = 13 intrigue = 9 learning = 8 }
+			trait = fortune_builder
+			trait = shrewd
+			trait = patient
+			trait = gregarious
+		}
+	}
+	# B: Advance royal silver to clear the debt and claim the guild's sapphire signet
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_111
+		trigger = { wealth = 55 }
+		wealth = -55
+		scaled_wealth = { value = 0.22 min = 40 max = 120 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_dr_art_ceylon_seal } }
+			add_artifact = ateoe_h29_dr_art_ceylon_seal
+		}
+		else = {
+			economy_techpoints = 40
+		}
+	}
+	# C: Pad the empty crates with cheap cassia bark before the captain sails
+	option = {
+		name = EVTOPTC_ATEOE_H29_DR_111
+		scaled_wealth = { value = 0.35 min = 65 max = 190 }
+		add_character_modifier = { name = ateoe_h29_dr_dm_tainted_quills years = 7 }
+		if = {
+			limit = { NOT = { trait = deceitful } NOT = { trait = honest } }
+			random = { chance = 35 add_trait = deceitful }
+		}
+	}
+}
+
+# =============================================================================
+# 12. TULU (120-121)
+# =============================================================================
+
+# Tulu Menu 06 (Step 1): Nocturnal Bhuta Kola Opens Under Oil Torches
+character_event = {
+	id = ateoe_h29_dr.120
+	title = EVTTITLE_ATEOE_H29_DR_120
+	desc = EVTDESC_ATEOE_H29_DR_120
+	picture = GFX_evt_secret_ceremony
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_120
+		prestige = 20
+		character_event = { id = ateoe_h29_dr.121 days = 15 random = 12 }
+	}
+}
+
+# Tulu Menu 06 (Step 2): Possessed Daiva Accuses Your Tax-Bailiff Before the Guttu Crowd
+character_event = {
+	id = ateoe_h29_dr.121
+	title = EVTTITLE_ATEOE_H29_DR_121
+	desc = EVTDESC_ATEOE_H29_DR_121
+	picture = GFX_evt_awu_24_monsoon_falls_moonlight
+	is_triggered_only = yes
+
+	# A: Obey the daiva's verdict, strip the bailiff, and restore the Aliyasantana widow's sluice
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_121
+		wealth = -20
+		piety = 55
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_dr_pm_bhuta_justice years = 10 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_dr_art_bhuta_anklets } }
+			add_artifact = ateoe_h29_dr_art_bhuta_anklets
+		}
+		if = {
+			limit = { NOT = { trait = just } NOT = { trait = arbitrary } }
+			random = { chance = 30 add_trait = just }
+		}
+	}
+	# B: Quietly pay the guttu elders to blow out the torches before dawn
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_121
+		scaled_wealth = { value = 0.18 min = 30 max = 100 }
+		add_character_modifier = { name = ateoe_h29_dr_dm_angered_daiva years = 6 }
+		if = {
+			limit = { NOT = { trait = cynical } NOT = { trait = zealous } }
+			random = { chance = 30 add_trait = cynical }
+		}
+	}
+	# C: Turn the dispute into a dawn Kambala buffalo-race wager to cool the crowd
+	option = {
+		name = EVTOPTC_ATEOE_H29_DR_121
+		prestige = 75
+		culture_techpoints = 25
+	}
+}
+
+# =============================================================================
+# 13. CHAGOSSIAN (130-134)
+# =============================================================================
+
+# TP3: Firing Coral-Lime Kilns for Cyclone Cisterns
+character_event = {
+	id = ateoe_h29_dr.130
+	title = EVTTITLE_ATEOE_H29_DR_130
+	desc = EVTDESC_ATEOE_H29_DR_130
+	picture = GFX_evt_awu_52_oceania_australis_coast
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_130
+		set_character_flag = ateoe_h29_dr_chagos_kilns
+		prestige = 20
+		character_event = { id = ateoe_h29_dr.131 days = 30 random = 20 }
+	}
+}
+
+# TP4: Setback - Unseasonable Cyclone Hits Before the Lime-Mortar Cures
+character_event = {
+	id = ateoe_h29_dr.131
+	title = EVTTITLE_ATEOE_H29_DR_131
+	desc = EVTDESC_ATEOE_H29_DR_131
+	picture = GFX_evt_awu_21_monsoon_ocean_storm
+	is_triggered_only = yes
+
+	# A: Lash wet coir mats over the curing cisterns and sacrifice the copra shed & boats
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_131
+		ai_chance = { factor = 40 modifier = { factor = 1.6 trait = patient } }
+		wealth = -30
+		character_event = { id = ateoe_h29_dr.132 days = 5 random = 4 }
+	}
+	# B: Wade into the surf to haul up the reef-fishing pirogues first
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_131
+		ai_chance = { factor = 35 modifier = { factor = 1.8 trait = brave } }
+		character_event = { id = ateoe_h29_dr.133 days = 5 random = 4 }
+	}
+	# C: Herd everyone into the stone copra storehouse and beat the sega tambour till dawn
+	option = {
+		name = EVTOPTC_ATEOE_H29_DR_131
+		ai_chance = { factor = 30 modifier = { factor = 1.6 trait = gregarious } }
+		character_event = { id = ateoe_h29_dr.134 days = 5 random = 4 }
+	}
+}
+
+# TP5A: Freshwater Cisterns Hold Against the Salt Surge
+character_event = {
+	id = ateoe_h29_dr.132
+	title = EVTTITLE_ATEOE_H29_DR_132
+	desc = EVTDESC_ATEOE_H29_DR_132
+	picture = GFX_evt_ateoe_stock_canoe_misty_bay
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_132
+		clr_character_flag = ateoe_h29_dr_chagos_kilns
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_dr_pm_coral_cisterns years = 14 }
+		}
+		economy_techpoints = 30
+	}
+}
+
+# TP5B: Pirogues Saved from the Reef, Cistern Walls Cracked
+character_event = {
+	id = ateoe_h29_dr.133
+	title = EVTTITLE_ATEOE_H29_DR_133
+	desc = EVTDESC_ATEOE_H29_DR_133
+	picture = GFX_evt_ateoe_stock_canoe_sulu_storm
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_133
+		clr_character_flag = ateoe_h29_dr_chagos_kilns
+		add_character_modifier = { name = ateoe_h29_dr_dm_reef_helmsman years = 10 }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_dr_pm_cracked_cisterns years = 5 }
+		}
+		if = {
+			limit = { capital_scope = { port = yes } }
+			spawn_fleet = {
+				province = closest
+				owner = ROOT
+				earmark = ateoe_h29_dr_chagos_pirogues
+				cannot_inherit = yes
+				troops = { galleys = { 10 10 } }
+			}
+		}
+		if = {
+			limit = { NOT = { trait = brave } NOT = { trait = craven } }
+			random = { chance = 30 add_trait = brave }
+		}
+	}
+}
+
+# TP5C: Dawn After the Sega Tambour Vigil - Creole Captain & Salvaged Reef-Compass
+character_event = {
+	id = ateoe_h29_dr.134
+	title = EVTTITLE_ATEOE_H29_DR_134
+	desc = EVTDESC_ATEOE_H29_DR_134
+	picture = GFX_evt_ateoe_stock_canoe_waiting_boats
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_134
+		clr_character_flag = ateoe_h29_dr_chagos_kilns
+		prestige = 65
+		create_character = {
+			name = "Fernand"
+			female = no
+			age = 34
+			culture = chagossian
+			religion = ROOT
+			dynasty = none
+			random_traits = no
+			attributes = { martial = 12 diplomacy = 8 stewardship = 9 intrigue = 6 learning = 7 }
+			trait = tough_soldier
+			trait = brave
+			trait = gregarious
+			trait = diligent
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_dr_art_coral_compass } }
+			add_artifact = ateoe_h29_dr_art_coral_compass
+		}
+		else = {
+			military_techpoints = 35
+		}
+	}
+}
+
+# =============================================================================
+# 14. RODRIGUAIS (140-142)
+# =============================================================================
+
+# Rodriguais Title Decision (Step 1): Decreeing the Reef Octopus Closure
+character_event = {
+	id = ateoe_h29_dr.140
+	title = EVTTITLE_ATEOE_H29_DR_140
+	desc = EVTDESC_ATEOE_H29_DR_140
+	picture = GFX_evt_awu_14_maritime_shellfish_tide
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_140
+		prestige = 20
+		character_event = { id = ateoe_h29_dr.141 days = 45 random = 25 }
+	}
+}
+
+# Rodriguais Title Decision (Step 2): Setback - Piqueuses Catch Lantern-Poachers on the Closed Flats
+character_event = {
+	id = ateoe_h29_dr.141
+	title = EVTTITLE_ATEOE_H29_DR_141
+	desc = EVTDESC_ATEOE_H29_DR_141
+	picture = GFX_evt_ateoe_stock_canoe_reef_light
+	is_triggered_only = yes
+
+	# A: Fine the poachers and split the seized iron spears and catch among the wardens
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_141
+		wealth = 30
+		if = {
+			limit = { event_target:h29_dr_reef_prov = { has_owner = yes } }
+			event_target:h29_dr_reef_prov = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_reef_reserve years = 12 }
+			}
+		}
+		else = {
+			capital_scope = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_reef_reserve years = 12 }
+			}
+		}
+		any_vassal = {
+			limit = { culture = rodriguais }
+			opinion = { modifier = ateoe_h29_dr_op_reef_warden_respected who = ROOT years = 8 }
+		}
+	}
+	# B: Put the poachers to stacking dry-stone maize terraces and appoint the head piqueuse as warden
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_141
+		add_character_modifier = { name = ateoe_h29_dr_dm_rodriguais_terraces years = 10 }
+		if = {
+			limit = { event_target:h29_dr_reef_prov = { has_owner = yes } }
+			event_target:h29_dr_reef_prov = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_reef_reserve years = 10 }
+			}
+		}
+		else = {
+			capital_scope = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_reef_reserve years = 10 }
+			}
+		}
+		create_character = {
+			name = "Monique"
+			female = yes
+			age = 32
+			culture = rodriguais
+			religion = ROOT
+			dynasty = none
+			random_traits = no
+			attributes = { martial = 8 diplomacy = 10 stewardship = 12 intrigue = 8 learning = 7 }
+			trait = thrifty_clerk
+			trait = diligent
+			trait = just
+			trait = stubborn
+		}
+	}
+	# C: Open the western channel early to feed hungry coves
+	option = {
+		name = EVTOPTC_ATEOE_H29_DR_141
+		prestige = -35
+		piety = 30
+		if = {
+			limit = { event_target:h29_dr_reef_prov = { has_owner = yes } }
+			event_target:h29_dr_reef_prov = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_reef_reserve years = 5 }
+			}
+		}
+		else = {
+			capital_scope = {
+				add_province_modifier = { name = ateoe_h29_dr_pm_reef_reserve years = 5 }
+			}
+		}
+	}
+}
+
+# Rodriguais Menu 06: Dispatch Salted-Octopus, Chili & Lime Sloop
+character_event = {
+	id = ateoe_h29_dr.142
+	title = EVTTITLE_ATEOE_H29_DR_142
+	desc = EVTDESC_ATEOE_H29_DR_142
+	picture = GFX_evt_awu_53_oceania_outrigger_voyage
+	is_triggered_only = yes
+
+	# A: Sail straight for mainland spice quays under full canvas
+	option = {
+		name = EVTOPTA_ATEOE_H29_DR_142
+		random_list = {
+			55 = {
+				modifier = { factor = 1.4 stewardship = 10 }
+				scaled_wealth = { value = 0.38 min = 65 max = 210 }
+				prestige = 45
+			}
+			25 = {
+				scaled_wealth = { value = 0.16 min = 25 max = 85 }
+				economy_techpoints = 25
+			}
+			20 = {
+				prestige = -30
+				wealth = -15
+			}
+		}
+	}
+	# B: Barter the casks for salt-cured timber and rope at closer coves
+	option = {
+		name = EVTOPTB_ATEOE_H29_DR_142
+		scaled_wealth = { value = 0.20 min = 30 max = 100 }
+		if = {
+			limit = { capital_scope = { port = yes } }
+			spawn_fleet = {
+				province = closest
+				owner = ROOT
+				earmark = ateoe_h29_dr_rodriguais_sloops
+				cannot_inherit = yes
+				troops = { galleys = { 6 6 } }
+			}
+		}
+	}
+}

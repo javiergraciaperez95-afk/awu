@@ -1,0 +1,559 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_c4_targeted_decisions.txt)
+
+targeted_decisions = {
+	ateoe_c4_td_inc_tiwalag = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = vassals
+		ai_check_interval = 36
+		from_potential = {
+			is_playable = yes
+			prisoner = no
+			religion = restorationist
+		}
+		potential = {
+			is_adult = yes
+			NOT = { character = FROM }
+			religion = restorationist
+			OR = { is_rival = FROM trait = cynical trait = drunkard trait = lustful trait = greedy trait = deceitful trait = arbitrary }
+			NOT = { has_opinion_modifier = { who = FROM modifier = c4_op_tiwalag_shunned } }
+		}
+		allow = {
+			FROM = { piety = 40 prisoner = no }
+		}
+		effect = {
+			save_event_target_as = u2_chr_target
+			opinion = { modifier = c4_op_tiwalag_shunned who = FROM years = 10 }
+			FROM = { character_event = { id = ateoe_u2_chr.303 } }
+		}
+		ai_will_do = {
+			factor = 0.15
+			modifier = { factor = 3 is_rival = FROM }
+		}
+	}
+
+	ateoe_c4_td_jinbi_exorcise = {
+		only_playable = yes
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 36
+		from_potential = {
+			is_playable = yes
+			prisoner = no
+			religion = jinbi_dao
+		}
+		potential = {
+			NOT = { character = FROM }
+			NOT = { has_character_modifier = c4_dm_td_fashi_cleared }
+			OR = { trait = possessed trait = lunatic trait = depressed }
+		}
+		allow = {
+			FROM = { wealth = 30 piety = 25 prisoner = no }
+		}
+		effect = {
+			add_character_modifier = { name = c4_dm_td_fashi_cleared years = 6 }
+			save_event_target_as = ateoe_u2_ej_jinbi_target
+			FROM = {
+				wealth = -30
+				piety = 30
+				if = {
+					limit = { OR = { any_courtier_or_vassal = { has_minor_title = title_c4_cncl_jinbi_fashi } any_courtier_or_vassal = { has_minor_title = title_c4_mt_jinbi_bridge } } }
+					wealth = 10
+					piety = 20
+				}
+			}
+			FROM = { character_event = { id = ateoe_u2_ej.202 } }
+		}
+		ai_will_do = { factor = 0.4 }
+	}
+
+	ateoe_c4_td_bon_lagug_courtier = {
+		only_playable = yes
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 36
+		from_potential = {
+			is_playable = yes
+			prisoner = no
+			religion = ligmincha
+		}
+		potential = {
+			NOT = { character = FROM }
+			OR = { trait = stressed trait = depressed trait = ill trait = infirm }
+		}
+		allow = {
+			NOT = { has_character_modifier = c4_dm_restored_bla }
+			FROM = { wealth = 25 piety = 20 prisoner = no }
+		}
+		effect = {
+			add_character_modifier = { name = c4_dm_restored_bla years = 5 }
+			save_event_target_as = ateoe_u2_lagug_patient
+			FROM = {
+				wealth = -25
+				piety = 35
+				if = {
+					limit = { OR = { any_courtier_or_vassal = { has_minor_title = title_c4_mt_bon_lagug } any_courtier_or_vassal = { has_minor_title = title_c4_cncl_bon_khenpo } } }
+					wealth = 10
+					piety = 15
+				}
+				character_event = { id = ateoe_u2_bud.81 }
+			}
+		}
+		ai_will_do = { factor = 0.45 }
+	}
+
+	ateoe_c4_td_keris_commission = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = court
+		ai_check_interval = 36
+		from_potential = {
+			is_playable = yes
+			prisoner = no
+			religion = tarekat_keris_emas
+		}
+		potential = {
+			liege = { character = FROM }
+			is_adult = yes
+			NOT = { character = FROM }
+		}
+		allow = {
+			FROM = {
+				wealth = 65
+				prisoner = no
+				NOT = { has_character_modifier = c4_dm_keris_quenched }
+			}
+		}
+		effect = {
+			FROM = {
+				wealth = -65
+				prestige = 75
+				add_character_modifier = { name = c4_dm_keris_quenched years = 7 }
+				if = { limit = { NOT = { has_artifact = c4_buton_gilded_keris } } add_artifact = c4_buton_gilded_keris }
+				if = {
+					limit = { OR = { any_courtier_or_vassal = { has_minor_title = title_c4_mt_keris_empu } any_courtier_or_vassal = { has_minor_title = title_c4_cncl_keris_mursyid } } }
+					wealth = 20
+					prestige = 25
+				}
+				character_event = { id = ateoe_u2_im.603 }
+			}
+		}
+		ai_will_do = { factor = 0.35 }
+	}
+
+	ateoe_c4_td_baki_liver_omen = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = vassals
+		ai_check_interval = 36
+		from_potential = {
+			is_playable = yes
+			prisoner = no
+			religion = baki
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_adult = yes
+			NOT = { has_character_flag = ateoe_u2_pgb_baki_omen_busy }
+			NOT = { has_opinion_modifier = { who = FROM modifier = c4_op_mumbaki_blessed } }
+			NOT = { has_opinion_modifier = { who = FROM modifier = c4_op_mumbaki_warned } }
+		}
+		allow = {
+			FROM = { wealth = 20 piety = 15 prisoner = no }
+		}
+		effect = {
+			set_character_flag = ateoe_u2_pgb_baki_omen_busy
+			save_event_target_as = ateoe_u2_pgb_target
+			FROM = {
+				wealth = -20
+				piety = 20
+				if = {
+					limit = { OR = { any_courtier_or_vassal = { has_minor_title = title_c4_cncl_baki_mumbaki } any_courtier_or_vassal = { has_minor_title = title_c4_mt_baki_mambunong } } }
+					wealth = 8
+					piety = 15
+				}
+				character_event = { id = ateoe_u2_pgb.202 }
+			}
+		}
+		ai_will_do = { factor = 0.25 }
+	}
+
+	ateoe_c4_td_koreri_konor_bless = {
+		only_playable = yes
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 36
+		from_potential = {
+			is_playable = yes
+			prisoner = no
+			OR = { religion = koreri religion = koreri_reformed }
+		}
+		potential = {
+			NOT = { character = FROM }
+			NOT = { has_character_modifier = c4_dm_td_konor_blessed }
+			OR = { is_primary_heir = FROM in_command = yes is_child_of = FROM }
+		}
+		allow = {
+			FROM = { piety = 30 prisoner = no }
+		}
+		effect = {
+			save_event_target_as = ateoe_u2_konor_target
+			add_character_modifier = { name = c4_dm_td_konor_blessed years = 7 }
+			FROM = {
+				piety = -30
+				prestige = 35
+				if = {
+					limit = { OR = { any_courtier_or_vassal = { has_minor_title = title_c4_cncl_koreri_konor } any_courtier_or_vassal = { has_minor_title = title_c4_mt_koreri_star } } }
+					piety = 12
+					prestige = 20
+				}
+				character_event = { id = ateoe_u2_pga.303 }
+			}
+		}
+		ai_will_do = { factor = 0.35 }
+	}
+
+	ateoe_c4_td_shugendo_train_heir = {
+		only_playable = yes
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 36
+		from_potential = {
+			is_playable = yes
+			prisoner = no
+			religion = shugendo
+		}
+		potential = {
+			NOT = { character = FROM }
+			NOT = { trait = c4_sendatsu_ascetic }
+			OR = { is_child_of = FROM is_primary_heir = FROM }
+			age = 12
+		}
+		allow = {
+			FROM = { wealth = 35 piety = 25 prisoner = no }
+		}
+		effect = {
+			add_trait = c4_sendatsu_ascetic
+			if = { limit = { NOT = { trait = brave } NOT = { trait = craven } } random = { chance = 50 add_trait = brave } }
+			opinion = { modifier = c4_op_sendatsu_trained who = FROM years = 10 }
+			FROM = {
+				wealth = -35
+				prestige = 40
+				if = {
+					limit = { OR = { any_courtier_or_vassal = { has_minor_title = title_c4_cncl_shug_sendatsu } any_courtier_or_vassal = { has_minor_title = title_c4_mt_shug_gyoja } } }
+					wealth = 12
+					prestige = 20
+				}
+			}
+			save_event_target_as = ateoe_u2_ej_shugendo_target
+			FROM = { character_event = { id = ateoe_u2_ej.502 } }
+		}
+		ai_will_do = { factor = 0.45 }
+	}
+
+	ateoe_c4_td_sikh_langar_reconcile = {
+		only_playable = yes
+		filter = vassals
+		ai_target_filter = vassals
+		ai_check_interval = 36
+		from_potential = {
+			is_playable = yes
+			prisoner = no
+			religion = sikh
+		}
+		potential = {
+			vassal_of = FROM
+			is_adult = yes
+			prisoner = no
+			NOT = { has_opinion_modifier = { who = FROM modifier = c4_op_langar_reconciled } }
+		}
+		allow = {
+			FROM = { wealth = 35 piety = 25 prisoner = no }
+		}
+		effect = {
+			opinion = { modifier = c4_op_langar_reconciled who = FROM years = 10 }
+			if = { limit = { is_rival = FROM } remove_rival = FROM }
+			FROM = {
+				wealth = -35
+				piety = 40
+				if = {
+					limit = { OR = { any_courtier_or_vassal = { has_minor_title = title_c4_mt_sikh_langar } any_courtier_or_vassal = { has_minor_title = title_c4_cncl_sikh_jathedar } } }
+					wealth = 12
+					piety = 20
+				}
+				character_event = { id = ateoe_u2_im.102 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 0 opinion = { who = FROM value = 30 } }
+		}
+	}
+
+	ateoe_c4_td_mazu_safe_voyage = {
+		only_playable = yes
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 36
+		from_potential = {
+			is_playable = yes
+			prisoner = no
+			religion = mazuist
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_adult = yes
+			NOT = { has_character_modifier = c4_dm_td_voyage_incense }
+		}
+		allow = {
+			FROM = { wealth = 20 prisoner = no }
+		}
+		effect = {
+			add_character_modifier = { name = c4_dm_td_voyage_incense years = 6 }
+			prestige = 25
+			FROM = {
+				wealth = -20
+				piety = 25
+				if = {
+					limit = { OR = { any_courtier_or_vassal = { has_minor_title = title_c4_mt_mazu_lantern } any_courtier_or_vassal = { has_minor_title = title_c4_cncl_mazu_director } } }
+					wealth = 8
+					piety = 15
+				}
+			}
+			save_event_target_as = ateoe_u2_ej_mazu_target
+			FROM = { character_event = { id = ateoe_u2_ej.402 } }
+		}
+		ai_will_do = { factor = 0.25 }
+	}
+
+	ateoe_c4_td_lulik_lia_nain_settle = {
+		only_playable = yes
+		filter = vassals
+		ai_target_filter = vassals
+		ai_check_interval = 36
+		from_potential = {
+			is_playable = yes
+			prisoner = no
+			religion = lulik
+		}
+		potential = {
+			vassal_of = FROM
+			is_adult = yes
+			prisoner = no
+			NOT = { has_character_flag = ateoe_u2_pgb_lulik_settle_busy }
+			NOT = { has_opinion_modifier = { who = FROM modifier = c4_op_lia_nain_settled } }
+			OR = {
+				NOT = { has_character_flag = ateoe_u2_pgb_lulik_refused }
+				had_character_flag = { flag = ateoe_u2_pgb_lulik_refused days = 1825 }
+			}
+		}
+		allow = {
+			FROM = { wealth = 30 prestige = 30 prisoner = no }
+		}
+		effect = {
+			set_character_flag = ateoe_u2_pgb_lulik_settle_busy
+			save_event_target_as = ateoe_u2_pgb_target
+			FROM = {
+				wealth = -30
+				if = {
+					limit = { OR = { any_courtier_or_vassal = { has_minor_title = title_c4_cncl_lulik_lianain } any_courtier_or_vassal = { has_minor_title = title_c4_mt_lulik_tara } } }
+					wealth = 10
+					piety = 15
+				}
+				character_event = { id = ateoe_u2_pgb.402 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 0 opinion = { who = FROM value = 25 } }
+		}
+	}
+
+	ateoe_c4_td_aglipayan_patriot_blessing = {
+		only_playable = yes
+		filter = vassals
+		ai_target_filter = vassals
+		ai_check_interval = 36
+		from_potential = {
+			is_playable = yes
+			prisoner = no
+			religion = aglipayan
+		}
+		potential = {
+			vassal_of = FROM
+			is_adult = yes
+			religion = aglipayan
+			NOT = { has_opinion_modifier = { who = FROM modifier = c4_op_patriot_absolved } }
+		}
+		allow = {
+			FROM = { piety = 30 prisoner = no }
+		}
+		effect = {
+			save_event_target_as = u2_chr_target
+			opinion = { modifier = c4_op_patriot_absolved who = FROM years = 8 }
+			FROM = {
+				piety = -30
+				character_event = { id = ateoe_u2_chr.102 }
+			}
+		}
+		ai_will_do = { factor = 0.3 }
+	}
+
+	ateoe_c4_td_rizalista_agimat_grant = {
+		only_playable = yes
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 36
+		from_potential = {
+			is_playable = yes
+			prisoner = no
+			religion = rizalista
+		}
+		potential = {
+			NOT = { character = FROM }
+			NOT = { has_character_modifier = c4_dm_td_agimat_granted }
+			OR = { is_child_of = FROM is_primary_heir = FROM in_command = yes }
+		}
+		allow = {
+			FROM = { wealth = 25 piety = 25 prisoner = no }
+		}
+		effect = {
+			save_event_target_as = u2_chr_target
+			add_character_modifier = { name = c4_dm_td_agimat_granted years = 8 }
+			FROM = {
+				wealth = -25
+				character_event = { id = ateoe_u2_chr.400 }
+			}
+		}
+		ai_will_do = { factor = 0.35 }
+	}
+
+	ateoe_c4_td_kakure_baptize_secret = {
+		only_playable = yes
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 36
+		from_potential = {
+			is_playable = yes
+			prisoner = no
+			religion = kakure_kirishitan
+		}
+		potential = {
+			NOT = { character = FROM }
+			NOT = { has_opinion_modifier = { who = FROM modifier = c4_op_secret_baptism } }
+			OR = { NOT = { religion = kakure_kirishitan } trait = cynical is_child_of = FROM }
+		}
+		allow = {
+			FROM = { piety = 25 prisoner = no }
+		}
+		effect = {
+			save_event_target_as = u2_chr_target
+			opinion = { modifier = c4_op_secret_baptism who = FROM years = 10 }
+			FROM = { character_event = { id = ateoe_u2_chr.702 } }
+		}
+		ai_will_do = { factor = 0.3 }
+	}
+
+	ateoe_c4_td_dongba_read_fate = {
+		only_playable = yes
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 36
+		from_potential = {
+			is_playable = yes
+			prisoner = no
+			OR = { religion = dongba religion = dongba_reformed }
+		}
+		potential = {
+			NOT = { character = FROM }
+			NOT = { has_character_flag = ateoe_u2_pgb_dongba_fate_busy }
+			NOT = { has_character_modifier = c4_dm_td_dongba_fate }
+			NOT = { has_character_modifier = ateoe_u2_pgb_mod_dongba_shu_shadow }
+			OR = { is_child_of = FROM is_primary_heir = FROM }
+		}
+		allow = {
+			FROM = { wealth = 25 prisoner = no }
+		}
+		effect = {
+			set_character_flag = ateoe_u2_pgb_dongba_fate_busy
+			save_event_target_as = ateoe_u2_pgb_target
+			FROM = {
+				wealth = -25
+				if = {
+					limit = { OR = { any_courtier_or_vassal = { has_minor_title = title_c4_cncl_dongba_archivist } any_courtier_or_vassal = { has_minor_title = title_c4_mt_dongba_scribe } } }
+					wealth = 10
+					culture_techpoints = 10
+				}
+				character_event = { id = ateoe_u2_pgb.302 }
+			}
+		}
+		ai_will_do = { factor = 0.35 }
+	}
+
+	ateoe_c4_td_altin_kumis_pact = {
+		only_playable = yes
+		filter = vassals
+		ai_target_filter = vassals
+		ai_check_interval = 36
+		from_potential = {
+			is_playable = yes
+			prisoner = no
+			religion = altin_khanjar
+		}
+		potential = {
+			vassal_of = FROM
+			is_adult = yes
+			prisoner = no
+			NOT = { has_opinion_modifier = { who = FROM modifier = c4_op_sakhshy_truce } }
+		}
+		allow = {
+			FROM = { wealth = 25 prestige = 25 prisoner = no }
+		}
+		effect = {
+			save_event_target_as = ateoe_u2_ow_target
+			opinion = { modifier = c4_op_sakhshy_truce who = FROM years = 10 }
+			FROM = {
+				wealth = -25
+				character_event = { id = ateoe_u2_ow.13 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 0 opinion = { who = FROM value = 20 } }
+		}
+	}
+
+	ateoe_c4_td_jinren_medium_cure = {
+		only_playable = yes
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 36
+		from_potential = {
+			is_playable = yes
+			prisoner = no
+			religion = jinren_shenjiao
+		}
+		potential = {
+			NOT = { character = FROM }
+			OR = { trait = stressed trait = depressed trait = ill }
+			NOT = { has_character_modifier = ateoe_u2_pgb_cd_jinren_cure }
+		}
+		allow = {
+			FROM = { wealth = 25 prisoner = no }
+		}
+		effect = {
+			add_character_modifier = { name = ateoe_u2_pgb_cd_jinren_cure years = 3 hidden = yes }
+			save_event_target_as = ateoe_u2_pgb_target
+			FROM = {
+				wealth = -25
+				if = {
+					limit = { OR = { any_courtier_or_vassal = { has_minor_title = title_c4_cncl_jinren_chumaxian } any_courtier_or_vassal = { has_minor_title = title_c4_mt_jinren_drummer } } }
+					wealth = 10
+					piety = 15
+				}
+				character_event = { id = ateoe_u2_pgb.103 }
+			}
+		}
+		ai_will_do = { factor = 0.4 }
+	}
+}

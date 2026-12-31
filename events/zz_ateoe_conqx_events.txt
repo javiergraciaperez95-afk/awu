@@ -1,0 +1,1208 @@
+# A World Unmade - Scourges v2 aux (conqx): memory events after a Rotura (1-7) and society reactions during a Scourge (11-18).
+# Memory events read the global flags ateoe_conq_legacy_<type> set at the Rotura. Society events read event_target:ateoe_conq_scourge.
+
+namespace = ateoe_conqx
+
+# Memory dispatcher: fired from on_yearly_pulse for every character. Cheap triggers first.
+character_event = {
+	id = ateoe_conqx.1
+	only_rulers = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	ai = no
+	prisoner = no
+	trigger = {
+		ai = no
+		is_ruler = yes
+		NOT = { has_global_flag = ateoe_conq_active }
+		NOT = { has_character_modifier = ateoe_conqx_mem_cd }
+		OR = {
+			has_global_flag = ateoe_conq_legacy_kim
+			has_global_flag = ateoe_conq_legacy_sanmin
+			has_global_flag = ateoe_conq_legacy_otter
+			has_global_flag = ateoe_conq_legacy_canoe
+			has_global_flag = ateoe_conq_legacy_kelly
+			has_global_flag = ateoe_conq_legacy_deer
+			has_global_flag = ateoe_conq_legacy_madan
+			has_global_flag = ateoe_conq_legacy_parma
+		}
+		prisoner = no
+	}
+
+	immediate = {
+		random_list = {
+			220 = { }
+			9 = { character_event = { id = ateoe_conqx.2 } }
+			9 = { modifier = { factor = 0 NOT = { any_demesne_title = { tier = COUNT } } } character_event = { id = ateoe_conqx.3 } }
+			9 = { modifier = { factor = 0 NOT = { any_demesne_title = { tier = COUNT } } } character_event = { id = ateoe_conqx.4 } }
+			9 = { character_event = { id = ateoe_conqx.5 } }
+			9 = { character_event = { id = ateoe_conqx.6 } }
+			9 = { character_event = { id = ateoe_conqx.7 } }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_conqx.2
+	title = ateoe_conqx_2_t
+	desc = {
+		text = ateoe_conqx_2_d_kim
+		trigger = { has_character_flag = ateoe_conqx_t_kim }
+	}
+	desc = {
+		text = ateoe_conqx_2_d_sanmin
+		trigger = { has_character_flag = ateoe_conqx_t_sanmin }
+	}
+	desc = {
+		text = ateoe_conqx_2_d_otter
+		trigger = { has_character_flag = ateoe_conqx_t_otter }
+	}
+	desc = {
+		text = ateoe_conqx_2_d_canoe
+		trigger = { has_character_flag = ateoe_conqx_t_canoe }
+	}
+	desc = {
+		text = ateoe_conqx_2_d_kelly
+		trigger = { has_character_flag = ateoe_conqx_t_kelly }
+	}
+	desc = {
+		text = ateoe_conqx_2_d_deer
+		trigger = { has_character_flag = ateoe_conqx_t_deer }
+	}
+	desc = {
+		text = ateoe_conqx_2_d_madan
+		trigger = { has_character_flag = ateoe_conqx_t_madan }
+	}
+	desc = {
+		text = ateoe_conqx_2_d_parma
+		trigger = { has_character_flag = ateoe_conqx_t_parma }
+	}
+	picture = GFX_evt_ateoe_conq_scourge_battle
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		ai = no
+		is_ruler = yes
+		prisoner = no
+		NOT = { is_inaccessible_trigger = yes }
+	}
+
+	immediate = {
+		clr_character_flag = ateoe_conqx_t_kim
+		clr_character_flag = ateoe_conqx_t_sanmin
+		clr_character_flag = ateoe_conqx_t_otter
+		clr_character_flag = ateoe_conqx_t_canoe
+		clr_character_flag = ateoe_conqx_t_kelly
+		clr_character_flag = ateoe_conqx_t_deer
+		clr_character_flag = ateoe_conqx_t_madan
+		clr_character_flag = ateoe_conqx_t_parma
+		random_list = {
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_kim } } set_character_flag = ateoe_conqx_t_kim }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_sanmin } } set_character_flag = ateoe_conqx_t_sanmin }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_otter } } set_character_flag = ateoe_conqx_t_otter }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_canoe } } set_character_flag = ateoe_conqx_t_canoe }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_kelly } } set_character_flag = ateoe_conqx_t_kelly }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_deer } } set_character_flag = ateoe_conqx_t_deer }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_madan } } set_character_flag = ateoe_conqx_t_madan }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_parma } } set_character_flag = ateoe_conqx_t_parma }
+		}
+		add_character_modifier = { name = ateoe_conqx_mem_cd years = 12 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_conqx_2_a
+		add_character_modifier = { name = ateoe_conqx_veterans years = 10 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_conqx_2_b
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		prestige = 8
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_conqx_2_c
+		prestige = -5
+		add_character_modifier = { name = ateoe_conqx_turned_away years = 8 }
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_conqx.3
+	title = ateoe_conqx_3_t
+	desc = {
+		text = ateoe_conqx_3_d_kim
+		trigger = { has_character_flag = ateoe_conqx_t_kim }
+	}
+	desc = {
+		text = ateoe_conqx_3_d_sanmin
+		trigger = { has_character_flag = ateoe_conqx_t_sanmin }
+	}
+	desc = {
+		text = ateoe_conqx_3_d_otter
+		trigger = { has_character_flag = ateoe_conqx_t_otter }
+	}
+	desc = {
+		text = ateoe_conqx_3_d_canoe
+		trigger = { has_character_flag = ateoe_conqx_t_canoe }
+	}
+	desc = {
+		text = ateoe_conqx_3_d_kelly
+		trigger = { has_character_flag = ateoe_conqx_t_kelly }
+	}
+	desc = {
+		text = ateoe_conqx_3_d_deer
+		trigger = { has_character_flag = ateoe_conqx_t_deer }
+	}
+	desc = {
+		text = ateoe_conqx_3_d_madan
+		trigger = { has_character_flag = ateoe_conqx_t_madan }
+	}
+	desc = {
+		text = ateoe_conqx_3_d_parma
+		trigger = { has_character_flag = ateoe_conqx_t_parma }
+	}
+	picture = {
+		trigger = { has_character_flag = ateoe_conqx_t_kim }
+		picture = GFX_evt_ateoe_conq_paektu
+	}
+	picture = {
+		trigger = { has_character_flag = ateoe_conqx_t_sanmin }
+		picture = GFX_evt_ateoe_conq_sanmin_memorial_stele
+	}
+	picture = {
+		trigger = { has_character_flag = ateoe_conqx_t_otter }
+		picture = GFX_evt_ateoe_conq_otter_otter_reeds
+	}
+	picture = {
+		trigger = { has_character_flag = ateoe_conqx_t_canoe }
+		picture = GFX_evt_ateoe_conq_canoe_waiting_boats
+	}
+	picture = {
+		trigger = { has_character_flag = ateoe_conqx_t_kelly }
+		picture = GFX_evt_ateoe_jby3_forge
+	}
+	picture = {
+		trigger = { has_character_flag = ateoe_conqx_t_deer }
+		picture = GFX_evt_ateoe_jby3_steppe
+	}
+	picture = {
+		trigger = { has_character_flag = ateoe_conqx_t_madan }
+		picture = GFX_evt_moonlit_mountains_hf
+	}
+	picture = {
+		trigger = { has_character_flag = ateoe_conqx_t_parma }
+		picture = GFX_evt_ateoe_conq_famine_winter
+	}
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		ai = no
+		is_ruler = yes
+		prisoner = no
+		NOT = { is_inaccessible_trigger = yes }
+	}
+
+	immediate = {
+		clr_character_flag = ateoe_conqx_t_kim
+		clr_character_flag = ateoe_conqx_t_sanmin
+		clr_character_flag = ateoe_conqx_t_otter
+		clr_character_flag = ateoe_conqx_t_canoe
+		clr_character_flag = ateoe_conqx_t_kelly
+		clr_character_flag = ateoe_conqx_t_deer
+		clr_character_flag = ateoe_conqx_t_madan
+		clr_character_flag = ateoe_conqx_t_parma
+		random_list = {
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_kim } } set_character_flag = ateoe_conqx_t_kim }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_sanmin } } set_character_flag = ateoe_conqx_t_sanmin }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_otter } } set_character_flag = ateoe_conqx_t_otter }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_canoe } } set_character_flag = ateoe_conqx_t_canoe }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_kelly } } set_character_flag = ateoe_conqx_t_kelly }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_deer } } set_character_flag = ateoe_conqx_t_deer }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_madan } } set_character_flag = ateoe_conqx_t_madan }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_parma } } set_character_flag = ateoe_conqx_t_parma }
+		}
+		add_character_modifier = { name = ateoe_conqx_mem_cd years = 12 hidden = yes }
+		random_demesne_title = {
+			limit = { tier = COUNT }
+			location = { save_event_target_as = ateoe_conqx_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_conqx_3_a
+		event_target:ateoe_conqx_prov = { add_province_modifier = { name = ateoe_conqx_cult_tolerated years = 10 } }
+		scaled_wealth = { value = 0.05 min = 4 max = 30 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_conqx_3_b
+		event_target:ateoe_conqx_prov = { add_province_modifier = { name = ateoe_conqx_cult_crushed years = 5 } }
+		piety = 15
+		ai_chance = { factor = 0.8 }
+	}
+
+	option = {
+		name = ateoe_conqx_3_c
+		event_target:ateoe_conqx_prov = { add_province_modifier = { name = ateoe_conqx_cult_sponsored years = 15 } }
+		prestige = 6
+		ai_chance = { factor = 0.5 }
+	}
+}
+
+character_event = {
+	id = ateoe_conqx.4
+	title = ateoe_conqx_4_t
+	desc = {
+		text = ateoe_conqx_4_d_kim
+		trigger = { has_character_flag = ateoe_conqx_t_kim }
+	}
+	desc = {
+		text = ateoe_conqx_4_d_sanmin
+		trigger = { has_character_flag = ateoe_conqx_t_sanmin }
+	}
+	desc = {
+		text = ateoe_conqx_4_d_otter
+		trigger = { has_character_flag = ateoe_conqx_t_otter }
+	}
+	desc = {
+		text = ateoe_conqx_4_d_canoe
+		trigger = { has_character_flag = ateoe_conqx_t_canoe }
+	}
+	desc = {
+		text = ateoe_conqx_4_d_kelly
+		trigger = { has_character_flag = ateoe_conqx_t_kelly }
+	}
+	desc = {
+		text = ateoe_conqx_4_d_deer
+		trigger = { has_character_flag = ateoe_conqx_t_deer }
+	}
+	desc = {
+		text = ateoe_conqx_4_d_madan
+		trigger = { has_character_flag = ateoe_conqx_t_madan }
+	}
+	desc = {
+		text = ateoe_conqx_4_d_parma
+		trigger = { has_character_flag = ateoe_conqx_t_parma }
+	}
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		ai = no
+		is_ruler = yes
+		prisoner = no
+		NOT = { is_inaccessible_trigger = yes }
+	}
+
+	immediate = {
+		clr_character_flag = ateoe_conqx_t_kim
+		clr_character_flag = ateoe_conqx_t_sanmin
+		clr_character_flag = ateoe_conqx_t_otter
+		clr_character_flag = ateoe_conqx_t_canoe
+		clr_character_flag = ateoe_conqx_t_kelly
+		clr_character_flag = ateoe_conqx_t_deer
+		clr_character_flag = ateoe_conqx_t_madan
+		clr_character_flag = ateoe_conqx_t_parma
+		random_list = {
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_kim } } set_character_flag = ateoe_conqx_t_kim }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_sanmin } } set_character_flag = ateoe_conqx_t_sanmin }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_otter } } set_character_flag = ateoe_conqx_t_otter }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_canoe } } set_character_flag = ateoe_conqx_t_canoe }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_kelly } } set_character_flag = ateoe_conqx_t_kelly }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_deer } } set_character_flag = ateoe_conqx_t_deer }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_madan } } set_character_flag = ateoe_conqx_t_madan }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_parma } } set_character_flag = ateoe_conqx_t_parma }
+		}
+		add_character_modifier = { name = ateoe_conqx_mem_cd years = 12 hidden = yes }
+		random_demesne_title = {
+			limit = { tier = COUNT }
+			location = { save_event_target_as = ateoe_conqx_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_conqx_4_a
+		scaled_wealth = { value = 0.08 min = 6 max = 50 }
+		event_target:ateoe_conqx_prov = { add_province_modifier = { name = ateoe_conqx_ruin_stripped years = 6 } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_conqx_4_b
+		prestige = 6
+		piety = 6
+		event_target:ateoe_conqx_prov = { add_province_modifier = { name = ateoe_conqx_ruin_memorial years = 15 } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_conqx_4_c
+		culture_techpoints = 3
+		add_character_modifier = { name = ateoe_conqx_chronicle years = 5 }
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+character_event = {
+	id = ateoe_conqx.5
+	title = ateoe_conqx_5_t
+	desc = {
+		text = ateoe_conqx_5_d_kim
+		trigger = { has_character_flag = ateoe_conqx_t_kim }
+	}
+	desc = {
+		text = ateoe_conqx_5_d_sanmin
+		trigger = { has_character_flag = ateoe_conqx_t_sanmin }
+	}
+	desc = {
+		text = ateoe_conqx_5_d_otter
+		trigger = { has_character_flag = ateoe_conqx_t_otter }
+	}
+	desc = {
+		text = ateoe_conqx_5_d_canoe
+		trigger = { has_character_flag = ateoe_conqx_t_canoe }
+	}
+	desc = {
+		text = ateoe_conqx_5_d_kelly
+		trigger = { has_character_flag = ateoe_conqx_t_kelly }
+	}
+	desc = {
+		text = ateoe_conqx_5_d_deer
+		trigger = { has_character_flag = ateoe_conqx_t_deer }
+	}
+	desc = {
+		text = ateoe_conqx_5_d_madan
+		trigger = { has_character_flag = ateoe_conqx_t_madan }
+	}
+	desc = {
+		text = ateoe_conqx_5_d_parma
+		trigger = { has_character_flag = ateoe_conqx_t_parma }
+	}
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		ai = no
+		is_ruler = yes
+		prisoner = no
+		NOT = { is_inaccessible_trigger = yes }
+	}
+
+	immediate = {
+		clr_character_flag = ateoe_conqx_t_kim
+		clr_character_flag = ateoe_conqx_t_sanmin
+		clr_character_flag = ateoe_conqx_t_otter
+		clr_character_flag = ateoe_conqx_t_canoe
+		clr_character_flag = ateoe_conqx_t_kelly
+		clr_character_flag = ateoe_conqx_t_deer
+		clr_character_flag = ateoe_conqx_t_madan
+		clr_character_flag = ateoe_conqx_t_parma
+		random_list = {
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_kim } } set_character_flag = ateoe_conqx_t_kim }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_sanmin } } set_character_flag = ateoe_conqx_t_sanmin }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_otter } } set_character_flag = ateoe_conqx_t_otter }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_canoe } } set_character_flag = ateoe_conqx_t_canoe }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_kelly } } set_character_flag = ateoe_conqx_t_kelly }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_deer } } set_character_flag = ateoe_conqx_t_deer }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_madan } } set_character_flag = ateoe_conqx_t_madan }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_parma } } set_character_flag = ateoe_conqx_t_parma }
+		}
+		add_character_modifier = { name = ateoe_conqx_mem_cd years = 12 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_conqx_5_a
+		scaled_wealth = { value = -0.08 min = -6 max = -45 }
+		culture_techpoints = 3
+		add_character_modifier = { name = ateoe_conqx_chronicle years = 10 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_conqx_5_b
+		piety = 12
+		prestige = 3
+		ai_chance = { factor = 0.8 }
+	}
+
+	option = {
+		name = ateoe_conqx_5_c
+		prestige = -4
+		add_character_modifier = { name = ateoe_conqx_turned_away years = 8 }
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+character_event = {
+	id = ateoe_conqx.6
+	title = ateoe_conqx_6_t
+	desc = {
+		text = ateoe_conqx_6_d_kim
+		trigger = { has_character_flag = ateoe_conqx_t_kim }
+	}
+	desc = {
+		text = ateoe_conqx_6_d_sanmin
+		trigger = { has_character_flag = ateoe_conqx_t_sanmin }
+	}
+	desc = {
+		text = ateoe_conqx_6_d_otter
+		trigger = { has_character_flag = ateoe_conqx_t_otter }
+	}
+	desc = {
+		text = ateoe_conqx_6_d_canoe
+		trigger = { has_character_flag = ateoe_conqx_t_canoe }
+	}
+	desc = {
+		text = ateoe_conqx_6_d_kelly
+		trigger = { has_character_flag = ateoe_conqx_t_kelly }
+	}
+	desc = {
+		text = ateoe_conqx_6_d_deer
+		trigger = { has_character_flag = ateoe_conqx_t_deer }
+	}
+	desc = {
+		text = ateoe_conqx_6_d_madan
+		trigger = { has_character_flag = ateoe_conqx_t_madan }
+	}
+	desc = {
+		text = ateoe_conqx_6_d_parma
+		trigger = { has_character_flag = ateoe_conqx_t_parma }
+	}
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		ai = no
+		is_ruler = yes
+		prisoner = no
+		NOT = { is_inaccessible_trigger = yes }
+	}
+
+	immediate = {
+		clr_character_flag = ateoe_conqx_t_kim
+		clr_character_flag = ateoe_conqx_t_sanmin
+		clr_character_flag = ateoe_conqx_t_otter
+		clr_character_flag = ateoe_conqx_t_canoe
+		clr_character_flag = ateoe_conqx_t_kelly
+		clr_character_flag = ateoe_conqx_t_deer
+		clr_character_flag = ateoe_conqx_t_madan
+		clr_character_flag = ateoe_conqx_t_parma
+		random_list = {
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_kim } } set_character_flag = ateoe_conqx_t_kim }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_sanmin } } set_character_flag = ateoe_conqx_t_sanmin }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_otter } } set_character_flag = ateoe_conqx_t_otter }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_canoe } } set_character_flag = ateoe_conqx_t_canoe }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_kelly } } set_character_flag = ateoe_conqx_t_kelly }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_deer } } set_character_flag = ateoe_conqx_t_deer }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_madan } } set_character_flag = ateoe_conqx_t_madan }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_parma } } set_character_flag = ateoe_conqx_t_parma }
+		}
+		add_character_modifier = { name = ateoe_conqx_mem_cd years = 12 hidden = yes }
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			religion = ROOT
+			culture = ROOT
+			age = 19
+			trait = ambitious
+			employer = ROOT
+		}
+		new_character = { save_event_target_as = ateoe_conqx_pretender set_character_flag = ateoe_conqx_pretender }
+	}
+
+	option = {
+		name = ateoe_conqx_6_a
+		prestige = 5
+		add_character_modifier = { name = ateoe_conqx_blood_claim years = 10 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_conqx_6_b
+		event_target:ateoe_conqx_pretender = { imprison = ROOT }
+		prestige = -2
+		ai_chance = { factor = 0.8 }
+	}
+
+	option = {
+		name = ateoe_conqx_6_c
+		event_target:ateoe_conqx_pretender = { death = { death_reason = death_execution killer = ROOT } }
+		prestige = -8
+		piety = -10
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+character_event = {
+	id = ateoe_conqx.7
+	title = ateoe_conqx_7_t
+	desc = {
+		text = ateoe_conqx_7_d_kim
+		trigger = { has_character_flag = ateoe_conqx_t_kim }
+	}
+	desc = {
+		text = ateoe_conqx_7_d_sanmin
+		trigger = { has_character_flag = ateoe_conqx_t_sanmin }
+	}
+	desc = {
+		text = ateoe_conqx_7_d_otter
+		trigger = { has_character_flag = ateoe_conqx_t_otter }
+	}
+	desc = {
+		text = ateoe_conqx_7_d_canoe
+		trigger = { has_character_flag = ateoe_conqx_t_canoe }
+	}
+	desc = {
+		text = ateoe_conqx_7_d_kelly
+		trigger = { has_character_flag = ateoe_conqx_t_kelly }
+	}
+	desc = {
+		text = ateoe_conqx_7_d_deer
+		trigger = { has_character_flag = ateoe_conqx_t_deer }
+	}
+	desc = {
+		text = ateoe_conqx_7_d_madan
+		trigger = { has_character_flag = ateoe_conqx_t_madan }
+	}
+	desc = {
+		text = ateoe_conqx_7_d_parma
+		trigger = { has_character_flag = ateoe_conqx_t_parma }
+	}
+	picture = GFX_evt_ateoe_c2_mercs_corsairs
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	trigger = {
+		ai = no
+		is_ruler = yes
+		prisoner = no
+		NOT = { is_inaccessible_trigger = yes }
+	}
+
+	immediate = {
+		clr_character_flag = ateoe_conqx_t_kim
+		clr_character_flag = ateoe_conqx_t_sanmin
+		clr_character_flag = ateoe_conqx_t_otter
+		clr_character_flag = ateoe_conqx_t_canoe
+		clr_character_flag = ateoe_conqx_t_kelly
+		clr_character_flag = ateoe_conqx_t_deer
+		clr_character_flag = ateoe_conqx_t_madan
+		clr_character_flag = ateoe_conqx_t_parma
+		random_list = {
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_kim } } set_character_flag = ateoe_conqx_t_kim }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_sanmin } } set_character_flag = ateoe_conqx_t_sanmin }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_otter } } set_character_flag = ateoe_conqx_t_otter }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_canoe } } set_character_flag = ateoe_conqx_t_canoe }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_kelly } } set_character_flag = ateoe_conqx_t_kelly }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_deer } } set_character_flag = ateoe_conqx_t_deer }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_madan } } set_character_flag = ateoe_conqx_t_madan }
+			1 = { modifier = { factor = 0 NOT = { has_global_flag = ateoe_conq_legacy_parma } } set_character_flag = ateoe_conqx_t_parma }
+		}
+		add_character_modifier = { name = ateoe_conqx_mem_cd years = 12 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_conqx_7_a
+		scaled_wealth = { value = -0.12 min = -9 max = -70 }
+		random_list = {
+			55 = { prestige = 8 piety = 8 add_character_modifier = { name = ateoe_conqx_relic years = 15 } }
+			45 = { prestige = -4 }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_conqx_7_b
+		scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		culture_techpoints = 2
+		ai_chance = { factor = 0.8 }
+	}
+
+	option = {
+		name = ateoe_conqx_7_c
+		piety = 20
+		prestige = 2
+		ai_chance = { factor = 0.4 }
+	}
+}
+
+character_event = {
+	id = ateoe_conqx.11
+	title = ateoe_conqx_11_t
+	desc = {
+		text = ateoe_conqx_11_d_kim
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_kim } }
+	}
+	desc = {
+		text = ateoe_conqx_11_d_sanmin
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_sanmin } }
+	}
+	desc = {
+		text = ateoe_conqx_11_d_otter
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_otter } }
+	}
+	desc = {
+		text = ateoe_conqx_11_d_canoe
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_canoe } }
+	}
+	desc = {
+		text = ateoe_conqx_11_d_kelly
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_kelly } }
+	}
+	desc = {
+		text = ateoe_conqx_11_d_deer
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_deer } }
+	}
+	desc = {
+		text = ateoe_conqx_11_d_madan
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_madan } }
+	}
+	desc = {
+		text = ateoe_conqx_11_d_parma
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_parma } }
+	}
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	ai = no
+	prisoner = no
+	has_global_flag = ateoe_conq_active
+	trigger = {
+		society_member_of = ateoe_lantern_archive
+		NOT = { has_character_modifier = ateoe_conqx_soc_cd }
+		NOT = { is_inaccessible_trigger = yes }
+		any_playable_ruler = { ateoe_conq_is_active_scourge = yes }
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_scourge = { ateoe_conq_is_active_scourge = yes } } }
+			random_playable_ruler = {
+				limit = { ateoe_conq_is_active_scourge = yes }
+				save_global_event_target_as = ateoe_conq_scourge
+			}
+		}
+		add_character_modifier = { name = ateoe_conqx_soc_cd years = 6 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_conqx_11_a
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		change_society_currency = 25
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_conqx_11_b
+		random_list = {
+			55 = { culture_techpoints = 4 change_society_currency = 15 }
+			45 = { add_trait = wounded change_society_currency = -10 }
+		}
+		ai_chance = { factor = 0.8 }
+	}
+
+	option = {
+		name = ateoe_conqx_11_c
+		change_society_currency = -5
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_conqx.12
+	title = ateoe_conqx_12_t
+	desc = ateoe_conqx_12_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	ai = no
+	prisoner = no
+	has_global_flag = ateoe_conq_active
+	trigger = {
+		society_member_of = ateoe_lantern_archive
+		NOT = { has_character_modifier = ateoe_conqx_soc_cd }
+		NOT = { is_inaccessible_trigger = yes }
+		any_playable_ruler = { ateoe_conq_is_active_scourge = yes }
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_scourge = { ateoe_conq_is_active_scourge = yes } } }
+			random_playable_ruler = {
+				limit = { ateoe_conq_is_active_scourge = yes }
+				save_global_event_target_as = ateoe_conq_scourge
+			}
+		}
+		add_character_modifier = { name = ateoe_conqx_soc_cd years = 6 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_conqx_12_a
+		change_society_currency = 20
+		prestige = 4
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_conqx_12_b
+		scaled_wealth = { value = 0.05 min = 4 max = 30 }
+		change_society_currency = 5
+		culture_techpoints = 2
+		ai_chance = { factor = 0.8 }
+	}
+
+	option = {
+		name = ateoe_conqx_12_c
+		scaled_wealth = { value = 0.3 min = 24 max = 180 }
+		change_society_currency = -30
+		add_character_modifier = { name = ateoe_conqx_black_page years = 10 }
+		ai_chance = { factor = 0.1 }
+	}
+}
+
+character_event = {
+	id = ateoe_conqx.13
+	title = ateoe_conqx_13_t
+	desc = {
+		text = ateoe_conqx_13_d_kim
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_kim } }
+	}
+	desc = {
+		text = ateoe_conqx_13_d_sanmin
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_sanmin } }
+	}
+	desc = {
+		text = ateoe_conqx_13_d_otter
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_otter } }
+	}
+	desc = {
+		text = ateoe_conqx_13_d_canoe
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_canoe } }
+	}
+	desc = {
+		text = ateoe_conqx_13_d_kelly
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_kelly } }
+	}
+	desc = {
+		text = ateoe_conqx_13_d_deer
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_deer } }
+	}
+	desc = {
+		text = ateoe_conqx_13_d_madan
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_madan } }
+	}
+	desc = {
+		text = ateoe_conqx_13_d_parma
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_parma } }
+	}
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	ai = no
+	prisoner = no
+	has_global_flag = ateoe_conq_active
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		NOT = { has_character_modifier = ateoe_conqx_soc_cd }
+		NOT = { is_inaccessible_trigger = yes }
+		any_playable_ruler = { ateoe_conq_is_active_scourge = yes }
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_scourge = { ateoe_conq_is_active_scourge = yes } } }
+			random_playable_ruler = {
+				limit = { ateoe_conq_is_active_scourge = yes }
+				save_global_event_target_as = ateoe_conq_scourge
+			}
+		}
+		add_character_modifier = { name = ateoe_conqx_soc_cd years = 6 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_conqx_13_a
+		scaled_wealth = { value = 0.2 min = 15 max = 110 }
+		change_society_currency = 15
+		add_character_modifier = { name = ateoe_conqx_profiteer years = 5 }
+		hidden_effect = { any_neighbor_independent_ruler = { opinion = { who = ROOT modifier = ateoe_conqx_op_collab } } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_conqx_13_b
+		change_society_currency = -10
+		prestige = 3
+		hidden_effect = { any_neighbor_independent_ruler = { opinion = { who = ROOT modifier = ateoe_conqx_op_stood } } }
+		ai_chance = { factor = 0.3 }
+	}
+
+	option = {
+		name = ateoe_conqx_13_c
+		random_list = {
+			50 = { scaled_wealth = { value = 0.25 min = 20 max = 150 } prestige = 6 change_society_currency = 10 }
+			50 = { add_character_modifier = { name = ateoe_conqx_exposed years = 6 } change_society_currency = -20 }
+		}
+		ai_chance = { factor = 0.6 }
+	}
+}
+
+character_event = {
+	id = ateoe_conqx.14
+	title = ateoe_conqx_14_t
+	desc = ateoe_conqx_14_d
+	picture = GFX_evt_ateoe_c2_mercs_corsairs
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	ai = no
+	prisoner = no
+	has_global_flag = ateoe_conq_active
+	trigger = {
+		society_member_of = ateoe_night_bazaar
+		NOT = { has_character_modifier = ateoe_conqx_soc_cd }
+		NOT = { is_inaccessible_trigger = yes }
+		any_playable_ruler = { ateoe_conq_is_active_scourge = yes }
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_scourge = { ateoe_conq_is_active_scourge = yes } } }
+			random_playable_ruler = {
+				limit = { ateoe_conq_is_active_scourge = yes }
+				save_global_event_target_as = ateoe_conq_scourge
+			}
+		}
+		add_character_modifier = { name = ateoe_conqx_soc_cd years = 6 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_conqx_14_a
+		scaled_wealth = { value = -0.15 min = -12 max = -90 }
+		change_society_currency = 10
+		add_character_modifier = { name = ateoe_conqx_dossier years = 5 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_conqx_14_b
+		scaled_wealth = { value = 0.12 min = 9 max = 70 }
+		change_society_currency = 5
+		hidden_effect = { any_neighbor_independent_ruler = { opinion = { who = ROOT modifier = ateoe_conqx_op_stood } } }
+		ai_chance = { factor = 0.7 }
+	}
+
+	option = {
+		name = ateoe_conqx_14_c
+		change_society_currency = -5
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_conqx.15
+	title = ateoe_conqx_15_t
+	desc = {
+		text = ateoe_conqx_15_d_kim
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_kim } }
+	}
+	desc = {
+		text = ateoe_conqx_15_d_sanmin
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_sanmin } }
+	}
+	desc = {
+		text = ateoe_conqx_15_d_otter
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_otter } }
+	}
+	desc = {
+		text = ateoe_conqx_15_d_canoe
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_canoe } }
+	}
+	desc = {
+		text = ateoe_conqx_15_d_kelly
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_kelly } }
+	}
+	desc = {
+		text = ateoe_conqx_15_d_deer
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_deer } }
+	}
+	desc = {
+		text = ateoe_conqx_15_d_madan
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_madan } }
+	}
+	desc = {
+		text = ateoe_conqx_15_d_parma
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_parma } }
+	}
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	ai = no
+	prisoner = no
+	has_global_flag = ateoe_conq_active
+	trigger = {
+		society_member_of = ateoe_tide_compact
+		NOT = { has_character_modifier = ateoe_conqx_soc_cd }
+		NOT = { is_inaccessible_trigger = yes }
+		any_playable_ruler = { ateoe_conq_is_active_scourge = yes }
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_scourge = { ateoe_conq_is_active_scourge = yes } } }
+			random_playable_ruler = {
+				limit = { ateoe_conq_is_active_scourge = yes }
+				save_global_event_target_as = ateoe_conq_scourge
+			}
+		}
+		add_character_modifier = { name = ateoe_conqx_soc_cd years = 6 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_conqx_15_a
+		scaled_wealth = { value = 0.2 min = 15 max = 110 }
+		change_society_currency = 10
+		add_character_modifier = { name = ateoe_conqx_ferryman years = 5 }
+		hidden_effect = { any_neighbor_independent_ruler = { opinion = { who = ROOT modifier = ateoe_conqx_op_collab } } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_conqx_15_b
+		change_society_currency = 15
+		prestige = 4
+		hidden_effect = { any_neighbor_independent_ruler = { opinion = { who = ROOT modifier = ateoe_conqx_op_stood } } }
+		ai_chance = { factor = 0.4 }
+	}
+
+	option = {
+		name = ateoe_conqx_15_c
+		scaled_wealth = { value = 0.35 min = 28 max = 200 }
+		change_society_currency = -5
+		prestige = -3
+		ai_chance = { factor = 0.5 }
+	}
+}
+
+character_event = {
+	id = ateoe_conqx.16
+	title = ateoe_conqx_16_t
+	desc = ateoe_conqx_16_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	ai = no
+	prisoner = no
+	has_global_flag = ateoe_conq_active
+	trigger = {
+		society_member_of = ateoe_tide_compact
+		NOT = { has_character_modifier = ateoe_conqx_soc_cd }
+		NOT = { is_inaccessible_trigger = yes }
+		any_playable_ruler = { ateoe_conq_is_active_scourge = yes }
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_scourge = { ateoe_conq_is_active_scourge = yes } } }
+			random_playable_ruler = {
+				limit = { ateoe_conq_is_active_scourge = yes }
+				save_global_event_target_as = ateoe_conq_scourge
+			}
+		}
+		add_character_modifier = { name = ateoe_conqx_soc_cd years = 6 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_conqx_16_a
+		scaled_wealth = { value = -0.08 min = -6 max = -50 }
+		change_society_currency = 20
+		prestige = 5
+		hidden_effect = { any_neighbor_independent_ruler = { opinion = { who = ROOT modifier = ateoe_conqx_op_stood } } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_conqx_16_b
+		scaled_wealth = { value = 0.2 min = 15 max = 110 }
+		change_society_currency = -20
+		add_character_modifier = { name = ateoe_conqx_ferryman years = 5 }
+		ai_chance = { factor = 0.3 }
+	}
+
+	option = {
+		name = ateoe_conqx_16_c
+		change_society_currency = 5
+		prestige = 1
+		ai_chance = { factor = 0.7 }
+	}
+}
+
+character_event = {
+	id = ateoe_conqx.17
+	title = ateoe_conqx_17_t
+	desc = {
+		text = ateoe_conqx_17_d_kim
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_kim } }
+	}
+	desc = {
+		text = ateoe_conqx_17_d_sanmin
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_sanmin } }
+	}
+	desc = {
+		text = ateoe_conqx_17_d_otter
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_otter } }
+	}
+	desc = {
+		text = ateoe_conqx_17_d_canoe
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_canoe } }
+	}
+	desc = {
+		text = ateoe_conqx_17_d_kelly
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_kelly } }
+	}
+	desc = {
+		text = ateoe_conqx_17_d_deer
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_deer } }
+	}
+	desc = {
+		text = ateoe_conqx_17_d_madan
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_madan } }
+	}
+	desc = {
+		text = ateoe_conqx_17_d_parma
+		trigger = { event_target:ateoe_conq_scourge = { has_character_flag = ateoe_conq_parma } }
+	}
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	ai = no
+	prisoner = no
+	has_global_flag = ateoe_conq_active
+	trigger = {
+		society_member_of = ateoe_white_thread
+		NOT = { has_character_modifier = ateoe_conqx_soc_cd }
+		NOT = { is_inaccessible_trigger = yes }
+		any_playable_ruler = { ateoe_conq_is_active_scourge = yes }
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_scourge = { ateoe_conq_is_active_scourge = yes } } }
+			random_playable_ruler = {
+				limit = { ateoe_conq_is_active_scourge = yes }
+				save_global_event_target_as = ateoe_conq_scourge
+			}
+		}
+		add_character_modifier = { name = ateoe_conqx_soc_cd years = 6 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_conqx_17_a
+		scaled_wealth = { value = -0.08 min = -6 max = -45 }
+		change_society_currency = 25
+		prestige = 6
+		add_character_modifier = { name = ateoe_conqx_hospital years = 6 }
+		hidden_effect = { any_neighbor_independent_ruler = { opinion = { who = ROOT modifier = ateoe_conqx_op_healer } } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_conqx_17_b
+		change_society_currency = 10
+		piety = 8
+		ai_chance = { factor = 0.7 }
+	}
+
+	option = {
+		name = ateoe_conqx_17_c
+		change_society_currency = -25
+		prestige = -3
+		ai_chance = { factor = 0.1 }
+	}
+}
+
+character_event = {
+	id = ateoe_conqx.18
+	title = ateoe_conqx_18_t
+	desc = ateoe_conqx_18_d
+	picture = GFX_evt_ateoe_c2_mercs_corsairs
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	ai = no
+	prisoner = no
+	has_global_flag = ateoe_conq_active
+	trigger = {
+		society_member_of = ateoe_white_thread
+		NOT = { has_character_modifier = ateoe_conqx_soc_cd }
+		NOT = { is_inaccessible_trigger = yes }
+		any_playable_ruler = { ateoe_conq_is_active_scourge = yes }
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_scourge = { ateoe_conq_is_active_scourge = yes } } }
+			random_playable_ruler = {
+				limit = { ateoe_conq_is_active_scourge = yes }
+				save_global_event_target_as = ateoe_conq_scourge
+			}
+		}
+		add_character_modifier = { name = ateoe_conqx_soc_cd years = 6 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_conqx_18_a
+		change_society_currency = 15
+		prestige = 5
+		add_character_modifier = { name = ateoe_conqx_bell years = 4 }
+		hidden_effect = { any_neighbor_independent_ruler = { opinion = { who = ROOT modifier = ateoe_conqx_op_healer } } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_conqx_18_b
+		scaled_wealth = { value = -0.06 min = -5 max = -40 }
+		change_society_currency = 5
+		add_character_modifier = { name = ateoe_conqx_hospital years = 4 }
+		ai_chance = { factor = 0.7 }
+	}
+
+	option = {
+		name = ateoe_conqx_18_c
+		change_society_currency = -30
+		prestige = -4
+		ai_chance = { factor = 0.05 }
+	}
+}
+

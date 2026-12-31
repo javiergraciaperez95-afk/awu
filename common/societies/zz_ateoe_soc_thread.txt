@@ -1,0 +1,150 @@
+# AWU - The Order of the White Thread (map-wide society, prefix soc_thread). Powers/quests/events: zz_ateoe_soc_thread_* files.
+ateoe_white_thread = {
+	primary_attribute = diplomacy
+	society_ranks_gfx = monk_ranks
+	opinion_to_other_members = +10
+	opinion_per_rank_above = +5
+	sound = monastic_orders_indian_interface
+	society_influence = yes
+	active = { OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" } }
+	indestructible = yes
+
+	can_join_society = {
+		hidden_trigger = {
+			NAND = {
+				ai = yes
+				is_society_rank_full = { society = ateoe_white_thread rank = 1 }
+			}
+			NOT = { has_character_flag = society_join_block }
+			NOT = { trait = incapable }
+		}
+		age = 16
+		prisoner = no
+		OR = {
+			diplomacy = 10
+			trait = physician
+			trait = kind
+			trait = charitable
+			trait = gardener
+			trait = humble
+			trait = just
+		}
+	}
+
+	show_society = { age = 16 }
+	potential = {
+		age = 16
+		OR = {
+			society_member_of = ateoe_white_thread
+			ai = no
+			is_playable = yes
+			is_ruler = yes
+		}
+	}
+
+	society_rank = {
+		level = 1
+		limit = 100
+		startup_limit = 25
+		modifier = {
+			diplomacy = 1
+			health = 0.25
+		}
+		decisions = {
+			ateoe_thread_tend_wounded
+			ateoe_thread_treat_illness
+			ateoe_soc_thread_read_chronicle
+		}
+	}
+
+	society_rank = {
+		level = 2
+		limit = 120
+		startup_limit = 20
+		modifier = {
+			diplomacy = 1
+			health = 0.3
+		}
+		decisions = {
+			ateoe_thread_quarantine_bell
+			ateoe_thread_train_physician
+			ateoe_thread_medical_truce
+		}
+	}
+
+	society_rank = {
+		level = 3
+		limit = 40
+		startup_limit = 8
+		modifier = {
+			diplomacy = 2
+			health = 0.3
+			learning = 1
+		}
+		decisions = {
+			ateoe_thread_field_hospital
+			ateoe_thread_ransom_of_mercy
+		}
+	}
+
+	society_rank = {
+		level = 4
+		limit = 5
+		startup_limit = 1
+		modifier = {
+			diplomacy = 2
+			health = 0.3
+			learning = 2
+			monthly_character_prestige = 0.3
+		}
+		decisions = {
+			ateoe_thread_great_inoculation
+		}
+	}
+
+	plots = { }
+
+	monthly_currency_gain = {
+		name = currency_name_ateoe_white_thread
+		per_attribute = { name = diplomacy value = 0.5 }
+		has_trait = { trait = physician value = 4 }
+		has_trait = { trait = kind value = 2 }
+		has_trait = { trait = charitable value = 2 }
+		has_trait = { trait = gardener value = 1 }
+		has_trait = { trait = humble value = 1 }
+		has_trait = { trait = patient value = 1 }
+		has_trait = { trait = just value = 1 }
+		has_trait = { trait = diligent value = 1 }
+		society_rank = { rank = 4 value = 10 }
+	}
+
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = { factor = 1.5 trait = physician }
+		modifier = { factor = 1.5 trait = kind }
+		modifier = { factor = 1.5 trait = charitable }
+		modifier = { factor = 1.5 trait = gardener }
+		modifier = { factor = 1.5 trait = humble }
+	}
+
+	startup_populate = {
+		trigger = {
+			ai = yes
+			age = 16
+			is_in_society = no
+			controls_religion = no
+			prisoner = no
+			OR = {
+				diplomacy = 10
+				trait = physician
+				trait = kind
+				trait = charitable
+				trait = gardener
+				trait = humble
+				trait = just
+			}
+		}
+	}
+}

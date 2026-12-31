@@ -1,0 +1,109 @@
+# ============================================================================
+# A World Unmade-- Japan Constitutional Events (Bakuhan/Ritsuryo)
+# ============================================================================
+namespace = ateoe_gov
+
+# ateoe_gov.100: Sankin-kotai Alternate Attendance Summons
+character_event = {
+	id = ateoe_gov.100
+	desc = EVTDESC_ateoe_gov_100
+	picture = GFX_evt_ateoe_gov_sankin_bridge
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Enforce strict procession & hostages
+		name = EVTOPTA_ateoe_gov_100
+		ai_chance = { factor = 60 }
+		event_target:ateoe_sankin_target = {
+			add_character_modifier = { name = ateoe_sankin_hostage duration = 1095 }
+			opinion = { modifier = opinion_ateoe_sankin_summoned who = ROOT }
+			wealth = -40
+		}
+		capital_scope = {
+			add_province_modifier = { name = ateoe_sankin_edo_boom duration = 1095 }
+		}
+		prestige = 50
+	}
+	option = { # Honor their procession with court rank (gentler)
+		name = EVTOPTB_ateoe_gov_100
+		ai_chance = { factor = 40 }
+		wealth = -25
+		event_target:ateoe_sankin_target = {
+			add_character_modifier = { name = ateoe_sankin_hostage duration = 730 }
+			add_character_modifier = { name = ateoe_kanni_court_rank duration = 1825 }
+		}
+		prestige = 75
+	}
+}
+
+# ateoe_gov.110: Kokudaka Cadastral Rice Survey (Kenchi)
+character_event = {
+	id = ateoe_gov.110
+	desc = EVTDESC_ateoe_gov_110
+	picture = GFX_evt_ateoe_gov_daimyo_parade
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = { # Strict bamboo-rod assessment
+		name = EVTOPTA_ateoe_gov_110
+		ai_chance = { factor = 55 }
+		any_demesne_province = {
+			add_province_modifier = { name = ateoe_kokudaka_assessed duration = 3650 }
+		}
+		wealth = 90
+		if = {
+			limit = { any_vassal = { higher_real_tier_than = COUNT } }
+			random_vassal = {
+				limit = { higher_real_tier_than = COUNT }
+				opinion = { modifier = opinion_ateoe_censor_audited who = ROOT }
+			}
+		}
+	}
+	option = { # Negotiate fair rice tallies with village headmen
+		name = EVTOPTB_ateoe_gov_110
+		ai_chance = { factor = 45 }
+		any_demesne_province = {
+			add_province_modifier = { name = ateoe_kokudaka_gentle duration = 3650 }
+		}
+		prestige = 60
+	}
+}
+
+# ateoe_gov.120: Bi-yearly pulse -- Kan'i Court Rank & Sonno Joi Debate
+character_event = {
+	id = ateoe_gov.120
+	only_rulers = yes
+	desc = EVTDESC_ateoe_gov_120
+	picture = GFX_evt_ateoe_gov_meiji_const
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	prisoner = no
+	war = no
+	trigger = {
+		OR = {
+			government = bakuhan_government
+			government = ritsuryo_government
+		}
+		higher_tier_than = COUNT
+		war = no
+		prisoner = no
+	}
+
+	option = { # Sponsor Kyoto court ritual & Kan'i ranks
+		name = EVTOPTA_ateoe_gov_120
+		ai_chance = { factor = 50 }
+		wealth = -40
+		piety = 75
+		add_character_modifier = { name = ateoe_kanni_court_rank duration = 1825 }
+	}
+	option = { # Affirm martial Buke Shohatto discipline
+		name = EVTOPTB_ateoe_gov_120
+		ai_chance = { factor = 50 }
+		prestige = 80
+		if = {
+			limit = { NOT = { trait = proud } }
+			random = { chance = 20 add_trait = diligent }
+		}
+	}
+}

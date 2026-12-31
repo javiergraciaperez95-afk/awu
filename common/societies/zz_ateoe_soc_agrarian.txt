@@ -1,0 +1,168 @@
+# AWU - Plan 07: Guild of Sluice & Seed (ateoe_sluice_seed)
+ateoe_sluice_seed = {
+	primary_attribute = stewardship
+	is_secret = no
+	criminal = no
+	opinion_to_other_members = +10
+	opinion_per_rank_above = +5
+	sound = monastic_orders_indian_interface
+	society_ranks_gfx = generic_ranks
+	society_influence = yes
+	active = { OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" } }
+	indestructible = yes
+
+	can_join_society = {
+		hidden_trigger = {
+			NAND = {
+				ai = yes
+				is_society_rank_full = { society = ateoe_sluice_seed rank = 1 }
+			}
+			NOT = { has_character_flag = society_join_block }
+			NOT = { trait = incapable }
+		}
+		age = 16
+		prisoner = no
+		is_nomadic = no
+		OR = {
+			is_landed = yes
+			is_patrician = yes
+		}
+		OR = {
+			stewardship = 9
+			trait = gardener
+			trait = administrator
+			trait = diligent
+			trait = architect
+			trait = patient
+			trait = charitable
+		}
+	}
+
+	show_society = {
+		age = 16
+		is_nomadic = no
+		OR = {
+			society_member_of = ateoe_sluice_seed
+			is_landed = yes
+			trait = gardener
+			stewardship = 9
+		}
+	}
+	potential = {
+		age = 16
+		is_nomadic = no
+		OR = {
+			is_playable = yes
+			is_ruler = yes
+		}
+	}
+
+	society_rank = {
+		level = 1
+		limit = 100
+		startup_limit = 25
+		modifier = {
+			stewardship = 1
+			global_tax_modifier = 0.03
+		}
+		decisions = {
+			ateoe_agrarian_irrigate_county
+			ateoe_agrarian_sow_old_seed
+			ateoe_soc_agrarian_read_chronicle
+		}
+	}
+
+	society_rank = {
+		level = 2
+		limit = 120
+		startup_limit = 20
+		modifier = {
+			stewardship = 1
+			global_tax_modifier = 0.05
+			days_of_supply = 15
+			build_cost_modifier = -0.05
+		}
+		decisions = {
+			ateoe_agrarian_build_granary
+			ateoe_agrarian_carve_terraces
+		}
+	}
+
+	society_rank = {
+		level = 3
+		limit = 40
+		startup_limit = 8
+		modifier = {
+			stewardship = 2
+			global_tax_modifier = 0.08
+			days_of_supply = 25
+			build_cost_modifier = -0.10
+		}
+		decisions = {
+			ateoe_agrarian_subak_council
+			ateoe_agrarian_purge_ash_famine
+		}
+	}
+
+	society_rank = {
+		level = 4
+		limit = 5
+		startup_limit = 1
+		modifier = {
+			stewardship = 3
+			learning = 1
+			global_tax_modifier = 0.12
+			days_of_supply = 35
+			health = 0.5
+		}
+		decisions = {
+			ateoe_agrarian_open_seed_vault
+		}
+	}
+
+	plots = { }
+
+	monthly_currency_gain = {
+		name = currency_name_ateoe_sluice_seed
+		per_attribute = { name = stewardship value = 0.5 }
+		has_trait = { trait = gardener value = 4 }
+		has_trait = { trait = administrator value = 3 }
+		has_trait = { trait = architect value = 2 }
+		has_trait = { trait = diligent value = 2 }
+		has_trait = { trait = patient value = 2 }
+		has_trait = { trait = charitable value = 2 }
+		has_trait = { trait = just value = 1 }
+		has_trait = { trait = temperate value = 1 }
+		has_trait = { trait = slothful value = -2 }
+		has_trait = { trait = cruel value = -2 }
+		society_rank = { rank = 4 value = 10 }
+	}
+
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = { factor = 1.6 trait = gardener }
+		modifier = { factor = 1.5 trait = administrator }
+		modifier = { factor = 1.4 trait = architect }
+		modifier = { factor = 1.3 trait = diligent }
+	}
+
+	startup_populate = {
+		trigger = {
+			ai = yes
+			age = 16
+			is_in_society = no
+			controls_religion = no
+			prisoner = no
+			is_nomadic = no
+			is_landed = yes
+			OR = {
+				stewardship = 9
+				trait = gardener
+				trait = administrator
+				trait = diligent
+			}
+		}
+	}
+}

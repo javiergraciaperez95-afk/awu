@@ -1,0 +1,208 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_faith3_decisions.txt)
+
+targetted_decisions = {
+	ateoe_f3_bless = {
+		only_playable = yes
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 120
+
+		from_potential = {
+			is_playable = yes
+			is_landed = yes
+			age = 16
+			religion_head = {
+				is_alive = yes
+				NOT = { character = PREV }
+			}
+		}
+		potential = {
+			NOT = { character = FROM }
+			FROM = {
+				religion_head = {
+					character = ROOT
+				}
+			}
+		}
+		allow = {
+			FROM = {
+				show_scope_change = no
+				prisoner = no
+				NOT = { trait = incapable }
+				is_inaccessible_trigger = no
+				NOT = { has_character_modifier = ateoe_f3_bless_cd }
+			}
+		}
+		effect = {
+			FROM = {
+				show_scope_change = no
+				add_character_modifier = { name = ateoe_f3_bless_cd years = 10 hidden = yes }
+				custom_tooltip = { text = ateoe_f3_bless_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_faith3.30 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.1
+			modifier = { factor = 2 FROM = { trait = zealous } }
+		}
+	}
+
+	ateoe_f3_claim = {
+		only_playable = yes
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 120
+
+		from_potential = {
+			is_playable = yes
+			is_landed = yes
+			age = 16
+			religion_head = {
+				is_alive = yes
+				NOT = { character = PREV }
+			}
+		}
+		potential = {
+			NOT = { character = FROM }
+			FROM = {
+				religion_head = {
+					character = ROOT
+				}
+			}
+		}
+		allow = {
+			FROM = {
+				show_scope_change = no
+				prisoner = no
+				NOT = { trait = incapable }
+				is_inaccessible_trigger = no
+				NOT = { has_character_modifier = ateoe_f3_claim_cd }
+				any_neighbor_independent_ruler = {
+					NOT = { religion = FROM }
+					any_demesne_title = { tier = COUNT }
+				}
+			}
+		}
+		effect = {
+			FROM = {
+				show_scope_change = no
+				add_character_modifier = { name = ateoe_f3_claim_cd years = 10 hidden = yes }
+				custom_tooltip = { text = ateoe_f3_claim_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_faith3.33 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.1
+			modifier = { factor = 2 FROM = { trait = ambitious } }
+			modifier = { factor = 0 FROM = { war = yes } }
+		}
+	}
+
+	ateoe_f3_divorce = {
+		only_playable = yes
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 120
+
+		from_potential = {
+			is_playable = yes
+			is_landed = yes
+			age = 16
+			is_married = yes
+			religion_head = {
+				is_alive = yes
+				NOT = { character = PREV }
+			}
+		}
+		potential = {
+			NOT = { character = FROM }
+			FROM = {
+				religion_head = {
+					character = ROOT
+				}
+			}
+		}
+		allow = {
+			FROM = {
+				show_scope_change = no
+				prisoner = no
+				NOT = { trait = incapable }
+				is_inaccessible_trigger = no
+				NOT = { has_character_modifier = ateoe_f3_divorce_cd }
+			}
+		}
+		effect = {
+			FROM = {
+				show_scope_change = no
+				add_character_modifier = { name = ateoe_f3_divorce_cd years = 10 hidden = yes }
+				custom_tooltip = { text = ateoe_f3_divorce_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_faith3.36 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.05
+			modifier = { factor = 3 FROM = { trait = cynical } }
+			modifier = { factor = 0.2 FROM = { trait = zealous } }
+		}
+	}
+
+	ateoe_f3_money = {
+		only_playable = yes
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 120
+
+		from_potential = {
+			is_playable = yes
+			is_landed = yes
+			age = 16
+			religion_head = {
+				is_alive = yes
+				NOT = { character = PREV }
+			}
+		}
+		potential = {
+			NOT = { character = FROM }
+			FROM = {
+				religion_head = {
+					character = ROOT
+				}
+			}
+		}
+		allow = {
+			FROM = {
+				show_scope_change = no
+				prisoner = no
+				NOT = { trait = incapable }
+				is_inaccessible_trigger = no
+				NOT = { has_character_modifier = ateoe_f3_money_cd }
+				NOT = { has_character_modifier = ateoe_f3_head_debt }
+			}
+		}
+		effect = {
+			FROM = {
+				show_scope_change = no
+				add_character_modifier = { name = ateoe_f3_money_cd years = 8 hidden = yes }
+				custom_tooltip = { text = ateoe_f3_money_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_faith3.39 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.1
+			modifier = { factor = 0 FROM = { NOT = { scaled_wealth = { value = 0 min = 0 max = 0 } } } }
+			modifier = { factor = 0.3 FROM = { scaled_wealth = { value = 1 min = 60 max = 600 } } }
+		}
+	}
+}

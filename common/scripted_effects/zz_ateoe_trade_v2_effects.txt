@@ -1,0 +1,1352 @@
+# ATEO AWU - Trade Network v2 Dynamic 5-Layer O(1) Engine
+# Ledger province: 1923 (Beijing) holds temporary scalar variables (100% CK2 3.3 compliant)
+# O(1) offmap/province ledger engine, discrete safe clamping for set_trade_route_value_multiplier & set_trade_route_base_value.
+
+# Helper: Evaluate a single chokepoint province and update ledger on 1923
+ateoe_trade_eval_chokepoint_effect = {
+	province_event = { id = awu_perf_opt.2 }
+}
+
+# Layer 1 Helpers (Tier S / A / B / C coupling with Casa de Contratacion de Sevilla)
+ateoe_trade_apply_tier_s_sevilla_effect = {
+	if = { limit = { offmap_china = { has_policy = china_isolationist } }
+		change_variable = { which = tr_mult value = -0.85 }
+	}
+	else_if = { limit = { offmap_china = { has_status = china_plague } }
+		change_variable = { which = tr_mult value = -0.80 }
+	}
+	else_if = { limit = { offmap_china = { has_status = china_famine } }
+		change_variable = { which = tr_mult value = -0.65 }
+	}
+	else_if = { limit = { offmap_china = { OR = { has_status = china_civil_war has_status = china_mongol_invasion has_status = china_jurchen_invasion } } }
+		change_variable = { which = tr_mult value = -0.55 }
+	}
+	else_if = { limit = { offmap_china = { has_status = china_unrest } }
+		change_variable = { which = tr_mult value = -0.25 }
+	}
+	else_if = { limit = { offmap_china = { has_status = china_golden_age } }
+		change_variable = { which = tr_mult value = 0.85 }
+	}
+	else_if = { limit = { offmap_china = { has_policy = china_open } }
+		change_variable = { which = tr_mult value = 0.25 }
+	}
+	else_if = { limit = { offmap_china = { has_policy = china_expansionist } }
+		change_variable = { which = tr_mult value = 0.15 }
+	}
+}
+
+ateoe_trade_apply_tier_a_sevilla_effect = {
+	if = { limit = { offmap_china = { has_policy = china_isolationist } }
+		change_variable = { which = tr_mult value = -0.45 }
+	}
+	else_if = { limit = { offmap_china = { has_status = china_plague } }
+		change_variable = { which = tr_mult value = -0.55 }
+	}
+	else_if = { limit = { offmap_china = { has_status = china_famine } }
+		change_variable = { which = tr_mult value = -0.45 }
+	}
+	else_if = { limit = { offmap_china = { OR = { has_status = china_civil_war has_status = china_mongol_invasion has_status = china_jurchen_invasion } } }
+		change_variable = { which = tr_mult value = -0.35 }
+	}
+	else_if = { limit = { offmap_china = { has_status = china_unrest } }
+		change_variable = { which = tr_mult value = -0.15 }
+	}
+	else_if = { limit = { offmap_china = { has_status = china_golden_age } }
+		change_variable = { which = tr_mult value = 0.50 }
+	}
+	else_if = { limit = { offmap_china = { has_policy = china_open } }
+		change_variable = { which = tr_mult value = 0.15 }
+	}
+	else_if = { limit = { offmap_china = { has_policy = china_expansionist } }
+		change_variable = { which = tr_mult value = 0.10 }
+	}
+}
+
+ateoe_trade_apply_tier_b_sevilla_effect = {
+	if = { limit = { offmap_china = { has_policy = china_isolationist } }
+		change_variable = { which = tr_mult value = -0.15 }
+	}
+	else_if = { limit = { offmap_china = { has_status = china_plague } }
+		change_variable = { which = tr_mult value = -0.20 }
+	}
+	else_if = { limit = { offmap_china = { has_status = china_famine } }
+		change_variable = { which = tr_mult value = -0.15 }
+	}
+	else_if = { limit = { offmap_china = { OR = { has_status = china_civil_war has_status = china_mongol_invasion has_status = china_jurchen_invasion } } }
+		change_variable = { which = tr_mult value = -0.15 }
+	}
+	else_if = { limit = { offmap_china = { has_status = china_unrest } }
+		change_variable = { which = tr_mult value = -0.05 }
+	}
+	else_if = { limit = { offmap_china = { has_status = china_golden_age } }
+		change_variable = { which = tr_mult value = 0.25 }
+	}
+	else_if = { limit = { offmap_china = { has_policy = china_open } }
+		change_variable = { which = tr_mult value = 0.05 }
+	}
+	else_if = { limit = { offmap_china = { has_policy = china_expansionist } }
+	}
+}
+
+ateoe_trade_apply_tier_c_sevilla_effect = {
+	if = { limit = { offmap_china = { has_policy = china_isolationist } }
+		change_variable = { which = tr_mult value = 0.20 }
+	}
+	else_if = { limit = { offmap_china = { has_status = china_plague } }
+		change_variable = { which = tr_mult value = -0.05 }
+	}
+	else_if = { limit = { offmap_china = { has_status = china_famine } }
+	}
+	else_if = { limit = { offmap_china = { OR = { has_status = china_civil_war has_status = china_mongol_invasion has_status = china_jurchen_invasion } } }
+		change_variable = { which = tr_mult value = 0.10 }
+	}
+	else_if = { limit = { offmap_china = { has_status = china_unrest } }
+	}
+	else_if = { limit = { offmap_china = { has_status = china_golden_age } }
+		change_variable = { which = tr_mult value = 0.10 }
+	}
+	else_if = { limit = { offmap_china = { has_policy = china_open } }
+	}
+	else_if = { limit = { offmap_china = { has_policy = china_expansionist } }
+	}
+}
+
+ateoe_trade_flag_all_chokepoints_effect = {
+	5 = { set_province_flag = ateoe_trade_chokepoint }
+	53 = { set_province_flag = ateoe_trade_chokepoint }
+	56 = { set_province_flag = ateoe_trade_chokepoint }
+	88 = { set_province_flag = ateoe_trade_chokepoint }
+	114 = { set_province_flag = ateoe_trade_chokepoint }
+	120 = { set_province_flag = ateoe_trade_chokepoint }
+	121 = { set_province_flag = ateoe_trade_chokepoint }
+	134 = { set_province_flag = ateoe_trade_chokepoint }
+	136 = { set_province_flag = ateoe_trade_chokepoint }
+	161 = { set_province_flag = ateoe_trade_chokepoint }
+	180 = { set_province_flag = ateoe_trade_chokepoint }
+	202 = { set_province_flag = ateoe_trade_chokepoint }
+	235 = { set_province_flag = ateoe_trade_chokepoint }
+	291 = { set_province_flag = ateoe_trade_chokepoint }
+	294 = { set_province_flag = ateoe_trade_chokepoint }
+	313 = { set_province_flag = ateoe_trade_chokepoint }
+	354 = { set_province_flag = ateoe_trade_chokepoint }
+	389 = { set_province_flag = ateoe_trade_chokepoint }
+	399 = { set_province_flag = ateoe_trade_chokepoint }
+	406 = { set_province_flag = ateoe_trade_chokepoint }
+	434 = { set_province_flag = ateoe_trade_chokepoint }
+	445 = { set_province_flag = ateoe_trade_chokepoint }
+	474 = { set_province_flag = ateoe_trade_chokepoint }
+	531 = { set_province_flag = ateoe_trade_chokepoint }
+	604 = { set_province_flag = ateoe_trade_chokepoint }
+	643 = { set_province_flag = ateoe_trade_chokepoint }
+	672 = { set_province_flag = ateoe_trade_chokepoint }
+	758 = { set_province_flag = ateoe_trade_chokepoint }
+	775 = { set_province_flag = ateoe_trade_chokepoint }
+	778 = { set_province_flag = ateoe_trade_chokepoint }
+	784 = { set_province_flag = ateoe_trade_chokepoint }
+	811 = { set_province_flag = ateoe_trade_chokepoint }
+	869 = { set_province_flag = ateoe_trade_chokepoint }
+	910 = { set_province_flag = ateoe_trade_chokepoint }
+	944 = { set_province_flag = ateoe_trade_chokepoint }
+	971 = { set_province_flag = ateoe_trade_chokepoint }
+	973 = { set_province_flag = ateoe_trade_chokepoint }
+	977 = { set_province_flag = ateoe_trade_chokepoint }
+	1013 = { set_province_flag = ateoe_trade_chokepoint }
+	1041 = { set_province_flag = ateoe_trade_chokepoint }
+	1081 = { set_province_flag = ateoe_trade_chokepoint }
+	1331 = { set_province_flag = ateoe_trade_chokepoint }
+	1351 = { set_province_flag = ateoe_trade_chokepoint }
+	1354 = { set_province_flag = ateoe_trade_chokepoint }
+	1358 = { set_province_flag = ateoe_trade_chokepoint }
+	1515 = { set_province_flag = ateoe_trade_chokepoint }
+	1598 = { set_province_flag = ateoe_trade_chokepoint }
+	1701 = { set_province_flag = ateoe_trade_chokepoint }
+	1765 = { set_province_flag = ateoe_trade_chokepoint }
+	1779 = { set_province_flag = ateoe_trade_chokepoint }
+	1798 = { set_province_flag = ateoe_trade_chokepoint }
+	1928 = { set_province_flag = ateoe_trade_chokepoint }
+	1973 = { set_province_flag = ateoe_trade_chokepoint }
+	2002 = { set_province_flag = ateoe_trade_chokepoint }
+	2023 = { set_province_flag = ateoe_trade_chokepoint }
+	2072 = { set_province_flag = ateoe_trade_chokepoint }
+	2167 = { set_province_flag = ateoe_trade_chokepoint }
+	2188 = { set_province_flag = ateoe_trade_chokepoint }
+	2257 = { set_province_flag = ateoe_trade_chokepoint }
+	2297 = { set_province_flag = ateoe_trade_chokepoint }
+	2336 = { set_province_flag = ateoe_trade_chokepoint }
+	2345 = { set_province_flag = ateoe_trade_chokepoint }
+	2348 = { set_province_flag = ateoe_trade_chokepoint }
+	2358 = { set_province_flag = ateoe_trade_chokepoint }
+	2362 = { set_province_flag = ateoe_trade_chokepoint }
+	2392 = { set_province_flag = ateoe_trade_chokepoint }
+	2466 = { set_province_flag = ateoe_trade_chokepoint }
+}
+
+ateoe_trade_recalc_maritime_silk_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 115 }
+		ateoe_trade_apply_tier_a_sevilla_effect = yes
+		if = { limit = { has_global_flag = ateoe_monsoon_ne_winter }
+		}
+		else = {
+			change_variable = { which = tr_mult value = 0.15 }
+		}
+		1013 = { ateoe_trade_eval_chokepoint_effect = yes }
+		389 = { ateoe_trade_eval_chokepoint_effect = yes }
+		354 = { ateoe_trade_eval_chokepoint_effect = yes }
+		910 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { check_variable = { which = tr_disrupt value = 0.30 } } set_global_flag = ateoe_disrupt_malacca }
+		else = { clr_global_flag = ateoe_disrupt_malacca }
+		if = { limit = { has_global_flag = ateoe_smuggle_maritime_silk } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_maritime_silk } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = maritime_silk_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = maritime_silk_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = maritime_silk_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = maritime_silk_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = maritime_silk_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = maritime_silk_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = maritime_silk_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = maritime_silk_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = maritime_silk_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = maritime_silk_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = maritime_silk_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = maritime_silk_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = maritime_silk_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = maritime_silk_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = maritime_silk_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 78 } } } set_trade_route_base_value = { which = maritime_silk_trade value = 69 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 95 } } } set_trade_route_base_value = { which = maritime_silk_trade value = 86 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 109 } } } set_trade_route_base_value = { which = maritime_silk_trade value = 104 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 123 } } } set_trade_route_base_value = { which = maritime_silk_trade value = 115 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 140 } } } set_trade_route_base_value = { which = maritime_silk_trade value = 132 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 158 } } } set_trade_route_base_value = { which = maritime_silk_trade value = 150 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 175 } } } set_trade_route_base_value = { which = maritime_silk_trade value = 167 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 196 } } } set_trade_route_base_value = { which = maritime_silk_trade value = 184 } }
+		else = { set_trade_route_base_value = { which = maritime_silk_trade value = 207 } }
+	}
+}
+
+ateoe_trade_recalc_ateoe_silk_road_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 120 }
+		ateoe_trade_apply_tier_c_sevilla_effect = yes
+		1354 = { ateoe_trade_eval_chokepoint_effect = yes }
+		1351 = { ateoe_trade_eval_chokepoint_effect = yes }
+		2345 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { check_variable = { which = tr_disrupt value = 0.30 } } set_global_flag = ateoe_disrupt_silk_n }
+		else = { clr_global_flag = ateoe_disrupt_silk_n }
+		if = { limit = { has_global_flag = ateoe_smuggle_silk_north } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_silk_north } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = ateoe_silk_road_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = ateoe_silk_road_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = ateoe_silk_road_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = ateoe_silk_road_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = ateoe_silk_road_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = ateoe_silk_road_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = ateoe_silk_road_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = ateoe_silk_road_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = ateoe_silk_road_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = ateoe_silk_road_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = ateoe_silk_road_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = ateoe_silk_road_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = ateoe_silk_road_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = ateoe_silk_road_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = ateoe_silk_road_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 82 } } } set_trade_route_base_value = { which = ateoe_silk_road_trade value = 72 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 100 } } } set_trade_route_base_value = { which = ateoe_silk_road_trade value = 90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 114 } } } set_trade_route_base_value = { which = ateoe_silk_road_trade value = 108 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 128 } } } set_trade_route_base_value = { which = ateoe_silk_road_trade value = 120 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 146 } } } set_trade_route_base_value = { which = ateoe_silk_road_trade value = 138 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 164 } } } set_trade_route_base_value = { which = ateoe_silk_road_trade value = 156 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 182 } } } set_trade_route_base_value = { which = ateoe_silk_road_trade value = 174 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 204 } } } set_trade_route_base_value = { which = ateoe_silk_road_trade value = 192 } }
+		else = { set_trade_route_base_value = { which = ateoe_silk_road_trade value = 216 } }
+	}
+}
+
+ateoe_trade_recalc_ateoe_manila_galleon_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 125 }
+		ateoe_trade_apply_tier_s_sevilla_effect = yes
+		if = { limit = { has_global_flag = ateoe_monsoon_ne_winter }
+			change_variable = { which = tr_mult value = 0.20 }
+		}
+		else = {
+			change_variable = { which = tr_mult value = -0.10 }
+		}
+		973 = { ateoe_trade_eval_chokepoint_effect = yes }
+		202 = { ateoe_trade_eval_chokepoint_effect = yes }
+		235 = { ateoe_trade_eval_chokepoint_effect = yes }
+		1013 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { check_variable = { which = tr_disrupt value = 0.30 } } set_global_flag = ateoe_disrupt_manila }
+		else = { clr_global_flag = ateoe_disrupt_manila }
+		if = { limit = { has_global_flag = ateoe_smuggle_manila } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_manila } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = ateoe_manila_galleon_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = ateoe_manila_galleon_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = ateoe_manila_galleon_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = ateoe_manila_galleon_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = ateoe_manila_galleon_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = ateoe_manila_galleon_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = ateoe_manila_galleon_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = ateoe_manila_galleon_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = ateoe_manila_galleon_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = ateoe_manila_galleon_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = ateoe_manila_galleon_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = ateoe_manila_galleon_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = ateoe_manila_galleon_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = ateoe_manila_galleon_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = ateoe_manila_galleon_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 85 } } } set_trade_route_base_value = { which = ateoe_manila_galleon_trade value = 75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 104 } } } set_trade_route_base_value = { which = ateoe_manila_galleon_trade value = 94 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 119 } } } set_trade_route_base_value = { which = ateoe_manila_galleon_trade value = 112 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 134 } } } set_trade_route_base_value = { which = ateoe_manila_galleon_trade value = 125 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 152 } } } set_trade_route_base_value = { which = ateoe_manila_galleon_trade value = 144 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 171 } } } set_trade_route_base_value = { which = ateoe_manila_galleon_trade value = 162 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 190 } } } set_trade_route_base_value = { which = ateoe_manila_galleon_trade value = 181 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 212 } } } set_trade_route_base_value = { which = ateoe_manila_galleon_trade value = 200 } }
+		else = { set_trade_route_base_value = { which = ateoe_manila_galleon_trade value = 225 } }
+	}
+}
+
+ateoe_trade_recalc_ateoe_grand_canal_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 115 }
+		ateoe_trade_apply_tier_b_sevilla_effect = yes
+		1928 = { ateoe_trade_eval_chokepoint_effect = yes }
+		1798 = { ateoe_trade_eval_chokepoint_effect = yes }
+		1779 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { check_variable = { which = tr_disrupt value = 0.30 } } set_global_flag = ateoe_disrupt_canal }
+		else = { clr_global_flag = ateoe_disrupt_canal }
+		if = { limit = { has_global_flag = ateoe_smuggle_grand_canal } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_grand_canal } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = ateoe_grand_canal_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = ateoe_grand_canal_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = ateoe_grand_canal_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = ateoe_grand_canal_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = ateoe_grand_canal_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = ateoe_grand_canal_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = ateoe_grand_canal_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = ateoe_grand_canal_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = ateoe_grand_canal_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = ateoe_grand_canal_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = ateoe_grand_canal_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = ateoe_grand_canal_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = ateoe_grand_canal_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = ateoe_grand_canal_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = ateoe_grand_canal_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 78 } } } set_trade_route_base_value = { which = ateoe_grand_canal_trade value = 69 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 95 } } } set_trade_route_base_value = { which = ateoe_grand_canal_trade value = 86 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 109 } } } set_trade_route_base_value = { which = ateoe_grand_canal_trade value = 104 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 123 } } } set_trade_route_base_value = { which = ateoe_grand_canal_trade value = 115 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 140 } } } set_trade_route_base_value = { which = ateoe_grand_canal_trade value = 132 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 158 } } } set_trade_route_base_value = { which = ateoe_grand_canal_trade value = 150 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 175 } } } set_trade_route_base_value = { which = ateoe_grand_canal_trade value = 167 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 196 } } } set_trade_route_base_value = { which = ateoe_grand_canal_trade value = 184 } }
+		else = { set_trade_route_base_value = { which = ateoe_grand_canal_trade value = 207 } }
+	}
+}
+
+ateoe_trade_recalc_ateoe_fujian_nanyang_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 105 }
+		ateoe_trade_apply_tier_a_sevilla_effect = yes
+		if = { limit = { has_global_flag = ateoe_monsoon_ne_winter }
+			change_variable = { which = tr_mult value = 0.15 }
+		}
+		else = {
+		}
+		1598 = { ateoe_trade_eval_chokepoint_effect = yes }
+		1013 = { ateoe_trade_eval_chokepoint_effect = yes }
+		1358 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { check_variable = { which = tr_disrupt value = 0.30 } } set_global_flag = ateoe_disrupt_fujian }
+		else = { clr_global_flag = ateoe_disrupt_fujian }
+		if = { limit = { has_global_flag = ateoe_disrupt_canal } change_variable = { which = tr_mult value = 0.20 } }
+		if = { limit = { has_global_flag = ateoe_smuggle_fujian } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_fujian } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = ateoe_fujian_nanyang_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = ateoe_fujian_nanyang_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = ateoe_fujian_nanyang_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = ateoe_fujian_nanyang_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = ateoe_fujian_nanyang_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = ateoe_fujian_nanyang_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = ateoe_fujian_nanyang_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = ateoe_fujian_nanyang_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = ateoe_fujian_nanyang_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = ateoe_fujian_nanyang_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = ateoe_fujian_nanyang_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = ateoe_fujian_nanyang_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = ateoe_fujian_nanyang_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = ateoe_fujian_nanyang_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = ateoe_fujian_nanyang_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 71 } } } set_trade_route_base_value = { which = ateoe_fujian_nanyang_trade value = 63 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 87 } } } set_trade_route_base_value = { which = ateoe_fujian_nanyang_trade value = 79 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 100 } } } set_trade_route_base_value = { which = ateoe_fujian_nanyang_trade value = 94 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 112 } } } set_trade_route_base_value = { which = ateoe_fujian_nanyang_trade value = 105 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 128 } } } set_trade_route_base_value = { which = ateoe_fujian_nanyang_trade value = 121 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 144 } } } set_trade_route_base_value = { which = ateoe_fujian_nanyang_trade value = 136 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 160 } } } set_trade_route_base_value = { which = ateoe_fujian_nanyang_trade value = 152 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 178 } } } set_trade_route_base_value = { which = ateoe_fujian_nanyang_trade value = 168 } }
+		else = { set_trade_route_base_value = { which = ateoe_fujian_nanyang_trade value = 189 } }
+	}
+}
+
+ateoe_trade_recalc_ateoe_jade_irrawaddy_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 90 }
+		ateoe_trade_apply_tier_c_sevilla_effect = yes
+		if = { limit = { has_global_flag = ateoe_monsoon_ne_winter }
+		}
+		else = {
+			change_variable = { which = tr_mult value = 0.10 }
+		}
+		971 = { ateoe_trade_eval_chokepoint_effect = yes }
+		944 = { ateoe_trade_eval_chokepoint_effect = yes }
+		2348 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { check_variable = { which = tr_disrupt value = 0.30 } } set_global_flag = ateoe_disrupt_irrawaddy }
+		else = { clr_global_flag = ateoe_disrupt_irrawaddy }
+		if = { limit = { has_global_flag = ateoe_smuggle_jade } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_jade } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = ateoe_jade_irrawaddy_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = ateoe_jade_irrawaddy_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = ateoe_jade_irrawaddy_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = ateoe_jade_irrawaddy_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = ateoe_jade_irrawaddy_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = ateoe_jade_irrawaddy_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = ateoe_jade_irrawaddy_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = ateoe_jade_irrawaddy_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = ateoe_jade_irrawaddy_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = ateoe_jade_irrawaddy_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = ateoe_jade_irrawaddy_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = ateoe_jade_irrawaddy_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = ateoe_jade_irrawaddy_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = ateoe_jade_irrawaddy_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = ateoe_jade_irrawaddy_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 61 } } } set_trade_route_base_value = { which = ateoe_jade_irrawaddy_trade value = 54 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 75 } } } set_trade_route_base_value = { which = ateoe_jade_irrawaddy_trade value = 68 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 86 } } } set_trade_route_base_value = { which = ateoe_jade_irrawaddy_trade value = 81 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 96 } } } set_trade_route_base_value = { which = ateoe_jade_irrawaddy_trade value = 90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 110 } } } set_trade_route_base_value = { which = ateoe_jade_irrawaddy_trade value = 103 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 123 } } } set_trade_route_base_value = { which = ateoe_jade_irrawaddy_trade value = 117 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 137 } } } set_trade_route_base_value = { which = ateoe_jade_irrawaddy_trade value = 130 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 153 } } } set_trade_route_base_value = { which = ateoe_jade_irrawaddy_trade value = 144 } }
+		else = { set_trade_route_base_value = { which = ateoe_jade_irrawaddy_trade value = 162 } }
+	}
+}
+
+ateoe_trade_recalc_ateoe_southern_silk_road_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 105 }
+		ateoe_trade_apply_tier_c_sevilla_effect = yes
+		if = { limit = { has_global_flag = ateoe_monsoon_ne_winter }
+			change_variable = { which = tr_mult value = -0.25 }
+		}
+		else = {
+			change_variable = { which = tr_mult value = 0.15 }
+		}
+		1331 = { ateoe_trade_eval_chokepoint_effect = yes }
+		2466 = { ateoe_trade_eval_chokepoint_effect = yes }
+		2392 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { has_global_flag = ateoe_disrupt_silk_n } change_variable = { which = tr_mult value = 0.20 } }
+		if = { limit = { has_global_flag = ateoe_smuggle_silk_south } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_silk_south } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = ateoe_southern_silk_road value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = ateoe_southern_silk_road value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = ateoe_southern_silk_road value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = ateoe_southern_silk_road value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = ateoe_southern_silk_road value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = ateoe_southern_silk_road value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = ateoe_southern_silk_road value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = ateoe_southern_silk_road value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = ateoe_southern_silk_road value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = ateoe_southern_silk_road value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = ateoe_southern_silk_road value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = ateoe_southern_silk_road value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = ateoe_southern_silk_road value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = ateoe_southern_silk_road value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = ateoe_southern_silk_road value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 71 } } } set_trade_route_base_value = { which = ateoe_southern_silk_road value = 63 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 87 } } } set_trade_route_base_value = { which = ateoe_southern_silk_road value = 79 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 100 } } } set_trade_route_base_value = { which = ateoe_southern_silk_road value = 94 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 112 } } } set_trade_route_base_value = { which = ateoe_southern_silk_road value = 105 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 128 } } } set_trade_route_base_value = { which = ateoe_southern_silk_road value = 121 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 144 } } } set_trade_route_base_value = { which = ateoe_southern_silk_road value = 136 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 160 } } } set_trade_route_base_value = { which = ateoe_southern_silk_road value = 152 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 178 } } } set_trade_route_base_value = { which = ateoe_southern_silk_road value = 168 } }
+		else = { set_trade_route_base_value = { which = ateoe_southern_silk_road value = 189 } }
+	}
+}
+
+ateoe_trade_recalc_ateoe_amur_kyakhta_tea_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 90 }
+		ateoe_trade_apply_tier_c_sevilla_effect = yes
+		2023 = { ateoe_trade_eval_chokepoint_effect = yes }
+		2188 = { ateoe_trade_eval_chokepoint_effect = yes }
+		2072 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { has_global_flag = ateoe_disrupt_silk_n } change_variable = { which = tr_mult value = 0.20 } }
+		if = { limit = { has_global_flag = ateoe_smuggle_kyakhta } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_kyakhta } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = ateoe_amur_kyakhta_tea_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = ateoe_amur_kyakhta_tea_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = ateoe_amur_kyakhta_tea_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = ateoe_amur_kyakhta_tea_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = ateoe_amur_kyakhta_tea_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = ateoe_amur_kyakhta_tea_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = ateoe_amur_kyakhta_tea_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = ateoe_amur_kyakhta_tea_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = ateoe_amur_kyakhta_tea_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = ateoe_amur_kyakhta_tea_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = ateoe_amur_kyakhta_tea_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = ateoe_amur_kyakhta_tea_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = ateoe_amur_kyakhta_tea_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = ateoe_amur_kyakhta_tea_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = ateoe_amur_kyakhta_tea_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 61 } } } set_trade_route_base_value = { which = ateoe_amur_kyakhta_tea_trade value = 54 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 75 } } } set_trade_route_base_value = { which = ateoe_amur_kyakhta_tea_trade value = 68 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 86 } } } set_trade_route_base_value = { which = ateoe_amur_kyakhta_tea_trade value = 81 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 96 } } } set_trade_route_base_value = { which = ateoe_amur_kyakhta_tea_trade value = 90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 110 } } } set_trade_route_base_value = { which = ateoe_amur_kyakhta_tea_trade value = 103 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 123 } } } set_trade_route_base_value = { which = ateoe_amur_kyakhta_tea_trade value = 117 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 137 } } } set_trade_route_base_value = { which = ateoe_amur_kyakhta_tea_trade value = 130 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 153 } } } set_trade_route_base_value = { which = ateoe_amur_kyakhta_tea_trade value = 144 } }
+		else = { set_trade_route_base_value = { which = ateoe_amur_kyakhta_tea_trade value = 162 } }
+	}
+}
+
+ateoe_trade_recalc_ateoe_yangtze_porcelain_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 110 }
+		ateoe_trade_apply_tier_b_sevilla_effect = yes
+		1765 = { ateoe_trade_eval_chokepoint_effect = yes }
+		1701 = { ateoe_trade_eval_chokepoint_effect = yes }
+		1515 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { OR = { has_global_flag = ateoe_disrupt_manila has_global_flag = ateoe_disrupt_fujian } } change_variable = { which = tr_mult value = 0.20 } }
+		if = { limit = { has_global_flag = ateoe_smuggle_yangtze } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_yangtze } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = ateoe_yangtze_porcelain_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = ateoe_yangtze_porcelain_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = ateoe_yangtze_porcelain_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = ateoe_yangtze_porcelain_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = ateoe_yangtze_porcelain_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = ateoe_yangtze_porcelain_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = ateoe_yangtze_porcelain_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = ateoe_yangtze_porcelain_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = ateoe_yangtze_porcelain_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = ateoe_yangtze_porcelain_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = ateoe_yangtze_porcelain_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = ateoe_yangtze_porcelain_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = ateoe_yangtze_porcelain_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = ateoe_yangtze_porcelain_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = ateoe_yangtze_porcelain_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 75 } } } set_trade_route_base_value = { which = ateoe_yangtze_porcelain_trade value = 66 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 91 } } } set_trade_route_base_value = { which = ateoe_yangtze_porcelain_trade value = 82 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 104 } } } set_trade_route_base_value = { which = ateoe_yangtze_porcelain_trade value = 99 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 118 } } } set_trade_route_base_value = { which = ateoe_yangtze_porcelain_trade value = 110 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 134 } } } set_trade_route_base_value = { which = ateoe_yangtze_porcelain_trade value = 126 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 151 } } } set_trade_route_base_value = { which = ateoe_yangtze_porcelain_trade value = 143 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 167 } } } set_trade_route_base_value = { which = ateoe_yangtze_porcelain_trade value = 160 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 187 } } } set_trade_route_base_value = { which = ateoe_yangtze_porcelain_trade value = 176 } }
+		else = { set_trade_route_base_value = { which = ateoe_yangtze_porcelain_trade value = 198 } }
+	}
+}
+
+ateoe_trade_recalc_ateoe_borneo_sulu_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 90 }
+		ateoe_trade_apply_tier_b_sevilla_effect = yes
+		604 = { ateoe_trade_eval_chokepoint_effect = yes }
+		291 = { ateoe_trade_eval_chokepoint_effect = yes }
+		474 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { OR = { has_global_flag = ateoe_disrupt_manila has_global_flag = ateoe_disrupt_fujian } } change_variable = { which = tr_mult value = 0.20 } }
+		if = { limit = { has_global_flag = ateoe_smuggle_borneo } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_borneo } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = ateoe_borneo_sulu_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = ateoe_borneo_sulu_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = ateoe_borneo_sulu_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = ateoe_borneo_sulu_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = ateoe_borneo_sulu_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = ateoe_borneo_sulu_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = ateoe_borneo_sulu_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = ateoe_borneo_sulu_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = ateoe_borneo_sulu_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = ateoe_borneo_sulu_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = ateoe_borneo_sulu_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = ateoe_borneo_sulu_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = ateoe_borneo_sulu_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = ateoe_borneo_sulu_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = ateoe_borneo_sulu_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 61 } } } set_trade_route_base_value = { which = ateoe_borneo_sulu_trade value = 54 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 75 } } } set_trade_route_base_value = { which = ateoe_borneo_sulu_trade value = 68 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 86 } } } set_trade_route_base_value = { which = ateoe_borneo_sulu_trade value = 81 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 96 } } } set_trade_route_base_value = { which = ateoe_borneo_sulu_trade value = 90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 110 } } } set_trade_route_base_value = { which = ateoe_borneo_sulu_trade value = 103 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 123 } } } set_trade_route_base_value = { which = ateoe_borneo_sulu_trade value = 117 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 137 } } } set_trade_route_base_value = { which = ateoe_borneo_sulu_trade value = 130 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 153 } } } set_trade_route_base_value = { which = ateoe_borneo_sulu_trade value = 144 } }
+		else = { set_trade_route_base_value = { which = ateoe_borneo_sulu_trade value = 162 } }
+	}
+}
+
+ateoe_trade_recalc_ateoe_java_sunda_pepper_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 85 }
+		ateoe_trade_apply_tier_b_sevilla_effect = yes
+		445 = { ateoe_trade_eval_chokepoint_effect = yes }
+		399 = { ateoe_trade_eval_chokepoint_effect = yes }
+		434 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { has_global_flag = ateoe_disrupt_malacca } change_variable = { which = tr_mult value = 0.20 } }
+		if = { limit = { has_global_flag = ateoe_smuggle_java_sunda } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_java_sunda } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = ateoe_java_sunda_pepper_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = ateoe_java_sunda_pepper_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = ateoe_java_sunda_pepper_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = ateoe_java_sunda_pepper_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = ateoe_java_sunda_pepper_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = ateoe_java_sunda_pepper_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = ateoe_java_sunda_pepper_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = ateoe_java_sunda_pepper_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = ateoe_java_sunda_pepper_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = ateoe_java_sunda_pepper_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = ateoe_java_sunda_pepper_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = ateoe_java_sunda_pepper_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = ateoe_java_sunda_pepper_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = ateoe_java_sunda_pepper_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = ateoe_java_sunda_pepper_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 58 } } } set_trade_route_base_value = { which = ateoe_java_sunda_pepper_trade value = 51 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 71 } } } set_trade_route_base_value = { which = ateoe_java_sunda_pepper_trade value = 64 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 81 } } } set_trade_route_base_value = { which = ateoe_java_sunda_pepper_trade value = 76 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 91 } } } set_trade_route_base_value = { which = ateoe_java_sunda_pepper_trade value = 85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 104 } } } set_trade_route_base_value = { which = ateoe_java_sunda_pepper_trade value = 98 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 116 } } } set_trade_route_base_value = { which = ateoe_java_sunda_pepper_trade value = 110 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 129 } } } set_trade_route_base_value = { which = ateoe_java_sunda_pepper_trade value = 123 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 144 } } } set_trade_route_base_value = { which = ateoe_java_sunda_pepper_trade value = 136 } }
+		else = { set_trade_route_base_value = { which = ateoe_java_sunda_pepper_trade value = 153 } }
+	}
+}
+
+ateoe_trade_recalc_royal_thai_road_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 85 }
+		ateoe_trade_apply_tier_c_sevilla_effect = yes
+		778 = { ateoe_trade_eval_chokepoint_effect = yes }
+		784 = { ateoe_trade_eval_chokepoint_effect = yes }
+		811 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { has_global_flag = ateoe_disrupt_malacca } change_variable = { which = tr_mult value = 0.20 } }
+		if = { limit = { has_global_flag = ateoe_smuggle_royal_thai } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_royal_thai } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = royal_thai_road_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = royal_thai_road_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = royal_thai_road_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = royal_thai_road_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = royal_thai_road_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = royal_thai_road_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = royal_thai_road_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = royal_thai_road_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = royal_thai_road_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = royal_thai_road_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = royal_thai_road_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = royal_thai_road_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = royal_thai_road_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = royal_thai_road_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = royal_thai_road_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 58 } } } set_trade_route_base_value = { which = royal_thai_road_trade value = 51 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 71 } } } set_trade_route_base_value = { which = royal_thai_road_trade value = 64 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 81 } } } set_trade_route_base_value = { which = royal_thai_road_trade value = 76 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 91 } } } set_trade_route_base_value = { which = royal_thai_road_trade value = 85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 104 } } } set_trade_route_base_value = { which = royal_thai_road_trade value = 98 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 116 } } } set_trade_route_base_value = { which = royal_thai_road_trade value = 110 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 129 } } } set_trade_route_base_value = { which = royal_thai_road_trade value = 123 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 144 } } } set_trade_route_base_value = { which = royal_thai_road_trade value = 136 } }
+		else = { set_trade_route_base_value = { which = royal_thai_road_trade value = 153 } }
+	}
+}
+
+ateoe_trade_recalc_ateoe_bay_of_bengal_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 95 }
+		ateoe_trade_apply_tier_a_sevilla_effect = yes
+		if = { limit = { has_global_flag = ateoe_monsoon_ne_winter }
+		}
+		else = {
+			change_variable = { which = tr_mult value = 0.15 }
+		}
+		977 = { ateoe_trade_eval_chokepoint_effect = yes }
+		406 = { ateoe_trade_eval_chokepoint_effect = yes }
+		389 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { has_global_flag = ateoe_disrupt_irrawaddy } change_variable = { which = tr_mult value = 0.20 } }
+		if = { limit = { has_global_flag = ateoe_smuggle_bengal_bay } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_bengal_bay } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = ateoe_bay_of_bengal_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = ateoe_bay_of_bengal_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = ateoe_bay_of_bengal_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = ateoe_bay_of_bengal_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = ateoe_bay_of_bengal_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = ateoe_bay_of_bengal_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = ateoe_bay_of_bengal_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = ateoe_bay_of_bengal_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = ateoe_bay_of_bengal_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = ateoe_bay_of_bengal_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = ateoe_bay_of_bengal_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = ateoe_bay_of_bengal_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = ateoe_bay_of_bengal_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = ateoe_bay_of_bengal_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = ateoe_bay_of_bengal_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 65 } } } set_trade_route_base_value = { which = ateoe_bay_of_bengal_trade value = 57 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 79 } } } set_trade_route_base_value = { which = ateoe_bay_of_bengal_trade value = 71 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 90 } } } set_trade_route_base_value = { which = ateoe_bay_of_bengal_trade value = 86 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 102 } } } set_trade_route_base_value = { which = ateoe_bay_of_bengal_trade value = 95 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 116 } } } set_trade_route_base_value = { which = ateoe_bay_of_bengal_trade value = 109 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 130 } } } set_trade_route_base_value = { which = ateoe_bay_of_bengal_trade value = 124 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 144 } } } set_trade_route_base_value = { which = ateoe_bay_of_bengal_trade value = 138 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 162 } } } set_trade_route_base_value = { which = ateoe_bay_of_bengal_trade value = 152 } }
+		else = { set_trade_route_base_value = { which = ateoe_bay_of_bengal_trade value = 171 } }
+	}
+}
+
+ateoe_trade_recalc_ateoe_tea_horse_road_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 95 }
+		ateoe_trade_apply_tier_c_sevilla_effect = yes
+		if = { limit = { has_global_flag = ateoe_monsoon_ne_winter }
+			change_variable = { which = tr_mult value = -0.20 }
+		}
+		else = {
+			change_variable = { which = tr_mult value = 0.20 }
+		}
+		1041 = { ateoe_trade_eval_chokepoint_effect = yes }
+		2002 = { ateoe_trade_eval_chokepoint_effect = yes }
+		1973 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { has_global_flag = ateoe_disrupt_irrawaddy } change_variable = { which = tr_mult value = 0.20 } }
+		if = { limit = { has_global_flag = ateoe_smuggle_tea_horse } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_tea_horse } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = ateoe_tea_horse_road value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = ateoe_tea_horse_road value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = ateoe_tea_horse_road value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = ateoe_tea_horse_road value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = ateoe_tea_horse_road value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = ateoe_tea_horse_road value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = ateoe_tea_horse_road value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = ateoe_tea_horse_road value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = ateoe_tea_horse_road value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = ateoe_tea_horse_road value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = ateoe_tea_horse_road value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = ateoe_tea_horse_road value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = ateoe_tea_horse_road value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = ateoe_tea_horse_road value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = ateoe_tea_horse_road value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 65 } } } set_trade_route_base_value = { which = ateoe_tea_horse_road value = 57 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 79 } } } set_trade_route_base_value = { which = ateoe_tea_horse_road value = 71 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 90 } } } set_trade_route_base_value = { which = ateoe_tea_horse_road value = 86 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 102 } } } set_trade_route_base_value = { which = ateoe_tea_horse_road value = 95 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 116 } } } set_trade_route_base_value = { which = ateoe_tea_horse_road value = 109 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 130 } } } set_trade_route_base_value = { which = ateoe_tea_horse_road value = 124 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 144 } } } set_trade_route_base_value = { which = ateoe_tea_horse_road value = 138 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 162 } } } set_trade_route_base_value = { which = ateoe_tea_horse_road value = 152 } }
+		else = { set_trade_route_base_value = { which = ateoe_tea_horse_road value = 171 } }
+	}
+}
+
+ateoe_trade_recalc_ateoe_bengal_himalaya_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 100 }
+		ateoe_trade_apply_tier_b_sevilla_effect = yes
+		2358 = { ateoe_trade_eval_chokepoint_effect = yes }
+		2362 = { ateoe_trade_eval_chokepoint_effect = yes }
+		910 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { has_global_flag = ateoe_smuggle_bengal_ganges } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_bengal_ganges } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = ateoe_bengal_himalaya_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = ateoe_bengal_himalaya_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = ateoe_bengal_himalaya_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = ateoe_bengal_himalaya_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = ateoe_bengal_himalaya_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = ateoe_bengal_himalaya_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = ateoe_bengal_himalaya_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = ateoe_bengal_himalaya_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = ateoe_bengal_himalaya_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = ateoe_bengal_himalaya_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = ateoe_bengal_himalaya_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = ateoe_bengal_himalaya_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = ateoe_bengal_himalaya_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = ateoe_bengal_himalaya_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = ateoe_bengal_himalaya_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 68 } } } set_trade_route_base_value = { which = ateoe_bengal_himalaya_trade value = 60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 83 } } } set_trade_route_base_value = { which = ateoe_bengal_himalaya_trade value = 75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 95 } } } set_trade_route_base_value = { which = ateoe_bengal_himalaya_trade value = 90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 107 } } } set_trade_route_base_value = { which = ateoe_bengal_himalaya_trade value = 100 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 122 } } } set_trade_route_base_value = { which = ateoe_bengal_himalaya_trade value = 115 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 137 } } } set_trade_route_base_value = { which = ateoe_bengal_himalaya_trade value = 130 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 152 } } } set_trade_route_base_value = { which = ateoe_bengal_himalaya_trade value = 145 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 170 } } } set_trade_route_base_value = { which = ateoe_bengal_himalaya_trade value = 160 } }
+		else = { set_trade_route_base_value = { which = ateoe_bengal_himalaya_trade value = 180 } }
+	}
+}
+
+ateoe_trade_recalc_nutmeg_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 115 }
+		ateoe_trade_apply_tier_a_sevilla_effect = yes
+		if = { limit = { has_global_flag = ateoe_monsoon_ne_winter }
+			change_variable = { which = tr_mult value = 0.15 }
+		}
+		else = {
+		}
+		531 = { ateoe_trade_eval_chokepoint_effect = yes }
+		474 = { ateoe_trade_eval_chokepoint_effect = yes }
+		445 = { ateoe_trade_eval_chokepoint_effect = yes }
+		389 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { has_global_flag = ateoe_smuggle_nutmeg } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_nutmeg } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = nutmeg_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = nutmeg_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = nutmeg_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = nutmeg_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = nutmeg_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = nutmeg_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = nutmeg_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = nutmeg_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = nutmeg_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = nutmeg_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = nutmeg_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = nutmeg_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = nutmeg_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = nutmeg_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = nutmeg_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 78 } } } set_trade_route_base_value = { which = nutmeg_trade value = 69 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 95 } } } set_trade_route_base_value = { which = nutmeg_trade value = 86 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 109 } } } set_trade_route_base_value = { which = nutmeg_trade value = 104 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 123 } } } set_trade_route_base_value = { which = nutmeg_trade value = 115 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 140 } } } set_trade_route_base_value = { which = nutmeg_trade value = 132 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 158 } } } set_trade_route_base_value = { which = nutmeg_trade value = 150 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 175 } } } set_trade_route_base_value = { which = nutmeg_trade value = 167 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 196 } } } set_trade_route_base_value = { which = nutmeg_trade value = 184 } }
+		else = { set_trade_route_base_value = { which = nutmeg_trade value = 207 } }
+	}
+}
+
+ateoe_trade_recalc_ateoe_torres_trepang_kula_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 80 }
+		ateoe_trade_apply_tier_b_sevilla_effect = yes
+		if = { limit = { has_global_flag = ateoe_monsoon_ne_winter }
+			change_variable = { which = tr_mult value = 0.20 }
+		}
+		else = {
+			change_variable = { which = tr_mult value = -0.15 }
+		}
+		1081 = { ateoe_trade_eval_chokepoint_effect = yes }
+		2297 = { ateoe_trade_eval_chokepoint_effect = yes }
+		672 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { has_global_flag = ateoe_smuggle_torres } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_torres } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = ateoe_torres_trepang_kula_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = ateoe_torres_trepang_kula_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = ateoe_torres_trepang_kula_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = ateoe_torres_trepang_kula_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = ateoe_torres_trepang_kula_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = ateoe_torres_trepang_kula_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = ateoe_torres_trepang_kula_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = ateoe_torres_trepang_kula_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = ateoe_torres_trepang_kula_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = ateoe_torres_trepang_kula_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = ateoe_torres_trepang_kula_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = ateoe_torres_trepang_kula_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = ateoe_torres_trepang_kula_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = ateoe_torres_trepang_kula_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = ateoe_torres_trepang_kula_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 54 } } } set_trade_route_base_value = { which = ateoe_torres_trepang_kula_trade value = 48 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 66 } } } set_trade_route_base_value = { which = ateoe_torres_trepang_kula_trade value = 60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 76 } } } set_trade_route_base_value = { which = ateoe_torres_trepang_kula_trade value = 72 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 86 } } } set_trade_route_base_value = { which = ateoe_torres_trepang_kula_trade value = 80 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 98 } } } set_trade_route_base_value = { which = ateoe_torres_trepang_kula_trade value = 92 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 110 } } } set_trade_route_base_value = { which = ateoe_torres_trepang_kula_trade value = 104 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 122 } } } set_trade_route_base_value = { which = ateoe_torres_trepang_kula_trade value = 116 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 136 } } } set_trade_route_base_value = { which = ateoe_torres_trepang_kula_trade value = 128 } }
+		else = { set_trade_route_base_value = { which = ateoe_torres_trepang_kula_trade value = 144 } }
+	}
+}
+
+ateoe_trade_recalc_mekong_river_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 85 }
+		ateoe_trade_apply_tier_c_sevilla_effect = yes
+		294 = { ateoe_trade_eval_chokepoint_effect = yes }
+		313 = { ateoe_trade_eval_chokepoint_effect = yes }
+		180 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { has_global_flag = ateoe_smuggle_mekong } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_mekong } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = mekong_river_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = mekong_river_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = mekong_river_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = mekong_river_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = mekong_river_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = mekong_river_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = mekong_river_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = mekong_river_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = mekong_river_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = mekong_river_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = mekong_river_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = mekong_river_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = mekong_river_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = mekong_river_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = mekong_river_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 58 } } } set_trade_route_base_value = { which = mekong_river_trade value = 51 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 71 } } } set_trade_route_base_value = { which = mekong_river_trade value = 64 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 81 } } } set_trade_route_base_value = { which = mekong_river_trade value = 76 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 91 } } } set_trade_route_base_value = { which = mekong_river_trade value = 85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 104 } } } set_trade_route_base_value = { which = mekong_river_trade value = 98 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 116 } } } set_trade_route_base_value = { which = mekong_river_trade value = 110 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 129 } } } set_trade_route_base_value = { which = mekong_river_trade value = 123 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 144 } } } set_trade_route_base_value = { which = mekong_river_trade value = 136 } }
+		else = { set_trade_route_base_value = { which = mekong_river_trade value = 153 } }
+	}
+}
+
+ateoe_trade_recalc_dragon_road_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 80 }
+		ateoe_trade_apply_tier_c_sevilla_effect = yes
+		136 = { ateoe_trade_eval_chokepoint_effect = yes }
+		161 = { ateoe_trade_eval_chokepoint_effect = yes }
+		180 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { has_global_flag = ateoe_smuggle_dragon } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_dragon } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = dragon_road_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = dragon_road_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = dragon_road_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = dragon_road_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = dragon_road_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = dragon_road_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = dragon_road_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = dragon_road_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = dragon_road_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = dragon_road_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = dragon_road_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = dragon_road_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = dragon_road_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = dragon_road_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = dragon_road_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 54 } } } set_trade_route_base_value = { which = dragon_road_trade value = 48 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 66 } } } set_trade_route_base_value = { which = dragon_road_trade value = 60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 76 } } } set_trade_route_base_value = { which = dragon_road_trade value = 72 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 86 } } } set_trade_route_base_value = { which = dragon_road_trade value = 80 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 98 } } } set_trade_route_base_value = { which = dragon_road_trade value = 92 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 110 } } } set_trade_route_base_value = { which = dragon_road_trade value = 104 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 122 } } } set_trade_route_base_value = { which = dragon_road_trade value = 116 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 136 } } } set_trade_route_base_value = { which = dragon_road_trade value = 128 } }
+		else = { set_trade_route_base_value = { which = dragon_road_trade value = 144 } }
+	}
+}
+
+ateoe_trade_recalc_ateoe_east_sea_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 100 }
+		ateoe_trade_apply_tier_b_sevilla_effect = yes
+		869 = { ateoe_trade_eval_chokepoint_effect = yes }
+		758 = { ateoe_trade_eval_chokepoint_effect = yes }
+		775 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { has_global_flag = ateoe_smuggle_east_sea } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_east_sea } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = ateoe_east_sea_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = ateoe_east_sea_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = ateoe_east_sea_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = ateoe_east_sea_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = ateoe_east_sea_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = ateoe_east_sea_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = ateoe_east_sea_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = ateoe_east_sea_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = ateoe_east_sea_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = ateoe_east_sea_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = ateoe_east_sea_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = ateoe_east_sea_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = ateoe_east_sea_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = ateoe_east_sea_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = ateoe_east_sea_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 68 } } } set_trade_route_base_value = { which = ateoe_east_sea_trade value = 60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 83 } } } set_trade_route_base_value = { which = ateoe_east_sea_trade value = 75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 95 } } } set_trade_route_base_value = { which = ateoe_east_sea_trade value = 90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 107 } } } set_trade_route_base_value = { which = ateoe_east_sea_trade value = 100 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 122 } } } set_trade_route_base_value = { which = ateoe_east_sea_trade value = 115 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 137 } } } set_trade_route_base_value = { which = ateoe_east_sea_trade value = 130 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 152 } } } set_trade_route_base_value = { which = ateoe_east_sea_trade value = 145 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 170 } } } set_trade_route_base_value = { which = ateoe_east_sea_trade value = 160 } }
+		else = { set_trade_route_base_value = { which = ateoe_east_sea_trade value = 180 } }
+	}
+}
+
+ateoe_trade_recalc_tokaido_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 100 }
+		ateoe_trade_apply_tier_b_sevilla_effect = yes
+		53 = { ateoe_trade_eval_chokepoint_effect = yes }
+		88 = { ateoe_trade_eval_chokepoint_effect = yes }
+		114 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { has_global_flag = ateoe_smuggle_tokaido } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_tokaido } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = tokaido_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = tokaido_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = tokaido_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = tokaido_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = tokaido_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = tokaido_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = tokaido_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = tokaido_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = tokaido_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = tokaido_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = tokaido_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = tokaido_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = tokaido_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = tokaido_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = tokaido_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 68 } } } set_trade_route_base_value = { which = tokaido_trade value = 60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 83 } } } set_trade_route_base_value = { which = tokaido_trade value = 75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 95 } } } set_trade_route_base_value = { which = tokaido_trade value = 90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 107 } } } set_trade_route_base_value = { which = tokaido_trade value = 100 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 122 } } } set_trade_route_base_value = { which = tokaido_trade value = 115 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 137 } } } set_trade_route_base_value = { which = tokaido_trade value = 130 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 152 } } } set_trade_route_base_value = { which = tokaido_trade value = 145 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 170 } } } set_trade_route_base_value = { which = tokaido_trade value = 160 } }
+		else = { set_trade_route_base_value = { which = tokaido_trade value = 180 } }
+	}
+}
+
+ateoe_trade_recalc_saikaido_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 100 }
+		ateoe_trade_apply_tier_a_sevilla_effect = yes
+		134 = { ateoe_trade_eval_chokepoint_effect = yes }
+		121 = { ateoe_trade_eval_chokepoint_effect = yes }
+		120 = { ateoe_trade_eval_chokepoint_effect = yes }
+		775 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { has_global_flag = ateoe_smuggle_saikaido } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_saikaido } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = saikaido_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = saikaido_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = saikaido_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = saikaido_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = saikaido_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = saikaido_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = saikaido_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = saikaido_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = saikaido_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = saikaido_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = saikaido_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = saikaido_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = saikaido_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = saikaido_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = saikaido_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 68 } } } set_trade_route_base_value = { which = saikaido_trade value = 60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 83 } } } set_trade_route_base_value = { which = saikaido_trade value = 75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 95 } } } set_trade_route_base_value = { which = saikaido_trade value = 90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 107 } } } set_trade_route_base_value = { which = saikaido_trade value = 100 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 122 } } } set_trade_route_base_value = { which = saikaido_trade value = 115 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 137 } } } set_trade_route_base_value = { which = saikaido_trade value = 130 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 152 } } } set_trade_route_base_value = { which = saikaido_trade value = 145 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 170 } } } set_trade_route_base_value = { which = saikaido_trade value = 160 } }
+		else = { set_trade_route_base_value = { which = saikaido_trade value = 180 } }
+	}
+}
+
+ateoe_trade_recalc_higashimawari_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 95 }
+		ateoe_trade_apply_tier_b_sevilla_effect = yes
+		if = { limit = { has_global_flag = ateoe_monsoon_ne_winter }
+			change_variable = { which = tr_mult value = -0.15 }
+		}
+		else = {
+			change_variable = { which = tr_mult value = 0.15 }
+		}
+		56 = { ateoe_trade_eval_chokepoint_effect = yes }
+		5 = { ateoe_trade_eval_chokepoint_effect = yes }
+		643 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { has_global_flag = ateoe_smuggle_higashimawari } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_higashimawari } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = higashimawari_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = higashimawari_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = higashimawari_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = higashimawari_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = higashimawari_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = higashimawari_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = higashimawari_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = higashimawari_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = higashimawari_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = higashimawari_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = higashimawari_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = higashimawari_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = higashimawari_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = higashimawari_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = higashimawari_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 65 } } } set_trade_route_base_value = { which = higashimawari_trade value = 57 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 79 } } } set_trade_route_base_value = { which = higashimawari_trade value = 71 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 90 } } } set_trade_route_base_value = { which = higashimawari_trade value = 86 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 102 } } } set_trade_route_base_value = { which = higashimawari_trade value = 95 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 116 } } } set_trade_route_base_value = { which = higashimawari_trade value = 109 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 130 } } } set_trade_route_base_value = { which = higashimawari_trade value = 124 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 144 } } } set_trade_route_base_value = { which = higashimawari_trade value = 138 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 162 } } } set_trade_route_base_value = { which = higashimawari_trade value = 152 } }
+		else = { set_trade_route_base_value = { which = higashimawari_trade value = 171 } }
+	}
+}
+
+ateoe_trade_recalc_ateoe_siberian_river_trade_effect = {
+	1923 = {
+		set_variable = { which = tr_mult value = 1.00 }
+		set_variable = { which = tr_disrupt value = 0 }
+		set_variable = { which = tr_epi_cnt value = 0 }
+		set_variable = { which = tr_base value = 85 }
+		ateoe_trade_apply_tier_c_sevilla_effect = yes
+		if = { limit = { has_global_flag = ateoe_monsoon_ne_winter }
+			change_variable = { which = tr_mult value = 0.15 }
+		}
+		else = {
+		}
+		2336 = { ateoe_trade_eval_chokepoint_effect = yes }
+		2257 = { ateoe_trade_eval_chokepoint_effect = yes }
+		2167 = { ateoe_trade_eval_chokepoint_effect = yes }
+		if = { limit = { check_variable = { which = tr_epi_cnt value = 2 } } change_variable = { which = tr_mult value = -0.40 } }
+		else_if = { limit = { check_variable = { which = tr_epi_cnt value = 1 } } change_variable = { which = tr_mult value = -0.15 } }
+		if = { limit = { has_global_flag = ateoe_smuggle_siberia } change_variable = { which = tr_mult value = 0.30 } }
+		if = { limit = { has_global_flag = ateoe_monopoly_siberia } change_variable = { which = tr_base value = 15 } }
+		if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.05 } } } set_trade_route_value_multiplier = { which = ateoe_siberian_river_trade value = 0 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.20 } } } set_trade_route_value_multiplier = { which = ateoe_siberian_river_trade value = 0.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.35 } } } set_trade_route_value_multiplier = { which = ateoe_siberian_river_trade value = 0.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.50 } } } set_trade_route_value_multiplier = { which = ateoe_siberian_river_trade value = 0.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.65 } } } set_trade_route_value_multiplier = { which = ateoe_siberian_river_trade value = 0.60 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.80 } } } set_trade_route_value_multiplier = { which = ateoe_siberian_river_trade value = 0.75 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 0.95 } } } set_trade_route_value_multiplier = { which = ateoe_siberian_river_trade value = 0.90 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.08 } } } set_trade_route_value_multiplier = { which = ateoe_siberian_river_trade value = 1.00 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.22 } } } set_trade_route_value_multiplier = { which = ateoe_siberian_river_trade value = 1.15 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.38 } } } set_trade_route_value_multiplier = { which = ateoe_siberian_river_trade value = 1.30 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.55 } } } set_trade_route_value_multiplier = { which = ateoe_siberian_river_trade value = 1.45 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.72 } } } set_trade_route_value_multiplier = { which = ateoe_siberian_river_trade value = 1.65 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 1.90 } } } set_trade_route_value_multiplier = { which = ateoe_siberian_river_trade value = 1.85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_mult value = 2.10 } } } set_trade_route_value_multiplier = { which = ateoe_siberian_river_trade value = 2.00 } }
+		else = { set_trade_route_value_multiplier = { which = ateoe_siberian_river_trade value = 2.20 } }
+		if = { limit = { NOT = { check_variable = { which = tr_base value = 58 } } } set_trade_route_base_value = { which = ateoe_siberian_river_trade value = 51 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 71 } } } set_trade_route_base_value = { which = ateoe_siberian_river_trade value = 64 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 81 } } } set_trade_route_base_value = { which = ateoe_siberian_river_trade value = 76 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 91 } } } set_trade_route_base_value = { which = ateoe_siberian_river_trade value = 85 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 104 } } } set_trade_route_base_value = { which = ateoe_siberian_river_trade value = 98 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 116 } } } set_trade_route_base_value = { which = ateoe_siberian_river_trade value = 110 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 129 } } } set_trade_route_base_value = { which = ateoe_siberian_river_trade value = 123 } }
+		else_if = { limit = { NOT = { check_variable = { which = tr_base value = 144 } } } set_trade_route_base_value = { which = ateoe_siberian_river_trade value = 136 } }
+		else = { set_trade_route_base_value = { which = ateoe_siberian_river_trade value = 153 } }
+	}
+}
+
+ateoe_trade_recalc_all_routes_effect = {
+	1923 = { province_event = { id = awu_perf_opt.1 } }
+}
+
+ateoe_trade_clear_tariff_policy_effect = {
+	remove_character_modifier = ateoe_tariff_free_port
+	remove_character_modifier = ateoe_tariff_moderate
+	remove_character_modifier = ateoe_tariff_extractive
+	remove_character_modifier = ateoe_tariff_closed
+	any_demesne_province = {
+		limit = { ateoe_is_on_any_trade_route_trigger = yes }
+		remove_province_modifier = ateoe_prov_tariff_free
+		remove_province_modifier = ateoe_prov_tariff_extractive
+		remove_province_modifier = ateoe_prov_tariff_closed
+	}
+}
+
+# Helper: Activate route monopoly global flag based on ruler's best trade route province
+ateoe_trade_activate_monopoly_flag_effect = {
+	if = { limit = { any_realm_province = { trade_route = ateoe_manila_galleon_trade } } set_global_flag = ateoe_monopoly_manila }
+	else_if = { limit = { any_realm_province = { trade_route = maritime_silk_trade } } set_global_flag = ateoe_monopoly_maritime_silk }
+	else_if = { limit = { any_realm_province = { trade_route = nutmeg_trade } } set_global_flag = ateoe_monopoly_nutmeg }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_silk_road_trade } } set_global_flag = ateoe_monopoly_silk_north }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_grand_canal_trade } } set_global_flag = ateoe_monopoly_grand_canal }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_yangtze_porcelain_trade } } set_global_flag = ateoe_monopoly_yangtze }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_fujian_nanyang_trade } } set_global_flag = ateoe_monopoly_fujian }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_southern_silk_road } } set_global_flag = ateoe_monopoly_silk_south }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_east_sea_trade } } set_global_flag = ateoe_monopoly_east_sea }
+	else_if = { limit = { any_realm_province = { trade_route = tokaido_trade } } set_global_flag = ateoe_monopoly_tokaido }
+	else_if = { limit = { any_realm_province = { trade_route = saikaido_trade } } set_global_flag = ateoe_monopoly_saikaido }
+	else_if = { limit = { any_realm_province = { trade_route = higashimawari_trade } } set_global_flag = ateoe_monopoly_higashimawari }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_bengal_himalaya_trade } } set_global_flag = ateoe_monopoly_bengal_ganges }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_bay_of_bengal_trade } } set_global_flag = ateoe_monopoly_bengal_bay }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_tea_horse_road } } set_global_flag = ateoe_monopoly_tea_horse }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_jade_irrawaddy_trade } } set_global_flag = ateoe_monopoly_jade }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_borneo_sulu_trade } } set_global_flag = ateoe_monopoly_borneo }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_java_sunda_pepper_trade } } set_global_flag = ateoe_monopoly_java_sunda }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_torres_trepang_kula_trade } } set_global_flag = ateoe_monopoly_torres }
+	else_if = { limit = { any_realm_province = { trade_route = royal_thai_road_trade } } set_global_flag = ateoe_monopoly_royal_thai }
+	else_if = { limit = { any_realm_province = { trade_route = mekong_river_trade } } set_global_flag = ateoe_monopoly_mekong }
+	else_if = { limit = { any_realm_province = { trade_route = dragon_road_trade } } set_global_flag = ateoe_monopoly_dragon }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_siberian_river_trade } } set_global_flag = ateoe_monopoly_siberia }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_amur_kyakhta_tea_trade } } set_global_flag = ateoe_monopoly_kyakhta }
+}
+
+# Helper: Activate smuggling channel flag for ruler's active route
+ateoe_trade_activate_smuggle_flag_effect = {
+	if = { limit = { any_realm_province = { trade_route = ateoe_manila_galleon_trade } } set_global_flag = ateoe_smuggle_manila }
+	else_if = { limit = { any_realm_province = { trade_route = maritime_silk_trade } } set_global_flag = ateoe_smuggle_maritime_silk }
+	else_if = { limit = { any_realm_province = { trade_route = nutmeg_trade } } set_global_flag = ateoe_smuggle_nutmeg }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_fujian_nanyang_trade } } set_global_flag = ateoe_smuggle_fujian }
+	else_if = { limit = { any_realm_province = { trade_route = saikaido_trade } } set_global_flag = ateoe_smuggle_saikaido }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_bay_of_bengal_trade } } set_global_flag = ateoe_smuggle_bengal_bay }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_borneo_sulu_trade } } set_global_flag = ateoe_smuggle_borneo }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_silk_road_trade } } set_global_flag = ateoe_smuggle_silk_north }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_southern_silk_road } } set_global_flag = ateoe_smuggle_silk_south }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_grand_canal_trade } } set_global_flag = ateoe_smuggle_grand_canal }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_yangtze_porcelain_trade } } set_global_flag = ateoe_smuggle_yangtze }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_east_sea_trade } } set_global_flag = ateoe_smuggle_east_sea }
+	else_if = { limit = { any_realm_province = { trade_route = tokaido_trade } } set_global_flag = ateoe_smuggle_tokaido }
+	else_if = { limit = { any_realm_province = { trade_route = higashimawari_trade } } set_global_flag = ateoe_smuggle_higashimawari }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_bengal_himalaya_trade } } set_global_flag = ateoe_smuggle_bengal_ganges }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_tea_horse_road } } set_global_flag = ateoe_smuggle_tea_horse }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_jade_irrawaddy_trade } } set_global_flag = ateoe_smuggle_jade }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_java_sunda_pepper_trade } } set_global_flag = ateoe_smuggle_java_sunda }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_torres_trepang_kula_trade } } set_global_flag = ateoe_smuggle_torres }
+	else_if = { limit = { any_realm_province = { trade_route = royal_thai_road_trade } } set_global_flag = ateoe_smuggle_royal_thai }
+	else_if = { limit = { any_realm_province = { trade_route = mekong_river_trade } } set_global_flag = ateoe_smuggle_mekong }
+	else_if = { limit = { any_realm_province = { trade_route = dragon_road_trade } } set_global_flag = ateoe_smuggle_dragon }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_siberian_river_trade } } set_global_flag = ateoe_smuggle_siberia }
+	else_if = { limit = { any_realm_province = { trade_route = ateoe_amur_kyakhta_tea_trade } } set_global_flag = ateoe_smuggle_kyakhta }
+}
+
+ateoe_trade_clear_expired_flags_effect = {
+	# Safely decay global monopoly/smuggling flags every 8-year cycle if no longer renewed
+	clr_global_flag = ateoe_smuggle_manila
+	clr_global_flag = ateoe_smuggle_maritime_silk
+	clr_global_flag = ateoe_smuggle_nutmeg
+	clr_global_flag = ateoe_smuggle_fujian
+	clr_global_flag = ateoe_smuggle_saikaido
+	clr_global_flag = ateoe_smuggle_bengal_bay
+	clr_global_flag = ateoe_smuggle_borneo
+	clr_global_flag = ateoe_smuggle_silk_north
+	clr_global_flag = ateoe_smuggle_silk_south
+	clr_global_flag = ateoe_smuggle_grand_canal
+	clr_global_flag = ateoe_smuggle_yangtze
+	clr_global_flag = ateoe_smuggle_east_sea
+	clr_global_flag = ateoe_smuggle_tokaido
+	clr_global_flag = ateoe_smuggle_higashimawari
+	clr_global_flag = ateoe_smuggle_bengal_ganges
+	clr_global_flag = ateoe_smuggle_tea_horse
+	clr_global_flag = ateoe_smuggle_jade
+	clr_global_flag = ateoe_smuggle_java_sunda
+	clr_global_flag = ateoe_smuggle_torres
+	clr_global_flag = ateoe_smuggle_royal_thai
+	clr_global_flag = ateoe_smuggle_mekong
+	clr_global_flag = ateoe_smuggle_dragon
+	clr_global_flag = ateoe_smuggle_siberia
+	clr_global_flag = ateoe_smuggle_kyakhta
+}

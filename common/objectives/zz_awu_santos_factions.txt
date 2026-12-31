@@ -1,0 +1,174 @@
+# =============================================================================
+# Revuelta de los Santos - Faction: Demand Retirement of the Unworthy
+# =============================================================================
+
+faction_awu_santos_depose_unworthy = {
+	type = liege_titles
+
+	warning_level = 0.75
+	cancel_on_leader_death = yes
+
+	# Plotter scope (ROOT = vassal forming faction)
+	potential = {
+		religion = revuelta_de_santos
+		prisoner = no
+		is_ruler = yes
+		independent = no
+		is_landed = yes
+		is_adult = yes
+		NOT = { trait = incapable }
+		primary_title = { holy_order = no }
+		NOR = {
+			has_character_modifier = awu_santos_sin_tier_1
+			has_character_modifier = awu_santos_sin_tier_2
+			has_character_modifier = awu_santos_sin_tier_3
+			has_character_modifier = awu_santos_in_penance
+		}
+		liege = {
+			religion = revuelta_de_santos
+			primary_title = { is_vice_royalty = no }
+			NOT = { any_demesne_title = { temporary = yes } }
+			OR = {
+				has_character_modifier = awu_santos_sin_tier_2
+				has_character_modifier = awu_santos_sin_tier_3
+				excommunicated_for = ROOT
+			}
+		}
+	}
+
+	# Target scope (ROOT = liege title, FROM = plotter)
+	allow = {
+		is_primary_holder_title = yes
+		holder_scope = {
+			religion = revuelta_de_santos
+			OR = {
+				has_character_modifier = awu_santos_sin_tier_2
+				has_character_modifier = awu_santos_sin_tier_3
+				excommunicated_for = FROM
+			}
+			NOT = {
+				any_war = {
+					using_cb = overthrow_ruler
+					defender = { character = PREVPREV }
+				}
+			}
+			NOT = {
+				reverse_has_opinion_modifier = {
+					who = FROM
+					modifier = opinion_coerced_into_leaving_faction
+				}
+			}
+		}
+	}
+
+	# Faction member scope (ROOT = joiner, FROM = target title)
+	allow_join = {
+		ROOT = {
+			religion = revuelta_de_santos
+			is_ruler = yes
+			independent = no
+			is_landed = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			NOR = {
+				has_character_modifier = awu_santos_sin_tier_1
+				has_character_modifier = awu_santos_sin_tier_2
+				has_character_modifier = awu_santos_sin_tier_3
+				has_character_modifier = awu_santos_in_penance
+			}
+		}
+	}
+
+	# AI creation weight (ROOT = target title, FROM = plotter)
+	chance = {
+		factor = 1
+
+		modifier = {
+			factor = 0
+			FROM = {
+				OR = {
+					prisoner = yes
+					has_character_modifier = in_seclusion
+					trait = content
+				}
+			}
+		}
+		modifier = {
+			factor = 0
+			holder_scope = {
+				reverse_opinion = { who = FROM value = 50 }
+			}
+		}
+		modifier = {
+			factor = 2.5
+			holder_scope = { has_character_modifier = awu_santos_sin_tier_3 }
+		}
+		modifier = {
+			factor = 2.0
+			FROM = { has_character_modifier = awu_santos_pure_exemplar }
+		}
+		modifier = {
+			factor = 1.6
+			FROM = { trait = zealous }
+		}
+		modifier = {
+			factor = 1.5
+			FROM = { trait = just }
+		}
+	}
+
+	# AI membership weight (ROOT = prospective joiner, FROM = faction leader, FROMFROM = target title)
+	membership = {
+		factor = 1
+
+		modifier = {
+			factor = 0
+			OR = {
+				prisoner = yes
+				has_character_modifier = in_seclusion
+				trait = content
+			}
+		}
+		modifier = {
+			factor = 0
+			FROMFROM = {
+				holder_scope = {
+					reverse_opinion = { who = ROOT value = 40 }
+				}
+			}
+		}
+		modifier = {
+			factor = 2.5
+			FROMFROM = {
+				holder_scope = { has_character_modifier = awu_santos_sin_tier_3 }
+			}
+		}
+		modifier = {
+			factor = 2.0
+			has_character_modifier = awu_santos_pure_exemplar
+		}
+		modifier = {
+			factor = 1.6
+			trait = zealous
+		}
+		modifier = {
+			factor = 1.4
+			trait = just
+		}
+	}
+
+	success = {
+		always = no
+	}
+
+	abort = {
+		always = no
+	}
+
+	abort_effect = {
+	}
+
+	effect = {
+	}
+}

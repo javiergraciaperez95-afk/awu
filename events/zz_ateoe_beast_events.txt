@@ -1,0 +1,3350 @@
+# ATEO Expanded - Wasteland Beasts (zz_ateoe_beast_*): the monsters of the ruined East.
+# Dispatcher ateoe_beast.1 (hidden, yearly pulse list) picks a province by region/ruins and a beast; the
+# province gets a 10-year terror modifier. Beast n uses ids 10n..10n+5:
+#   +0 entry (visible, from dispatcher)  +1 tracks  +2 closing in  +3 the kill  +4 slain  +5 failure
+# Each beast has a decision (decisions/zz_ateoe_beast_decisions.txt) that opens +1 immediately.
+# 10 Tiger of Baekdu, 20 Higuma of Ezo, 30 Grey Pack, 40 Ash Boar, 50 Jiao of the Yangtze,
+# 60 Pla Buk of the Mekong, 70 Tiger of the Sundarbans, 80 Ora of Komodo, 90 Rogue Tusker of the Shan.
+
+namespace = ateoe_beast
+
+# Dispatcher (hidden, from the ateoe_beast_pulse list). One beast per realm at a time, region-keyed.
+character_event = {
+	id = ateoe_beast.1
+	only_rulers = yes
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+	prisoner = no
+
+	trigger = {
+		is_landed = yes
+		NOT = { has_character_modifier = ateoe_beast_cd }
+		OR = {
+			independent = yes
+			ai = no
+		}
+		any_realm_province = {
+			OR = { AND = { OR = { region = custom_korea region = custom_jilin region = custom_heilongjiang } } AND = { region = custom_hokkaido } AND = { kingdom = { OR = { title = k_saja_yakutia title = k_baikal_transbaikal title = k_baikal_buryatia title = k_baikal_irkutsk title = k_yenisei_taimyr_evenkia title = k_altai_ob_tomsk title = k_altai_gorny title = k_orkhon_khangai title = k_yenisei_sayan_tuva title = k_orkhon_khangai title = k_omno_govi title = k_dzungaria title = k_amdo title = k_u_tsang title = k_kham } } } AND = { OR = { has_province_modifier = ateoe_ruins_site region = world_old_japan } } AND = { OR = { region = custom_hubei region = custom_anhui region = custom_jiangsu region = custom_jiangxi region = custom_hunan region = custom_chongqing } } AND = { OR = { region = custom_old_laos region = custom_old_cambodia kingdom = { OR = { title = k_ann_gia_dhinh title = k_sia_isan } } } } AND = { kingdom = { OR = { title = k_bangladesh } } } AND = { kingdom = { OR = { title = k_jaw_bali_lombok_sumbawa } } } AND = { kingdom = { OR = { title = k_ira_shan title = k_ira_wunpawng title = k_nan_kunming title = k_ira_mandalay } } } }
+			NOR = { has_province_modifier = ateoe_beast_tiger_baekdu_terror has_province_modifier = ateoe_beast_bear_ezo_terror has_province_modifier = ateoe_beast_wolf_steppe_terror has_province_modifier = ateoe_beast_boar_oldfire_terror has_province_modifier = ateoe_beast_jiao_yangtze_terror has_province_modifier = ateoe_beast_catfish_mekong_terror has_province_modifier = ateoe_beast_tiger_sundarbans_terror has_province_modifier = ateoe_beast_ora_komodo_terror has_province_modifier = ateoe_beast_elephant_shan_terror }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_beast_cd years = 5 hidden = yes }
+		random_list = {
+			10 = {
+				trigger = { any_realm_province = { OR = { region = custom_korea region = custom_jilin region = custom_heilongjiang } NOR = { has_province_modifier = ateoe_beast_tiger_baekdu_terror has_province_modifier = ateoe_beast_bear_ezo_terror has_province_modifier = ateoe_beast_wolf_steppe_terror has_province_modifier = ateoe_beast_boar_oldfire_terror has_province_modifier = ateoe_beast_jiao_yangtze_terror has_province_modifier = ateoe_beast_catfish_mekong_terror has_province_modifier = ateoe_beast_tiger_sundarbans_terror has_province_modifier = ateoe_beast_ora_komodo_terror has_province_modifier = ateoe_beast_elephant_shan_terror } } }
+				random_realm_province = {
+					limit = { OR = { region = custom_korea region = custom_jilin region = custom_heilongjiang } NOR = { has_province_modifier = ateoe_beast_tiger_baekdu_terror has_province_modifier = ateoe_beast_bear_ezo_terror has_province_modifier = ateoe_beast_wolf_steppe_terror has_province_modifier = ateoe_beast_boar_oldfire_terror has_province_modifier = ateoe_beast_jiao_yangtze_terror has_province_modifier = ateoe_beast_catfish_mekong_terror has_province_modifier = ateoe_beast_tiger_sundarbans_terror has_province_modifier = ateoe_beast_ora_komodo_terror has_province_modifier = ateoe_beast_elephant_shan_terror } }
+					add_province_modifier = { name = ateoe_beast_tiger_baekdu_terror years = 10 }
+				}
+				character_event = { id = ateoe_beast.10 }
+			}
+			10 = {
+				trigger = { any_realm_province = { region = custom_hokkaido NOR = { has_province_modifier = ateoe_beast_tiger_baekdu_terror has_province_modifier = ateoe_beast_bear_ezo_terror has_province_modifier = ateoe_beast_wolf_steppe_terror has_province_modifier = ateoe_beast_boar_oldfire_terror has_province_modifier = ateoe_beast_jiao_yangtze_terror has_province_modifier = ateoe_beast_catfish_mekong_terror has_province_modifier = ateoe_beast_tiger_sundarbans_terror has_province_modifier = ateoe_beast_ora_komodo_terror has_province_modifier = ateoe_beast_elephant_shan_terror } } }
+				random_realm_province = {
+					limit = { region = custom_hokkaido NOR = { has_province_modifier = ateoe_beast_tiger_baekdu_terror has_province_modifier = ateoe_beast_bear_ezo_terror has_province_modifier = ateoe_beast_wolf_steppe_terror has_province_modifier = ateoe_beast_boar_oldfire_terror has_province_modifier = ateoe_beast_jiao_yangtze_terror has_province_modifier = ateoe_beast_catfish_mekong_terror has_province_modifier = ateoe_beast_tiger_sundarbans_terror has_province_modifier = ateoe_beast_ora_komodo_terror has_province_modifier = ateoe_beast_elephant_shan_terror } }
+					add_province_modifier = { name = ateoe_beast_bear_ezo_terror years = 10 }
+				}
+				character_event = { id = ateoe_beast.20 }
+			}
+			10 = {
+				trigger = { any_realm_province = { kingdom = { OR = { title = k_saja_yakutia title = k_baikal_transbaikal title = k_baikal_buryatia title = k_baikal_irkutsk title = k_yenisei_taimyr_evenkia title = k_altai_ob_tomsk title = k_altai_gorny title = k_orkhon_khangai title = k_yenisei_sayan_tuva title = k_orkhon_khangai title = k_omno_govi title = k_dzungaria title = k_amdo title = k_u_tsang title = k_kham } } NOR = { has_province_modifier = ateoe_beast_tiger_baekdu_terror has_province_modifier = ateoe_beast_bear_ezo_terror has_province_modifier = ateoe_beast_wolf_steppe_terror has_province_modifier = ateoe_beast_boar_oldfire_terror has_province_modifier = ateoe_beast_jiao_yangtze_terror has_province_modifier = ateoe_beast_catfish_mekong_terror has_province_modifier = ateoe_beast_tiger_sundarbans_terror has_province_modifier = ateoe_beast_ora_komodo_terror has_province_modifier = ateoe_beast_elephant_shan_terror } } }
+				random_realm_province = {
+					limit = { kingdom = { OR = { title = k_saja_yakutia title = k_baikal_transbaikal title = k_baikal_buryatia title = k_baikal_irkutsk title = k_yenisei_taimyr_evenkia title = k_altai_ob_tomsk title = k_altai_gorny title = k_orkhon_khangai title = k_yenisei_sayan_tuva title = k_orkhon_khangai title = k_omno_govi title = k_dzungaria title = k_amdo title = k_u_tsang title = k_kham } } NOR = { has_province_modifier = ateoe_beast_tiger_baekdu_terror has_province_modifier = ateoe_beast_bear_ezo_terror has_province_modifier = ateoe_beast_wolf_steppe_terror has_province_modifier = ateoe_beast_boar_oldfire_terror has_province_modifier = ateoe_beast_jiao_yangtze_terror has_province_modifier = ateoe_beast_catfish_mekong_terror has_province_modifier = ateoe_beast_tiger_sundarbans_terror has_province_modifier = ateoe_beast_ora_komodo_terror has_province_modifier = ateoe_beast_elephant_shan_terror } }
+					add_province_modifier = { name = ateoe_beast_wolf_steppe_terror years = 10 }
+				}
+				character_event = { id = ateoe_beast.30 }
+			}
+			10 = {
+				trigger = { any_realm_province = { OR = { has_province_modifier = ateoe_ruins_site region = world_old_japan } NOR = { has_province_modifier = ateoe_beast_tiger_baekdu_terror has_province_modifier = ateoe_beast_bear_ezo_terror has_province_modifier = ateoe_beast_wolf_steppe_terror has_province_modifier = ateoe_beast_boar_oldfire_terror has_province_modifier = ateoe_beast_jiao_yangtze_terror has_province_modifier = ateoe_beast_catfish_mekong_terror has_province_modifier = ateoe_beast_tiger_sundarbans_terror has_province_modifier = ateoe_beast_ora_komodo_terror has_province_modifier = ateoe_beast_elephant_shan_terror } } }
+				random_realm_province = {
+					limit = { OR = { has_province_modifier = ateoe_ruins_site region = world_old_japan } NOR = { has_province_modifier = ateoe_beast_tiger_baekdu_terror has_province_modifier = ateoe_beast_bear_ezo_terror has_province_modifier = ateoe_beast_wolf_steppe_terror has_province_modifier = ateoe_beast_boar_oldfire_terror has_province_modifier = ateoe_beast_jiao_yangtze_terror has_province_modifier = ateoe_beast_catfish_mekong_terror has_province_modifier = ateoe_beast_tiger_sundarbans_terror has_province_modifier = ateoe_beast_ora_komodo_terror has_province_modifier = ateoe_beast_elephant_shan_terror } }
+					add_province_modifier = { name = ateoe_beast_boar_oldfire_terror years = 10 }
+				}
+				character_event = { id = ateoe_beast.40 }
+			}
+			10 = {
+				trigger = { any_realm_province = { OR = { region = custom_hubei region = custom_anhui region = custom_jiangsu region = custom_jiangxi region = custom_hunan region = custom_chongqing } NOR = { has_province_modifier = ateoe_beast_tiger_baekdu_terror has_province_modifier = ateoe_beast_bear_ezo_terror has_province_modifier = ateoe_beast_wolf_steppe_terror has_province_modifier = ateoe_beast_boar_oldfire_terror has_province_modifier = ateoe_beast_jiao_yangtze_terror has_province_modifier = ateoe_beast_catfish_mekong_terror has_province_modifier = ateoe_beast_tiger_sundarbans_terror has_province_modifier = ateoe_beast_ora_komodo_terror has_province_modifier = ateoe_beast_elephant_shan_terror } } }
+				random_realm_province = {
+					limit = { OR = { region = custom_hubei region = custom_anhui region = custom_jiangsu region = custom_jiangxi region = custom_hunan region = custom_chongqing } NOR = { has_province_modifier = ateoe_beast_tiger_baekdu_terror has_province_modifier = ateoe_beast_bear_ezo_terror has_province_modifier = ateoe_beast_wolf_steppe_terror has_province_modifier = ateoe_beast_boar_oldfire_terror has_province_modifier = ateoe_beast_jiao_yangtze_terror has_province_modifier = ateoe_beast_catfish_mekong_terror has_province_modifier = ateoe_beast_tiger_sundarbans_terror has_province_modifier = ateoe_beast_ora_komodo_terror has_province_modifier = ateoe_beast_elephant_shan_terror } }
+					add_province_modifier = { name = ateoe_beast_jiao_yangtze_terror years = 10 }
+				}
+				character_event = { id = ateoe_beast.50 }
+			}
+			10 = {
+				trigger = { any_realm_province = { OR = { region = custom_old_laos region = custom_old_cambodia kingdom = { OR = { title = k_ann_gia_dhinh title = k_sia_isan } } } NOR = { has_province_modifier = ateoe_beast_tiger_baekdu_terror has_province_modifier = ateoe_beast_bear_ezo_terror has_province_modifier = ateoe_beast_wolf_steppe_terror has_province_modifier = ateoe_beast_boar_oldfire_terror has_province_modifier = ateoe_beast_jiao_yangtze_terror has_province_modifier = ateoe_beast_catfish_mekong_terror has_province_modifier = ateoe_beast_tiger_sundarbans_terror has_province_modifier = ateoe_beast_ora_komodo_terror has_province_modifier = ateoe_beast_elephant_shan_terror } } }
+				random_realm_province = {
+					limit = { OR = { region = custom_old_laos region = custom_old_cambodia kingdom = { OR = { title = k_ann_gia_dhinh title = k_sia_isan } } } NOR = { has_province_modifier = ateoe_beast_tiger_baekdu_terror has_province_modifier = ateoe_beast_bear_ezo_terror has_province_modifier = ateoe_beast_wolf_steppe_terror has_province_modifier = ateoe_beast_boar_oldfire_terror has_province_modifier = ateoe_beast_jiao_yangtze_terror has_province_modifier = ateoe_beast_catfish_mekong_terror has_province_modifier = ateoe_beast_tiger_sundarbans_terror has_province_modifier = ateoe_beast_ora_komodo_terror has_province_modifier = ateoe_beast_elephant_shan_terror } }
+					add_province_modifier = { name = ateoe_beast_catfish_mekong_terror years = 10 }
+				}
+				character_event = { id = ateoe_beast.60 }
+			}
+			10 = {
+				trigger = { any_realm_province = { kingdom = { OR = { title = k_bangladesh } } NOR = { has_province_modifier = ateoe_beast_tiger_baekdu_terror has_province_modifier = ateoe_beast_bear_ezo_terror has_province_modifier = ateoe_beast_wolf_steppe_terror has_province_modifier = ateoe_beast_boar_oldfire_terror has_province_modifier = ateoe_beast_jiao_yangtze_terror has_province_modifier = ateoe_beast_catfish_mekong_terror has_province_modifier = ateoe_beast_tiger_sundarbans_terror has_province_modifier = ateoe_beast_ora_komodo_terror has_province_modifier = ateoe_beast_elephant_shan_terror } } }
+				random_realm_province = {
+					limit = { kingdom = { OR = { title = k_bangladesh } } NOR = { has_province_modifier = ateoe_beast_tiger_baekdu_terror has_province_modifier = ateoe_beast_bear_ezo_terror has_province_modifier = ateoe_beast_wolf_steppe_terror has_province_modifier = ateoe_beast_boar_oldfire_terror has_province_modifier = ateoe_beast_jiao_yangtze_terror has_province_modifier = ateoe_beast_catfish_mekong_terror has_province_modifier = ateoe_beast_tiger_sundarbans_terror has_province_modifier = ateoe_beast_ora_komodo_terror has_province_modifier = ateoe_beast_elephant_shan_terror } }
+					add_province_modifier = { name = ateoe_beast_tiger_sundarbans_terror years = 10 }
+				}
+				character_event = { id = ateoe_beast.70 }
+			}
+			10 = {
+				trigger = { any_realm_province = { kingdom = { OR = { title = k_jaw_bali_lombok_sumbawa } } NOR = { has_province_modifier = ateoe_beast_tiger_baekdu_terror has_province_modifier = ateoe_beast_bear_ezo_terror has_province_modifier = ateoe_beast_wolf_steppe_terror has_province_modifier = ateoe_beast_boar_oldfire_terror has_province_modifier = ateoe_beast_jiao_yangtze_terror has_province_modifier = ateoe_beast_catfish_mekong_terror has_province_modifier = ateoe_beast_tiger_sundarbans_terror has_province_modifier = ateoe_beast_ora_komodo_terror has_province_modifier = ateoe_beast_elephant_shan_terror } } }
+				random_realm_province = {
+					limit = { kingdom = { OR = { title = k_jaw_bali_lombok_sumbawa } } NOR = { has_province_modifier = ateoe_beast_tiger_baekdu_terror has_province_modifier = ateoe_beast_bear_ezo_terror has_province_modifier = ateoe_beast_wolf_steppe_terror has_province_modifier = ateoe_beast_boar_oldfire_terror has_province_modifier = ateoe_beast_jiao_yangtze_terror has_province_modifier = ateoe_beast_catfish_mekong_terror has_province_modifier = ateoe_beast_tiger_sundarbans_terror has_province_modifier = ateoe_beast_ora_komodo_terror has_province_modifier = ateoe_beast_elephant_shan_terror } }
+					add_province_modifier = { name = ateoe_beast_ora_komodo_terror years = 10 }
+				}
+				character_event = { id = ateoe_beast.80 }
+			}
+			10 = {
+				trigger = { any_realm_province = { kingdom = { OR = { title = k_ira_shan title = k_ira_wunpawng title = k_nan_kunming title = k_ira_mandalay } } NOR = { has_province_modifier = ateoe_beast_tiger_baekdu_terror has_province_modifier = ateoe_beast_bear_ezo_terror has_province_modifier = ateoe_beast_wolf_steppe_terror has_province_modifier = ateoe_beast_boar_oldfire_terror has_province_modifier = ateoe_beast_jiao_yangtze_terror has_province_modifier = ateoe_beast_catfish_mekong_terror has_province_modifier = ateoe_beast_tiger_sundarbans_terror has_province_modifier = ateoe_beast_ora_komodo_terror has_province_modifier = ateoe_beast_elephant_shan_terror } } }
+				random_realm_province = {
+					limit = { kingdom = { OR = { title = k_ira_shan title = k_ira_wunpawng title = k_nan_kunming title = k_ira_mandalay } } NOR = { has_province_modifier = ateoe_beast_tiger_baekdu_terror has_province_modifier = ateoe_beast_bear_ezo_terror has_province_modifier = ateoe_beast_wolf_steppe_terror has_province_modifier = ateoe_beast_boar_oldfire_terror has_province_modifier = ateoe_beast_jiao_yangtze_terror has_province_modifier = ateoe_beast_catfish_mekong_terror has_province_modifier = ateoe_beast_tiger_sundarbans_terror has_province_modifier = ateoe_beast_ora_komodo_terror has_province_modifier = ateoe_beast_elephant_shan_terror } }
+					add_province_modifier = { name = ateoe_beast_elephant_shan_terror years = 10 }
+				}
+				character_event = { id = ateoe_beast.90 }
+			}
+		}
+	}
+}
+
+# Tiger of Baekdu: entry (from the dispatcher ateoe_beast.1)
+character_event = {
+	id = ateoe_beast.10
+	desc = ateoe_beast_tiger_baekdu_e_d
+	title = ateoe_beast_tiger_baekdu_e_t
+	picture = GFX_evt_ateoe_c2_beast_tiger
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_tiger_baekdu_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_e_a
+		custom_tooltip = { text = ateoe_beast_tt_hunt }
+		add_character_modifier = { name = ateoe_beast_hunting years = 1 hidden = yes }
+		character_event = { id = ateoe_beast.11 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_e_b
+		trigger = { scaled_wealth = { value = 0.2 min = 15 max = 100 } }
+		scaled_wealth = { value = -0.2 min = -15 max = -100 }
+		custom_tooltip = { text = ateoe_beast_tt_bounty }
+		random = {
+			chance = 35
+			prestige = 20
+			random_realm_province = {
+				limit = { has_province_modifier = ateoe_beast_tiger_baekdu_terror }
+				remove_province_modifier = ateoe_beast_tiger_baekdu_terror
+			}
+		}
+		ai_chance = { factor = 0.6 }
+	}
+	option = {
+		name = ateoe_beast_e_c
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+# Tiger of Baekdu: 1 tracking
+character_event = {
+	id = ateoe_beast.11
+	desc = ateoe_beast_tiger_baekdu_1_d
+	title = ateoe_beast_tiger_baekdu_1_t
+	picture = GFX_evt_ateoe_c2_beast_tiger
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_tiger_baekdu_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_tiger_baekdu_1_a
+		trigger = { scaled_wealth = { value = 0.1 min = 10 max = 60 } }
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random = { chance = 70 set_character_flag = ateoe_beast_edge1 }
+		character_event = { id = ateoe_beast.12 days = 2 }
+		ai_chance = { factor = 1.2 }
+	}
+	option = {
+		name = ateoe_beast_tiger_baekdu_1_b
+		custom_tooltip = { text = ateoe_beast_tt_risk }
+		random_list = {
+			55 = { set_character_flag = ateoe_beast_edge1 }
+			35 = { }
+			10 = { add_trait_wounded_effect = yes }
+		}
+		character_event = { id = ateoe_beast.12 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_tiger_baekdu_1_c
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random_list = {
+			50 = {
+				modifier = { factor = 1.4 learning = 12 }
+				set_character_flag = ateoe_beast_edge1
+			}
+			50 = { }
+		}
+		character_event = { id = ateoe_beast.12 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Tiger of Baekdu: 2 closing in
+character_event = {
+	id = ateoe_beast.12
+	desc = ateoe_beast_tiger_baekdu_2_d
+	title = ateoe_beast_tiger_baekdu_2_t
+	picture = GFX_evt_ateoe_c2_beast_tiger
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_tiger_baekdu_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_tiger_baekdu_2_a
+		custom_tooltip = { text = ateoe_beast_tt_risk }
+		random_list = {
+			50 = { set_character_flag = ateoe_beast_edge2 }
+			35 = { }
+			15 = {
+				modifier = { factor = 0.5 trait = brave }
+				modifier = { factor = 0.6 trait = hunter }
+				add_trait_wounded_effect = yes
+			}
+		}
+		character_event = { id = ateoe_beast.13 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_tiger_baekdu_2_b
+		trigger = { scaled_wealth = { value = 0.1 min = 10 max = 60 } }
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random = { chance = 70 set_character_flag = ateoe_beast_edge2 }
+		character_event = { id = ateoe_beast.13 days = 2 }
+		ai_chance = { factor = 1.2 }
+	}
+	option = {
+		name = ateoe_beast_tiger_baekdu_2_c
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random_list = {
+			40 = { set_character_flag = ateoe_beast_edge2 }
+			55 = { }
+			5 = { add_trait_wounded_effect = yes }
+		}
+		character_event = { id = ateoe_beast.13 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Tiger of Baekdu: 3 the kill
+character_event = {
+	id = ateoe_beast.13
+	desc = ateoe_beast_tiger_baekdu_3_d
+	title = ateoe_beast_tiger_baekdu_3_t
+	picture = GFX_evt_ateoe_c2_beast_tiger
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_tiger_baekdu_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_tiger_baekdu_3_a
+		custom_tooltip = { text = ateoe_beast_tt_danger }
+		random_list = {
+			45 = {
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge1 }
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge2 }
+				modifier = { factor = 1.3 trait = hunter }
+				modifier = { factor = 1.25 martial = 14 }
+				modifier = { factor = 0.7 trait = craven }
+				character_event = { id = ateoe_beast.14 }
+			}
+			55 = {
+				random_list = {
+					62 = { set_character_flag = ateoe_beast_f_wound }
+					25 = { set_character_flag = ateoe_beast_f_maim }
+					13 = { set_character_flag = ateoe_beast_f_death }
+				}
+				character_event = { id = ateoe_beast.15 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0.3 trait = craven }
+			modifier = { factor = 1.5 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_beast_tiger_baekdu_3_b
+		trigger = { scaled_wealth = { value = 0.15 min = 15 max = 80 } }
+		scaled_wealth = { value = -0.15 min = -15 max = -80 }
+		custom_tooltip = { text = ateoe_beast_tt_safer }
+		random_list = {
+			45 = {
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge1 }
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge2 }
+				modifier = { factor = 1.3 trait = hunter }
+				modifier = { factor = 1.25 martial = 14 }
+				modifier = { factor = 0.7 trait = craven }
+				character_event = { id = ateoe_beast.14 }
+			}
+			55 = {
+				random_list = {
+					78 = { set_character_flag = ateoe_beast_f_wound }
+					16 = { set_character_flag = ateoe_beast_f_maim }
+					6 = { set_character_flag = ateoe_beast_f_death }
+				}
+				character_event = { id = ateoe_beast.15 }
+			}
+		}
+		ai_chance = { factor = 1.4 }
+	}
+	option = {
+		name = ateoe_beast_tiger_baekdu_3_c
+		prestige = -25
+		custom_tooltip = { text = ateoe_beast_tt_quit }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+		ai_chance = { factor = 0.1 }
+	}
+}
+
+# Tiger of Baekdu: 4 success
+character_event = {
+	id = ateoe_beast.14
+	desc = ateoe_beast_tiger_baekdu_4_d
+	title = ateoe_beast_tiger_baekdu_4_t
+	picture = GFX_evt_ateoe_c2_beast_tiger
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_tiger_baekdu_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_w_a
+		custom_tooltip = { text = ateoe_beast_tt_trophy }
+		prestige = 150
+		if = {
+			limit = { NOT = { has_artifact = ateoe_beast_tiger_baekdu_trophy } }
+			add_artifact = ateoe_beast_tiger_baekdu_trophy
+		}
+		if = {
+			limit = { has_artifact = ateoe_beast_tiger_baekdu_trophy }
+			prestige = 50
+		}
+		if = {
+			limit = {
+				NOT = { trait = hunter }
+				has_any_lifestyle_trait = no
+			}
+			random = { chance = 60 add_trait = hunter }
+		}
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_tiger_baekdu_terror }
+			remove_province_modifier = ateoe_beast_tiger_baekdu_terror
+			add_province_modifier = { name = ateoe_beast_slain years = 10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_w_b
+		prestige = 100
+		remove_character_modifier = ateoe_beast_beloved
+		add_character_modifier = { name = ateoe_beast_beloved years = 10 }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_tiger_baekdu_terror }
+			remove_province_modifier = ateoe_beast_tiger_baekdu_terror
+			add_province_modifier = { name = ateoe_beast_slain years = 10 }
+		}
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+# Tiger of Baekdu: 5 failure
+character_event = {
+	id = ateoe_beast.15
+	desc = ateoe_beast_tiger_baekdu_5_d
+	title = ateoe_beast_tiger_baekdu_5_t
+	picture = GFX_evt_ateoe_c2_beast_tiger
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_tiger_baekdu_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_f_death
+		trigger = { has_character_flag = ateoe_beast_f_death }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_accident_tiger } }
+	}
+	option = {
+		name = ateoe_beast_f_maim
+		trigger = { has_character_flag = ateoe_beast_f_maim }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		prestige = -30
+		add_maimed_trait_effect = yes
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_beast_f_wound
+		trigger = { has_character_flag = ateoe_beast_f_wound }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		prestige = -30
+		add_trait_wounded_effect = yes
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+	}
+}
+
+# Higuma of Ezo: entry (from the dispatcher ateoe_beast.1)
+character_event = {
+	id = ateoe_beast.20
+	desc = ateoe_beast_bear_ezo_e_d
+	title = ateoe_beast_bear_ezo_e_t
+	picture = GFX_evt_ateoe_c2_beast_bear
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_bear_ezo_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_e_a
+		custom_tooltip = { text = ateoe_beast_tt_hunt }
+		add_character_modifier = { name = ateoe_beast_hunting years = 1 hidden = yes }
+		character_event = { id = ateoe_beast.21 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_e_b
+		trigger = { scaled_wealth = { value = 0.2 min = 15 max = 100 } }
+		scaled_wealth = { value = -0.2 min = -15 max = -100 }
+		custom_tooltip = { text = ateoe_beast_tt_bounty }
+		random = {
+			chance = 35
+			prestige = 20
+			random_realm_province = {
+				limit = { has_province_modifier = ateoe_beast_bear_ezo_terror }
+				remove_province_modifier = ateoe_beast_bear_ezo_terror
+			}
+		}
+		ai_chance = { factor = 0.6 }
+	}
+	option = {
+		name = ateoe_beast_e_c
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+# Higuma of Ezo: 1 tracking
+character_event = {
+	id = ateoe_beast.21
+	desc = ateoe_beast_bear_ezo_1_d
+	title = ateoe_beast_bear_ezo_1_t
+	picture = GFX_evt_ateoe_c2_beast_bear
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_bear_ezo_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_bear_ezo_1_a
+		trigger = { scaled_wealth = { value = 0.1 min = 10 max = 60 } }
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random = { chance = 70 set_character_flag = ateoe_beast_edge1 }
+		character_event = { id = ateoe_beast.22 days = 2 }
+		ai_chance = { factor = 1.2 }
+	}
+	option = {
+		name = ateoe_beast_bear_ezo_1_b
+		custom_tooltip = { text = ateoe_beast_tt_risk }
+		random_list = {
+			55 = { set_character_flag = ateoe_beast_edge1 }
+			35 = { }
+			10 = { add_trait_wounded_effect = yes }
+		}
+		character_event = { id = ateoe_beast.22 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_bear_ezo_1_c
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random_list = {
+			50 = {
+				modifier = { factor = 1.4 learning = 12 }
+				set_character_flag = ateoe_beast_edge1
+			}
+			50 = { }
+		}
+		character_event = { id = ateoe_beast.22 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Higuma of Ezo: 2 closing in
+character_event = {
+	id = ateoe_beast.22
+	desc = ateoe_beast_bear_ezo_2_d
+	title = ateoe_beast_bear_ezo_2_t
+	picture = GFX_evt_ateoe_c2_beast_bear
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_bear_ezo_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_bear_ezo_2_a
+		custom_tooltip = { text = ateoe_beast_tt_risk }
+		random_list = {
+			50 = { set_character_flag = ateoe_beast_edge2 }
+			35 = { }
+			15 = {
+				modifier = { factor = 0.5 trait = brave }
+				modifier = { factor = 0.6 trait = hunter }
+				add_trait_wounded_effect = yes
+			}
+		}
+		character_event = { id = ateoe_beast.23 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_bear_ezo_2_b
+		trigger = { scaled_wealth = { value = 0.1 min = 10 max = 60 } }
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random = { chance = 70 set_character_flag = ateoe_beast_edge2 }
+		character_event = { id = ateoe_beast.23 days = 2 }
+		ai_chance = { factor = 1.2 }
+	}
+	option = {
+		name = ateoe_beast_bear_ezo_2_c
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random_list = {
+			40 = { set_character_flag = ateoe_beast_edge2 }
+			55 = { }
+			5 = { add_trait_wounded_effect = yes }
+		}
+		character_event = { id = ateoe_beast.23 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Higuma of Ezo: 3 the kill
+character_event = {
+	id = ateoe_beast.23
+	desc = ateoe_beast_bear_ezo_3_d
+	title = ateoe_beast_bear_ezo_3_t
+	picture = GFX_evt_ateoe_c2_beast_bear
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_bear_ezo_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_bear_ezo_3_a
+		custom_tooltip = { text = ateoe_beast_tt_danger }
+		random_list = {
+			45 = {
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge1 }
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge2 }
+				modifier = { factor = 1.3 trait = hunter }
+				modifier = { factor = 1.25 martial = 14 }
+				modifier = { factor = 0.7 trait = craven }
+				character_event = { id = ateoe_beast.24 }
+			}
+			55 = {
+				random_list = {
+					62 = { set_character_flag = ateoe_beast_f_wound }
+					25 = { set_character_flag = ateoe_beast_f_maim }
+					13 = { set_character_flag = ateoe_beast_f_death }
+				}
+				character_event = { id = ateoe_beast.25 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0.3 trait = craven }
+			modifier = { factor = 1.5 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_beast_bear_ezo_3_b
+		trigger = { scaled_wealth = { value = 0.15 min = 15 max = 80 } }
+		scaled_wealth = { value = -0.15 min = -15 max = -80 }
+		custom_tooltip = { text = ateoe_beast_tt_safer }
+		random_list = {
+			45 = {
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge1 }
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge2 }
+				modifier = { factor = 1.3 trait = hunter }
+				modifier = { factor = 1.25 martial = 14 }
+				modifier = { factor = 0.7 trait = craven }
+				character_event = { id = ateoe_beast.24 }
+			}
+			55 = {
+				random_list = {
+					78 = { set_character_flag = ateoe_beast_f_wound }
+					16 = { set_character_flag = ateoe_beast_f_maim }
+					6 = { set_character_flag = ateoe_beast_f_death }
+				}
+				character_event = { id = ateoe_beast.25 }
+			}
+		}
+		ai_chance = { factor = 1.4 }
+	}
+	option = {
+		name = ateoe_beast_bear_ezo_3_c
+		prestige = -25
+		custom_tooltip = { text = ateoe_beast_tt_quit }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+		ai_chance = { factor = 0.1 }
+	}
+}
+
+# Higuma of Ezo: 4 success
+character_event = {
+	id = ateoe_beast.24
+	desc = ateoe_beast_bear_ezo_4_d
+	title = ateoe_beast_bear_ezo_4_t
+	picture = GFX_evt_ateoe_c2_beast_bear
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_bear_ezo_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_w_a
+		custom_tooltip = { text = ateoe_beast_tt_trophy }
+		prestige = 150
+		if = {
+			limit = { NOT = { has_artifact = ateoe_beast_bear_ezo_trophy } }
+			add_artifact = ateoe_beast_bear_ezo_trophy
+		}
+		if = {
+			limit = { has_artifact = ateoe_beast_bear_ezo_trophy }
+			prestige = 50
+		}
+		if = {
+			limit = {
+				NOT = { trait = hunter }
+				has_any_lifestyle_trait = no
+			}
+			random = { chance = 60 add_trait = hunter }
+		}
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_bear_ezo_terror }
+			remove_province_modifier = ateoe_beast_bear_ezo_terror
+			add_province_modifier = { name = ateoe_beast_slain years = 10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_w_b
+		prestige = 100
+		remove_character_modifier = ateoe_beast_beloved
+		add_character_modifier = { name = ateoe_beast_beloved years = 10 }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_bear_ezo_terror }
+			remove_province_modifier = ateoe_beast_bear_ezo_terror
+			add_province_modifier = { name = ateoe_beast_slain years = 10 }
+		}
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+# Higuma of Ezo: 5 failure
+character_event = {
+	id = ateoe_beast.25
+	desc = ateoe_beast_bear_ezo_5_d
+	title = ateoe_beast_bear_ezo_5_t
+	picture = GFX_evt_ateoe_c2_beast_bear
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_bear_ezo_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_f_death
+		trigger = { has_character_flag = ateoe_beast_f_death }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_accident_bear } }
+	}
+	option = {
+		name = ateoe_beast_f_maim
+		trigger = { has_character_flag = ateoe_beast_f_maim }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		prestige = -30
+		add_maimed_trait_effect = yes
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_beast_f_wound
+		trigger = { has_character_flag = ateoe_beast_f_wound }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		prestige = -30
+		add_trait_wounded_effect = yes
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+	}
+}
+
+# Grey Pack: entry (from the dispatcher ateoe_beast.1)
+character_event = {
+	id = ateoe_beast.30
+	desc = ateoe_beast_wolf_steppe_e_d
+	title = ateoe_beast_wolf_steppe_e_t
+	picture = GFX_evt_ateoe_c2_beast_wolf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_wolf_steppe_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_e_a
+		custom_tooltip = { text = ateoe_beast_tt_hunt }
+		add_character_modifier = { name = ateoe_beast_hunting years = 1 hidden = yes }
+		character_event = { id = ateoe_beast.31 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_e_b
+		trigger = { scaled_wealth = { value = 0.2 min = 15 max = 100 } }
+		scaled_wealth = { value = -0.2 min = -15 max = -100 }
+		custom_tooltip = { text = ateoe_beast_tt_bounty }
+		random = {
+			chance = 35
+			prestige = 20
+			random_realm_province = {
+				limit = { has_province_modifier = ateoe_beast_wolf_steppe_terror }
+				remove_province_modifier = ateoe_beast_wolf_steppe_terror
+			}
+		}
+		ai_chance = { factor = 0.6 }
+	}
+	option = {
+		name = ateoe_beast_e_c
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+# Grey Pack: 1 tracking
+character_event = {
+	id = ateoe_beast.31
+	desc = ateoe_beast_wolf_steppe_1_d
+	title = ateoe_beast_wolf_steppe_1_t
+	picture = GFX_evt_ateoe_c2_beast_wolf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_wolf_steppe_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_wolf_steppe_1_a
+		trigger = { scaled_wealth = { value = 0.1 min = 10 max = 60 } }
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random = { chance = 70 set_character_flag = ateoe_beast_edge1 }
+		character_event = { id = ateoe_beast.32 days = 2 }
+		ai_chance = { factor = 1.2 }
+	}
+	option = {
+		name = ateoe_beast_wolf_steppe_1_b
+		custom_tooltip = { text = ateoe_beast_tt_risk }
+		random_list = {
+			55 = { set_character_flag = ateoe_beast_edge1 }
+			35 = { }
+			10 = { add_trait_wounded_effect = yes }
+		}
+		character_event = { id = ateoe_beast.32 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_wolf_steppe_1_c
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random_list = {
+			50 = {
+				modifier = { factor = 1.4 learning = 12 }
+				set_character_flag = ateoe_beast_edge1
+			}
+			50 = { }
+		}
+		character_event = { id = ateoe_beast.32 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Grey Pack: 2 closing in
+character_event = {
+	id = ateoe_beast.32
+	desc = ateoe_beast_wolf_steppe_2_d
+	title = ateoe_beast_wolf_steppe_2_t
+	picture = GFX_evt_ateoe_c2_beast_wolf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_wolf_steppe_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_wolf_steppe_2_a
+		custom_tooltip = { text = ateoe_beast_tt_risk }
+		random_list = {
+			50 = { set_character_flag = ateoe_beast_edge2 }
+			35 = { }
+			15 = {
+				modifier = { factor = 0.5 trait = brave }
+				modifier = { factor = 0.6 trait = hunter }
+				add_trait_wounded_effect = yes
+			}
+		}
+		character_event = { id = ateoe_beast.33 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_wolf_steppe_2_b
+		trigger = { scaled_wealth = { value = 0.1 min = 10 max = 60 } }
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random = { chance = 70 set_character_flag = ateoe_beast_edge2 }
+		character_event = { id = ateoe_beast.33 days = 2 }
+		ai_chance = { factor = 1.2 }
+	}
+	option = {
+		name = ateoe_beast_wolf_steppe_2_c
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random_list = {
+			40 = { set_character_flag = ateoe_beast_edge2 }
+			55 = { }
+			5 = { add_trait_wounded_effect = yes }
+		}
+		character_event = { id = ateoe_beast.33 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Grey Pack: 3 the kill
+character_event = {
+	id = ateoe_beast.33
+	desc = ateoe_beast_wolf_steppe_3_d
+	title = ateoe_beast_wolf_steppe_3_t
+	picture = GFX_evt_ateoe_c2_beast_wolf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_wolf_steppe_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_wolf_steppe_3_a
+		custom_tooltip = { text = ateoe_beast_tt_danger }
+		random_list = {
+			45 = {
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge1 }
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge2 }
+				modifier = { factor = 1.3 trait = hunter }
+				modifier = { factor = 1.25 martial = 14 }
+				modifier = { factor = 0.7 trait = craven }
+				character_event = { id = ateoe_beast.34 }
+			}
+			55 = {
+				random_list = {
+					62 = { set_character_flag = ateoe_beast_f_wound }
+					25 = { set_character_flag = ateoe_beast_f_maim }
+					13 = { set_character_flag = ateoe_beast_f_death }
+				}
+				character_event = { id = ateoe_beast.35 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0.3 trait = craven }
+			modifier = { factor = 1.5 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_beast_wolf_steppe_3_b
+		trigger = { scaled_wealth = { value = 0.15 min = 15 max = 80 } }
+		scaled_wealth = { value = -0.15 min = -15 max = -80 }
+		custom_tooltip = { text = ateoe_beast_tt_safer }
+		random_list = {
+			45 = {
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge1 }
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge2 }
+				modifier = { factor = 1.3 trait = hunter }
+				modifier = { factor = 1.25 martial = 14 }
+				modifier = { factor = 0.7 trait = craven }
+				character_event = { id = ateoe_beast.34 }
+			}
+			55 = {
+				random_list = {
+					78 = { set_character_flag = ateoe_beast_f_wound }
+					16 = { set_character_flag = ateoe_beast_f_maim }
+					6 = { set_character_flag = ateoe_beast_f_death }
+				}
+				character_event = { id = ateoe_beast.35 }
+			}
+		}
+		ai_chance = { factor = 1.4 }
+	}
+	option = {
+		name = ateoe_beast_wolf_steppe_3_c
+		prestige = -25
+		custom_tooltip = { text = ateoe_beast_tt_quit }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+		ai_chance = { factor = 0.1 }
+	}
+}
+
+# Grey Pack: 4 success
+character_event = {
+	id = ateoe_beast.34
+	desc = ateoe_beast_wolf_steppe_4_d
+	title = ateoe_beast_wolf_steppe_4_t
+	picture = GFX_evt_ateoe_c2_beast_wolf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_wolf_steppe_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_w_a
+		custom_tooltip = { text = ateoe_beast_tt_trophy }
+		prestige = 150
+		if = {
+			limit = { NOT = { has_artifact = ateoe_beast_wolf_steppe_trophy } }
+			add_artifact = ateoe_beast_wolf_steppe_trophy
+		}
+		if = {
+			limit = { has_artifact = ateoe_beast_wolf_steppe_trophy }
+			prestige = 50
+		}
+		if = {
+			limit = {
+				NOT = { trait = hunter }
+				has_any_lifestyle_trait = no
+			}
+			random = { chance = 60 add_trait = hunter }
+		}
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_wolf_steppe_terror }
+			remove_province_modifier = ateoe_beast_wolf_steppe_terror
+			add_province_modifier = { name = ateoe_beast_slain years = 10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_w_b
+		prestige = 100
+		remove_character_modifier = ateoe_beast_beloved
+		add_character_modifier = { name = ateoe_beast_beloved years = 10 }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_wolf_steppe_terror }
+			remove_province_modifier = ateoe_beast_wolf_steppe_terror
+			add_province_modifier = { name = ateoe_beast_slain years = 10 }
+		}
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+# Grey Pack: 5 failure
+character_event = {
+	id = ateoe_beast.35
+	desc = ateoe_beast_wolf_steppe_5_d
+	title = ateoe_beast_wolf_steppe_5_t
+	picture = GFX_evt_ateoe_c2_beast_wolf
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_wolf_steppe_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_f_death
+		trigger = { has_character_flag = ateoe_beast_f_death }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_accident_generic_beast } }
+	}
+	option = {
+		name = ateoe_beast_f_maim
+		trigger = { has_character_flag = ateoe_beast_f_maim }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		prestige = -30
+		add_maimed_trait_effect = yes
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_beast_f_wound
+		trigger = { has_character_flag = ateoe_beast_f_wound }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		prestige = -30
+		add_trait_wounded_effect = yes
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+	}
+}
+
+# Ash Boar: entry (from the dispatcher ateoe_beast.1)
+character_event = {
+	id = ateoe_beast.40
+	desc = ateoe_beast_boar_oldfire_e_d
+	title = ateoe_beast_boar_oldfire_e_t
+	picture = GFX_evt_ateoe_c2_beast_boar
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_boar_oldfire_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_e_a
+		custom_tooltip = { text = ateoe_beast_tt_hunt }
+		add_character_modifier = { name = ateoe_beast_hunting years = 1 hidden = yes }
+		character_event = { id = ateoe_beast.41 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_e_b
+		trigger = { scaled_wealth = { value = 0.2 min = 15 max = 100 } }
+		scaled_wealth = { value = -0.2 min = -15 max = -100 }
+		custom_tooltip = { text = ateoe_beast_tt_bounty }
+		random = {
+			chance = 35
+			prestige = 20
+			random_realm_province = {
+				limit = { has_province_modifier = ateoe_beast_boar_oldfire_terror }
+				remove_province_modifier = ateoe_beast_boar_oldfire_terror
+			}
+		}
+		ai_chance = { factor = 0.6 }
+	}
+	option = {
+		name = ateoe_beast_e_c
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+# Ash Boar: 1 tracking
+character_event = {
+	id = ateoe_beast.41
+	desc = ateoe_beast_boar_oldfire_1_d
+	title = ateoe_beast_boar_oldfire_1_t
+	picture = GFX_evt_ateoe_c2_beast_boar
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_boar_oldfire_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_boar_oldfire_1_a
+		trigger = { scaled_wealth = { value = 0.1 min = 10 max = 60 } }
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random = { chance = 70 set_character_flag = ateoe_beast_edge1 }
+		character_event = { id = ateoe_beast.42 days = 2 }
+		ai_chance = { factor = 1.2 }
+	}
+	option = {
+		name = ateoe_beast_boar_oldfire_1_b
+		custom_tooltip = { text = ateoe_beast_tt_risk }
+		random_list = {
+			55 = { set_character_flag = ateoe_beast_edge1 }
+			35 = { }
+			10 = { add_trait_wounded_effect = yes }
+		}
+		character_event = { id = ateoe_beast.42 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_boar_oldfire_1_c
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random_list = {
+			50 = {
+				modifier = { factor = 1.4 learning = 12 }
+				set_character_flag = ateoe_beast_edge1
+			}
+			50 = { }
+		}
+		character_event = { id = ateoe_beast.42 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Ash Boar: 2 closing in
+character_event = {
+	id = ateoe_beast.42
+	desc = ateoe_beast_boar_oldfire_2_d
+	title = ateoe_beast_boar_oldfire_2_t
+	picture = GFX_evt_ateoe_c2_beast_boar
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_boar_oldfire_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_boar_oldfire_2_a
+		custom_tooltip = { text = ateoe_beast_tt_risk }
+		random_list = {
+			50 = { set_character_flag = ateoe_beast_edge2 }
+			35 = { }
+			15 = {
+				modifier = { factor = 0.5 trait = brave }
+				modifier = { factor = 0.6 trait = hunter }
+				add_trait_wounded_effect = yes
+			}
+		}
+		character_event = { id = ateoe_beast.43 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_boar_oldfire_2_b
+		trigger = { scaled_wealth = { value = 0.1 min = 10 max = 60 } }
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random = { chance = 70 set_character_flag = ateoe_beast_edge2 }
+		character_event = { id = ateoe_beast.43 days = 2 }
+		ai_chance = { factor = 1.2 }
+	}
+	option = {
+		name = ateoe_beast_boar_oldfire_2_c
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random_list = {
+			40 = { set_character_flag = ateoe_beast_edge2 }
+			55 = { }
+			5 = { add_trait_wounded_effect = yes }
+		}
+		character_event = { id = ateoe_beast.43 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Ash Boar: 3 the kill
+character_event = {
+	id = ateoe_beast.43
+	desc = ateoe_beast_boar_oldfire_3_d
+	title = ateoe_beast_boar_oldfire_3_t
+	picture = GFX_evt_ateoe_c2_beast_boar
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_boar_oldfire_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_boar_oldfire_3_a
+		custom_tooltip = { text = ateoe_beast_tt_danger }
+		random_list = {
+			45 = {
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge1 }
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge2 }
+				modifier = { factor = 1.3 trait = hunter }
+				modifier = { factor = 1.25 martial = 14 }
+				modifier = { factor = 0.7 trait = craven }
+				character_event = { id = ateoe_beast.44 }
+			}
+			55 = {
+				random_list = {
+					62 = { set_character_flag = ateoe_beast_f_wound }
+					25 = { set_character_flag = ateoe_beast_f_maim }
+					13 = { set_character_flag = ateoe_beast_f_death }
+				}
+				character_event = { id = ateoe_beast.45 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0.3 trait = craven }
+			modifier = { factor = 1.5 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_beast_boar_oldfire_3_b
+		trigger = { scaled_wealth = { value = 0.15 min = 15 max = 80 } }
+		scaled_wealth = { value = -0.15 min = -15 max = -80 }
+		custom_tooltip = { text = ateoe_beast_tt_safer }
+		random_list = {
+			45 = {
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge1 }
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge2 }
+				modifier = { factor = 1.3 trait = hunter }
+				modifier = { factor = 1.25 martial = 14 }
+				modifier = { factor = 0.7 trait = craven }
+				character_event = { id = ateoe_beast.44 }
+			}
+			55 = {
+				random_list = {
+					78 = { set_character_flag = ateoe_beast_f_wound }
+					16 = { set_character_flag = ateoe_beast_f_maim }
+					6 = { set_character_flag = ateoe_beast_f_death }
+				}
+				character_event = { id = ateoe_beast.45 }
+			}
+		}
+		ai_chance = { factor = 1.4 }
+	}
+	option = {
+		name = ateoe_beast_boar_oldfire_3_c
+		prestige = -25
+		custom_tooltip = { text = ateoe_beast_tt_quit }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+		ai_chance = { factor = 0.1 }
+	}
+}
+
+# Ash Boar: 4 success
+character_event = {
+	id = ateoe_beast.44
+	desc = ateoe_beast_boar_oldfire_4_d
+	title = ateoe_beast_boar_oldfire_4_t
+	picture = GFX_evt_ateoe_c2_beast_boar
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_boar_oldfire_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_w_a
+		custom_tooltip = { text = ateoe_beast_tt_trophy }
+		prestige = 150
+		if = {
+			limit = { NOT = { has_artifact = ateoe_beast_boar_oldfire_trophy } }
+			add_artifact = ateoe_beast_boar_oldfire_trophy
+		}
+		if = {
+			limit = { has_artifact = ateoe_beast_boar_oldfire_trophy }
+			prestige = 50
+		}
+		if = {
+			limit = {
+				NOT = { trait = hunter }
+				has_any_lifestyle_trait = no
+			}
+			random = { chance = 60 add_trait = hunter }
+		}
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_boar_oldfire_terror }
+			remove_province_modifier = ateoe_beast_boar_oldfire_terror
+			add_province_modifier = { name = ateoe_beast_slain years = 10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_w_b
+		prestige = 100
+		remove_character_modifier = ateoe_beast_beloved
+		add_character_modifier = { name = ateoe_beast_beloved years = 10 }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_boar_oldfire_terror }
+			remove_province_modifier = ateoe_beast_boar_oldfire_terror
+			add_province_modifier = { name = ateoe_beast_slain years = 10 }
+		}
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+# Ash Boar: 5 failure
+character_event = {
+	id = ateoe_beast.45
+	desc = ateoe_beast_boar_oldfire_5_d
+	title = ateoe_beast_boar_oldfire_5_t
+	picture = GFX_evt_ateoe_c2_beast_boar
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_boar_oldfire_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_f_death
+		trigger = { has_character_flag = ateoe_beast_f_death }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_accident_boar } }
+	}
+	option = {
+		name = ateoe_beast_f_maim
+		trigger = { has_character_flag = ateoe_beast_f_maim }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		prestige = -30
+		add_maimed_trait_effect = yes
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_beast_f_wound
+		trigger = { has_character_flag = ateoe_beast_f_wound }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		prestige = -30
+		add_trait_wounded_effect = yes
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+	}
+}
+
+# Jiao of the Yangtze: entry (from the dispatcher ateoe_beast.1)
+character_event = {
+	id = ateoe_beast.50
+	desc = ateoe_beast_jiao_yangtze_e_d
+	title = ateoe_beast_jiao_yangtze_e_t
+	picture = GFX_evt_ateoe_c2_beast_dragon
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_jiao_yangtze_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_e_a
+		custom_tooltip = { text = ateoe_beast_tt_hunt }
+		add_character_modifier = { name = ateoe_beast_hunting years = 1 hidden = yes }
+		character_event = { id = ateoe_beast.51 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_e_b
+		trigger = { scaled_wealth = { value = 0.2 min = 15 max = 100 } }
+		scaled_wealth = { value = -0.2 min = -15 max = -100 }
+		custom_tooltip = { text = ateoe_beast_tt_bounty }
+		random = {
+			chance = 35
+			prestige = 20
+			random_realm_province = {
+				limit = { has_province_modifier = ateoe_beast_jiao_yangtze_terror }
+				remove_province_modifier = ateoe_beast_jiao_yangtze_terror
+			}
+		}
+		ai_chance = { factor = 0.6 }
+	}
+	option = {
+		name = ateoe_beast_e_c
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+# Jiao of the Yangtze: 1 tracking
+character_event = {
+	id = ateoe_beast.51
+	desc = ateoe_beast_jiao_yangtze_1_d
+	title = ateoe_beast_jiao_yangtze_1_t
+	picture = GFX_evt_ateoe_c2_beast_dragon
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_jiao_yangtze_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_jiao_yangtze_1_a
+		trigger = { scaled_wealth = { value = 0.1 min = 10 max = 60 } }
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random = { chance = 70 set_character_flag = ateoe_beast_edge1 }
+		character_event = { id = ateoe_beast.52 days = 2 }
+		ai_chance = { factor = 1.2 }
+	}
+	option = {
+		name = ateoe_beast_jiao_yangtze_1_b
+		custom_tooltip = { text = ateoe_beast_tt_risk }
+		random_list = {
+			55 = { set_character_flag = ateoe_beast_edge1 }
+			35 = { }
+			10 = { add_trait_wounded_effect = yes }
+		}
+		character_event = { id = ateoe_beast.52 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_jiao_yangtze_1_c
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random_list = {
+			50 = {
+				modifier = { factor = 1.4 learning = 12 }
+				set_character_flag = ateoe_beast_edge1
+			}
+			50 = { }
+		}
+		character_event = { id = ateoe_beast.52 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Jiao of the Yangtze: 2 closing in
+character_event = {
+	id = ateoe_beast.52
+	desc = ateoe_beast_jiao_yangtze_2_d
+	title = ateoe_beast_jiao_yangtze_2_t
+	picture = GFX_evt_ateoe_c2_beast_dragon
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_jiao_yangtze_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_jiao_yangtze_2_a
+		custom_tooltip = { text = ateoe_beast_tt_risk }
+		random_list = {
+			50 = { set_character_flag = ateoe_beast_edge2 }
+			35 = { }
+			15 = {
+				modifier = { factor = 0.5 trait = brave }
+				modifier = { factor = 0.6 trait = hunter }
+				add_trait_wounded_effect = yes
+			}
+		}
+		character_event = { id = ateoe_beast.53 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_jiao_yangtze_2_b
+		trigger = { scaled_wealth = { value = 0.1 min = 10 max = 60 } }
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random = { chance = 70 set_character_flag = ateoe_beast_edge2 }
+		character_event = { id = ateoe_beast.53 days = 2 }
+		ai_chance = { factor = 1.2 }
+	}
+	option = {
+		name = ateoe_beast_jiao_yangtze_2_c
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random_list = {
+			40 = { set_character_flag = ateoe_beast_edge2 }
+			55 = { }
+			5 = { add_trait_wounded_effect = yes }
+		}
+		character_event = { id = ateoe_beast.53 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Jiao of the Yangtze: 3 the kill
+character_event = {
+	id = ateoe_beast.53
+	desc = ateoe_beast_jiao_yangtze_3_d
+	title = ateoe_beast_jiao_yangtze_3_t
+	picture = GFX_evt_ateoe_c2_beast_dragon
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_jiao_yangtze_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_jiao_yangtze_3_a
+		custom_tooltip = { text = ateoe_beast_tt_danger }
+		random_list = {
+			45 = {
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge1 }
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge2 }
+				modifier = { factor = 1.3 trait = hunter }
+				modifier = { factor = 1.25 martial = 14 }
+				modifier = { factor = 0.7 trait = craven }
+				character_event = { id = ateoe_beast.54 }
+			}
+			55 = {
+				random_list = {
+					62 = { set_character_flag = ateoe_beast_f_wound }
+					25 = { set_character_flag = ateoe_beast_f_maim }
+					13 = { set_character_flag = ateoe_beast_f_death }
+				}
+				character_event = { id = ateoe_beast.55 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0.3 trait = craven }
+			modifier = { factor = 1.5 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_beast_jiao_yangtze_3_b
+		trigger = { scaled_wealth = { value = 0.15 min = 15 max = 80 } }
+		scaled_wealth = { value = -0.15 min = -15 max = -80 }
+		custom_tooltip = { text = ateoe_beast_tt_safer }
+		random_list = {
+			45 = {
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge1 }
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge2 }
+				modifier = { factor = 1.3 trait = hunter }
+				modifier = { factor = 1.25 martial = 14 }
+				modifier = { factor = 0.7 trait = craven }
+				character_event = { id = ateoe_beast.54 }
+			}
+			55 = {
+				random_list = {
+					78 = { set_character_flag = ateoe_beast_f_wound }
+					16 = { set_character_flag = ateoe_beast_f_maim }
+					6 = { set_character_flag = ateoe_beast_f_death }
+				}
+				character_event = { id = ateoe_beast.55 }
+			}
+		}
+		ai_chance = { factor = 1.4 }
+	}
+	option = {
+		name = ateoe_beast_jiao_yangtze_3_c
+		prestige = -25
+		custom_tooltip = { text = ateoe_beast_tt_quit }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+		ai_chance = { factor = 0.1 }
+	}
+}
+
+# Jiao of the Yangtze: 4 success
+character_event = {
+	id = ateoe_beast.54
+	desc = ateoe_beast_jiao_yangtze_4_d
+	title = ateoe_beast_jiao_yangtze_4_t
+	picture = GFX_evt_ateoe_c2_beast_dragon
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_jiao_yangtze_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_w_a
+		custom_tooltip = { text = ateoe_beast_tt_trophy }
+		prestige = 150
+		if = {
+			limit = { NOT = { has_artifact = ateoe_beast_jiao_yangtze_trophy } }
+			add_artifact = ateoe_beast_jiao_yangtze_trophy
+		}
+		if = {
+			limit = { has_artifact = ateoe_beast_jiao_yangtze_trophy }
+			prestige = 50
+		}
+		if = {
+			limit = {
+				NOT = { trait = hunter }
+				has_any_lifestyle_trait = no
+			}
+			random = { chance = 60 add_trait = hunter }
+		}
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_jiao_yangtze_terror }
+			remove_province_modifier = ateoe_beast_jiao_yangtze_terror
+			add_province_modifier = { name = ateoe_beast_slain years = 10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_w_b
+		prestige = 100
+		remove_character_modifier = ateoe_beast_beloved
+		add_character_modifier = { name = ateoe_beast_beloved years = 10 }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_jiao_yangtze_terror }
+			remove_province_modifier = ateoe_beast_jiao_yangtze_terror
+			add_province_modifier = { name = ateoe_beast_slain years = 10 }
+		}
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+# Jiao of the Yangtze: 5 failure
+character_event = {
+	id = ateoe_beast.55
+	desc = ateoe_beast_jiao_yangtze_5_d
+	title = ateoe_beast_jiao_yangtze_5_t
+	picture = GFX_evt_ateoe_c2_beast_dragon
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_jiao_yangtze_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_f_death
+		trigger = { has_character_flag = ateoe_beast_f_death }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_accident_drowning } }
+	}
+	option = {
+		name = ateoe_beast_f_maim
+		trigger = { has_character_flag = ateoe_beast_f_maim }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		prestige = -30
+		add_maimed_trait_effect = yes
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_beast_f_wound
+		trigger = { has_character_flag = ateoe_beast_f_wound }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		prestige = -30
+		add_trait_wounded_effect = yes
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+	}
+}
+
+# Pla Buk of the Mekong: entry (from the dispatcher ateoe_beast.1)
+character_event = {
+	id = ateoe_beast.60
+	desc = ateoe_beast_catfish_mekong_e_d
+	title = ateoe_beast_catfish_mekong_e_t
+	picture = GFX_evt_ateoe_c2_beast_fish
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_catfish_mekong_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_e_a
+		custom_tooltip = { text = ateoe_beast_tt_hunt }
+		add_character_modifier = { name = ateoe_beast_hunting years = 1 hidden = yes }
+		character_event = { id = ateoe_beast.61 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_e_b
+		trigger = { scaled_wealth = { value = 0.2 min = 15 max = 100 } }
+		scaled_wealth = { value = -0.2 min = -15 max = -100 }
+		custom_tooltip = { text = ateoe_beast_tt_bounty }
+		random = {
+			chance = 35
+			prestige = 20
+			random_realm_province = {
+				limit = { has_province_modifier = ateoe_beast_catfish_mekong_terror }
+				remove_province_modifier = ateoe_beast_catfish_mekong_terror
+			}
+		}
+		ai_chance = { factor = 0.6 }
+	}
+	option = {
+		name = ateoe_beast_e_c
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+# Pla Buk of the Mekong: 1 tracking
+character_event = {
+	id = ateoe_beast.61
+	desc = ateoe_beast_catfish_mekong_1_d
+	title = ateoe_beast_catfish_mekong_1_t
+	picture = GFX_evt_ateoe_c2_beast_fish
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_catfish_mekong_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_catfish_mekong_1_a
+		trigger = { scaled_wealth = { value = 0.1 min = 10 max = 60 } }
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random = { chance = 70 set_character_flag = ateoe_beast_edge1 }
+		character_event = { id = ateoe_beast.62 days = 2 }
+		ai_chance = { factor = 1.2 }
+	}
+	option = {
+		name = ateoe_beast_catfish_mekong_1_b
+		custom_tooltip = { text = ateoe_beast_tt_risk }
+		random_list = {
+			55 = { set_character_flag = ateoe_beast_edge1 }
+			35 = { }
+			10 = { add_trait_wounded_effect = yes }
+		}
+		character_event = { id = ateoe_beast.62 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_catfish_mekong_1_c
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random_list = {
+			50 = {
+				modifier = { factor = 1.4 learning = 12 }
+				set_character_flag = ateoe_beast_edge1
+			}
+			50 = { }
+		}
+		character_event = { id = ateoe_beast.62 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Pla Buk of the Mekong: 2 closing in
+character_event = {
+	id = ateoe_beast.62
+	desc = ateoe_beast_catfish_mekong_2_d
+	title = ateoe_beast_catfish_mekong_2_t
+	picture = GFX_evt_ateoe_c2_beast_fish
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_catfish_mekong_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_catfish_mekong_2_a
+		custom_tooltip = { text = ateoe_beast_tt_risk }
+		random_list = {
+			50 = { set_character_flag = ateoe_beast_edge2 }
+			35 = { }
+			15 = {
+				modifier = { factor = 0.5 trait = brave }
+				modifier = { factor = 0.6 trait = hunter }
+				add_trait_wounded_effect = yes
+			}
+		}
+		character_event = { id = ateoe_beast.63 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_catfish_mekong_2_b
+		trigger = { scaled_wealth = { value = 0.1 min = 10 max = 60 } }
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random = { chance = 70 set_character_flag = ateoe_beast_edge2 }
+		character_event = { id = ateoe_beast.63 days = 2 }
+		ai_chance = { factor = 1.2 }
+	}
+	option = {
+		name = ateoe_beast_catfish_mekong_2_c
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random_list = {
+			40 = { set_character_flag = ateoe_beast_edge2 }
+			55 = { }
+			5 = { add_trait_wounded_effect = yes }
+		}
+		character_event = { id = ateoe_beast.63 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Pla Buk of the Mekong: 3 the kill
+character_event = {
+	id = ateoe_beast.63
+	desc = ateoe_beast_catfish_mekong_3_d
+	title = ateoe_beast_catfish_mekong_3_t
+	picture = GFX_evt_ateoe_c2_beast_fish
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_catfish_mekong_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_catfish_mekong_3_a
+		custom_tooltip = { text = ateoe_beast_tt_danger }
+		random_list = {
+			45 = {
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge1 }
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge2 }
+				modifier = { factor = 1.3 trait = hunter }
+				modifier = { factor = 1.25 martial = 14 }
+				modifier = { factor = 0.7 trait = craven }
+				character_event = { id = ateoe_beast.64 }
+			}
+			55 = {
+				random_list = {
+					62 = { set_character_flag = ateoe_beast_f_wound }
+					25 = { set_character_flag = ateoe_beast_f_maim }
+					13 = { set_character_flag = ateoe_beast_f_death }
+				}
+				character_event = { id = ateoe_beast.65 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0.3 trait = craven }
+			modifier = { factor = 1.5 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_beast_catfish_mekong_3_b
+		trigger = { scaled_wealth = { value = 0.15 min = 15 max = 80 } }
+		scaled_wealth = { value = -0.15 min = -15 max = -80 }
+		custom_tooltip = { text = ateoe_beast_tt_safer }
+		random_list = {
+			45 = {
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge1 }
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge2 }
+				modifier = { factor = 1.3 trait = hunter }
+				modifier = { factor = 1.25 martial = 14 }
+				modifier = { factor = 0.7 trait = craven }
+				character_event = { id = ateoe_beast.64 }
+			}
+			55 = {
+				random_list = {
+					78 = { set_character_flag = ateoe_beast_f_wound }
+					16 = { set_character_flag = ateoe_beast_f_maim }
+					6 = { set_character_flag = ateoe_beast_f_death }
+				}
+				character_event = { id = ateoe_beast.65 }
+			}
+		}
+		ai_chance = { factor = 1.4 }
+	}
+	option = {
+		name = ateoe_beast_catfish_mekong_3_c
+		prestige = -25
+		custom_tooltip = { text = ateoe_beast_tt_quit }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+		ai_chance = { factor = 0.1 }
+	}
+}
+
+# Pla Buk of the Mekong: 4 success
+character_event = {
+	id = ateoe_beast.64
+	desc = ateoe_beast_catfish_mekong_4_d
+	title = ateoe_beast_catfish_mekong_4_t
+	picture = GFX_evt_ateoe_c2_beast_fish
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_catfish_mekong_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_w_a
+		custom_tooltip = { text = ateoe_beast_tt_trophy }
+		prestige = 150
+		if = {
+			limit = { NOT = { has_artifact = ateoe_beast_catfish_mekong_trophy } }
+			add_artifact = ateoe_beast_catfish_mekong_trophy
+		}
+		if = {
+			limit = { has_artifact = ateoe_beast_catfish_mekong_trophy }
+			prestige = 50
+		}
+		if = {
+			limit = {
+				NOT = { trait = hunter }
+				has_any_lifestyle_trait = no
+			}
+			random = { chance = 60 add_trait = hunter }
+		}
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_catfish_mekong_terror }
+			remove_province_modifier = ateoe_beast_catfish_mekong_terror
+			add_province_modifier = { name = ateoe_beast_slain years = 10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_w_b
+		prestige = 100
+		remove_character_modifier = ateoe_beast_beloved
+		add_character_modifier = { name = ateoe_beast_beloved years = 10 }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_catfish_mekong_terror }
+			remove_province_modifier = ateoe_beast_catfish_mekong_terror
+			add_province_modifier = { name = ateoe_beast_slain years = 10 }
+		}
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+# Pla Buk of the Mekong: 5 failure
+character_event = {
+	id = ateoe_beast.65
+	desc = ateoe_beast_catfish_mekong_5_d
+	title = ateoe_beast_catfish_mekong_5_t
+	picture = GFX_evt_ateoe_c2_beast_fish
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_catfish_mekong_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_f_death
+		trigger = { has_character_flag = ateoe_beast_f_death }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_accident_drowning } }
+	}
+	option = {
+		name = ateoe_beast_f_maim
+		trigger = { has_character_flag = ateoe_beast_f_maim }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		prestige = -30
+		add_maimed_trait_effect = yes
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_beast_f_wound
+		trigger = { has_character_flag = ateoe_beast_f_wound }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		prestige = -30
+		add_trait_wounded_effect = yes
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+	}
+}
+
+# Tiger of the Sundarbans: entry (from the dispatcher ateoe_beast.1)
+character_event = {
+	id = ateoe_beast.70
+	desc = ateoe_beast_tiger_sundarbans_e_d
+	title = ateoe_beast_tiger_sundarbans_e_t
+	picture = GFX_evt_ateoe_c2_beast_tiger
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_tiger_sundarbans_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_e_a
+		custom_tooltip = { text = ateoe_beast_tt_hunt }
+		add_character_modifier = { name = ateoe_beast_hunting years = 1 hidden = yes }
+		character_event = { id = ateoe_beast.71 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_e_b
+		trigger = { scaled_wealth = { value = 0.2 min = 15 max = 100 } }
+		scaled_wealth = { value = -0.2 min = -15 max = -100 }
+		custom_tooltip = { text = ateoe_beast_tt_bounty }
+		random = {
+			chance = 35
+			prestige = 20
+			random_realm_province = {
+				limit = { has_province_modifier = ateoe_beast_tiger_sundarbans_terror }
+				remove_province_modifier = ateoe_beast_tiger_sundarbans_terror
+			}
+		}
+		ai_chance = { factor = 0.6 }
+	}
+	option = {
+		name = ateoe_beast_e_c
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+# Tiger of the Sundarbans: 1 tracking
+character_event = {
+	id = ateoe_beast.71
+	desc = ateoe_beast_tiger_sundarbans_1_d
+	title = ateoe_beast_tiger_sundarbans_1_t
+	picture = GFX_evt_ateoe_c2_beast_tiger
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_tiger_sundarbans_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_tiger_sundarbans_1_a
+		trigger = { scaled_wealth = { value = 0.1 min = 10 max = 60 } }
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random = { chance = 70 set_character_flag = ateoe_beast_edge1 }
+		character_event = { id = ateoe_beast.72 days = 2 }
+		ai_chance = { factor = 1.2 }
+	}
+	option = {
+		name = ateoe_beast_tiger_sundarbans_1_b
+		custom_tooltip = { text = ateoe_beast_tt_risk }
+		random_list = {
+			55 = { set_character_flag = ateoe_beast_edge1 }
+			35 = { }
+			10 = { add_trait_wounded_effect = yes }
+		}
+		character_event = { id = ateoe_beast.72 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_tiger_sundarbans_1_c
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random_list = {
+			50 = {
+				modifier = { factor = 1.4 learning = 12 }
+				set_character_flag = ateoe_beast_edge1
+			}
+			50 = { }
+		}
+		character_event = { id = ateoe_beast.72 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Tiger of the Sundarbans: 2 closing in
+character_event = {
+	id = ateoe_beast.72
+	desc = ateoe_beast_tiger_sundarbans_2_d
+	title = ateoe_beast_tiger_sundarbans_2_t
+	picture = GFX_evt_ateoe_c2_beast_tiger
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_tiger_sundarbans_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_tiger_sundarbans_2_a
+		custom_tooltip = { text = ateoe_beast_tt_risk }
+		random_list = {
+			50 = { set_character_flag = ateoe_beast_edge2 }
+			35 = { }
+			15 = {
+				modifier = { factor = 0.5 trait = brave }
+				modifier = { factor = 0.6 trait = hunter }
+				add_trait_wounded_effect = yes
+			}
+		}
+		character_event = { id = ateoe_beast.73 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_tiger_sundarbans_2_b
+		trigger = { scaled_wealth = { value = 0.1 min = 10 max = 60 } }
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random = { chance = 70 set_character_flag = ateoe_beast_edge2 }
+		character_event = { id = ateoe_beast.73 days = 2 }
+		ai_chance = { factor = 1.2 }
+	}
+	option = {
+		name = ateoe_beast_tiger_sundarbans_2_c
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random_list = {
+			40 = { set_character_flag = ateoe_beast_edge2 }
+			55 = { }
+			5 = { add_trait_wounded_effect = yes }
+		}
+		character_event = { id = ateoe_beast.73 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Tiger of the Sundarbans: 3 the kill
+character_event = {
+	id = ateoe_beast.73
+	desc = ateoe_beast_tiger_sundarbans_3_d
+	title = ateoe_beast_tiger_sundarbans_3_t
+	picture = GFX_evt_ateoe_c2_beast_tiger
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_tiger_sundarbans_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_tiger_sundarbans_3_a
+		custom_tooltip = { text = ateoe_beast_tt_danger }
+		random_list = {
+			45 = {
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge1 }
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge2 }
+				modifier = { factor = 1.3 trait = hunter }
+				modifier = { factor = 1.25 martial = 14 }
+				modifier = { factor = 0.7 trait = craven }
+				character_event = { id = ateoe_beast.74 }
+			}
+			55 = {
+				random_list = {
+					62 = { set_character_flag = ateoe_beast_f_wound }
+					25 = { set_character_flag = ateoe_beast_f_maim }
+					13 = { set_character_flag = ateoe_beast_f_death }
+				}
+				character_event = { id = ateoe_beast.75 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0.3 trait = craven }
+			modifier = { factor = 1.5 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_beast_tiger_sundarbans_3_b
+		trigger = { scaled_wealth = { value = 0.15 min = 15 max = 80 } }
+		scaled_wealth = { value = -0.15 min = -15 max = -80 }
+		custom_tooltip = { text = ateoe_beast_tt_safer }
+		random_list = {
+			45 = {
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge1 }
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge2 }
+				modifier = { factor = 1.3 trait = hunter }
+				modifier = { factor = 1.25 martial = 14 }
+				modifier = { factor = 0.7 trait = craven }
+				character_event = { id = ateoe_beast.74 }
+			}
+			55 = {
+				random_list = {
+					78 = { set_character_flag = ateoe_beast_f_wound }
+					16 = { set_character_flag = ateoe_beast_f_maim }
+					6 = { set_character_flag = ateoe_beast_f_death }
+				}
+				character_event = { id = ateoe_beast.75 }
+			}
+		}
+		ai_chance = { factor = 1.4 }
+	}
+	option = {
+		name = ateoe_beast_tiger_sundarbans_3_c
+		prestige = -25
+		custom_tooltip = { text = ateoe_beast_tt_quit }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+		ai_chance = { factor = 0.1 }
+	}
+}
+
+# Tiger of the Sundarbans: 4 success
+character_event = {
+	id = ateoe_beast.74
+	desc = ateoe_beast_tiger_sundarbans_4_d
+	title = ateoe_beast_tiger_sundarbans_4_t
+	picture = GFX_evt_ateoe_c2_beast_tiger
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_tiger_sundarbans_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_w_a
+		custom_tooltip = { text = ateoe_beast_tt_trophy }
+		prestige = 150
+		if = {
+			limit = { NOT = { has_artifact = ateoe_beast_tiger_sundarbans_trophy } }
+			add_artifact = ateoe_beast_tiger_sundarbans_trophy
+		}
+		if = {
+			limit = { has_artifact = ateoe_beast_tiger_sundarbans_trophy }
+			prestige = 50
+		}
+		if = {
+			limit = {
+				NOT = { trait = hunter }
+				has_any_lifestyle_trait = no
+			}
+			random = { chance = 60 add_trait = hunter }
+		}
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_tiger_sundarbans_terror }
+			remove_province_modifier = ateoe_beast_tiger_sundarbans_terror
+			add_province_modifier = { name = ateoe_beast_slain years = 10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_w_b
+		prestige = 100
+		remove_character_modifier = ateoe_beast_beloved
+		add_character_modifier = { name = ateoe_beast_beloved years = 10 }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_tiger_sundarbans_terror }
+			remove_province_modifier = ateoe_beast_tiger_sundarbans_terror
+			add_province_modifier = { name = ateoe_beast_slain years = 10 }
+		}
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+# Tiger of the Sundarbans: 5 failure
+character_event = {
+	id = ateoe_beast.75
+	desc = ateoe_beast_tiger_sundarbans_5_d
+	title = ateoe_beast_tiger_sundarbans_5_t
+	picture = GFX_evt_ateoe_c2_beast_tiger
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_tiger_sundarbans_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_f_death
+		trigger = { has_character_flag = ateoe_beast_f_death }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_accident_tiger } }
+	}
+	option = {
+		name = ateoe_beast_f_maim
+		trigger = { has_character_flag = ateoe_beast_f_maim }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		prestige = -30
+		add_maimed_trait_effect = yes
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_beast_f_wound
+		trigger = { has_character_flag = ateoe_beast_f_wound }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		prestige = -30
+		add_trait_wounded_effect = yes
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+	}
+}
+
+# Ora of Komodo: entry (from the dispatcher ateoe_beast.1)
+character_event = {
+	id = ateoe_beast.80
+	desc = ateoe_beast_ora_komodo_e_d
+	title = ateoe_beast_ora_komodo_e_t
+	picture = GFX_evt_ateoe_c2_beast_reptile
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_ora_komodo_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_e_a
+		custom_tooltip = { text = ateoe_beast_tt_hunt }
+		add_character_modifier = { name = ateoe_beast_hunting years = 1 hidden = yes }
+		character_event = { id = ateoe_beast.81 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_e_b
+		trigger = { scaled_wealth = { value = 0.2 min = 15 max = 100 } }
+		scaled_wealth = { value = -0.2 min = -15 max = -100 }
+		custom_tooltip = { text = ateoe_beast_tt_bounty }
+		random = {
+			chance = 35
+			prestige = 20
+			random_realm_province = {
+				limit = { has_province_modifier = ateoe_beast_ora_komodo_terror }
+				remove_province_modifier = ateoe_beast_ora_komodo_terror
+			}
+		}
+		ai_chance = { factor = 0.6 }
+	}
+	option = {
+		name = ateoe_beast_e_c
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+# Ora of Komodo: 1 tracking
+character_event = {
+	id = ateoe_beast.81
+	desc = ateoe_beast_ora_komodo_1_d
+	title = ateoe_beast_ora_komodo_1_t
+	picture = GFX_evt_ateoe_c2_beast_reptile
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_ora_komodo_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_ora_komodo_1_a
+		trigger = { scaled_wealth = { value = 0.1 min = 10 max = 60 } }
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random = { chance = 70 set_character_flag = ateoe_beast_edge1 }
+		character_event = { id = ateoe_beast.82 days = 2 }
+		ai_chance = { factor = 1.2 }
+	}
+	option = {
+		name = ateoe_beast_ora_komodo_1_b
+		custom_tooltip = { text = ateoe_beast_tt_risk }
+		random_list = {
+			55 = { set_character_flag = ateoe_beast_edge1 }
+			35 = { }
+			10 = { add_trait_wounded_effect = yes }
+		}
+		character_event = { id = ateoe_beast.82 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_ora_komodo_1_c
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random_list = {
+			50 = {
+				modifier = { factor = 1.4 learning = 12 }
+				set_character_flag = ateoe_beast_edge1
+			}
+			50 = { }
+		}
+		character_event = { id = ateoe_beast.82 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Ora of Komodo: 2 closing in
+character_event = {
+	id = ateoe_beast.82
+	desc = ateoe_beast_ora_komodo_2_d
+	title = ateoe_beast_ora_komodo_2_t
+	picture = GFX_evt_ateoe_c2_beast_reptile
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_ora_komodo_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_ora_komodo_2_a
+		custom_tooltip = { text = ateoe_beast_tt_risk }
+		random_list = {
+			50 = { set_character_flag = ateoe_beast_edge2 }
+			35 = { }
+			15 = {
+				modifier = { factor = 0.5 trait = brave }
+				modifier = { factor = 0.6 trait = hunter }
+				add_trait_wounded_effect = yes
+			}
+		}
+		character_event = { id = ateoe_beast.83 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_ora_komodo_2_b
+		trigger = { scaled_wealth = { value = 0.1 min = 10 max = 60 } }
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random = { chance = 70 set_character_flag = ateoe_beast_edge2 }
+		character_event = { id = ateoe_beast.83 days = 2 }
+		ai_chance = { factor = 1.2 }
+	}
+	option = {
+		name = ateoe_beast_ora_komodo_2_c
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random_list = {
+			40 = { set_character_flag = ateoe_beast_edge2 }
+			55 = { }
+			5 = { add_trait_wounded_effect = yes }
+		}
+		character_event = { id = ateoe_beast.83 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Ora of Komodo: 3 the kill
+character_event = {
+	id = ateoe_beast.83
+	desc = ateoe_beast_ora_komodo_3_d
+	title = ateoe_beast_ora_komodo_3_t
+	picture = GFX_evt_ateoe_c2_beast_reptile
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_ora_komodo_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_ora_komodo_3_a
+		custom_tooltip = { text = ateoe_beast_tt_danger }
+		random_list = {
+			45 = {
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge1 }
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge2 }
+				modifier = { factor = 1.3 trait = hunter }
+				modifier = { factor = 1.25 martial = 14 }
+				modifier = { factor = 0.7 trait = craven }
+				character_event = { id = ateoe_beast.84 }
+			}
+			55 = {
+				random_list = {
+					62 = { set_character_flag = ateoe_beast_f_wound }
+					25 = { set_character_flag = ateoe_beast_f_maim }
+					13 = { set_character_flag = ateoe_beast_f_death }
+				}
+				character_event = { id = ateoe_beast.85 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0.3 trait = craven }
+			modifier = { factor = 1.5 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_beast_ora_komodo_3_b
+		trigger = { scaled_wealth = { value = 0.15 min = 15 max = 80 } }
+		scaled_wealth = { value = -0.15 min = -15 max = -80 }
+		custom_tooltip = { text = ateoe_beast_tt_safer }
+		random_list = {
+			45 = {
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge1 }
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge2 }
+				modifier = { factor = 1.3 trait = hunter }
+				modifier = { factor = 1.25 martial = 14 }
+				modifier = { factor = 0.7 trait = craven }
+				character_event = { id = ateoe_beast.84 }
+			}
+			55 = {
+				random_list = {
+					78 = { set_character_flag = ateoe_beast_f_wound }
+					16 = { set_character_flag = ateoe_beast_f_maim }
+					6 = { set_character_flag = ateoe_beast_f_death }
+				}
+				character_event = { id = ateoe_beast.85 }
+			}
+		}
+		ai_chance = { factor = 1.4 }
+	}
+	option = {
+		name = ateoe_beast_ora_komodo_3_c
+		prestige = -25
+		custom_tooltip = { text = ateoe_beast_tt_quit }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+		ai_chance = { factor = 0.1 }
+	}
+}
+
+# Ora of Komodo: 4 success
+character_event = {
+	id = ateoe_beast.84
+	desc = ateoe_beast_ora_komodo_4_d
+	title = ateoe_beast_ora_komodo_4_t
+	picture = GFX_evt_ateoe_c2_beast_reptile
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_ora_komodo_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_w_a
+		custom_tooltip = { text = ateoe_beast_tt_trophy }
+		prestige = 150
+		if = {
+			limit = { NOT = { has_artifact = ateoe_beast_ora_komodo_trophy } }
+			add_artifact = ateoe_beast_ora_komodo_trophy
+		}
+		if = {
+			limit = { has_artifact = ateoe_beast_ora_komodo_trophy }
+			prestige = 50
+		}
+		if = {
+			limit = {
+				NOT = { trait = hunter }
+				has_any_lifestyle_trait = no
+			}
+			random = { chance = 60 add_trait = hunter }
+		}
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_ora_komodo_terror }
+			remove_province_modifier = ateoe_beast_ora_komodo_terror
+			add_province_modifier = { name = ateoe_beast_slain years = 10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_w_b
+		prestige = 100
+		remove_character_modifier = ateoe_beast_beloved
+		add_character_modifier = { name = ateoe_beast_beloved years = 10 }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_ora_komodo_terror }
+			remove_province_modifier = ateoe_beast_ora_komodo_terror
+			add_province_modifier = { name = ateoe_beast_slain years = 10 }
+		}
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+# Ora of Komodo: 5 failure
+character_event = {
+	id = ateoe_beast.85
+	desc = ateoe_beast_ora_komodo_5_d
+	title = ateoe_beast_ora_komodo_5_t
+	picture = GFX_evt_ateoe_c2_beast_reptile
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_ora_komodo_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_f_death
+		trigger = { has_character_flag = ateoe_beast_f_death }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_accident_generic_beast } }
+	}
+	option = {
+		name = ateoe_beast_f_maim
+		trigger = { has_character_flag = ateoe_beast_f_maim }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		prestige = -30
+		add_maimed_trait_effect = yes
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_beast_f_wound
+		trigger = { has_character_flag = ateoe_beast_f_wound }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		prestige = -30
+		add_trait_wounded_effect = yes
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+	}
+}
+
+# Rogue Tusker of the Shan: entry (from the dispatcher ateoe_beast.1)
+character_event = {
+	id = ateoe_beast.90
+	desc = ateoe_beast_elephant_shan_e_d
+	title = ateoe_beast_elephant_shan_e_t
+	picture = GFX_evt_ateoe_c2_beast_elephant
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_elephant_shan_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_e_a
+		custom_tooltip = { text = ateoe_beast_tt_hunt }
+		add_character_modifier = { name = ateoe_beast_hunting years = 1 hidden = yes }
+		character_event = { id = ateoe_beast.91 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_e_b
+		trigger = { scaled_wealth = { value = 0.2 min = 15 max = 100 } }
+		scaled_wealth = { value = -0.2 min = -15 max = -100 }
+		custom_tooltip = { text = ateoe_beast_tt_bounty }
+		random = {
+			chance = 35
+			prestige = 20
+			random_realm_province = {
+				limit = { has_province_modifier = ateoe_beast_elephant_shan_terror }
+				remove_province_modifier = ateoe_beast_elephant_shan_terror
+			}
+		}
+		ai_chance = { factor = 0.6 }
+	}
+	option = {
+		name = ateoe_beast_e_c
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+# Rogue Tusker of the Shan: 1 tracking
+character_event = {
+	id = ateoe_beast.91
+	desc = ateoe_beast_elephant_shan_1_d
+	title = ateoe_beast_elephant_shan_1_t
+	picture = GFX_evt_ateoe_c2_beast_elephant
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_elephant_shan_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_elephant_shan_1_a
+		trigger = { scaled_wealth = { value = 0.1 min = 10 max = 60 } }
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random = { chance = 70 set_character_flag = ateoe_beast_edge1 }
+		character_event = { id = ateoe_beast.92 days = 2 }
+		ai_chance = { factor = 1.2 }
+	}
+	option = {
+		name = ateoe_beast_elephant_shan_1_b
+		custom_tooltip = { text = ateoe_beast_tt_risk }
+		random_list = {
+			55 = { set_character_flag = ateoe_beast_edge1 }
+			35 = { }
+			10 = { add_trait_wounded_effect = yes }
+		}
+		character_event = { id = ateoe_beast.92 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_elephant_shan_1_c
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random_list = {
+			50 = {
+				modifier = { factor = 1.4 learning = 12 }
+				set_character_flag = ateoe_beast_edge1
+			}
+			50 = { }
+		}
+		character_event = { id = ateoe_beast.92 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Rogue Tusker of the Shan: 2 closing in
+character_event = {
+	id = ateoe_beast.92
+	desc = ateoe_beast_elephant_shan_2_d
+	title = ateoe_beast_elephant_shan_2_t
+	picture = GFX_evt_ateoe_c2_beast_elephant
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_elephant_shan_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_elephant_shan_2_a
+		custom_tooltip = { text = ateoe_beast_tt_risk }
+		random_list = {
+			50 = { set_character_flag = ateoe_beast_edge2 }
+			35 = { }
+			15 = {
+				modifier = { factor = 0.5 trait = brave }
+				modifier = { factor = 0.6 trait = hunter }
+				add_trait_wounded_effect = yes
+			}
+		}
+		character_event = { id = ateoe_beast.93 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_elephant_shan_2_b
+		trigger = { scaled_wealth = { value = 0.1 min = 10 max = 60 } }
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random = { chance = 70 set_character_flag = ateoe_beast_edge2 }
+		character_event = { id = ateoe_beast.93 days = 2 }
+		ai_chance = { factor = 1.2 }
+	}
+	option = {
+		name = ateoe_beast_elephant_shan_2_c
+		custom_tooltip = { text = ateoe_beast_tt_edge }
+		random_list = {
+			40 = { set_character_flag = ateoe_beast_edge2 }
+			55 = { }
+			5 = { add_trait_wounded_effect = yes }
+		}
+		character_event = { id = ateoe_beast.93 days = 2 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Rogue Tusker of the Shan: 3 the kill
+character_event = {
+	id = ateoe_beast.93
+	desc = ateoe_beast_elephant_shan_3_d
+	title = ateoe_beast_elephant_shan_3_t
+	picture = GFX_evt_ateoe_c2_beast_elephant
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_elephant_shan_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_elephant_shan_3_a
+		custom_tooltip = { text = ateoe_beast_tt_danger }
+		random_list = {
+			45 = {
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge1 }
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge2 }
+				modifier = { factor = 1.3 trait = hunter }
+				modifier = { factor = 1.25 martial = 14 }
+				modifier = { factor = 0.7 trait = craven }
+				character_event = { id = ateoe_beast.94 }
+			}
+			55 = {
+				random_list = {
+					62 = { set_character_flag = ateoe_beast_f_wound }
+					25 = { set_character_flag = ateoe_beast_f_maim }
+					13 = { set_character_flag = ateoe_beast_f_death }
+				}
+				character_event = { id = ateoe_beast.95 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0.3 trait = craven }
+			modifier = { factor = 1.5 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_beast_elephant_shan_3_b
+		trigger = { scaled_wealth = { value = 0.15 min = 15 max = 80 } }
+		scaled_wealth = { value = -0.15 min = -15 max = -80 }
+		custom_tooltip = { text = ateoe_beast_tt_safer }
+		random_list = {
+			45 = {
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge1 }
+				modifier = { factor = 1.35 has_character_flag = ateoe_beast_edge2 }
+				modifier = { factor = 1.3 trait = hunter }
+				modifier = { factor = 1.25 martial = 14 }
+				modifier = { factor = 0.7 trait = craven }
+				character_event = { id = ateoe_beast.94 }
+			}
+			55 = {
+				random_list = {
+					78 = { set_character_flag = ateoe_beast_f_wound }
+					16 = { set_character_flag = ateoe_beast_f_maim }
+					6 = { set_character_flag = ateoe_beast_f_death }
+				}
+				character_event = { id = ateoe_beast.95 }
+			}
+		}
+		ai_chance = { factor = 1.4 }
+	}
+	option = {
+		name = ateoe_beast_elephant_shan_3_c
+		prestige = -25
+		custom_tooltip = { text = ateoe_beast_tt_quit }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+		ai_chance = { factor = 0.1 }
+	}
+}
+
+# Rogue Tusker of the Shan: 4 success
+character_event = {
+	id = ateoe_beast.94
+	desc = ateoe_beast_elephant_shan_4_d
+	title = ateoe_beast_elephant_shan_4_t
+	picture = GFX_evt_ateoe_c2_beast_elephant
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_elephant_shan_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_w_a
+		custom_tooltip = { text = ateoe_beast_tt_trophy }
+		prestige = 150
+		if = {
+			limit = { NOT = { has_artifact = ateoe_beast_elephant_shan_trophy } }
+			add_artifact = ateoe_beast_elephant_shan_trophy
+		}
+		if = {
+			limit = { has_artifact = ateoe_beast_elephant_shan_trophy }
+			prestige = 50
+		}
+		if = {
+			limit = {
+				NOT = { trait = hunter }
+				has_any_lifestyle_trait = no
+			}
+			random = { chance = 60 add_trait = hunter }
+		}
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_elephant_shan_terror }
+			remove_province_modifier = ateoe_beast_elephant_shan_terror
+			add_province_modifier = { name = ateoe_beast_slain years = 10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_beast_w_b
+		prestige = 100
+		remove_character_modifier = ateoe_beast_beloved
+		add_character_modifier = { name = ateoe_beast_beloved years = 10 }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_elephant_shan_terror }
+			remove_province_modifier = ateoe_beast_elephant_shan_terror
+			add_province_modifier = { name = ateoe_beast_slain years = 10 }
+		}
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+# Rogue Tusker of the Shan: 5 failure
+character_event = {
+	id = ateoe_beast.95
+	desc = ateoe_beast_elephant_shan_5_d
+	title = ateoe_beast_elephant_shan_5_t
+	picture = GFX_evt_ateoe_c2_beast_elephant
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_beast_elephant_shan_terror }
+			save_event_target_as = ateoe_beast_prov
+		}
+	}
+
+	option = {
+		name = ateoe_beast_f_death
+		trigger = { has_character_flag = ateoe_beast_f_death }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_accident_generic_beast } }
+	}
+	option = {
+		name = ateoe_beast_f_maim
+		trigger = { has_character_flag = ateoe_beast_f_maim }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		prestige = -30
+		add_maimed_trait_effect = yes
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_beast_f_wound
+		trigger = { has_character_flag = ateoe_beast_f_wound }
+		remove_character_modifier = ateoe_beast_hunting
+		clr_character_flag = ateoe_beast_edge1
+		clr_character_flag = ateoe_beast_edge2
+		clr_character_flag = ateoe_beast_f_death
+		clr_character_flag = ateoe_beast_f_maim
+		clr_character_flag = ateoe_beast_f_wound
+		prestige = -30
+		add_trait_wounded_effect = yes
+		add_character_modifier = { name = ateoe_beast_failed_cd years = 3 hidden = yes }
+	}
+}

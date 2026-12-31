@@ -1,0 +1,163 @@
+# ATEO Expanded - Epidemics & Public Health Overhaul
+# Frostpunk-style 4-tier Sanitary Doctrine realm law group.
+# Works cleanly both with and without Conclave (Zeus).
+
+law_groups = {
+	sanitary_doctrine = {
+		law_type = realm
+		allowed_for_councillors = yes
+	}
+}
+
+laws = {
+	sanitary_law_0 = { # Customary Neglect (Default)
+		group = sanitary_doctrine
+		default = yes
+
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+		}
+		allow = {
+			OR = {
+				has_law = sanitary_law_1
+				has_law = sanitary_law_2
+				has_law = sanitary_law_3
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			hidden_tooltip = {
+				revoke_law = sanitary_law_1
+				revoke_law = sanitary_law_2
+				revoke_law = sanitary_law_3
+			}
+		}
+	}
+
+	sanitary_law_1 = { # Humane Hospices & Wardens
+		group = sanitary_doctrine
+
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+		}
+		allow = {
+			OR = {
+				has_law = sanitary_law_0
+				has_law = sanitary_law_2
+				has_law = sanitary_law_3
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 2 holder_scope = { OR = { trait = kind trait = charitable society_member_of = ateoe_white_thread } } }
+			modifier = { factor = 0.2 holder_scope = { OR = { trait = cruel trait = greedy } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = sanitary_law_1_tt }
+			hidden_tooltip = {
+				revoke_law = sanitary_law_0
+				revoke_law = sanitary_law_2
+				revoke_law = sanitary_law_3
+			}
+		}
+		global_tax_modifier = -0.08
+		global_revolt_risk = -0.02
+		church_opinion = 8
+		town_opinion = 5
+	}
+
+	sanitary_law_2 = { # Empirical Cordon & Mask Edicts (Wu Lien-teh Doctrine)
+		group = sanitary_doctrine
+
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+		}
+		allow = {
+			holder_scope = {
+				OR = {
+					learning = 14
+					trait = physician
+					society_member_of = ateoe_lantern_archive
+					society_member_of = ateoe_white_thread
+					has_character_flag = ateoe_epi_solved_vector
+					has_character_flag = ateoe_epi_chaired_congress
+					has_character_flag = ateoe_epi_scalpel_empiricism
+					any_owned_bloodline = { has_bloodline_flag = ateoe_plague_breaker_bl }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 3 holder_scope = { OR = { learning = 14 trait = scholar society_member_of = ateoe_lantern_archive } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = sanitary_law_2_tt }
+			hidden_tooltip = {
+				revoke_law = sanitary_law_0
+				revoke_law = sanitary_law_1
+				revoke_law = sanitary_law_3
+			}
+		}
+		global_tax_modifier = -0.05
+		tech_growth_modifier = 0.08
+		church_opinion = -5
+	}
+
+	sanitary_law_3 = { # Martial Epidemic Act ("Fire-Cleansing" - 1894 Hong Kong / 1897 Bombay)
+		group = sanitary_doctrine
+
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+		}
+		allow = {
+			holder_scope = {
+				OR = {
+					martial = 12
+					intrigue = 12
+					trait = cruel
+					trait = wroth
+					trait = arbitrary
+					trait = zealous
+					religion = sarkari
+					any_demesne_province = { has_disease = yes }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.4
+			modifier = { factor = 3 holder_scope = { OR = { trait = cruel trait = impaler religion = sarkari } } }
+			modifier = { factor = 0 holder_scope = { OR = { trait = kind trait = charitable } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = sanitary_law_3_tt }
+			hidden_tooltip = {
+				revoke_law = sanitary_law_0
+				revoke_law = sanitary_law_1
+				revoke_law = sanitary_law_2
+			}
+		}
+		global_revolt_risk = 0.03
+		vassal_opinion = -8
+		town_opinion = -10
+	}
+}

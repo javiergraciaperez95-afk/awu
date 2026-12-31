@@ -1,0 +1,1452 @@
+# ============================================================================
+# A World Unmade - 11 Succession Voting Trees & Elector Stances (Plan 01)
+# Scopes in common/succession_voting/:
+#   elector_selection / elector_vote_strength / elector_stances:
+#     ROOT = Elector (char), FROMFROM = Title
+#   candidate_trigger:
+#     ROOT = Current Holder (char), FROM = Candidate (char), FROMFROM = Title
+#   candidate_vote_score:
+#     ROOT = Elector (char), FROM = Candidate (char), FROMFROM = Title, FROMFROMFROM = Ruler's Pick
+# All R2 (-500 disqualifier safeguards), R6 (non-empty candidate fallbacks), and R8 (O(1) caps) enforced.
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# 1. GOSANKE ADOPTIVE (Japan Bakuhan / Ritsuryo - Mukoyoshi + Insei)
+# ----------------------------------------------------------------------------
+ateoe_gosanke_elective = {
+	elector_stances = {
+		stance_fudai_retainer = {
+			icon = 2
+			days = 2
+			additive_modifier = {
+				value = 8
+				localisation_key = tooltip_ateoe_stance_fudai_loyal
+				FROMFROM = { holder_scope = { reverse_opinion = { who = ROOT value = 25 } } }
+			}
+			additive_modifier = {
+				value = 5
+				localisation_key = tooltip_ateoe_stance_fudai_office
+				OR = {
+					has_job_title = job_marshal
+					has_job_title = job_chancellor
+					has_minor_title = title_ateoe_kampaku
+					has_minor_title = title_ateoe_insei_emeritus
+				}
+			}
+		}
+		stance_tozama_branch = {
+			icon = 1
+			days = 1
+			additive_modifier = {
+				value = 8
+				localisation_key = tooltip_ateoe_stance_tozama_distant
+				FROMFROM = { holder_scope = { NOT = { reverse_opinion = { who = ROOT value = 0 } } } }
+			}
+			additive_modifier = {
+				value = 4
+				localisation_key = tooltip_ateoe_stance_tozama_ambitious
+				OR = { trait = ambitious trait = proud }
+			}
+		}
+	}
+
+	elector_selection = {
+		days = -5
+		max_amount = 9
+		additive_modifier = {
+			value = 100
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 80
+			OR = {
+				trait = ateoe_insei_retired
+				has_minor_title = title_ateoe_insei_emeritus
+			}
+			FROMFROM = { holder_scope = { OR = { is_child_of = ROOT dynasty = ROOT } } }
+		}
+		additive_modifier = {
+			value = 25
+			vassal_of = FROMFROM
+			OR = {
+				has_minor_title = title_ateoe_kampaku
+				has_job_title = job_chancellor
+				has_job_title = job_marshal
+				has_job_title = job_treasurer
+			}
+		}
+		additive_modifier = {
+			value = 20
+			vassal_of = FROMFROM
+			higher_real_tier_than = COUNT
+		}
+		additive_modifier = {
+			value = 15
+			vassal_of = FROMFROM
+			FROMFROM = { holder_scope = { dynasty = ROOT } }
+		}
+	}
+
+	elector_vote_strength = {
+		days = 1
+		additive_modifier = {
+			value = 3
+			localisation_key = tooltip_ateoe_vote_shogun_head
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 3
+			localisation_key = tooltip_ateoe_vote_ogosho_insei
+			OR = {
+				trait = ateoe_insei_retired
+				has_minor_title = title_ateoe_insei_emeritus
+			}
+		}
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_kampaku
+			has_minor_title = title_ateoe_kampaku
+		}
+	}
+
+	candidate_trigger = {
+		NOT = { character = FROM }
+		FROM = {
+			dynasty = ROOT
+			is_theocracy = no
+			NOR = { trait = incapable trait = eunuch trait = monk trait = nun trait = ateoe_insei_retired }
+			OR = {
+				is_close_relative = ROOT
+				trait = ateoe_mukoyoshi_heir
+				any_liege = { character = ROOT }
+				is_ruler = no
+			}
+		}
+	}
+
+	candidate_vote_score = {
+		days = 1
+		additive_modifier = { # R2 safeguard: never waste votes on disqualified tanistry edge cases
+			value = -500
+			localisation_key = tooltip_ateoe_cand_disqualified_heir
+			FROM = {
+				OR = {
+					trait = ateoe_insei_retired
+					trait = eunuch
+					trait = incapable
+					trait = monk
+					trait = nun
+					is_theocracy = yes
+				}
+			}
+		}
+		additive_modifier = {
+			value = 45
+			localisation_key = tooltip_ateoe_cand_shogun_endorsed
+			has_elector_stance = { stance = stance_fudai_retainer title = FROMFROM }
+			FROM = { character = ROOT_FROMFROMFROM }
+		}
+		additive_modifier = {
+			value = 55
+			localisation_key = tooltip_ateoe_cand_mukoyoshi_chosen
+			FROM = { trait = ateoe_mukoyoshi_heir }
+		}
+		additive_modifier = {
+			value = 35
+			localisation_key = tooltip_ateoe_cand_gosanke_branch
+			has_elector_stance = { stance = stance_tozama_branch title = FROMFROM }
+			FROM = {
+				is_adult = yes
+				is_landed = yes
+			}
+			NOT = { FROMFROM = { holder_scope = { is_parent_of = ROOT_FROM } } }
+		}
+		additive_modifier = {
+			value = 25
+			localisation_key = tooltip_ateoe_cand_capable_heir
+			FROM = { OR = { martial = 14 stewardship = 14 } }
+		}
+		additive_modifier = {
+			value = -50
+			localisation_key = tooltip_ateoe_cand_unfit_heir
+			FROM = { OR = { NOT = { is_adult = yes } trait = imbecile trait = inbred trait = slothful } }
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 2. SECRET BOX EDICT (Sinosphere & Korea - Mimi Lichu + Yangja)
+# ----------------------------------------------------------------------------
+ateoe_secret_box_elective = {
+	elector_stances = {
+		stance_court_censor = {
+			icon = 3
+			days = 2
+			additive_modifier = {
+				value = 10
+				localisation_key = tooltip_ateoe_stance_censor_strict
+				OR = { has_minor_title = title_ateoe_yushitai_censor trait = just trait = erudite }
+			}
+		}
+		stance_palace_faction = {
+			icon = 1
+			days = 1
+			additive_modifier = {
+				value = 10
+				localisation_key = tooltip_ateoe_stance_palace_intrigue
+				OR = { has_job_title = job_spymaster trait = deceitful trait = ambitious intrigue = 13 }
+			}
+		}
+	}
+
+	elector_selection = {
+		days = -5
+		max_amount = 7
+		additive_modifier = {
+			value = 200
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 25
+			vassal_of = FROMFROM
+			OR = {
+				has_minor_title = title_ateoe_yushitai_censor
+				has_minor_title = title_grand_secretary
+				trait = grand_secretary
+				has_job_title = job_chancellor
+				has_job_title = job_treasurer
+				has_job_title = job_spymaster
+			}
+		}
+	}
+
+	elector_vote_strength = {
+		days = 1
+		additive_modifier = {
+			value = 20
+			localisation_key = tooltip_ateoe_vote_heavenly_box
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = -16
+			localisation_key = tooltip_ateoe_vote_box_weak_monarch
+			FROMFROM = { holder_scope = { character = ROOT } }
+			OR = { trait = incapable NOT = { is_adult = yes } has_character_modifier = ateoe_tainted_edict }
+		}
+		additive_modifier = {
+			value = 4
+			localisation_key = tooltip_ateoe_vote_censor_witness
+			OR = { has_minor_title = title_ateoe_yushitai_censor has_minor_title = title_grand_secretary trait = grand_secretary }
+		}
+	}
+
+	candidate_trigger = {
+		NOT = { character = FROM }
+		FROM = {
+			dynasty = ROOT
+			is_theocracy = no
+			NOR = { trait = eunuch trait = incapable trait = monk trait = nun }
+			OR = {
+				is_child_of = ROOT
+				father_even_if_dead = { is_child_of = ROOT }
+				mother_even_if_dead = { is_child_of = ROOT }
+				sibling = ROOT
+				has_character_flag = ateoe_yangja_adopted
+				has_character_flag = ateoe_sealed_edict_pick
+				NOT = {
+					ROOT = {
+						any_dynasty_member = {
+							is_alive = yes
+							NOT = { character = ROOT }
+							OR = { is_child_of = ROOT sibling = ROOT }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	candidate_vote_score = {
+		days = 1
+		additive_modifier = { # R2 safeguard
+			value = -500
+			localisation_key = tooltip_ateoe_cand_disqualified_heir
+			FROM = {
+				OR = {
+					trait = eunuch
+					trait = incapable
+					trait = monk
+					trait = nun
+					is_theocracy = yes
+				}
+			}
+		}
+		additive_modifier = {
+			value = 250
+			localisation_key = tooltip_ateoe_cand_sealed_box
+			FROM = { has_character_flag = ateoe_sealed_edict_pick }
+			OR = {
+				FROMFROM = { holder_scope = { character = ROOT } }
+				has_elector_stance = { stance = stance_court_censor title = FROMFROM }
+			}
+		}
+		additive_modifier = {
+			value = 40
+			localisation_key = tooltip_ateoe_cand_palace_puppet
+			has_elector_stance = { stance = stance_palace_faction title = FROMFROM }
+			FROM = { OR = { NOT = { is_adult = yes } trait = trusting trait = content } }
+		}
+		additive_modifier = {
+			value = 30
+			localisation_key = tooltip_ateoe_cand_ruist_virtue
+			has_elector_stance = { stance = stance_court_censor title = FROMFROM }
+			FROM = { OR = { learning = 14 stewardship = 14 trait = just trait = diligent } }
+		}
+		additive_modifier = {
+			value = -45
+			localisation_key = tooltip_ateoe_cand_mandate_unworthy
+			FROM = { OR = { trait = cruel trait = arbitrary trait = decadent trait = imbecile } }
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 3. FRONT PALACE UPARAJA (Mainland Southeast Asia - Wang Na / Hluttaw)
+# ----------------------------------------------------------------------------
+ateoe_uparaja_elective = {
+	elector_stances = {
+		stance_grand_palace = {
+			icon = 2
+			days = 2
+			additive_modifier = {
+				value = 10
+				localisation_key = tooltip_ateoe_stance_grand_palace
+				FROMFROM = { holder_scope = { reverse_opinion = { who = ROOT value = 30 } } }
+			}
+		}
+		stance_front_palace = {
+			icon = 1
+			days = 1
+			additive_modifier = {
+				value = 12
+				localisation_key = tooltip_ateoe_stance_front_palace
+				OR = {
+					has_minor_title = title_ateoe_uparaja
+					AND = {
+						is_theocracy = no
+						FROMFROM = { holder_scope = { NOT = { reverse_opinion = { who = ROOT value = 10 } } } }
+					}
+				}
+			}
+		}
+		stance_sangha_arbiter = {
+			icon = 3
+			days = 1
+			additive_modifier = {
+				value = 15
+				localisation_key = tooltip_ateoe_stance_sangha
+				OR = { is_theocracy = yes has_job_title = job_spiritual trait = zealous }
+			}
+		}
+	}
+
+	elector_selection = {
+		days = -5
+		max_amount = 9
+		additive_modifier = {
+			value = 100
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 90
+			has_minor_title = title_ateoe_uparaja
+		}
+		additive_modifier = {
+			value = 20
+			vassal_of = FROMFROM
+			OR = {
+				has_job_title = job_chancellor
+				has_job_title = job_marshal
+				has_job_title = job_spiritual
+				is_theocracy = yes
+				higher_real_tier_than = COUNT
+			}
+		}
+	}
+
+	elector_vote_strength = {
+		days = 1
+		additive_modifier = {
+			value = 3
+			localisation_key = tooltip_ateoe_vote_devaraja
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_front_palace
+			has_minor_title = title_ateoe_uparaja
+		}
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_sangha_pillar
+			FROMFROM = { has_law = mandala_ring_law_3 }
+			OR = { is_theocracy = yes has_job_title = job_spiritual }
+		}
+	}
+
+	candidate_trigger = {
+		NOT = { character = FROM }
+		FROM = {
+			dynasty = ROOT
+			is_theocracy = no
+			NOR = { trait = incapable trait = monk trait = nun }
+			OR = {
+				has_minor_title = title_ateoe_uparaja
+				is_close_relative = ROOT
+				any_claim = { title = ROOT_FROMFROM }
+				NOT = {
+					ROOT = {
+						any_dynasty_member = {
+							is_alive = yes
+							NOT = { character = ROOT }
+							is_close_relative = ROOT
+						}
+					}
+				}
+			}
+		}
+	}
+
+	candidate_vote_score = {
+		days = 1
+		additive_modifier = { # R2 safeguard
+			value = -500
+			localisation_key = tooltip_ateoe_cand_disqualified_heir
+			FROM = {
+				OR = {
+					trait = incapable
+					trait = monk
+					trait = nun
+					is_theocracy = yes
+				}
+			}
+		}
+		additive_modifier = {
+			value = 120
+			localisation_key = tooltip_ateoe_cand_is_uparaja
+			FROM = { has_minor_title = title_ateoe_uparaja }
+		}
+		additive_modifier = {
+			value = 45
+			localisation_key = tooltip_ateoe_cand_grand_palace_pick
+			has_elector_stance = { stance = stance_grand_palace title = FROMFROM }
+			FROM = { character = ROOT_FROMFROMFROM }
+		}
+		additive_modifier = {
+			value = 35
+			localisation_key = tooltip_ateoe_cand_martial_brother
+			has_elector_stance = { stance = stance_front_palace title = FROMFROM }
+			FROM = { martial = 12 }
+			FROMFROM = { holder_scope = { sibling = ROOT_FROM } }
+		}
+		additive_modifier = {
+			value = 40
+			localisation_key = tooltip_ateoe_cand_dharmaraja_karma
+			has_elector_stance = { stance = stance_sangha_arbiter title = FROMFROM }
+			FROM = { OR = { piety = 350 trait = just trait = charitable trait = patient } }
+		}
+		additive_modifier = {
+			value = -60
+			localisation_key = tooltip_ateoe_cand_eclipse_risk
+			FROM = { OR = { NOT = { is_adult = yes } NOT = { prestige = 100 } trait = craven } }
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 4. MATRILINEAL AVUNCULAR (Minangkabau Pusako / Kerala Marumakkathayam)
+# ----------------------------------------------------------------------------
+ateoe_pusako_avuncular_elective = {
+	elector_stances = {
+		stance_bundo_kanduang = {
+			icon = 2
+			days = 2
+			additive_modifier = {
+				value = 15
+				localisation_key = tooltip_ateoe_stance_matriarch
+				is_female = yes
+			}
+			additive_modifier = {
+				value = 6
+				localisation_key = tooltip_ateoe_stance_matriarch_pious
+				OR = { trait = just trait = kind has_job_title = job_spiritual }
+			}
+		}
+		stance_datuk_merantau = {
+			icon = 3
+			days = 1
+			additive_modifier = {
+				value = 10
+				localisation_key = tooltip_ateoe_stance_merantau
+				is_female = no
+				OR = { diplomacy = 12 stewardship = 12 prestige = 300 }
+			}
+		}
+	}
+
+	elector_selection = {
+		days = -5
+		max_amount = 9
+		additive_modifier = {
+			value = 100
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = { # Senior dynasty women (Bundo Kanduang / Attingal Ranis) vote even if unlanded
+			value = 40
+			is_female = yes
+			is_adult = yes
+			FROMFROM = {
+				holder_scope = {
+					dynasty = ROOT
+					is_liege_or_above = ROOT
+				}
+			}
+		}
+		additive_modifier = { # Landed clan chiefs (Panghulu / Nairs)
+			value = 20
+			vassal_of = FROMFROM
+			higher_real_tier_than = BARON
+		}
+	}
+
+	elector_vote_strength = {
+		days = 1
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_clan_head
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_senior_matriarch
+			is_female = yes
+			FROMFROM = {
+				holder_scope = {
+					OR = { is_child_of = ROOT sibling = ROOT }
+					dynasty = ROOT
+				}
+			}
+		}
+	}
+
+	candidate_trigger = {
+		NOT = { character = FROM }
+		FROM = {
+			dynasty = ROOT
+			is_theocracy = no
+			NOT = { trait = incapable }
+			# Male holder excludes his own biological children WHENEVER a dynastic sibling or sister's child lives (R6 fallback)
+			OR = {
+				ROOT = { is_female = yes }
+				NOT = { is_child_of = ROOT }
+				NOT = {
+					ROOT = {
+						any_dynasty_member = {
+							is_alive = yes
+							NOT = { character = ROOT }
+							NOT = { is_child_of = ROOT }
+							OR = {
+								sibling = ROOT
+								mother_even_if_dead = { sibling = ROOT }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	candidate_vote_score = {
+		days = 1
+		additive_modifier = { # R2 safeguard
+			value = -500
+			localisation_key = tooltip_ateoe_cand_disqualified_heir
+			FROM = { OR = { trait = incapable is_theocracy = yes } }
+		}
+		additive_modifier = { # Kemenakan: sister's child (PREV = FROMFROM, PREVPREV = mother_even_if_dead)
+			value = 85
+			localisation_key = tooltip_ateoe_cand_sisters_child
+			FROM = {
+				mother_even_if_dead = {
+					FROMFROM = { holder_scope = { sibling = PREVPREV } }
+				}
+			}
+		}
+		additive_modifier = { # Maternal sibling (Travancore lateral order before nephews)
+			value = 65
+			localisation_key = tooltip_ateoe_cand_maternal_sibling
+			FROMFROM = { holder_scope = { sibling = ROOT_FROM } }
+		}
+		additive_modifier = { # Female ruler passes Pusako directly to her daughters
+			value = 75
+			localisation_key = tooltip_ateoe_cand_matriarch_daughter
+			FROM = { is_female = yes }
+			FROMFROM = { holder_scope = { is_female = yes is_parent_of = ROOT_FROM } }
+		}
+		additive_modifier = { # Male ruler's own children belong to their mother's clan, not his Pusako
+			value = -180
+			localisation_key = tooltip_ateoe_cand_paternal_son_excluded
+			FROMFROM = { holder_scope = { is_female = no is_parent_of = ROOT_FROM } }
+		}
+		additive_modifier = {
+			value = 25
+			localisation_key = tooltip_ateoe_cand_merantau_proven
+			has_elector_stance = { stance = stance_datuk_merantau title = FROMFROM }
+			FROM = { OR = { stewardship = 13 diplomacy = 13 prestige = 400 } }
+		}
+		additive_modifier = {
+			value = 25
+			localisation_key = tooltip_ateoe_cand_pusako_virtue
+			has_elector_stance = { stance = stance_bundo_kanduang title = FROMFROM }
+			FROM = { OR = { is_female = yes trait = just trait = charitable } }
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 5. GILIRAN ROTATIONAL (Malaysian Confederacy / Nusantara - Majlis Raja-Raja)
+# ----------------------------------------------------------------------------
+ateoe_giliran_rotational = {
+	elector_selection = {
+		days = -5
+		max_amount = 10
+		additive_modifier = {
+			value = 100
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 40
+			vassal_of = FROMFROM
+			has_minor_title = title_ateoe_raja_muda
+		}
+		additive_modifier = {
+			value = 30
+			vassal_of = FROMFROM
+			OR = {
+				has_minor_title = title_confederation_diet_member
+				has_minor_title = title_ateoe_raja_dihilir
+				higher_real_tier_than = COUNT
+			}
+		}
+	}
+
+	elector_vote_strength = {
+		days = 1
+		additive_modifier = {
+			value = 1
+			localisation_key = tooltip_ateoe_vote_agong_tiebreak
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 1
+			localisation_key = tooltip_ateoe_vote_majlis_sultan
+			higher_real_tier_than = DUKE
+		}
+	}
+
+	candidate_trigger = {
+		NOT = { character = FROM }
+		FROM = {
+			is_adult = yes
+			is_theocracy = no
+			is_republic = no
+			NOT = { trait = incapable }
+			OR = {
+				AND = {
+					vassal_of = ROOT_FROMFROM
+					higher_real_tier_than = COUNT
+				}
+				has_minor_title = title_ateoe_raja_muda
+				has_minor_title = title_ateoe_raja_dihilir
+				is_close_relative = ROOT
+				AND = {
+					vassal_of = ROOT_FROMFROM
+					higher_real_tier_than = BARON
+				}
+			}
+		}
+	}
+
+	candidate_vote_score = {
+		days = 1
+		additive_modifier = { # Rotational exclusion: reigning or recently-served house waits its turn
+			value = -250
+			localisation_key = tooltip_ateoe_cand_turn_already_served
+			OR = {
+				FROM = { has_character_modifier = ateoe_giliran_turn_served }
+				FROMFROM = { holder_scope = { dynasty = ROOT_FROM } }
+			}
+		}
+		additive_modifier = {
+			value = 120
+			localisation_key = tooltip_ateoe_cand_raja_muda
+			FROM = {
+				has_minor_title = title_ateoe_raja_muda
+				NOT = { has_character_modifier = ateoe_giliran_turn_served }
+			}
+		}
+		additive_modifier = {
+			value = 50
+			localisation_key = tooltip_ateoe_cand_raja_dihilir
+			FROM = {
+				has_minor_title = title_ateoe_raja_dihilir
+				NOT = { has_character_modifier = ateoe_giliran_turn_served }
+			}
+		}
+		additive_modifier = {
+			value = 30
+			localisation_key = tooltip_ateoe_cand_senior_sultan
+			FROM = {
+				age = 35
+				prestige = 500
+				NOT = { has_character_modifier = ateoe_giliran_turn_served }
+			}
+		}
+		additive_modifier = {
+			value = -100
+			localisation_key = tooltip_ateoe_cand_derhaka_shame
+			FROM = { has_character_modifier = ateoe_derhaka_shame }
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 6. HADAT CONTRACTUAL (Sulawesi Bugis / Philippines / Borneo - Siri' Pact)
+# ----------------------------------------------------------------------------
+ateoe_hadat_contractual = {
+	elector_stances = {
+		stance_hadat_siri_guardian = {
+			icon = 1
+			days = 1
+			additive_modifier = {
+				value = 12
+				localisation_key = tooltip_ateoe_stance_siri_broken
+				FROMFROM = {
+					holder_scope = {
+						OR = {
+							has_character_modifier = ateoe_hadat_oath_broken
+							has_character_modifier = ateoe_derhaka_shame
+							NOT = { reverse_opinion = { who = ROOT value = -15 } }
+						}
+					}
+				}
+			}
+			additive_modifier = {
+				value = 5
+				localisation_key = tooltip_ateoe_stance_siri_just
+				OR = { trait = just trait = proud }
+			}
+		}
+		stance_hadat_maritime = {
+			icon = 3
+			days = 1
+			additive_modifier = {
+				value = 10
+				localisation_key = tooltip_ateoe_stance_hadat_port
+				OR = { has_minor_title = title_ateoe_syahbandar is_republic = yes stewardship = 13 }
+			}
+		}
+		stance_hadat_blood_compact = {
+			icon = 2
+			days = 2
+			additive_modifier = {
+				value = 12
+				localisation_key = tooltip_ateoe_stance_sanduguan
+				FROMFROM = {
+					holder_scope = {
+						OR = {
+							has_opinion_modifier = { who = ROOT modifier = opinion_ateoe_sanduguan_brother }
+							reverse_opinion = { who = ROOT value = 35 }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	elector_selection = {
+		days = -5
+		max_amount = 8
+		additive_modifier = {
+			value = 100
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 35
+			vassal_of = FROMFROM
+			has_minor_title = title_ateoe_syahbandar
+		}
+		additive_modifier = {
+			value = 20
+			vassal_of = FROMFROM
+			higher_real_tier_than = BARON
+		}
+	}
+
+	elector_vote_strength = {
+		days = 1
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_datu_contract
+			FROMFROM = { holder_scope = { character = ROOT } }
+			NOT = { has_character_modifier = ateoe_hadat_oath_broken }
+		}
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_syahbandar
+			has_minor_title = title_ateoe_syahbandar
+		}
+	}
+
+	candidate_trigger = {
+		NOT = { character = FROM }
+		FROM = {
+			is_adult = yes
+			is_theocracy = no
+			NOT = { trait = incapable }
+			OR = {
+				is_close_relative = ROOT
+				vassal_of = ROOT_FROMFROM
+				has_minor_title = title_ateoe_syahbandar
+			}
+		}
+	}
+
+	candidate_vote_score = {
+		days = 1
+		additive_modifier = {
+			value = 50
+			localisation_key = tooltip_ateoe_cand_sanduguan_loyalty
+			has_elector_stance = { stance = stance_hadat_blood_compact title = FROMFROM }
+			FROM = { character = ROOT_FROMFROMFROM }
+		}
+		additive_modifier = {
+			value = 45
+			localisation_key = tooltip_ateoe_cand_siri_honor
+			has_elector_stance = { stance = stance_hadat_siri_guardian title = FROMFROM }
+			FROM = { OR = { trait = just trait = honest trait = brave } }
+		}
+		additive_modifier = {
+			value = 40
+			localisation_key = tooltip_ateoe_cand_maritime_broker
+			has_elector_stance = { stance = stance_hadat_maritime title = FROMFROM }
+			FROM = { OR = { stewardship = 14 diplomacy = 14 has_minor_title = title_ateoe_syahbandar } }
+		}
+		additive_modifier = {
+			value = -90
+			localisation_key = tooltip_ateoe_cand_siri_violator
+			FROM = {
+				OR = {
+					trait = cruel
+					trait = arbitrary
+					trait = deceitful
+					trait = kinslayer
+					has_character_modifier = ateoe_derhaka_shame
+					has_character_modifier = ateoe_hadat_oath_broken
+				}
+			}
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 7. ROLLKRAM SENIORITY (India & Nepal - Class A/B/C Lateral Roll + Mukhtiyar)
+# ----------------------------------------------------------------------------
+ateoe_rollkram_elective = {
+	elector_selection = {
+		days = -5
+		max_amount = 7
+		additive_modifier = {
+			value = 100
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 45
+			has_minor_title = title_ateoe_mukhtiyar
+		}
+		additive_modifier = {
+			value = 25
+			is_adult = yes
+			NOT = { trait = ateoe_roll_class_c }
+			FROMFROM = {
+				holder_scope = {
+					dynasty = ROOT
+					is_liege_or_above = ROOT
+				}
+			}
+		}
+		additive_modifier = {
+			value = 20
+			vassal_of = FROMFROM
+			has_minor_title = title_ateoe_political_resident
+		}
+	}
+
+	elector_vote_strength = {
+		days = 1
+		additive_modifier = {
+			value = 3
+			localisation_key = tooltip_ateoe_vote_maharaja_roll
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_mukhtiyar
+			has_minor_title = title_ateoe_mukhtiyar
+		}
+	}
+
+	candidate_trigger = {
+		NOT = { character = FROM }
+		FROM = {
+			dynasty = ROOT
+			is_theocracy = no
+			NOT = { trait = incapable }
+		}
+	}
+
+	candidate_vote_score = {
+		days = 1
+		additive_modifier = { # R2 safeguard
+			value = -500
+			localisation_key = tooltip_ateoe_cand_disqualified_heir
+			FROM = { OR = { trait = incapable is_theocracy = yes } }
+		}
+		additive_modifier = {
+			value = 75
+			localisation_key = tooltip_ateoe_cand_mukhtiyar_roll
+			FROM = { has_minor_title = title_ateoe_mukhtiyar }
+		}
+		additive_modifier = {
+			value = 50
+			localisation_key = tooltip_ateoe_cand_lateral_sibling
+			FROMFROM = { holder_scope = { sibling = ROOT_FROM } }
+		}
+		additive_modifier = {
+			value = 25
+			localisation_key = tooltip_ateoe_cand_roll_senior_35
+			FROM = { age = 35 NOT = { age = 50 } }
+		}
+		additive_modifier = {
+			value = 40
+			localisation_key = tooltip_ateoe_cand_roll_senior_50
+			FROM = { age = 50 }
+		}
+		additive_modifier = {
+			value = 45
+			localisation_key = tooltip_ateoe_cand_roll_class_a
+			FROM = {
+				NOR = { trait = bastard trait = legit_bastard trait = child_of_consort trait = ateoe_roll_class_c }
+				mother_even_if_dead = { is_lowborn = no }
+			}
+		}
+		additive_modifier = {
+			value = -160
+			localisation_key = tooltip_ateoe_cand_roll_class_c
+			FROM = { OR = { trait = ateoe_roll_class_c trait = bastard } }
+		}
+		additive_modifier = {
+			value = -60
+			localisation_key = tooltip_ateoe_cand_roll_minor
+			FROM = { NOT = { is_adult = yes } }
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 8. MERIT GAZETTE EXAM (Sarkari Collectorate & Industrial Syndicate)
+# ----------------------------------------------------------------------------
+ateoe_merit_gazette_elective = {
+	elector_selection = {
+		days = -5
+		max_amount = 9
+		additive_modifier = {
+			value = 100
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 40
+			vassal_of = FROMFROM
+			OR = {
+				has_minor_title = title_ateoe_district_collector
+				has_minor_title = title_ateoe_cncl_engineer
+				has_job_title = job_treasurer
+				has_job_title = job_chancellor
+				has_job_title = job_spiritual
+			}
+		}
+		additive_modifier = {
+			value = 20
+			vassal_of = FROMFROM
+			higher_real_tier_than = BARON
+			OR = { stewardship = 11 learning = 11 }
+		}
+	}
+
+	elector_vote_strength = {
+		days = 1
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_director_general
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_chief_examiner
+			OR = {
+				has_minor_title = title_ateoe_district_collector
+				has_minor_title = title_ateoe_cncl_engineer
+			}
+		}
+	}
+
+	candidate_trigger = {
+		NOT = { character = FROM }
+		FROM = {
+			is_adult = yes
+			is_theocracy = no
+			NOR = { trait = incapable trait = imbecile trait = inbred }
+			OR = {
+				vassal_of = ROOT_FROMFROM
+				is_close_relative = ROOT
+				has_minor_title = title_ateoe_district_collector
+				has_minor_title = title_ateoe_cncl_engineer
+			}
+			# Strict meritocratic qualification gate (with R6 fallback if no vassal qualifies)
+			OR = {
+				stewardship = 10
+				learning = 10
+				has_character_modifier = ateoe_sarkari_ics_badge
+				has_character_modifier = ateoe_hero_of_labor
+				has_minor_title = title_ateoe_district_collector
+				has_minor_title = title_ateoe_cncl_engineer
+				NOT = {
+					ROOT = {
+						any_vassal = {
+							is_adult = yes
+							OR = { stewardship = 10 learning = 10 }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	candidate_vote_score = {
+		days = 1
+		additive_modifier = {
+			value = 55
+			localisation_key = tooltip_ateoe_cand_gazette_certified
+			FROM = {
+				OR = {
+					has_character_modifier = ateoe_sarkari_ics_badge
+					has_character_modifier = ateoe_hero_of_labor
+				}
+			}
+		}
+		additive_modifier = {
+			value = 30
+			localisation_key = tooltip_ateoe_cand_stewardship_14
+			FROM = { stewardship = 14 NOT = { stewardship = 18 } }
+		}
+		additive_modifier = {
+			value = 50
+			localisation_key = tooltip_ateoe_cand_stewardship_18
+			FROM = { stewardship = 18 }
+		}
+		additive_modifier = {
+			value = 30
+			localisation_key = tooltip_ateoe_cand_learning_14
+			FROM = { learning = 14 }
+		}
+		additive_modifier = {
+			value = 25
+			localisation_key = tooltip_ateoe_cand_technocrat_traits
+			FROM = { OR = { trait = diligent trait = architect trait = scholar trait = administrator trait = erudite } }
+		}
+		additive_modifier = {
+			value = -75
+			localisation_key = tooltip_ateoe_cand_bureaucratic_unfit
+			FROM = {
+				OR = {
+					trait = slothful
+					trait = arbitrary
+					has_character_modifier = ateoe_missing_triplicate
+					has_character_modifier = ateoe_exam_failed
+				}
+			}
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 9. GOLDEN URN TULKU (Tibet & Bhutan - Child Reincarnation + Ku/Sung/Thug)
+# ----------------------------------------------------------------------------
+ateoe_tulku_urna_elective = {
+	elector_stances = {
+		stance_ku_body = {
+			icon = 1
+			days = 1
+			additive_modifier = {
+				value = 10
+				localisation_key = tooltip_ateoe_stance_ku_dzong
+				is_theocracy = no
+				OR = { martial = 12 trait = brave }
+			}
+		}
+		stance_sung_speech = {
+			icon = 3
+			days = 1
+			additive_modifier = {
+				value = 10
+				localisation_key = tooltip_ateoe_stance_sung_oracle
+				OR = { diplomacy = 12 has_job_title = job_chancellor }
+			}
+		}
+		stance_thug_mind = {
+			icon = 2
+			days = 2
+			additive_modifier = {
+				value = 12
+				localisation_key = tooltip_ateoe_stance_thug_abbot
+				OR = { is_theocracy = yes has_job_title = job_spiritual learning = 14 }
+			}
+		}
+	}
+
+	elector_selection = {
+		days = -5
+		max_amount = 7
+		additive_modifier = {
+			value = 100
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 35
+			vassal_of = FROMFROM
+			OR = { is_theocracy = yes has_job_title = job_spiritual }
+		}
+		additive_modifier = {
+			value = 20
+			vassal_of = FROMFROM
+			higher_real_tier_than = COUNT
+		}
+	}
+
+	elector_vote_strength = {
+		days = 1
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_reigning_tulku
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_high_abbot
+			OR = { is_theocracy = yes has_job_title = job_spiritual }
+			FROMFROM = { has_law = chosi_estate_law_1 }
+		}
+	}
+
+	candidate_trigger = {
+		NOT = { character = FROM }
+		FROMFROM = { holder_scope = { dynasty = FROM } }
+		FROM = {
+			NOT = { trait = incapable }
+			NOT = { trait = cynical }
+		}
+	}
+
+	candidate_vote_score = {
+		days = 1
+		additive_modifier = { # R2 safeguard
+			value = -500
+			localisation_key = tooltip_ateoe_cand_disqualified_heir
+			FROM = { OR = { trait = incapable trait = cynical } }
+		}
+		additive_modifier = { # Inverted age curve: children 1-14 are pure Tulku vessels
+			value = 95
+			localisation_key = tooltip_ateoe_cand_pure_child_tulku
+			FROM = { age = 1 NOT = { age = 15 } }
+		}
+		additive_modifier = {
+			value = 30
+			localisation_key = tooltip_ateoe_cand_youth_tulku
+			FROM = { age = 15 NOT = { age = 23 } }
+		}
+		additive_modifier = {
+			value = -65
+			localisation_key = tooltip_ateoe_cand_too_old_reincarnation
+			FROM = { age = 25 }
+		}
+		additive_modifier = {
+			value = 35
+			localisation_key = tooltip_ateoe_cand_ku_signs
+			has_elector_stance = { stance = stance_ku_body title = FROMFROM }
+			FROM = { OR = { trait = strong trait = robust trait = rowdy } }
+		}
+		additive_modifier = {
+			value = 35
+			localisation_key = tooltip_ateoe_cand_sung_signs
+			has_elector_stance = { stance = stance_sung_speech title = FROMFROM }
+			FROM = { OR = { trait = quick trait = affectionate trait = gregarious trait = fair } }
+		}
+		additive_modifier = {
+			value = 45
+			localisation_key = tooltip_ateoe_cand_thug_signs
+			has_elector_stance = { stance = stance_thug_mind title = FROMFROM }
+			FROM = { OR = { trait = genius trait = curious trait = erudite trait = zealous learning = 12 } }
+		}
+		additive_modifier = {
+			value = 35
+			localisation_key = tooltip_ateoe_cand_lama_prophecy
+			FROM = { character = ROOT_FROMFROMFROM }
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 10. OTCHIGIN ULUS HEARTH (Steppe & Siberia - Elective Gavelkind + Kurultai)
+# ----------------------------------------------------------------------------
+ateoe_otchigin_ulus_elective = {
+	elector_stances = {
+		stance_hearth_keepers = {
+			icon = 2
+			days = 2
+			additive_modifier = {
+				value = 12
+				localisation_key = tooltip_ateoe_stance_hearth_spouse
+				FROMFROM = { holder_scope = { OR = { is_married = ROOT is_friend = ROOT } } }
+			}
+			additive_modifier = {
+				value = 8
+				localisation_key = tooltip_ateoe_stance_hearth_biy
+				OR = { has_minor_title = title_ateoe_great_biy has_job_title = job_spiritual trait = content }
+			}
+		}
+		stance_iron_kurultai = {
+			icon = 1
+			days = 1
+			additive_modifier = {
+				value = 12
+				localisation_key = tooltip_ateoe_stance_iron_kurultai
+				OR = { martial = 13 trait = brave has_job_title = job_marshal has_minor_title = title_commander }
+			}
+		}
+	}
+
+	elector_selection = {
+		days = -5
+		max_amount = 9
+		additive_modifier = {
+			value = 100
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 60
+			FROMFROM = { holder_scope = { is_married = ROOT } }
+		}
+		additive_modifier = {
+			value = 30
+			vassal_of = FROMFROM
+			OR = {
+				has_minor_title = title_ateoe_great_biy
+				has_job_title = job_marshal
+				higher_real_tier_than = BARON
+			}
+		}
+	}
+
+	elector_vote_strength = {
+		days = 1
+		additive_modifier = {
+			value = 3
+			localisation_key = tooltip_ateoe_vote_khan_hearth
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_great_biy
+			has_minor_title = title_ateoe_great_biy
+		}
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_yassa_noyan
+			FROMFROM = { has_law = steppe_law_code_2 }
+			OR = { has_job_title = job_marshal martial = 15 }
+		}
+	}
+
+	candidate_trigger = {
+		NOT = { character = FROM }
+		FROM = {
+			dynasty = ROOT
+			is_theocracy = no
+			NOT = { trait = incapable }
+			OR = {
+				is_child_of = ROOT
+				sibling = ROOT
+				has_character_flag = ateoe_otchigin_hearth
+				NOT = {
+					ROOT = {
+						any_dynasty_member = {
+							is_alive = yes
+							NOT = { character = ROOT }
+							OR = { is_child_of = ROOT sibling = ROOT }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	candidate_vote_score = {
+		days = 1
+		additive_modifier = { # R2 safeguard
+			value = -500
+			localisation_key = tooltip_ateoe_cand_disqualified_heir
+			FROM = { OR = { trait = incapable is_theocracy = yes } }
+		}
+		additive_modifier = {
+			value = 80
+			localisation_key = tooltip_ateoe_cand_otchigin_hearth
+			has_elector_stance = { stance = stance_hearth_keepers title = FROMFROM }
+			FROM = { has_character_flag = ateoe_otchigin_hearth }
+		}
+		additive_modifier = {
+			value = 35
+			localisation_key = tooltip_ateoe_cand_otchigin_adult
+			has_elector_stance = { stance = stance_iron_kurultai title = FROMFROM }
+			FROM = { has_character_flag = ateoe_otchigin_hearth is_adult = yes }
+		}
+		additive_modifier = {
+			value = 65
+			localisation_key = tooltip_ateoe_cand_lateral_warlord
+			has_elector_stance = { stance = stance_iron_kurultai title = FROMFROM }
+			FROM = { is_adult = yes martial = 13 }
+			FROMFROM = { holder_scope = { sibling = ROOT_FROM } }
+		}
+		additive_modifier = {
+			value = -70
+			localisation_key = tooltip_ateoe_cand_kurultai_weak
+			has_elector_stance = { stance = stance_iron_kurultai title = FROMFROM }
+			FROM = { OR = { NOT = { is_adult = yes } trait = craven trait = weak } }
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 11. BIG MAN MOKA FEAST / FA'AMATAI (Melanesia, Papua, Polynesia & Andaman)
+# ----------------------------------------------------------------------------
+ateoe_moka_bigman_elective = {
+	elector_selection = {
+		days = -5
+		max_amount = 11
+		additive_modifier = {
+			value = 100
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 25
+			vassal_of = FROMFROM
+			higher_real_tier_than = BARON
+		}
+		additive_modifier = {
+			value = 15
+			is_adult = yes
+			prestige = 300
+			FROMFROM = { holder_scope = { is_liege_or_above = ROOT } }
+		}
+	}
+
+	elector_vote_strength = {
+		days = 1
+		additive_modifier = {
+			value = 1
+			localisation_key = tooltip_ateoe_vote_reigning_bigman
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_moka_patron
+			OR = {
+				has_character_modifier = ateoe_moka_donor_2
+				has_character_modifier = ateoe_moka_donor_3
+			}
+		}
+	}
+
+	candidate_trigger = {
+		NOT = { character = FROM }
+		FROM = {
+			is_adult = yes
+			is_theocracy = no
+			NOT = { trait = incapable }
+			OR = {
+				vassal_of = ROOT_FROMFROM
+				is_close_relative = ROOT
+				AND = {
+					liege = { character = ROOT }
+					OR = {
+						prestige = 150
+						wealth = 75
+						diplomacy = 10
+						has_character_modifier = ateoe_moka_donor_1
+						has_character_modifier = ateoe_moka_donor_2
+						has_character_modifier = ateoe_moka_donor_3
+					}
+				}
+			}
+		}
+	}
+
+	candidate_vote_score = {
+		days = 1
+		additive_modifier = {
+			value = 40
+			localisation_key = tooltip_ateoe_cand_moka_tier_1
+			FROM = { has_character_modifier = ateoe_moka_donor_1 }
+		}
+		additive_modifier = {
+			value = 85
+			localisation_key = tooltip_ateoe_cand_moka_tier_2
+			FROM = { has_character_modifier = ateoe_moka_donor_2 }
+		}
+		additive_modifier = {
+			value = 140
+			localisation_key = tooltip_ateoe_cand_moka_tier_3
+			FROM = { has_character_modifier = ateoe_moka_donor_3 }
+		}
+		additive_modifier = {
+			value = 30
+			localisation_key = tooltip_ateoe_cand_moka_orator
+			FROM = { OR = { diplomacy = 14 trait = charitable trait = gregarious } }
+		}
+		additive_modifier = {
+			value = 25
+			localisation_key = tooltip_ateoe_cand_bigman_prestige
+			FROM = { prestige = 600 }
+		}
+		additive_modifier = {
+			value = 30
+			localisation_key = tooltip_ateoe_cand_faamatai_tautua
+			FROMFROM = { holder_scope = { culture_group = pacific_islander is_close_relative = ROOT_FROM } }
+			FROM = { diplomacy = 12 piety = 150 }
+		}
+		additive_modifier = {
+			value = -75
+			localisation_key = tooltip_ateoe_cand_moka_miser
+			FROM = { OR = { trait = greedy trait = shy trait = cruel trait = envious } }
+		}
+	}
+}

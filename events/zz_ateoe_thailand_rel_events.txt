@@ -1,0 +1,372 @@
+# A World Unmade- Thailand Religious Events
+
+namespace = ateoe_thai
+
+# 1. Hidden: Auto-assign Fon Luang Birth-Day Color (Si Pracham Wan)
+character_event = {
+	id = ateoe_thai.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	religion = fon_luang
+	trigger = {
+		religion = fon_luang
+		NOR = {
+			trait = ateoe_th_day_sun
+			trait = ateoe_th_day_mon
+			trait = ateoe_th_day_tue
+			trait = ateoe_th_day_wed
+			trait = ateoe_th_day_rahu
+			trait = ateoe_th_day_thu
+			trait = ateoe_th_day_fri
+			trait = ateoe_th_day_sat
+		}
+	}
+
+	immediate = {
+		random_list = {
+			13 = { add_trait = ateoe_th_day_sun }
+			13 = { add_trait = ateoe_th_day_mon }
+			13 = { add_trait = ateoe_th_day_tue }
+			12 = { add_trait = ateoe_th_day_wed }
+			10 = { add_trait = ateoe_th_day_rahu }
+			13 = { add_trait = ateoe_th_day_thu }
+			13 = { add_trait = ateoe_th_day_fri }
+			13 = { add_trait = ateoe_th_day_sat }
+		}
+	}
+}
+
+# 2. Hidden: Startup batch assignment for Fon Luang & Nora checks
+character_event = {
+	id = ateoe_thai.2
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		NOT = { has_global_flag = ateoe_thai_fon_luang_seeded }
+	}
+
+	immediate = {
+		set_global_flag = ateoe_thai_fon_luang_seeded
+		any_playable_ruler = {
+			limit = { religion = fon_luang }
+			character_event = { id = ateoe_thai.1 }
+		}
+	}
+}
+
+# 3. Nora Pak Tai: Uncrowned ruler risks ancestral Phit Khru curse
+character_event = {
+	id = ateoe_thai.3
+	desc = EVTDESC_ateoe_thai_3
+	picture = GFX_evt_heretic
+	is_triggered_only = yes
+
+	trigger = {
+		religion = nora_pak_tai
+		is_adult = yes
+		NOR = {
+			trait = ateoe_th_nora_crowned
+			trait = ateoe_th_phit_kru
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_thai_3
+		add_trait = ateoe_th_phit_kru
+		piety = -50
+	}
+}
+
+# 4. Saiyasat: Kho Ham Taboo Audit (yearly pulse)
+character_event = {
+	id = ateoe_thai.4
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			religion = saiyasat
+			religion = saiyasat_reformed
+		}
+		OR = {
+			trait = ateoe_th_yant_tiger
+			trait = ateoe_th_yant_hanuman
+			trait = ateoe_th_yant_croc
+		}
+		OR = {
+			trait = deceitful
+			trait = arbitrary
+			trait = drunkard
+			trait = gluttonous
+		}
+	}
+
+	immediate = {
+		random = {
+			chance = 25
+			character_event = { id = ateoe_thai.5 }
+		}
+	}
+}
+
+# 5. Saiyasat: Khong Sueam! The Sak Yant Power Departs
+character_event = {
+	id = ateoe_thai.5
+	desc = EVTDESC_ateoe_thai_5
+	picture = GFX_evt_heretic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_thai_5
+		remove_trait = ateoe_th_yant_tiger
+		remove_trait = ateoe_th_yant_hanuman
+		remove_trait = ateoe_th_yant_croc
+		add_trait = ateoe_th_khong_sueam
+		prestige = -80
+	}
+}
+
+# 10. Fon Luang: Super Sandwich Royal Rainmaking Outcome
+character_event = {
+	id = ateoe_thai.10
+	desc = EVTDESC_ateoe_thai_10
+	picture = GFX_evt_pilgrims_epic_journey
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_thai_10
+		capital_scope = {
+			add_province_modifier = { name = ateoe_th_mod_super_sandwich duration = 2555 }
+		}
+		prestige = 75
+	}
+}
+
+# 12. Sadet Tia: Opening Narai's Kra Canal (Route 9A)
+character_event = {
+	id = ateoe_thai.12
+	desc = EVTDESC_ateoe_thai_12
+	picture = GFX_evt_castle_construction
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_thai_12
+		create_bloodline = {
+			type = ateoe_bl_kra_canal_opener
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_kra_sextant } }
+			add_artifact = ateoe_art_kra_sextant
+		}
+		804 = {
+			add_province_modifier = { name = ateoe_th_mod_kra_canal duration = -1 }
+		}
+		802 = {
+			add_province_modifier = { name = ateoe_th_mod_kra_canal duration = -1 }
+		}
+	}
+}
+
+# 15. Dhammakaya: Rongngan Tham Vijja Crystal Meditation
+character_event = {
+	id = ateoe_thai.15
+	desc = EVTDESC_ateoe_thai_15
+	picture = GFX_evt_monk
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_thai_15
+		add_character_modifier = { name = ateoe_th_mod_rongngan_vijja duration = 2555 }
+		if = {
+			limit = { NOT = { trait = ateoe_th_dhammakaya_crystal } }
+			random = {
+				chance = 45
+				add_trait = ateoe_th_dhammakaya_crystal
+			}
+		}
+		if = {
+			limit = {
+				trait = ateoe_th_dhammakaya_crystal
+				NOT = { has_artifact = ateoe_art_crystal_dhammakaya }
+			}
+			random = {
+				chance = 25
+				add_artifact = ateoe_art_crystal_dhammakaya
+			}
+		}
+	}
+}
+
+# 20. Phu Mi Bun: Bang Fai Lan Sky Rocket Launch
+character_event = {
+	id = ateoe_thai.20
+	desc = EVTDESC_ateoe_thai_20
+	picture = GFX_evt_comet
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_thai_20
+		random_list = {
+			75 = {
+				capital_scope = {
+					add_province_modifier = { name = ateoe_th_mod_bang_fai_blessing duration = 1825 }
+				}
+				prestige = 120
+				piety = 80
+			}
+			25 = {
+				prestige = -75
+				add_trait = wounded
+			}
+		}
+	}
+}
+
+# 25. Lanna Yuan: Choose Patronage (Ton Bun / Phra Upakut / Pu Sae Ya Sae)
+character_event = {
+	id = ateoe_thai.25
+	desc = EVTDESC_ateoe_thai_25
+	picture = GFX_evt_stone_church
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_thai_25
+		add_trait = ateoe_th_lanna_tonbun
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_thai_25
+		add_trait = ateoe_th_lanna_upakut
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = EVTOPTC_ateoe_thai_25
+		add_trait = ateoe_th_lanna_pusae
+		ai_chance = { factor = 30 }
+	}
+}
+
+# 26. Lanna Yuan: Tak Bat Peng Put Midnight Alms
+character_event = {
+	id = ateoe_thai.26
+	desc = EVTDESC_ateoe_thai_26
+	picture = GFX_evt_monk
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_thai_26
+		add_character_modifier = { name = ateoe_th_mod_peng_put_grace duration = 2555 }
+		piety = 80
+	}
+}
+
+# 30. Saiyasat: Choose Sak Yant Tattoo (Tiger / Hanuman / Crocodile)
+character_event = {
+	id = ateoe_thai.30
+	desc = EVTDESC_ateoe_thai_30
+	picture = GFX_evt_pagan_artifacts
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_thai_30
+		add_trait = ateoe_th_yant_tiger
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_thai_30
+		add_trait = ateoe_th_yant_hanuman
+		ai_chance = { factor = 30 }
+	}
+	option = {
+		name = EVTOPTC_ateoe_thai_30
+		add_trait = ateoe_th_yant_croc
+		ai_chance = { factor = 30 }
+	}
+}
+
+# 31. Saiyasat: Huay Talc-Rubbing Numeromancy (Days 1 & 16)
+character_event = {
+	id = ateoe_thai.31
+	desc = EVTDESC_ateoe_thai_31
+	picture = GFX_evt_market
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_thai_31
+		random_list = {
+			55 = {
+				wealth = 120
+				add_character_modifier = { name = ateoe_th_mod_huay_jackpot duration = 1095 }
+			}
+			45 = {
+				add_character_modifier = { name = ateoe_th_mod_huay_debt duration = 1095 }
+			}
+		}
+	}
+}
+
+# 35. Huppha Sawan: Counsel of Somdet To and Luang Pu Thuat
+character_event = {
+	id = ateoe_thai.35
+	desc = EVTDESC_ateoe_thai_35
+	picture = GFX_evt_library
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_thai_35
+		add_character_modifier = { name = ateoe_th_mod_pu_sawan_counsel duration = 2555 }
+		piety = 60
+	}
+}
+
+# 40. Nora Pak Tai: Nora Rong Khru Coronation & Khrop Soet Crown
+character_event = {
+	id = ateoe_thai.40
+	desc = EVTDESC_ateoe_thai_40
+	picture = GFX_evt_feast
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_thai_40
+		remove_trait = ateoe_th_phit_kru
+		add_trait = ateoe_th_nora_crowned
+		piety = 100
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_nora_soet } }
+			add_artifact = ateoe_art_nora_soet
+		}
+	}
+}
+
+# 41. Nora Pak Tai: Wat Khao Or Herbal Oil Bath (Chae Wan)
+character_event = {
+	id = ateoe_thai.41
+	desc = EVTDESC_ateoe_thai_41
+	picture = GFX_evt_monk
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_thai_41
+		add_trait = ateoe_th_chae_wan
+		prestige = 100
+	}
+}
+
+# 45. Fataniyya: Royal Pondok & Tok Guru of Patani
+character_event = {
+	id = ateoe_thai.45
+	desc = EVTDESC_ateoe_thai_45
+	picture = GFX_evt_library
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_thai_45
+		capital_scope = {
+			add_province_modifier = { name = ateoe_th_mod_pondok_school duration = 3650 }
+		}
+		prestige = 80
+	}
+}

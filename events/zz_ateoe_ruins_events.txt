@@ -1,0 +1,2351 @@
+# ATEO Expanded - the Ruins of the Old World (zz_ateoe_ruins_*).
+# Decision ateoe_ruins_expedition (decisions/zz_ateoe_ruins_decisions.txt) opens a four-step chain:
+#   2 team (soldiers, scholars, scavengers) -> 3-7 danger (collapse, poisoned air, ferals, machines, traps)
+#   -> 19 router -> 16-18 22-24 mid-ruin encounter -> 8 the find (wealth / tech / artifact / resettle) or 9 the Archive
+#   failures 11-15; 20 hidden wrap-up (cooldown, delve count, trait Ruin-Delver at 3 successes); 21 trait notice
+#   50-51 Archive follow-ups.
+# 1 hidden setup marks ruin sites (named old-world cities + random sprinkle) once per game: on_startup and, as a
+#   fallback for old saves, the yearly pulse. 30-39 flavour events fire from ateoe_ruins_pulse
+#   (common/on_actions/zz_ateoe_ruins_on_actions.txt) with a hidden 5-year cooldown.
+# The expedition province is tracked with the province modifier ateoe_ruins_underway.
+
+namespace = ateoe_ruins
+
+character_event = {
+	id = ateoe_ruins.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+	trigger = {
+		NOT = { has_global_flag = ateoe_ruins_setup_done }
+	}
+
+	immediate = {
+		set_global_flag = ateoe_ruins_setup_done
+		c_beijing = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_shanghai = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_hong_kong = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_tokyo = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_seoul = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_sai_gon = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_phra_nakhon = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_manila = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_jakarta = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_ha_noi = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_guangzhou = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_osaka = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_taipei = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_singapore = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_tianjin = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_shenzhen = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_chengdu = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_changan = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_xuanwu = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_yuzhong = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_hankou = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_pusan = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_pyongyang = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_kyoto = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_nagoya = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_kuala_lumpur = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_phnom_penh = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_pudong = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_macau = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_hiroshima = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_kobe = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		c_fukuoka = {
+			location = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+					add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+				}
+			}
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+		random_province = {
+			limit = {
+				has_owner = yes
+				NOT = { has_province_modifier = ateoe_ruins_site }
+			}
+			add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.2
+	title = ateoe_ruins_2_title
+	desc = ateoe_ruins_2_desc
+	picture = GFX_evt_ateoe_c2_ruins_excavate
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_underway }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_2_a
+		set_character_flag = ateoe_ruins_t_sol
+		custom_tooltip = { text = ateoe_ruins_risk_tt }
+		hidden_tooltip = {
+			random_list = {
+				20 = {
+					modifier = { factor = 0.8 has_character_flag = ateoe_ruins_t_sol }
+					character_event = { id = ateoe_ruins.3 days = 8 random = 10 }
+				}
+				20 = {
+					character_event = { id = ateoe_ruins.4 days = 8 random = 10 }
+				}
+				20 = {
+					modifier = { factor = 1.6 has_character_flag = ateoe_ruins_t_sol }
+					character_event = { id = ateoe_ruins.5 days = 8 random = 10 }
+				}
+				15 = {
+					character_event = { id = ateoe_ruins.6 days = 8 random = 10 }
+				}
+				20 = {
+					character_event = { id = ateoe_ruins.7 days = 8 random = 10 }
+				}
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_2_b
+		set_character_flag = ateoe_ruins_t_sch
+		custom_tooltip = { text = ateoe_ruins_risk_tt }
+		hidden_tooltip = {
+			random_list = {
+				20 = {
+					character_event = { id = ateoe_ruins.3 days = 8 random = 10 }
+				}
+				20 = {
+					character_event = { id = ateoe_ruins.4 days = 8 random = 10 }
+				}
+				20 = {
+					modifier = { factor = 0.6 has_character_flag = ateoe_ruins_t_sch }
+					character_event = { id = ateoe_ruins.5 days = 8 random = 10 }
+				}
+				15 = {
+					modifier = { factor = 1.6 has_character_flag = ateoe_ruins_t_sch }
+					character_event = { id = ateoe_ruins.6 days = 8 random = 10 }
+				}
+				20 = {
+					modifier = { factor = 1.4 has_character_flag = ateoe_ruins_t_sch }
+					character_event = { id = ateoe_ruins.7 days = 8 random = 10 }
+				}
+			}
+		}
+		ai_chance = { factor = 1.2 }
+	}
+
+	option = {
+		name = ateoe_ruins_2_c
+		set_character_flag = ateoe_ruins_t_scv
+		custom_tooltip = { text = ateoe_ruins_risk_tt }
+		hidden_tooltip = {
+			random_list = {
+				20 = {
+					modifier = { factor = 1.4 has_character_flag = ateoe_ruins_t_scv }
+					character_event = { id = ateoe_ruins.3 days = 8 random = 10 }
+				}
+				20 = {
+					character_event = { id = ateoe_ruins.4 days = 8 random = 10 }
+				}
+				20 = {
+					character_event = { id = ateoe_ruins.5 days = 8 random = 10 }
+				}
+				15 = {
+					character_event = { id = ateoe_ruins.6 days = 8 random = 10 }
+				}
+				20 = {
+					modifier = { factor = 0.7 has_character_flag = ateoe_ruins_t_scv }
+					character_event = { id = ateoe_ruins.7 days = 8 random = 10 }
+				}
+			}
+		}
+		ai_chance = { factor = 1.2 }
+	}
+
+	option = {
+		name = ateoe_ruins_2_d
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 0.1 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.3
+	title = ateoe_ruins_3_title
+	desc = ateoe_ruins_3_desc
+	picture = GFX_evt_ateoe_c2_ruins_vault
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_underway }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_3_a
+		custom_tooltip = { text = ateoe_ruins_risk_tt }
+		hidden_tooltip = {
+			random_list = {
+				50 = {
+					modifier = { factor = 1.6 has_character_flag = ateoe_ruins_t_scv }
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				25 = {
+					scaled_wealth = { value = -0.04 min = -4 max = -30 }
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				25 = {
+					modifier = { factor = 0.5 has_character_flag = ateoe_ruins_t_scv }
+					character_event = { id = ateoe_ruins.11 days = 3 random = 5 }
+				}
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_3_b
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 5 max = 40 }
+		}
+		scaled_wealth = { value = -0.05 min = -5 max = -40 }
+		custom_tooltip = { text = ateoe_ruins_risk_tt }
+		hidden_tooltip = {
+			random_list = {
+				70 = {
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				20 = {
+					scaled_wealth = { value = -0.04 min = -4 max = -30 }
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				10 = {
+					character_event = { id = ateoe_ruins.11 days = 3 random = 5 }
+				}
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_ruins_3_c
+		prestige = -5
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.4
+	title = ateoe_ruins_4_title
+	desc = ateoe_ruins_4_desc
+	picture = GFX_evt_ateoe_c2_ruins_columns
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_underway }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_4_a
+		custom_tooltip = { text = ateoe_ruins_risk_tt }
+		hidden_tooltip = {
+			random_list = {
+				50 = {
+					modifier = { factor = 1.6 has_character_flag = ateoe_ruins_t_sch }
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				25 = {
+					scaled_wealth = { value = -0.04 min = -4 max = -30 }
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				25 = {
+					modifier = { factor = 0.5 has_character_flag = ateoe_ruins_t_sch }
+					character_event = { id = ateoe_ruins.12 days = 3 random = 5 }
+				}
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_4_b
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 5 max = 40 }
+		}
+		scaled_wealth = { value = -0.05 min = -5 max = -40 }
+		custom_tooltip = { text = ateoe_ruins_risk_tt }
+		hidden_tooltip = {
+			random_list = {
+				70 = {
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				20 = {
+					scaled_wealth = { value = -0.04 min = -4 max = -30 }
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				10 = {
+					character_event = { id = ateoe_ruins.12 days = 3 random = 5 }
+				}
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_ruins_4_c
+		prestige = -5
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.5
+	title = ateoe_ruins_5_title
+	desc = ateoe_ruins_5_desc
+	picture = GFX_evt_ateoe_c2_ruins_excavate
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_underway }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_5_a
+		custom_tooltip = { text = ateoe_ruins_risk_tt }
+		hidden_tooltip = {
+			random_list = {
+				50 = {
+					modifier = { factor = 1.6 has_character_flag = ateoe_ruins_t_sol }
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				25 = {
+					scaled_wealth = { value = -0.04 min = -4 max = -30 }
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				25 = {
+					modifier = { factor = 0.5 has_character_flag = ateoe_ruins_t_sol }
+					character_event = { id = ateoe_ruins.13 days = 3 random = 5 }
+				}
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_5_b
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 5 max = 40 }
+		}
+		scaled_wealth = { value = -0.05 min = -5 max = -40 }
+		custom_tooltip = { text = ateoe_ruins_risk_tt }
+		hidden_tooltip = {
+			random_list = {
+				70 = {
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				20 = {
+					scaled_wealth = { value = -0.04 min = -4 max = -30 }
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				10 = {
+					character_event = { id = ateoe_ruins.13 days = 3 random = 5 }
+				}
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_ruins_5_c
+		prestige = -5
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.6
+	title = ateoe_ruins_6_title
+	desc = ateoe_ruins_6_desc
+	picture = GFX_evt_ateoe_c2_ruins_vault
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_underway }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_6_a
+		custom_tooltip = { text = ateoe_ruins_risk_tt }
+		hidden_tooltip = {
+			random_list = {
+				50 = {
+					modifier = { factor = 1.6 has_character_flag = ateoe_ruins_t_sch }
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				25 = {
+					scaled_wealth = { value = -0.04 min = -4 max = -30 }
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				25 = {
+					modifier = { factor = 0.5 has_character_flag = ateoe_ruins_t_sch }
+					character_event = { id = ateoe_ruins.14 days = 3 random = 5 }
+				}
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_6_b
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 5 max = 40 }
+		}
+		scaled_wealth = { value = -0.05 min = -5 max = -40 }
+		custom_tooltip = { text = ateoe_ruins_risk_tt }
+		hidden_tooltip = {
+			random_list = {
+				70 = {
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				20 = {
+					scaled_wealth = { value = -0.04 min = -4 max = -30 }
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				10 = {
+					character_event = { id = ateoe_ruins.14 days = 3 random = 5 }
+				}
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_ruins_6_c
+		prestige = -5
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.7
+	title = ateoe_ruins_7_title
+	desc = ateoe_ruins_7_desc
+	picture = GFX_evt_ateoe_c2_ruins_columns
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_underway }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_7_a
+		custom_tooltip = { text = ateoe_ruins_risk_tt }
+		hidden_tooltip = {
+			random_list = {
+				50 = {
+					modifier = { factor = 1.6 has_character_flag = ateoe_ruins_t_scv }
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				25 = {
+					scaled_wealth = { value = -0.04 min = -4 max = -30 }
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				25 = {
+					modifier = { factor = 0.5 has_character_flag = ateoe_ruins_t_scv }
+					character_event = { id = ateoe_ruins.15 days = 3 random = 5 }
+				}
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_7_b
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 5 max = 40 }
+		}
+		scaled_wealth = { value = -0.05 min = -5 max = -40 }
+		custom_tooltip = { text = ateoe_ruins_risk_tt }
+		hidden_tooltip = {
+			random_list = {
+				70 = {
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				20 = {
+					scaled_wealth = { value = -0.04 min = -4 max = -30 }
+					character_event = { id = ateoe_ruins.19 days = 5 random = 8 }
+				}
+				10 = {
+					character_event = { id = ateoe_ruins.15 days = 3 random = 5 }
+				}
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_ruins_7_c
+		prestige = -5
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.8
+	title = ateoe_ruins_8_title
+	desc = ateoe_ruins_8_desc
+	picture = GFX_evt_ateoe_c2_ruins_excavate
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_underway }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_8_a
+		scaled_wealth = { value = 0.3 min = 25 max = 200 }
+		if = { limit = { has_character_flag = ateoe_ruins_t_scv } scaled_wealth = { value = 0.12 min = 10 max = 80 } }
+		if = { limit = { has_character_flag = ateoe_ruins_deep } scaled_wealth = { value = 0.1 min = 8 max = 60 } }
+		prestige = 10
+		set_character_flag = ateoe_ruins_success
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_ruins_8_b
+		random_list = {
+			25 = { change_tech = { technology = TECH_CITY_CONSTRUCTION value = 1 } }
+			25 = { change_tech = { technology = TECH_TRADE_PRACTICES value = 1 } }
+			25 = { change_tech = { technology = TECH_LEGALISM value = 1 } }
+			25 = { change_tech = { technology = TECH_SIEGE_EQUIPMENT value = 1 } }
+		}
+		if = {
+			limit = { has_character_flag = ateoe_ruins_t_sch }
+			random_list = {
+				30 = {
+					if = { limit = { NOT = { religion_group = muslim } } add_trait = scholar }
+					if = { limit = { religion_group = muslim } change_learning = 1 }
+				}
+				70 = { prestige = 5 }
+			}
+		}
+		prestige = 15
+		set_character_flag = ateoe_ruins_success
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_ruins_8_c
+		random_list = {
+			12 = { add_artifact = ateoe_ruins_atlas }
+			12 = { add_artifact = ateoe_ruins_compass }
+			12 = { add_artifact = ateoe_ruins_medkit }
+			12 = { add_artifact = ateoe_ruins_solar_lamp }
+			10 = { add_artifact = ateoe_ruins_gas_mask }
+			10 = { add_artifact = ateoe_ruins_radio }
+			8 = { add_artifact = ateoe_ruins_rifle }
+			8 = { add_artifact = ateoe_ruins_vest }
+			8 = { add_artifact = ateoe_ruins_wristwatch }
+			8 = { add_artifact = ateoe_ruins_data_slate }
+		}
+		prestige = 10
+		set_character_flag = ateoe_ruins_success
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 1.2 }
+	}
+
+	option = {
+		name = ateoe_ruins_8_d
+		trigger = {
+			event_target:ateoe_ruins_prov = { NOT = { has_province_modifier = ateoe_ruins_cleared } }
+		}
+		event_target:ateoe_ruins_prov = {
+			add_province_modifier = { name = ateoe_ruins_cleared duration = -1 }
+		}
+		prestige = 10
+		set_character_flag = ateoe_ruins_success
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.9
+	title = ateoe_ruins_9_title
+	desc = ateoe_ruins_9_desc
+	picture = GFX_evt_ateoe_c2_ruins_vault
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_underway }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_9_a
+		trigger = {
+			has_dlc = "Holy Fury"
+			NOT = { has_global_flag = ateoe_ruins_bl_done }
+		}
+		event_target:ateoe_ruins_prov = {
+			add_province_modifier = { name = ateoe_ruins_archive duration = -1 }
+		}
+		prestige = 40
+		set_global_flag = ateoe_ruins_bl_done
+		if = {
+			limit = { is_female = yes }
+			create_bloodline = {
+				type = ateoe_ruins_archivists
+				inheritance = matrilineal
+			}
+		}
+		else = {
+			create_bloodline = { type = ateoe_ruins_archivists }
+		}
+		character_event = { id = ateoe_ruins.50 days = 1800 random = 300 }
+		set_character_flag = ateoe_ruins_success
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_ruins_9_b
+		event_target:ateoe_ruins_prov = {
+			add_province_modifier = { name = ateoe_ruins_archive duration = -1 }
+		}
+		prestige = 30
+		character_event = { id = ateoe_ruins.50 days = 1800 random = 300 }
+		set_character_flag = ateoe_ruins_success
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_ruins_9_c
+		change_tech = { technology = TECH_CITY_CONSTRUCTION value = 1 }
+		change_tech = { technology = TECH_LEGALISM value = 1 }
+		prestige = 20
+		if = { limit = { NOT = { religion_group = muslim } } add_trait = scholar }
+		set_character_flag = ateoe_ruins_success
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_9_d
+		scaled_wealth = { value = 0.8 min = 60 max = 500 }
+		set_character_flag = ateoe_ruins_success
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 0.5 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.11
+	title = ateoe_ruins_11_title
+	desc = ateoe_ruins_11_desc
+	picture = GFX_evt_ateoe_c2_ruins_columns
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_underway }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_11_a
+		prestige = -10
+		event_target:ateoe_ruins_prov = { add_province_modifier = { name = ateoe_ruins_collapsed years = 5 } }
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_11_b
+		trigger = {
+			scaled_wealth = { value = 0.08 min = 8 max = 60 }
+		}
+		scaled_wealth = { value = -0.08 min = -8 max = -60 }
+		prestige = -3
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 1.5 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.12
+	title = ateoe_ruins_12_title
+	desc = ateoe_ruins_12_desc
+	picture = GFX_evt_ateoe_c2_ruins_excavate
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_underway }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_12_a
+		prestige = -8
+		event_target:ateoe_ruins_prov = { add_province_modifier = { name = ateoe_ruins_miasma years = 5 } }
+		random_courtier = {
+			limit = { is_adult = yes prisoner = no NOT = { trait = ill } }
+			add_trait = ill
+		}
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_12_b
+		trigger = {
+			scaled_wealth = { value = 0.08 min = 8 max = 60 }
+		}
+		scaled_wealth = { value = -0.08 min = -8 max = -60 }
+		prestige = -3
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 1.5 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.13
+	title = ateoe_ruins_13_title
+	desc = ateoe_ruins_13_desc
+	picture = GFX_evt_ateoe_c2_ruins_vault
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_underway }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_13_a
+		prestige = -10
+		event_target:ateoe_ruins_prov = { add_province_modifier = { name = ateoe_ruins_unsafe years = 5 } }
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_13_b
+		trigger = {
+			scaled_wealth = { value = 0.08 min = 8 max = 60 }
+		}
+		scaled_wealth = { value = -0.08 min = -8 max = -60 }
+		prestige = -2
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 1.5 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.14
+	title = ateoe_ruins_14_title
+	desc = ateoe_ruins_14_desc
+	picture = GFX_evt_ateoe_c2_ruins_columns
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_underway }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_14_a
+		prestige = -10
+		event_target:ateoe_ruins_prov = { add_province_modifier = { name = ateoe_ruins_unsafe years = 5 } }
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_14_b
+		trigger = {
+			scaled_wealth = { value = 0.08 min = 8 max = 60 }
+		}
+		scaled_wealth = { value = -0.08 min = -8 max = -60 }
+		prestige = -2
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 1.5 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.15
+	title = ateoe_ruins_15_title
+	desc = ateoe_ruins_15_desc
+	picture = GFX_evt_ateoe_c2_ruins_excavate
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_underway }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_15_a
+		prestige = -8
+		random_courtier = {
+			limit = { is_adult = yes prisoner = no NOT = { trait = wounded } }
+			add_trait = wounded
+		}
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_15_b
+		trigger = {
+			scaled_wealth = { value = 0.08 min = 8 max = 60 }
+		}
+		scaled_wealth = { value = -0.08 min = -8 max = -60 }
+		prestige = -2
+		character_event = { id = ateoe_ruins.20 }
+		ai_chance = { factor = 1.5 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.16
+	title = ateoe_ruins_16_title
+	desc = ateoe_ruins_16_desc
+	picture = GFX_evt_ateoe_c2_ruins_vault
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_underway }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_16_a
+		hidden_tooltip = {
+			random_list = {
+				55 = { scaled_wealth = { value = 0.12 min = 10 max = 80 } }
+				45 = { scaled_wealth = { value = -0.03 min = -3 max = -20 } prestige = -3 }
+			}
+		}
+		character_event = { id = ateoe_ruins.8 days = 3 random = 5 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_16_b
+		scaled_wealth = { value = 0.06 min = 5 max = 40 }
+		prestige = 5
+		character_event = { id = ateoe_ruins.8 days = 3 random = 5 }
+		ai_chance = { factor = 1.2 }
+	}
+
+	option = {
+		name = ateoe_ruins_16_c
+		character_event = { id = ateoe_ruins.8 days = 3 random = 5 }
+		ai_chance = { factor = 0.6 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.17
+	title = ateoe_ruins_17_title
+	desc = ateoe_ruins_17_desc
+	picture = GFX_evt_ateoe_c2_ruins_columns
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_underway }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_17_a
+		prestige = 8
+		character_event = { id = ateoe_ruins.8 days = 3 random = 5 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_17_b
+		hidden_tooltip = {
+			random_list = {
+				65 = { add_artifact = ateoe_ruins_radio character_event = { id = ateoe_ruins.8 days = 3 random = 5 } }
+				35 = { character_event = { id = ateoe_ruins.14 days = 3 random = 5 } }
+			}
+		}
+		custom_tooltip = { text = ateoe_ruins_risk_tt }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_17_c
+		character_event = { id = ateoe_ruins.8 days = 3 random = 5 }
+		ai_chance = { factor = 0.5 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.18
+	title = ateoe_ruins_18_title
+	desc = ateoe_ruins_18_desc
+	picture = GFX_evt_ateoe_c2_ruins_excavate
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_underway }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_18_a
+		piety = 10
+		character_event = { id = ateoe_ruins.8 days = 3 random = 5 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_18_b
+		hidden_tooltip = {
+			random_list = {
+				40 = { add_artifact = ateoe_ruins_medkit }
+				60 = { scaled_wealth = { value = 0.08 min = 6 max = 50 } }
+			}
+		}
+		character_event = { id = ateoe_ruins.8 days = 3 random = 5 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_18_c
+		set_character_flag = ateoe_ruins_map
+		prestige = 5
+		character_event = { id = ateoe_ruins.8 days = 3 random = 5 }
+		ai_chance = { factor = 1.2 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.22
+	title = ateoe_ruins_22_title
+	desc = ateoe_ruins_22_desc
+	picture = GFX_evt_ateoe_c2_ruins_vault
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_underway }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_22_a
+		scaled_wealth = { value = 0.08 min = 6 max = 50 }
+		prestige = 3
+		character_event = { id = ateoe_ruins.8 days = 3 random = 5 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_22_b
+		prestige = 12
+		change_learning = 1
+		character_event = { id = ateoe_ruins.8 days = 3 random = 5 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_22_c
+		piety = 8
+		character_event = { id = ateoe_ruins.8 days = 3 random = 5 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.23
+	title = ateoe_ruins_23_title
+	desc = ateoe_ruins_23_desc
+	picture = GFX_evt_ateoe_c2_ruins_columns
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_underway }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_23_a
+		hidden_tooltip = {
+			random_list = {
+				50 = { scaled_wealth = { value = 0.12 min = 10 max = 80 } }
+				50 = { scaled_wealth = { value = -0.04 min = -4 max = -25 } prestige = -5 }
+			}
+		}
+		character_event = { id = ateoe_ruins.8 days = 3 random = 5 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_23_b
+		prestige = 5
+		scaled_wealth = { value = 0.05 min = 4 max = 30 }
+		character_event = { id = ateoe_ruins.8 days = 3 random = 5 }
+		ai_chance = { factor = 1.2 }
+	}
+
+	option = {
+		name = ateoe_ruins_23_c
+		hidden_tooltip = {
+			random_list = {
+				50 = {
+					modifier = { factor = 1.6 has_character_flag = ateoe_ruins_t_sol }
+					prestige = 15
+				}
+				50 = { prestige = -8 }
+			}
+		}
+		character_event = { id = ateoe_ruins.8 days = 3 random = 5 }
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.24
+	title = ateoe_ruins_24_title
+	desc = ateoe_ruins_24_desc
+	picture = GFX_evt_ateoe_c2_ruins_excavate
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_underway }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_24_a
+		hidden_tooltip = {
+			random_list = {
+				60 = { set_character_flag = ateoe_ruins_deep character_event = { id = ateoe_ruins.8 days = 3 random = 5 } }
+				40 = { character_event = { id = ateoe_ruins.15 days = 3 random = 5 } }
+			}
+		}
+		custom_tooltip = { text = ateoe_ruins_risk_tt }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_24_b
+		set_character_flag = ateoe_ruins_map
+		prestige = 5
+		character_event = { id = ateoe_ruins.8 days = 3 random = 5 }
+		ai_chance = { factor = 1.2 }
+	}
+
+	option = {
+		name = ateoe_ruins_24_c
+		character_event = { id = ateoe_ruins.8 days = 3 random = 5 }
+		ai_chance = { factor = 0.6 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.19
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			8 = {
+				modifier = { factor = 2 has_character_flag = ateoe_ruins_t_sch }
+				modifier = { factor = 2 has_character_flag = ateoe_ruins_map }
+				character_event = { id = ateoe_ruins.9 days = 4 random = 6 }
+			}
+			20 = { character_event = { id = ateoe_ruins.16 days = 4 random = 6 } }
+			16 = { character_event = { id = ateoe_ruins.17 days = 4 random = 6 } }
+			16 = { character_event = { id = ateoe_ruins.18 days = 4 random = 6 } }
+			14 = { character_event = { id = ateoe_ruins.22 days = 4 random = 6 } }
+			14 = { character_event = { id = ateoe_ruins.23 days = 4 random = 6 } }
+			12 = { character_event = { id = ateoe_ruins.24 days = 4 random = 6 } }
+			8 = { character_event = { id = ateoe_ruins.8 days = 4 random = 6 } }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.20
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		remove_character_modifier = ateoe_ruins_busy
+		add_character_modifier = { name = ateoe_ruins_busy years = 2 hidden = yes }
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_underway }
+			remove_province_modifier = ateoe_ruins_underway
+			add_province_modifier = { name = ateoe_ruins_cd years = 10 }
+		}
+		clr_character_flag = ateoe_ruins_t_sol
+		clr_character_flag = ateoe_ruins_t_sch
+		clr_character_flag = ateoe_ruins_t_scv
+		clr_character_flag = ateoe_ruins_map
+		clr_character_flag = ateoe_ruins_deep
+		if = {
+			limit = { has_character_flag = ateoe_ruins_success }
+			clr_character_flag = ateoe_ruins_success
+			change_variable = { which = ateoe_ruins_delves value = 1 }
+			if = {
+				limit = {
+					check_variable = { which = ateoe_ruins_delves value = 3 }
+					NOT = { trait = ateoe_ruins_delver }
+				}
+				add_trait = ateoe_ruins_delver
+				character_event = { id = ateoe_ruins.21 days = 5 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.21
+	title = ateoe_ruins_21_title
+	desc = ateoe_ruins_21_desc
+	picture = GFX_evt_ateoe_c2_ruins_excavate
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	option = {
+		name = ateoe_ruins_21_a
+		prestige = 20
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_21_b
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 80 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -80 }
+		prestige = 10
+		change_learning = 1
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.50
+	title = ateoe_ruins_50_title
+	desc = ateoe_ruins_50_desc
+	picture = GFX_evt_ateoe_c2_ruins_vault
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_archive }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_archive }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_50_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 80 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -80 }
+		prestige = 10
+		change_tech = { technology = TECH_TRADE_PRACTICES value = 1 }
+		character_event = { id = ateoe_ruins.51 days = 900 random = 300 }
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_ruins_50_b
+		prestige = 5
+		character_event = { id = ateoe_ruins.51 days = 900 random = 300 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.51
+	title = ateoe_ruins_51_title
+	desc = ateoe_ruins_51_desc
+	picture = GFX_evt_ateoe_c2_ruins_columns
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_province = { has_province_modifier = ateoe_ruins_archive }
+	}
+
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_archive }
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_51_a
+		scaled_wealth = { value = -0.05 min = -5 max = -40 }
+		prestige = 5
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_ruins_51_b
+		hidden_tooltip = {
+			random_list = {
+				50 = { prestige = -10 }
+				50 = {
+					prestige = -20
+					event_target:ateoe_ruins_prov = { remove_province_modifier = ateoe_ruins_archive }
+				}
+			}
+		}
+		custom_tooltip = { text = ateoe_ruins_fire_tt }
+		ai_chance = { factor = 0.5 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.30
+	only_rulers = yes
+	title = ateoe_ruins_30_title
+	desc = ateoe_ruins_30_desc
+	picture = GFX_evt_ateoe_c2_ruins_excavate
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_ruins_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		any_realm_province = {
+			has_province_modifier = ateoe_ruins_site
+			NOT = { has_province_modifier = ateoe_ruins_underway }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ruins_event_cd years = 5 hidden = yes }
+		random_realm_province = {
+			limit = {
+				has_province_modifier = ateoe_ruins_site
+				NOT = { has_province_modifier = ateoe_ruins_underway }
+			}
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_30_a
+		scaled_wealth = { value = 0.12 min = 10 max = 80 }
+		event_target:ateoe_ruins_prov = { add_province_modifier = { name = ateoe_ruins_market years = 5 } }
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_ruins_30_b
+		prestige = 5
+		piety = 5
+		ai_chance = { factor = 0.6 }
+	}
+
+	option = {
+		name = ateoe_ruins_30_c
+		trigger = {
+			scaled_wealth = { value = 0.06 min = 5 max = 40 }
+		}
+		scaled_wealth = { value = -0.06 min = -5 max = -40 }
+		add_artifact = ateoe_ruins_compass
+		prestige = 5
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.31
+	only_rulers = yes
+	title = ateoe_ruins_31_title
+	desc = ateoe_ruins_31_desc
+	picture = GFX_evt_ateoe_c2_ruins_vault
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_ruins_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		any_realm_province = {
+			has_province_modifier = ateoe_ruins_site
+			NOT = { has_province_modifier = ateoe_ruins_underway }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ruins_event_cd years = 5 hidden = yes }
+		random_realm_province = {
+			limit = {
+				has_province_modifier = ateoe_ruins_site
+				NOT = { has_province_modifier = ateoe_ruins_underway }
+			}
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_31_a
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 5 max = 40 }
+		}
+		scaled_wealth = { value = -0.05 min = -5 max = -40 }
+		prestige = 8
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_ruins_31_b
+		event_target:ateoe_ruins_prov = { add_province_modifier = { name = ateoe_ruins_collapsed years = 5 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.32
+	only_rulers = yes
+	title = ateoe_ruins_32_title
+	desc = ateoe_ruins_32_desc
+	picture = GFX_evt_ateoe_c2_ruins_columns
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_ruins_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		any_realm_province = {
+			has_province_modifier = ateoe_ruins_site
+			NOT = { has_province_modifier = ateoe_ruins_underway }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ruins_event_cd years = 5 hidden = yes }
+		random_realm_province = {
+			limit = {
+				has_province_modifier = ateoe_ruins_site
+				NOT = { has_province_modifier = ateoe_ruins_underway }
+			}
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_32_a
+		trigger = {
+			scaled_wealth = { value = 0.07 min = 6 max = 50 }
+		}
+		scaled_wealth = { value = -0.07 min = -6 max = -50 }
+		prestige = 5
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_ruins_32_b
+		piety = 5
+		event_target:ateoe_ruins_prov = { add_province_modifier = { name = ateoe_ruins_miasma years = 5 } }
+		random_courtier = {
+			limit = { is_adult = yes prisoner = no NOT = { trait = ill } }
+			add_trait = ill
+		}
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.33
+	only_rulers = yes
+	title = ateoe_ruins_33_title
+	desc = ateoe_ruins_33_desc
+	picture = GFX_evt_ateoe_c2_ruins_excavate
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_ruins_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		any_realm_province = {
+			has_province_modifier = ateoe_ruins_site
+			NOT = { has_province_modifier = ateoe_ruins_underway }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ruins_event_cd years = 5 hidden = yes }
+		random_realm_province = {
+			limit = {
+				has_province_modifier = ateoe_ruins_site
+				NOT = { has_province_modifier = ateoe_ruins_underway }
+			}
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_33_a
+		piety = 10
+		prestige = 5
+		event_target:ateoe_ruins_prov = { add_province_modifier = { name = ateoe_ruins_pilgrims years = 10 } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_33_b
+		hidden_tooltip = {
+			random_list = {
+				60 = { prestige = 15 }
+				40 = { prestige = -8 }
+			}
+		}
+		custom_tooltip = { text = ateoe_ruins_debate_tt }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_33_c
+		prestige = 3
+		ai_chance = { factor = 0.6 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.34
+	only_rulers = yes
+	title = ateoe_ruins_34_title
+	desc = ateoe_ruins_34_desc
+	picture = GFX_evt_ateoe_c2_ruins_vault
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_ruins_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		any_realm_province = {
+			has_province_modifier = ateoe_ruins_site
+			NOT = { has_province_modifier = ateoe_ruins_underway }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ruins_event_cd years = 5 hidden = yes }
+		random_realm_province = {
+			limit = {
+				has_province_modifier = ateoe_ruins_site
+				NOT = { has_province_modifier = ateoe_ruins_underway }
+			}
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_34_a
+		trigger = {
+			scaled_wealth = { value = 0.06 min = 5 max = 40 }
+		}
+		scaled_wealth = { value = -0.06 min = -5 max = -40 }
+		prestige = -3
+		ai_chance = { factor = 0.8 }
+	}
+
+	option = {
+		name = ateoe_ruins_34_b
+		hidden_tooltip = {
+			random_list = {
+				55 = {
+					modifier = { factor = 1.3 martial = 12 }
+					prestige = 15
+				}
+				45 = {
+					prestige = -8
+					event_target:ateoe_ruins_prov = { add_province_modifier = { name = ateoe_ruins_unsafe years = 5 } }
+				}
+			}
+		}
+		custom_tooltip = { text = ateoe_ruins_risk_tt }
+		ai_chance = { factor = 1.2 }
+	}
+
+	option = {
+		name = ateoe_ruins_34_c
+		trigger = {
+			scaled_wealth = { value = 0.03 min = 3 max = 20 }
+		}
+		scaled_wealth = { value = -0.03 min = -3 max = -20 }
+		event_target:ateoe_ruins_prov = { add_province_modifier = { name = ateoe_ruins_market years = 5 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.35
+	only_rulers = yes
+	title = ateoe_ruins_35_title
+	desc = ateoe_ruins_35_desc
+	picture = GFX_evt_ateoe_c2_ruins_columns
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_ruins_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		any_realm_province = {
+			has_province_modifier = ateoe_ruins_site
+			NOT = { has_province_modifier = ateoe_ruins_underway }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ruins_event_cd years = 5 hidden = yes }
+		random_realm_province = {
+			limit = {
+				has_province_modifier = ateoe_ruins_site
+				NOT = { has_province_modifier = ateoe_ruins_underway }
+			}
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_35_a
+		add_artifact = ateoe_ruins_solar_lamp
+		prestige = 3
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_ruins_35_b
+		piety = 8
+		ai_chance = { factor = 0.8 }
+	}
+
+	option = {
+		name = ateoe_ruins_35_c
+		scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.36
+	only_rulers = yes
+	title = ateoe_ruins_36_title
+	desc = ateoe_ruins_36_desc
+	picture = GFX_evt_ateoe_c2_ruins_excavate
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_ruins_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		any_realm_province = {
+			has_province_modifier = ateoe_ruins_site
+			NOT = { has_province_modifier = ateoe_ruins_underway }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ruins_event_cd years = 5 hidden = yes }
+		random_realm_province = {
+			limit = {
+				has_province_modifier = ateoe_ruins_site
+				NOT = { has_province_modifier = ateoe_ruins_underway }
+			}
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_36_a
+		piety = 8
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_36_b
+		prestige = 8
+		change_learning = 1
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_36_c
+		random_list = {
+			60 = { }
+			40 = { event_target:ateoe_ruins_prov = { add_province_modifier = { name = ateoe_ruins_miasma years = 3 } } }
+		}
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.37
+	only_rulers = yes
+	title = ateoe_ruins_37_title
+	desc = ateoe_ruins_37_desc
+	picture = GFX_evt_ateoe_c2_ruins_vault
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_ruins_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		any_realm_province = {
+			has_province_modifier = ateoe_ruins_site
+			NOT = { has_province_modifier = ateoe_ruins_underway }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ruins_event_cd years = 5 hidden = yes }
+		random_realm_province = {
+			limit = {
+				has_province_modifier = ateoe_ruins_site
+				NOT = { has_province_modifier = ateoe_ruins_underway }
+			}
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_37_a
+		hidden_tooltip = {
+			random_list = {
+				55 = { add_artifact = ateoe_ruins_atlas }
+				45 = { scaled_wealth = { value = -0.04 min = -4 max = -25 } }
+			}
+		}
+		custom_tooltip = { text = ateoe_ruins_risk_tt }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_37_b
+		prestige = 2
+		ai_chance = { factor = 0.6 }
+	}
+
+	option = {
+		name = ateoe_ruins_37_c
+		prestige = -3
+		add_artifact = ateoe_ruins_atlas
+		ai_chance = { factor = 0.5 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.38
+	only_rulers = yes
+	title = ateoe_ruins_38_title
+	desc = ateoe_ruins_38_desc
+	picture = GFX_evt_ateoe_c2_ruins_columns
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_ruins_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		any_realm_province = {
+			has_province_modifier = ateoe_ruins_site
+			NOT = { has_province_modifier = ateoe_ruins_underway }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ruins_event_cd years = 5 hidden = yes }
+		random_realm_province = {
+			limit = {
+				has_province_modifier = ateoe_ruins_site
+				NOT = { has_province_modifier = ateoe_ruins_underway }
+			}
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_38_a
+		event_target:ateoe_ruins_prov = { add_province_modifier = { name = ateoe_ruins_market years = 10 } }
+		prestige = 5
+		ai_chance = { factor = 1.2 }
+	}
+
+	option = {
+		name = ateoe_ruins_38_b
+		prestige = 10
+		change_learning = 1
+		event_target:ateoe_ruins_prov = { add_province_modifier = { name = ateoe_ruins_market years = 5 } }
+		add_character_modifier = { name = ateoe_ruins_delver_friend years = 10 }
+		ai_chance = { factor = 0.8 }
+	}
+
+	option = {
+		name = ateoe_ruins_38_c
+		prestige = 3
+		ai_chance = { factor = 0.6 }
+	}
+}
+
+character_event = {
+	id = ateoe_ruins.39
+	only_rulers = yes
+	title = ateoe_ruins_39_title
+	desc = ateoe_ruins_39_desc
+	picture = GFX_evt_ateoe_c2_ruins_excavate
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_ruins_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		any_realm_province = {
+			has_province_modifier = ateoe_ruins_site
+			NOT = { has_province_modifier = ateoe_ruins_underway }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ruins_event_cd years = 5 hidden = yes }
+		random_realm_province = {
+			limit = {
+				has_province_modifier = ateoe_ruins_site
+				NOT = { has_province_modifier = ateoe_ruins_underway }
+			}
+			save_event_target_as = ateoe_ruins_prov
+		}
+	}
+
+	option = {
+		name = ateoe_ruins_39_a
+		prestige = 8
+		change_learning = 1
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_39_b
+		trigger = {
+			scaled_wealth = { value = 0.06 min = 5 max = 40 }
+		}
+		scaled_wealth = { value = -0.06 min = -5 max = -40 }
+		prestige = 15
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_ruins_39_c
+		piety = 5
+		ai_chance = { factor = 0.5 }
+	}
+}

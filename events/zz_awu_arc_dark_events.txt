@@ -1,0 +1,589 @@
+# A World Unmade (AWU) - Arc Dark Societies Events (namespace = awu_arcdark)
+# Covers:
+#   1-4   Hermetics / Schools of Learning: Scholarly Disputation
+#   10-28 Weizza Society: all 8 native rank decisions (incl. 3-stage pyada mercury alchemy)
+#   40-45 Cult of Kali: Rakta-Kali Tithe & Kali Yuga Reckoning
+#   50-55 Satanists: Faustian Ledger & Sabotage Sanctuary
+
+namespace = awu_arcdark
+
+##################################################
+# 1-4: HERMETICS - SCHOLARLY DISPUTATION
+##################################################
+
+character_event = {
+	id = awu_arcdark.1
+	title = awu_arcdark_1_t
+	desc = awu_arcdark_1_d
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_arcdark_1_a # Cite classical canons and logic
+		random_list = {
+			60 = {
+				modifier = { factor = 1.5 learning = 14 }
+				modifier = { factor = 1.3 trait = scholar }
+				modifier = { factor = 1.3 trait = erudite }
+				character_event = { id = awu_arcdark.2 days = 3 }
+			}
+			40 = {
+				modifier = { factor = 1.4 NOT = { learning = 10 } }
+				character_event = { id = awu_arcdark.3 days = 3 }
+			}
+		}
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = awu_arcdark_1_b # Use rhetoric and sharp wit
+		random_list = {
+			55 = {
+				modifier = { factor = 1.5 diplomacy = 14 }
+				modifier = { factor = 1.3 trait = shrewd }
+				character_event = { id = awu_arcdark.2 days = 3 }
+			}
+			45 = {
+				character_event = { id = awu_arcdark.3 days = 3 }
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = awu_arcdark.2
+	title = awu_arcdark_2_t
+	desc = awu_arcdark_2_d
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_arcdark_2_a # Claim victory graciously
+		change_society_currency = 120
+		culture_techpoints = 30
+		prestige = 50
+		add_character_modifier = { name = awu_hermetics_disputation_won years = 4 }
+		event_target:awu_disputation_opponent = {
+			opinion = { who = ROOT modifier = opinion_awu_hermetic_disputation_win years = 8 }
+			character_event = { id = awu_arcdark.4 days = 1 }
+		}
+		ai_chance = { factor = 70 }
+	}
+	option = {
+		name = awu_arcdark_2_b # Mock their errors before the assembly
+		change_society_currency = 160
+		prestige = 80
+		event_target:awu_disputation_opponent = {
+			opinion = { who = ROOT modifier = opinion_awu_hermetic_disputation_rival years = 8 }
+			prestige = -40
+		}
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = awu_arcdark.3
+	title = awu_arcdark_3_t
+	desc = awu_arcdark_3_d
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_arcdark_3_a # Concede the point with humility
+		change_society_currency = 40
+		culture_techpoints = 10
+		add_character_modifier = { name = awu_hermetics_disputation_humiliated years = 2 }
+	}
+}
+
+character_event = {
+	id = awu_arcdark.4
+	title = awu_arcdark_4_t
+	desc = awu_arcdark_4_d
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_arcdark_4_a
+		culture_techpoints = 15
+	}
+}
+
+##################################################
+# 10-28: WEIZZA SOCIETY (ALL 8 NATIVE POWERS)
+##################################################
+
+# 10: weizza_inscribe_yantra (R1 targeted)
+character_event = {
+	id = awu_arcdark.10
+	title = awu_arcdark_10_t
+	desc = awu_arcdark_10_d
+	picture = GFX_evt_buddhist_contemplation
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_arcdark_10_a # Protective martial & plot ward Yantra
+		event_target:awu_yantra_target = {
+			if = {
+				limit = { NOT = { trait = ateoe_weizza_tattooed } }
+				add_trait = ateoe_weizza_tattooed
+			}
+			add_character_modifier = { name = awu_weizza_yantra_ward years = 10 }
+			if = {
+				limit = { NOT = { character = ROOT } }
+				opinion = { who = ROOT modifier = opinion_awu_weizza_yantra_blessed years = 10 }
+				character_event = { id = awu_arcdark.11 days = 1 }
+			}
+		}
+		piety = 30
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = awu_arcdark.11
+	title = awu_arcdark_11_t
+	desc = awu_arcdark_11_d
+	picture = GFX_evt_buddhist_contemplation
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_arcdark_11_a
+		prestige = 20
+	}
+}
+
+# 12: weizza_star_meditation (R1)
+character_event = {
+	id = awu_arcdark.12
+	title = awu_arcdark_12_t
+	desc = awu_arcdark_12_d
+	picture = GFX_evt_buddhist_contemplation
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_arcdark_12_a # Still the mind beneath the constellations
+		if = { limit = { trait = stressed } remove_trait = stressed }
+		if = { limit = { trait = depressed } remove_trait = depressed }
+		add_character_modifier = { name = awu_weizza_star_samatha years = 4 }
+		piety = 40
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = awu_arcdark_12_b # Record planetary omens for the lodge
+		change_society_currency = 60
+		culture_techpoints = 25
+		piety = 20
+		ai_chance = { factor = 40 }
+	}
+}
+
+# 15-18: weizza_refine_pyada (R2 multi-stage mercury alchemy)
+character_event = {
+	id = awu_arcdark.15
+	title = awu_arcdark_15_t
+	desc = awu_arcdark_15_d
+	picture = GFX_evt_ateoe_c2_thread_herbs
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_arcdark_15_a # Stoker's fire: drive the mercury toward the Second Stage
+		character_event = { id = awu_arcdark.16 days = 30 random = 15 }
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = awu_arcdark_15_b # Gentle distillation: slower, safer ash
+		character_event = { id = awu_arcdark.17 days = 30 random = 15 }
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = awu_arcdark.16
+	title = awu_arcdark_16_t
+	desc = awu_arcdark_16_d
+	picture = GFX_evt_ateoe_c2_thread_herbs
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_arcdark_16_a # Seal the crucible and inhale the final breath
+		random_list = {
+			45 = {
+				modifier = { factor = 1.5 learning = 15 }
+				change_society_currency = 220
+				piety = 80
+				add_character_modifier = { name = awu_weizza_alchemy_vigor years = 8 }
+				if = {
+					limit = { NOT = { has_artifact = weizza_living_pyada_pill } }
+					add_artifact = weizza_living_pyada_pill
+				}
+			}
+			30 = {
+				change_society_currency = 110
+				economy_techpoints = 30
+				add_trait = ill
+			}
+			25 = {
+				add_character_modifier = { name = awu_weizza_mercury_poisoning years = 3 }
+				if = {
+					limit = { has_dlc = "Reapers" }
+					add_trait = food_poisoning
+				}
+				else = {
+					add_trait = ill
+				}
+				prestige = -40
+			}
+		}
+		ai_chance = { factor = 75 }
+	}
+	option = {
+		name = awu_arcdark_16_b # Quench the furnace early
+		change_society_currency = 90
+		ai_chance = { factor = 25 }
+	}
+}
+
+character_event = {
+	id = awu_arcdark.17
+	title = awu_arcdark_17_t
+	desc = awu_arcdark_17_d
+	picture = GFX_evt_ateoe_c2_thread_herbs
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_arcdark_17_a # Collect the silver-white pyada ash
+		random_list = {
+			75 = {
+				change_society_currency = 140
+				add_character_modifier = { name = awu_weizza_alchemy_vigor years = 5 }
+				piety = 40
+			}
+			25 = {
+				add_trait = ill
+				change_society_currency = 60
+			}
+		}
+	}
+}
+
+# 19: weizza_alchemy_tonic (R2)
+character_event = {
+	id = awu_arcdark.19
+	title = awu_arcdark_19_t
+	desc = awu_arcdark_19_d
+	picture = GFX_evt_ateoe_c2_thread_healer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_arcdark_19_a # Drink the bitter tonic yourself
+		add_character_modifier = { name = awu_weizza_alchemy_vigor years = 6 }
+		if = { limit = { trait = ill } remove_trait = ill }
+		if = { limit = { trait = stressed } remove_trait = stressed }
+		if = { limit = { has_character_modifier = awu_weizza_mercury_poisoning } remove_character_modifier = awu_weizza_mercury_poisoning }
+		ai_chance = { factor = 70 }
+	}
+	option = {
+		name = awu_arcdark_19_b # Distribute it to lodge novices
+		change_society_currency = 110
+		piety = 60
+		ai_chance = { factor = 30 }
+	}
+}
+
+# 21: weizza_prophecy_reading (R3)
+character_event = {
+	id = awu_arcdark.21
+	title = awu_arcdark_21_t
+	desc = awu_arcdark_21_d
+	picture = GFX_evt_buddha_teaching
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_arcdark_21_a # Proclaim the coming Cakravarti age
+		add_character_modifier = { name = awu_weizza_prophecy_cakravarti years = 6 }
+		prestige = 120
+		piety = 80
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = awu_arcdark_21_b # Warn the court of Kali-age portents
+		add_character_modifier = { name = awu_weizza_prophecy_warning years = 6 }
+		change_society_currency = 120
+		ai_chance = { factor = 45 }
+	}
+}
+
+# 23: weizza_ward_realm (R3)
+character_event = {
+	id = awu_arcdark.23
+	title = awu_arcdark_23_t
+	desc = awu_arcdark_23_d
+	picture = GFX_evt_buddhist_thai_old_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_arcdark_23_a # Seal the capital's four gates with Yantra stakes
+		capital_scope = {
+			add_province_modifier = { name = awu_weizza_warded_province years = 8 }
+		}
+		piety = 60
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 25: weizza_seal_cave_retreat (R4)
+character_event = {
+	id = awu_arcdark.25
+	title = awu_arcdark_25_t
+	desc = awu_arcdark_25_d
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_arcdark_25_a # Consecrate the Sealed Cave of the Coming Buddha
+		capital_scope = {
+			add_province_modifier = { name = awu_weizza_cave_shrine duration = -1 }
+		}
+		piety = 250
+		prestige = 150
+		ai_chance = { factor = 100 }
+	}
+}
+
+# 27: weizza_palm_leaf_grimoire (R4 artifact forging)
+character_event = {
+	id = awu_arcdark.27
+	title = awu_arcdark_27_t
+	desc = awu_arcdark_27_d
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_arcdark_27_a # Bind the Palm-Leaf Grimoire
+		trigger = { NOT = { has_artifact = weizza_palm_leaf_grimoire } }
+		add_artifact = weizza_palm_leaf_grimoire
+		piety = 120
+		culture_techpoints = 40
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = awu_arcdark_27_b # Condense the Living Pyada Pill
+		trigger = { NOT = { has_artifact = weizza_living_pyada_pill } }
+		add_artifact = weizza_living_pyada_pill
+		piety = 120
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		name = awu_arcdark_27_c # Share the treatise among the lodge masters
+		change_society_currency = 300
+		prestige = 150
+		culture_techpoints = 60
+		ai_chance = { factor = 20 }
+	}
+}
+
+##################################################
+# 40-45: CULT OF KALI AWU POWERS
+##################################################
+
+# 40: kali_rakta_tithe (R2 targeted)
+character_event = {
+	id = awu_arcdark.40
+	title = awu_arcdark_40_t
+	desc = awu_arcdark_40_d
+	picture = GFX_evt_ateoe_c2_bazaar_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = {
+		name = awu_arcdark_40_a # Strike the caravan highway under the red moon
+		wealth = 75
+		change_society_currency = 150
+		event_target:awu_kali_victim = {
+			wealth = -60
+			capital_scope = {
+				add_province_modifier = { name = awu_kali_blood_highway years = 5 }
+			}
+			opinion = { who = ROOT modifier = opinion_awu_kali_tithed_victim years = 10 }
+			character_event = { id = awu_arcdark.41 days = 2 }
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = awu_arcdark.41
+	title = awu_arcdark_41_t
+	desc = awu_arcdark_41_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = {
+		name = awu_arcdark_41_a
+		prestige = -20
+	}
+}
+
+# 43: kali_yuga_reckoning (R3)
+character_event = {
+	id = awu_arcdark.43
+	title = awu_arcdark_43_t
+	desc = awu_arcdark_43_d
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_artifact = awu_kharga_of_the_void } }
+			add_artifact = awu_kharga_of_the_void
+		}
+	}
+
+	option = {
+		name = awu_arcdark_43_a # Ignite Kali Yuga fervor across your capital duchy
+		capital_scope = {
+			duchy = {
+				any_direct_de_jure_vassal_title = {
+					location = {
+						add_province_modifier = { name = awu_kali_yuga_fervor years = 6 }
+					}
+				}
+			}
+		}
+		add_character_modifier = { name = awu_kali_void_dread years = 8 }
+		change_society_currency = 200
+		if = {
+			limit = { NOT = { religion = shakta } }
+			piety = -100
+		}
+		ai_chance = { factor = 70 }
+	}
+	option = {
+		name = awu_arcdark_43_b # Direct the rite secretly against a rival realm
+		random_neighbor_independent_ruler = {
+			limit = { NOT = { society_member_of = the_cult_of_kali } }
+			capital_scope = {
+				add_province_modifier = { name = awu_kali_yuga_fervor years = 6 }
+			}
+		}
+		add_character_modifier = { name = awu_kali_void_dread years = 5 }
+		change_society_currency = 150
+		ai_chance = { factor = 30 }
+	}
+}
+
+##################################################
+# 50-55: SATANISTS AWU POWERS
+##################################################
+
+# 50: satanist_faustian_ledger (R2 targeted)
+character_event = {
+	id = awu_arcdark.50
+	title = awu_arcdark_50_t
+	desc = awu_arcdark_50_d
+	picture = GFX_evt_ateoe_c2_socwar_intrigue
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = {
+		name = awu_arcdark_50_a # Seal a pact of gold and obedience
+		event_target:awu_satan_target = {
+			character_event = { id = awu_arcdark.51 days = 4 }
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+character_event = {
+	id = awu_arcdark.51
+	title = awu_arcdark_51_t
+	desc = awu_arcdark_51_d
+	picture = GFX_evt_ateoe_c2_socwar_intrigue
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = {
+		name = awu_arcdark_51_a # Sign the Faustian Ledger in ash
+		wealth = 120
+		add_character_modifier = { name = awu_satanist_faustian_debt years = 8 }
+		add_favor = FROM
+		opinion = { who = FROM modifier = opinion_awu_satanist_faustian_bound years = 12 }
+		FROM = {
+			change_society_currency = 180
+		}
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 2 trait = ambitious }
+			modifier = { factor = 2 trait = greedy }
+			modifier = { factor = 0.2 trait = zealous }
+		}
+	}
+	option = {
+		name = awu_arcdark_51_b # Burn the cursed parchment
+		piety = 50
+		opinion = { who = FROM modifier = opinion_awu_satanist_faustian_resent years = 10 }
+		FROM = {
+			change_society_currency = 30
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+# 53: satanist_sabotage_sanctuary (R3)
+character_event = {
+	id = awu_arcdark.53
+	title = awu_arcdark_53_t
+	desc = awu_arcdark_53_d
+	picture = GFX_evt_ateoe_c2_ruins_vault
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_artifact = awu_cursed_black_box } }
+			add_artifact = awu_cursed_black_box
+		}
+	}
+
+	option = {
+		name = awu_arcdark_53_a # Corrupt the local sanctuary and pry open the vault
+		capital_scope = {
+			add_province_modifier = { name = awu_satanist_corrupted_sanctuary years = 8 }
+		}
+		change_society_currency = 220
+		economy_techpoints = 35
+		culture_techpoints = 35
+		piety = -120
+		ai_chance = { factor = 65 }
+	}
+	option = {
+		name = awu_arcdark_53_b # Desecrate a rival's temple archive instead
+		random_neighbor_independent_ruler = {
+			limit = { NOT = { society_member_of = the_satanists } }
+			capital_scope = {
+				add_province_modifier = { name = awu_satanist_corrupted_sanctuary years = 6 }
+			}
+		}
+		change_society_currency = 175
+		prestige = 60
+		ai_chance = { factor = 35 }
+	}
+}

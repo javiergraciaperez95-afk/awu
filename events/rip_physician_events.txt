@@ -1,0 +1,813 @@
+#########################################
+#                                       #
+# RIP Physician Events (ATEOE v2)       #
+# ID RIP.11050-RIP.11053                #
+# Rewritten for all 12 ATEOE Religion   #
+# Groups & 7 Regional Medical Schools!  #
+#                                       #
+#########################################
+
+namespace = RIP
+
+# Search for a Court Physician
+character_event = {
+	id = RIP.11050
+	desc = EVTDESC_RIP_11050
+	picture = GFX_evt_courier
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_character_flag = looking_for_court_physician
+	}
+
+	option = {
+		name = EVTOPTA_RIP_11050
+		hidden_tooltip = { character_event = { id = RIP.11051 days = 10 random = 10 } }
+	}
+}
+
+# Found a Court Physician (Authentic Asia-Pacific Regional School Archetypes + Universal Classics)
+character_event = {
+	id = RIP.11051
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = looking_for_court_physician
+		set_character_flag = found_court_physician
+
+		random_list = {
+			# 1. Ayurvedic Vaidya (India / Bengal / Odisha / Bihar / Himalaya)
+			18 = {
+				modifier = {
+					factor = 0
+					NOR = {
+						religion_group = indian_group
+						culture_group = indo_aryan_group
+						culture_group = dravidian_group
+						capital_scope = { OR = { region = custom_eastern_india_full region = custom_himalaya } }
+					}
+				}
+				create_character = {
+					religion = ROOT
+					culture = ROOT
+					dynasty = none
+					age = 42
+					random_traits = yes
+					female = no
+					attributes = { learning = 16 }
+					health = 6
+					trait = mastermind_theologian
+					trait = physician
+					flag = is_court_physician
+					flag = ateoe_phys_vaidya
+					flag = ateoe_school_ayurveda
+				}
+				new_character = {
+					character_event = { id = awu_div.1 }
+					set_character_flag = no_court_invites
+					remove_trait = imbecile
+					remove_trait = slow
+					if = { limit = { religion_group = indian_group } add_trait = brahmin }
+					save_event_target_as = recruited_physician_target
+					character_event = { id = RIP.11052 }
+				}
+			}
+
+			# 2. Sarkari Sanitary Surgeon-Commissioner (High Martial + Learning, radical measures)
+			14 = {
+				modifier = {
+					factor = 0
+					NOR = {
+						religion = sarkari
+						religion_group = civic_relic_group
+						capital_scope = { region = custom_eastern_india_full }
+					}
+				}
+				create_character = {
+					religion = ROOT
+					culture = ROOT
+					dynasty = none
+					age = 38
+					random_traits = yes
+					female = no
+					attributes = { learning = 15 martial = 12 }
+					health = 6
+					trait = skilled_tactician
+					trait = physician
+					flag = is_court_physician
+					flag = ateoe_phys_sarkari
+					flag = ateoe_school_empirical
+				}
+				new_character = {
+					character_event = { id = awu_div.1 }
+					set_character_flag = no_court_invites
+					remove_trait = imbecile
+					remove_trait = slow
+					add_trait = diligent
+					save_event_target_as = recruited_physician_target
+					character_event = { id = RIP.11052 }
+				}
+			}
+
+			# 3. Master Wenbing / White Thread Apothecary (China / Korea / Vietnam)
+			18 = {
+				modifier = {
+					factor = 0
+					NOR = {
+						religion_group = eastern
+						culture_group = han
+						culture_group = korean
+						culture_group = viet
+						culture_group = hmong_mien
+						capital_scope = { OR = { region = world_old_china region = custom_korea } }
+					}
+				}
+				create_character = {
+					religion = ROOT
+					culture = ROOT
+					dynasty = none
+					age = 44
+					random_traits = yes
+					female = no
+					attributes = { learning = 17 }
+					health = 6
+					trait = scholarly_theologian
+					trait = physician
+					trait = erudite
+					flag = is_court_physician
+					flag = ateoe_phys_wenbing
+					flag = ateoe_school_tcm
+				}
+				new_character = {
+					character_event = { id = awu_div.1 }
+					set_character_flag = no_court_invites
+					remove_trait = imbecile
+					remove_trait = slow
+					save_event_target_as = recruited_physician_target
+					character_event = { id = RIP.11052 }
+				}
+			}
+
+			# 4. Clandestine Lantern Archive Anatomist
+			12 = {
+				modifier = {
+					factor = 0
+					NOR = {
+						society_member_of = ateoe_lantern_archive
+						religion_group = eastern
+						religion_group = civic_relic_group
+						capital_scope = { OR = { region = world_old_china region = custom_korea region = world_old_japan } }
+					}
+				}
+				create_character = {
+					religion = ROOT
+					culture = ROOT
+					dynasty = none
+					age = 36
+					random_traits = yes
+					female = no
+					attributes = { learning = 19 intrigue = 10 }
+					health = 6
+					trait = mastermind_theologian
+					trait = scholar
+					trait = cynical
+					flag = is_court_physician
+					flag = ateoe_phys_lantern
+					flag = ateoe_school_empirical
+				}
+				new_character = {
+					character_event = { id = awu_div.1 }
+					set_character_flag = no_court_invites
+					remove_trait = imbecile
+					remove_trait = slow
+					remove_trait = zealous
+					save_event_target_as = recruited_physician_target
+					character_event = { id = RIP.11052 }
+				}
+			}
+
+			# 5. Kampo Herbal Scholar (Japan)
+			18 = {
+				modifier = {
+					factor = 0
+					NOR = {
+						religion_group = japonic
+						culture_group = japonic
+						capital_scope = { region = world_old_japan }
+					}
+				}
+				create_character = {
+					religion = ROOT
+					culture = ROOT
+					dynasty = none
+					age = 41
+					random_traits = yes
+					female = no
+					attributes = { learning = 16 }
+					health = 6
+					trait = scholarly_theologian
+					trait = physician
+					trait = patient
+					flag = is_court_physician
+					flag = ateoe_phys_kampo
+					flag = ateoe_school_kampo
+				}
+				new_character = {
+					character_event = { id = awu_div.1 }
+					set_character_flag = no_court_invites
+					remove_trait = imbecile
+					remove_trait = slow
+					save_event_target_as = recruited_physician_target
+					character_event = { id = RIP.11052 }
+				}
+			}
+
+			# 6. Nagasaki Rangaku Dissident (Brilliant Empirical Anatomist)
+			14 = {
+				modifier = {
+					factor = 0
+					NOR = {
+						religion_group = japonic
+						culture_group = japonic
+						capital_scope = { OR = { region = world_old_japan region = custom_korea region = ateoe_epi_reg_south_china } }
+					}
+				}
+				create_character = {
+					religion = ROOT
+					culture = ROOT
+					dynasty = none
+					age = 34
+					random_traits = yes
+					female = no
+					attributes = { learning = 20 }
+					health = 6
+					trait = mastermind_theologian
+					trait = scholar
+					trait = physician
+					flag = is_court_physician
+					flag = ateoe_phys_rangaku
+					flag = ateoe_school_empirical
+				}
+				new_character = {
+					character_event = { id = awu_div.1 }
+					set_character_flag = no_court_invites
+					remove_trait = imbecile
+					remove_trait = slow
+					remove_trait = zealous
+					add_trait = cynical
+					save_event_target_as = recruited_physician_target
+					character_event = { id = RIP.11052 }
+				}
+			}
+
+			# 7. Tibb-e-Unani Hakim (Muslim / Zoroastrian / Silk Road / Malaya)
+			18 = {
+				modifier = {
+					factor = 0
+					NOR = {
+						religion_group = muslim
+						religion_group = zoroastrian_group
+						culture_group = turkic
+						culture_group = pamiri_group
+						culture_group = malayan
+						capital_scope = { OR = { region = custom_turkistan region = custom_kazakh_steppe region = custom_kyrgyzstan_pamir region = custom_pennisular_malaysia } }
+					}
+				}
+				create_character = {
+					religion = ROOT
+					culture = ROOT
+					dynasty = none
+					age = 40
+					random_traits = yes
+					female = no
+					attributes = { learning = 17 }
+					health = 6
+					trait = scholarly_theologian
+					trait = physician
+					trait = erudite
+					flag = is_court_physician
+					flag = ateoe_phys_unani
+					flag = ateoe_school_unani
+				}
+				new_character = {
+					character_event = { id = awu_div.1 }
+					set_character_flag = no_court_invites
+					remove_trait = imbecile
+					remove_trait = slow
+					if = { limit = { religion_group = muslim } add_trait = hajjaj }
+					save_event_target_as = recruited_physician_target
+					character_event = { id = RIP.11052 }
+				}
+			}
+
+			# 8. Tibetan Sowa Rigpa Amchi (Himalaya / Tibet / Buddhist)
+			18 = {
+				modifier = {
+					factor = 0
+					NOR = {
+						religion_group = buddhist_group
+						culture_group = tibetan
+						capital_scope = { OR = { region = custom_tibet region = custom_bhutan region = custom_himalaya } }
+					}
+				}
+				create_character = {
+					religion = ROOT
+					culture = ROOT
+					dynasty = none
+					age = 43
+					random_traits = yes
+					female = no
+					attributes = { learning = 17 }
+					health = 6
+					trait = scholarly_theologian
+					trait = physician
+					trait = humble
+					flag = is_court_physician
+					flag = ateoe_phys_sowa
+					flag = ateoe_school_sowa
+				}
+				new_character = {
+					character_event = { id = awu_div.1 }
+					set_character_flag = no_court_invites
+					remove_trait = imbecile
+					remove_trait = slow
+					save_event_target_as = recruited_physician_target
+					character_event = { id = RIP.11052 }
+				}
+			}
+
+			# 9. Burmese Weizzane Alchemist (Pyada & Herbal Mystic)
+			16 = {
+				modifier = {
+					factor = 0
+					NOR = {
+						religion = weizzane
+						culture_group = burmic
+						capital_scope = { OR = { region = custom_old_burma region = world_indochina } }
+					}
+				}
+				create_character = {
+					religion = ROOT
+					culture = ROOT
+					dynasty = none
+					age = 39
+					random_traits = yes
+					female = no
+					attributes = { learning = 16 }
+					health = 6
+					trait = scholarly_theologian
+					trait = mystic
+					trait = physician
+					flag = is_court_physician
+					flag = ateoe_phys_weizza
+					flag = ateoe_school_sowa
+				}
+				new_character = {
+					character_event = { id = awu_div.1 }
+					set_character_flag = no_court_invites
+					remove_trait = imbecile
+					remove_trait = slow
+					save_event_target_as = recruited_physician_target
+					character_event = { id = RIP.11052 }
+				}
+			}
+
+			# 10. Nusantara Jamu Dukun / Tabib (Malay / Javanese / Philippine)
+			18 = {
+				modifier = {
+					factor = 0
+					NOR = {
+						culture_group = nusantaran
+						culture_group = malayan
+						culture_group = philippine
+						capital_scope = { OR = { region = custom_maritime_nusantara region = world_the_philippines } }
+					}
+				}
+				create_character = {
+					religion = ROOT
+					culture = ROOT
+					dynasty = none
+					age = 37
+					random_traits = yes
+					female = no
+					attributes = { learning = 16 }
+					health = 6
+					trait = scholarly_theologian
+					trait = physician
+					trait = gardener
+					flag = is_court_physician
+					flag = ateoe_phys_jamu
+					flag = ateoe_school_jamu
+				}
+				new_character = {
+					character_event = { id = awu_div.1 }
+					set_character_flag = no_court_invites
+					remove_trait = imbecile
+					remove_trait = slow
+					save_event_target_as = recruited_physician_target
+					character_event = { id = RIP.11052 }
+				}
+			}
+
+			# 11. Casa de Contratacion Naval Surgeon (Coastal / Christian / Nautical / Philippine / Iberian)
+			14 = {
+				modifier = {
+					factor = 0
+					NOR = {
+						religion_group = christian
+						religion_group = nautical
+						religion_group = christian
+						culture_group = iberian
+						capital_scope = { port = yes }
+					}
+				}
+				create_character = {
+					religion = ROOT
+					culture = ROOT
+					dynasty = none
+					age = 36
+					random_traits = yes
+					female = no
+					attributes = { learning = 16 stewardship = 10 }
+					health = 6
+					trait = scholarly_theologian
+					trait = physician
+					flag = is_court_physician
+					flag = ateoe_phys_casa
+					flag = ateoe_school_empirical
+				}
+				new_character = {
+					character_event = { id = awu_div.1 }
+					set_character_flag = no_court_invites
+					remove_trait = imbecile
+					remove_trait = slow
+					save_event_target_as = recruited_physician_target
+					character_event = { id = RIP.11052 }
+				}
+			}
+
+			# 12. Pacific Tohunga / Taulasea Healer (Micronesia / Papua / Melanesia / Top End)
+			18 = {
+				modifier = {
+					factor = 0
+					NOR = {
+						culture_group = pacific_islander
+						culture_group = melanesian
+						culture_group = papuan
+						culture_group = andaman
+						culture_group = ozzi
+						capital_scope = { OR = { region = custom_pacific_micronesia region = custom_papua_melanesia region = custom_australasia_tropics } }
+					}
+				}
+				create_character = {
+					religion = ROOT
+					culture = ROOT
+					dynasty = none
+					age = 40
+					random_traits = yes
+					female = no
+					attributes = { learning = 16 }
+					health = 6
+					trait = scholarly_theologian
+					trait = physician
+					trait = kind
+					flag = is_court_physician
+					flag = ateoe_phys_tohunga
+					flag = ateoe_school_jamu
+				}
+				new_character = {
+					character_event = { id = awu_div.1 }
+					set_character_flag = no_court_invites
+					remove_trait = imbecile
+					remove_trait = slow
+					save_event_target_as = recruited_physician_target
+					character_event = { id = RIP.11052 }
+				}
+			}
+
+			# 13. Siberian Frontier Surgeon & Taiga Herbalist (Siberia / Steppe / Pagan / Old World)
+			18 = {
+				modifier = {
+					factor = 0
+					NOR = {
+						religion_group = pagan_group
+						religion_group = civic_relic_group
+						religion_group = jewish_group
+						culture_group = siberian
+						culture_group = sibero_turkic
+						culture_group = tungusic
+						culture_group = dal_nevostochnyy
+						culture_group = mongol
+						capital_scope = { OR = { region = custom_siberia_far_east region = custom_steppe_inner_asia } }
+					}
+				}
+				create_character = {
+					religion = ROOT
+					culture = ROOT
+					dynasty = none
+					age = 38
+					random_traits = yes
+					female = no
+					attributes = { learning = 16 }
+					health = 6
+					trait = scholarly_theologian
+					trait = physician
+					flag = is_court_physician
+					flag = ateoe_phys_taiga
+					flag = ateoe_school_empirical
+				}
+				new_character = {
+					character_event = { id = awu_div.1 }
+					set_character_flag = no_court_invites
+					remove_trait = imbecile
+					remove_trait = slow
+					save_event_target_as = recruited_physician_target
+					character_event = { id = RIP.11052 }
+				}
+			}
+
+			# --- Classic Universal Archetypes (Cleaned for AWU, Same Religion & Culture) ---
+
+			4 = { # Drunk Village Physician (18+ Learning)
+				create_character = {
+					religion = ROOT
+					culture = ROOT
+					dynasty = none
+					age = 35
+					random_traits = yes
+					female = no
+					attributes = { learning = 20 }
+					health = 6
+					trait = detached_priest
+					trait = drunkard
+					flag = is_court_physician
+					flag = physician_village_drunkard
+				}
+				new_character = {
+					character_event = { id = awu_div.1 }
+					set_character_flag = no_court_invites
+					remove_trait = temperate
+					remove_trait = imbecile
+					remove_trait = slow
+					save_event_target_as = recruited_physician_target
+					character_event = { id = RIP.11052 }
+				}
+			}
+
+			5 = { # Beloved Wise Man (Physician)
+				create_character = {
+					religion = ROOT
+					culture = ROOT
+					dynasty = none
+					age = 46
+					random_traits = yes
+					female = no
+					attributes = { learning = 16 }
+					health = 6
+					trait = scholarly_theologian
+					trait = physician
+					trait = kind
+					flag = is_court_physician
+					flag = physician_beloved_wise_man
+				}
+				new_character = {
+					character_event = { id = awu_div.1 }
+					set_character_flag = no_court_invites
+					remove_trait = imbecile
+					remove_trait = slow
+					save_event_target_as = recruited_physician_target
+					character_event = { id = RIP.11052 }
+				}
+			}
+
+			5 = { # Erudite Herbalist (Female scholar/herbalist)
+				create_character = {
+					religion = ROOT
+					culture = ROOT
+					dynasty = none
+					age = 33
+					random_traits = yes
+					female = yes
+					attributes = { learning = 17 }
+					health = 6
+					trait = scholarly_theologian
+					trait = erudite
+					trait = physician
+					flag = is_court_physician
+					flag = physician_erudite_herbalist
+				}
+				new_character = {
+					character_event = { id = awu_div.1 }
+					set_character_flag = no_court_invites
+					remove_trait = imbecile
+					remove_trait = slow
+					save_event_target_as = recruited_physician_target
+					character_event = { id = RIP.11052 }
+				}
+			}
+
+			4 = { # Field Surgeon
+				create_character = {
+					religion = ROOT
+					culture = ROOT
+					dynasty = none
+					age = 36
+					random_traits = yes
+					female = no
+					attributes = { learning = 15 martial = 12 }
+					health = 6
+					trait = tough_soldier
+					trait = physician
+					flag = is_court_physician
+					flag = physician_field_surgeon
+				}
+				new_character = {
+					character_event = { id = awu_div.1 }
+					set_character_flag = no_court_invites
+					remove_trait = imbecile
+					remove_trait = slow
+					save_event_target_as = recruited_physician_target
+					character_event = { id = RIP.11052 }
+				}
+			}
+
+			5 = { # Student of Medicine
+				create_character = {
+					religion = ROOT
+					culture = ROOT
+					dynasty = none
+					age = 24
+					random_traits = yes
+					female = no
+					attributes = { learning = 15 }
+					health = 6
+					trait = scholarly_theologian
+					trait = diligent
+					flag = is_court_physician
+					flag = physician_student_of_medicine
+				}
+				new_character = {
+					character_event = { id = awu_div.1 }
+					set_character_flag = no_court_invites
+					remove_trait = imbecile
+					remove_trait = slow
+					save_event_target_as = recruited_physician_target
+					character_event = { id = RIP.11052 }
+				}
+			}
+
+			4 = { # Horse M.D. (Lunatic Easter Egg preserved!)
+				modifier = {
+					factor = 0
+					NOT = { trait = lunatic }
+				}
+				create_character = {
+					religion = ROOT
+					culture = horse
+					race = horse
+					dynasty = none
+					age = 16
+					random_traits = no
+					female = no
+					attributes = { learning = 15 }
+					health = 6
+					trait = horse
+					trait = physician
+					flag = is_court_physician
+					flag = physician_horse_md
+				}
+				new_character = {
+					character_event = { id = awu_div.1 }
+					set_character_flag = no_court_invites
+					save_event_target_as = recruited_physician_target
+					character_event = { id = RIP.11052 }
+				}
+			}
+		}
+	}
+}
+
+# Court Physician ping (guarantees EVERY recruited physician receives an authentic ATEOE medical school flag!)
+character_event = {
+	id = RIP.11052
+
+	hide_window = yes
+	hide_new = yes
+	is_triggered_only = yes
+
+	immediate = {
+		ateoe_epi_assign_physician_school_effect = yes
+		FROM = { character_event = { id = RIP.11053 } }
+	}
+}
+
+# Notify player of Court Physician
+character_event = {
+	id = RIP.11053
+	picture = GFX_evt_court_physician
+	border = GFX_event_normal_frame_religion
+
+	hide_new = yes
+	portrait = event_target:recruited_physician_target
+	is_triggered_only = yes
+
+	desc = { text = EVTDESC_ATEOE_PHYS_VAIDYA picture = GFX_evt_ateoe_epi_apothecary trigger = { event_target:recruited_physician_target = { has_character_flag = ateoe_phys_vaidya } } }
+	desc = { text = EVTDESC_ATEOE_PHYS_SARKARI picture = GFX_evt_ateoe_epi_border_cordon trigger = { event_target:recruited_physician_target = { has_character_flag = ateoe_phys_sarkari } } }
+	desc = { text = EVTDESC_ATEOE_PHYS_WENBING picture = GFX_evt_ateoe_epi_apothecary trigger = { event_target:recruited_physician_target = { has_character_flag = ateoe_phys_wenbing } } }
+	desc = { text = EVTDESC_ATEOE_PHYS_LANTERN picture = GFX_evt_ateoe_epi_kaitai trigger = { event_target:recruited_physician_target = { has_character_flag = ateoe_phys_lantern } } }
+	desc = { text = EVTDESC_ATEOE_PHYS_KAMPO picture = GFX_evt_ateoe_epi_apothecary trigger = { event_target:recruited_physician_target = { has_character_flag = ateoe_phys_kampo } } }
+	desc = { text = EVTDESC_ATEOE_PHYS_RANGAKU picture = GFX_evt_ateoe_epi_kaitai trigger = { event_target:recruited_physician_target = { has_character_flag = ateoe_phys_rangaku } } }
+	desc = { text = EVTDESC_ATEOE_PHYS_UNANI picture = GFX_evt_ateoe_epi_apothecary trigger = { event_target:recruited_physician_target = { has_character_flag = ateoe_phys_unani } } }
+	desc = { text = EVTDESC_ATEOE_PHYS_SOWA picture = GFX_evt_ateoe_epi_shimla trigger = { event_target:recruited_physician_target = { has_character_flag = ateoe_phys_sowa } } }
+	desc = { text = EVTDESC_ATEOE_PHYS_WEIZZA picture = GFX_evt_ateoe_epi_apothecary trigger = { event_target:recruited_physician_target = { has_character_flag = ateoe_phys_weizza } } }
+	desc = { text = EVTDESC_ATEOE_PHYS_JAMU picture = GFX_evt_ateoe_epi_mangrove trigger = { event_target:recruited_physician_target = { has_character_flag = ateoe_phys_jamu } } }
+	desc = { text = EVTDESC_ATEOE_PHYS_CASA picture = GFX_evt_ateoe_epi_dejima trigger = { event_target:recruited_physician_target = { has_character_flag = ateoe_phys_casa } } }
+	desc = { text = EVTDESC_ATEOE_PHYS_TOHUNGA picture = GFX_evt_ateoe_epi_stjohns trigger = { event_target:recruited_physician_target = { has_character_flag = ateoe_phys_tohunga } } }
+	desc = { text = EVTDESC_ATEOE_PHYS_TAIGA picture = GFX_evt_ateoe_epi_reindeer trigger = { event_target:recruited_physician_target = { has_character_flag = ateoe_phys_taiga } } }
+	desc = { text = EVTDESC_RIP_11053_VILLAGE_DRUNKARD picture = GFX_evt_drunk trigger = { event_target:recruited_physician_target = { has_character_flag = physician_village_drunkard } } }
+	desc = { text = EVTDESC_RIP_11053_BELOVED_WISE_MAN picture = GFX_evt_scientist trigger = { event_target:recruited_physician_target = { has_character_flag = physician_beloved_wise_man } } }
+	desc = { text = EVTDESC_RIP_11053_ERUDITE_HERBALIST picture = GFX_evt_wise_woman trigger = { event_target:recruited_physician_target = { has_character_flag = physician_erudite_herbalist } } }
+	desc = { text = EVTDESC_RIP_11053_FIELD_SURGEON picture = GFX_evt_battle trigger = { event_target:recruited_physician_target = { has_character_flag = physician_field_surgeon } } }
+	desc = { text = EVTDESC_RIP_11053_STUDENT_OF_MEDICINE picture = GFX_evt_doctor_crazy_treatment trigger = { event_target:recruited_physician_target = { has_character_flag = physician_student_of_medicine } } }
+	desc = { text = EVTDESC_RIP_11053_HORSE_MD picture = GFX_evt_court_physician trigger = { event_target:recruited_physician_target = { has_character_flag = physician_horse_md } } }
+
+	option = { # Hire Regional / Universal Court Physician (supports title_court_weizza for Weizzane!)
+		name = EVTOPTA_ATEOE_PHYS_HIRE
+		trigger = {
+			NOT = { event_target:recruited_physician_target = { has_character_flag = physician_horse_md } }
+		}
+		hidden_tooltip = {
+			any_courtier_or_vassal = {
+				limit = {
+					liege = { character = ROOT }
+					ateoe_is_court_healer_trigger = yes
+				}
+				remove_title = title_court_physician
+				remove_title = title_court_weizza
+			}
+		}
+		transfer_scaled_wealth = {
+			to = event_target:recruited_physician_target
+			min = 10
+			value = 0.2
+		}
+		if = {
+			limit = { event_target:recruited_physician_target = { has_character_flag = ateoe_phys_rangaku } }
+			any_vassal = {
+				limit = { trait = zealous }
+				opinion = { modifier = opinion_disappointed who = ROOT years = 3 }
+			}
+		}
+		event_target:recruited_physician_target = {
+			show_scope_change = no
+			opinion = { modifier = opinion_glad who = ROOT years = 5 }
+			if = {
+				limit = { ROOT = { religion = weizzane } }
+				give_minor_title = title_court_weizza
+			}
+			else = {
+				give_minor_title = title_court_physician
+			}
+		}
+	}
+
+	option = { # Hire Horse M.D. (Lunatic)
+		name = EVTOPTV_RIP_11053
+		tooltip_info = lunatic
+		trigger = {
+			event_target:recruited_physician_target = { has_character_flag = physician_horse_md }
+		}
+		hidden_tooltip = {
+			any_courtier_or_vassal = {
+				limit = {
+					liege = { character = ROOT }
+					ateoe_is_court_healer_trigger = yes
+				}
+				remove_title = title_court_physician
+				remove_title = title_court_weizza
+			}
+		}
+		prestige = -50
+		event_target:recruited_physician_target = {
+			hidden_tooltip = {
+				opinion = { modifier = opinion_my_master who = ROOT years = 100 }
+				reverse_opinion = { modifier = opinion_my_horse who = ROOT years = 100 }
+			}
+			give_minor_title = title_court_physician
+		}
+	}
+
+	option = { # Decline candidate
+		name = EVTOPTA_RIP_11053
+		ai_chance = { factor = 0 }
+		hidden_tooltip = {
+			event_target:recruited_physician_target = {
+				if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_missing } }
+			}
+		}
+	}
+}

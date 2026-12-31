@@ -1,0 +1,1086 @@
+# A World Unmade (Year 3000) - Casa de Contratacion offmap power (uses hardcoded offmap_china Jade Dragon engine slot)
+
+offmap_china = {
+	name = casa_contratacion
+	window_name = domestic_offmaps_window
+	button_name = icon_offmaps_entry
+	currency_name = TXT_GRACE
+	currency_gain = monthly_grace
+	currency_reset_on_dynasty_change = yes
+	holder_title = title_casa_director
+	governor_title = e_casa_governor
+	tier = emperor
+	non_aggression_modifier = peace_deal_with_china
+	coa_religion = catholic
+	government = confucian_bureaucracy
+	beginning_of_history = 2995.5.28
+	sound = china_interaction_interface
+	display_trigger = {
+		has_dlc = "Jade Dragon"
+	}
+	policies = { china_open china_isolationist china_expansionist }
+	statuses = {
+		china_stable
+		china_unrest
+		china_civil_war
+		china_mongol_invasion
+		china_jurchen_invasion
+		china_famine
+		china_plague
+		china_golden_age
+	}
+	buttons = {
+		offmap_gifts = {
+			is_active_trigger = {
+				china_offmap_tribute_decisions_enabled_trigger = yes
+			}
+		}
+		offmap_boons = {
+			is_active_trigger = {
+				china_offmap_boon_decisions_enabled_trigger = yes
+			}
+		}
+		offmap_hostility = {
+			is_active_trigger = {
+				china_offmap_hostile_decisions_enabled_trigger = yes
+			}
+			display_trigger = {
+				NOT = {
+					offmap_china = {
+						offmap_ruler = {
+							dynasty = FROM
+						}
+					}
+				}
+			}
+		}
+		offmap_hostility2 = {
+			display_trigger = {
+				always = no
+			}
+		}
+	}
+	icon_triggers = {
+		china_physician_cd = {
+			frame = 9
+			trigger = {
+				hidden_tooltip = {
+					has_character_flag = chinese_grace_physician_sent
+				}
+			}
+		}
+		china_raid_cd = {
+			frame = 8
+			right = yes
+			trigger = {
+				hidden_tooltip = {
+					has_character_modifier = china_raid_grace_cd
+				}
+			}
+		}
+		china_famine_cd = {
+			frame = 7
+			trigger = {
+				hidden_tooltip = {
+					has_character_modifier = china_send_relief
+				}
+			}
+		}
+		china_tributary_cd = {
+			frame = 6
+			trigger = {
+				hidden_tooltip = {
+					has_character_modifier = chinese_grace_tributary_timer
+				}
+			}
+		}
+		china_boon_cd = {
+			frame = 5
+			right = yes
+			trigger = {
+				hidden_tooltip = {
+					has_character_modifier = jd_china_boon_cd
+				}
+			}
+		}
+		china_commander_cd = {
+			frame = 4
+			trigger = {
+				hidden_tooltip = {
+					has_character_modifier = chinese_grace_send_commander_timer
+				}
+			}
+		}
+		china_eunuch_cd = {
+			frame = 3
+			trigger = {
+				hidden_tooltip = {
+					has_character_modifier = chinese_grace_send_eunuch_timer
+				}
+			}
+		}
+		china_concubine_cd = {
+			frame = 2
+			trigger = {
+				hidden_tooltip = {
+					has_character_modifier = chinese_grace_send_concubine_timer
+				}
+			}
+		}
+		china_gift_cd = {
+			frame = 1
+			trigger = {
+				hidden_tooltip = {
+					has_character_modifier = chinese_grace_send_gift_timer
+				}
+			}
+		}
+	}
+	monthly_currency_gain = {
+		offmap_same_dynasty = {
+			value = 10
+			offmap_china = {
+				offmap_ruler = {
+					dynasty = FROM
+				}
+			}
+		}
+		offmap_war_with_me = {
+			value = -10
+			war_with = FROM
+		}
+		offmap_likes_me = {
+			value = 1
+			FROM = {
+				is_liked_by_China_trigger = yes
+			}
+			is_within_diplo_range = FROM
+		}
+		offmap_likes_tributaries = {
+			value = 2
+			offmap_china = {
+				offmap_has_like = likes_tributaries
+			}
+			FROM = {
+				is_tributary = {
+					type = offmap
+				}
+			}
+		}
+		vassal_of_WP = {
+			value = 2
+			FROM = {
+				liege = {
+					has_landed_title = e_casa_governor
+				}
+			}
+		}
+		offmap_same_culture_and_religion = {
+			value = 2
+			offmap_ruler = {
+				culture = FROM
+				religion = FROM
+			}
+			is_within_diplo_range = FROM
+		}
+	}
+	temple_names = {
+		{ Henrique Afonso Bartolomeu Vasco Duarte Fernão Cristóvão Pedro }
+		{ Manuel João Sebastião Diogo Francisco Álvaro Lourenço Nuno Gonçalo Tristão Estêvão Martim Rodrigo Gaspar Baltasar Jerónimo Simão Luís Garcia Tomé Fernando Jorge Bento Paulo Rui Antão Aires Mendo Gil Lopo Brás Damião }
+	}
+	holder_succession = {
+		is_female = {
+			value = 5
+			additive_modifier = {
+				value = 45
+				has_game_rule = {
+					name = gender
+					value = all
+				}
+			}
+		}
+		culture = {
+			portuguese = {
+				value = 99
+			}
+			FROM = {
+				value = 0
+				additive_modifier = {
+					value = 100
+					FROM = {
+						culture_scope = {
+							always = yes
+						}
+					}
+				}
+			}
+			elephant_culture = {
+				value = 0
+				additive_modifier = {
+					has_alternate_start_parameter = {
+						key = special_culture
+						value = animal_world
+					}
+					value = 100
+				}
+			}
+		}
+		graphical_culture = {
+			FROM = {
+				value = 100
+			}
+		}
+		religion = {
+			catholic = {
+				value = 99
+			}
+			FROM = {
+				value = 0
+				additive_modifier = {
+					value = 100
+					FROM = {
+						religion_scope = {
+							always = yes
+						}
+					}
+				}
+			}
+		}
+		dynasty = {
+			FROM = {
+				value = 99
+			}
+			actually_culture = {
+				value = 0
+				additive_modifier = {
+					value = 100
+					NOT = {
+						FROM = {
+							character = yes
+						}
+					}
+				}
+				additive_modifier = {
+					value = 100
+					random < 12
+					has_game_started = no
+				}
+			}
+		}
+		likes = {
+			likes_concubines = {
+				value = 300
+				modifier = {
+					factor = 0.1
+					FROMFROM = {
+						is_female = yes
+					}
+				}
+			}
+			likes_eunuchs = {
+				value = 300
+			}
+			likes_wealth = {
+				value = 300
+			}
+			likes_tributaries = {
+				value = 100
+			}
+			likes_chinese = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							culture_group = han
+						}
+					}
+				}
+			}
+			likes_burmese = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							OR = {
+								culture_group = tibetan
+								culture_group = tibetan
+							}
+						}
+					}
+				}
+			}
+			likes_tibetans = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							always = no
+						}
+					}
+				}
+			}
+			likes_tai = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_tai = yes
+						}
+					}
+				}
+			}
+			likes_austroasiatic = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_austroasiatic = yes
+						}
+					}
+				}
+			}
+			likes_indonesians = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_indonesians = yes
+						}
+					}
+				}
+			}
+			likes_andamanese = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_andamanese = yes
+						}
+					}
+				}
+			}
+			likes_mongols = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_mongols = yes
+						}
+					}
+				}
+			}
+			likes_tungisic = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_tungisic = yes
+						}
+					}
+				}
+			}
+			likes_hmong_mien = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_hmong_mien = yes
+						}
+					}
+				}
+			}
+			likes_russians = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_russians = yes
+						}
+					}
+				}
+			}
+			likes_malaysians = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_malaysians = yes
+						}
+					}
+				}
+			}
+			likes_papuans = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_papuans = yes
+						}
+					}
+				}
+			}
+			likes_japanese = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_japanese = yes
+						}
+					}
+				}
+			}
+			likes_khmer = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_khmer = yes
+						}
+					}
+				}
+			}
+			likes_vietnamese = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_vietnamese = yes
+						}
+					}
+				}
+			}
+			likes_koreans = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_koreans = yes
+						}
+					}
+				}
+			}
+			likes_pacific_islanders = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_pacific_islanders = yes
+						}
+					}
+				}
+			}
+			likes_filipinos = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_filipinos = yes
+						}
+					}
+				}
+			}
+			likes_muslims = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							religion_group = muslim
+						}
+					}
+				}
+				modifier = {
+					factor = 0.5
+					FROMFROM = {
+						religion_group = muslim
+					}
+				}
+			}
+			likes_christians = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							religion_group = christian
+						}
+					}
+				}
+				modifier = {
+					factor = 0.5
+					FROMFROM = {
+						religion_group = christian
+					}
+				}
+			}
+			likes_eastern = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							religion_group = eastern
+						}
+					}
+				}
+				modifier = {
+					factor = 0.5
+					FROMFROM = {
+						likes_eastern = yes
+					}
+				}
+			}
+			likes_japonic = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							religion_group = japonic
+						}
+					}
+				}
+				modifier = {
+					factor = 0.5
+					FROMFROM = {
+						likes_japonic = yes
+					}
+				}
+			}
+			likes_buddhists = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							religion_group = buddhist_group
+						}
+					}
+				}
+				modifier = {
+					factor = 0.5
+					FROMFROM = {
+						religion_group = buddhist_group
+					}
+				}
+			}
+		}
+		dislikes = {
+			likes_concubines = {
+				value = 100
+				modifier = {
+					factor = 5.0
+					FROMFROM = {
+						is_female = yes
+					}
+				}
+			}
+			likes_eunuchs = {
+				value = 100
+			}
+			likes_tributaries = {
+				value = 100
+			}
+			likes_wealth = {
+				value = 100
+			}
+			likes_indians = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							culture_group = han
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						culture_group = han
+					}
+				}
+			}
+			likes_dravidians = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							OR = {
+								culture_group = tibetan
+								culture_group = tibetan
+							}
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						OR = {
+							culture_group = tibetan
+							culture_group = tibetan
+						}
+					}
+				}
+			}
+			likes_tibetans = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							always = no
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						always = no
+					}
+				}
+			}
+			likes_tai = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_tai = yes
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						likes_tai = yes
+					}
+				}
+			}
+			likes_austroasiatic = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_austroasiatic = yes
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						likes_austroasiatic = yes
+					}
+				}
+			}
+			likes_indonesians = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_indonesians = yes
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						likes_indonesians = yes
+					}
+				}
+			}
+			likes_andamanese = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_andamanese = yes
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						likes_andamanese = yes
+					}
+				}
+			}
+			likes_mongols = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_mongols = yes
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						likes_mongols = yes
+					}
+				}
+			}
+			likes_tungisic = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_tungisic = yes
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						likes_tungisic = yes
+					}
+				}
+			}
+			likes_hmong_mien = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_hmong_mien = yes
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						likes_hmong_mien = yes
+					}
+				}
+			}
+			likes_russians = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_russians = yes
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						likes_russians = yes
+					}
+				}
+			}
+			likes_malaysians = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_malaysians = yes
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						likes_malaysians = yes
+					}
+				}
+			}
+			likes_papuans = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_papuans = yes
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						likes_papuans = yes
+					}
+				}
+			}
+			likes_japanese = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_japanese = yes
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						likes_japanese = yes
+					}
+				}
+			}
+			likes_khmer = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_khmer = yes
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						likes_khmer = yes
+					}
+				}
+			}
+			likes_vietnamese = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_vietnamese = yes
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						likes_vietnamese = yes
+					}
+				}
+			}
+			likes_koreans = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_koreans = yes
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						likes_koreans = yes
+					}
+				}
+			}
+			likes_filipinos = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_filipinos = yes
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						likes_filipinos = yes
+					}
+				}
+			}
+			likes_pacific_islanders = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							likes_pacific_islanders = yes
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						likes_pacific_islanders = yes
+					}
+				}
+			}
+			likes_muslims = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							religion_group = muslim
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						religion_group = muslim
+					}
+				}
+			}
+			likes_christians = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							religion_group = christian
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						religion_group = christian
+					}
+				}
+			}
+			likes_eastern = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							religion_group = eastern
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						religion_group = eastern
+					}
+				}
+			}
+			likes_japonic = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							religion_group = japonic
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						religion_group = japonic
+					}
+				}
+			}
+			likes_buddhists = {
+				value = 100
+				modifier = {
+					factor = 0
+					NOT = {
+						any_province = {
+							religion_group = buddhist_group
+						}
+					}
+				}
+				modifier = {
+					factor = 0
+					FROMFROM = {
+						religion_group = buddhist_group
+					}
+				}
+			}
+		}
+	}
+	diplomatic_range = {
+		OR = {
+			has_game_rule = {
+				name = chinese_interactions
+				value = all
+			}
+			AND = {
+				has_game_rule = {
+					name = chinese_interactions
+					value = within_range
+				}
+				OR = {
+					top_liege = {
+						suzerain = {
+							has_landed_title = e_casa_governor
+						}
+					}
+					any_neighbor_independent_ruler = {
+						OR = {
+							has_landed_title = e_casa_governor
+							suzerain = {
+								has_landed_title = e_casa_governor
+							}
+						}
+					}
+					any_realm_province = {
+						OR = {
+							trade_route = maritime_silk_trade
+							trade_route = ateoe_silk_road_trade
+							trade_route = ateoe_manila_galleon_trade
+							region = custom_china_core
+							region = custom_guangdong
+							region = custom_chinese_invasion_target_region
+							region = world_indochina
+						}
+					}
+				}
+			}
+			AND = {
+				has_game_rule = {
+					name = chinese_interactions
+					value = restricted
+				}
+				OR = {
+					top_liege = {
+						suzerain = {
+							has_landed_title = e_casa_governor
+						}
+					}
+					any_neighbor_independent_ruler = {
+						has_landed_title = e_casa_governor
+					}
+					any_realm_province = {
+						OR = {
+							region = custom_fujian
+							region = custom_china_core
+							region = custom_guangdong
+							region = custom_chinese_invasion_target_region
+						}
+					}
+				}
+			}
+		}
+	}
+}

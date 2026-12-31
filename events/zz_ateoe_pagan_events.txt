@@ -1,0 +1,2953 @@
+# ATEO Expanded - pagan group: faith-specific rites, flavour and group mechanics (zz_ateoe_pagan_*).
+# Complements ateoe_faith (generic festival/clergy/pilgrimage) and ateoe_faith2 (bespoke faiths); no overlap.
+# Blocks of ten ids per faith: A = chain start (from the signature decision), B = chain answer, +2 = random flavour event.
+#   10 pagan(tengri) 20 ua_dab 30 americanist 40 muist 50 donyi_polo 60 khanist 70 mo 80 chuma 90 heilong
+#   100 shamanist 110 ak_jeng 120 dayawist 130 sogdon 140 diwata 150 momolian 160 animist
+# Group mechanics: 200-201 ruin pact, 210-211 reformation pressure, 220-221 sacred raid, 230 relic of the ruins.
+# Random events fire from ateoe_pagan_pulse (common/on_actions/zz_ateoe_pagan_on_actions.txt).
+
+namespace = ateoe_pagan
+
+# tengri: The Ovoo on the Ridge
+character_event = {
+	id = ateoe_pagan.10
+	title = ateoe_pg_10_title
+	desc = ateoe_pg_10_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_10_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 150 }
+		}
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		scaled_wealth = { value = -0.2 min = -15 max = -150 }
+		piety = 40
+		capital_scope = { remove_province_modifier = ateoe_pg_tengri_boon add_province_modifier = { name = ateoe_pg_tengri_boon years = 10 } }
+		hidden_tooltip = { character_event = { id = ateoe_pagan.11 days = 30 random = 30 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_10_b
+		piety = 20
+		prestige = 5
+		ai_chance = {
+			factor = 1.0
+		}
+	}
+	option = {
+		name = ateoe_pg_10_c
+		piety = -20
+		prestige = 20
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 4 trait = cynical }
+		}
+	}
+}
+
+# tengri: Wolves at the Fold
+character_event = {
+	id = ateoe_pagan.11
+	title = ateoe_pg_11_title
+	desc = ateoe_pg_11_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_11_a
+		remove_character_modifier = ateoe_pg_tengri_gift
+		add_character_modifier = { name = ateoe_pg_tengri_gift years = 10 }
+		piety = 10
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = zealous }
+			modifier = { factor = 1.5 trait = humble }
+		}
+	}
+	option = {
+		name = ateoe_pg_11_b
+		prestige = 25
+		piety = -15
+		random_list = {
+			70 = {
+			}
+			30 = {
+				add_trait = wounded
+			}
+		}
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = brave }
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+}
+
+# tengri: random - A Black Winter Coming
+character_event = {
+	id = ateoe_pagan.12
+	title = ateoe_pg_12_title
+	desc = ateoe_pg_12_desc
+	picture = GFX_evt_ateoe_c2_restore_dam
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = pagan
+		NOT = { has_character_modifier = ateoe_pg_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_pg_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_pg_12_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 150 }
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -150 }
+		piety = 30
+		capital_scope = { remove_province_modifier = ateoe_pg_tengri_boon add_province_modifier = { name = ateoe_pg_tengri_boon years = 5 } }
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_12_b
+		prestige = 10
+		piety = 5
+		ai_chance = {
+			factor = 1.0
+		}
+	}
+	option = {
+		name = ateoe_pg_12_c
+		piety = -15
+		capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 3 } }
+		ai_chance = {
+			factor = 0.4
+			modifier = { factor = 4 trait = cynical }
+		}
+	}
+}
+
+# hmong: The Bench in the Dark
+character_event = {
+	id = ateoe_pagan.20
+	title = ateoe_pg_20_title
+	desc = ateoe_pg_20_desc
+	picture = GFX_evt_ateoe_c2_beast_wolf
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_20_a
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		piety = 30
+		hidden_tooltip = { character_event = { id = ateoe_pagan.21 days = 30 random = 30 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_20_b
+		piety = 15
+		prestige = 10
+		ai_chance = {
+			factor = 1.0
+		}
+	}
+	option = {
+		name = ateoe_pg_20_c
+		random_list = {
+			55 = {
+				prestige = 40
+				piety = -10
+			}
+			45 = {
+				add_trait = ill
+				piety = -20
+			}
+		}
+		ai_chance = {
+			factor = 0.4
+			modifier = { factor = 3 trait = ambitious }
+			modifier = { factor = 0.3 trait = craven }
+		}
+	}
+}
+
+# hmong: The Souls Walk Home
+character_event = {
+	id = ateoe_pagan.21
+	title = ateoe_pg_21_title
+	desc = ateoe_pg_21_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_21_a
+		piety = 15
+		remove_character_modifier = ateoe_pg_hmong_gift
+		add_character_modifier = { name = ateoe_pg_hmong_gift years = 10 }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 1.5 trait = patient }
+		}
+	}
+	option = {
+		name = ateoe_pg_21_b
+		prestige = 20
+		capital_scope = { remove_province_modifier = ateoe_pg_hmong_boon add_province_modifier = { name = ateoe_pg_hmong_boon years = 10 } }
+		random_list = {
+			75 = {
+			}
+			25 = {
+				capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 3 } }
+			}
+		}
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+}
+
+# hmong: random - The Ball-Toss of the New Year
+character_event = {
+	id = ateoe_pagan.22
+	title = ateoe_pg_22_title
+	desc = ateoe_pg_22_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = ua_dab
+			religion = ua_dab_reformed
+		}
+		NOT = { has_character_modifier = ateoe_pg_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_pg_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_pg_22_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		prestige = 25
+		piety = 10
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 1.5 trait = gregarious }
+		}
+	}
+	option = {
+		name = ateoe_pg_22_b
+		piety = 10
+		ai_chance = {
+			factor = 1.0
+		}
+	}
+	option = {
+		name = ateoe_pg_22_c
+		prestige = -10
+		piety = 5
+		capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 2 } }
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 3 trait = stubborn }
+		}
+	}
+}
+
+# latte: The Pillar in the Quarry
+character_event = {
+	id = ateoe_pagan.30
+	title = ateoe_pg_30_title
+	desc = ateoe_pg_30_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_30_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 20 max = 180 }
+		}
+		scaled_wealth = { value = -0.25 min = -20 max = -180 }
+		prestige = 30
+		piety = 10
+		random_list = {
+			70 = {
+				hidden_tooltip = { character_event = { id = ateoe_pagan.31 days = 30 random = 30 } }
+			}
+			30 = {
+				add_trait = wounded
+				hidden_tooltip = { character_event = { id = ateoe_pagan.31 days = 30 random = 30 } }
+			}
+		}
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 2 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_pg_30_b
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 20 max = 180 }
+		}
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		scaled_wealth = { value = -0.25 min = -20 max = -180 }
+		piety = 25
+		hidden_tooltip = { character_event = { id = ateoe_pagan.31 days = 30 random = 30 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = patient }
+		}
+	}
+	option = {
+		name = ateoe_pg_30_c
+		piety = -5
+		ai_chance = {
+			factor = 0.4
+		}
+	}
+}
+
+# latte: White Canoes at Dusk
+character_event = {
+	id = ateoe_pagan.31
+	title = ateoe_pg_31_title
+	desc = ateoe_pg_31_desc
+	picture = GFX_evt_ateoe_c2_restore_dam
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_31_a
+		prestige = 40
+		piety = 20
+		capital_scope = { remove_province_modifier = ateoe_pg_latte_boon add_province_modifier = { name = ateoe_pg_latte_boon years = 10 } }
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = ambitious }
+		}
+	}
+	option = {
+		name = ateoe_pg_31_b
+		random_list = {
+			50 = {
+				prestige = 60
+				remove_character_modifier = ateoe_pg_latte_gift
+						add_character_modifier = { name = ateoe_pg_latte_gift years = 10 }
+			}
+			50 = {
+				prestige = -20
+			}
+		}
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = brave }
+		}
+	}
+}
+
+# latte: random - The Star Path
+character_event = {
+	id = ateoe_pagan.32
+	title = ateoe_pg_32_title
+	desc = ateoe_pg_32_desc
+	picture = GFX_evt_ateoe_c2_beast_wolf
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = remembrancer
+			religion = remembrancer
+		}
+		NOT = { has_character_modifier = ateoe_pg_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_pg_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_pg_32_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 150 }
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -150 }
+		prestige = 20
+		piety = 20
+		capital_scope = { remove_province_modifier = ateoe_pg_latte_boon add_province_modifier = { name = ateoe_pg_latte_boon years = 5 } }
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 2 trait = diligent }
+		}
+	}
+	option = {
+		name = ateoe_pg_32_b
+		prestige = 10
+		piety = 10
+		ai_chance = {
+			factor = 1.0
+		}
+	}
+	option = {
+		name = ateoe_pg_32_c
+		scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		piety = -20
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 3 trait = greedy }
+		}
+	}
+}
+
+# mudang: The Mudang Dances
+character_event = {
+	id = ateoe_pagan.40
+	title = ateoe_pg_40_title
+	desc = ateoe_pg_40_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_40_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 20 max = 180 }
+		}
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		scaled_wealth = { value = -0.25 min = -20 max = -180 }
+		piety = 35
+		hidden_tooltip = { character_event = { id = ateoe_pagan.41 days = 30 random = 30 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_40_b
+		piety = 15
+		prestige = 10
+		ai_chance = {
+			factor = 1.0
+		}
+	}
+	option = {
+		name = ateoe_pg_40_c
+		piety = -15
+		prestige = 10
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 4 trait = cynical }
+		}
+	}
+}
+
+# mudang: What the Mountain God Wants
+character_event = {
+	id = ateoe_pagan.41
+	title = ateoe_pg_41_title
+	desc = ateoe_pg_41_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_41_a
+		piety = 20
+		capital_scope = { remove_province_modifier = ateoe_pg_mudang_boon add_province_modifier = { name = ateoe_pg_mudang_boon years = 10 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = humble }
+		}
+	}
+	option = {
+		name = ateoe_pg_41_b
+		prestige = 20
+		remove_character_modifier = ateoe_pg_mudang_gift
+		add_character_modifier = { name = ateoe_pg_mudang_gift years = 10 }
+		random_list = {
+			70 = {
+			}
+			30 = {
+				capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 3 } }
+			}
+		}
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+}
+
+# mudang: random - A Ghost in the Ministry
+character_event = {
+	id = ateoe_pagan.42
+	title = ateoe_pg_42_title
+	desc = ateoe_pg_42_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = muist
+			religion = muist_reformed
+		}
+		NOT = { has_character_modifier = ateoe_pg_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_pg_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_pg_42_a
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		piety = 30
+		capital_scope = { remove_province_modifier = ateoe_pg_mudang_boon add_province_modifier = { name = ateoe_pg_mudang_boon years = 5 } }
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 1.5 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_42_b
+		piety = 10
+		ai_chance = {
+			factor = 1.0
+		}
+	}
+	option = {
+		name = ateoe_pg_42_c
+		piety = -10
+		capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 2 } }
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 3 trait = cynical }
+		}
+	}
+}
+
+# donyi: Sun and Moon in the Mist
+character_event = {
+	id = ateoe_pagan.50
+	title = ateoe_pg_50_title
+	desc = ateoe_pg_50_desc
+	picture = GFX_evt_ateoe_c2_restore_dam
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_50_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 150 }
+		}
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		scaled_wealth = { value = -0.2 min = -15 max = -150 }
+		piety = 30
+		capital_scope = { remove_province_modifier = ateoe_pg_donyi_boon add_province_modifier = { name = ateoe_pg_donyi_boon years = 10 } }
+		hidden_tooltip = { character_event = { id = ateoe_pagan.51 days = 30 random = 30 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = just }
+		}
+	}
+	option = {
+		name = ateoe_pg_50_b
+		piety = 15
+		prestige = 15
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 1.5 trait = proud }
+		}
+	}
+	option = {
+		name = ateoe_pg_50_c
+		piety = 15
+		prestige = 10
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 1.5 trait = kind }
+		}
+	}
+}
+
+# donyi: The Quarrel of the Pairs
+character_event = {
+	id = ateoe_pagan.51
+	title = ateoe_pg_51_title
+	desc = ateoe_pg_51_desc
+	picture = GFX_evt_ateoe_c2_beast_wolf
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_51_a
+		piety = 20
+		remove_character_modifier = ateoe_pg_donyi_gift
+		add_character_modifier = { name = ateoe_pg_donyi_gift years = 10 }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = gregarious }
+		}
+	}
+	option = {
+		name = ateoe_pg_51_b
+		prestige = 25
+		random_list = {
+			65 = {
+				capital_scope = { remove_province_modifier = ateoe_pg_donyi_boon add_province_modifier = { name = ateoe_pg_donyi_boon years = 5 } }
+			}
+			35 = {
+				capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 3 } }
+			}
+		}
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = stubborn }
+		}
+	}
+}
+
+# donyi: random - Abotani's Tracks
+character_event = {
+	id = ateoe_pagan.52
+	title = ateoe_pg_52_title
+	desc = ateoe_pg_52_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = donyi_polo
+			religion = donyi_polo_reformed
+		}
+		NOT = { has_character_modifier = ateoe_pg_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_pg_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_pg_52_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		prestige = 15
+		piety = 20
+		capital_scope = { remove_province_modifier = ateoe_pg_donyi_boon add_province_modifier = { name = ateoe_pg_donyi_boon years = 5 } }
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 1.5 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_52_b
+		scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		piety = -5
+		ai_chance = {
+			factor = 0.8
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+	option = {
+		name = ateoe_pg_52_c
+		piety = 10
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 1.5 trait = shy }
+		}
+	}
+}
+
+# khanist: Smoke for the Lord of the Universe
+character_event = {
+	id = ateoe_pagan.60
+	title = ateoe_pg_60_title
+	desc = ateoe_pg_60_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_60_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 20 max = 200 }
+		}
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		scaled_wealth = { value = -0.25 min = -20 max = -200 }
+		piety = 25
+		prestige = 30
+		capital_scope = { remove_province_modifier = ateoe_pg_khanist_boon add_province_modifier = { name = ateoe_pg_khanist_boon years = 10 } }
+		hidden_tooltip = { character_event = { id = ateoe_pagan.61 days = 30 random = 30 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = ambitious }
+		}
+	}
+	option = {
+		name = ateoe_pg_60_b
+		piety = 15
+		prestige = 15
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 1.5 trait = just }
+		}
+	}
+	option = {
+		name = ateoe_pg_60_c
+		prestige = 10
+		piety = -15
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 4 trait = cynical }
+		}
+	}
+}
+
+# khanist: The Prophet's Test
+character_event = {
+	id = ateoe_pagan.61
+	title = ateoe_pg_61_title
+	desc = ateoe_pg_61_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_61_a
+		random_list = {
+			60 = {
+				prestige = 60
+				remove_character_modifier = ateoe_pg_khanist_gift
+						add_character_modifier = { name = ateoe_pg_khanist_gift years = 10 }
+			}
+			40 = {
+				prestige = -10
+				add_trait = wounded
+			}
+		}
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 3 trait = brave }
+			modifier = { factor = 0.2 trait = craven }
+		}
+	}
+	option = {
+		name = ateoe_pg_61_b
+		prestige = 15
+		piety = 10
+		ai_chance = {
+			factor = 1.2
+		}
+	}
+}
+
+# khanist: random - A Boy Born With a Clot of Blood
+character_event = {
+	id = ateoe_pagan.62
+	title = ateoe_pg_62_title
+	desc = ateoe_pg_62_desc
+	picture = GFX_evt_ateoe_c2_restore_dam
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = khanist
+			religion = khanist_reformed
+		}
+		NOT = { has_character_modifier = ateoe_pg_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_pg_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_pg_62_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		prestige = 25
+		piety = 15
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 1.5 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_pg_62_b
+		piety = 15
+		prestige = 5
+		ai_chance = {
+			factor = 1.0
+		}
+	}
+	option = {
+		name = ateoe_pg_62_c
+		piety = -10
+		prestige = 10
+		ai_chance = {
+			factor = 0.4
+			modifier = { factor = 3 trait = cynical }
+		}
+	}
+}
+
+# mo: The Epic by Lamplight
+character_event = {
+	id = ateoe_pagan.70
+	title = ateoe_pg_70_title
+	desc = ateoe_pg_70_desc
+	picture = GFX_evt_ateoe_c2_beast_wolf
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_70_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 150 }
+		}
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		scaled_wealth = { value = -0.2 min = -15 max = -150 }
+		piety = 25
+		prestige = 10
+		hidden_tooltip = { character_event = { id = ateoe_pagan.71 days = 30 random = 30 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = scholar }
+			modifier = { factor = 1.5 trait = diligent }
+		}
+	}
+	option = {
+		name = ateoe_pg_70_b
+		piety = 15
+		prestige = 10
+		ai_chance = {
+			factor = 1.0
+		}
+	}
+	option = {
+		name = ateoe_pg_70_c
+		piety = -15
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 3 trait = cynical }
+		}
+	}
+}
+
+# mo: The Verses in the Dust
+character_event = {
+	id = ateoe_pagan.71
+	title = ateoe_pg_71_title
+	desc = ateoe_pg_71_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_71_a
+		piety = 20
+		remove_character_modifier = ateoe_pg_mo_gift
+		add_character_modifier = { name = ateoe_pg_mo_gift years = 10 }
+		random_list = {
+			80 = {
+			}
+			20 = {
+				capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 3 } }
+			}
+		}
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_71_b
+		piety = 10
+		capital_scope = { remove_province_modifier = ateoe_pg_mo_boon add_province_modifier = { name = ateoe_pg_mo_boon years = 10 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = scholar }
+		}
+	}
+}
+
+# mo: random - The Dragon King Stirs
+character_event = {
+	id = ateoe_pagan.72
+	title = ateoe_pg_72_title
+	desc = ateoe_pg_72_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = mo
+			religion = mo_reformed
+		}
+		NOT = { has_character_modifier = ateoe_pg_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_pg_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_pg_72_a
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		piety = 25
+		capital_scope = { remove_province_modifier = ateoe_pg_mo_boon add_province_modifier = { name = ateoe_pg_mo_boon years = 5 } }
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 1.5 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_72_b
+		prestige = 10
+		piety = 5
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 1.5 trait = diligent }
+		}
+	}
+	option = {
+		name = ateoe_pg_72_c
+		piety = -20
+		capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 3 } }
+		ai_chance = {
+			factor = 0.2
+			modifier = { factor = 3 trait = cynical }
+		}
+	}
+}
+
+# chuma: Incense and Fox Fur
+character_event = {
+	id = ateoe_pagan.80
+	title = ateoe_pg_80_title
+	desc = ateoe_pg_80_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_80_a
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		piety = 20
+		hidden_tooltip = { character_event = { id = ateoe_pagan.81 days = 30 random = 30 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = curious }
+		}
+	}
+	option = {
+		name = ateoe_pg_80_b
+		piety = 5
+		prestige = 5
+		ai_chance = {
+			factor = 1.0
+		}
+	}
+	option = {
+		name = ateoe_pg_80_c
+		piety = -20
+		prestige = 10
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 4 trait = cynical }
+		}
+	}
+}
+
+# chuma: The Fox Keeps Accounts
+character_event = {
+	id = ateoe_pagan.81
+	title = ateoe_pg_81_title
+	desc = ateoe_pg_81_desc
+	picture = GFX_evt_ateoe_c2_restore_dam
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_81_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		piety = 20
+		remove_character_modifier = ateoe_pg_chuma_gift
+		add_character_modifier = { name = ateoe_pg_chuma_gift years = 10 }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = honest }
+			modifier = { factor = 1.5 trait = just }
+		}
+	}
+	option = {
+		name = ateoe_pg_81_b
+		prestige = 15
+		piety = -10
+		random_list = {
+			70 = {
+			}
+			30 = {
+				capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 3 } }
+			}
+		}
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = cruel }
+		}
+	}
+}
+
+# chuma: random - Hei Laotaitai Walks the Road
+character_event = {
+	id = ateoe_pagan.82
+	title = ateoe_pg_82_title
+	desc = ateoe_pg_82_desc
+	picture = GFX_evt_ateoe_c2_beast_wolf
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = chuma
+			religion = chuma_reformed
+		}
+		NOT = { has_character_modifier = ateoe_pg_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_pg_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_pg_82_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		piety = 25
+		capital_scope = { remove_province_modifier = ateoe_pg_chuma_boon add_province_modifier = { name = ateoe_pg_chuma_boon years = 5 } }
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 1.5 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_82_b
+		piety = 5
+		prestige = 5
+		ai_chance = {
+			factor = 1.0
+		}
+	}
+	option = {
+		name = ateoe_pg_82_c
+		prestige = 15
+		piety = -20
+		capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 3 } }
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 2 trait = brave }
+		}
+	}
+}
+
+# heilong: The Drums at the Temple Gate
+character_event = {
+	id = ateoe_pagan.90
+	title = ateoe_pg_90_title
+	desc = ateoe_pg_90_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_90_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 150 }
+		}
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		scaled_wealth = { value = -0.2 min = -15 max = -150 }
+		piety = 25
+		prestige = 10
+		hidden_tooltip = { character_event = { id = ateoe_pagan.91 days = 30 random = 30 } }
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 2 trait = zealous }
+			modifier = { factor = 1.5 trait = stubborn }
+		}
+	}
+	option = {
+		name = ateoe_pg_90_b
+		piety = 15
+		prestige = 15
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_pg_90_c
+		piety = 20
+		prestige = 5
+		random_list = {
+			60 = {
+				hidden_tooltip = { character_event = { id = ateoe_pagan.91 days = 30 random = 30 } }
+			}
+			40 = {
+			}
+		}
+		ai_chance = {
+			factor = 0.7
+			modifier = { factor = 1.5 trait = cruel }
+		}
+	}
+}
+
+# heilong: The White Sash Burns
+character_event = {
+	id = ateoe_pagan.91
+	title = ateoe_pg_91_title
+	desc = ateoe_pg_91_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_91_a
+		prestige = 20
+		piety = -5
+		capital_scope = { remove_province_modifier = ateoe_pg_heilong_boon add_province_modifier = { name = ateoe_pg_heilong_boon years = 10 } }
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = wroth }
+		}
+	}
+	option = {
+		name = ateoe_pg_91_b
+		piety = 25
+		remove_character_modifier = ateoe_pg_heilong_gift
+		add_character_modifier = { name = ateoe_pg_heilong_gift years = 10 }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = patient }
+		}
+	}
+}
+
+# heilong: random - The Dragon in the Pond
+character_event = {
+	id = ateoe_pagan.92
+	title = ateoe_pg_92_title
+	desc = ateoe_pg_92_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = heilong
+			religion = heilong_reformed
+		}
+		NOT = { has_character_modifier = ateoe_pg_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_pg_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_pg_92_a
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		piety = 25
+		capital_scope = { remove_province_modifier = ateoe_pg_heilong_boon add_province_modifier = { name = ateoe_pg_heilong_boon years = 5 } }
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 1.5 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_92_b
+		prestige = 15
+		random_list = {
+			75 = {
+			}
+			25 = {
+				add_trait = ill
+			}
+		}
+		ai_chance = {
+			factor = 0.8
+			modifier = { factor = 2 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_pg_92_c
+		piety = -20
+		capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 3 } }
+		ai_chance = {
+			factor = 0.2
+			modifier = { factor = 3 trait = cynical }
+		}
+	}
+}
+
+# siberia: The Drum Climbs the Tree
+character_event = {
+	id = ateoe_pagan.100
+	title = ateoe_pg_100_title
+	desc = ateoe_pg_100_desc
+	picture = GFX_evt_ateoe_c2_restore_dam
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_100_a
+		random_list = {
+			60 = {
+				piety = 40
+				hidden_tooltip = { character_event = { id = ateoe_pagan.101 days = 30 random = 30 } }
+			}
+			40 = {
+				piety = 10
+				add_trait = wounded
+			}
+		}
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_pg_100_b
+		piety = 10
+		prestige = 10
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_pg_100_c
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		piety = 20
+		hidden_tooltip = { character_event = { id = ateoe_pagan.101 days = 30 random = 30 } }
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+}
+
+# siberia: What the Sky Granted
+character_event = {
+	id = ateoe_pagan.101
+	title = ateoe_pg_101_title
+	desc = ateoe_pg_101_desc
+	picture = GFX_evt_ateoe_c2_beast_wolf
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_101_a
+		piety = 20
+		capital_scope = { remove_province_modifier = ateoe_pg_siberia_boon add_province_modifier = { name = ateoe_pg_siberia_boon years = 10 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_101_b
+		prestige = 15
+		remove_character_modifier = ateoe_pg_siberia_gift
+		add_character_modifier = { name = ateoe_pg_siberia_gift years = 10 }
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = patient }
+		}
+	}
+}
+
+# siberia: random - The Sky Is Wounded
+character_event = {
+	id = ateoe_pagan.102
+	title = ateoe_pg_102_title
+	desc = ateoe_pg_102_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = shamanist
+			religion = shamanist_reformed
+		}
+		NOT = { has_character_modifier = ateoe_pg_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_pg_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_pg_102_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		piety = 30
+		prestige = 5
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 1.5 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_102_b
+		piety = 10
+		prestige = 10
+		ai_chance = {
+			factor = 1.0
+		}
+	}
+	option = {
+		name = ateoe_pg_102_c
+		piety = -15
+		capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 2 } }
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 3 trait = cynical }
+		}
+	}
+}
+
+# altai: The White Rider on the Ridge
+character_event = {
+	id = ateoe_pagan.110
+	title = ateoe_pg_110_title
+	desc = ateoe_pg_110_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_110_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 150 }
+		}
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		scaled_wealth = { value = -0.2 min = -15 max = -150 }
+		piety = 30
+		prestige = 30
+		capital_scope = { remove_province_modifier = ateoe_pg_altai_boon add_province_modifier = { name = ateoe_pg_altai_boon years = 10 } }
+		hidden_tooltip = { character_event = { id = ateoe_pagan.111 days = 30 random = 30 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = ambitious }
+		}
+	}
+	option = {
+		name = ateoe_pg_110_b
+		piety = 20
+		prestige = 10
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 1.5 trait = patient }
+		}
+	}
+	option = {
+		name = ateoe_pg_110_c
+		piety = -10
+		prestige = 15
+		ai_chance = {
+			factor = 0.4
+			modifier = { factor = 3 trait = cynical }
+		}
+	}
+}
+
+# altai: The Shamans Answer
+character_event = {
+	id = ateoe_pagan.111
+	title = ateoe_pg_111_title
+	desc = ateoe_pg_111_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_111_a
+		piety = 20
+		prestige = 20
+		capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 3 } }
+		ai_chance = {
+			factor = 0.8
+			modifier = { factor = 2 trait = stubborn }
+		}
+	}
+	option = {
+		name = ateoe_pg_111_b
+		piety = 10
+		prestige = 20
+		remove_character_modifier = ateoe_pg_altai_gift
+		add_character_modifier = { name = ateoe_pg_altai_gift years = 10 }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = patient }
+			modifier = { factor = 1.5 trait = kind }
+		}
+	}
+}
+
+# altai: random - A Burkhan's Horse
+character_event = {
+	id = ateoe_pagan.112
+	title = ateoe_pg_112_title
+	desc = ateoe_pg_112_desc
+	picture = GFX_evt_ateoe_c2_restore_dam
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = ak_jeng
+			religion = ak_jeng_reformed
+		}
+		NOT = { has_character_modifier = ateoe_pg_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_pg_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_pg_112_a
+		prestige = 25
+		piety = 10
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 2 trait = gregarious }
+		}
+	}
+	option = {
+		name = ateoe_pg_112_b
+		piety = 30
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_112_c
+		prestige = 20
+		piety = -10
+		ai_chance = {
+			factor = 0.8
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+}
+
+# bathala: The Babaylan Sings
+character_event = {
+	id = ateoe_pagan.120
+	title = ateoe_pg_120_title
+	desc = ateoe_pg_120_desc
+	picture = GFX_evt_ateoe_c2_beast_wolf
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_120_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 150 }
+		}
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		scaled_wealth = { value = -0.2 min = -15 max = -150 }
+		piety = 30
+		prestige = 10
+		hidden_tooltip = { character_event = { id = ateoe_pagan.121 days = 30 random = 30 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = gregarious }
+		}
+	}
+	option = {
+		name = ateoe_pg_120_b
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_pagan.121 days = 30 random = 30 } }
+		ai_chance = {
+			factor = 0.8
+			modifier = { factor = 1.5 trait = curious }
+		}
+	}
+	option = {
+		name = ateoe_pg_120_c
+		piety = -15
+		prestige = 5
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 4 trait = cynical }
+		}
+	}
+}
+
+# bathala: The One Who Gave Up Divinity
+character_event = {
+	id = ateoe_pagan.121
+	title = ateoe_pg_121_title
+	desc = ateoe_pg_121_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_121_a
+		piety = 25
+		remove_character_modifier = ateoe_pg_bathala_gift
+		add_character_modifier = { name = ateoe_pg_bathala_gift years = 10 }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_pg_121_b
+		prestige = 25
+		random_list = {
+			50 = {
+				capital_scope = { remove_province_modifier = ateoe_pg_bathala_boon add_province_modifier = { name = ateoe_pg_bathala_boon years = 10 } }
+			}
+			50 = {
+				piety = -10
+			}
+		}
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = ambitious }
+		}
+	}
+}
+
+# bathala: random - A Sign of the Bakunawa
+character_event = {
+	id = ateoe_pagan.122
+	title = ateoe_pg_122_title
+	desc = ateoe_pg_122_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = dayawist
+			religion = dayawist_reformed
+		}
+		NOT = { has_character_modifier = ateoe_pg_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_pg_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_pg_122_a
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		piety = 30
+		capital_scope = { remove_province_modifier = ateoe_pg_bathala_boon add_province_modifier = { name = ateoe_pg_bathala_boon years = 5 } }
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 1.5 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_122_b
+		prestige = 15
+		piety = 10
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 1.5 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_pg_122_c
+		piety = -15
+		capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 2 } }
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 3 trait = cynical }
+		}
+	}
+}
+
+# sogdon: The Dreamweaver in the Mangroves
+character_event = {
+	id = ateoe_pagan.130
+	title = ateoe_pg_130_title
+	desc = ateoe_pg_130_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_130_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		}
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		piety = 30
+		hidden_tooltip = { character_event = { id = ateoe_pagan.131 days = 30 random = 30 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_130_b
+		piety = 10
+		prestige = 10
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 1.5 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_pg_130_c
+		piety = -15
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 3 trait = cynical }
+		}
+	}
+}
+
+# sogdon: The Water Will Rise
+character_event = {
+	id = ateoe_pagan.131
+	title = ateoe_pg_131_title
+	desc = ateoe_pg_131_desc
+	picture = GFX_evt_ateoe_c2_restore_dam
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_131_a
+		piety = 25
+		remove_character_modifier = ateoe_pg_holchu_gift
+		add_character_modifier = { name = ateoe_pg_holchu_gift years = 10 }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_131_b
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		prestige = 20
+		capital_scope = { remove_province_modifier = ateoe_pg_holchu_boon add_province_modifier = { name = ateoe_pg_holchu_boon years = 10 } }
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 1.5 trait = gregarious }
+		}
+	}
+}
+
+# sogdon: random - The Honey Taboo Broken
+character_event = {
+	id = ateoe_pagan.132
+	title = ateoe_pg_132_title
+	desc = ateoe_pg_132_desc
+	picture = GFX_evt_ateoe_c2_beast_wolf
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = sogdon
+			religion = sogdon_reformed
+		}
+		NOT = { has_character_modifier = ateoe_pg_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_pg_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_pg_132_a
+		prestige = 15
+		piety = 20
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 2 trait = just }
+		}
+	}
+	option = {
+		name = ateoe_pg_132_b
+		piety = 10
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_pg_132_c
+		scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		piety = -20
+		capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 2 } }
+		ai_chance = {
+			factor = 0.2
+			modifier = { factor = 3 trait = greedy }
+		}
+	}
+}
+
+# diwata: The Serpent Rises
+character_event = {
+	id = ateoe_pagan.140
+	title = ateoe_pg_140_title
+	desc = ateoe_pg_140_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_140_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 150 }
+		}
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		scaled_wealth = { value = -0.2 min = -15 max = -150 }
+		prestige = 25
+		piety = 20
+		hidden_tooltip = { character_event = { id = ateoe_pagan.141 days = 30 random = 30 } }
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 2 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_pg_140_b
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		piety = 30
+		hidden_tooltip = { character_event = { id = ateoe_pagan.141 days = 30 random = 30 } }
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_140_c
+		piety = -15
+		prestige = -5
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 3 trait = craven }
+		}
+	}
+}
+
+# diwata: What the Serpent Left
+character_event = {
+	id = ateoe_pagan.141
+	title = ateoe_pg_141_title
+	desc = ateoe_pg_141_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_141_a
+		piety = 20
+		capital_scope = { remove_province_modifier = ateoe_pg_diwata_boon add_province_modifier = { name = ateoe_pg_diwata_boon years = 10 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_141_b
+		prestige = 25
+		remove_character_modifier = ateoe_pg_diwata_gift
+		add_character_modifier = { name = ateoe_pg_diwata_gift years = 10 }
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = brave }
+		}
+	}
+}
+
+# diwata: random - The Baylan Heals
+character_event = {
+	id = ateoe_pagan.142
+	title = ateoe_pg_142_title
+	desc = ateoe_pg_142_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = diwata
+			religion = diwata_reformed
+		}
+		NOT = { has_character_modifier = ateoe_pg_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_pg_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_pg_142_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		piety = 25
+		capital_scope = { remove_province_modifier = ateoe_pg_diwata_boon add_province_modifier = { name = ateoe_pg_diwata_boon years = 5 } }
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 1.5 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_pg_142_b
+		prestige = 15
+		piety = 10
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 1.5 trait = curious }
+		}
+	}
+	option = {
+		name = ateoe_pg_142_c
+		piety = -15
+		capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 2 } }
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 3 trait = cynical }
+		}
+	}
+}
+
+# momolian: The Last Sheaf
+character_event = {
+	id = ateoe_pagan.150
+	title = ateoe_pg_150_title
+	desc = ateoe_pg_150_desc
+	picture = GFX_evt_ateoe_c2_restore_dam
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_150_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 150 }
+		}
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		scaled_wealth = { value = -0.2 min = -15 max = -150 }
+		piety = 30
+		capital_scope = { remove_province_modifier = ateoe_pg_momolian_boon add_province_modifier = { name = ateoe_pg_momolian_boon years = 10 } }
+		hidden_tooltip = { character_event = { id = ateoe_pagan.151 days = 30 random = 30 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_150_b
+		piety = 15
+		prestige = 10
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 1.5 trait = gregarious }
+		}
+	}
+	option = {
+		name = ateoe_pg_150_c
+		scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		piety = -20
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 3 trait = greedy }
+		}
+	}
+}
+
+# momolian: Mending the Rice Spirit
+character_event = {
+	id = ateoe_pagan.151
+	title = ateoe_pg_151_title
+	desc = ateoe_pg_151_desc
+	picture = GFX_evt_ateoe_c2_beast_wolf
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_151_a
+		piety = 20
+		remove_character_modifier = ateoe_pg_momolian_gift
+		add_character_modifier = { name = ateoe_pg_momolian_gift years = 10 }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = charitable }
+		}
+	}
+	option = {
+		name = ateoe_pg_151_b
+		piety = 10
+		prestige = 10
+		random_list = {
+			70 = {
+			}
+			30 = {
+				capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 3 } }
+			}
+		}
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 1.5 trait = patient }
+		}
+	}
+}
+
+# momolian: random - Dark Sorcery on the Mountain
+character_event = {
+	id = ateoe_pagan.152
+	title = ateoe_pg_152_title
+	desc = ateoe_pg_152_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = momolian
+			religion = momolian_reformed
+		}
+		NOT = { has_character_modifier = ateoe_pg_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_pg_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_pg_152_a
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		piety = 30
+		capital_scope = { remove_province_modifier = ateoe_pg_momolian_boon add_province_modifier = { name = ateoe_pg_momolian_boon years = 5 } }
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 1.5 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_152_b
+		piety = 10
+		prestige = 5
+		ai_chance = {
+			factor = 1.0
+		}
+	}
+	option = {
+		name = ateoe_pg_152_c
+		piety = -15
+		capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 3 } }
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 3 trait = cynical }
+		}
+	}
+}
+
+# papua: A Hundred Pigs
+character_event = {
+	id = ateoe_pagan.160
+	title = ateoe_pg_160_title
+	desc = ateoe_pg_160_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_160_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 20 max = 180 }
+		}
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		scaled_wealth = { value = -0.25 min = -20 max = -180 }
+		prestige = 35
+		piety = 20
+		hidden_tooltip = { character_event = { id = ateoe_pagan.161 days = 30 random = 30 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = proud }
+			modifier = { factor = 2 trait = charitable }
+		}
+	}
+	option = {
+		name = ateoe_pg_160_b
+		prestige = 15
+		piety = 20
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 1.5 trait = just }
+		}
+	}
+	option = {
+		name = ateoe_pg_160_c
+		prestige = -15
+		piety = -10
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 3 trait = greedy }
+		}
+	}
+}
+
+# papua: The Rafters Whisper
+character_event = {
+	id = ateoe_pagan.161
+	title = ateoe_pg_161_title
+	desc = ateoe_pg_161_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_161_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		piety = 20
+		prestige = 15
+		remove_character_modifier = ateoe_pg_papua_gift
+		add_character_modifier = { name = ateoe_pg_papua_gift years = 10 }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = kind }
+			modifier = { factor = 1.5 trait = just }
+		}
+	}
+	option = {
+		name = ateoe_pg_161_b
+		prestige = 15
+		piety = -10
+		capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 3 } }
+		ai_chance = {
+			factor = 0.8
+			modifier = { factor = 2 trait = wroth }
+		}
+	}
+}
+
+# papua: random - A Spirit in the Skull
+character_event = {
+	id = ateoe_pagan.162
+	title = ateoe_pg_162_title
+	desc = ateoe_pg_162_desc
+	picture = GFX_evt_ateoe_c2_restore_dam
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = animist
+			religion = animist_reformed
+		}
+		NOT = { has_character_modifier = ateoe_pg_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_pg_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_pg_162_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		piety = 25
+		capital_scope = { remove_province_modifier = ateoe_pg_papua_boon add_province_modifier = { name = ateoe_pg_papua_boon years = 5 } }
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 1.5 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_162_b
+		piety = 10
+		ai_chance = {
+			factor = 1.0
+		}
+	}
+	option = {
+		name = ateoe_pg_162_c
+		piety = -20
+		capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 3 } }
+		ai_chance = {
+			factor = 0.2
+			modifier = { factor = 3 trait = cynical }
+		}
+	}
+}
+
+# group: ruin pact
+character_event = {
+	id = ateoe_pagan.200
+	title = ateoe_pg_200_title
+	desc = ateoe_pg_200_desc
+	picture = GFX_evt_ateoe_c2_beast_wolf
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		any_demesne_province = { is_capital = no }
+	}
+	immediate = {
+		random_demesne_province = {
+			limit = { is_capital = no }
+			save_event_target_as = ateoe_pg_ruin
+		}
+	}
+
+	option = {
+		name = ateoe_pg_200_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 20 max = 200 }
+		}
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		scaled_wealth = { value = -0.25 min = -20 max = -200 }
+		piety = 10
+		event_target:ateoe_pg_ruin = { add_province_modifier = { name = ateoe_pg_ruin_bound years = 15 } }
+		hidden_tooltip = { character_event = { id = ateoe_pagan.201 days = 1095 random = 730 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = ambitious }
+		}
+	}
+	option = {
+		name = ateoe_pg_200_b
+		piety = 25
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = humble }
+		}
+	}
+	option = {
+		name = ateoe_pg_200_c
+		scaled_wealth = { value = 0.3 min = 20 max = 200 }
+		prestige = 10
+		piety = -30
+		event_target:ateoe_pg_ruin = { add_province_modifier = { name = ateoe_pg_spirit_wrath years = 5 } }
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 4 trait = cynical }
+			modifier = { factor = 3 trait = greedy }
+		}
+	}
+}
+
+# group: ruin pact price
+character_event = {
+	id = ateoe_pagan.201
+	title = ateoe_pg_201_title
+	desc = ateoe_pg_201_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		any_demesne_province = { has_province_modifier = ateoe_pg_ruin_bound }
+	}
+	immediate = {
+		random_demesne_province = {
+			limit = { has_province_modifier = ateoe_pg_ruin_bound }
+			save_event_target_as = ateoe_pg_ruin
+		}
+	}
+
+	option = {
+		name = ateoe_pg_201_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 150 }
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -150 }
+		piety = 25
+		event_target:ateoe_pg_ruin = { remove_province_modifier = ateoe_pg_ruin_bound add_province_modifier = { name = ateoe_pg_ruin_bound years = 10 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = charitable }
+		}
+	}
+	option = {
+		name = ateoe_pg_201_b
+		random_list = {
+			60 = {
+				prestige = 30
+				remove_character_modifier = ateoe_pg_ruin_walker
+						add_character_modifier = { name = ateoe_pg_ruin_walker years = 10 }
+			}
+			40 = {
+				add_trait = ill
+				piety = 10
+			}
+		}
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = brave }
+			modifier = { factor = 0.3 trait = craven }
+		}
+	}
+	option = {
+		name = ateoe_pg_201_c
+		piety = -10
+		event_target:ateoe_pg_ruin = { remove_province_modifier = ateoe_pg_ruin_bound add_province_modifier = { name = ateoe_pg_spirit_wrath years = 3 } }
+		ai_chance = {
+			factor = 0.4
+			modifier = { factor = 2 trait = cynical }
+		}
+	}
+}
+
+# group: reformation pressure
+character_event = {
+	id = ateoe_pagan.210
+	only_rulers = yes
+	title = ateoe_pg_210_title
+	desc = ateoe_pg_210_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion_group = pagan_group
+		is_reformed_religion = no
+		higher_real_tier_than = COUNT
+		realm_size = 25
+		NOT = { has_character_modifier = ateoe_pg_canon }
+		NOT = { has_character_modifier = ateoe_pg_clan_spirits }
+		NOT = { has_character_modifier = ateoe_pg_silenced_shamans }
+		NOT = { has_character_modifier = ateoe_pg_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_pg_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_pg_210_a
+		trigger = {
+			scaled_wealth = { value = 0.3 min = 25 max = 250 }
+		}
+		scaled_wealth = { value = -0.3 min = -25 max = -250 }
+		piety = 40
+		prestige = 30
+		remove_character_modifier = ateoe_pg_canon
+		add_character_modifier = { name = ateoe_pg_canon years = 20 }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = zealous }
+			modifier = { factor = 1.5 trait = just }
+		}
+	}
+	option = {
+		name = ateoe_pg_210_b
+		prestige = 5
+		piety = -5
+		remove_character_modifier = ateoe_pg_clan_spirits
+		add_character_modifier = { name = ateoe_pg_clan_spirits years = 10 }
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = patient }
+			modifier = { factor = 1.5 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_pg_210_c
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		prestige = 30
+		piety = -20
+		remove_character_modifier = ateoe_pg_silenced_shamans
+		add_character_modifier = { name = ateoe_pg_silenced_shamans years = 10 }
+		hidden_tooltip = { character_event = { id = ateoe_pagan.211 days = 365 random = 180 } }
+		ai_chance = {
+			factor = 0.8
+			modifier = { factor = 3 trait = stubborn }
+			modifier = { factor = 2 trait = ambitious }
+		}
+	}
+}
+
+# group: reformation pressure, the silenced shaman answers
+character_event = {
+	id = ateoe_pagan.211
+	title = ateoe_pg_211_title
+	desc = ateoe_pg_211_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+	}
+
+	option = {
+		name = ateoe_pg_211_a
+		piety = 15
+		prestige = 10
+		remove_character_modifier = ateoe_pg_silenced_shamans
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = just }
+			modifier = { factor = 1.5 trait = humble }
+		}
+	}
+	option = {
+		name = ateoe_pg_211_b
+		prestige = 15
+		piety = -15
+		capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 3 } }
+		ai_chance = {
+			factor = 0.8
+			modifier = { factor = 3 trait = cruel }
+			modifier = { factor = 2 trait = stubborn }
+		}
+	}
+	option = {
+		name = ateoe_pg_211_c
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		piety = 20
+		prestige = 5
+		remove_character_modifier = ateoe_pg_silenced_shamans
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = diligent }
+		}
+	}
+}
+
+# group: sacred raid
+character_event = {
+	id = ateoe_pagan.220
+	title = ateoe_pg_220_title
+	desc = ateoe_pg_220_desc
+	picture = GFX_evt_ateoe_c2_restore_dam
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		any_neighbor_independent_ruler = {
+			NOT = { religion = ROOT }
+			NOT = { character = ROOT }
+		}
+	}
+	immediate = {
+		random_neighbor_independent_ruler = {
+			limit = {
+				NOT = { religion = ROOT }
+				NOT = { character = ROOT }
+			}
+			save_event_target_as = ateoe_pg_victim
+		}
+	}
+
+	option = {
+		name = ateoe_pg_220_a
+		scaled_wealth = { value = 0.2 min = 15 max = 150 }
+		prestige = 15
+		piety = 10
+		random_list = {
+			50 = {
+				hidden_tooltip = { character_event = { id = ateoe_pagan.221 days = 20 random = 30 } }
+			}
+			50 = {
+			}
+		}
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+	option = {
+		name = ateoe_pg_220_b
+		custom_tooltip = { text = ateoe_pg_followup_tt }
+		scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		prestige = 10
+		piety = 50
+		hidden_tooltip = { character_event = { id = ateoe_pagan.221 days = 10 random = 20 } }
+		ai_chance = {
+			factor = 0.8
+			modifier = { factor = 2 trait = cruel }
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_220_c
+		piety = 20
+		prestige = 5
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+}
+
+# group: sacred raid, the victim answers
+character_event = {
+	id = ateoe_pagan.221
+	title = ateoe_pg_221_title
+	desc = ateoe_pg_221_desc
+	picture = GFX_evt_ateoe_c2_beast_wolf
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+		random_neighbor_independent_ruler = {
+			limit = {
+				NOT = { religion = ROOT }
+				NOT = { character = ROOT }
+			}
+			save_event_target_as = ateoe_pg_victim
+		}
+	}
+
+	option = {
+		name = ateoe_pg_221_a
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		prestige = -10
+		piety = 10
+		ai_chance = {
+			factor = 1.2
+			modifier = { factor = 2 trait = craven }
+			modifier = { factor = 1.5 trait = patient }
+		}
+	}
+	option = {
+		name = ateoe_pg_221_b
+		prestige = 25
+		piety = 10
+		capital_scope = { remove_province_modifier = ateoe_pg_spirit_wrath add_province_modifier = { name = ateoe_pg_spirit_wrath years = 3 } }
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = brave }
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+	option = {
+		name = ateoe_pg_221_c
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		prestige = 5
+		piety = 5
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 2 trait = diligent }
+		}
+	}
+}
+
+# group: random - relic of the ruins
+character_event = {
+	id = ateoe_pagan.230
+	title = ateoe_pg_230_title
+	desc = ateoe_pg_230_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion_group = pagan_group
+		NOT = { has_character_modifier = ateoe_pg_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_pg_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_pg_230_a
+		piety = 30
+		prestige = 10
+		capital_scope = { remove_province_modifier = ateoe_pg_relic_shrine add_province_modifier = { name = ateoe_pg_relic_shrine years = 5 } }
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_pg_230_b
+		scaled_wealth = { value = 0.2 min = 15 max = 150 }
+		piety = -10
+		ai_chance = {
+			factor = 0.8
+			modifier = { factor = 3 trait = greedy }
+		}
+	}
+	option = {
+		name = ateoe_pg_230_c
+		piety = 15
+		ai_chance = {
+			factor = 1.0
+			modifier = { factor = 1.5 trait = patient }
+		}
+	}
+}
+

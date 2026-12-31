@@ -1,0 +1,835 @@
+# A World Unmade (AWU) - Devil Worshipers, Cult of Kali & Satanists Decisions
+# Restores all 5 missing DW decisions + adds AWU-native Cult of Kali & Satanists powers.
+# Supports both Mystics and Holy Fury DLCs.
+
+society_decisions = {
+	# Cult of Kali R3: Kali Yuga Reckoning (duchy unrest / shakta fervor + Kharga of the Void)
+	kali_yuga_reckoning = {
+		only_playable = yes
+		is_high_prio = yes
+		ai_check_interval = 60
+
+		potential = {
+			OR = {
+				has_dlc = "Mystics"
+				has_dlc = "Holy Fury"
+			}
+			society_member_of = the_cult_of_kali
+			society_rank >= 3
+			is_landed = yes
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			society_currency >= 350
+			custom_tooltip = {
+				text = awu_kali_yuga_reckoning_cd_tt
+				hidden_trigger = {
+					NOT = { has_character_modifier = awu_kali_yuga_reckoning_cd }
+				}
+			}
+		}
+
+		effect = {
+			change_society_currency = -350
+			add_character_modifier = {
+				name = awu_kali_yuga_reckoning_cd
+				years = 8
+				hidden = yes
+			}
+			increase_visibility_effect = yes
+			minor_soul_corruption_effect = yes
+			custom_tooltip = { text = kali_yuga_reckoning_tt }
+			hidden_tooltip = { character_event = { id = awu_arcdark.43 } }
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 0.25
+			modifier = {
+				factor = 2
+				trait = cruel
+			}
+		}
+	}
+
+	# Satanists R3: Sabotage Sanctuary (corrupt temple/archive + Cursed Pre-Fall Black Box)
+	satanist_sabotage_sanctuary = {
+		only_playable = yes
+		is_high_prio = yes
+		ai_check_interval = 60
+
+		potential = {
+			OR = {
+				has_dlc = "Mystics"
+				has_dlc = "Holy Fury"
+			}
+			society_member_of = the_satanists
+			society_rank >= 3
+			is_landed = yes
+		}
+
+		allow = {
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			society_currency >= 350
+			custom_tooltip = {
+				text = awu_satanist_sabotage_cd_tt
+				hidden_trigger = {
+					NOT = { has_character_modifier = awu_satanist_sabotage_cd }
+				}
+			}
+		}
+
+		effect = {
+			change_society_currency = -350
+			add_character_modifier = {
+				name = awu_satanist_sabotage_cd
+				years = 8
+				hidden = yes
+			}
+			increase_visibility_effect = yes
+			minor_soul_corruption_effect = yes
+			custom_tooltip = { text = satanist_sabotage_sanctuary_tt }
+			hidden_tooltip = { character_event = { id = awu_arcdark.53 } }
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 0.25
+			modifier = {
+				factor = 2
+				trait = deceitful
+			}
+		}
+	}
+}
+
+targeted_decisions = {
+	# Restored DW R3: Dark Healing
+	devil_worshipers_dark_healing = {
+		is_in_society = yes
+		filter = self
+		ai_target_filter = self
+		ai_check_interval = 24
+
+		potential = {
+			OR = {
+				has_dlc = "Mystics"
+				has_dlc = "Holy Fury"
+			}
+			is_devil_worshiper_trigger = yes
+			society_rank >= 3
+			NOR = {
+				has_character_flag = dark_healing_in_effect
+				has_character_modifier = dark_healing_recent
+			}
+		}
+
+		allow = {
+			has_society_currency_medium_trigger = yes
+			custom_tooltip = {
+				text = devil_worshipers_dark_healing_tooltip
+				OR = {
+					has_disease_trigger = yes
+					has_symptom_trigger = yes
+					has_injury_trigger = yes
+					is_maimed_trigger = yes
+					trait = infirm
+					trait = mangled
+					trait = eunuch
+					trait = blinded
+					trait = incapable
+				}
+			}
+		}
+
+		effect = {
+			increase_visibility_effect = yes
+			character_event = { id = MNM.7118 days = 0 }
+			detract_society_currency_medium_effect = yes
+			set_character_flag = dark_healing_in_effect
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# Restored DW R2: Demonic Possession
+	devil_worshipers_demonic_possession = {
+		is_in_society = yes
+		ai_target_filter = sub_realm
+		ai_check_interval = 48
+
+		from_potential = {
+			OR = {
+				has_dlc = "Mystics"
+				has_dlc = "Holy Fury"
+			}
+			is_devil_worshiper_trigger = yes
+			society_rank > 1
+		}
+
+		potential = {
+			OR = {
+				host = { character = FROM }
+				liege = { character = FROM }
+			}
+			NOT = { character = FROM }
+			ai = yes
+		}
+
+		allow = {
+			FROM = {
+				prisoner = no
+				NOT = { trait = incapable }
+				has_society_currency_minor_trigger = yes
+				custom_tooltip = {
+					text = is_accessible
+					OR = {
+						is_inaccessible_trigger = no
+						AND = {
+							FROM = {
+								has_character_modifier = in_seclusion
+								at_location = ROOT
+							}
+							ROOT = {
+								has_character_modifier = in_seclusion
+							}
+						}
+					}
+				}
+			}
+			ROOT = {
+				NOT = { trait = incapable }
+				custom_tooltip = {
+					text = possess_courtier_already_done
+					NOR = {
+						has_character_flag = possessing_courtier
+						has_opinion_modifier = { who = FROM modifier = opinion_loyal_servant }
+						trait = possessed
+						trait = lunatic
+					}
+				}
+			}
+		}
+
+		effect = {
+			ROOT = {
+				set_character_flag = possessing_courtier
+				hidden_effect = {
+					character_event = { id = MNM.7840 days = 3 random = 7 }
+				}
+			}
+			FROM = {
+				detract_society_currency_minor_effect = yes
+			}
+			if = {
+				limit = { NOT = { is_quest_target_of = FROM } }
+				FROM = { increase_visibility_effect = yes }
+			}
+			if = {
+				limit = { is_quest_target_of = FROM }
+				FROM = { increase_visibility_minor_effect = yes }
+			}
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.1
+			}
+			modifier = {
+				factor = 0.5
+				is_benevolent_trigger = yes
+			}
+			modifier = {
+				factor = 0.25
+				ROOT = { is_landed = no }
+			}
+			modifier = {
+				factor = 3
+				ROOT = { among_most_powerful_vassals = 5 }
+			}
+		}
+	}
+
+	# Restored DW R1: Sacrifice Prisoner
+	prisoner_dark_sacrifice = {
+		is_in_society = yes
+		only_playable = yes
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 48
+
+		from_potential = {
+			OR = {
+				has_dlc = "Mystics"
+				has_dlc = "Holy Fury"
+			}
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			is_devil_worshiper_trigger = yes
+		}
+
+		potential = {
+			host = { character = FROM }
+			NOT = { has_character_flag = demon_child_non_pagan }
+			prisoner = yes
+		}
+
+		allow = {
+			NOT = { diplomatic_immunity = yes }
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.01
+				NOR = {
+					trait = dwarf
+					is_priest = yes
+					is_ascetic_trigger = yes
+					is_virgin_trigger = yes
+					is_landed = yes
+				}
+			}
+		}
+
+		effect = {
+			death = { death_reason = death_missing }
+			hidden_effect = { character_event = { id = MNM.7506 } }
+			FROM = {
+				show_scope_change = no
+				increase_visibility_minor_effect = yes
+				minor_soul_corruption_effect = yes
+				hidden_effect = { murder_bloodline_check_effect = yes }
+			}
+			# Head of Religion
+			if = {
+				limit = { controls_religion = yes }
+				hidden_effect = { FROM = { character_event = { id = MNM.7500 } } }
+				if = {
+					limit = {
+						is_virgin_trigger = yes
+						FROM = { has_quest = quest_the_devil_worshipers_sacrifice_virgin }
+					}
+					FROM = {
+						show_scope_change = no
+						clr_quest = quest_the_devil_worshipers_sacrifice_virgin
+						add_society_currency_major_effect = yes
+					}
+					break = yes
+				}
+				if = {
+					limit = {
+						OR = { is_priest = yes is_ascetic_trigger = yes }
+						FROM = { has_quest = quest_the_devil_worshipers_sacrifice_holy_person }
+					}
+					FROM = {
+						show_scope_change = no
+						clr_quest = quest_the_devil_worshipers_sacrifice_holy_person
+						add_society_currency_major_effect = yes
+					}
+					break = yes
+				}
+				if = {
+					limit = {
+						trait = dwarf
+						FROM = { has_quest = quest_the_devil_worshipers_sacrifice_dwarf }
+					}
+					FROM = {
+						show_scope_change = no
+						clr_quest = quest_the_devil_worshipers_sacrifice_dwarf
+						add_society_currency_major_effect = yes
+					}
+					break = yes
+				}
+				if = {
+					limit = {
+						is_landed = yes
+						FROM = { has_quest = quest_the_devil_worshipers_sacrifice_ruler }
+					}
+					FROM = {
+						show_scope_change = no
+						clr_quest = quest_the_devil_worshipers_sacrifice_ruler
+						add_society_currency_major_effect = yes
+					}
+					break = yes
+				}
+				FROM = {
+					show_scope_change = no
+					add_society_currency_medium_effect = yes
+				}
+				break = yes
+			}
+			# Holy Man
+			if = {
+				limit = { OR = { is_priest = yes is_ascetic_trigger = yes } }
+				hidden_effect = { FROM = { character_event = { id = MNM.7501 } } }
+				if = {
+					limit = {
+						is_virgin_trigger = yes
+						FROM = { has_quest = quest_the_devil_worshipers_sacrifice_virgin }
+					}
+					FROM = {
+						show_scope_change = no
+						clr_quest = quest_the_devil_worshipers_sacrifice_virgin
+						add_society_currency_medium_effect = yes
+					}
+					break = yes
+				}
+				if = {
+					limit = {
+						OR = { is_priest = yes is_ascetic_trigger = yes }
+						FROM = { has_quest = quest_the_devil_worshipers_sacrifice_holy_person }
+					}
+					FROM = {
+						show_scope_change = no
+						clr_quest = quest_the_devil_worshipers_sacrifice_holy_person
+						add_society_currency_medium_effect = yes
+					}
+					break = yes
+				}
+				if = {
+					limit = {
+						trait = dwarf
+						FROM = { has_quest = quest_the_devil_worshipers_sacrifice_dwarf }
+					}
+					FROM = {
+						show_scope_change = no
+						clr_quest = quest_the_devil_worshipers_sacrifice_dwarf
+						add_society_currency_medium_effect = yes
+					}
+					break = yes
+				}
+				if = {
+					limit = {
+						is_landed = yes
+						FROM = { has_quest = quest_the_devil_worshipers_sacrifice_ruler }
+					}
+					FROM = {
+						show_scope_change = no
+						clr_quest = quest_the_devil_worshipers_sacrifice_ruler
+						add_society_currency_medium_effect = yes
+					}
+					break = yes
+				}
+				FROM = {
+					show_scope_change = no
+					add_society_currency_minor_effect = yes
+				}
+				break = yes
+			}
+			# Dwarf
+			if = {
+				limit = { trait = dwarf }
+				hidden_effect = { FROM = { character_event = { id = MNM.7502 } } }
+				if = {
+					limit = {
+						is_virgin_trigger = yes
+						FROM = { has_quest = quest_the_devil_worshipers_sacrifice_virgin }
+					}
+					FROM = {
+						show_scope_change = no
+						clr_quest = quest_the_devil_worshipers_sacrifice_virgin
+						add_society_currency_medium_effect = yes
+					}
+					break = yes
+				}
+				if = {
+					limit = {
+						FROM = { has_quest = quest_the_devil_worshipers_sacrifice_dwarf }
+					}
+					FROM = {
+						show_scope_change = no
+						clr_quest = quest_the_devil_worshipers_sacrifice_dwarf
+						add_society_currency_medium_effect = yes
+					}
+					break = yes
+				}
+				if = {
+					limit = {
+						is_landed = yes
+						FROM = { has_quest = quest_the_devil_worshipers_sacrifice_ruler }
+					}
+					FROM = {
+						show_scope_change = no
+						clr_quest = quest_the_devil_worshipers_sacrifice_ruler
+						add_society_currency_medium_effect = yes
+					}
+					break = yes
+				}
+				FROM = {
+					show_scope_change = no
+					add_society_currency_minor_effect = yes
+				}
+				break = yes
+			}
+			# Child
+			if = {
+				limit = { NOT = { age = 16 } }
+				hidden_effect = { FROM = { character_event = { id = MNM.7503 } } }
+				if = {
+					limit = {
+						is_virgin_trigger = yes
+						FROM = { has_quest = quest_the_devil_worshipers_sacrifice_virgin }
+					}
+					FROM = {
+						show_scope_change = no
+						clr_quest = quest_the_devil_worshipers_sacrifice_virgin
+						add_society_currency_minor_effect = yes
+					}
+					break = yes
+				}
+				if = {
+					limit = {
+						is_landed = yes
+						FROM = { has_quest = quest_the_devil_worshipers_sacrifice_ruler }
+					}
+					FROM = {
+						show_scope_change = no
+						clr_quest = quest_the_devil_worshipers_sacrifice_ruler
+						add_society_currency_minor_effect = yes
+					}
+					break = yes
+				}
+				FROM = {
+					show_scope_change = no
+					add_society_currency_trivial_effect = yes
+				}
+				break = yes
+			}
+			# Virgin
+			if = {
+				limit = { is_virgin_trigger = yes }
+				hidden_effect = { FROM = { character_event = { id = MNM.7504 } } }
+				if = {
+					limit = {
+						FROM = { has_quest = quest_the_devil_worshipers_sacrifice_virgin }
+					}
+					FROM = {
+						show_scope_change = no
+						clr_quest = quest_the_devil_worshipers_sacrifice_virgin
+						add_society_currency_minor_effect = yes
+					}
+					break = yes
+				}
+				if = {
+					limit = {
+						is_landed = yes
+						FROM = { has_quest = quest_the_devil_worshipers_sacrifice_ruler }
+					}
+					FROM = {
+						show_scope_change = no
+						clr_quest = quest_the_devil_worshipers_sacrifice_ruler
+						add_society_currency_minor_effect = yes
+					}
+					break = yes
+				}
+				FROM = {
+					show_scope_change = no
+					add_society_currency_trivial_effect = yes
+				}
+				break = yes
+			}
+			# Regular character
+			hidden_effect = { FROM = { character_event = { id = MNM.7505 } } }
+			if = {
+				limit = {
+					is_landed = yes
+					FROM = { has_quest = quest_the_devil_worshipers_sacrifice_ruler }
+				}
+				FROM = {
+					show_scope_change = no
+					clr_quest = quest_the_devil_worshipers_sacrifice_ruler
+					add_society_currency_minor_effect = yes
+				}
+				break = yes
+			}
+			FROM = {
+				show_scope_change = no
+				add_society_currency_trivial_effect = yes
+			}
+		}
+
+		revoke_allowed = { always = no }
+	}
+
+	# Restored DW R4: Demonic Impregnation
+	DW_demonic_impregnation = {
+		only_playable = yes
+		filter = court_including_me
+		ai_target_filter = court_including_me
+		ai_check_interval = 120
+
+		from_potential = {
+			OR = {
+				has_dlc = "Mystics"
+				has_dlc = "Holy Fury"
+			}
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			is_devil_worshiper_trigger = yes
+			OR = {
+				AND = {
+					society_rank >= 3
+					has_quest = quest_the_devil_worshipers_demonic_impregnation
+				}
+				society_rank >= 4
+			}
+		}
+
+		potential = {
+			host = { character = FROM }
+			is_female = yes
+			is_pregnant = no
+			age = 16
+			OR = {
+				NOT = { age = 45 }
+				immortal = yes
+			}
+			OR = {
+				character = FROM
+				FROM = { has_quest = quest_the_devil_worshipers_demonic_impregnation }
+			}
+		}
+
+		allow = {
+			FROM = { has_society_currency_major_trigger = yes }
+			is_female = yes
+			is_pregnant = no
+			is_devil_worshiper_trigger = yes
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.01 }
+			modifier = {
+				factor = 100
+				has_quest = quest_the_devil_worshipers_demonic_impregnation
+			}
+		}
+
+		effect = {
+			FROM = { increase_visibility_effect = yes }
+			detract_society_currency_major_effect = yes
+			hidden_effect = {
+				FROM = { character_event = { id = MNM.7507 } }
+			}
+		}
+
+		revoke_allowed = { always = no }
+	}
+
+	# Restored DW R4: Prolong Life / Absorb Lifeforce
+	DW_prolong_life = {
+		is_in_society = yes
+		only_playable = yes
+		filter = dynasty
+		ai_target_filter = dynasty
+		ai_check_interval = 24
+
+		from_potential = {
+			OR = {
+				has_dlc = "Mystics"
+				has_dlc = "Holy Fury"
+			}
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			is_devil_worshiper_trigger = yes
+			society_rank == 4
+		}
+
+		potential = {
+			host = { character = FROM }
+			is_child_of = FROM
+			NOT = { age = 16 }
+			NOT = { has_character_flag = demon_child_non_pagan }
+		}
+
+		allow = {
+			FROM = { has_society_currency_major_trigger = yes }
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.1 }
+			modifier = {
+				factor = 10
+				NOR = {
+					has_character_modifier = stolen_life_minor
+					has_character_modifier = stolen_life_medium
+					has_character_modifier = stolen_life_major
+				}
+			}
+			modifier = {
+				factor = 0
+				has_character_modifier = stolen_life_major
+			}
+		}
+
+		effect = {
+			FROM = { increase_visibility_effect = yes }
+			FROM = { detract_society_currency_major_effect = yes }
+			hidden_effect = {
+				FROM = { character_event = { id = MNM.7509 } }
+			}
+		}
+
+		revoke_allowed = { always = no }
+	}
+
+	# Cult of Kali R2 targeted: Rakta-Kali Tithe (ritual extraction stealing gold + unrest + Dark Power)
+	kali_rakta_tithe = {
+		is_in_society = yes
+		filter = realm
+		ai_target_filter = realm
+		ai_check_interval = 60
+
+		from_potential = {
+			OR = {
+				has_dlc = "Mystics"
+				has_dlc = "Holy Fury"
+			}
+			society_member_of = the_cult_of_kali
+			society_rank >= 2
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+
+		potential = {
+			NOT = { character = FROM }
+			is_landed = yes
+			is_adult = yes
+			NOT = { society_member_of = the_cult_of_kali }
+			wealth = 30
+		}
+
+		allow = {
+			FROM = {
+				society_currency >= 100
+				custom_tooltip = {
+					text = awu_kali_rakta_tithe_cd_tt
+					hidden_trigger = {
+						NOT = { has_character_modifier = awu_kali_rakta_tithe_cd }
+					}
+				}
+			}
+		}
+
+		effect = {
+			FROM = {
+				change_society_currency = -100
+				add_character_modifier = {
+					name = awu_kali_rakta_tithe_cd
+					years = 3
+					hidden = yes
+				}
+				increase_visibility_minor_effect = yes
+				save_event_target_as = awu_kali_actor
+			}
+			save_event_target_as = awu_kali_victim
+			custom_tooltip = { text = kali_rakta_tithe_tt }
+			hidden_tooltip = {
+				FROM = { character_event = { id = awu_arcdark.40 } }
+			}
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 0.15
+			modifier = {
+				factor = 2
+				FROM = { trait = greedy }
+			}
+		}
+	}
+
+	# Satanists R2 targeted: Faustian Ledger (broker dark pact for gold/intrigue/Favor vs corruption/obedience)
+	satanist_faustian_ledger = {
+		is_in_society = yes
+		filter = all
+		ai_target_filter = realm
+		ai_check_interval = 60
+
+		from_potential = {
+			OR = {
+				has_dlc = "Mystics"
+				has_dlc = "Holy Fury"
+			}
+			society_member_of = the_satanists
+			society_rank >= 2
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+
+		potential = {
+			NOT = { character = FROM }
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			is_within_diplo_range = FROM
+		}
+
+		allow = {
+			FROM = {
+				society_currency >= 120
+				custom_tooltip = {
+					text = awu_satanist_faustian_cd_tt
+					hidden_trigger = {
+						NOT = { has_character_modifier = awu_satanist_faustian_cd }
+					}
+				}
+			}
+		}
+
+		effect = {
+			FROM = {
+				change_society_currency = -120
+				add_character_modifier = {
+					name = awu_satanist_faustian_cd
+					years = 4
+					hidden = yes
+				}
+				increase_visibility_minor_effect = yes
+				save_event_target_as = awu_satan_actor
+			}
+			save_event_target_as = awu_satan_target
+			custom_tooltip = { text = satanist_faustian_ledger_tt }
+			hidden_tooltip = {
+				FROM = { character_event = { id = awu_arcdark.50 } }
+			}
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 0.15
+			modifier = {
+				factor = 2
+				FROM = { trait = ambitious }
+			}
+		}
+	}
+}

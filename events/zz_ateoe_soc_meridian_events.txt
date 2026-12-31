@@ -1,0 +1,1462 @@
+# ATEO Expanded - Plan 07: The Meridian Company events (namespace ateoe_soc_meridian)
+namespace = ateoe_soc_meridian
+
+character_event = {
+	id = ateoe_soc_meridian.4
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		is_in_society = no
+		FROM = { is_society = ateoe_meridian_company }
+	}
+	immediate = {
+		set_character_flag = ateoe_meridian_via_ask
+		character_event = { id = ateoe_soc_meridian.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.3
+	title = ateoe_soc_meridian_3_t
+	desc = ateoe_soc_meridian_3_d
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		is_in_society = no
+		prisoner = no
+		can_join_society = ateoe_meridian_company
+	}
+	fail_trigger_effect = {
+		clr_character_flag = ateoe_meridian_invite_sent
+		clr_character_flag = ateoe_meridian_via_ask
+	}
+	immediate = {
+		set_character_flag = society_join_block
+	}
+	option = {
+		name = ateoe_soc_meridian_3_a
+		join_society = ateoe_meridian_company
+		clr_character_flag = society_join_block
+		clr_character_flag = ateoe_meridian_invite_sent
+		clr_character_flag = ateoe_meridian_via_ask
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_meridian_3_b
+		clr_character_flag = society_join_block
+		clr_character_flag = ateoe_meridian_invite_sent
+		clr_character_flag = ateoe_meridian_via_ask
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.2
+	title = ateoe_soc_meridian_2_t
+	desc = ateoe_soc_meridian_2_d
+	picture = GFX_evt_ateoe_casa_iberia
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		has_game_started = yes
+		society_member_of = ateoe_meridian_company
+	}
+	option = {
+		name = ateoe_soc_meridian_2_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.5
+	title = ateoe_soc_meridian_5_t
+	desc = {
+		trigger = { society_rank == 2 }
+		text = ateoe_soc_meridian_5_d0
+	}
+	desc = {
+		trigger = { society_rank == 3 }
+		text = ateoe_soc_meridian_5_d1
+	}
+	desc = {
+		trigger = { society_rank == 4 }
+		text = ateoe_soc_meridian_5_d2
+	}
+	picture = GFX_evt_ateoe_c2_powers_fleet
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		society_member_of = ateoe_meridian_company
+	}
+	option = {
+		name = ateoe_soc_meridian_5_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+
+# Power 1: Draw Portolan (.10)
+character_event = {
+	id = ateoe_soc_meridian.10
+	title = ateoe_soc_meridian_10_t
+	desc = ateoe_soc_meridian_10_d
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_meridian_10_a
+		economy_techpoints = 25
+		culture_techpoints = 15
+		add_character_modifier = { name = ateoe_meridian_charted_ways years = 5 }
+		if = {
+			limit = { has_quest = quest_ateoe_meridian_portolan }
+			clr_quest = quest_ateoe_meridian_portolan
+			character_event = { id = ateoe_soc_meridian.411 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Power 1b: Asian Caravan (.20-.21)
+character_event = {
+	id = ateoe_soc_meridian.20
+	title = ateoe_soc_meridian_20_t
+	desc = ateoe_soc_meridian_20_d
+	picture = GFX_evt_ateoe_cath2_caravan
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_meridian_20_a
+		set_character_flag = ateoe_meridian_caravan_boreal
+		custom_tooltip = { text = ateoe_soc_meridian_20_a_tt }
+		character_event = { id = ateoe_soc_meridian.21 days = 25 random = 15 }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ateoe_soc_meridian_20_b
+		set_character_flag = ateoe_meridian_caravan_silk
+		custom_tooltip = { text = ateoe_soc_meridian_20_b_tt }
+		character_event = { id = ateoe_soc_meridian.21 days = 20 random = 12 }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ateoe_soc_meridian_20_c
+		set_character_flag = ateoe_meridian_caravan_ocean
+		custom_tooltip = { text = ateoe_soc_meridian_20_c_tt }
+		character_event = { id = ateoe_soc_meridian.21 days = 30 random = 20 }
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.21
+	title = ateoe_soc_meridian_21_t
+	desc = ateoe_soc_meridian_21_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_meridian_21_a
+		if = {
+			limit = { has_character_flag = ateoe_meridian_caravan_boreal }
+			random_list = {
+				70 = {
+					modifier = { factor = 1.4 stewardship = 13 }
+					modifier = { factor = 1.3 martial = 12 }
+					wealth = 140
+					economy_techpoints = 15
+					prestige = 35
+					add_character_modifier = { name = ateoe_meridian_boreal_boon years = 3 }
+				}
+				30 = {
+					wealth = 50
+					prestige = -15
+					random = { chance = 30 if = { limit = { NOT = { trait = stressed } } add_trait = stressed } }
+				}
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_meridian_caravan_silk }
+			random_list = {
+				75 = {
+					modifier = { factor = 1.4 diplomacy = 13 }
+					modifier = { factor = 1.3 stewardship = 13 }
+					wealth = 115
+					culture_techpoints = 25
+					prestige = 40
+					add_character_modifier = { name = ateoe_meridian_silk_boon years = 3 }
+				}
+				25 = {
+					wealth = 65
+					prestige = 15
+				}
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_meridian_caravan_ocean }
+			random_list = {
+				60 = {
+					modifier = { factor = 1.4 stewardship = 14 }
+					modifier = { factor = 1.4 learning = 13 }
+					wealth = 185
+					prestige = 50
+					add_character_modifier = { name = ateoe_meridian_ocean_boon years = 3 }
+				}
+				40 = {
+					wealth = 40
+					change_society_currency = 30
+					prestige = -20
+				}
+			}
+		}
+		else = {
+			wealth = 125
+			prestige = 40
+		}
+		clr_character_flag = ateoe_meridian_caravan_boreal
+		clr_character_flag = ateoe_meridian_caravan_silk
+		clr_character_flag = ateoe_meridian_caravan_ocean
+		if = {
+			limit = { has_quest = quest_ateoe_meridian_caravan }
+			clr_quest = quest_ateoe_meridian_caravan
+			character_event = { id = ateoe_soc_meridian.412 days = 2 }
+		}
+		ai_chance = { factor = 65 }
+	}
+	option = {
+		name = ateoe_soc_meridian_21_b
+		wealth = 85
+		change_society_currency = 60
+		clr_character_flag = ateoe_meridian_caravan_boreal
+		clr_character_flag = ateoe_meridian_caravan_silk
+		clr_character_flag = ateoe_meridian_caravan_ocean
+		if = {
+			limit = { has_quest = quest_ateoe_meridian_caravan }
+			clr_quest = quest_ateoe_meridian_caravan
+			character_event = { id = ateoe_soc_meridian.412 days = 2 }
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+# Power 2: Build Caravanserai (.30)
+character_event = {
+	id = ateoe_soc_meridian.30
+	title = ateoe_soc_meridian_30_t
+	desc = ateoe_soc_meridian_30_d
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	immediate = {
+		random_demesne_province = {
+			limit = { NOT = { has_province_modifier = ateoe_meridian_caravanserai } }
+			save_event_target_as = meridian_post_prov
+		}
+	}
+	option = {
+		name = ateoe_soc_meridian_30_a
+		event_target:meridian_post_prov = {
+			add_province_modifier = { name = ateoe_meridian_caravanserai years = 12 }
+		}
+		prestige = 40
+		if = {
+			limit = { has_quest = quest_ateoe_meridian_post }
+			clr_quest = quest_ateoe_meridian_post
+			character_event = { id = ateoe_soc_meridian.413 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Power 2b: Recruit Old World Envoy (.40)
+character_event = {
+	id = ateoe_soc_meridian.40
+	title = ateoe_soc_meridian_40_t
+	desc = ateoe_soc_meridian_40_d
+	picture = GFX_evt_ateoe_casa_quay
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_meridian_40_a
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			female = no
+			age = 34
+			culture = portuguese
+			religion = catholic
+			attributes = { stewardship = 17 diplomacy = 12 learning = 14 }
+		}
+		new_character = {
+			opinion = { who = ROOT modifier = opinion_ateoe_meridian_guest years = 15 }
+		}
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ateoe_soc_meridian_40_b
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			female = no
+			age = 36
+			culture = muscovite
+			religion = old_believer
+			attributes = { stewardship = 16 martial = 13 learning = 15 }
+		}
+		new_character = {
+			opinion = { who = ROOT modifier = opinion_ateoe_meridian_guest years = 15 }
+		}
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ateoe_soc_meridian_40_c
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			female = yes
+			age = 30
+			culture = pamiri
+			religion = ROOT
+			attributes = { learning = 18 stewardship = 16 }
+		}
+		new_character = {
+			opinion = { who = ROOT modifier = opinion_ateoe_meridian_guest years = 15 }
+		}
+		ai_chance = { factor = 30 }
+	}
+	after = {
+		if = {
+			limit = { has_quest = quest_ateoe_meridian_envoy }
+			clr_quest = quest_ateoe_meridian_envoy
+			character_event = { id = ateoe_soc_meridian.414 days = 2 }
+		}
+	}
+}
+
+# Power 3: 4-Act Great Expedition to the Old World (AtEOW Bridge, .50-.57)
+character_event = {
+	id = ateoe_soc_meridian.50
+	title = ateoe_soc_meridian_50_t
+	desc = ateoe_soc_meridian_50_d
+	picture = GFX_evt_ateoe_casa_iberia
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_meridian_50_a
+		set_character_flag = ateoe_meridian_route_boreal
+		character_event = { id = ateoe_soc_meridian.51 days = 25 random = 15 }
+		ai_chance = { factor = 33 }
+	}
+	option = {
+		name = ateoe_soc_meridian_50_b
+		set_character_flag = ateoe_meridian_route_silk
+		character_event = { id = ateoe_soc_meridian.52 days = 25 random = 15 }
+		ai_chance = { factor = 34 }
+	}
+	option = {
+		name = ateoe_soc_meridian_50_c
+		set_character_flag = ateoe_meridian_route_sevilla
+		character_event = { id = ateoe_soc_meridian.53 days = 25 random = 15 }
+		ai_chance = { factor = 33 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.51
+	title = ateoe_soc_meridian_51_t
+	desc = ateoe_soc_meridian_51_d
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_meridian_51_a
+		random_list = {
+			70 = {
+				modifier = { factor = 1.4 learning = 13 }
+				modifier = { factor = 1.3 has_artifact = ateoe_art_meridian_novgorod_compass }
+				prestige = 75
+				economy_techpoints = 25
+			}
+			30 = {
+				prestige = -20
+				random = { chance = 30 if = { limit = { NOT = { trait = ill } } add_trait = ill } }
+			}
+		}
+		character_event = { id = ateoe_soc_meridian.54 days = 25 random = 15 }
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ateoe_soc_meridian_51_b
+		random_list = {
+			75 = {
+				modifier = { factor = 1.4 stewardship = 13 }
+				wealth = 65
+			}
+			25 = {
+				wealth = -25
+				change_society_currency = 20
+			}
+		}
+		character_event = { id = ateoe_soc_meridian.54 days = 25 random = 15 }
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.52
+	title = ateoe_soc_meridian_52_t
+	desc = ateoe_soc_meridian_52_d
+	picture = GFX_evt_ateoe_c2_oldworld_rail
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_meridian_52_a
+		random_list = {
+			70 = {
+				modifier = { factor = 1.4 learning = 13 }
+				modifier = { factor = 1.3 has_artifact = ateoe_art_meridian_baikonur_prism }
+				culture_techpoints = 40
+				economy_techpoints = 20
+			}
+			30 = {
+				prestige = -25
+				change_society_currency = 15
+			}
+		}
+		character_event = { id = ateoe_soc_meridian.54 days = 25 random = 15 }
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ateoe_soc_meridian_52_b
+		random_list = {
+			75 = {
+				modifier = { factor = 1.4 diplomacy = 13 }
+				wealth = 80
+			}
+			25 = {
+				wealth = -30
+				prestige = -15
+			}
+		}
+		character_event = { id = ateoe_soc_meridian.54 days = 25 random = 15 }
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.53
+	title = ateoe_soc_meridian_53_t
+	desc = ateoe_soc_meridian_53_d
+	picture = GFX_evt_ateoe_casa_fleet
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_meridian_53_a
+		random_list = {
+			65 = {
+				modifier = { factor = 1.4 diplomacy = 14 }
+				modifier = { factor = 1.3 has_artifact = ateoe_art_meridian_sevilla_globe }
+				prestige = 95
+				if = { limit = { has_dlc = "Jade Dragon" } add_offmap_currency = { offmap = offmap_china value = 50 } }
+			}
+			35 = {
+				prestige = -20
+				random = { chance = 25 if = { limit = { NOT = { trait = stressed } } add_trait = stressed } }
+			}
+		}
+		character_event = { id = ateoe_soc_meridian.54 days = 25 random = 15 }
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ateoe_soc_meridian_53_b
+		random_list = {
+			70 = {
+				modifier = { factor = 1.4 stewardship = 14 }
+				wealth = 100
+			}
+			30 = {
+				wealth = -35
+				change_society_currency = 25
+			}
+		}
+		character_event = { id = ateoe_soc_meridian.54 days = 25 random = 15 }
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.54
+	title = ateoe_soc_meridian_54_t
+	desc = ateoe_soc_meridian_54_d
+	picture = GFX_evt_ateoe_casa_treasure
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_meridian_54_a
+		economy_techpoints = 60
+		culture_techpoints = 40
+		character_event = { id = ateoe_soc_meridian.57 days = 20 random = 10 }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ateoe_soc_meridian_54_b
+		if = {
+			limit = { has_character_flag = ateoe_meridian_route_boreal }
+			if = {
+				limit = { NOT = { has_artifact = ateoe_art_meridian_novgorod_compass } }
+				add_artifact = ateoe_art_meridian_novgorod_compass
+				wealth = 120
+			}
+			else = {
+				wealth = 240
+				economy_techpoints = 35
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_meridian_route_silk }
+			if = {
+				limit = { NOT = { has_artifact = ateoe_art_meridian_baikonur_prism } }
+				add_artifact = ateoe_art_meridian_baikonur_prism
+				wealth = 120
+			}
+			else = {
+				wealth = 240
+				economy_techpoints = 35
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_meridian_route_sevilla }
+			if = {
+				limit = { NOT = { has_artifact = ateoe_art_meridian_sevilla_globe } }
+				add_artifact = ateoe_art_meridian_sevilla_globe
+				wealth = 120
+			}
+			else = {
+				wealth = 240
+				economy_techpoints = 35
+			}
+		}
+		else = {
+			wealth = 200
+		}
+		character_event = { id = ateoe_soc_meridian.57 days = 20 random = 10 }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ateoe_soc_meridian_54_c
+		wealth = 280
+		character_event = { id = ateoe_soc_meridian.57 days = 20 random = 10 }
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.57
+	title = ateoe_soc_meridian_57_t
+	desc = ateoe_soc_meridian_57_d
+	picture = GFX_evt_ateoe_casa_charter
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				has_dlc = "Jade Dragon"
+				has_character_flag = ateoe_meridian_route_sevilla
+			}
+			add_offmap_currency = {
+				offmap = offmap_china
+				value = 120
+			}
+		}
+		clr_character_flag = ateoe_meridian_route_boreal
+		clr_character_flag = ateoe_meridian_route_silk
+		clr_character_flag = ateoe_meridian_route_sevilla
+		if = {
+			limit = { has_quest = quest_ateoe_meridian_bridge }
+			clr_quest = quest_ateoe_meridian_bridge
+			character_event = { id = ateoe_soc_meridian.415 days = 2 }
+		}
+	}
+	option = {
+		name = ateoe_soc_meridian_57_a
+		prestige = 200
+		change_society_currency = 100
+		add_character_modifier = { name = ateoe_meridian_oldworld_fame years = 10 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Power 3b: Casa Safe-Conduct Charter (.60)
+character_event = {
+	id = ateoe_soc_meridian.60
+	title = ateoe_soc_meridian_60_t
+	desc = ateoe_soc_meridian_60_d
+	picture = GFX_evt_ateoe_casa_ledger
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_meridian_60_a
+		if = {
+			limit = { has_dlc = "Jade Dragon" }
+			add_offmap_currency = {
+				offmap = offmap_china
+				value = 100
+			}
+			remove_character_modifier = ateoe_casa_hostile_waters
+		}
+		if = {
+			limit = { NOT = { has_dlc = "Jade Dragon" } }
+			add_character_modifier = { name = ateoe_meridian_trade_charter years = 8 }
+		}
+		if = {
+			limit = { has_quest = quest_ateoe_meridian_casa_gift }
+			clr_quest = quest_ateoe_meridian_casa_gift
+			character_event = { id = ateoe_soc_meridian.416 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Power 4: Grand Padron of Two Worlds (.70)
+character_event = {
+	id = ateoe_soc_meridian.70
+	title = ateoe_soc_meridian_70_t
+	desc = ateoe_soc_meridian_70_d
+	picture = GFX_evt_ateoe_casa_iberia
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_meridian_70_a
+		add_character_modifier = { name = ateoe_meridian_golden_corridor years = 10 }
+		economy_techpoints = 50
+		culture_techpoints = 50
+		military_techpoints = 50
+		prestige = 300
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_meridian_sevilla_globe } }
+			add_artifact = ateoe_art_meridian_sevilla_globe
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Targeted Power: Charter Foreign Waystation (.80)
+character_event = {
+	id = ateoe_soc_meridian.80
+	title = ateoe_soc_meridian_80_t
+	desc = ateoe_soc_meridian_80_d
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_meridian_80_a
+		event_target:meridian_waystation_target = {
+			capital_scope = { add_province_modifier = { name = ateoe_meridian_foreign_post years = 10 } }
+			opinion = { who = ROOT modifier = opinion_ateoe_meridian_guest years = 12 }
+			wealth = 35
+		}
+		wealth = 50
+		economy_techpoints = 20
+		prestige = 40
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ateoe_soc_meridian_80_b
+		event_target:meridian_waystation_target = {
+			capital_scope = { add_province_modifier = { name = ateoe_meridian_foreign_post years = 10 } }
+		}
+		add_favor = event_target:meridian_waystation_target
+		change_society_currency = 40
+		ai_chance = { factor = 40 }
+	}
+}
+
+# Targeted Power: Broker Casa Safe-Conduct (.90)
+character_event = {
+	id = ateoe_soc_meridian.90
+	title = ateoe_soc_meridian_90_t
+	desc = ateoe_soc_meridian_90_d
+	picture = GFX_evt_ateoe_casa_charter
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_meridian_90_a
+		event_target:meridian_conduct_target = {
+			if = {
+				limit = { has_character_modifier = ateoe_casa_hostile_waters }
+				remove_character_modifier = ateoe_casa_hostile_waters
+			}
+			if = {
+				limit = { has_dlc = "Jade Dragon" }
+				add_offmap_currency = { offmap = offmap_china value = 60 }
+			}
+			else = {
+				add_character_modifier = { name = ateoe_meridian_safe_conduct_mod years = 6 }
+			}
+			opinion = { who = ROOT modifier = opinion_ateoe_meridian_guest years = 10 }
+		}
+		wealth = 90
+		prestige = 30
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ateoe_soc_meridian_90_b
+		event_target:meridian_conduct_target = {
+			if = {
+				limit = { has_character_modifier = ateoe_casa_hostile_waters }
+				remove_character_modifier = ateoe_casa_hostile_waters
+			}
+			if = {
+				limit = { has_dlc = "Jade Dragon" }
+				add_offmap_currency = { offmap = offmap_china value = 60 }
+			}
+			else = {
+				add_character_modifier = { name = ateoe_meridian_safe_conduct_mod years = 6 }
+			}
+			opinion = { who = ROOT modifier = opinion_ateoe_meridian_guest years = 12 }
+		}
+		add_favor = event_target:meridian_conduct_target
+		ai_chance = { factor = 45 }
+	}
+}
+
+
+character_event = {
+	id = ateoe_soc_meridian.200
+	title = ateoe_soc_meridian_200_t
+	desc = ateoe_soc_meridian_200_d
+	picture = GFX_evt_ateoe_casa_ledger
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_meridian_company
+	}
+	option = {
+		name = ateoe_soc_meridian_200_a
+		trigger = { society_currency >= 80 }
+		change_society_currency = -80
+		prestige = 15
+		ai_chance = { factor = 70 }
+	}
+	option = {
+		name = ateoe_soc_meridian_200_b
+		prestige = -45
+		add_character_modifier = { name = ateoe_meridian_censure years = 4 }
+		ai_chance = { factor = 30 }
+	}
+}
+
+
+character_event = {
+	id = ateoe_soc_meridian.300
+	title = ateoe_soc_meridian_300_t
+	desc = ateoe_soc_meridian_300_d
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_meridian_300_a
+		character_event = { id = ateoe_soc_meridian.301 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.301
+	title = ateoe_soc_meridian_301_t
+	desc = ateoe_soc_meridian_301_d
+	picture = GFX_evt_ateoe_casa_iberia
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_meridian_301_a
+		character_event = { id = ateoe_soc_meridian.302 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.302
+	title = ateoe_soc_meridian_302_t
+	desc = ateoe_soc_meridian_302_d
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_meridian_302_a
+		character_event = { id = ateoe_soc_meridian.303 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.303
+	title = ateoe_soc_meridian_303_t
+	desc = ateoe_soc_meridian_303_d
+	picture = GFX_evt_ateoe_casa_iberia
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_meridian_303_a
+		character_event = { id = ateoe_soc_meridian.304 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.304
+	title = ateoe_soc_meridian_304_t
+	desc = ateoe_soc_meridian_304_d
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_meridian_304_a
+		change_society_currency = 40
+		add_character_modifier = { name = ateoe_meridian_wayfarer_eye years = 3 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+
+society_quest_event = {
+	id = ateoe_soc_meridian.401
+	title = ateoe_soc_meridian_401_t
+	desc = ateoe_soc_meridian_401_d
+	border = GFX_event_letter_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_meridian_company
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_meridian_401_a
+		set_quest = quest_ateoe_meridian_portolan
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_meridian_401_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_meridian.402
+	title = ateoe_soc_meridian_402_t
+	desc = ateoe_soc_meridian_402_d
+	border = GFX_event_letter_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_meridian_company
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_meridian_402_a
+		set_quest = quest_ateoe_meridian_caravan
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_meridian_402_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_meridian.403
+	title = ateoe_soc_meridian_403_t
+	desc = ateoe_soc_meridian_403_d
+	border = GFX_event_letter_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_meridian_company
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_meridian_403_a
+		set_quest = quest_ateoe_meridian_post
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_meridian_403_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_meridian.404
+	title = ateoe_soc_meridian_404_t
+	desc = ateoe_soc_meridian_404_d
+	border = GFX_event_letter_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_meridian_company
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_meridian_404_a
+		set_quest = quest_ateoe_meridian_envoy
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_meridian_404_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_meridian.405
+	title = ateoe_soc_meridian_405_t
+	desc = ateoe_soc_meridian_405_d
+	border = GFX_event_letter_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_meridian_company
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_meridian_405_a
+		set_quest = quest_ateoe_meridian_bridge
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_meridian_405_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_meridian.406
+	title = ateoe_soc_meridian_406_t
+	desc = ateoe_soc_meridian_406_d
+	border = GFX_event_letter_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_meridian_company
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_meridian_406_a
+		set_quest = quest_ateoe_meridian_casa_gift
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_meridian_406_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.398
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_1 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_1
+				society_quest_event = { id = ateoe_soc_meridian.401 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_2 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_2
+				society_quest_event = { id = ateoe_soc_meridian.402 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_3 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_3
+				society_quest_event = { id = ateoe_soc_meridian.403 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_4 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_4
+				society_quest_event = { id = ateoe_soc_meridian.404 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_5 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_5
+				society_quest_event = { id = ateoe_soc_meridian.405 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_6 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_6
+				society_quest_event = { id = ateoe_soc_meridian.406 days = 5 random = 10 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.399
+	hide_window = yes
+	is_triggered_only = yes
+	capable_only = yes
+	ai = no
+	prisoner = no
+	trigger = {
+		ai = no
+		society_member_of = ateoe_meridian_company
+		has_any_quest = no
+		NOT = { has_character_modifier = quest_cooldown_timer }
+		is_inaccessible_trigger = no
+		prisoner = no
+	}
+	immediate = {
+		if = {
+			limit = { society = { any_society_member = { is_society_grandmaster = yes NOT = { character = ROOT } } } }
+			society = { random_society_member = { limit = { is_society_grandmaster = yes NOT = { character = ROOT } } save_event_target_as = ateoe_soc_sender } }
+		}
+		else_if = {
+			limit = { society = { any_society_member = { NOT = { character = ROOT } } } }
+			society = { random_society_member = { limit = { NOT = { character = ROOT } } save_event_target_as = ateoe_soc_sender } }
+		}
+		else = {
+			save_event_target_as = ateoe_soc_sender
+		}
+		random_list = {
+			20 = {
+				trigger = { society_rank >= 1 }
+				set_character_flag = ateoe_qpick_1 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_meridian.398 } }
+			}
+			20 = {
+				trigger = { society_rank >= 1 }
+				set_character_flag = ateoe_qpick_2 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_meridian.398 } }
+			}
+			20 = {
+				trigger = { society_rank >= 2 }
+				set_character_flag = ateoe_qpick_3 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_meridian.398 } }
+			}
+			20 = {
+				trigger = { society_rank >= 2 }
+				set_character_flag = ateoe_qpick_4 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_meridian.398 } }
+			}
+			20 = {
+				trigger = { society_rank >= 3 }
+				set_character_flag = ateoe_qpick_5 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_meridian.398 } }
+			}
+			20 = {
+				trigger = { society_rank >= 2 }
+				set_character_flag = ateoe_qpick_6 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_meridian.398 } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.411
+	title = ateoe_soc_meridian_411_t
+	desc = ateoe_soc_meridian_411_d
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_meridian_company
+	}
+	immediate = {
+		change_society_currency = 120
+		economy_techpoints = 15
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_meridian_411_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.412
+	title = ateoe_soc_meridian_412_t
+	desc = ateoe_soc_meridian_412_d
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_meridian_company
+	}
+	immediate = {
+		change_society_currency = 140
+		wealth = 50
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_meridian_412_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.413
+	title = ateoe_soc_meridian_413_t
+	desc = ateoe_soc_meridian_413_d
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_meridian_company
+	}
+	immediate = {
+		change_society_currency = 170
+		prestige = 50
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_meridian_413_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.414
+	title = ateoe_soc_meridian_414_t
+	desc = ateoe_soc_meridian_414_d
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_meridian_company
+	}
+	immediate = {
+		change_society_currency = 160
+		add_character_modifier = { name = ateoe_meridian_wayfarer_eye years = 5 }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_meridian_414_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.415
+	title = ateoe_soc_meridian_415_t
+	desc = ateoe_soc_meridian_415_d
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_meridian_company
+	}
+	immediate = {
+		change_society_currency = 300
+		prestige = 150
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_meridian_415_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.416
+	title = ateoe_soc_meridian_416_t
+	desc = ateoe_soc_meridian_416_d
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_meridian_company
+	}
+	immediate = {
+		change_society_currency = 150
+		if = { limit = { has_dlc = "Jade Dragon" } add_offmap_currency = { offmap = offmap_china value = 40 } }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_meridian_416_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.490
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_meridian_company
+	}
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_character_modifier = ateoe_meridian_cd_caravan }
+				OR = {
+					has_character_flag = ateoe_meridian_caravan_boreal
+					has_character_flag = ateoe_meridian_caravan_silk
+					has_character_flag = ateoe_meridian_caravan_ocean
+				}
+			}
+			clr_character_flag = ateoe_meridian_caravan_boreal
+			clr_character_flag = ateoe_meridian_caravan_silk
+			clr_character_flag = ateoe_meridian_caravan_ocean
+		}
+		if = {
+			limit = {
+				NOT = { has_character_modifier = ateoe_meridian_cd_exp }
+				OR = {
+					has_character_flag = ateoe_meridian_route_boreal
+					has_character_flag = ateoe_meridian_route_silk
+					has_character_flag = ateoe_meridian_route_sevilla
+				}
+			}
+			clr_character_flag = ateoe_meridian_route_boreal
+			clr_character_flag = ateoe_meridian_route_silk
+			clr_character_flag = ateoe_meridian_route_sevilla
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_meridian.491
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		FROM = { is_society = ateoe_meridian_company }
+	}
+	immediate = {
+		clr_character_flag = ateoe_meridian_route_boreal
+		clr_character_flag = ateoe_meridian_route_silk
+		clr_character_flag = ateoe_meridian_route_sevilla
+		clr_character_flag = ateoe_meridian_caravan_boreal
+		clr_character_flag = ateoe_meridian_caravan_silk
+		clr_character_flag = ateoe_meridian_caravan_ocean
+		clr_character_flag = ateoe_qpick_1
+		clr_character_flag = ateoe_qpick_2
+		clr_character_flag = ateoe_qpick_3
+		clr_character_flag = ateoe_qpick_4
+		clr_character_flag = ateoe_qpick_5
+		clr_character_flag = ateoe_qpick_6
+		if = { limit = { has_quest = quest_ateoe_meridian_portolan } clr_quest = { id = quest_ateoe_meridian_portolan failure = yes } }
+		if = { limit = { has_quest = quest_ateoe_meridian_caravan } clr_quest = { id = quest_ateoe_meridian_caravan failure = yes } }
+		if = { limit = { has_quest = quest_ateoe_meridian_post } clr_quest = { id = quest_ateoe_meridian_post failure = yes } }
+		if = { limit = { has_quest = quest_ateoe_meridian_envoy } clr_quest = { id = quest_ateoe_meridian_envoy failure = yes } }
+		if = { limit = { has_quest = quest_ateoe_meridian_bridge } clr_quest = { id = quest_ateoe_meridian_bridge failure = yes } }
+		if = { limit = { has_quest = quest_ateoe_meridian_casa_gift } clr_quest = { id = quest_ateoe_meridian_casa_gift failure = yes } }
+	}
+}
+
+# Bi-yearly narrative events (.500-.509)
+character_event = {
+	id = ateoe_soc_meridian.500
+	title = ateoe_soc_meridian_500_t
+	desc = ateoe_soc_meridian_500_d
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_meridian_company prisoner = no NOT = { has_character_modifier = ateoe_meridian_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_meridian_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_meridian_500_a economy_techpoints = 25 change_society_currency = 40 ai_chance = { factor = 55 } }
+	option = { name = ateoe_soc_meridian_500_b wealth = 60 ai_chance = { factor = 45 } }
+}
+
+character_event = {
+	id = ateoe_soc_meridian.501
+	title = ateoe_soc_meridian_501_t
+	desc = ateoe_soc_meridian_501_d
+	picture = GFX_evt_ateoe_casa_quay
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_meridian_company prisoner = no NOT = { has_character_modifier = ateoe_meridian_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_meridian_event_cd years = 3 hidden = yes } }
+	option = {
+		name = ateoe_soc_meridian_501_a
+		if = { limit = { has_dlc = "Jade Dragon" } add_offmap_currency = { offmap = offmap_china value = 45 } }
+		prestige = 30
+		ai_chance = { factor = 60 }
+	}
+	option = { name = ateoe_soc_meridian_501_b wealth = 70 ai_chance = { factor = 40 } }
+}
+
+character_event = {
+	id = ateoe_soc_meridian.502
+	title = ateoe_soc_meridian_502_t
+	desc = ateoe_soc_meridian_502_d
+	picture = GFX_evt_ateoe_cath2_caravan
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_meridian_company prisoner = no NOT = { has_character_modifier = ateoe_meridian_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_meridian_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_meridian_502_a wealth = 75 change_society_currency = 30 ai_chance = { factor = 60 } }
+	option = { name = ateoe_soc_meridian_502_b change_society_currency = 65 ai_chance = { factor = 40 } }
+}
+
+character_event = {
+	id = ateoe_soc_meridian.503
+	title = ateoe_soc_meridian_503_t
+	desc = ateoe_soc_meridian_503_d
+	picture = GFX_evt_ateoe_c2_oldworld_bridge
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_meridian_company prisoner = no NOT = { has_character_modifier = ateoe_meridian_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_meridian_event_cd years = 3 hidden = yes } }
+	option = {
+		name = ateoe_soc_meridian_503_a
+		trigger = { wealth = 50 }
+		wealth = -50
+		if = { limit = { NOT = { has_artifact = ateoe_art_meridian_novgorod_compass } } add_artifact = ateoe_art_meridian_novgorod_compass }
+		change_society_currency = 50
+		ai_chance = { factor = 55 }
+	}
+	option = { name = ateoe_soc_meridian_503_b prestige = 25 ai_chance = { factor = 45 } }
+}
+
+character_event = {
+	id = ateoe_soc_meridian.504
+	title = ateoe_soc_meridian_504_t
+	desc = ateoe_soc_meridian_504_d
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_meridian_company prisoner = no NOT = { has_character_modifier = ateoe_meridian_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_meridian_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_meridian_504_a culture_techpoints = 25 change_society_currency = 45 ai_chance = { factor = 60 } }
+	option = { name = ateoe_soc_meridian_504_b add_character_modifier = { name = ateoe_meridian_wayfarer_eye years = 5 } ai_chance = { factor = 40 } }
+}
+
+character_event = {
+	id = ateoe_soc_meridian.505
+	title = ateoe_soc_meridian_505_t
+	desc = ateoe_soc_meridian_505_d
+	picture = GFX_evt_ateoe_c2_powers_fleet
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_meridian_company prisoner = no NOT = { has_character_modifier = ateoe_meridian_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_meridian_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_meridian_505_a wealth = 65 prestige = 20 ai_chance = { factor = 55 } }
+	option = { name = ateoe_soc_meridian_505_b change_society_currency = 55 ai_chance = { factor = 45 } }
+}
+
+character_event = {
+	id = ateoe_soc_meridian.506
+	title = ateoe_soc_meridian_506_t
+	desc = ateoe_soc_meridian_506_d
+	picture = GFX_evt_ateoe_c2_oldworld_rail
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_meridian_company prisoner = no NOT = { has_character_modifier = ateoe_meridian_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_meridian_event_cd years = 3 hidden = yes } }
+	option = {
+		name = ateoe_soc_meridian_506_a
+		trigger = { wealth = 70 society_rank >= 2 }
+		wealth = -70
+		if = { limit = { NOT = { has_artifact = ateoe_art_meridian_baikonur_prism } } add_artifact = ateoe_art_meridian_baikonur_prism }
+		economy_techpoints = 20
+		ai_chance = { factor = 50 }
+	}
+	option = { name = ateoe_soc_meridian_506_b change_society_currency = 50 ai_chance = { factor = 50 } }
+}
+
+character_event = {
+	id = ateoe_soc_meridian.507
+	title = ateoe_soc_meridian_507_t
+	desc = ateoe_soc_meridian_507_d
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_meridian_company prisoner = no NOT = { has_character_modifier = ateoe_meridian_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_meridian_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_meridian_507_a trigger = { wealth = 35 } wealth = -35 change_society_currency = 75 prestige = 30 ai_chance = { factor = 60 } }
+	option = { name = ateoe_soc_meridian_507_b character_event = { id = ateoe_soc_meridian.200 days = 5 } ai_chance = { factor = 40 } }
+}
+
+character_event = {
+	id = ateoe_soc_meridian.508
+	title = ateoe_soc_meridian_508_t
+	desc = ateoe_soc_meridian_508_d
+	picture = GFX_evt_ateoe_c2_restore_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_meridian_company prisoner = no NOT = { has_character_modifier = ateoe_meridian_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_meridian_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_meridian_508_a add_character_modifier = { name = ateoe_meridian_charted_ways years = 4 } ai_chance = { factor = 55 } }
+	option = { name = ateoe_soc_meridian_508_b wealth = 55 ai_chance = { factor = 45 } }
+}
+
+character_event = {
+	id = ateoe_soc_meridian.509
+	title = ateoe_soc_meridian_509_t
+	desc = ateoe_soc_meridian_509_d
+	picture = GFX_evt_ateoe_casa_charter
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_meridian_company prisoner = no NOT = { has_character_modifier = ateoe_meridian_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_meridian_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_meridian_509_a prestige = 45 change_society_currency = 45 ai_chance = { factor = 60 } }
+	option = { name = ateoe_soc_meridian_509_b wealth = 60 ai_chance = { factor = 40 } }
+}
+
+
+character_event = {
+	id = ateoe_soc_meridian.900
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+	ai = yes
+	trigger = {
+		NOT = { has_global_flag = ateoe_soc_meridian_seeded }
+		ai = yes
+	}
+	immediate = {
+		set_global_flag = ateoe_soc_meridian_seeded
+		random_playable_ruler = {
+			limit = {
+				ai = yes
+				age = 16
+				is_in_society = no
+				controls_religion = no
+				prisoner = no
+				can_join_society = ateoe_meridian_company
+			}
+			join_society = ateoe_meridian_company
+			change_society_currency = 150
+			if = {
+				limit = { NOT = { society = { any_society_member = { is_society_grandmaster = yes } } } }
+				set_society_grandmaster = yes
+			}
+		}
+		while = {
+			count = 20
+			limit = { always = yes }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					controls_religion = no
+					prisoner = no
+					can_join_society = ateoe_meridian_company
+				}
+				join_society = ateoe_meridian_company
+				change_society_currency = 100
+				random_list = {
+					15 = { society_rank_up = 2 }
+					30 = { society_rank_up = 1 }
+					55 = { }
+				}
+			}
+		}
+	}
+}

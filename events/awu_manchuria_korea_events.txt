@@ -1,0 +1,692 @@
+# A World Unmade - Manchuria Post-Collapse Tribal Storm & Paektu Spark
+# 100% event-driven (zero new decisions). Zero Japan connection.
+# Triggered 25 days after awu_collapse.300 (Fall of Gran Yong).
+
+namespace = awu_manchuria
+
+# ============================================================================
+# .100 - Hidden Orchestrator: Fall of the Yong Shield over Manchuria
+# ============================================================================
+character_event = {
+	id = awu_manchuria.100
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = awu_china_shattered
+		NOT = { has_global_flag = awu_manchuria_storm_active }
+		NOT = { has_global_flag = awu_manchuria_storm_ended }
+	}
+
+	immediate = {
+		set_global_flag = awu_manchuria_storm_active
+
+		# Alert all players in Manchuria & Korea
+		any_player = {
+			limit = {
+				capital_scope = {
+					OR = {
+						empire = { title = e_awu_liao_songhua }
+						empire = { title = e_awu_samhan }
+					}
+				}
+			}
+			narrative_event = { id = awu_manchuria.101 days = 2 }
+		}
+
+		# Schedule Wave 1 Frontier Raids on each Manchurian kingdom (2 to 5 months)
+		if = {
+			limit = { k_songnen_harbin = { has_holder = yes } }
+			k_songnen_harbin = {
+				holder_scope = {
+					character_event = { id = awu_manchuria.110 days = 65 random = 45 }
+				}
+			}
+		}
+		if = {
+			limit = { k_changbai_jilin = { has_holder = yes } }
+			k_changbai_jilin = {
+				holder_scope = {
+					character_event = { id = awu_manchuria.110 days = 105 random = 50 }
+				}
+			}
+		}
+		if = {
+			limit = { k_liaonan_peninsula = { has_holder = yes } }
+			k_liaonan_peninsula = {
+				holder_scope = {
+					character_event = { id = awu_manchuria.110 days = 140 random = 55 }
+				}
+			}
+		}
+
+		# Schedule Wave 2 Tribal Invasions (1.1 to 2 years after Collapse)
+		character_event = { id = awu_manchuria.120 days = 420 random = 240 }
+
+		# Schedule Paektu Spark: awaken Great Conqueror Kim promptly after the Fall (15 to 30 days after Manchuria alert)
+		character_event = { id = awu_manchuria.200 days = 15 random = 15 }
+
+		# Schedule Storm Climax / Resolution (5 years after Collapse)
+		character_event = { id = awu_manchuria.140 days = 1825 random = 180 }
+	}
+}
+
+# ============================================================================
+# .101 - Narrative Alert: The Northern Shield Is Gone
+# ============================================================================
+narrative_event = {
+	id = awu_manchuria.101
+	title = EVTNAME_awu_manchuria_101
+	desc = EVTDESC_awu_manchuria_101
+	picture = GFX_evt_ateoe_conq_kim_north_hills
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_manchuria_101
+	}
+}
+
+# ============================================================================
+# .110 - Hidden Wrapper for Wave 1 Frontier Raids
+# ============================================================================
+character_event = {
+	id = awu_manchuria.110
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		independent = yes
+		has_global_flag = awu_manchuria_storm_active
+		OR = {
+			has_landed_title = k_songnen_harbin
+			has_landed_title = k_changbai_jilin
+			has_landed_title = k_liaonan_peninsula
+		}
+	}
+
+	immediate = {
+		character_event = { id = awu_manchuria.111 }
+	}
+}
+
+# ============================================================================
+# .111 - Wave 1: Frontier Clans Cross the Border (Player Choice: Fight or Pay)
+# ============================================================================
+character_event = {
+	id = awu_manchuria.111
+	title = EVTNAME_awu_manchuria_111
+	desc = EVTDESC_awu_manchuria_111
+	picture = GFX_evt_ateoe_fuyi_horse
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	# Option A: Raise border levies and face the raiders head-on
+	option = {
+		name = EVTOPTA_awu_manchuria_111
+		ai_chance = {
+			factor = 70
+			modifier = {
+				factor = 1.5
+				trait = brave
+			}
+		}
+		prestige = 100
+		add_character_modifier = {
+			name = awu_manchu_frontier_levy
+			years = 3
+		}
+		custom_tooltip = {
+			text = TT_awu_manchuria_111_raiders
+			hidden_tooltip = {
+				capital_scope = { save_event_target_as = awu_raid_target_prov }
+				random_realm_province = {
+					limit = {
+						NOT = { is_capital = yes }
+					}
+					save_event_target_as = awu_raid_target_prov
+				}
+				# Spawn looter warband owned by k_mc_rehe or nearest Tungusic/Mongol independent ruler
+				if = {
+					limit = {
+						k_mc_rehe = {
+							has_holder = yes
+							holder_scope = {
+								independent = yes
+								NOT = { character = ROOT }
+								NOT = { same_realm = ROOT }
+							}
+						}
+					}
+					k_mc_rehe = {
+						holder_scope = {
+							spawn_unit = {
+								province = event_target:awu_raid_target_prov
+								home = capital_scope
+								owner = THIS
+								is_looter = yes
+								earmark = awu_manchu_wave1_raiders
+								troops = {
+									light_cavalry = { 1300 1300 }
+									horse_archers = { 650 650 }
+									light_infantry = { 700 700 }
+								}
+								attrition = 0.5
+								maintenance_multiplier = 0
+								cannot_inherit = yes
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						any_independent_ruler = {
+							OR = {
+								culture_group = tungusic
+								culture_group = mongol
+							}
+							NOT = { character = ROOT }
+							is_landed = yes
+						}
+					}
+					random_independent_ruler = {
+						limit = {
+							OR = {
+								culture_group = tungusic
+								culture_group = mongol
+							}
+							NOT = { character = ROOT }
+							is_landed = yes
+						}
+						spawn_unit = {
+							province = event_target:awu_raid_target_prov
+							home = capital_scope
+							owner = THIS
+							is_looter = yes
+							earmark = awu_manchu_wave1_raiders
+							troops = {
+								light_cavalry = { 1300 1300 }
+								horse_archers = { 650 650 }
+								light_infantry = { 700 700 }
+							}
+							attrition = 0.5
+							maintenance_multiplier = 0
+							cannot_inherit = yes
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# Option B: Pay grain and silver to deflect the first raiding party
+	option = {
+		name = EVTOPTB_awu_manchuria_111
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 0.2
+				NOT = { wealth = 150 }
+			}
+			modifier = {
+				factor = 2.0
+				trait = craven
+			}
+		}
+		wealth = -150
+		prestige = -150
+		add_character_modifier = {
+			name = awu_manchu_grain_truce
+			years = 2
+		}
+	}
+}
+
+# ============================================================================
+# .120 - Wave 2: Full Tribal Invasions Against Exposed Manchurian Kingdoms
+# ============================================================================
+character_event = {
+	id = awu_manchuria.120
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = awu_manchuria_storm_active
+		NOT = { has_global_flag = awu_manchuria_wave2_fired }
+	}
+
+	immediate = {
+		set_global_flag = awu_manchuria_wave2_fired
+
+		# 1. Rehe Manchu Chuma clans invade Liaodong (if Rehe is AI & independent and Liaodong is independent)
+		if = {
+			limit = {
+				k_mc_rehe = {
+					has_holder = yes
+					holder_scope = {
+						ai = yes
+						independent = yes
+						is_adult = yes
+						prisoner = no
+					}
+				}
+				k_liaonan_peninsula = {
+					has_holder = yes
+					holder_scope = {
+						independent = yes
+						is_tributary = no
+					}
+				}
+			}
+			k_liaonan_peninsula = { holder_scope = { save_event_target_as = awu_liao_def } }
+			k_mc_rehe = {
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { war_with = event_target:awu_liao_def }
+							NOT = { is_allied_with = event_target:awu_liao_def }
+						}
+						set_character_flag = awu_manchu_storm_raider
+						spawn_unit = {
+							province = capital_scope
+							home = capital_scope
+							owner = THIS
+							earmark = awu_manchu_wave2_rehe
+							troops = {
+								light_cavalry = { 1800 1800 }
+								horse_archers = { 1100 1100 }
+								heavy_infantry = { 900 900 }
+								light_infantry = { 1000 1000 }
+							}
+							attrition = 0.5
+							maintenance_multiplier = 0
+							disband_on_peace = yes
+							cannot_inherit = yes
+						}
+						if = {
+							limit = {
+								event_target:awu_liao_def = {
+									any_realm_title = {
+										tier = DUKE
+										empire = { title = e_awu_liao_songhua }
+									}
+								}
+							}
+							event_target:awu_liao_def = {
+								random_realm_title = {
+									limit = {
+										tier = DUKE
+										empire = { title = e_awu_liao_songhua }
+									}
+									save_event_target_as = awu_liao_target_duchy
+								}
+							}
+							war = {
+								target = event_target:awu_liao_def
+								casus_belli = awu_manchu_tribal_raid_invasion
+								thirdparty_title = event_target:awu_liao_target_duchy
+							}
+							event_target:awu_liao_def = {
+								narrative_event = { id = awu_manchuria.121 days = 1 }
+							}
+						}
+					}
+				}
+			}
+		}
+
+		# 2. Steppe / Amur border ruler invades Harbin-Songnen
+		if = {
+			limit = {
+				k_songnen_harbin = {
+					has_holder = yes
+					holder_scope = {
+						independent = yes
+						is_tributary = no
+					}
+				}
+			}
+			k_songnen_harbin = { holder_scope = { save_event_target_as = awu_harbin_def } }
+			random_independent_ruler = {
+				limit = {
+					ai = yes
+					is_adult = yes
+					prisoner = no
+					higher_real_tier_than = COUNT
+					NOT = { has_landed_title = k_mc_rehe }
+					NOT = { character = event_target:awu_harbin_def }
+					NOT = { war_with = event_target:awu_harbin_def }
+					NOT = { is_allied_with = event_target:awu_harbin_def }
+					OR = {
+						culture_group = tungusic
+						culture_group = mongol
+					}
+					any_realm_province = {
+						any_neighbor_province = {
+							owner = { top_liege = { character = event_target:awu_harbin_def } }
+						}
+					}
+				}
+				set_character_flag = awu_manchu_storm_raider
+				spawn_unit = {
+					province = capital_scope
+					home = capital_scope
+					owner = THIS
+					earmark = awu_manchu_wave2_north
+					troops = {
+						light_cavalry = { 2000 2000 }
+						horse_archers = { 1300 1300 }
+						light_infantry = { 1200 1200 }
+					}
+					attrition = 0.5
+					maintenance_multiplier = 0
+					disband_on_peace = yes
+					cannot_inherit = yes
+				}
+				if = {
+					limit = {
+						event_target:awu_harbin_def = {
+							any_realm_title = {
+								tier = DUKE
+								empire = { title = e_awu_liao_songhua }
+							}
+						}
+					}
+					event_target:awu_harbin_def = {
+						random_realm_title = {
+							limit = {
+								tier = DUKE
+								empire = { title = e_awu_liao_songhua }
+							}
+							save_event_target_as = awu_harbin_target_duchy
+						}
+					}
+					war = {
+						target = event_target:awu_harbin_def
+						casus_belli = awu_manchu_tribal_raid_invasion
+						thirdparty_title = event_target:awu_harbin_target_duchy
+					}
+					event_target:awu_harbin_def = {
+						narrative_event = { id = awu_manchuria.121 days = 1 }
+					}
+				}
+			}
+		}
+
+		# 3. Northern/Eastern border raid pressure on Jilin-Changbai
+		if = {
+			limit = {
+				k_changbai_jilin = {
+					has_holder = yes
+					holder_scope = {
+						independent = yes
+						is_tributary = no
+					}
+				}
+			}
+			k_changbai_jilin = { holder_scope = { save_event_target_as = awu_jilin_def } }
+			random_independent_ruler = {
+				limit = {
+					ai = yes
+					is_adult = yes
+					prisoner = no
+					higher_real_tier_than = BARON
+					NOT = { character = event_target:awu_jilin_def }
+					NOT = { war_with = event_target:awu_jilin_def }
+					NOT = { is_allied_with = event_target:awu_jilin_def }
+					OR = {
+						culture_group = tungusic
+						culture_group = mongol
+					}
+					any_realm_province = {
+						any_neighbor_province = {
+							owner = { top_liege = { character = event_target:awu_jilin_def } }
+						}
+					}
+				}
+				set_character_flag = awu_manchu_storm_raider
+				spawn_unit = {
+					province = capital_scope
+					home = capital_scope
+					owner = THIS
+					earmark = awu_manchu_wave2_jilin
+					troops = {
+						light_cavalry = { 1600 1600 }
+						horse_archers = { 1000 1000 }
+						light_infantry = { 1000 1000 }
+					}
+					attrition = 0.5
+					maintenance_multiplier = 0
+					disband_on_peace = yes
+					cannot_inherit = yes
+				}
+				if = {
+					limit = {
+						event_target:awu_jilin_def = {
+							any_realm_title = {
+								tier = DUKE
+								empire = { title = e_awu_liao_songhua }
+							}
+						}
+					}
+					event_target:awu_jilin_def = {
+						random_realm_title = {
+							limit = {
+								tier = DUKE
+								empire = { title = e_awu_liao_songhua }
+							}
+							save_event_target_as = awu_jilin_target_duchy
+						}
+					}
+					war = {
+						target = event_target:awu_jilin_def
+						casus_belli = awu_manchu_tribal_raid_invasion
+						thirdparty_title = event_target:awu_jilin_target_duchy
+					}
+					event_target:awu_jilin_def = {
+						narrative_event = { id = awu_manchuria.121 days = 1 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# ============================================================================
+# .121 - Narrative Event: The Tribal Storm Breaks Upon the Frontier
+# ============================================================================
+narrative_event = {
+	id = awu_manchuria.121
+	title = EVTNAME_awu_manchuria_121
+	desc = EVTDESC_awu_manchuria_121
+	picture = GFX_evt_ateoe_conq_scourge_battle
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_manchuria_121
+	}
+}
+
+# ============================================================================
+# .140 - Storm Resolution: Surviving Manchurian Realms Stabilize
+# ============================================================================
+character_event = {
+	id = awu_manchuria.140
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = awu_manchuria_storm_active
+		NOT = { has_global_flag = awu_manchuria_storm_ended }
+	}
+
+	immediate = {
+		clr_global_flag = awu_manchuria_storm_active
+		set_global_flag = awu_manchuria_storm_ended
+
+		# Reward surviving independent Manchurian kings
+		any_independent_ruler = {
+			limit = {
+				OR = {
+					has_landed_title = k_liaonan_peninsula
+					has_landed_title = k_changbai_jilin
+					has_landed_title = k_songnen_harbin
+				}
+			}
+			narrative_event = { id = awu_manchuria.141 days = 3 }
+		}
+	}
+}
+
+narrative_event = {
+	id = awu_manchuria.141
+	title = EVTNAME_awu_manchuria_141
+	desc = EVTDESC_awu_manchuria_141
+	picture = GFX_evt_ateoe_conq_kim_hara_riders
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_manchuria_141
+		prestige = 300
+		add_character_modifier = {
+			name = awu_manchuria_storm_breaker
+			years = 15
+		}
+	}
+}
+
+# ============================================================================
+# .200 - The Paektu Spark: Guarantee Great Conqueror Kim after the Fall
+# Never steals a human player's capital.
+# ============================================================================
+character_event = {
+	id = awu_manchuria.200
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = awu_china_shattered
+		NOT = { has_global_flag = awu_manchuria_kim_triggered }
+		NOT = { has_global_flag = ateoe_conq_spawned_kim }
+		NOT = { ateoe_conq_type_live_kim = yes }
+	}
+
+	immediate = {
+		set_global_flag = awu_manchuria_kim_triggered
+		# Alert players in Korea that panic from Manchuria is sweeping Mount Paektu
+		any_player = {
+			limit = {
+				capital_scope = { empire = { title = e_awu_samhan } }
+			}
+			character_event = { id = awu_manchuria.201 days = 1 }
+		}
+
+		# 1. Prefer an existing eligible AI ruler inside the Paektu Redoubt (k_samhan_gwanbuk)
+		if = {
+			limit = {
+				any_playable_ruler = {
+					ateoe_conq_kim_candidate_trigger = yes
+				}
+			}
+			random_playable_ruler = {
+				limit = { ateoe_conq_kim_candidate_trigger = yes }
+				preferred_limit = {
+					capital_scope = {
+						duchy = { title = d_samhan_hyesan }
+					}
+				}
+				preferred_limit = {
+					has_landed_title = k_samhan_gwanbuk
+				}
+				character_event = { id = ateoe_conq_kim.1 days = 12 }
+			}
+		}
+		# 2. Fallback: seed Kim in an AI-controlled province of k_samhan_gwanbuk (respecting human top_liege)
+		else_if = {
+			limit = {
+				any_province = { ateoe_conq_seed_prov_kim = yes }
+			}
+			ateoe_conq_seed_kim_effect = yes
+			event_target:ateoe_conq_seed_hero = {
+				character_event = { id = ateoe_conq_kim.1 days = 12 }
+			}
+		}
+	}
+}
+
+# ============================================================================
+# .201 - Korean Regional Alert: Smoke Over the Tumen and Mount Paektu
+# ============================================================================
+character_event = {
+	id = awu_manchuria.201
+	title = EVTNAME_awu_manchuria_201
+	desc = EVTDESC_awu_manchuria_201
+	picture = GFX_evt_ateoe_conq_kim_paektu_vigil
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_manchuria_201
+	}
+}
+
+# ============================================================================
+# .199 - Immortal Yearly Safety-Net Fallback for Manchuria Storm & Kim Spark
+# Guarantees Wave 2, Kim, and Storm Resolution fire even if the fleeing Yong
+# Emperor dies shortly after the Collapse.
+# ============================================================================
+character_event = {
+	id = awu_manchuria.199
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	has_global_flag = awu_manchuria_storm_active
+	trigger = {
+		has_global_flag = awu_manchuria_storm_active
+		OR = {
+			AND = {
+				NOT = { has_global_flag = awu_manchuria_kim_triggered }
+				NOT = { has_global_flag = ateoe_conq_spawned_kim }
+				had_global_flag = { flag = awu_manchuria_storm_active days = 65 }
+			}
+			AND = {
+				NOT = { has_global_flag = awu_manchuria_wave2_fired }
+				had_global_flag = { flag = awu_manchuria_storm_active days = 660 }
+			}
+			AND = {
+				NOT = { has_global_flag = awu_manchuria_storm_ended }
+				had_global_flag = { flag = awu_manchuria_storm_active days = 2005 }
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = awu_manchuria_kim_triggered }
+				NOT = { has_global_flag = ateoe_conq_spawned_kim }
+				had_global_flag = { flag = awu_manchuria_storm_active days = 65 }
+			}
+			character_event = { id = awu_manchuria.200 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = awu_manchuria_wave2_fired }
+				had_global_flag = { flag = awu_manchuria_storm_active days = 660 }
+			}
+			character_event = { id = awu_manchuria.120 }
+		}
+		if = {
+			limit = {
+				NOT = { has_global_flag = awu_manchuria_storm_ended }
+				had_global_flag = { flag = awu_manchuria_storm_active days = 2005 }
+			}
+			character_event = { id = awu_manchuria.140 }
+		}
+	}
+}

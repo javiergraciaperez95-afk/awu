@@ -1,0 +1,354 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_soc_register_decisions.txt)
+
+society_decisions = {
+	ateoe_register_compile_zupu = {
+		is_in_society = yes
+		ai_check_interval = 48
+		potential = {
+			society_member_of = ateoe_indigo_register
+			society_rank >= 1
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_register_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_register_cd_zupu } }
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 70
+			wealth >= 25
+		}
+		effect = {
+			change_society_currency = -70
+			wealth = -25
+			custom_tooltip = { text = ateoe_register_compile_zupu_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_register_cd_zupu years = 5 hidden = yes }
+				character_event = { id = ateoe_soc_register.10 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.12 }
+	}
+
+	ateoe_register_birth_tonic = {
+		is_in_society = yes
+		ai_check_interval = 60
+		potential = {
+			society_member_of = ateoe_indigo_register
+			society_rank >= 2
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_register_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_register_cd_tonic } }
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 140
+		}
+		effect = {
+			change_society_currency = -140
+			custom_tooltip = { text = ateoe_register_birth_tonic_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_register_cd_tonic years = 4 hidden = yes }
+				character_event = { id = ateoe_soc_register.40 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.08 }
+	}
+
+	ateoe_register_hundred_houses = {
+		is_in_society = yes
+		ai_check_interval = 120
+		potential = {
+			society_member_of = ateoe_indigo_register
+			society_rank == 4
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_register_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_register_cd_hundred } }
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 600
+		}
+		effect = {
+			change_society_currency = -600
+			custom_tooltip = { text = ateoe_register_hundred_houses_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_register_cd_hundred years = 10 hidden = yes }
+				character_event = { id = ateoe_soc_register.70 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.05 }
+	}
+
+	ateoe_soc_register_read_chronicle = {
+		is_in_society = yes
+		ai_check_interval = 120
+		potential = {
+			society_member_of = ateoe_indigo_register
+			society_rank >= 1
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_register_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_register_cd_chronicle } }
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+		}
+		effect = {
+			custom_tooltip = { text = ateoe_soc_register_read_chronicle_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_register_cd_chronicle years = 5 hidden = yes }
+				character_event = { id = ateoe_soc_register.300 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.02 }
+	}
+}
+
+targeted_decisions = {
+	ateoe_register_probe_parentage = {
+		is_in_society = yes
+		filter = all
+		ai_target_filter = rivals
+		ai_check_interval = 84
+		from_potential = {
+			society_member_of = ateoe_indigo_register
+			society_rank = { society = ateoe_indigo_register rank >= 1 }
+			prisoner = no
+			is_adult = yes
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_within_diplo_range = FROM
+			NOT = { dynasty = FROM }
+			OR = {
+				FROM = { ai = no }
+				is_rival = FROM
+			}
+		}
+		allow = {
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 85
+				custom_tooltip = {
+					text = ateoe_register_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = ateoe_register_cd_probe } }
+				}
+			}
+		}
+		effect = {
+			save_event_target_as = register_probe_target
+			FROM = {
+				change_society_currency = -85
+				custom_tooltip = { text = ateoe_register_probe_parentage_tt }
+				hidden_effect = {
+					add_character_modifier = { name = ateoe_register_cd_probe years = 5 hidden = yes }
+					character_event = { id = ateoe_soc_register.20 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.06 }
+	}
+
+	ateoe_register_broker_match = {
+		is_in_society = yes
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 84
+		from_potential = {
+			society_member_of = ateoe_indigo_register
+			society_rank = { society = ateoe_indigo_register rank >= 2 }
+			prisoner = no
+			is_adult = yes
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			is_within_diplo_range = FROM
+		}
+		allow = {
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 160
+				custom_tooltip = {
+					text = ateoe_register_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = ateoe_register_cd_match } }
+				}
+			}
+		}
+		effect = {
+			save_event_target_as = register_match_target
+			FROM = {
+				change_society_currency = -160
+				custom_tooltip = { text = ateoe_register_broker_match_tt }
+				hidden_effect = {
+					add_character_modifier = { name = ateoe_register_cd_match years = 6 hidden = yes }
+					character_event = { id = ateoe_soc_register.30 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.06 }
+	}
+
+	ateoe_register_mukoyoshi_adoption = {
+		is_in_society = yes
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 96
+		from_potential = {
+			society_member_of = ateoe_indigo_register
+			society_rank = { society = ateoe_indigo_register rank >= 3 }
+			prisoner = no
+			is_adult = yes
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_ruler = no
+			is_married = no
+			prisoner = no
+			host = { character = FROM }
+			NOT = { any_heir_title = { always = yes } }
+			OR = {
+				AND = {
+					trait = bastard
+					is_child_of = FROM
+				}
+				AND = {
+					is_adult = yes
+					NOT = { age = 35 }
+					NOT = { dynasty = FROM }
+				}
+			}
+		}
+		allow = {
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 280
+				wealth >= 50
+				custom_tooltip = {
+					text = ateoe_register_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = ateoe_register_cd_adopt } }
+				}
+			}
+		}
+		effect = {
+			save_event_target_as = register_adopt_target
+			FROM = {
+				change_society_currency = -280
+				wealth = -50
+				custom_tooltip = { text = ateoe_register_mukoyoshi_adoption_tt }
+				hidden_effect = {
+					add_character_modifier = { name = ateoe_register_cd_adopt years = 10 hidden = yes }
+					character_event = { id = ateoe_soc_register.50 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.03 }
+	}
+
+	ateoe_register_break_marriage = {
+		is_in_society = yes
+		filter = all
+		ai_target_filter = rivals
+		ai_check_interval = 120
+		from_potential = {
+			society_member_of = ateoe_indigo_register
+			society_rank = { society = ateoe_indigo_register rank >= 3 }
+			prisoner = no
+			is_adult = yes
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_married = yes
+			is_playable = yes
+			is_within_diplo_range = FROM
+			NOT = { society_member_of = ateoe_indigo_register }
+			OR = {
+				FROM = { ai = no }
+				is_rival = FROM
+			}
+		}
+		allow = {
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 300
+				custom_tooltip = {
+					text = ateoe_register_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = ateoe_register_cd_break } }
+				}
+			}
+		}
+		effect = {
+			save_event_target_as = register_break_target
+			FROM = {
+				change_society_currency = -300
+				custom_tooltip = { text = ateoe_register_break_marriage_tt }
+				hidden_effect = {
+					add_character_modifier = { name = ateoe_register_cd_break years = 8 hidden = yes }
+					character_event = { id = ateoe_soc_register.60 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.03 }
+	}
+
+	ateoe_register_pedigree_audit = {
+		is_in_society = yes
+		filter = all
+		ai_target_filter = rivals
+		ai_check_interval = 72
+		from_potential = {
+			society_member_of = ateoe_indigo_register
+			society_rank = { society = ateoe_indigo_register rank >= 1 }
+			prisoner = no
+			is_adult = yes
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_adult = yes
+			is_within_diplo_range = FROM
+		}
+		allow = {
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 60
+				custom_tooltip = {
+					text = ateoe_register_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = ateoe_register_cd_audit } }
+				}
+			}
+		}
+		effect = {
+			save_event_target_as = register_audit_target
+			FROM = {
+				change_society_currency = -60
+				custom_tooltip = { text = ateoe_register_pedigree_audit_tt }
+				hidden_effect = {
+					add_character_modifier = { name = ateoe_register_cd_audit years = 4 hidden = yes }
+					character_event = { id = ateoe_soc_register.80 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.05 }
+	}
+}

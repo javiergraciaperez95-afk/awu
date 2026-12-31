@@ -1,0 +1,828 @@
+# Restored by the ATEO fix pass: ATEO calls these but its own overrides dropped them.
+# Taken from A World Unmade Fan Fork (ff) or vanilla (v); cultures/religions ATEO lacks were removed.
+
+# from vanilla 00_scripted_triggers.txt
+religion_openly_tengri_or_reformed_trigger = {
+	custom_tooltip = {
+		text = religion_openly_tengri_or_reformed_tooltip
+		hidden_trigger = {
+			always = no
+		}
+	}
+}
+
+# from Fan Fork 00_scripted_triggers.txt
+religion_openly_norse_or_reformed_trigger = {
+	custom_tooltip = {
+		text = religion_openly_norse_or_reformed_tooltip
+		hidden_trigger = {
+			always = no
+		}
+	}
+}
+
+# from vanilla 00_scripted_triggers.txt
+religion_openly_slavic_or_reformed_trigger = {
+	custom_tooltip = {
+		text = religion_openly_slavic_or_reformed_tooltip
+		hidden_trigger = {
+			always = no
+		}
+	}
+}
+
+# from vanilla 00_scripted_triggers.txt
+religion_openly_baltic_or_reformed_trigger = {
+	custom_tooltip = {
+		text = religion_openly_baltic_or_reformed_tooltip
+		hidden_trigger = {
+			always = no
+		}
+	}
+}
+
+# from vanilla 00_scripted_triggers.txt
+religion_openly_finnish_or_reformed_trigger = {
+	custom_tooltip = {
+		text = religion_openly_finnish_or_reformed_tooltip
+		hidden_trigger = {
+			always = no
+		}
+	}
+}
+
+# from vanilla 00_scripted_triggers.txt
+religion_openly_west_african_or_reformed_trigger = {
+	custom_tooltip = {
+		text = religion_openly_west_african_or_reformed_tooltip
+		hidden_trigger = {
+			always = no
+		}
+	}
+}
+
+# from vanilla 00_scripted_triggers.txt
+religion_openly_zun_or_reformed_trigger = {
+	custom_tooltip = {
+		text = religion_openly_zun_or_reformed_tooltip
+		hidden_trigger = {
+			always = no
+		}
+	}
+}
+
+# from vanilla 00_scripted_triggers.txt
+religion_openly_bon_or_reformed_trigger = {
+	custom_tooltip = {
+		text = religion_openly_bon_or_reformed_tooltip
+		hidden_trigger = {
+			always = no
+		}
+	}
+}
+
+# from vanilla 00_scripted_triggers.txt
+religion_openly_hellenic_or_reformed_trigger = {
+	custom_tooltip = {
+		text = religion_openly_hellenic_or_reformed_tooltip
+		hidden_trigger = {
+			always = no
+		}
+	}
+}
+
+# from vanilla 00_scripted_triggers.txt
+religion_openly_aztec_or_reformed_trigger = {
+	custom_tooltip = {
+		text = religion_openly_aztec_or_reformed_tooltip
+		hidden_trigger = {
+			always = no
+		}
+	}
+}
+
+# from vanilla 00_scripted_triggers.txt
+likes_germanics = {
+	always = no
+}
+
+# from vanilla 00_scripted_triggers.txt
+likes_latino_iberians = {
+	OR = {
+		culture_group = iberian
+	}
+}
+
+# from Fan Fork 00_scripted_triggers.txt
+is_secret_religious_society_member_trigger = {
+	society_member_of = secret_religious_cult
+}
+
+# from Fan Fork 00_scripted_triggers.txt
+has_secret_religion_trait_trigger = {
+	custom_tooltip = {
+		text = no_secret_religion
+		has_secret_religion = yes
+	}
+}
+
+# from Fan Fork 00_scripted_triggers.txt
+has_prevs_secret_religion_truly_trigger = {
+	secret_religion = { target = PREV target_type = true }
+}
+
+# from Fan Fork 00_scripted_triggers.txt
+shares_true_religion_group_with_prev_trigger = {
+	true_religion_group = PREV
+}
+
+# from Fan Fork 00_scripted_triggers.txt
+same_true_religion_as_root_trigger = {
+	true_religion = ROOT
+}
+
+# from Fan Fork 00_scripted_triggers.txt
+has_unsafe_secret_religion = {
+	NOT = { is_nomadic = yes }
+	OR = {
+		AND = {
+			NOT = { has_dlc = "The Sword of Islam" }
+			always = no
+		}
+		AND = {
+			NOT = { has_dlc = "Sons of Abraham" }
+			OR = {
+				secret_religion = jewish
+			}
+		}
+		AND = {
+			NOT = { has_dlc = "The Old Gods" }
+			always = no
+		}
+		AND = {
+			NOT = { has_dlc = "Rajas of India" }
+			OR = {
+				secret_religion = hindu
+			}
+		}
+	}
+}
+
+# from Fan Fork 00_scripted_triggers.txt
+true_religion_group_cult_of_saints_trigger = {
+	always = no
+}
+
+# from Fan Fork 00_scripted_triggers.txt
+true_religion_group_latter_day_saints_trigger = {
+	always = no
+}
+
+# from Fan Fork 00_scripted_triggers.txt
+true_religion_revelationist_trigger = {
+	always = no
+}
+
+# from Fan Fork 00_scripted_triggers.txt
+true_religion_revelationist_reformed_trigger = {
+	always = no
+}
+
+# from Fan Fork 00_scripted_triggers.txt
+true_religion_rastafarian_trigger = {
+	always = no
+}
+
+# from Fan Fork 00_scripted_triggers.txt
+has_illuminati_prerequisites = {
+	has_common_devilworship_prerequisites = yes
+	religion_group = civic_relic_group
+	NOT = { trait = legendary }
+}
+
+# from Fan Fork 00_scripted_triggers.txt
+true_religion_group_oldworld_trigger = {
+	true_religion_group = civic_relic_group
+}
+
+# from Fan Fork 00_scripted_triggers.txt
+FROMs_religion_is_playable_trigger = { #Not touching this unless it causes problems
+	NOR = {
+		AND = { #Means you're not allowed to play Muslims
+			FROM = { religion_group = muslim }
+			NOT = { has_dlc = "The Sword of Islam" }
+		}
+		AND = { #Means you're not allowed to play Jewish
+			FROM = { religion_group = jewish_group }
+			NOT = { has_dlc = "Sons of Abraham" }
+		}
+		AND = { #Means you're not allowed to play (most) Pagans
+			FROM = {
+				religion_group = pagan_group
+				#NOT = { religion = bon }
+			}
+			NOT = { has_dlc = "The Old Gods" }
+		}
+		#AND = { #Means you're not allowed to play the Bön religion (Pagan)
+		#	FROM = { 
+		#		OR = { 
+		#			religion = bon
+		#			religion = bon_reformed
+		#		}
+		#	}
+		#	NOR = {
+		#		has_dlc = "The Old Gods"
+		#		has_dlc = "Jade Dragon"
+		#	}
+		#}
+		AND = { #Means you're not allowed to play the Eastern Religions
+			FROM = { religion_group = indian_group }
+			#NOT = { 
+			#	FROM = { 
+			#		religion = taoist
+			#	} 
+			#}
+			NOT = {	has_dlc = "Rajas of India" }
+		}
+		#AND = { #Means you're not allowed to play the Zoroastrians
+		#	NOT = { has_dlc = "The Old Gods" }
+		#}
+		#AND = { #Means you're not allowed to play the Taoist religion 
+		#	FROM = { religion = taoist }
+		#	NOR = { 
+		#		has_dlc = "Jade Dragon"
+		#		has_dlc = "Rajas of India"
+		#	}
+		#}
+	}
+}
+
+# from Fan Fork 00_scripted_triggers.txt
+ROOTs_religion_is_playable_trigger = { #For targeted decision where FROM is the player
+	NOR = {
+		AND = { #Means you're not allowed to play Muslims
+			ROOT = { religion_group = muslim }
+			NOT = { has_dlc = "The Sword of Islam" }
+		}
+		AND = { #Means you're not allowed to play Jewish
+			ROOT = { religion_group = jewish_group }
+			NOT = { has_dlc = "Sons of Abraham" }
+		}
+		AND = { #Means you're not allowed to play (most) Pagans
+			ROOT = {
+				religion_group = pagan_group
+				#NOT = { religion = bon }
+			}
+			NOT = { has_dlc = "The Old Gods" }
+		}
+		#AND = { #Means you're not allowed to play the Bön religion (Pagan)
+		#	ROOT = { 
+		#		OR = { 
+		#			religion = bon 
+		#			religion = bon_reformed
+		#		} 
+		#	}
+		#	NOR = {
+		#		has_dlc = "The Old Gods"
+		#		has_dlc = "Jade Dragon"
+		#	}
+		#}
+		AND = { #Means you're not allowed to play the Eastern Religions
+			ROOT = { religion_group = indian_group }
+			#NOT = { 
+			#	ROOT = { 
+			#		religion = taoist
+			#	} 
+			#}
+			NOT = {	has_dlc = "Rajas of India" }
+		}
+		#AND = { #Means you're not allowed to play the Zoroastrians
+		#	ROOT = { religion_group = zoroastrian_group }
+		#	NOT = { has_dlc = "The Old Gods" }
+		#}
+		#AND = { #Means you're not allowed to play the Taoist religion 
+		#	ROOT = { religion = taoist }
+		#	NOR = { 
+		#		has_dlc = "Jade Dragon"
+		#		has_dlc = "Rajas of India"
+		#	}
+		#}
+	}
+}
+
+# from Fan Fork 000_trade_post_scripted_triggers.txt
+atlantic_trade_post_trigger = {
+	custom_tooltip = {
+		text = atlantic_trade_province_desc
+		hidden_tooltip = {
+			OR = {
+				province_id = 3
+				province_id = 27
+				province_id = 52
+				province_id = 69
+				province_id = 74
+				province_id = 158
+				province_id = 164
+				# R4 removed sea-zone province_id = 1260
+				province_id = 2078
+			}
+		}
+	}
+}
+
+# from Fan Fork 000_trade_post_scripted_triggers.txt
+caribbean_trade_post_trigger = {
+	custom_tooltip = {
+		text = caribbean_trade_province_desc
+		hidden_tooltip = {
+			OR = {
+				province_id = 1970
+				province_id = 1878
+				province_id = 1945
+				province_id = 1937
+				province_id = 1912
+				# R4 removed sea-zone province_id = 1183
+				# R4 removed sea-zone province_id = 1190
+				# R4 removed sea-zone province_id = 1187
+				# R4 removed sea-zone province_id = 1174
+				# R4 removed sea-zone province_id = 1180
+				# R4 removed sea-zone province_id = 1112
+				# R4 removed sea-zone province_id = 1100
+				# R4 removed sea-zone province_id = 1097
+				# R4 removed sea-zone province_id = 1093
+				province_id = 1043
+				# R4 removed sea-zone province_id = 1124
+				province_id = 1774
+				province_id = 1779
+				province_id = 1819
+				province_id = 1812
+				province_id = 1856
+				province_id = 1832
+				province_id = 1771 
+			}
+		}
+	}
+}
+
+# from Fan Fork 000_trade_post_scripted_triggers.txt
+interstate_trade_post_trigger = {
+	custom_tooltip = {
+		text = interstate_trade_province_desc
+		hidden_tooltip = {
+			OR = {
+				province_id = 250
+				province_id = 353
+				province_id = 476
+				province_id = 430
+				province_id = 2068
+				province_id = 2046
+				province_id = 247
+				province_id = 325
+				province_id = 338
+				province_id = 440
+				# R4 removed sea-zone province_id = 1235
+				province_id = 313
+				province_id = 460
+				province_id = 799
+				province_id = 807
+				province_id = 1736
+				province_id = 1788 
+				province_id = 1767
+				province_id = 263 
+				# R4 removed sea-zone province_id = 1148
+				province_id = 224
+				province_id = 170	
+				province_id = 118
+				province_id = 102
+				province_id = 17
+				province_id = 10
+				# R4 removed sea-zone province_id = 1271
+				# R4 removed sea-zone province_id = 1217
+				# R4 removed sea-zone province_id = 1199
+				province_id = 1050
+				# R4 removed sea-zone province_id = 1127
+				# R4 removed sea-zone province_id = 1202
+				province_id = 44
+				province_id = 1024
+				province_id = 584 
+				province_id = 853 
+				province_id = 574 
+				province_id = 400 
+				# R4 removed sea-zone province_id = 2093
+				province_id = 499
+				province_id = 330 
+				province_id = 289
+				province_id = 548
+				province_id = 1055
+				# R4 removed sea-zone province_id = 1238
+				province_id = 2073
+				province_id = 121
+				province_id = 88
+				# R4 removed sea-zone province_id = 1231
+				# R4 removed sea-zone province_id = 1252
+				province_id = 389
+			}
+		}
+	}
+}
+
+# from Fan Fork 000_trade_post_scripted_triggers.txt
+pacific_trade_post_trigger = {
+	custom_tooltip = {
+		text = pacific_trade_province_desc
+		hidden_tooltip = {
+			OR = {
+				province_id = 1896
+				province_id = 1889
+				province_id = 1886
+				province_id = 1848
+				province_id = 1805
+				province_id = 1749
+				province_id = 2000
+				province_id = 2003
+				province_id = 2010
+				province_id = 2019
+				province_id = 2031
+				province_id = 2056
+				province_id = 534
+				province_id = 543
+				province_id = 548
+				province_id = 1882
+				province_id = 1762
+			}
+		}
+	}
+}
+
+# from Fan Fork 00_scripted_triggers.txt
+has_character_was_religion_flag_trigger = {
+	OR = {
+		has_character_flag = character_was_abur_permian
+		has_character_flag = character_was_aglipayan
+		has_character_flag = character_was_annamite_catholic
+		has_character_flag = character_was_catholic
+		has_character_flag = character_was_chamorro_catholic
+		has_character_flag = character_was_chasovennye_ural
+		has_character_flag = character_was_dengming
+		has_character_flag = character_was_erkeun
+		has_character_flag = character_was_gereja_adat
+		has_character_flag = character_was_hanguk_bokum
+		has_character_flag = character_was_jiating
+		has_character_flag = character_was_kakure_kirishitan
+		has_character_flag = character_was_minjung_christian
+		has_character_flag = character_was_nasrani
+		has_character_flag = character_was_old_believer
+		has_character_flag = character_was_orthodox
+		has_character_flag = character_was_restorationist
+		has_character_flag = character_was_rizalista
+		has_character_flag = character_was_pugang
+		has_character_flag = character_was_unificationist
+		has_character_flag = character_was_qingshi
+		has_character_flag = character_was_ywa_christian
+		has_character_flag = character_was_zhen_mo
+		has_character_flag = character_was_yehowist
+		has_character_flag = character_was_vissarionite
+		has_character_flag = character_was_vadimite
+		has_character_flag = character_was_concordanist
+		has_character_flag = character_was_adventist
+		has_character_flag = character_was_pentecostal
+		has_character_flag = character_was_baptist
+		has_character_flag = character_was_kohhran_thianghlim
+		has_character_flag = character_was_fuyin
+		has_character_flag = character_was_aiguo
+		has_character_flag = character_was_nestorian
+		has_character_flag = character_was_eastern_lightning
+		has_character_flag = character_was_fonacierist
+		has_character_flag = character_was_inc_defenders
+		has_character_flag = character_was_colorum
+		has_character_flag = character_was_jerusalemite
+		has_character_flag = character_was_alaskan_orthodox
+		has_character_flag = character_was_moravian_frontier
+		has_character_flag = character_was_lotu_pacific
+		has_character_flag = character_was_marist_catholic
+		has_character_flag = character_was_church_of_melanesia
+		has_character_flag = character_was_christian_fellowship
+		has_character_flag = character_was_bani
+		has_character_flag = character_was_barelvi
+		has_character_flag = character_was_batin_qalat
+		has_character_flag = character_was_bengali_sufi
+		has_character_flag = character_was_chishti
+		has_character_flag = character_was_damali
+		has_character_flag = character_was_deobandi
+		has_character_flag = character_was_fataniyya
+		has_character_flag = character_was_hui
+		has_character_flag = character_was_ibadi
+		has_character_flag = character_was_ismaili_nizari
+		has_character_flag = character_was_kan_imam_san
+		has_character_flag = character_was_kebatinan
+		has_character_flag = character_was_kubrawi
+		has_character_flag = character_was_mazar_sufi
+		has_character_flag = character_was_menhuan_jahriyya
+		has_character_flag = character_was_naqshbandi
+		has_character_flag = character_was_wali_songo
+		has_character_flag = character_was_qalandari
+		has_character_flag = character_was_razavi
+		has_character_flag = character_was_shafii_jawi
+		has_character_flag = character_was_shafii_suluk
+		has_character_flag = character_was_shiite
+		has_character_flag = character_was_sibir_islam
+		has_character_flag = character_was_sunni
+		has_character_flag = character_was_tarekat_keris_emas
+		has_character_flag = character_was_wetu_telu
+		has_character_flag = character_was_yasawi
+		has_character_flag = character_was_zikri
+		has_character_flag = character_was_renewalist
+		has_character_flag = character_was_salafi
+		has_character_flag = character_was_jewish
+		has_character_flag = character_was_malabar_jewish
+		has_character_flag = character_was_zoroastrian
+		has_character_flag = character_was_mazdaki
+		has_character_flag = character_was_daryapanth
+		has_character_flag = character_was_ekasarana
+		has_character_flag = character_was_hindu
+		has_character_flag = character_was_jagannathi
+		has_character_flag = character_was_jain
+		has_character_flag = character_was_lingayat
+		has_character_flag = character_was_shaiva_siddhanta
+		has_character_flag = character_was_shakta
+		has_character_flag = character_was_sikh
+		has_character_flag = character_was_smarta
+		has_character_flag = character_was_tirthaist
+		has_character_flag = character_was_vaishnava
+		has_character_flag = character_was_warkari
+		has_character_flag = character_was_ramraiya
+		has_character_flag = character_was_udasi
+		has_character_flag = character_was_boran_buddhist
+		has_character_flag = character_was_buddhist
+		has_character_flag = character_was_dhammakaya
+		has_character_flag = character_was_dharmayuttika
+		has_character_flag = character_was_gelugpa
+		has_character_flag = character_was_hoa_hao
+		has_character_flag = character_was_jodo_shinshu
+		has_character_flag = character_was_lanka_theravada
+		has_character_flag = character_was_lanna_yuan
+		has_character_flag = character_was_luojiao
+		has_character_flag = character_was_maha_nikaya
+		has_character_flag = character_was_mahayana
+		has_character_flag = character_was_navayana
+		has_character_flag = character_was_nora_pak_tai
+		has_character_flag = character_was_phu_mi_bun
+		has_character_flag = character_was_rime
+		has_character_flag = character_was_shingon_shu
+		has_character_flag = character_was_vajracharya
+		has_character_flag = character_was_vipassana
+		has_character_flag = character_was_weizzane
+		has_character_flag = character_was_yungdrung_bon
+		has_character_flag = character_was_dhamsoc
+		has_character_flag = character_was_soka_gakkai
+		has_character_flag = character_was_ligmincha
+		has_character_flag = character_was_ngocholugspa
+		has_character_flag = character_was_dorje_shugden
+		has_character_flag = character_was_bac_ca_cult
+		has_character_flag = character_was_cao_dai
+		has_character_flag = character_was_cheondoist
+		has_character_flag = character_was_dao_mau
+		has_character_flag = character_was_lixian
+		has_character_flag = character_was_mazuist
+		has_character_flag = character_was_ngan_phu
+		has_character_flag = character_was_nhi_thien
+		has_character_flag = character_was_quanzhen
+		has_character_flag = character_was_ruist
+		has_character_flag = character_was_sam_poo_kong
+		has_character_flag = character_was_shanrendao
+		has_character_flag = character_was_xianghuo
+		has_character_flag = character_was_taoist
+		has_character_flag = character_was_huppha_sawan
+		has_character_flag = character_was_jinbi_dao
+		has_character_flag = character_was_kamuy_michi
+		has_character_flag = character_was_shinko
+		has_character_flag = character_was_shinto
+		has_character_flag = character_was_shugendo
+		has_character_flag = character_was_tenrikyo
+		has_character_flag = character_was_bintang_belati
+		has_character_flag = character_was_mantle_of_safety
+		has_character_flag = character_was_remembrancer
+		has_character_flag = character_was_shinju_syncretic
+		has_character_flag = character_was_zolotoy_kinzhal
+		has_character_flag = character_was_gongye_shenjiao
+		has_character_flag = character_was_neftian
+		has_character_flag = character_was_qorghan
+		has_character_flag = character_was_ekushey
+		has_character_flag = character_was_sarkari
+		has_character_flag = character_was_satsana_pha_lek
+		has_character_flag = character_was_fon_luang
+		has_character_flag = character_was_sadet_tia
+		has_character_flag = character_was_kogane_no_yaiba
+		has_character_flag = character_was_ser_phurba
+		has_character_flag = character_was_north_flare
+		has_character_flag = character_was_aar_aiyy
+		has_character_flag = character_was_ak_jeng_reformed
+		has_character_flag = character_was_ak_jeng
+		has_character_flag = character_was_altin_khanjar
+		has_character_flag = character_was_aluk_todolo
+		has_character_flag = character_was_amur_shaman
+		has_character_flag = character_was_aral_su
+		has_character_flag = character_was_baki
+		has_character_flag = character_was_bathou
+		has_character_flag = character_was_bon_reformed
+		has_character_flag = character_was_bon
+		has_character_flag = character_was_boo_morgol
+		has_character_flag = character_was_bungan_reformed
+		has_character_flag = character_was_bungan
+		has_character_flag = character_was_daba
+		has_character_flag = character_was_darimo_reformed
+		has_character_flag = character_was_darimo
+		has_character_flag = character_was_dayawist_reformed
+		has_character_flag = character_was_dayawist
+		has_character_flag = character_was_diwata_reformed
+		has_character_flag = character_was_diwata
+		has_character_flag = character_was_dongba
+		has_character_flag = character_was_donyi_polo_reformed
+		has_character_flag = character_was_donyi_polo
+		has_character_flag = character_was_dreaming_reformed
+		has_character_flag = character_was_dreaming
+		has_character_flag = character_was_sogdon_reformed
+		has_character_flag = character_was_sogdon
+		has_character_flag = character_was_huangjin_bishou
+		has_character_flag = character_was_iwi_animism
+		has_character_flag = character_was_ka_niam_reformed
+		has_character_flag = character_was_ka_niam
+		has_character_flag = character_was_kaharingan_reformed
+		has_character_flag = character_was_kaharingan
+		has_character_flag = character_was_kalasha
+		has_character_flag = character_was_kheglun_reformed
+		has_character_flag = character_was_kheglun
+		has_character_flag = character_was_kirat_mundhum
+		has_character_flag = character_was_koreri
+		has_character_flag = character_was_koyapunem
+		has_character_flag = character_was_lang_gio
+		has_character_flag = character_was_lulik
+		has_character_flag = character_was_makasol_reformed
+		has_character_flag = character_was_makasol
+		has_character_flag = character_was_malesung
+		has_character_flag = character_was_manaschi_reformed
+		has_character_flag = character_was_manaschi
+		has_character_flag = character_was_manchu_shaman
+		has_character_flag = character_was_marapu
+		has_character_flag = character_was_mo_reformed
+		has_character_flag = character_was_mo
+		has_character_flag = character_was_modekngei
+		has_character_flag = character_was_momolian_reformed
+		has_character_flag = character_was_momolian
+		has_character_flag = character_was_muist_reformed
+		has_character_flag = character_was_muist
+		has_character_flag = character_was_nat_cult
+		has_character_flag = character_was_neak_ta
+		has_character_flag = character_was_parmalim
+		has_character_flag = character_was_saiyasat
+		has_character_flag = character_was_sanamahi
+		has_character_flag = character_was_sarna_reformed
+		has_character_flag = character_was_sarna
+		has_character_flag = character_was_satsana_phi
+		has_character_flag = character_was_kanenone_reformed
+		has_character_flag = character_was_kanenone
+		has_character_flag = character_was_sentinelese_pagan
+		has_character_flag = character_was_sunda_wiwitan
+		has_character_flag = character_was_tolotang
+		has_character_flag = character_was_torumism_reformed
+		has_character_flag = character_was_torumism
+		has_character_flag = character_was_tumbuna
+		has_character_flag = character_was_ua_dab_reformed
+		has_character_flag = character_was_ua_dab
+		has_character_flag = character_was_ural_batyr
+		has_character_flag = character_was_vailala
+		has_character_flag = character_was_saltway
+		has_character_flag = character_was_weriyeng
+		has_character_flag = character_was_yang_kuoy
+		has_character_flag = character_was_yuit_kutkh
+		has_character_flag = character_was_pagan
+		has_character_flag = character_was_khanist_reformed
+		has_character_flag = character_was_khanist
+		has_character_flag = character_was_chuma_reformed
+		has_character_flag = character_was_chuma
+		has_character_flag = character_was_heilong_reformed
+		has_character_flag = character_was_heilong
+		has_character_flag = character_was_shamanist_reformed
+		has_character_flag = character_was_shamanist
+		has_character_flag = character_was_animist_reformed
+		has_character_flag = character_was_animist
+		has_character_flag = character_was_neak_ta_reformed
+		has_character_flag = character_was_yang_kuoy_reformed
+		has_character_flag = character_was_saiyasat_reformed
+		has_character_flag = character_was_dongba_reformed
+		has_character_flag = character_was_marapu_reformed
+		has_character_flag = character_was_koreri_reformed
+		has_character_flag = character_was_jinren_shenjiao
+		has_character_flag = character_was_koyapunem_reformed
+		has_character_flag = character_was_ural_batyr_reformed
+		has_character_flag = character_was_yuit_kutkh_reformed
+		has_character_flag = character_was_ellam_yua_reformed
+		has_character_flag = character_was_ellam_yua
+		has_character_flag = character_was_aurora_vigil
+		has_character_flag = character_was_hutlaanee_reformed
+		has_character_flag = character_was_hutlaanee
+		has_character_flag = character_was_kapu_akua_reformed
+		has_character_flag = character_was_kapu_akua
+		has_character_flag = character_was_tapu_mana_reformed
+		has_character_flag = character_was_tapu_mana
+		has_character_flag = character_was_ri_meto_reformed
+		has_character_flag = character_was_ri_meto
+		has_character_flag = character_was_kastom_melanesia_reformed
+		has_character_flag = character_was_kastom_melanesia
+		has_character_flag = character_was_john_frum
+		has_character_flag = character_was_nagriamel
+		has_character_flag = character_was_kalasha_reformed
+		has_character_flag = character_was_wokou
+	}
+}
+
+# --- Written for ATEO: called by ATEO but defined nowhere (not in vanilla nor Fan Fork) ---
+
+# Character scope. Sexual attraction, using the traits ATEO defines.
+fancies_men_trigger = {
+	OR = {
+		AND = {
+			is_female = yes
+			NOT = { trait = homosexual }
+		}
+		AND = {
+			is_female = no
+			OR = {
+				trait = homosexual
+				trait = bisexual
+			}
+		}
+	}
+}
+
+fancies_women_trigger = {
+	OR = {
+		AND = {
+			is_female = no
+			NOT = { trait = homosexual }
+		}
+		AND = {
+			is_female = yes
+			OR = {
+				trait = homosexual
+				trait = bisexual
+			}
+		}
+	}
+}
+
+# Character scope. Islamic branches present in ATEO.
+is_shiite_branch = {
+	religion = shiite
+}
+
+is_sunni_branch = {
+	religion_group = muslim
+	NOT = { religion = shiite }
+}
+
+is_ibadi_branch = { # ATEO has no Ibadi religion
+	always = no
+}
+
+# Character scope. Their capital holding has a shipyard of any holding type.
+capital_holding_shipyard_trigger = {
+	capital_holding = {
+		OR = {
+			has_building = ca_shipyard_1
+			has_building = ct_shipyard_1
+			has_building = tp_shipyard_1
+			has_building = tb_shipyard_1
+			has_building = fp_shipyard_1
+		}
+	}
+}
+
+# Religions or features that do not exist in ATEO: never true.
+religion_secretly_hellenic_or_reformed_trigger = {
+	always = no
+}
+
+is_esoteric_religion_trigger = {
+	always = no
+}
+
+is_communist_religion_trigger = {
+	always = no
+}
+
+religion_has_incest = {
+	always = no
+}
+
+# Vanilla per-faith secret society checks for faiths ATEO does not have: never true
+is_norse_secret_religious_society_member_trigger = { always = no }
+is_tengri_secret_religious_society_member_trigger = { always = no }
+is_slavic_secret_religious_society_member_trigger = { always = no }
+is_baltic_secret_religious_society_member_trigger = { always = no }
+is_finnish_secret_religious_society_member_trigger = { always = no }
+is_west_african_secret_religious_society_member_trigger = { always = no }
+is_zun_secret_religious_society_member_trigger = { always = no }
+is_aztec_secret_religious_society_member_trigger = { always = no }
+is_hellenic_secret_religious_society_member_trigger = { always = no }
+is_bon_secret_religious_society_member_trigger = { always = no }

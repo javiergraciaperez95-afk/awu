@@ -1,0 +1,3239 @@
+# ATEO Expanded - great powers (zz_ateoe_powers_*).
+# Ids: x0 reward of the ambition, x1-x3 internal crisis chain (x = 1 Hong, 2 Chu, 3 Taiwan/Min Tai, 4 Japan, 5 Viet Nam,
+# 6 Korea, 7 Malaysia, 8 Philippines, 9 Sibir). 100-101 Great Hall, 110-111 envoys, 120-122 rival incident,
+# 130-132 Red Fleet, 140-141 the Tenno, 150 proclamation. Everything is keyed on title keys and cultures, not characters.
+
+namespace = ateoe_powers
+
+	character_event = {
+		id = ateoe_powers.10
+		desc = ateoe_pw_10_desc
+		picture = GFX_evt_ateoe_c2_powers_court
+		border = GFX_event_normal_frame_diplomacy
+		is_triggered_only = yes
+		only_playable = yes
+
+		immediate = {
+		capital_scope = { save_event_target_as = ateoe_pw_cap }
+		}
+
+		option = {
+			name = ateoe_pw_o_glory
+			prestige = 150
+			add_character_modifier = { name = ateoe_pw_glory years = 15 }
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_spoils
+			prestige = 60
+			add_character_modifier = { name = ateoe_pw_concord years = 15 }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = just }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_monument
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -200 }
+			prestige = 60
+			piety = 40
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_monument years = 25 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = proud }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.11
+		desc = ateoe_pw_11_desc
+		picture = GFX_evt_ateoe_c2_powers_fleet
+		border = GFX_event_normal_frame_intrigue
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+		weight_multiplier = {
+			factor = 1
+			modifier = { factor = 0.5 ai = yes }
+		}
+
+		trigger = {
+		has_landed_title = e_awu_yong
+		NOT = { has_character_modifier = ateoe_pw_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		}
+
+		immediate = {
+		add_character_modifier = { name = ateoe_pw_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		}
+
+		option = {
+			name = ateoe_pw_o_appease
+			trigger = {
+				scaled_wealth = { value = 0.2 min = 15 max = 150 }
+			}
+			scaled_wealth = { value = -0.2 min = -15 max = -150 }
+			add_character_modifier = { name = ateoe_pw_calm years = 8 }
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_break
+			prestige = 50
+			add_character_modifier = { name = ateoe_pw_purged years = 8 }
+			hidden_tooltip = {
+				if = {
+					limit = { any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } } }
+					character_event = { id = ateoe_powers.12 days = 60 random = 30 }
+				}
+				if = {
+					limit = { NOT = { any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } } } }
+					character_event = { id = ateoe_powers.13 days = 90 random = 30 }
+				}
+			}
+			ai_chance = {
+				factor = 0.7
+				modifier = { factor = 2 trait = cruel }
+				modifier = { factor = 2 trait = arbitrary }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_divide
+			hidden_tooltip = {
+				random_list = {
+					55 = {
+						prestige = 25
+						add_character_modifier = { name = ateoe_pw_calm years = 5 }
+					}
+					45 = {
+						add_character_modifier = { name = ateoe_pw_purged years = 5 }
+						character_event = { id = ateoe_powers.13 days = 90 random = 30 }
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_divide_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = schemer }
+				modifier = { factor = 1.5 trait = honest }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.12
+		desc = ateoe_pw_12_desc
+		picture = GFX_evt_ateoe_c2_powers_embassy
+		border = GFX_event_normal_frame_war
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+
+		trigger = {
+		any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } }
+		}
+
+		immediate = {
+		random_vassal = {
+			limit = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } }
+			preferred_limit = { OR = { trait = brave trait = ambitious trait = proud } }
+			save_event_target_as = ateoe_pw_general
+		}
+		}
+
+		option = {
+			name = ateoe_pw_o_buy
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 250 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -250 }
+			event_target:ateoe_pw_general = {
+				opinion = { who = ROOT modifier = opinion_grateful months = 120 }
+			}
+			ai_chance = {
+				factor = 1.2
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_confront
+			hidden_tooltip = {
+				random_list = {
+					55 = {
+						prestige = 60
+						event_target:ateoe_pw_general = {
+							imprison = ROOT
+						}
+					}
+					45 = {
+						prestige = -60
+						add_character_modifier = { name = ateoe_pw_shaken years = 5 }
+						character_event = { id = ateoe_powers.13 days = 120 random = 30 }
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_confront_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 2 trait = brave }
+				modifier = { factor = 1.5 trait = wroth }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_marshal
+			prestige = -20
+			add_character_modifier = { name = ateoe_pw_marshal years = 10 }
+			event_target:ateoe_pw_general = {
+				opinion = { who = ROOT modifier = opinion_pleased months = 120 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = trusting }
+				modifier = { factor = 1.5 trait = content }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.13
+		desc = ateoe_pw_13_desc
+		picture = GFX_evt_ateoe_c2_powers_fortress
+		border = GFX_event_normal_frame_economy
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+
+		trigger = {
+		is_landed = yes
+		}
+
+		immediate = {
+		capital_scope = { save_event_target_as = ateoe_pw_cap }
+		}
+
+		option = {
+			name = ateoe_pw_o_granary
+			trigger = {
+				scaled_wealth = { value = 0.25 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.25 min = -20 max = -200 }
+			prestige = 25
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_granaries years = 5 }
+			}
+			ai_chance = {
+				factor = 1.5
+				modifier = { factor = 2 trait = charitable }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_requisition
+			prestige = -20
+			scaled_wealth = { value = 0.1 min = 10 max = 100 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_hunger years = 4 }
+			}
+			ai_chance = {
+				factor = 0.8
+				modifier = { factor = 2 trait = greedy }
+				modifier = { factor = 2 trait = cruel }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_blame
+			prestige = 20
+			piety = -15
+			add_character_modifier = { name = ateoe_pw_purged years = 5 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_granaries years = 2 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = arbitrary }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.20
+		desc = ateoe_pw_20_desc
+		picture = GFX_evt_ateoe_c2_powers_treaty
+		border = GFX_event_normal_frame_diplomacy
+		is_triggered_only = yes
+		only_playable = yes
+
+		immediate = {
+		capital_scope = { save_event_target_as = ateoe_pw_cap }
+		}
+
+		option = {
+			name = ateoe_pw_o_glory
+			prestige = 150
+			add_character_modifier = { name = ateoe_pw_glory years = 15 }
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_spoils
+			prestige = 60
+			add_character_modifier = { name = ateoe_pw_concord years = 15 }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = just }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_monument
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -200 }
+			prestige = 60
+			piety = 40
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_monument years = 25 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = proud }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.21
+		desc = ateoe_pw_21_desc
+		picture = GFX_evt_ateoe_c2_powers_court
+		border = GFX_event_normal_frame_intrigue
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+		weight_multiplier = {
+			factor = 1
+			modifier = { factor = 0.5 ai = yes }
+		}
+
+		trigger = {
+		has_landed_title = k_jch_echu
+		NOT = { has_character_modifier = ateoe_pw_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		}
+
+		immediate = {
+		add_character_modifier = { name = ateoe_pw_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		}
+
+		option = {
+			name = ateoe_pw_o_appease
+			trigger = {
+				scaled_wealth = { value = 0.2 min = 15 max = 150 }
+			}
+			scaled_wealth = { value = -0.2 min = -15 max = -150 }
+			add_character_modifier = { name = ateoe_pw_calm years = 8 }
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_break
+			prestige = 50
+			add_character_modifier = { name = ateoe_pw_purged years = 8 }
+			hidden_tooltip = {
+				if = {
+					limit = { any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } } }
+					character_event = { id = ateoe_powers.22 days = 60 random = 30 }
+				}
+				if = {
+					limit = { NOT = { any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } } } }
+					character_event = { id = ateoe_powers.23 days = 90 random = 30 }
+				}
+			}
+			ai_chance = {
+				factor = 0.7
+				modifier = { factor = 2 trait = cruel }
+				modifier = { factor = 2 trait = arbitrary }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_divide
+			hidden_tooltip = {
+				random_list = {
+					55 = {
+						prestige = 25
+						add_character_modifier = { name = ateoe_pw_calm years = 5 }
+					}
+					45 = {
+						add_character_modifier = { name = ateoe_pw_purged years = 5 }
+						character_event = { id = ateoe_powers.23 days = 90 random = 30 }
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_divide_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = schemer }
+				modifier = { factor = 1.5 trait = honest }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.22
+		desc = ateoe_pw_22_desc
+		picture = GFX_evt_ateoe_c2_powers_fleet
+		border = GFX_event_normal_frame_war
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+
+		trigger = {
+		any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } }
+		}
+
+		immediate = {
+		random_vassal = {
+			limit = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } }
+			preferred_limit = { OR = { trait = brave trait = ambitious trait = proud } }
+			save_event_target_as = ateoe_pw_general
+		}
+		}
+
+		option = {
+			name = ateoe_pw_o_buy
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 250 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -250 }
+			event_target:ateoe_pw_general = {
+				opinion = { who = ROOT modifier = opinion_grateful months = 120 }
+			}
+			ai_chance = {
+				factor = 1.2
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_confront
+			hidden_tooltip = {
+				random_list = {
+					55 = {
+						prestige = 60
+						event_target:ateoe_pw_general = {
+							imprison = ROOT
+						}
+					}
+					45 = {
+						prestige = -60
+						add_character_modifier = { name = ateoe_pw_shaken years = 5 }
+						character_event = { id = ateoe_powers.23 days = 120 random = 30 }
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_confront_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 2 trait = brave }
+				modifier = { factor = 1.5 trait = wroth }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_marshal
+			prestige = -20
+			add_character_modifier = { name = ateoe_pw_marshal years = 10 }
+			event_target:ateoe_pw_general = {
+				opinion = { who = ROOT modifier = opinion_pleased months = 120 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = trusting }
+				modifier = { factor = 1.5 trait = content }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.23
+		desc = ateoe_pw_23_desc
+		picture = GFX_evt_ateoe_c2_powers_embassy
+		border = GFX_event_normal_frame_economy
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+
+		trigger = {
+		is_landed = yes
+		}
+
+		immediate = {
+		capital_scope = { save_event_target_as = ateoe_pw_cap }
+		}
+
+		option = {
+			name = ateoe_pw_o_granary
+			trigger = {
+				scaled_wealth = { value = 0.25 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.25 min = -20 max = -200 }
+			prestige = 25
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_granaries years = 5 }
+			}
+			ai_chance = {
+				factor = 1.5
+				modifier = { factor = 2 trait = charitable }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_requisition
+			prestige = -20
+			scaled_wealth = { value = 0.1 min = 10 max = 100 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_hunger years = 4 }
+			}
+			ai_chance = {
+				factor = 0.8
+				modifier = { factor = 2 trait = greedy }
+				modifier = { factor = 2 trait = cruel }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_blame
+			prestige = 20
+			piety = -15
+			add_character_modifier = { name = ateoe_pw_purged years = 5 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_granaries years = 2 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = arbitrary }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.30
+		desc = ateoe_pw_30_desc
+		picture = GFX_evt_ateoe_c2_powers_fortress
+		border = GFX_event_normal_frame_diplomacy
+		is_triggered_only = yes
+		only_playable = yes
+
+		immediate = {
+		capital_scope = { save_event_target_as = ateoe_pw_cap }
+		}
+
+		option = {
+			name = ateoe_pw_o_glory
+			prestige = 150
+			add_character_modifier = { name = ateoe_pw_glory years = 15 }
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_spoils
+			prestige = 60
+			add_character_modifier = { name = ateoe_pw_concord years = 15 }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = just }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_monument
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -200 }
+			prestige = 60
+			piety = 40
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_monument years = 25 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = proud }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.31
+		desc = ateoe_pw_31_desc
+		picture = GFX_evt_ateoe_c2_powers_treaty
+		border = GFX_event_normal_frame_intrigue
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+		weight_multiplier = {
+			factor = 1
+			modifier = { factor = 0.5 ai = yes }
+		}
+
+		trigger = {
+		has_landed_title = k_min_taiwan
+		NOT = { has_character_modifier = ateoe_pw_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		}
+
+		immediate = {
+		add_character_modifier = { name = ateoe_pw_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		}
+
+		option = {
+			name = ateoe_pw_o_appease
+			trigger = {
+				scaled_wealth = { value = 0.2 min = 15 max = 150 }
+			}
+			scaled_wealth = { value = -0.2 min = -15 max = -150 }
+			add_character_modifier = { name = ateoe_pw_calm years = 8 }
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_break
+			prestige = 50
+			add_character_modifier = { name = ateoe_pw_purged years = 8 }
+			hidden_tooltip = {
+				if = {
+					limit = { any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } } }
+					character_event = { id = ateoe_powers.32 days = 60 random = 30 }
+				}
+				if = {
+					limit = { NOT = { any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } } } }
+					character_event = { id = ateoe_powers.33 days = 90 random = 30 }
+				}
+			}
+			ai_chance = {
+				factor = 0.7
+				modifier = { factor = 2 trait = cruel }
+				modifier = { factor = 2 trait = arbitrary }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_divide
+			hidden_tooltip = {
+				random_list = {
+					55 = {
+						prestige = 25
+						add_character_modifier = { name = ateoe_pw_calm years = 5 }
+					}
+					45 = {
+						add_character_modifier = { name = ateoe_pw_purged years = 5 }
+						character_event = { id = ateoe_powers.33 days = 90 random = 30 }
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_divide_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = schemer }
+				modifier = { factor = 1.5 trait = honest }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.32
+		desc = ateoe_pw_32_desc
+		picture = GFX_evt_ateoe_c2_powers_court
+		border = GFX_event_normal_frame_war
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+
+		trigger = {
+		any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } }
+		}
+
+		immediate = {
+		random_vassal = {
+			limit = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } }
+			preferred_limit = { OR = { trait = brave trait = ambitious trait = proud } }
+			save_event_target_as = ateoe_pw_general
+		}
+		}
+
+		option = {
+			name = ateoe_pw_o_buy
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 250 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -250 }
+			event_target:ateoe_pw_general = {
+				opinion = { who = ROOT modifier = opinion_grateful months = 120 }
+			}
+			ai_chance = {
+				factor = 1.2
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_confront
+			hidden_tooltip = {
+				random_list = {
+					55 = {
+						prestige = 60
+						event_target:ateoe_pw_general = {
+							imprison = ROOT
+						}
+					}
+					45 = {
+						prestige = -60
+						add_character_modifier = { name = ateoe_pw_shaken years = 5 }
+						character_event = { id = ateoe_powers.33 days = 120 random = 30 }
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_confront_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 2 trait = brave }
+				modifier = { factor = 1.5 trait = wroth }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_marshal
+			prestige = -20
+			add_character_modifier = { name = ateoe_pw_marshal years = 10 }
+			event_target:ateoe_pw_general = {
+				opinion = { who = ROOT modifier = opinion_pleased months = 120 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = trusting }
+				modifier = { factor = 1.5 trait = content }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.33
+		desc = ateoe_pw_33_desc
+		picture = GFX_evt_ateoe_c2_powers_fleet
+		border = GFX_event_normal_frame_economy
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+
+		trigger = {
+		is_landed = yes
+		}
+
+		immediate = {
+		capital_scope = { save_event_target_as = ateoe_pw_cap }
+		}
+
+		option = {
+			name = ateoe_pw_o_granary
+			trigger = {
+				scaled_wealth = { value = 0.25 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.25 min = -20 max = -200 }
+			prestige = 25
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_granaries years = 5 }
+			}
+			ai_chance = {
+				factor = 1.5
+				modifier = { factor = 2 trait = charitable }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_requisition
+			prestige = -20
+			scaled_wealth = { value = 0.1 min = 10 max = 100 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_hunger years = 4 }
+			}
+			ai_chance = {
+				factor = 0.8
+				modifier = { factor = 2 trait = greedy }
+				modifier = { factor = 2 trait = cruel }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_blame
+			prestige = 20
+			piety = -15
+			add_character_modifier = { name = ateoe_pw_purged years = 5 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_granaries years = 2 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = arbitrary }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.40
+		desc = ateoe_pw_40_desc
+		picture = GFX_evt_ateoe_c2_powers_embassy
+		border = GFX_event_normal_frame_diplomacy
+		is_triggered_only = yes
+		only_playable = yes
+
+		immediate = {
+		capital_scope = { save_event_target_as = ateoe_pw_cap }
+		}
+
+		option = {
+			name = ateoe_pw_o_glory
+			prestige = 150
+			add_character_modifier = { name = ateoe_pw_glory years = 15 }
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_spoils
+			prestige = 60
+			add_character_modifier = { name = ateoe_pw_concord years = 15 }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = just }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_monument
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -200 }
+			prestige = 60
+			piety = 40
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_monument years = 25 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = proud }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.41
+		desc = ateoe_pw_41_desc
+		picture = GFX_evt_ateoe_c2_powers_fortress
+		border = GFX_event_normal_frame_intrigue
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+		weight_multiplier = {
+			factor = 1
+			modifier = { factor = 0.5 ai = yes }
+		}
+
+		trigger = {
+		has_landed_title = e_awu_nihon
+		NOT = { has_character_modifier = ateoe_pw_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		}
+
+		immediate = {
+		add_character_modifier = { name = ateoe_pw_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		}
+
+		option = {
+			name = ateoe_pw_o_appease
+			trigger = {
+				scaled_wealth = { value = 0.2 min = 15 max = 150 }
+			}
+			scaled_wealth = { value = -0.2 min = -15 max = -150 }
+			add_character_modifier = { name = ateoe_pw_calm years = 8 }
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_break
+			prestige = 50
+			add_character_modifier = { name = ateoe_pw_purged years = 8 }
+			hidden_tooltip = {
+				if = {
+					limit = { any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } } }
+					character_event = { id = ateoe_powers.42 days = 60 random = 30 }
+				}
+				if = {
+					limit = { NOT = { any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } } } }
+					character_event = { id = ateoe_powers.43 days = 90 random = 30 }
+				}
+			}
+			ai_chance = {
+				factor = 0.7
+				modifier = { factor = 2 trait = cruel }
+				modifier = { factor = 2 trait = arbitrary }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_divide
+			hidden_tooltip = {
+				random_list = {
+					55 = {
+						prestige = 25
+						add_character_modifier = { name = ateoe_pw_calm years = 5 }
+					}
+					45 = {
+						add_character_modifier = { name = ateoe_pw_purged years = 5 }
+						character_event = { id = ateoe_powers.43 days = 90 random = 30 }
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_divide_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = schemer }
+				modifier = { factor = 1.5 trait = honest }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.42
+		desc = ateoe_pw_42_desc
+		picture = GFX_evt_ateoe_c2_powers_treaty
+		border = GFX_event_normal_frame_war
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+
+		trigger = {
+		any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } }
+		}
+
+		immediate = {
+		random_vassal = {
+			limit = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } }
+			preferred_limit = { OR = { trait = brave trait = ambitious trait = proud } }
+			save_event_target_as = ateoe_pw_general
+		}
+		}
+
+		option = {
+			name = ateoe_pw_o_buy
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 250 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -250 }
+			event_target:ateoe_pw_general = {
+				opinion = { who = ROOT modifier = opinion_grateful months = 120 }
+			}
+			ai_chance = {
+				factor = 1.2
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_confront
+			hidden_tooltip = {
+				random_list = {
+					55 = {
+						prestige = 60
+						event_target:ateoe_pw_general = {
+							imprison = ROOT
+						}
+					}
+					45 = {
+						prestige = -60
+						add_character_modifier = { name = ateoe_pw_shaken years = 5 }
+						character_event = { id = ateoe_powers.43 days = 120 random = 30 }
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_confront_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 2 trait = brave }
+				modifier = { factor = 1.5 trait = wroth }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_marshal
+			prestige = -20
+			add_character_modifier = { name = ateoe_pw_marshal years = 10 }
+			event_target:ateoe_pw_general = {
+				opinion = { who = ROOT modifier = opinion_pleased months = 120 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = trusting }
+				modifier = { factor = 1.5 trait = content }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.43
+		desc = ateoe_pw_43_desc
+		picture = GFX_evt_ateoe_c2_powers_court
+		border = GFX_event_normal_frame_economy
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+
+		trigger = {
+		is_landed = yes
+		}
+
+		immediate = {
+		capital_scope = { save_event_target_as = ateoe_pw_cap }
+		}
+
+		option = {
+			name = ateoe_pw_o_granary
+			trigger = {
+				scaled_wealth = { value = 0.25 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.25 min = -20 max = -200 }
+			prestige = 25
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_granaries years = 5 }
+			}
+			ai_chance = {
+				factor = 1.5
+				modifier = { factor = 2 trait = charitable }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_requisition
+			prestige = -20
+			scaled_wealth = { value = 0.1 min = 10 max = 100 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_hunger years = 4 }
+			}
+			ai_chance = {
+				factor = 0.8
+				modifier = { factor = 2 trait = greedy }
+				modifier = { factor = 2 trait = cruel }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_blame
+			prestige = 20
+			piety = -15
+			add_character_modifier = { name = ateoe_pw_purged years = 5 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_granaries years = 2 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = arbitrary }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.50
+		desc = ateoe_pw_50_desc
+		picture = GFX_evt_ateoe_c2_powers_fleet
+		border = GFX_event_normal_frame_diplomacy
+		is_triggered_only = yes
+		only_playable = yes
+
+		immediate = {
+		capital_scope = { save_event_target_as = ateoe_pw_cap }
+		}
+
+		option = {
+			name = ateoe_pw_o_glory
+			prestige = 150
+			add_character_modifier = { name = ateoe_pw_glory years = 15 }
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_spoils
+			prestige = 60
+			add_character_modifier = { name = ateoe_pw_concord years = 15 }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = just }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_monument
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -200 }
+			prestige = 60
+			piety = 40
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_monument years = 25 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = proud }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.51
+		desc = ateoe_pw_51_desc
+		picture = GFX_evt_ateoe_c2_powers_embassy
+		border = GFX_event_normal_frame_intrigue
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+		weight_multiplier = {
+			factor = 1
+			modifier = { factor = 0.5 ai = yes }
+		}
+
+		trigger = {
+		has_landed_title = e_awu_dai_viet
+		NOT = { has_character_modifier = ateoe_pw_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		}
+
+		immediate = {
+		add_character_modifier = { name = ateoe_pw_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		}
+
+		option = {
+			name = ateoe_pw_o_appease
+			trigger = {
+				scaled_wealth = { value = 0.2 min = 15 max = 150 }
+			}
+			scaled_wealth = { value = -0.2 min = -15 max = -150 }
+			add_character_modifier = { name = ateoe_pw_calm years = 8 }
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_break
+			prestige = 50
+			add_character_modifier = { name = ateoe_pw_purged years = 8 }
+			hidden_tooltip = {
+				if = {
+					limit = { any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } } }
+					character_event = { id = ateoe_powers.52 days = 60 random = 30 }
+				}
+				if = {
+					limit = { NOT = { any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } } } }
+					character_event = { id = ateoe_powers.53 days = 90 random = 30 }
+				}
+			}
+			ai_chance = {
+				factor = 0.7
+				modifier = { factor = 2 trait = cruel }
+				modifier = { factor = 2 trait = arbitrary }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_divide
+			hidden_tooltip = {
+				random_list = {
+					55 = {
+						prestige = 25
+						add_character_modifier = { name = ateoe_pw_calm years = 5 }
+					}
+					45 = {
+						add_character_modifier = { name = ateoe_pw_purged years = 5 }
+						character_event = { id = ateoe_powers.53 days = 90 random = 30 }
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_divide_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = schemer }
+				modifier = { factor = 1.5 trait = honest }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.52
+		desc = ateoe_pw_52_desc
+		picture = GFX_evt_ateoe_c2_powers_fortress
+		border = GFX_event_normal_frame_war
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+
+		trigger = {
+		any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } }
+		}
+
+		immediate = {
+		random_vassal = {
+			limit = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } }
+			preferred_limit = { OR = { trait = brave trait = ambitious trait = proud } }
+			save_event_target_as = ateoe_pw_general
+		}
+		}
+
+		option = {
+			name = ateoe_pw_o_buy
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 250 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -250 }
+			event_target:ateoe_pw_general = {
+				opinion = { who = ROOT modifier = opinion_grateful months = 120 }
+			}
+			ai_chance = {
+				factor = 1.2
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_confront
+			hidden_tooltip = {
+				random_list = {
+					55 = {
+						prestige = 60
+						event_target:ateoe_pw_general = {
+							imprison = ROOT
+						}
+					}
+					45 = {
+						prestige = -60
+						add_character_modifier = { name = ateoe_pw_shaken years = 5 }
+						character_event = { id = ateoe_powers.53 days = 120 random = 30 }
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_confront_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 2 trait = brave }
+				modifier = { factor = 1.5 trait = wroth }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_marshal
+			prestige = -20
+			add_character_modifier = { name = ateoe_pw_marshal years = 10 }
+			event_target:ateoe_pw_general = {
+				opinion = { who = ROOT modifier = opinion_pleased months = 120 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = trusting }
+				modifier = { factor = 1.5 trait = content }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.53
+		desc = ateoe_pw_53_desc
+		picture = GFX_evt_ateoe_c2_powers_treaty
+		border = GFX_event_normal_frame_economy
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+
+		trigger = {
+		is_landed = yes
+		}
+
+		immediate = {
+		capital_scope = { save_event_target_as = ateoe_pw_cap }
+		}
+
+		option = {
+			name = ateoe_pw_o_granary
+			trigger = {
+				scaled_wealth = { value = 0.25 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.25 min = -20 max = -200 }
+			prestige = 25
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_granaries years = 5 }
+			}
+			ai_chance = {
+				factor = 1.5
+				modifier = { factor = 2 trait = charitable }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_requisition
+			prestige = -20
+			scaled_wealth = { value = 0.1 min = 10 max = 100 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_hunger years = 4 }
+			}
+			ai_chance = {
+				factor = 0.8
+				modifier = { factor = 2 trait = greedy }
+				modifier = { factor = 2 trait = cruel }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_blame
+			prestige = 20
+			piety = -15
+			add_character_modifier = { name = ateoe_pw_purged years = 5 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_granaries years = 2 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = arbitrary }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.60
+		desc = ateoe_pw_60_desc
+		picture = GFX_evt_ateoe_c2_powers_court
+		border = GFX_event_normal_frame_diplomacy
+		is_triggered_only = yes
+		only_playable = yes
+
+		immediate = {
+		capital_scope = { save_event_target_as = ateoe_pw_cap }
+		}
+
+		option = {
+			name = ateoe_pw_o_glory
+			prestige = 150
+			add_character_modifier = { name = ateoe_pw_glory years = 15 }
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_spoils
+			prestige = 60
+			add_character_modifier = { name = ateoe_pw_concord years = 15 }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = just }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_monument
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -200 }
+			prestige = 60
+			piety = 40
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_monument years = 25 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = proud }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.61
+		desc = ateoe_pw_61_desc
+		picture = GFX_evt_ateoe_c2_powers_fleet
+		border = GFX_event_normal_frame_intrigue
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+		weight_multiplier = {
+			factor = 1
+			modifier = { factor = 0.5 ai = yes }
+		}
+
+		trigger = {
+		has_landed_title = e_awu_samhan
+		NOT = { has_character_modifier = ateoe_pw_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		}
+
+		immediate = {
+		add_character_modifier = { name = ateoe_pw_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		}
+
+		option = {
+			name = ateoe_pw_o_appease
+			trigger = {
+				scaled_wealth = { value = 0.2 min = 15 max = 150 }
+			}
+			scaled_wealth = { value = -0.2 min = -15 max = -150 }
+			add_character_modifier = { name = ateoe_pw_calm years = 8 }
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_break
+			prestige = 50
+			add_character_modifier = { name = ateoe_pw_purged years = 8 }
+			hidden_tooltip = {
+				if = {
+					limit = { any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } } }
+					character_event = { id = ateoe_powers.62 days = 60 random = 30 }
+				}
+				if = {
+					limit = { NOT = { any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } } } }
+					character_event = { id = ateoe_powers.63 days = 90 random = 30 }
+				}
+			}
+			ai_chance = {
+				factor = 0.7
+				modifier = { factor = 2 trait = cruel }
+				modifier = { factor = 2 trait = arbitrary }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_divide
+			hidden_tooltip = {
+				random_list = {
+					55 = {
+						prestige = 25
+						add_character_modifier = { name = ateoe_pw_calm years = 5 }
+					}
+					45 = {
+						add_character_modifier = { name = ateoe_pw_purged years = 5 }
+						character_event = { id = ateoe_powers.63 days = 90 random = 30 }
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_divide_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = schemer }
+				modifier = { factor = 1.5 trait = honest }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.62
+		desc = ateoe_pw_62_desc
+		picture = GFX_evt_ateoe_c2_powers_embassy
+		border = GFX_event_normal_frame_war
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+
+		trigger = {
+		any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } }
+		}
+
+		immediate = {
+		random_vassal = {
+			limit = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } }
+			preferred_limit = { OR = { trait = brave trait = ambitious trait = proud } }
+			save_event_target_as = ateoe_pw_general
+		}
+		}
+
+		option = {
+			name = ateoe_pw_o_buy
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 250 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -250 }
+			event_target:ateoe_pw_general = {
+				opinion = { who = ROOT modifier = opinion_grateful months = 120 }
+			}
+			ai_chance = {
+				factor = 1.2
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_confront
+			hidden_tooltip = {
+				random_list = {
+					55 = {
+						prestige = 60
+						event_target:ateoe_pw_general = {
+							imprison = ROOT
+						}
+					}
+					45 = {
+						prestige = -60
+						add_character_modifier = { name = ateoe_pw_shaken years = 5 }
+						character_event = { id = ateoe_powers.63 days = 120 random = 30 }
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_confront_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 2 trait = brave }
+				modifier = { factor = 1.5 trait = wroth }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_marshal
+			prestige = -20
+			add_character_modifier = { name = ateoe_pw_marshal years = 10 }
+			event_target:ateoe_pw_general = {
+				opinion = { who = ROOT modifier = opinion_pleased months = 120 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = trusting }
+				modifier = { factor = 1.5 trait = content }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.63
+		desc = ateoe_pw_63_desc
+		picture = GFX_evt_ateoe_c2_powers_fortress
+		border = GFX_event_normal_frame_economy
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+
+		trigger = {
+		is_landed = yes
+		}
+
+		immediate = {
+		capital_scope = { save_event_target_as = ateoe_pw_cap }
+		}
+
+		option = {
+			name = ateoe_pw_o_granary
+			trigger = {
+				scaled_wealth = { value = 0.25 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.25 min = -20 max = -200 }
+			prestige = 25
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_granaries years = 5 }
+			}
+			ai_chance = {
+				factor = 1.5
+				modifier = { factor = 2 trait = charitable }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_requisition
+			prestige = -20
+			scaled_wealth = { value = 0.1 min = 10 max = 100 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_hunger years = 4 }
+			}
+			ai_chance = {
+				factor = 0.8
+				modifier = { factor = 2 trait = greedy }
+				modifier = { factor = 2 trait = cruel }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_blame
+			prestige = 20
+			piety = -15
+			add_character_modifier = { name = ateoe_pw_purged years = 5 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_granaries years = 2 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = arbitrary }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.70
+		desc = ateoe_pw_70_desc
+		picture = GFX_evt_ateoe_c2_powers_treaty
+		border = GFX_event_normal_frame_diplomacy
+		is_triggered_only = yes
+		only_playable = yes
+
+		immediate = {
+		capital_scope = { save_event_target_as = ateoe_pw_cap }
+		}
+
+		option = {
+			name = ateoe_pw_o_glory
+			prestige = 150
+			add_character_modifier = { name = ateoe_pw_glory years = 15 }
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_spoils
+			prestige = 60
+			add_character_modifier = { name = ateoe_pw_concord years = 15 }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = just }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_monument
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -200 }
+			prestige = 60
+			piety = 40
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_monument years = 25 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = proud }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.71
+		desc = ateoe_pw_71_desc
+		picture = GFX_evt_ateoe_c2_powers_court
+		border = GFX_event_normal_frame_intrigue
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+		weight_multiplier = {
+			factor = 1
+			modifier = { factor = 0.5 ai = yes }
+		}
+
+		trigger = {
+		has_landed_title = e_awu_malaka_peninsula
+		NOT = { has_character_modifier = ateoe_pw_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		}
+
+		immediate = {
+		add_character_modifier = { name = ateoe_pw_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		}
+
+		option = {
+			name = ateoe_pw_o_appease
+			trigger = {
+				scaled_wealth = { value = 0.2 min = 15 max = 150 }
+			}
+			scaled_wealth = { value = -0.2 min = -15 max = -150 }
+			add_character_modifier = { name = ateoe_pw_calm years = 8 }
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_break
+			prestige = 50
+			add_character_modifier = { name = ateoe_pw_purged years = 8 }
+			hidden_tooltip = {
+				if = {
+					limit = { any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } } }
+					character_event = { id = ateoe_powers.72 days = 60 random = 30 }
+				}
+				if = {
+					limit = { NOT = { any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } } } }
+					character_event = { id = ateoe_powers.73 days = 90 random = 30 }
+				}
+			}
+			ai_chance = {
+				factor = 0.7
+				modifier = { factor = 2 trait = cruel }
+				modifier = { factor = 2 trait = arbitrary }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_divide
+			hidden_tooltip = {
+				random_list = {
+					55 = {
+						prestige = 25
+						add_character_modifier = { name = ateoe_pw_calm years = 5 }
+					}
+					45 = {
+						add_character_modifier = { name = ateoe_pw_purged years = 5 }
+						character_event = { id = ateoe_powers.73 days = 90 random = 30 }
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_divide_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = schemer }
+				modifier = { factor = 1.5 trait = honest }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.72
+		desc = ateoe_pw_72_desc
+		picture = GFX_evt_ateoe_c2_powers_fleet
+		border = GFX_event_normal_frame_war
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+
+		trigger = {
+		any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } }
+		}
+
+		immediate = {
+		random_vassal = {
+			limit = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } }
+			preferred_limit = { OR = { trait = brave trait = ambitious trait = proud } }
+			save_event_target_as = ateoe_pw_general
+		}
+		}
+
+		option = {
+			name = ateoe_pw_o_buy
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 250 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -250 }
+			event_target:ateoe_pw_general = {
+				opinion = { who = ROOT modifier = opinion_grateful months = 120 }
+			}
+			ai_chance = {
+				factor = 1.2
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_confront
+			hidden_tooltip = {
+				random_list = {
+					55 = {
+						prestige = 60
+						event_target:ateoe_pw_general = {
+							imprison = ROOT
+						}
+					}
+					45 = {
+						prestige = -60
+						add_character_modifier = { name = ateoe_pw_shaken years = 5 }
+						character_event = { id = ateoe_powers.73 days = 120 random = 30 }
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_confront_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 2 trait = brave }
+				modifier = { factor = 1.5 trait = wroth }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_marshal
+			prestige = -20
+			add_character_modifier = { name = ateoe_pw_marshal years = 10 }
+			event_target:ateoe_pw_general = {
+				opinion = { who = ROOT modifier = opinion_pleased months = 120 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = trusting }
+				modifier = { factor = 1.5 trait = content }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.73
+		desc = ateoe_pw_73_desc
+		picture = GFX_evt_ateoe_c2_powers_embassy
+		border = GFX_event_normal_frame_economy
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+
+		trigger = {
+		is_landed = yes
+		}
+
+		immediate = {
+		capital_scope = { save_event_target_as = ateoe_pw_cap }
+		}
+
+		option = {
+			name = ateoe_pw_o_granary
+			trigger = {
+				scaled_wealth = { value = 0.25 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.25 min = -20 max = -200 }
+			prestige = 25
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_granaries years = 5 }
+			}
+			ai_chance = {
+				factor = 1.5
+				modifier = { factor = 2 trait = charitable }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_requisition
+			prestige = -20
+			scaled_wealth = { value = 0.1 min = 10 max = 100 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_hunger years = 4 }
+			}
+			ai_chance = {
+				factor = 0.8
+				modifier = { factor = 2 trait = greedy }
+				modifier = { factor = 2 trait = cruel }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_blame
+			prestige = 20
+			piety = -15
+			add_character_modifier = { name = ateoe_pw_purged years = 5 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_granaries years = 2 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = arbitrary }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.80
+		desc = ateoe_pw_80_desc
+		picture = GFX_evt_ateoe_c2_powers_fortress
+		border = GFX_event_normal_frame_diplomacy
+		is_triggered_only = yes
+		only_playable = yes
+
+		immediate = {
+		capital_scope = { save_event_target_as = ateoe_pw_cap }
+		}
+
+		option = {
+			name = ateoe_pw_o_glory
+			prestige = 150
+			add_character_modifier = { name = ateoe_pw_glory years = 15 }
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_spoils
+			prestige = 60
+			add_character_modifier = { name = ateoe_pw_concord years = 15 }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = just }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_monument
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -200 }
+			prestige = 60
+			piety = 40
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_monument years = 25 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = proud }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.81
+		desc = ateoe_pw_81_desc
+		picture = GFX_evt_ateoe_c2_powers_treaty
+		border = GFX_event_normal_frame_intrigue
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+		weight_multiplier = {
+			factor = 1
+			modifier = { factor = 0.5 ai = yes }
+		}
+
+		trigger = {
+		has_landed_title = e_awu_maharlika
+		NOT = { has_character_modifier = ateoe_pw_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		}
+
+		immediate = {
+		add_character_modifier = { name = ateoe_pw_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		}
+
+		option = {
+			name = ateoe_pw_o_appease
+			trigger = {
+				scaled_wealth = { value = 0.2 min = 15 max = 150 }
+			}
+			scaled_wealth = { value = -0.2 min = -15 max = -150 }
+			add_character_modifier = { name = ateoe_pw_calm years = 8 }
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_break
+			prestige = 50
+			add_character_modifier = { name = ateoe_pw_purged years = 8 }
+			hidden_tooltip = {
+				if = {
+					limit = { any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } } }
+					character_event = { id = ateoe_powers.82 days = 60 random = 30 }
+				}
+				if = {
+					limit = { NOT = { any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } } } }
+					character_event = { id = ateoe_powers.83 days = 90 random = 30 }
+				}
+			}
+			ai_chance = {
+				factor = 0.7
+				modifier = { factor = 2 trait = cruel }
+				modifier = { factor = 2 trait = arbitrary }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_divide
+			hidden_tooltip = {
+				random_list = {
+					55 = {
+						prestige = 25
+						add_character_modifier = { name = ateoe_pw_calm years = 5 }
+					}
+					45 = {
+						add_character_modifier = { name = ateoe_pw_purged years = 5 }
+						character_event = { id = ateoe_powers.83 days = 90 random = 30 }
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_divide_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = schemer }
+				modifier = { factor = 1.5 trait = honest }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.82
+		desc = ateoe_pw_82_desc
+		picture = GFX_evt_ateoe_c2_powers_court
+		border = GFX_event_normal_frame_war
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+
+		trigger = {
+		any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } }
+		}
+
+		immediate = {
+		random_vassal = {
+			limit = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } }
+			preferred_limit = { OR = { trait = brave trait = ambitious trait = proud } }
+			save_event_target_as = ateoe_pw_general
+		}
+		}
+
+		option = {
+			name = ateoe_pw_o_buy
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 250 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -250 }
+			event_target:ateoe_pw_general = {
+				opinion = { who = ROOT modifier = opinion_grateful months = 120 }
+			}
+			ai_chance = {
+				factor = 1.2
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_confront
+			hidden_tooltip = {
+				random_list = {
+					55 = {
+						prestige = 60
+						event_target:ateoe_pw_general = {
+							imprison = ROOT
+						}
+					}
+					45 = {
+						prestige = -60
+						add_character_modifier = { name = ateoe_pw_shaken years = 5 }
+						character_event = { id = ateoe_powers.83 days = 120 random = 30 }
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_confront_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 2 trait = brave }
+				modifier = { factor = 1.5 trait = wroth }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_marshal
+			prestige = -20
+			add_character_modifier = { name = ateoe_pw_marshal years = 10 }
+			event_target:ateoe_pw_general = {
+				opinion = { who = ROOT modifier = opinion_pleased months = 120 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = trusting }
+				modifier = { factor = 1.5 trait = content }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.83
+		desc = ateoe_pw_83_desc
+		picture = GFX_evt_ateoe_c2_powers_fleet
+		border = GFX_event_normal_frame_economy
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+
+		trigger = {
+		is_landed = yes
+		}
+
+		immediate = {
+		capital_scope = { save_event_target_as = ateoe_pw_cap }
+		}
+
+		option = {
+			name = ateoe_pw_o_granary
+			trigger = {
+				scaled_wealth = { value = 0.25 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.25 min = -20 max = -200 }
+			prestige = 25
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_granaries years = 5 }
+			}
+			ai_chance = {
+				factor = 1.5
+				modifier = { factor = 2 trait = charitable }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_requisition
+			prestige = -20
+			scaled_wealth = { value = 0.1 min = 10 max = 100 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_hunger years = 4 }
+			}
+			ai_chance = {
+				factor = 0.8
+				modifier = { factor = 2 trait = greedy }
+				modifier = { factor = 2 trait = cruel }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_blame
+			prestige = 20
+			piety = -15
+			add_character_modifier = { name = ateoe_pw_purged years = 5 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_granaries years = 2 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = arbitrary }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.90
+		desc = ateoe_pw_90_desc
+		picture = GFX_evt_ateoe_c2_powers_embassy
+		border = GFX_event_normal_frame_diplomacy
+		is_triggered_only = yes
+		only_playable = yes
+
+		immediate = {
+		capital_scope = { save_event_target_as = ateoe_pw_cap }
+		}
+
+		option = {
+			name = ateoe_pw_o_glory
+			prestige = 150
+			add_character_modifier = { name = ateoe_pw_glory years = 15 }
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_spoils
+			prestige = 60
+			add_character_modifier = { name = ateoe_pw_concord years = 15 }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = just }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_monument
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -200 }
+			prestige = 60
+			piety = 40
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_monument years = 25 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = proud }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.91
+		desc = ateoe_pw_91_desc
+		picture = GFX_evt_ateoe_c2_powers_fortress
+		border = GFX_event_normal_frame_intrigue
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+		weight_multiplier = {
+			factor = 1
+			modifier = { factor = 0.5 ai = yes }
+		}
+
+		trigger = {
+		has_landed_title = e_awu_ural_tobol
+		NOT = { has_character_modifier = ateoe_pw_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		}
+
+		immediate = {
+		add_character_modifier = { name = ateoe_pw_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		}
+
+		option = {
+			name = ateoe_pw_o_appease
+			trigger = {
+				scaled_wealth = { value = 0.2 min = 15 max = 150 }
+			}
+			scaled_wealth = { value = -0.2 min = -15 max = -150 }
+			add_character_modifier = { name = ateoe_pw_calm years = 8 }
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_break
+			prestige = 50
+			add_character_modifier = { name = ateoe_pw_purged years = 8 }
+			hidden_tooltip = {
+				if = {
+					limit = { any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } } }
+					character_event = { id = ateoe_powers.92 days = 60 random = 30 }
+				}
+				if = {
+					limit = { NOT = { any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } } } }
+					character_event = { id = ateoe_powers.93 days = 90 random = 30 }
+				}
+			}
+			ai_chance = {
+				factor = 0.7
+				modifier = { factor = 2 trait = cruel }
+				modifier = { factor = 2 trait = arbitrary }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_divide
+			hidden_tooltip = {
+				random_list = {
+					55 = {
+						prestige = 25
+						add_character_modifier = { name = ateoe_pw_calm years = 5 }
+					}
+					45 = {
+						add_character_modifier = { name = ateoe_pw_purged years = 5 }
+						character_event = { id = ateoe_powers.93 days = 90 random = 30 }
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_divide_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = schemer }
+				modifier = { factor = 1.5 trait = honest }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.92
+		desc = ateoe_pw_92_desc
+		picture = GFX_evt_ateoe_c2_powers_treaty
+		border = GFX_event_normal_frame_war
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+
+		trigger = {
+		any_vassal = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } }
+		}
+
+		immediate = {
+		random_vassal = {
+			limit = { is_adult = yes prisoner = no NOT = { trait = incapable } NOT = { is_close_relative = ROOT } }
+			preferred_limit = { OR = { trait = brave trait = ambitious trait = proud } }
+			save_event_target_as = ateoe_pw_general
+		}
+		}
+
+		option = {
+			name = ateoe_pw_o_buy
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 250 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -250 }
+			event_target:ateoe_pw_general = {
+				opinion = { who = ROOT modifier = opinion_grateful months = 120 }
+			}
+			ai_chance = {
+				factor = 1.2
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_confront
+			hidden_tooltip = {
+				random_list = {
+					55 = {
+						prestige = 60
+						event_target:ateoe_pw_general = {
+							imprison = ROOT
+						}
+					}
+					45 = {
+						prestige = -60
+						add_character_modifier = { name = ateoe_pw_shaken years = 5 }
+						character_event = { id = ateoe_powers.93 days = 120 random = 30 }
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_confront_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 2 trait = brave }
+				modifier = { factor = 1.5 trait = wroth }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_marshal
+			prestige = -20
+			add_character_modifier = { name = ateoe_pw_marshal years = 10 }
+			event_target:ateoe_pw_general = {
+				opinion = { who = ROOT modifier = opinion_pleased months = 120 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = trusting }
+				modifier = { factor = 1.5 trait = content }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.93
+		desc = ateoe_pw_93_desc
+		picture = GFX_evt_ateoe_c2_powers_court
+		border = GFX_event_normal_frame_economy
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+
+		trigger = {
+		is_landed = yes
+		}
+
+		immediate = {
+		capital_scope = { save_event_target_as = ateoe_pw_cap }
+		}
+
+		option = {
+			name = ateoe_pw_o_granary
+			trigger = {
+				scaled_wealth = { value = 0.25 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.25 min = -20 max = -200 }
+			prestige = 25
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_granaries years = 5 }
+			}
+			ai_chance = {
+				factor = 1.5
+				modifier = { factor = 2 trait = charitable }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_requisition
+			prestige = -20
+			scaled_wealth = { value = 0.1 min = 10 max = 100 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_hunger years = 4 }
+			}
+			ai_chance = {
+				factor = 0.8
+				modifier = { factor = 2 trait = greedy }
+				modifier = { factor = 2 trait = cruel }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_blame
+			prestige = 20
+			piety = -15
+			add_character_modifier = { name = ateoe_pw_purged years = 5 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_granaries years = 2 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = arbitrary }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.150
+		desc = ateoe_pw_150_desc
+		picture = GFX_evt_ateoe_c2_powers_fleet
+		border = GFX_event_normal_frame_diplomacy
+		is_triggered_only = yes
+		only_playable = yes
+
+		option = {
+			name = ateoe_pw_o_glory
+			prestige = 150
+			add_character_modifier = { name = ateoe_pw_glory years = 10 }
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_spoils
+			prestige = 60
+			add_character_modifier = { name = ateoe_pw_concord years = 10 }
+			ai_chance = {
+				factor = 1
+			}
+		}
+
+		option = {
+			name = ateoe_pw_o_monument
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -200 }
+			prestige = 60
+			piety = 40
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_monument years = 25 }
+			}
+			ai_chance = {
+				factor = 1
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.100
+		desc = ateoe_pw_100_desc
+		picture = GFX_evt_ateoe_c2_powers_embassy
+		border = GFX_event_normal_frame_diplomacy
+		is_triggered_only = yes
+		only_playable = yes
+
+		option = {
+			name = ateoe_pw_100_a
+			piety = 20
+			prestige = 15
+			add_character_modifier = { name = ateoe_pw_beloved years = 5 }
+			hidden_tooltip = {
+				character_event = { id = ateoe_powers.101 days = 20 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 2 trait = just }
+				modifier = { factor = 1.5 trait = kind }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_100_b
+			add_character_modifier = { name = ateoe_pw_concord years = 5 }
+			prestige = 25
+			ai_chance = {
+				factor = 1.2
+				modifier = { factor = 1.5 trait = honest }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_100_c
+			trigger = {
+				scaled_wealth = { value = 0.1 min = 10 max = 100 }
+			}
+			scaled_wealth = { value = -0.1 min = -10 max = -100 }
+			prestige = 70
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 2 trait = proud }
+				modifier = { factor = 1.5 trait = gregarious }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.101
+		desc = ateoe_pw_101_desc
+		picture = GFX_evt_ateoe_c2_powers_fortress
+		border = GFX_event_normal_frame_intrigue
+		is_triggered_only = yes
+		only_playable = yes
+
+		option = {
+			name = ateoe_pw_101_a
+			prestige = 30
+			piety = 10
+			add_character_modifier = { name = ateoe_pw_beloved years = 8 }
+			ai_chance = {
+				factor = 1.5
+				modifier = { factor = 2 trait = just }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_101_b
+			scaled_wealth = { value = 0.1 min = 10 max = 100 }
+			prestige = -20
+			ai_chance = {
+				factor = 0.8
+				modifier = { factor = 2 trait = greedy }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_101_c
+			scaled_wealth = { value = 0.15 min = 10 max = 120 }
+			piety = -10
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 2 trait = arbitrary }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.110
+		desc = ateoe_pw_110_desc
+		picture = GFX_evt_ateoe_c2_powers_treaty
+		border = GFX_event_normal_frame_diplomacy
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+		weight_multiplier = {
+			factor = 1
+			modifier = { factor = 0.5 ai = yes }
+		}
+
+		trigger = {
+		independent = yes
+		higher_real_tier_than = DUKE
+		any_playable_ruler = {
+				independent = yes
+				higher_real_tier_than = DUKE
+				NOT = { character = ROOT }
+				NOT = { culture_group = ROOT }
+				NOT = { is_allied_with = ROOT }
+				NOT = { is_liege_or_above = ROOT }
+				NOT = { is_vassal_or_below_of = ROOT }
+				NOT = { war_with = ROOT }
+			}
+		NOT = { has_character_modifier = ateoe_pw_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		}
+
+		immediate = {
+		add_character_modifier = { name = ateoe_pw_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		random_playable_ruler = {
+			limit = {
+				independent = yes
+				higher_real_tier_than = DUKE
+				NOT = { character = ROOT }
+				NOT = { culture_group = ROOT }
+				NOT = { is_allied_with = ROOT }
+				NOT = { is_liege_or_above = ROOT }
+				NOT = { is_vassal_or_below_of = ROOT }
+				NOT = { war_with = ROOT }
+			}
+			save_event_target_as = ateoe_pw_foreign
+		}
+		}
+
+		option = {
+			name = ateoe_pw_110_a
+			trigger = {
+				scaled_wealth = { value = 0.15 min = 10 max = 120 }
+			}
+			scaled_wealth = { value = -0.15 min = -10 max = -120 }
+			prestige = 25
+			event_target:ateoe_pw_foreign = {
+				opinion = { who = ROOT modifier = opinion_pleased months = 60 }
+				set_character_flag = ateoe_pw_envoy_pending
+			}
+			hidden_tooltip = {
+				character_event = { id = ateoe_powers.111 days = 30 random = 20 }
+			}
+			ai_chance = {
+				factor = 1.5
+				modifier = { factor = 1.5 trait = honest }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_110_b
+			prestige = 50
+			scaled_wealth = { value = 0.1 min = 10 max = 100 }
+			event_target:ateoe_pw_foreign = {
+				opinion = { who = ROOT modifier = opinion_insulted months = 60 }
+			}
+			ai_chance = {
+				factor = 0.8
+				modifier = { factor = 2 trait = proud }
+				modifier = { factor = 2 trait = ambitious }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_110_c
+			prestige = 10
+			ai_chance = {
+				factor = 0.6
+				modifier = { factor = 2 trait = paranoid }
+				modifier = { factor = 2 trait = cynical }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.111
+		desc = ateoe_pw_111_desc
+		picture = GFX_evt_ateoe_c2_powers_court
+		border = GFX_event_normal_frame_economy
+		is_triggered_only = yes
+		only_playable = yes
+
+		trigger = {
+		any_playable_ruler = { has_character_flag = ateoe_pw_envoy_pending }
+		}
+
+		immediate = {
+		random_playable_ruler = {
+			limit = { has_character_flag = ateoe_pw_envoy_pending }
+			save_event_target_as = ateoe_pw_foreign
+			clr_character_flag = ateoe_pw_envoy_pending
+		}
+		}
+
+		option = {
+			name = ateoe_pw_111_a
+			add_character_modifier = { name = ateoe_pw_envoy_trade years = 10 }
+			prestige = 15
+			event_target:ateoe_pw_foreign = {
+				opinion = { who = ROOT modifier = opinion_trade_partner months = 120 }
+			}
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_111_b
+			scaled_wealth = { value = 0.1 min = 10 max = 100 }
+			prestige = 10
+			ai_chance = {
+				factor = 1
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.120
+		desc = ateoe_pw_120_desc
+		picture = GFX_evt_ateoe_c2_powers_fleet
+		border = GFX_event_normal_frame_diplomacy
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+		weight_multiplier = {
+			factor = 1
+			modifier = { factor = 0.5 ai = yes }
+		}
+
+		trigger = {
+		independent = yes
+		higher_real_tier_than = DUKE
+		any_playable_ruler = {
+				independent = yes
+				higher_real_tier_than = DUKE
+				NOT = { character = ROOT }
+				NOT = { culture_group = ROOT }
+				NOT = { is_allied_with = ROOT }
+				NOT = { is_liege_or_above = ROOT }
+				NOT = { is_vassal_or_below_of = ROOT }
+				NOT = { war_with = ROOT }
+			}
+		NOT = { has_character_modifier = ateoe_pw_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		}
+
+		immediate = {
+		add_character_modifier = { name = ateoe_pw_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		random_playable_ruler = {
+			limit = {
+				independent = yes
+				higher_real_tier_than = DUKE
+				NOT = { character = ROOT }
+				NOT = { culture_group = ROOT }
+				NOT = { is_allied_with = ROOT }
+				NOT = { is_liege_or_above = ROOT }
+				NOT = { is_vassal_or_below_of = ROOT }
+				NOT = { war_with = ROOT }
+			}
+			save_event_target_as = ateoe_pw_foreign
+		}
+		}
+
+		option = {
+			name = ateoe_pw_120_a
+			event_target:ateoe_pw_foreign = {
+				set_character_flag = ateoe_pw_rival_pending
+			}
+			hidden_tooltip = {
+				random_list = {
+					55 = { character_event = { id = ateoe_powers.121 days = 20 } }
+					45 = { character_event = { id = ateoe_powers.122 days = 20 } }
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_apology_tt }
+			ai_chance = {
+				factor = 1.2
+				modifier = { factor = 1.5 trait = proud }
+				modifier = { factor = 1.5 trait = wroth }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_120_b
+			prestige = -30
+			event_target:ateoe_pw_foreign = {
+				opinion = { who = ROOT modifier = opinion_gained_respect months = 24 }
+			}
+			ai_chance = {
+				factor = 0.8
+				modifier = { factor = 2 trait = craven }
+				modifier = { factor = 1.5 trait = content }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_120_c
+			trigger = {
+				scaled_wealth = { value = 0.15 min = 10 max = 120 }
+			}
+			scaled_wealth = { value = -0.15 min = -10 max = -120 }
+			event_target:ateoe_pw_foreign = {
+				opinion = { who = ROOT modifier = opinion_pleased months = 36 }
+			}
+			ai_chance = {
+				factor = 1.2
+				modifier = { factor = 1.5 trait = honest }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.121
+		desc = ateoe_pw_121_desc
+		picture = GFX_evt_ateoe_c2_powers_embassy
+		border = GFX_event_normal_frame_diplomacy
+		is_triggered_only = yes
+		only_playable = yes
+
+		trigger = {
+		any_playable_ruler = { has_character_flag = ateoe_pw_rival_pending }
+		}
+
+		immediate = {
+		random_playable_ruler = {
+			limit = { has_character_flag = ateoe_pw_rival_pending }
+			save_event_target_as = ateoe_pw_foreign
+			clr_character_flag = ateoe_pw_rival_pending
+		}
+		}
+
+		option = {
+			name = ateoe_pw_121_a
+			scaled_wealth = { value = 0.2 min = 15 max = 150 }
+			prestige = 60
+			ai_chance = {
+				factor = 1.5
+			}
+		}
+
+		option = {
+			name = ateoe_pw_121_b
+			prestige = 30
+			piety = 15
+			event_target:ateoe_pw_foreign = {
+				opinion = { who = ROOT modifier = opinion_grateful months = 60 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 2 trait = kind }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.122
+		desc = ateoe_pw_122_desc
+		picture = GFX_evt_ateoe_c2_powers_fortress
+		border = GFX_event_normal_frame_war
+		is_triggered_only = yes
+		only_playable = yes
+
+		trigger = {
+		any_playable_ruler = { has_character_flag = ateoe_pw_rival_pending }
+		}
+
+		immediate = {
+		random_playable_ruler = {
+			limit = { has_character_flag = ateoe_pw_rival_pending }
+			save_event_target_as = ateoe_pw_foreign
+			clr_character_flag = ateoe_pw_rival_pending
+		}
+		}
+
+		option = {
+			name = ateoe_pw_122_a
+			trigger = {
+				scaled_wealth = { value = 0.2 min = 15 max = 150 }
+			}
+			scaled_wealth = { value = -0.2 min = -15 max = -150 }
+			prestige = 30
+			add_character_modifier = { name = ateoe_pw_mobilised years = 3 }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = brave }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_122_b
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 250 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -250 }
+			event_target:ateoe_pw_foreign = {
+				opinion = { who = ROOT modifier = opinion_pleased months = 36 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = honest }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_122_c
+			hidden_tooltip = {
+				random_list = {
+					50 = { prestige = 60 }
+					50 = {
+						prestige = -50
+						add_character_modifier = { name = ateoe_pw_snub years = 5 }
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_bluff_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = schemer }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.130
+		desc = ateoe_pw_130_desc
+		picture = GFX_evt_ateoe_c2_powers_treaty
+		border = GFX_event_normal_frame_war
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+		weight_multiplier = {
+			factor = 1
+			modifier = { factor = 0.5 ai = yes }
+		}
+
+		trigger = {
+		independent = yes
+		higher_real_tier_than = DUKE
+		capital_scope = { is_coastal = yes }
+		OR = {
+			culture_group = han
+			culture_group = japonic
+			culture_group = korean
+			culture_group = viet
+			culture_group = malayan
+			culture_group = philippine
+			culture_group = formosan
+		}
+		NOT = { has_character_modifier = ateoe_pw_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		}
+
+		immediate = {
+		add_character_modifier = { name = ateoe_pw_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+
+		}
+
+		option = {
+			name = ateoe_pw_130_a
+			trigger = {
+				scaled_wealth = { value = 0.2 min = 15 max = 150 }
+			}
+			scaled_wealth = { value = -0.2 min = -15 max = -150 }
+			add_character_modifier = { name = ateoe_pw_toll_paid years = 3 }
+			hidden_tooltip = {
+				character_event = { id = ateoe_powers.131 days = 400 random = 100 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = craven }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_130_b
+			hidden_tooltip = {
+				random_list = {
+					50 = {
+						prestige = 80
+						add_character_modifier = { name = ateoe_pw_pirate_bane years = 8 }
+					}
+					50 = {
+						prestige = -40
+						capital_scope = {
+							add_province_modifier = { name = ateoe_pw_raided years = 4 }
+						}
+					}
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_fireship_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 2 trait = brave }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_130_c
+			trigger = {
+				scaled_wealth = { value = 0.25 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.25 min = -20 max = -200 }
+			add_character_modifier = { name = ateoe_pw_sea_wolves years = 10 }
+			piety = -15
+			hidden_tooltip = {
+				character_event = { id = ateoe_powers.132 days = 700 random = 200 }
+			}
+			ai_chance = {
+				factor = 0.8
+				modifier = { factor = 1.5 trait = cynical }
+				modifier = { factor = 1.5 trait = greedy }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.131
+		desc = ateoe_pw_131_desc
+		picture = GFX_evt_ateoe_c2_powers_court
+		border = GFX_event_normal_frame_war
+		is_triggered_only = yes
+		only_playable = yes
+
+		trigger = {
+is_landed = yes
+		}
+
+		option = {
+			name = ateoe_pw_131_a
+			trigger = {
+				scaled_wealth = { value = 0.3 min = 20 max = 250 }
+			}
+			scaled_wealth = { value = -0.3 min = -20 max = -250 }
+			add_character_modifier = { name = ateoe_pw_toll_paid years = 3 }
+			ai_chance = {
+				factor = 1
+			}
+		}
+
+		option = {
+			name = ateoe_pw_131_b
+			prestige = 30
+			add_character_modifier = { name = ateoe_pw_pirate_bane years = 5 }
+			add_character_modifier = { name = ateoe_pw_mobilised years = 2 }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 2 trait = cruel }
+				modifier = { factor = 1.5 trait = brave }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.132
+		desc = ateoe_pw_132_desc
+		picture = GFX_evt_ateoe_c2_powers_fleet
+		border = GFX_event_normal_frame_war
+		is_triggered_only = yes
+		only_playable = yes
+
+		trigger = {
+is_landed = yes
+		}
+
+		immediate = {
+		capital_scope = { save_event_target_as = ateoe_pw_cap }
+		}
+
+		option = {
+			name = ateoe_pw_132_a
+			trigger = {
+				scaled_wealth = { value = 0.25 min = 20 max = 200 }
+			}
+			scaled_wealth = { value = -0.25 min = -20 max = -200 }
+			ai_chance = {
+				factor = 1
+			}
+		}
+
+		option = {
+			name = ateoe_pw_132_b
+			prestige = 40
+			add_character_modifier = { name = ateoe_pw_mobilised years = 2 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_pw_raided years = 2 }
+			}
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 1.5 trait = brave }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.140
+		desc = ateoe_pw_140_desc
+		picture = GFX_evt_ateoe_c2_powers_embassy
+		border = GFX_event_normal_frame_religion
+		is_triggered_only = yes
+		only_playable = yes
+		capable_only = yes
+		prisoner = no
+		min_age = 16
+		weight_multiplier = {
+			factor = 1
+			modifier = { factor = 0.5 ai = yes }
+		}
+
+		trigger = {
+		independent = yes
+		higher_real_tier_than = DUKE
+		culture_group = japonic
+		any_demesne_title = {
+			can_be_given_away = yes
+			tier = count
+			location = { is_capital = no }
+		}
+		e_tenno = {
+			has_holder = yes
+			holder_scope = {
+				is_landed = no
+				prisoner = no
+			}
+		}
+		NOT = { has_character_modifier = ateoe_pw_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		}
+
+		immediate = {
+		add_character_modifier = { name = ateoe_pw_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		e_tenno = {
+			holder_scope = { save_event_target_as = ateoe_pw_tenno }
+		}
+		}
+
+		option = {
+			name = ateoe_pw_140_a
+			prestige = -20
+			piety = 60
+			random_demesne_title = {
+				limit = {
+					can_be_given_away = yes
+					tier = count
+					location = { is_capital = no }
+				}
+				grant_title = event_target:ateoe_pw_tenno
+			}
+			add_character_modifier = { name = ateoe_pw_tenno_patron years = 20 }
+			hidden_tooltip = {
+				event_target:ateoe_pw_tenno = {
+					character_event = { id = ateoe_powers.141 days = 30 }
+				}
+			}
+			custom_tooltip = { text = ateoe_pw_tenno_tt }
+			ai_chance = {
+				factor = 1
+				modifier = { factor = 2 trait = zealous }
+				modifier = { factor = 1.5 religion = shinto }
+			}
+		}
+
+		option = {
+			name = ateoe_pw_140_b
+			trigger = {
+				scaled_wealth = { value = 0.15 min = 10 max = 120 }
+			}
+			scaled_wealth = { value = -0.15 min = -10 max = -120 }
+			piety = 30
+			prestige = 10
+			ai_chance = {
+				factor = 1
+			}
+		}
+
+		option = {
+			name = ateoe_pw_140_c
+			prestige = 5
+			ai_chance = {
+				factor = 0.6
+				modifier = { factor = 2 trait = cynical }
+			}
+		}
+	}
+
+	character_event = {
+		id = ateoe_powers.141
+		desc = ateoe_pw_141_desc
+		picture = GFX_evt_ateoe_c2_powers_fortress
+		border = GFX_event_normal_frame_religion
+		is_triggered_only = yes
+
+		trigger = {
+is_landed = yes
+		}
+
+		option = {
+			name = ateoe_pw_141_a
+			piety = 30
+			prestige = 15
+			ai_chance = {
+				factor = 1
+			}
+		}
+
+		option = {
+			name = ateoe_pw_141_b
+			prestige = 10
+			ai_chance = {
+				factor = 1
+			}
+		}
+	}

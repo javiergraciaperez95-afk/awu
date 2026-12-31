@@ -1,0 +1,238 @@
+# ATEO Expanded - Epidemics & Public Health Overhaul v2
+# Shared scripted triggers for court healers, 17 custom diseases, immunity, 24/24 trade routes,
+# 18 ecological vectors, virgin-soil populations, respiratory protection, and pharmacology.
+
+ateoe_is_court_healer_trigger = {
+	OR = {
+		has_minor_title = title_court_physician
+		has_minor_title = title_court_weizza
+	}
+}
+
+ateoe_has_assigned_healer_trigger = {
+	OR = {
+		has_assigned_minor_title = title_court_physician
+		has_assigned_minor_title = title_court_weizza
+	}
+}
+
+ateoe_has_custom_epi_trait_trigger = {
+	OR = {
+		trait = ateoe_has_pacific_grippe
+		trait = ateoe_has_ganges_cholera
+		trait = ateoe_has_monsoon_malaria
+		trait = ateoe_has_siberian_typhus
+		trait = ateoe_has_nipah
+		trait = ateoe_has_kyasanur
+		trait = ateoe_has_siberian_anthrax
+		trait = ateoe_has_taiga_encephalitis
+		trait = ateoe_has_kala_azar
+		trait = ateoe_has_snail_fever
+		trait = ateoe_has_scrub_typhus
+		trait = ateoe_has_harvest_fever
+		trait = ateoe_has_kakke
+		trait = ateoe_has_melioidosis
+		trait = ateoe_has_miana_fever
+		trait = ateoe_has_yaws
+		trait = ateoe_has_paddy_encephalitis
+	}
+}
+
+ateoe_has_any_epidemic_trigger = {
+	OR = {
+		has_epidemic_disease_trigger = yes
+		ateoe_has_custom_epi_trait_trigger = yes
+		trait = dancing_plague
+	}
+}
+
+ateoe_epi_has_visible_immunity_trigger = {
+	OR = {
+		has_character_modifier = ateoe_epi_immune_plague
+		has_character_modifier = ateoe_epi_immune_grippe
+		has_character_modifier = ateoe_epi_immune_pox
+		has_character_modifier = ateoe_epi_immune_regional
+	}
+}
+
+ateoe_epi_can_be_infected_base_trigger = {
+	NOR = {
+		trait = horse
+		trait = cat
+		has_character_modifier = in_seclusion
+		has_character_modifier = ateoe_hill_station_court
+		has_character_flag = developing_illness
+		has_character_flag = got_bubonic_plague
+		has_character_flag = got_aztec_disease
+		has_character_flag = got_smallpox
+		has_character_flag = got_small_pox
+		has_character_flag = got_measles
+		has_character_flag = got_typhus
+		has_character_flag = got_typhoid_fever
+		has_character_flag = got_tuberculosis
+		has_character_flag = got_syphilis
+		has_character_flag = got_pneumonia
+		has_character_flag = got_cancer
+		has_character_flag = got_rabies
+		has_character_flag = got_gout
+		has_character_flag = got_flu
+		has_character_flag = got_dysentery
+		has_character_flag = got_food_poisoning
+		has_character_flag = got_pacific_grippe
+		has_character_flag = got_ganges_cholera
+		has_character_flag = got_monsoon_malaria
+		has_character_flag = got_siberian_typhus
+		has_character_flag = got_nipah
+		has_character_flag = got_kyasanur
+		has_character_flag = got_siberian_anthrax
+		has_character_flag = got_taiga_encephalitis
+		has_character_flag = got_kala_azar
+		has_character_flag = got_snail_fever
+		has_character_flag = got_scrub_typhus
+		has_character_flag = got_harvest_fever
+		has_character_flag = got_kakke
+		has_character_flag = got_melioidosis
+		has_character_flag = got_miana_fever
+		has_character_flag = got_yaws
+		has_character_flag = got_paddy_encephalitis
+		ateoe_has_custom_epi_trait_trigger = yes
+	}
+}
+
+ateoe_epi_can_assay_vials_trigger = {
+	OR = {
+		learning = 16
+		trait = physician
+		society_member_of = ateoe_white_thread
+		society_member_of = ateoe_lantern_archive
+		has_artifact = ateoe_epi_manual
+		has_artifact = ateoe_epi_pharmacopoeia_1
+		has_artifact = ateoe_epi_pharmacopoeia_2
+		has_artifact = ateoe_epi_pharmacopoeia_3
+		has_artifact = ateoe_ruins_medkit
+		has_artifact = ateoe_casa_art_28
+		has_artifact = ateoe_casa_art_37
+		capital_scope = { hospital_has_building = pharmacology_laboratory_1 }
+		capital_scope = { hospital_has_building = ateoe_hosp_rangaku_tekijuku_1 }
+	}
+}
+
+ateoe_epi_has_consumable_med_trigger = {
+	OR = {
+		has_artifact = ateoe_epi_ors_salts
+		has_artifact = ateoe_epi_casa_serum
+		has_artifact = ateoe_epi_yellow_vials
+		has_artifact = ateoe_epi_rinchen_pill
+	}
+}
+
+ateoe_epi_has_cold_storage_trigger = {
+	any_demesne_province = {
+		OR = {
+			hospital_has_building = ateoe_hosp_cold_vault_1
+			hospital_has_building = ateoe_hosp_unani_bimaristan_1
+			has_wonder_upgrade = upgrade_ateoe_subterranean_cooling_galleries
+		}
+	}
+}
+
+ateoe_epi_is_highland_retreat_terrain_trigger = {
+	OR = {
+		terrain = mountain
+		terrain = hills
+		terrain = farm_terrace
+	}
+}
+
+# Synchronized with ALL 24/24 active trade routes across 00_asian_trade_routes, zz_ateoe_expanded_trade_routes, and zz_ateoe_trade_network_v2!
+ateoe_epi_is_on_trade_route_trigger = {
+	OR = {
+		# 00_asian_trade_routes.txt (8)
+		trade_route = nutmeg_trade
+		trade_route = maritime_silk_trade
+		trade_route = dragon_road_trade
+		trade_route = royal_thai_road_trade
+		trade_route = mekong_river_trade
+		trade_route = tokaido_trade
+		trade_route = saikaido_trade
+		trade_route = higashimawari_trade
+		# zz_ateoe_expanded_trade_routes.txt (4)
+		trade_route = ateoe_silk_road_trade
+		trade_route = ateoe_bengal_himalaya_trade
+		trade_route = ateoe_siberian_river_trade
+		trade_route = ateoe_east_sea_trade
+		# zz_ateoe_trade_network_v2.txt (12)
+		trade_route = ateoe_southern_silk_road
+		trade_route = ateoe_grand_canal_trade
+		trade_route = ateoe_yangtze_porcelain_trade
+		trade_route = ateoe_fujian_nanyang_trade
+		trade_route = ateoe_tea_horse_road
+		trade_route = ateoe_jade_irrawaddy_trade
+		trade_route = ateoe_bay_of_bengal_trade
+		trade_route = ateoe_manila_galleon_trade
+		trade_route = ateoe_java_sunda_pepper_trade
+		trade_route = ateoe_borneo_sulu_trade
+		trade_route = ateoe_torres_trepang_kula_trade
+		trade_route = ateoe_amur_kyakhta_tea_trade
+	}
+}
+
+ateoe_epi_has_pharmacopoeia_trigger = {
+	OR = {
+		has_artifact = ateoe_epi_pharmacopoeia_1
+		has_artifact = ateoe_epi_pharmacopoeia_2
+		has_artifact = ateoe_epi_pharmacopoeia_3
+	}
+}
+
+ateoe_epi_has_tropical_climate_trigger = {
+	OR = {
+		region = custom_monsoon_region
+		region = custom_maritime_nusantara
+		region = custom_australasia_tropics
+		region = custom_eastern_india_full
+	}
+}
+
+ateoe_epi_is_virgin_soil_culture_trigger = {
+	OR = {
+		culture_group = pacific_islander
+		culture_group = melanesian
+		culture_group = papuan
+		culture_group = andaman
+		culture_group = siberian
+	}
+}
+
+ateoe_epi_has_respiratory_mask_trigger = {
+	OR = {
+		has_artifact = ateoe_ruins_gas_mask
+		has_character_modifier = ateoe_epi_congress_masks
+		location = { hospital_has_building = ateoe_hosp_mask_workshop_1 }
+		primary_title = { has_law = sanitary_law_2 }
+		top_liege = { primary_title = { has_law = sanitary_law_2 } }
+	}
+}
+
+ateoe_epi_has_any_vector_flag_trigger = {
+	OR = {
+		has_province_flag = ateoe_epi_vec_marmot_pelts
+		has_province_flag = ateoe_epi_vec_river_snails
+		has_province_flag = ateoe_epi_vec_flooded_wells
+		has_province_flag = ateoe_epi_vec_bat_palm_sap
+		has_province_flag = ateoe_epi_vec_foreign_ships
+		has_province_flag = ateoe_epi_vec_paddy_mosquitoes
+		has_province_flag = ateoe_epi_vec_ruin_scrub
+		has_province_flag = ateoe_epi_vec_polished_rice
+		has_province_flag = ateoe_epi_vec_taiga_ticks
+		has_province_flag = ateoe_epi_vec_caravanserai_ticks
+		has_province_flag = ateoe_epi_vec_sandfly_huts
+		has_province_flag = ateoe_epi_vec_field_mice
+		has_province_flag = ateoe_epi_vec_thawed_carcasses
+		has_province_flag = ateoe_epi_vec_humid_contact
+		has_province_flag = ateoe_epi_vec_anopheles_swamp
+		has_province_flag = ateoe_epi_vec_camp_lice
+		has_province_flag = ateoe_epi_vec_pig_bats
+		has_province_flag = ateoe_epi_vec_monkey_ticks
+	}
+}

@@ -1,0 +1,570 @@
+# ATEO Expanded - Epidemics & Public Health Overhaul v2
+# Pillar 9: Regional Scapegoats, 12-Religion-Group Faith Remedies (BUG #9 FIXED!), 4 Historical Narrative Set-Pieces,
+#           Kodijat Mobile Patrols, Society Warfare, Zilber Taiga Expedition & Casa/Ruins Interlocks (ateoe_epi.420 - 495)
+
+namespace = ateoe_epi
+
+# 420: Regional AWU Scapegoat Replacement (replaces nonsensical Expel Jews outside Jewish borderlands)
+character_event = {
+	id = ateoe_epi.420
+	desc = ateoe_epi_420_desc
+	picture = GFX_evt_ateoe_epi_plague_house
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Seize Foreign Factor & Ruin-Delver Goods to Appease the Mob
+		name = ateoe_epi_420_a
+		wealth = 90
+		capital_scope = { remove_province_modifier = epidemic_blame_1 remove_province_modifier = epidemic_blame_2 }
+		add_offmap_currency = { offmap = offmap_china value = -100 }
+		if = { limit = { NOT = { trait = arbitrary } } random = { chance = 30 add_trait = arbitrary } }
+	}
+
+	option = { # Protect Merchants & Scholars and Order Calm in the Streets
+		name = ateoe_epi_420_b
+		prestige = 40
+		piety = 40
+		if = { limit = { NOT = { trait = just } } random = { chance = 30 add_trait = just } }
+	}
+}
+
+# 440: Authentic Regional & Faith Medical Responses (Properly separated across ALL 12 ATEOE Religion Groups & Regions!)
+character_event = {
+	id = ateoe_epi.440
+	desc = ateoe_epi_440_desc
+	picture = GFX_evt_ateoe_epi_wangkang
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		any_demesne_province = { has_disease = yes }
+		NOT = { has_character_modifier = ateoe_epi_faith_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_epi_faith_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = { has_disease = yes }
+			preferred_limit = { is_capital = yes }
+			save_event_target_as = ateoe_faith_prov
+		}
+	}
+
+	option = { # Buddhist / Tibetan Sowa Rigpa (Consecrate Rinchen Precious Pills) or Burmese Weizzane Pyada Alchemy
+		name = ateoe_epi_440_buddhist
+		trigger = { religion_group = buddhist_group }
+		wealth = -60
+		piety = 40
+		if = {
+			limit = { religion = weizzane }
+			random_list = {
+				70 = { add_character_modifier = { name = ateoe_epi_pyada_ward years = 5 } }
+				30 = { add_character_modifier = { name = ateoe_epi_toxic_vial_sick years = 1 } }
+			}
+		}
+		else = {
+			add_character_modifier = { name = ateoe_epi_rinchen_pills years = 5 }
+			event_target:ateoe_faith_prov = { add_province_modifier = { name = ateoe_epi_sowa_dispensary years = 4 } }
+		}
+	}
+
+	option = { # Japonic (Red-Ink Hoso-e & Amabie Kawaraban Prints + Kampo Decoctions)
+		name = ateoe_epi_440_japonic
+		trigger = { religion_group = japonic }
+		wealth = -45
+		prestige = 50
+		event_target:ateoe_faith_prov = {
+			add_province_modifier = { name = ateoe_epi_hosoe_wards years = 4 }
+			remove_province_modifier = epidemic_blame_1
+			remove_province_modifier = epidemic_blame_2
+		}
+	}
+
+	option = { # Eastern / Chinese (Wenbing Tangye Herbal Kitchens, Mugwort Smoke & Wangye Plague-Boat)
+		name = ateoe_epi_440_eastern
+		trigger = { religion_group = eastern }
+		wealth = -55
+		piety = 40
+		event_target:ateoe_faith_prov = { add_province_modifier = { name = ateoe_epi_wenbing_kitchens years = 4 } }
+	}
+
+	option = { # Indian Group (Authentic Ayurveda / Arogyashala Dispensaries) vs Sarkari Sanitary Commission
+		name = ateoe_epi_440_indian
+		trigger = { OR = { religion_group = indian_group religion = sarkari } }
+		wealth = -50
+		if = {
+			limit = { religion = sarkari }
+			event_target:ateoe_faith_prov = { add_province_modifier = { name = ateoe_epi_sarkari_commission years = 4 } }
+			add_character_modifier = { name = ateoe_epi_chapekar_wrath years = 3 }
+		}
+		else = {
+			piety = 50
+			event_target:ateoe_faith_prov = { add_province_modifier = { name = ateoe_epi_ayurveda_dispensary years = 4 } }
+		}
+	}
+
+	option = { # Muslim & Zoroastrian (Authentic Tibb-e-Unani Dar al-Shifa & Waqf Herbal Wards)
+		name = ateoe_epi_440_unani
+		trigger = { OR = { religion_group = muslim religion_group = zoroastrian_group } }
+		wealth = -50
+		piety = 50
+		event_target:ateoe_faith_prov = { add_province_modifier = { name = ateoe_epi_unani_dar_al_shifa years = 4 } }
+	}
+
+	option = { # Regional Ecological Traditions: Nusantara Tolak Bala, Pacific Rahui, Steppe Alastoo, Siberian Banya
+		name = ateoe_epi_440_regional
+		trigger = {
+			OR = {
+				capital_scope = { region = custom_maritime_nusantara }
+				capital_scope = { region = custom_pacific_micronesia }
+				capital_scope = { region = custom_australasia_tropics }
+				capital_scope = { region = custom_steppe_inner_asia }
+				capital_scope = { region = custom_siberia_far_east }
+			}
+		}
+		wealth = -40
+		if = {
+			limit = { capital_scope = { region = custom_maritime_nusantara } }
+			event_target:ateoe_faith_prov = { add_province_modifier = { name = ateoe_epi_tolak_bala years = 4 } }
+		}
+		else_if = {
+			limit = { capital_scope = { OR = { region = custom_pacific_micronesia region = custom_australasia_tropics } } }
+			event_target:ateoe_faith_prov = { add_province_modifier = { name = ateoe_epi_rahui_beach years = 4 } }
+		}
+		else_if = {
+			limit = { capital_scope = { region = custom_steppe_inner_asia } }
+			event_target:ateoe_faith_prov = { add_province_modifier = { name = ateoe_epi_alastoo_smoke years = 4 } }
+		}
+		else = {
+			event_target:ateoe_faith_prov = {
+				add_province_modifier = { name = ateoe_epi_banya_tar years = 4 }
+				if = { limit = { disease = siberian_anthrax } reduce_disease = 0.25 }
+			}
+		}
+	}
+
+	option = { # Universal Faith Purification & Charity Rite (Christian, Jewish, LDS, Pagan, Old World, Nautical)
+		name = ateoe_epi_440_universal
+		wealth = -40
+		piety = 50
+		event_target:ateoe_faith_prov = { add_province_modifier = { name = ateoe_epi_faith_purification years = 3 } }
+	}
+}
+
+# --- 4 ICONIC HISTORICAL NARRATIVE SET-PIECES (ateoe_epi.450, 455, 460, 465) ---
+
+narrative_event = { # 450: The Bamboo Hut & Bribed Morgue (Kitasato vs Yersin, Hong Kong 1894)
+	id = ateoe_epi.450
+	title = ateoe_epi_450_title
+	desc = ateoe_epi_450_desc
+	picture = GFX_evt_ateoe_epi_rat_lab
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		any_demesne_province = { OR = { disease = bubonic_plague disease = small_pox disease = typhus } }
+		NOT = { has_character_modifier = ateoe_epi_setpiece_cd }
+		NOT = { has_character_flag = ateoe_epi_did_kitasato }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_epi_did_kitasato
+		add_character_modifier = { name = ateoe_epi_setpiece_cd years = 8 hidden = yes }
+	}
+
+	option = { # Fund the Scrappy Outsider in the Bamboo Hut (Discovers the True Rat-Flea Vector!)
+		name = ateoe_epi_450_a
+		wealth = -60
+		prestige = -20
+		change_learning = 1
+		capital_scope = {
+			add_province_modifier = { name = ateoe_epi_kitasato_lab years = 10 }
+			if = { limit = { has_disease = yes } reduce_disease = 0.40 }
+		}
+		ateoe_epi_add_reformer_point_effect = yes
+	}
+
+	option = { # Back the Prestigious Imperial Bacteriology Mission (Prestige & Culture Tech)
+		name = ateoe_epi_450_b
+		wealth = -100
+		prestige = 120
+		culture_techpoints = 60
+		capital_scope = { add_province_modifier = { name = ateoe_epi_kitasato_lab years = 6 } }
+	}
+}
+
+narrative_event = { # 455: The Boiled Plague Broth (Waldemar Haffkine's 1897 Self-Inoculation)
+	id = ateoe_epi.455
+	title = ateoe_epi_455_title
+	desc = ateoe_epi_455_desc
+	picture = GFX_evt_ateoe_epi_haffkine
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		any_demesne_province = { OR = { disease = bubonic_plague disease = ganges_great_cholera disease = typhoid_fever disease = kala_azar } }
+		NOT = { has_character_modifier = ateoe_epi_setpiece_cd }
+		NOT = { has_character_flag = ateoe_epi_did_haffkine }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_epi_did_haffkine
+		add_character_modifier = { name = ateoe_epi_setpiece_cd years = 8 hidden = yes }
+	}
+
+	option = { # Roll Up Your Own Sleeve Beside the Physician Before the Crowd!
+		name = ateoe_epi_455_a
+		wealth = -50
+		prestige = 180
+		piety = 80
+		random_list = {
+			85 = {
+				add_character_modifier = { name = ateoe_epi_immune_regional years = 15 }
+				capital_scope = { add_province_modifier = { name = ateoe_epi_haffkine_broth years = 8 } }
+				ateoe_epi_add_reformer_point_effect = yes
+			}
+			15 = { add_trait = fever }
+		}
+	}
+
+	option = { # Let the Physician Test the Boiled Broth on Himself First
+		name = ateoe_epi_455_b
+		wealth = -40
+		capital_scope = { add_province_modifier = { name = ateoe_epi_haffkine_broth years = 5 } }
+	}
+}
+
+narrative_event = { # 460: The Barley Baron (Takaki Kanehiro's 1884 Ryujo vs Tsukuba Kakke Reform)
+	id = ateoe_epi.460
+	title = ateoe_epi_460_title
+	desc = ateoe_epi_460_desc
+	picture = GFX_evt_ateoe_epi_tsukuba
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		any_demesne_province = {
+			OR = {
+				disease = kakke_beriberi
+				AND = { has_disease = yes OR = { region = world_old_japan region = custom_korea region = ateoe_epi_reg_south_china } }
+			}
+		}
+		NOT = { has_character_modifier = ateoe_epi_setpiece_cd }
+		NOT = { has_character_flag = ateoe_epi_did_takaki }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_epi_did_takaki
+		add_character_modifier = { name = ateoe_epi_setpiece_cd years = 8 hidden = yes }
+	}
+
+	option = { # Fund the Barley-and-Meat Fleet Rations Over Orthodox Medical Protests!
+		name = ateoe_epi_460_a
+		wealth = -80
+		prestige = -30
+		any_demesne_province = {
+			add_province_modifier = { name = ateoe_epi_barley_rations years = 10 }
+			if = { limit = { disease = kakke_beriberi } reduce_disease = 0.70 }
+		}
+		ateoe_epi_add_reformer_point_effect = yes
+	}
+
+	option = { # Side with the Orthodox Court Physicians and Keep Prestigious White-Rice Rations
+		name = ateoe_epi_460_b
+		prestige = 90
+	}
+}
+
+narrative_event = { # 465: "Farewell to the God of Plague" (Yangtze Oncomelania Snail-Burying Campaign)
+	id = ateoe_epi.465
+	title = ateoe_epi_465_title
+	desc = ateoe_epi_465_desc
+	picture = GFX_evt_ateoe_epi_rice_paddies
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		any_demesne_province = {
+			OR = {
+				disease = snail_fever
+				disease = paddy_encephalitis
+				AND = { has_disease = yes OR = { region = custom_yangtze_basin region = world_the_philippines region = world_old_japan } }
+			}
+		}
+		NOT = { has_character_modifier = ateoe_epi_setpiece_cd }
+		NOT = { has_character_flag = ateoe_epi_did_snail_campaign }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_epi_did_snail_campaign
+		add_character_modifier = { name = ateoe_epi_setpiece_cd years = 8 hidden = yes }
+		random_demesne_province = {
+			limit = { OR = { disease = snail_fever disease = paddy_encephalitis has_disease = yes } }
+			save_event_target_as = ateoe_snail_prov
+		}
+	}
+
+	option = { # Mobilize Winter Corvee Brigades to Bury Snail Canals & Compose a Commemorative Poem!
+		name = ateoe_epi_465_a
+		wealth = -50
+		prestige = 120
+		event_target:ateoe_snail_prov = {
+			if = { limit = { has_disease = yes } reduce_disease = 0.65 }
+			add_province_modifier = { name = ateoe_epi_corvee_canals years = 4 }
+			add_province_modifier = { name = ateoe_epi_concrete_canals years = 25 }
+		}
+		ateoe_epi_add_reformer_point_effect = yes
+	}
+
+	option = { # Fund Concrete-Lined Irrigation Works (Expensive Japan Model, Zero Unrest)
+		name = ateoe_epi_465_b
+		trigger = { wealth = 180 }
+		wealth = -180
+		event_target:ateoe_snail_prov = {
+			if = { limit = { has_disease = yes } reduce_disease = 0.65 }
+			add_province_modifier = { name = ateoe_epi_concrete_canals years = 30 }
+		}
+		ateoe_epi_add_reformer_point_effect = yes
+	}
+}
+
+# 470: Dr. Raden Kodijat's Mobile Riverboat & Village Healer Patrols ("Indonesian Model")
+character_event = {
+	id = ateoe_epi.470
+	desc = ateoe_epi_470_desc
+	picture = GFX_evt_ateoe_epi_mangrove
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = { # Empower Traveling Riverboat & Village Healer Patrols
+		name = ateoe_epi_470_a
+		event_target:ateoe_kodijat_prov = {
+			add_province_modifier = { name = ateoe_epi_kodijat_patrols years = 6 }
+			if = { limit = { has_disease = yes } reduce_disease = 0.45 }
+		}
+		prestige = 40
+		ateoe_epi_add_reformer_point_effect = yes
+	}
+}
+
+# 480: Society Epidemic Operations (White Thread / Lantern Archive / Night Bazaar / Tide Compact)
+character_event = {
+	id = ateoe_epi.480
+	desc = ateoe_epi_480_desc
+	picture = GFX_evt_ateoe_epi_stjohns
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = { # Order of the White Thread: Expose Rival Elixir Syndicates & Walk Their Plague Wards
+		name = ateoe_epi_480_thread
+		trigger = { society_member_of = ateoe_white_thread }
+		change_society_currency = 150
+		prestige = 60
+		event_target:ateoe_soc_epi_target = {
+			remove_character_modifier = ateoe_epi_patent_racket
+			capital_scope = { reduce_disease = 0.25 }
+		}
+		ateoe_epi_add_reformer_point_effect = yes
+	}
+
+	option = { # The Lantern Archive: Unseal an Old-World Epidemiology Vault (High Reward, 15% Bio-Breach!)
+		name = ateoe_epi_480_lantern
+		trigger = { society_member_of = ateoe_lantern_archive }
+		change_society_currency = 150
+		culture_techpoints = 50
+		change_variable = { which = ateoe_epi_case_notes value = 1 }
+		random_list = {
+			85 = { add_artifact = ateoe_epi_ors_salts }
+			15 = { capital_scope = { if = { limit = { has_disease = no } spawn_disease = scrub_typhus } } }
+		}
+	}
+
+	option = { # The Night Bazaar: Smuggle Tainted Cargo & Fake Elixirs Past Rival Cordons!
+		name = ateoe_epi_480_bazaar
+		trigger = { society_member_of = ateoe_night_bazaar }
+		change_society_currency = 150
+		wealth = 110
+		event_target:ateoe_soc_epi_target = {
+			remove_character_modifier = ateoe_hill_station_court
+			capital_scope = {
+				remove_province_modifier = ateoe_epi_cordon
+				add_province_modifier = { name = ateoe_epi_border_contagion years = 2 }
+			}
+		}
+	}
+
+	option = { # The Compact of the Tides: Run Blockade-Runner Medicine Convoys or Divert a Plague-Hulk!
+		name = ateoe_epi_480_tide
+		trigger = { society_member_of = ateoe_tide_compact }
+		change_society_currency = 150
+		wealth = 140
+		event_target:ateoe_soc_epi_target = {
+			capital_scope = {
+				if = { limit = { port = yes } add_province_modifier = { name = ateoe_epi_border_contagion years = 2 } }
+			}
+		}
+	}
+	option = {
+		name = ateoe_epi_480_fallback
+		trigger = {
+			NOT = { society_member_of = ateoe_white_thread }
+			NOT = { society_member_of = ateoe_lantern_archive }
+			NOT = { society_member_of = ateoe_night_bazaar }
+			NOT = { society_member_of = ateoe_tide_compact }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 485: Lev Zilber Frontier Taiga Expedition (1937 Siberia - with Court-Intrigue Treason Twist!)
+character_event = {
+	id = ateoe_epi.485
+	desc = ateoe_epi_485_desc
+	picture = GFX_evt_ateoe_epi_reindeer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		any_demesne_province = {
+			OR = { disease = taiga_encephalitis disease = siberian_anthrax disease = siberian_louse_typhus region = custom_siberia_far_east }
+			has_disease = yes
+		}
+		NOT = { has_character_modifier = ateoe_epi_setpiece_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_epi_setpiece_cd years = 8 hidden = yes }
+	}
+
+	option = { # Protect the Returning Expedition Scholars from Rival Treason Whispers
+		name = ateoe_epi_485_a
+		wealth = -65
+		prestige = -20
+		change_learning = 1
+		any_demesne_province = {
+			limit = { has_disease = yes }
+			reduce_disease = 0.50
+			add_province_modifier = { name = ateoe_epi_vector_countered years = 5 }
+		}
+		ateoe_epi_add_reformer_point_effect = yes
+	}
+
+	option = { # Purge the Accused Scholars to Please Paranoid Courtiers (Saves Face, Loses Cure)
+		name = ateoe_epi_485_b
+		prestige = 60
+		if = { limit = { NOT = { trait = paranoid } } random = { chance = 30 add_trait = paranoid } }
+	}
+}
+
+# 490: Casa Treasure-Fleet Plague Dilemma & Emergency Old-World Hospital-Ruins Salvage
+character_event = {
+	id = ateoe_epi.490
+	desc = ateoe_epi_490_desc
+	picture = GFX_evt_ateoe_epi_dejima
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			any_demesne_province = { has_province_modifier = ateoe_ruins_site has_disease = yes }
+			AND = {
+				any_demesne_province = { port = yes }
+				capital_scope = {
+					has_disease = no
+					NOT = { has_province_modifier = ateoe_epi_mau_grievance }
+				}
+				offmap_china = { has_status = china_plague }
+			}
+		}
+		NOT = { has_character_modifier = ateoe_epi_cd }
+		NOT = { has_character_modifier = ateoe_epi_setpiece_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_epi_cd years = 4 hidden = yes }
+		add_character_modifier = { name = ateoe_epi_setpiece_cd years = 8 hidden = yes }
+	}
+
+	option = { # Launch an Emergency Salvage Raid into Old-World Hospital Ruins!
+		name = ateoe_epi_490_a
+		trigger = { any_demesne_province = { has_province_modifier = ateoe_ruins_site } }
+		wealth = -45
+		random_list = {
+			65 = {
+				add_artifact = ateoe_epi_ors_salts
+				capital_scope = { if = { limit = { has_disease = yes } reduce_disease = 0.30 } }
+			}
+			35 = {
+				add_artifact = ateoe_epi_yellow_vials
+				random = { chance = 25 add_trait = fever }
+			}
+		}
+		ai_chance = {
+			factor = 35
+		}
+	}
+
+	option = { # Turn Away the Plague-Stricken Casa Treasure Galleons at Harbor Chains
+		name = ateoe_epi_490_b
+		prestige = 80
+		add_offmap_currency = { offmap = offmap_china value = -150 }
+		capital_scope = { add_province_modifier = { name = ateoe_epi_lazaretto years = 3 } }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2.5 primary_title = { OR = { has_law = sanitary_law_2 has_law = sanitary_law_3 } } }
+			modifier = { factor = 1.5 OR = { trait = paranoid trait = diligent trait = just trait = temperate trait = scholar } }
+			modifier = { factor = 0.5 trait = greedy }
+		}
+	}
+
+	option = { # Let the Foreign Fleet Unload Gold & Silk Despite the Fever Aboard
+		name = ateoe_epi_490_c
+		wealth = 160
+		add_offmap_currency = { offmap = offmap_china value = 120 }
+		random = {
+			chance = 12
+			capital_scope = {
+				if = {
+					limit = { has_disease = no }
+					spawn_disease = small_pox
+				}
+				add_province_modifier = { name = ateoe_epi_mau_grievance years = 5 }
+			}
+		}
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 2.5 trait = greedy }
+			modifier = { factor = 1.5 trait = arbitrary }
+			modifier = { factor = 0.3 primary_title = { OR = { has_law = sanitary_law_2 has_law = sanitary_law_3 } } }
+			modifier = { factor = 0.4 OR = { trait = paranoid trait = diligent } }
+		}
+	}
+}

@@ -1,0 +1,219 @@
+# ============================================================================
+# A World Unmade-- Sinosphere, Five-Yuan, Vanguard & Syndicate
+# ============================================================================
+namespace = ateoe_gov
+
+# ateoe_gov.150: Yushitai / Control Yuan Censor Audit
+character_event = {
+	id = ateoe_gov.150
+	desc = EVTDESC_ateoe_gov_150
+	picture = GFX_evt_ateoe_gov_imperial_patent
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = { # Prosecute discrepancies publicly
+		name = EVTOPTA_ateoe_gov_150
+		ai_chance = { factor = 60 }
+		random_list = {
+			55 = {
+				modifier = { factor = 1.5 any_courtier_or_vassal = { has_minor_title = title_ateoe_yushitai_censor } }
+				modifier = { factor = 1.4 stewardship = 14 }
+				wealth = 100
+				prestige = 60
+				add_character_modifier = { name = ateoe_censor_integrity duration = 1825 }
+				event_target:ateoe_audit_target = {
+					wealth = -80
+					opinion = { modifier = opinion_ateoe_censor_audited who = ROOT }
+				}
+			}
+			30 = {
+				prestige = 30
+				event_target:ateoe_audit_target = {
+					opinion = { modifier = opinion_ateoe_censor_audited who = ROOT }
+				}
+			}
+			15 = { # Censor remonstrates against ruler's own extravagance!
+				add_character_modifier = { name = ateoe_censor_remonstrated duration = 1095 }
+				prestige = -75
+			}
+		}
+	}
+	option = { # Quietly collect back-taxes and seal the docket
+		name = EVTOPTB_ateoe_gov_150
+		ai_chance = { factor = 40 }
+		wealth = 65
+		event_target:ateoe_audit_target = {
+			wealth = -45
+			opinion = { modifier = opinion_ateoe_censor_audited who = ROOT }
+		}
+	}
+}
+
+# ateoe_gov.170: Proclamation of the Celestial Mandate (Narrative Event)
+narrative_event = {
+	id = ateoe_gov.170
+	title = EVTTITLE_ateoe_gov_170
+	desc = EVTDESC_ateoe_gov_170
+	picture = GFX_evt_ateoe_gov_supreme_harmony
+	border = GFX_event_narrative_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_gov_170
+		prestige = 250
+		piety = 150
+		add_character_modifier = { name = ateoe_censor_integrity duration = 3650 }
+	}
+}
+
+# ateoe_gov.180: Launch a Five-Year Plan (Vanguard / Industrial Syndicate)
+character_event = {
+	id = ateoe_gov.180
+	desc = EVTDESC_ateoe_gov_180
+	picture = GFX_evt_ateoe_gov_iron_mill
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = { # Heavy Steel & Construction Plan
+		name = EVTOPTA_ateoe_gov_180
+		ai_chance = { factor = 40 }
+		add_character_modifier = { name = ateoe_fyp_steel duration = 1825 }
+		character_event = { id = ateoe_gov.181 days = 1825 }
+	}
+	option = { # Grain Harvest & Rail Logistics Plan
+		name = EVTOPTB_ateoe_gov_180
+		ai_chance = { factor = 35 }
+		add_character_modifier = { name = ateoe_fyp_grain duration = 1825 }
+		character_event = { id = ateoe_gov.181 days = 1825 }
+	}
+	option = { # People's Arsenal & Mobilization Plan
+		name = EVTOPTC_ateoe_gov_180
+		ai_chance = { factor = 25 }
+		add_character_modifier = { name = ateoe_fyp_arsenal duration = 1825 }
+		character_event = { id = ateoe_gov.181 days = 1825 }
+	}
+}
+
+# ateoe_gov.181: Five-Year Plan Audit & Completion
+character_event = {
+	id = ateoe_gov.181
+	desc = EVTDESC_ateoe_gov_181
+	picture = GFX_evt_ateoe_gov_iron_mill
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = ateoe_fyp_active
+	}
+
+	option = { # Celebrate Quota Overfulfillment!
+		name = EVTOPTA_ateoe_gov_181
+		trigger = {
+			OR = {
+				stewardship = 12
+				any_courtier_or_vassal = { has_minor_title = title_ateoe_go_vanguard_planner }
+				wealth = 150
+			}
+		}
+		ai_chance = { factor = 80 }
+		add_character_modifier = { name = ateoe_hero_of_labor duration = 3650 }
+		prestige = 200
+		wealth = 120
+	}
+	option = { # Falsify Ledgers & Purge Plant Directors
+		name = EVTOPTB_ateoe_gov_181
+		ai_chance = { factor = 15 }
+		add_character_modifier = { name = ateoe_purge_dread duration = 1825 }
+		prestige = 50
+		piety = -50
+	}
+	option = { # Admit Shortfall & Import Foreign Technicians
+		name = EVTOPTC_ateoe_gov_181
+		ai_chance = { factor = 20 }
+		wealth = -80
+		add_character_modifier = { name = ateoe_fyp_shortfall duration = 1095 }
+	}
+}
+
+# ateoe_gov.200: Vanguard Rectification Struggle Session
+character_event = {
+	id = ateoe_gov.200
+	desc = EVTDESC_ateoe_gov_200
+	picture = GFX_evt_ateoe_gov_hwaseong
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = { # Denounce and detain the cadre!
+		name = EVTOPTA_ateoe_gov_200
+		ai_chance = { factor = 55 }
+		add_character_modifier = { name = ateoe_purge_dread duration = 1825 }
+		event_target:ateoe_purge_target = {
+			opinion = { modifier = opinion_ateoe_purge_victim who = ROOT }
+			prestige = -150
+			random = {
+				chance = 50
+				imprison = ROOT
+			}
+		}
+	}
+	option = { # Extract public self-criticism and confiscation
+		name = EVTOPTB_ateoe_gov_200
+		ai_chance = { factor = 45 }
+		wealth = 85
+		event_target:ateoe_purge_target = {
+			wealth = -85
+			prestige = -100
+			opinion = { modifier = opinion_ateoe_purge_victim who = ROOT }
+		}
+	}
+}
+
+# ateoe_gov.210: Bi-yearly pulse -- Commissar vs. Combine Engineer Debate
+character_event = {
+	id = ateoe_gov.210
+	only_playable = yes
+	desc = EVTDESC_ateoe_gov_210
+	picture = GFX_evt_ateoe_gov_privy_council
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	prisoner = no
+	war = no
+	trigger = {
+		OR = {
+			government = vanguard_party_government
+			government = industrial_syndicate_government
+		}
+		higher_tier_than = BARON
+		war = no
+		prisoner = no
+	}
+
+	option = { # Back the Political Commissariat (ideological rigor)
+		name = EVTOPTA_ateoe_gov_210
+		ai_chance = { factor = 50 }
+		piety = 80
+		prestige = 40
+		any_courtier_or_vassal = {
+			limit = { has_minor_title = title_ateoe_gc_vanguard_cadre }
+			opinion = { modifier = opinion_ateoe_cabinet_backed who = ROOT }
+		}
+		any_courtier_or_vassal = {
+			limit = { has_minor_title = title_ateoe_go_vanguard_planner }
+			opinion = { modifier = opinion_ateoe_cabinet_overruled who = ROOT }
+		}
+	}
+	option = { # Back the Chief Combine Engineer (efficiency & output)
+		name = EVTOPTB_ateoe_gov_210
+		ai_chance = { factor = 50 }
+		wealth = 80
+		any_courtier_or_vassal = {
+			limit = { has_minor_title = title_ateoe_go_vanguard_planner }
+			opinion = { modifier = opinion_ateoe_cabinet_backed who = ROOT }
+		}
+		any_courtier_or_vassal = {
+			limit = { has_minor_title = title_ateoe_gc_vanguard_cadre }
+			opinion = { modifier = opinion_ateoe_cabinet_overruled who = ROOT }
+		}
+	}
+}

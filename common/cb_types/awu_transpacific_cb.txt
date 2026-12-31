@@ -1,0 +1,104 @@
+# A World Unmade (AWU) - Transpacific Return Fleet CB (House Shen / Yong Exiles in the Americas)
+
+awu_yong_return_invasion = {
+	name = CB_NAME_AWU_YONG_RETURN
+	war_name = WAR_NAME_AWU_YONG_RETURN
+	sprite = 16
+	truce_days = 1825
+	is_permanent = yes
+	check_de_jure_tier = DUKE
+	can_ask_to_join_war = yes
+	allowed_to_target_tributaries = no
+
+	can_use = {
+		ROOT = {
+			independent = yes
+			is_landed = yes
+			mercenary = no
+			has_character_modifier = awu_yong_return_fleet_active
+			NOT = { same_realm = FROM }
+		}
+	}
+
+	can_use_title = {
+		any_direct_de_jure_vassal_title = {
+			location = {
+				port = yes
+				region = world_china
+			}
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_liege_or_above = FROM
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			NOT = { same_realm = FROM }
+		}
+	}
+
+	on_add = {
+		ROOT = {
+			prestige = -100
+		}
+	}
+
+	on_success = {
+		ROOT = {
+			participation_scaled_prestige = 400
+			remove_character_modifier = awu_yong_return_fleet_active
+			set_character_flag = awu_china_successor
+		}
+		FROM = {
+			prestige = -200
+		}
+	}
+
+	on_success_title = {
+		custom_tooltip = {
+			text = AWU_YONG_RETURN_SUCC_TIP
+			hidden_tooltip = {
+				ROOT = {
+					vassalize_or_take_under_title = {
+						title = PREV
+						enemy = FROM
+						type = invasion
+					}
+				}
+			}
+		}
+	}
+
+	on_fail = {
+		ROOT = {
+			prestige = -250
+		}
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			transfer_scaled_wealth = {
+				to = FROM
+				value = 2.5
+			}
+			prestige = -400
+			remove_character_modifier = awu_yong_return_fleet_active
+		}
+		FROM = {
+			participation_scaled_prestige = 250
+		}
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+
+	ai_will_do = {
+		factor = 5
+	}
+}

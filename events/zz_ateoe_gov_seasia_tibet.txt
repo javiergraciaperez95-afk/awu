@@ -1,0 +1,267 @@
+# ============================================================================
+# A World Unmade-- Mandala, Chosi Nyidren & Nusantara Events
+# ============================================================================
+namespace = ateoe_gov
+
+# ateoe_gov.250: Invoke Devaraja Patron Aspect (Mandala)
+character_event = {
+	id = ateoe_gov.250
+	desc = EVTDESC_ateoe_gov_250
+	picture = GFX_evt_ateoe_gov_angkor_mandala
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Dharmaraja -- Just Lawgiver
+		name = EVTOPTA_ateoe_gov_250
+		ai_chance = { factor = 25 }
+		add_character_modifier = { name = ateoe_devaraja_dharmaraja duration = 3650 }
+	}
+	option = { # Chakravartin -- Wheel-Turning Conqueror
+		name = EVTOPTB_ateoe_gov_250
+		ai_chance = { factor = 30 }
+		add_character_modifier = { name = ateoe_devaraja_chakravartin duration = 3650 }
+	}
+	option = { # Bodhisattva -- Compassionate Temple-Builder
+		name = EVTOPTC_ateoe_gov_250
+		ai_chance = { factor = 25 }
+		add_character_modifier = { name = ateoe_devaraja_bodhisattva duration = 3650 }
+	}
+	option = { # Tantric Siddha -- Esoteric Mystic
+		name = EVTOPTD_ateoe_gov_250
+		ai_chance = { factor = 20 }
+		add_character_modifier = { name = ateoe_devaraja_tantric duration = 3650 }
+	}
+}
+
+# ateoe_gov.255: Mandala Succession Eclipse (on_new_holder_inheritance)
+character_event = {
+	id = ateoe_gov.255
+	desc = EVTDESC_ateoe_gov_255
+	picture = GFX_evt_ateoe_gov_angkor_mandala
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		government = mandala_government
+		higher_tier_than = COUNT
+		FROM = { is_primary_holder_title = yes }
+		NOT = { has_character_flag = ateoe_mandala_eclipse_checked }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_mandala_eclipse_checked
+	}
+
+	option = { # The Front Palace Uparaja ascends in full radiance!
+		name = EVTOPTD_ateoe_gov_255
+		trigger = {
+			has_character_flag = ateoe_was_uparaja
+		}
+		ai_chance = { factor = 100 }
+		prestige = 200
+		piety = 100
+		clr_character_flag = ateoe_was_uparaja
+	}
+	option = { # Radiate Chakravartin Splendor!
+		name = EVTOPTA_ateoe_gov_255
+		trigger = {
+			OR = {
+				prestige = 600
+				martial = 13
+				diplomacy = 13
+				piety = 300
+			}
+		}
+		ai_chance = { factor = 80 }
+		prestige = 150
+		piety = 75
+	}
+	option = { # Distribute temple gold to steady the concentric rings
+		name = EVTOPTB_ateoe_gov_255
+		trigger = { wealth = 100 }
+		ai_chance = { factor = 50 }
+		wealth = -100
+		prestige = 50
+	}
+	option = { # Endure the Eclipse until authority is proven
+		name = EVTOPTC_ateoe_gov_255
+		ai_chance = { factor = 20 }
+		add_character_modifier = { name = ateoe_mandala_eclipse duration = 1460 }
+	}
+}
+
+# ateoe_gov.270: Diplomatic Offer of Mandala Inner-Ring or Princely Residency Tributary
+character_event = {
+	id = ateoe_gov.270
+	desc = EVTDESC_ateoe_gov_270
+	picture = GFX_evt_ateoe_gov_treaty_signing
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Accept protective tributary status
+		name = EVTOPTA_ateoe_gov_270
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 2.5 opinion = { who = event_target:ateoe_trib_suzerain value = 30 } }
+			modifier = { factor = 2.0 NOT = { relative_power = { who = event_target:ateoe_trib_suzerain power = 0.4 } } }
+			modifier = { factor = 0.2 trait = ambitious }
+			modifier = { factor = 0.2 trait = proud }
+		}
+		if = {
+			limit = { event_target:ateoe_trib_suzerain = { government = mandala_government } }
+			event_target:ateoe_trib_suzerain = {
+				make_tributary = { who = ROOT tributary_type = mandala_inner_ring }
+				prestige = 100
+			}
+		}
+		else = {
+			event_target:ateoe_trib_suzerain = {
+				make_tributary = { who = ROOT tributary_type = princely_residency }
+				prestige = 100
+			}
+		}
+	}
+	option = { # Refuse! We bow to no suzerain!
+		name = EVTOPTB_ateoe_gov_270
+		ai_chance = { factor = 65 }
+		prestige = 50
+		event_target:ateoe_trib_suzerain = {
+			opinion = { modifier = opinion_ateoe_durbar_snubbed who = ROOT }
+		}
+	}
+}
+
+# ateoe_gov.305: Tibetan Chosi Nyidren -- Search for the Reincarnated Tulku (on_new_holder_inheritance)
+character_event = {
+	id = ateoe_gov.305
+	desc = EVTDESC_ateoe_gov_305
+	picture = GFX_evt_ateoe_gov_lhasa_potala
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		government = theocratic_feudal_government
+		higher_tier_than = COUNT
+		FROM = { is_primary_holder_title = yes }
+		NOT = { primary_title = { has_law = succ_tulku_urna } }
+		NOT = { has_character_flag = ateoe_tulku_checked }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_tulku_checked
+	}
+
+	option = { # Sponsor the Oracle Search & Labrang Consecration
+		name = EVTOPTA_ateoe_gov_305
+		ai_chance = { factor = 65 }
+		wealth = -60
+		piety = 150
+		add_character_modifier = { name = ateoe_tulku_blessing duration = 3650 }
+	}
+	option = { # Affirm Sikyong temporal precedence over the abbots
+		name = EVTOPTB_ateoe_gov_305
+		ai_chance = { factor = 35 }
+		prestige = 120
+		piety = -50
+	}
+}
+
+# ateoe_gov.310: Bi-yearly pulse -- Three Pillars Monastic Assembly (Mangja vs Dob-dob)
+character_event = {
+	id = ateoe_gov.310
+	only_playable = yes
+	desc = EVTDESC_ateoe_gov_310
+	picture = GFX_evt_ateoe_gov_kampa_dzong
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	prisoner = no
+	war = no
+	trigger = {
+		government = theocratic_feudal_government
+		higher_tier_than = BARON
+		war = no
+		prisoner = no
+	}
+
+	option = { # Grant generous Mangja butter-tea & silver offerings
+		name = EVTOPTA_ateoe_gov_310
+		ai_chance = { factor = 60 }
+		wealth = -50
+		piety = 100
+		add_character_modifier = { name = ateoe_tulku_blessing duration = 1460 }
+	}
+	option = { # Refuse extortion -- let the Dob-dob warrior-monks grumble
+		name = EVTOPTB_ateoe_gov_310
+		ai_chance = { factor = 40 }
+		prestige = 50
+		capital_scope = {
+			add_province_modifier = { name = ateoe_monastic_strike duration = 730 }
+		}
+	}
+}
+
+# ateoe_gov.330: Barangay / Maritime Kerajaan -- Sanduguan Blood Compact
+character_event = {
+	id = ateoe_gov.330
+	desc = EVTDESC_ateoe_gov_330
+	picture = GFX_evt_ateoe_gov_kraton_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Drink the wine mingled with blood in brotherhood
+		name = EVTOPTA_ateoe_gov_330
+		ai_chance = { factor = 75 }
+		add_character_modifier = { name = ateoe_sanduguan_pact duration = 3650 }
+		event_target:ateoe_sanduguan_partner = {
+			add_character_modifier = { name = ateoe_sanduguan_pact duration = 3650 }
+			opinion = { modifier = opinion_ateoe_sanduguan_brother who = ROOT }
+			reverse_opinion = { modifier = opinion_ateoe_sanduguan_brother who = ROOT }
+		}
+		prestige = 60
+	}
+	option = { # Demand commercial tribute instead of equal brotherhood
+		name = EVTOPTB_ateoe_gov_330
+		ai_chance = { factor = 25 }
+		wealth = 75
+		event_target:ateoe_sanduguan_partner = {
+			wealth = -35
+			opinion = { modifier = opinion_ateoe_durbar_snubbed who = ROOT }
+		}
+	}
+}
+
+# ateoe_gov.340: Bi-yearly pulse -- Undang-Undang Laut Monsoon Entrepot Arbitration
+character_event = {
+	id = ateoe_gov.340
+	only_playable = yes
+	desc = EVTDESC_ateoe_gov_340
+	picture = GFX_evt_ateoe_gov_diponegoro
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	prisoner = no
+	war = no
+	trigger = {
+		OR = {
+			government = barangay_thalassocracy_government
+			government = malaysian_confederacy
+		}
+		higher_tier_than = BARON
+		war = no
+		prisoner = no
+	}
+
+	option = { # Enforce impartial Syahbandar port arbitration
+		name = EVTOPTA_ateoe_gov_340
+		ai_chance = { factor = 60 }
+		wealth = 85
+		prestige = 40
+	}
+	option = { # Seize disputed monsoon cargo for the royal treasury
+		name = EVTOPTB_ateoe_gov_340
+		ai_chance = { factor = 40 }
+		wealth = 150
+		add_character_modifier = { name = ateoe_derhaka_shame duration = 1095 }
+	}
+}

@@ -1,0 +1,302 @@
+# A World Unmade (AWU) - Phase 5: Religious Diaspora Pilgrimages & Synods
+# Connects American/Oceanic enclaves of mahayana, sikh, deobandi, hindu, and alaskan_orthodox
+# with their Asian / Kamchatkan holy sites and allows autonomous American synods when seas close.
+
+namespace = awu_pac
+
+# ============================================================================
+# 500: Departure on Transpacific Pilgrimage (Triggered by awu_transpacific_pilgrimage)
+# ============================================================================
+character_event = {
+	id = awu_pac.500
+	title = EVTNAME_awu_pac_500
+	desc = EVTDESC_awu_pac_500
+	picture = GFX_evt_awu_11_maritime_southern_ships
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	immediate = {
+		add_trait = on_pilgrimage
+		set_character_flag = awu_diaspora_pilgrimage_active
+		add_character_modifier = {
+			name = awu_diaspora_pilgrim_cd
+			years = 10
+			hidden = yes
+		}
+		character_event = { id = awu_pac.519 days = 240 } # Anti-softlock watchdog
+	}
+
+	option = {
+		name = EVTOPTA_awu_pac_500
+		piety = 25
+		hidden_tooltip = {
+			character_event = { id = awu_pac.505 days = 35 random = 10 }
+		}
+	}
+}
+
+# ============================================================================
+# 505: Mid-Ocean Stopover (Midway Gale / Honolulu Toll / Luzon Corsairs)
+# ============================================================================
+character_event = {
+	id = awu_pac.505
+	title = EVTNAME_awu_pac_505
+	desc = EVTDESC_awu_pac_505
+	picture = GFX_evt_awu_21_monsoon_ocean_storm
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = awu_diaspora_pilgrimage_active
+	}
+
+	# Option A: Hold the helm through the squall
+	option = {
+		name = EVTOPTA_awu_pac_505
+		ai_chance = { factor = 35 }
+		piety = 45
+		random_list = {
+			65 = {
+				if = {
+					limit = { NOT = { trait = brave } NOT = { trait = craven } }
+					add_trait = brave
+				}
+			}
+			35 = {
+				add_trait = wounded
+			}
+		}
+		hidden_tooltip = {
+			character_event = { id = awu_pac.510 days = 40 random = 10 }
+		}
+	}
+
+	# Option B: Pay for a Hawaiian harbor pilot and wait out the wind
+	option = {
+		name = EVTOPTB_awu_pac_505
+		ai_chance = { factor = 35 }
+		trigger = { wealth = 35 }
+		wealth = -35
+		piety = 20
+		hidden_tooltip = {
+			character_event = { id = awu_pac.510 days = 40 random = 10 }
+		}
+	}
+
+	# Option C: Share dried provisions and scripture with the deckhands
+	option = {
+		name = EVTOPTC_awu_pac_505
+		ai_chance = { factor = 30 }
+		trigger = { wealth = 20 }
+		wealth = -20
+		piety = 35
+		if = {
+			limit = { NOT = { trait = charitable } NOT = { trait = greedy } }
+			random = { chance = 40 add_trait = charitable }
+		}
+		hidden_tooltip = {
+			character_event = { id = awu_pac.510 days = 40 random = 10 }
+		}
+	}
+}
+
+# ============================================================================
+# 510: Arrival at the Eastern Shrine (Hangzhou / Amritsar / Deoband / Puri / Kamchatka)
+# ============================================================================
+character_event = {
+	id = awu_pac.510
+	title = EVTNAME_awu_pac_510
+	desc = EVTDESC_awu_pac_510
+	picture = GFX_evt_awu_43_monastery_nepal_pilgrimage
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = awu_diaspora_pilgrimage_active
+	}
+
+	# Option A: Study commentary with the temple elders
+	option = {
+		name = EVTOPTA_awu_pac_510
+		ai_chance = { factor = 55 }
+		piety = 120
+		culture_techpoints = 35
+		if = {
+			limit = { NOT = { trait = erudite } }
+			random = { chance = 40 add_trait = erudite }
+		}
+		hidden_tooltip = {
+			character_event = { id = awu_pac.515 days = 35 random = 10 }
+		}
+	}
+
+	# Option B: Invite an Eastern master to sail back to your American court
+	option = {
+		name = EVTOPTB_awu_pac_510
+		ai_chance = { factor = 45 }
+		trigger = { wealth = 45 }
+		wealth = -45
+		piety = 85
+		if = {
+			limit = { religion = mahayana }
+			create_character = {
+				random_traits = yes
+				dynasty = none
+				culture = min
+				religion = mahayana
+				female = no
+				age = 36
+				attributes = { learning = 14 diplomacy = 10 }
+				trait = scholar
+			}
+		}
+		else_if = {
+			limit = { religion = sikh }
+			create_character = {
+				random_traits = yes
+				dynasty = none
+				culture = panjabi
+				religion = sikh
+				female = no
+				age = 35
+				attributes = { learning = 14 martial = 10 }
+				trait = scholar
+			}
+		}
+		else_if = {
+			limit = { religion = deobandi }
+			create_character = {
+				random_traits = yes
+				dynasty = none
+				culture = pashtun
+				religion = deobandi
+				female = no
+				age = 37
+				attributes = { learning = 14 stewardship = 9 }
+				trait = scholar
+			}
+		}
+		else_if = {
+			limit = { religion = hindu }
+			create_character = {
+				random_traits = yes
+				dynasty = none
+				culture = marathi
+				religion = hindu
+				female = no
+				age = 34
+				attributes = { learning = 14 diplomacy = 10 }
+				trait = scholar
+			}
+		}
+		else = {
+			create_character = {
+				random_traits = yes
+				dynasty = none
+				culture = petropavlovskiy
+				religion = alaskan_orthodox
+				female = no
+				age = 35
+				attributes = { learning = 14 diplomacy = 9 }
+				trait = scholar
+			}
+		}
+		custom_tooltip = { text = AWU_PAC_510_B_TT }
+		hidden_tooltip = {
+			character_event = { id = awu_pac.515 days = 35 random = 10 }
+		}
+	}
+}
+
+# ============================================================================
+# 515: Homecoming Across the Pacific
+# ============================================================================
+character_event = {
+	id = awu_pac.515
+	title = EVTNAME_awu_pac_515
+	desc = EVTDESC_awu_pac_515
+	picture = GFX_evt_awu_43_monastery_nepal_pilgrimage
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = awu_diaspora_pilgrimage_active
+		remove_trait = on_pilgrimage
+	}
+
+	option = {
+		name = EVTOPTA_awu_pac_515
+		add_trait = pilgrim
+		prestige = 75
+		piety = 50
+		add_character_modifier = {
+			name = awu_oceanic_pilgrim_prestige
+			years = 10
+		}
+	}
+}
+
+# ============================================================================
+# 519: Hidden Anti-Softlock Watchdog (clears on_pilgrimage after 240 days)
+# ============================================================================
+character_event = {
+	id = awu_pac.519
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = awu_diaspora_pilgrimage_active
+	}
+
+	immediate = {
+		clr_character_flag = awu_diaspora_pilgrimage_active
+		remove_trait = on_pilgrimage
+	}
+}
+
+# ============================================================================
+# 530: Diaspora Synod (Communion with Asia vs Autonomous American School)
+# ============================================================================
+character_event = {
+	id = awu_pac.530
+	title = EVTNAME_awu_pac_530
+	desc = EVTDESC_awu_pac_530
+	picture = GFX_evt_awu_28_scholar_indian_manuscript
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	# Option A: Uphold Eastern communion and send envoys to the Asian shrines
+	option = {
+		name = EVTOPTA_awu_pac_530
+		ai_chance = { factor = 45 }
+		trigger = { wealth = 60 }
+		wealth = -60
+		piety = 120
+		prestige = 60
+		culture_techpoints = 30
+		add_character_modifier = {
+			name = awu_oceanic_pilgrim_prestige
+			years = 10
+		}
+	}
+
+	# Option B: Proclaim an Autonomous American Synod
+	option = {
+		name = EVTOPTB_awu_pac_530
+		ai_chance = { factor = 55 }
+		trigger = { wealth = 40 }
+		wealth = -40
+		piety = 75
+		prestige = 80
+		add_character_modifier = {
+			name = awu_american_autonomous_synod
+			years = 15
+		}
+		if = {
+			limit = {
+				capital_scope = { NOT = { religion = ROOT } }
+			}
+			capital_scope = { religion = ROOT }
+		}
+	}
+}

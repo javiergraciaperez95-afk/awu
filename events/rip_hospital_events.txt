@@ -1,0 +1,770 @@
+#########################################
+#                                       #
+# RIP Hospital Events (ATEOE v2)        #
+# ID RIP.4500-RIP.4699                  #
+# Adapted for all 12 ATEOE Religion     #
+# Groups + 6 Regional Medical Schools   #
+# + Barefoot Healers' Guild             #
+#                                       #
+#########################################
+
+namespace = RIP
+
+# Learned Pilgrim / Barefoot Guild Physician - Assists at hospital
+character_event = {
+	id = RIP.4501
+	desc = EVTDESC_RIP_4501
+	picture = GFX_evt_court_physician
+	border = GFX_event_normal_frame_religion
+
+	min_age = 16
+	capable_only = yes
+	only_playable = yes
+	prisoner = no
+	war = no
+	has_dlc = "Reapers"
+
+	is_triggered_only = yes
+
+	trigger = {
+		higher_tier_than = BARON
+		any_demesne_province = {
+			hospital_level = 1
+			OR = {
+				religion = ROOT
+				hospital_has_building = ateoe_hosp_barefoot_guild_1
+			}
+		}
+		OR = {
+			NOT = {
+				any_courtier_or_vassal = {
+					ateoe_is_court_healer_trigger = yes
+				}
+			}
+			any_courtier_or_vassal = {
+				ateoe_is_court_healer_trigger = yes
+				NOT = { learning = 13 }
+			}
+		}
+	}
+
+	immediate = {
+		any_courtier_or_vassal = {
+			limit = { ateoe_is_court_healer_trigger = yes }
+			save_event_target_as = previous_physician
+		}
+		random_demesne_province = {
+			limit = {
+				hospital_level = 1
+				OR = {
+					religion = ROOT
+					hospital_has_building = ateoe_hosp_barefoot_guild_1
+				}
+			}
+			preferred_limit = { hospital_has_building = ateoe_hosp_barefoot_guild_1 }
+			save_event_target_as = pilgrim_physician_hospital
+		}
+		create_character = {
+			religion = ROOT
+			culture = ROOT
+			dynasty = none
+			age = 36
+			random_traits = yes
+			female = no
+			attributes = {
+				learning = 8
+			}
+			health = 6
+			trait = scholarly_theologian
+			trait = humble
+		}
+		new_character = {
+			remove_trait = proud
+			remove_trait = socializer
+			remove_trait = gamer
+			remove_trait = hedonist
+			remove_trait = duelist
+			remove_trait = hunter
+			remove_trait = strategist
+			remove_trait = administrator
+			remove_trait = architect
+			remove_trait = gardener
+			remove_trait = schemer
+			remove_trait = impaler
+			remove_trait = seducer
+			remove_trait = seductress
+			remove_trait = mystic
+			# Barefoot Healers' Guild guarantees a skilled local physician (learning >= 14 + physician trait!)
+			if = {
+				limit = { event_target:pilgrim_physician_hospital = { hospital_has_building = ateoe_hosp_barefoot_guild_1 } }
+				add_trait = physician
+				change_learning = 5
+			}
+			else = {
+				random_list = {
+					50 = {
+						add_trait = physician
+						change_learning = 2
+					}
+					50 = {
+						add_trait = theologian
+					}
+				}
+			}
+			# Authentic faith flavor across all 12 ATEOE religion groups
+			if = {
+				limit = { religion_group = christian }
+				add_trait = monk
+				add_trait = pilgrim
+			}
+			else_if = {
+				limit = { religion_group = muslim }
+				add_trait = hajjaj
+			}
+			else_if = {
+				limit = { religion_group = indian_group }
+				add_trait = brahmin
+			}
+			else_if = {
+				limit = { OR = { religion_group = buddhist_group religion_group = eastern religion_group = japonic } }
+				add_trait = scholar
+			}
+			else_if = {
+				limit = { OR = { religion_group = civic_relic_group religion_group = nautical religion_group = christian } }
+				add_trait = erudite
+			}
+			ateoe_epi_assign_physician_school_effect = yes
+			set_character_flag = is_court_physician
+			save_event_target_as = pilgrim_physician
+		}
+	}
+
+	option = { # Appoint the healer to be your Court Physician / Weizza
+		name = EVTOPTA_RIP_4501
+		event_target:previous_physician = {
+			remove_title = title_court_physician
+			remove_title = title_court_weizza
+		}
+		if = {
+			limit = { religion = weizzane }
+			event_target:pilgrim_physician = { give_minor_title = title_court_weizza }
+		}
+		else = {
+			event_target:pilgrim_physician = { give_minor_title = title_court_physician }
+		}
+	}
+	option = { # Ignore the healer
+		name = {
+			text = EVTOPTB_RIP_4501_A
+			trigger = {
+				event_target:previous_physician = { always = no }
+			}
+		}
+		name = {
+			text = EVTOPTB_RIP_4501_B
+			trigger = {
+				event_target:previous_physician = { always = yes }
+			}
+		}
+		hidden_tooltip = {
+			event_target:pilgrim_physician = {
+				if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_missing } }
+			}
+		}
+	}
+}
+
+# Perform charity - Make preparations
+character_event = {
+	id = RIP.4504
+	desc = EVTDESC_RIP_4504
+	picture = GFX_evt_plague_spreading
+
+	min_age = 16
+	capable_only = yes
+	only_playable = yes
+	prisoner = no
+	has_dlc = "Reapers"
+	war = no
+
+	is_triggered_only = yes
+
+	trigger = {
+		any_demesne_province = {
+			hospital_level = 1
+		}
+	}
+
+	immediate = {
+		random_demesne_province = {
+			limit = { hospital_level = 1 }
+			save_event_target_as = hospital_location
+		}
+	}
+
+	option = {
+		name = EVTOPTA_RIP_4504
+		scaled_wealth = -0.5
+		custom_tooltip = { text = EVTOPTA_RIP_4504_tooltip }
+		custom_tooltip = {
+			text = increase_prosperity_custom_tooltip
+			hidden_tooltip = {
+				event_target:hospital_location = {
+					change_variable = { which = prosperity_value value = 6 }
+				}
+			}
+		}
+		character_event = { id = RIP.4505 }
+	}
+
+	option = {
+		name = EVTOPTB_RIP_4504
+	}
+}
+
+# Perform charity - Make a speech
+character_event = {
+	id = RIP.4505
+	desc = EVTDESC_RIP_4505
+	picture = GFX_evt_culture_change
+
+	min_age = 16
+	capable_only = yes
+	only_playable = yes
+	prisoner = no
+
+	is_triggered_only = yes
+
+	option = { # Speak of your greatness
+		name = EVTOPTA_RIP_4505
+		prestige = 100
+		if = {
+			limit = { NOT = { trait = proud } NOT = { trait = humble } }
+			random = {
+				chance = 50
+				add_trait = proud
+				hidden_tooltip = { character_event = { id = 38261 } }
+			}
+		}
+	}
+
+	option = { # Speak of faith / dharma / virtue
+		trigger = { NOT = { trait = cynical } }
+		name = EVTOPTB_RIP_4505
+		piety = 50
+		add_character_modifier = { name = religious_appreciate months = 60 }
+		if = {
+			limit = { NOT = { trait = zealous } }
+			random = {
+				chance = 50
+				add_trait = zealous
+				hidden_tooltip = { character_event = { id = 38269 } }
+			}
+		}
+	}
+
+	option = { # Speak of the realm
+		name = EVTOPTC_RIP_4505
+		add_character_modifier = { name = wol_respected_ruler months = 60 }
+		if = {
+			limit = { NOT = { trait = gregarious } NOT = { trait = shy } }
+			random = {
+				chance = 50
+				add_trait = gregarious
+				hidden_tooltip = { character_event = { id = 38265 } }
+			}
+		}
+	}
+
+	option = { # Speak of the people
+		name = EVTOPTD_RIP_4505
+		add_character_modifier = { name = gave_funny_speech months = 36 }
+		if = {
+			limit = { NOT = { trait = proud } NOT = { trait = humble } }
+			random = {
+				chance = 50
+				add_trait = humble
+				hidden_tooltip = { character_event = { id = 38260 } }
+			}
+		}
+	}
+}
+
+# Religious / Temple / Monastery / Shrine / Matha / Waqf / Sarkari Endowment Request (All 12 Religion Groups!)
+character_event = {
+	id = RIP.4512
+	desc = EVTDESC_RIP_4512
+	picture = GFX_evt_bloody_tools
+	border = GFX_event_normal_frame_religion
+
+	min_age = 16
+	capable_only = yes
+	only_playable = yes
+	prisoner = no
+	has_dlc = "Reapers"
+	war = no
+
+	is_triggered_only = yes
+
+	trigger = {
+		higher_tier_than = BARON
+		any_demesne_province = {
+			hospital_level = 1
+			religion = ROOT
+		}
+		OR = {
+			rightful_religious_head_scope = {
+				always = yes
+				NOT = { character = ROOT }
+			}
+			any_vassal = {
+				is_theocracy = yes
+				religion = ROOT
+				NOT = { character = ROOT }
+			}
+		}
+	}
+
+	immediate = {
+		random_demesne_province = {
+			limit = {
+				hospital_level = 1
+				religion = ROOT
+			}
+			save_event_target_as = hospital_location
+		}
+		if = {
+			limit = {
+				rightful_religious_head_scope = {
+					always = yes
+					NOT = { character = ROOT }
+				}
+			}
+			rightful_religious_head_scope = { save_event_target_as = religious_head_fee }
+		}
+		else = {
+			random_vassal = {
+				limit = {
+					is_theocracy = yes
+					religion = ROOT
+					NOT = { character = ROOT }
+				}
+				save_event_target_as = religious_head_fee
+			}
+		}
+	}
+
+	option = { # Accept demand / fund monastery, shrine, matha, waqf or board
+		name = EVTOPTA_RIP_4512
+		transfer_scaled_wealth = {
+			to = event_target:religious_head_fee
+			value = 0.40
+		}
+		piety = 35
+		event_target:religious_head_fee = {
+			opinion = {
+				who = ROOT
+				modifier = opinion_fulfilled_demands
+				months = 60
+			}
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 2 trait = zealous }
+			modifier = { factor = 1.5 trait = humble }
+			modifier = { factor = 1.5 trait = theologian }
+			modifier = { factor = 0 NOT = { scaled_wealth = 1 } }
+		}
+	}
+	option = { # Refuse demand
+		name = EVTOPTB_RIP_4512
+		event_target:religious_head_fee = {
+			opinion = {
+				who = ROOT
+				modifier = opinion_ignored_demands
+				months = 60
+			}
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 2 trait = cynical }
+			modifier = { factor = 1.5 trait = paranoid }
+		}
+	}
+}
+
+# Leper arrives
+character_event = {
+	id = RIP.4514
+	desc = EVTDESC_RIP_4514
+	picture = GFX_evt_plague_spreading
+	border = GFX_event_normal_frame_religion
+
+	min_age = 16
+	capable_only = yes
+	only_playable = yes
+	prisoner = no
+	has_dlc = "Reapers"
+	war = no
+
+	is_triggered_only = yes
+
+	trigger = {
+		higher_tier_than = BARON
+		any_demesne_province = {
+			hospital_level = 1
+			hospital_has_building = leper_colony_1
+		}
+	}
+
+	immediate = {
+		random_demesne_province = {
+			limit = {
+				hospital_level = 1
+				hospital_has_building = leper_colony_1
+			}
+			save_event_target_as = hospital_location
+		}
+		create_character = {
+			religion = ROOT
+			culture = ROOT
+			dynasty = none
+			age = 31
+			random_traits = yes
+			trait = leper
+			trait = disfigured
+		}
+		new_character = {
+			save_event_target_as = homeless_leper
+		}
+	}
+	option = { # Offer a place to stay
+		name = EVTOPTA_RIP_4514
+		piety = 300
+		event_target:homeless_leper = {
+			opinion = {
+				who = ROOT
+				modifier = opinion_very_grateful
+				months = 60
+			}
+		}
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 3 trait = kind }
+		}
+	}
+	option = { # Send the leper away
+		name = EVTOPTB_RIP_4514
+		custom_tooltip = {
+			text = EVTOPTB_RIP_4514_tooltip
+			hidden_tooltip = {
+				event_target:homeless_leper = {
+					if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_missing } }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 80
+			modifier = { factor = 2 trait = paranoid }
+			modifier = { factor = 1.5 trait = proud }
+			modifier = { factor = 1.5 trait = cruel }
+		}
+	}
+}
+
+# Soup kitchen is damaged in a fire
+character_event = {
+	id = RIP.4520
+	desc = EVTDESC_RIP_4520
+	picture = GFX_evt_end_of_days
+	border = GFX_event_normal_frame_religion
+
+	only_playable = yes
+	has_dlc = "Reapers"
+	war = no
+
+	is_triggered_only = yes
+
+	trigger = {
+		higher_tier_than = BARON
+		any_demesne_province = {
+			owner = { character = ROOT }
+			NOT = { has_province_modifier = damaged_hospital }
+			hospital_level = 1
+			hospital_has_building = soup_kitchen_1
+		}
+	}
+
+	immediate = {
+		random_demesne_province = {
+			limit = {
+				owner = { character = ROOT }
+				NOT = { has_province_modifier = damaged_hospital }
+				hospital_level = 1
+				hospital_has_building = soup_kitchen_1
+			}
+			save_event_target_as = kitchen_hospital
+		}
+	}
+
+	option = { # Pay for the repairs
+		name = EVTOPTA_RIP_4520
+		scaled_wealth = -0.20
+		if = {
+			limit = { NOT = { trait = cruel } NOT = { trait = envious } NOT = { trait = kind } }
+			random = {
+				chance = 25
+				add_trait = kind
+				hidden_tooltip = { character_event = { id = 38268 } }
+			}
+		}
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = kind }
+			modifier = { factor = 2 trait = humble }
+			modifier = { factor = 0 NOT = { scaled_wealth = 0.20 } }
+		}
+	}
+	option = { # Pay for the repairs and send additional food
+		trigger = { trait = charitable }
+		tooltip_info = charitable
+		name = EVTOPTB_RIP_4520
+		scaled_wealth = -0.50
+		piety = 100
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 5 trait = charitable }
+			modifier = { factor = 0 NOT = { scaled_wealth = 0.50 } }
+		}
+	}
+	option = { # Pay minimum costs
+		trigger = { trait = greedy }
+		tooltip_info = greedy
+		name = EVTOPTC_RIP_4520
+		scaled_wealth = -0.10
+		piety = -20
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 4 trait = greedy }
+		}
+	}
+	option = { # Let it be destroyed
+		name = EVTOPTD_RIP_4520
+		event_target:kitchen_hospital = {
+			add_province_modifier = { name = damaged_hospital duration = 1825 }
+		}
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 2 OR = { trait = cruel trait = wroth } }
+			modifier = { factor = 2 trait = arbitrary }
+		}
+	}
+}
+
+# Court physician seeks learning - Recognizes ALL vanilla & ATEOE Regional Medical School buildings!
+character_event = {
+	id = RIP.4530
+	desc = EVTDESC_RIP_4530
+	picture = GFX_evt_court_physician
+
+	min_age = 16
+	capable_only = yes
+	only_playable = yes
+	prisoner = no
+	has_dlc = "Reapers"
+	war = no
+
+	is_triggered_only = yes
+
+	trigger = {
+		any_demesne_province = {
+			hospital_level = 1
+			OR = {
+				hospital_has_building = library_1
+				hospital_has_building = pharmacology_laboratory_1
+				hospital_has_building = medical_academy_1
+				hospital_has_building = ateoe_hosp_barefoot_guild_1
+				hospital_has_building = ateoe_hosp_ayurveda_arogyashala_1
+				hospital_has_building = ateoe_hosp_ayurveda_rasayana_1
+				hospital_has_building = ateoe_hosp_tcm_huimin_1
+				hospital_has_building = ateoe_hosp_tcm_rendou_1
+				hospital_has_building = ateoe_hosp_kampo_shutokan_1
+				hospital_has_building = ateoe_hosp_rangaku_tekijuku_1
+				hospital_has_building = ateoe_hosp_unani_bimaristan_1
+				hospital_has_building = ateoe_hosp_unani_dawakhana_1
+				hospital_has_building = ateoe_hosp_sowa_chakpori_1
+				hospital_has_building = ateoe_hosp_sowa_sanctuary_1
+				hospital_has_building = ateoe_hosp_maritime_hygeia_1
+				hospital_has_building = ateoe_hosp_archipelago_perahu_1
+			}
+		}
+		any_courtier_or_vassal = {
+			ateoe_is_court_healer_trigger = yes
+			NOT = { has_character_flag = spent_time_at_hospital }
+			ai = yes
+		}
+	}
+
+	immediate = {
+		random_demesne_province = {
+			limit = {
+				hospital_level = 1
+				OR = {
+					hospital_has_building = library_1
+					hospital_has_building = pharmacology_laboratory_1
+					hospital_has_building = medical_academy_1
+					hospital_has_building = ateoe_hosp_barefoot_guild_1
+					hospital_has_building = ateoe_hosp_ayurveda_arogyashala_1
+					hospital_has_building = ateoe_hosp_ayurveda_rasayana_1
+					hospital_has_building = ateoe_hosp_tcm_huimin_1
+					hospital_has_building = ateoe_hosp_tcm_rendou_1
+					hospital_has_building = ateoe_hosp_kampo_shutokan_1
+					hospital_has_building = ateoe_hosp_rangaku_tekijuku_1
+					hospital_has_building = ateoe_hosp_unani_bimaristan_1
+					hospital_has_building = ateoe_hosp_unani_dawakhana_1
+					hospital_has_building = ateoe_hosp_sowa_chakpori_1
+					hospital_has_building = ateoe_hosp_sowa_sanctuary_1
+					hospital_has_building = ateoe_hosp_maritime_hygeia_1
+					hospital_has_building = ateoe_hosp_archipelago_perahu_1
+				}
+			}
+			save_event_target_as = hospital_location
+		}
+		any_courtier_or_vassal = {
+			limit = {
+				ateoe_is_court_healer_trigger = yes
+				ai = yes
+			}
+			save_event_target_as = learning_physician
+		}
+	}
+
+	option = { # Accept
+		name = EVTOPTA_RIP_4530
+		scaled_wealth = -0.05
+		hidden_tooltip = {
+			event_target:learning_physician = {
+				set_character_flag = spent_time_at_hospital
+				character_event = { id = RIP.4531 days = 30 random = 30 }
+			}
+		}
+	}
+
+	option = { # Refuse
+		name = EVTOPTB_RIP_4530
+	}
+}
+
+# Court physician seek learning - Ping event
+character_event = {
+	id = RIP.4531
+	hide_window = yes
+	is_triggered_only = yes
+
+	option = {
+		random_list = {
+			40 = { # Good outcome
+				modifier = { factor = 2 trait = diligent }
+				modifier = { factor = 2 trait = ambitious }
+				modifier = { factor = 2 trait = erudite }
+				modifier = { factor = 2 trait = physician }
+				modifier = { factor = 2 OR = { trait = genius trait = quick trait = shrewd } }
+				if = {
+					limit = { trait = physician }
+					change_learning = 2
+					FROM = { set_character_flag = physician_got_learning }
+				}
+				if = {
+					limit = { NOT = { trait = physician } }
+					add_trait = physician
+					FROM = { set_character_flag = physician_got_trait }
+				}
+				FROM = { character_event = { id = RIP.4532 } }
+			}
+			40 = { # Ok outcome
+				modifier = { factor = 2 trait = diligent }
+				modifier = { factor = 2 trait = erudite }
+				modifier = { factor = 2 trait = content }
+				change_learning = 1
+				FROM = { character_event = { id = RIP.4533 } }
+			}
+			20 = { # Bad outcome
+				modifier = { factor = 2 trait = slothful }
+				modifier = { factor = 2 trait = content }
+				modifier = { factor = 2 trait = dull }
+				modifier = { factor = 2 trait = slow }
+				modifier = { factor = 2 trait = imbecile }
+				modifier = { factor = 2 trait = drunkard }
+				modifier = { factor = 2 trait = hedonist }
+				FROM = { character_event = { id = RIP.4534 } }
+			}
+		}
+	}
+}
+
+# Court physician seek learning - Good outcome
+character_event = {
+	id = RIP.4532
+	desc = EVTDESC_RIP_4532
+	picture = GFX_evt_court_physician
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	option = {
+		name = EXCELLENT
+		if = {
+			limit = { has_character_flag = physician_got_learning }
+			tooltip = { FROM = { change_learning = 2 } }
+		}
+		if = {
+			limit = { has_character_flag = physician_got_trait }
+			tooltip = { FROM = { add_trait = physician } }
+		}
+		hidden_tooltip = {
+			clr_character_flag = physician_got_learning
+			clr_character_flag = physician_got_trait
+		}
+	}
+}
+
+# Court physician seek learning - Ok outcome
+character_event = {
+	id = RIP.4533
+	desc = EVTDESC_RIP_4533
+	picture = GFX_evt_court_physician
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	option = {
+		name = EXCELLENT
+		tooltip = { FROM = { change_learning = 1 } }
+	}
+}
+
+# Court physician seek learning - Bad outcome
+character_event = {
+	id = RIP.4534
+	desc = EVTDESC_RIP_4534
+	picture = GFX_evt_court_physician
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	option = {
+		name = I_SEE
+	}
+}

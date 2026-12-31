@@ -1,0 +1,82 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_rel_p3_decisions.txt)
+
+targetted_decisions = {
+	ateoe_gongye_derust_vassal = {
+		only_playable = yes
+		filter = vassals
+		ai_target_filter = vassals
+		ai_check_interval = 60
+		from_potential = { religion = gongye_shenjiao is_landed = yes age = 16 NOT = { has_character_modifier = ateoe_rel_p3_cd } }
+		potential = { vassal_of = FROM is_adult = yes OR = { trait = slothful trait = greedy trait = arbitrary } }
+		allow = { FROM = { piety = 50 prisoner = no } }
+		effect = {
+			FROM = { piety = -50 add_character_modifier = { name = ateoe_rel_p3_cd years = 5 hidden = yes } }
+			opinion = { modifier = ateoe_op_derust_seized who = FROM }
+			transfer_scaled_wealth = { to = FROM value = 0.75 min = 35 max = 200 }
+			FROM = { character_event = { id = ateoe_relp3.2 } }
+		}
+		ai_will_do = { factor = 0.05 }
+	}
+
+	ateoe_nus_grant_adat = {
+		only_playable = yes
+		filter = vassals
+		ai_target_filter = vassals
+		ai_check_interval = 60
+		from_potential = { religion = shafii_jawi is_landed = yes age = 16 NOT = { has_character_modifier = ateoe_rel_p3_cd } }
+		potential = { vassal_of = FROM is_adult = yes NOT = { religion = shafii_jawi } NOT = { has_opinion_modifier = { who = FROM modifier = ateoe_op_adat_pact } } }
+		allow = { FROM = { piety = 40 prisoner = no } }
+		effect = {
+			FROM = { piety = -40 add_character_modifier = { name = ateoe_rel_p3_cd years = 5 hidden = yes } add_character_modifier = { name = ateoe_nus_adat_charter years = 10 } }
+			opinion = { modifier = ateoe_op_adat_pact who = FROM }
+		}
+		ai_will_do = { factor = 0.08 }
+	}
+
+	ateoe_gelug_choyon_pact = {
+		only_playable = yes
+		filter = independent_rulers
+		ai_target_filter = independent_rulers
+		ai_check_interval = 120
+		from_potential = { religion = gelugpa is_landed = yes age = 16 NOT = { has_character_modifier = ateoe_rel_p3_cd } }
+		potential = { independent = yes NOT = { character = FROM } OR = { is_nomadic = yes religion_group = eastern religion_group = pagan_group } }
+		allow = { FROM = { piety = 100 prisoner = no } }
+		effect = {
+			FROM = { piety = -100 add_character_modifier = { name = ateoe_rel_p3_cd years = 8 hidden = yes } add_character_modifier = { name = ateoe_gelug_choyon_patron years = 12 } }
+			opinion = { modifier = ateoe_op_choyon_accord who = FROM }
+			prestige = 200
+		}
+		ai_will_do = { factor = 0.05 }
+	}
+
+	ateoe_soka_shakubuku_debate = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = vassals
+		ai_check_interval = 60
+		from_potential = { religion = soka_gakkai is_landed = yes age = 16 NOT = { has_character_modifier = ateoe_rel_p3_cd } }
+		potential = { is_adult = yes NOT = { religion = soka_gakkai } NOT = { character = FROM } }
+		allow = { FROM = { piety = 50 prisoner = no } }
+		effect = {
+			FROM = { piety = -50 add_character_modifier = { name = ateoe_rel_p3_cd years = 4 hidden = yes } add_character_modifier = { name = ateoe_soka_shakubuku_zeal years = 6 } }
+			character_event = { id = ateoe_relp3.105 }
+		}
+		ai_will_do = { factor = 0.06 }
+	}
+
+	ateoe_weizza_tattoo_warrior = {
+		only_playable = yes
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 60
+		from_potential = { religion = weizzane is_landed = yes age = 16 }
+		potential = { is_adult = yes NOT = { trait = ateoe_weizza_tattooed } }
+		allow = { FROM = { piety = 60 prisoner = no } }
+		effect = {
+			FROM = { piety = -60 }
+			add_trait = ateoe_weizza_tattooed
+			FROM = { character_event = { id = ateoe_relp3.111 } }
+		}
+		ai_will_do = { factor = 0.05 }
+	}
+}

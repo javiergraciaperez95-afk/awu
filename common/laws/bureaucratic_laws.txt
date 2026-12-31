@@ -1,0 +1,192 @@
+# Clean-room clean-room canonical functional override (laws/bureaucratic_laws.txt) for A World Unmade
+
+law_groups = {
+	bureaucratic_war_declaration = {
+		law_type = realm
+	}
+}
+
+laws = {
+	bureaucratic_war_declaration_0 = {
+		group = bureaucratic_war_declaration
+		default = yes
+		potential = {
+			holder_scope = {
+				OR = {
+					government = sinic_bureaucracy_government
+					government = chinese_mandate_government
+					government = malaysian_confederacy
+				}
+			}
+		}
+		allow = {
+			has_law = bureaucratic_war_declaration_1
+		}
+		effect = {
+			hidden_tooltip = {
+				revoke_law = bureaucratic_war_declaration_0
+				revoke_law = bureaucratic_war_declaration_1
+			}
+			custom_tooltip = {
+				text = allow_war_TT
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0.5
+			modifier = {
+				factor = 0
+				holder_scope = {
+					independent = no
+					top_liege = {
+						is_friend = PREV
+					}
+				}
+			}
+			modifier = {
+				factor = 5
+				holder_scope = {
+					independent = no
+					top_liege = {
+						is_rival = PREV
+					}
+				}
+			}
+			modifier = {
+				factor = 1.6
+				holder_scope = {
+					independent = no
+					NOT = {
+						opinion = {
+							who = top_liege
+							value = -40
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 0.4
+				holder_scope = {
+					independent = no
+					opinion = {
+						who = top_liege
+						value = 40
+					}
+				}
+			}
+		}
+		ai_will_revoke = {
+			factor = 0
+		}
+	}
+	bureaucratic_war_declaration_1 = {
+		group = bureaucratic_war_declaration
+		potential = {
+			holder_scope = {
+				OR = {
+					government = sinic_bureaucracy_government
+					government = chinese_mandate_government
+					government = malaysian_confederacy
+				}
+			}
+		}
+		allow = {
+			has_law = bureaucratic_war_declaration_0
+			OR = {
+				holder_scope = {
+					has_character_modifier = high_bureaucracy
+				}
+				holder_scope = {
+					prestige = 500
+					OR = {
+						higher_real_tier_than = DUKE
+						top_liege = {
+							OR = {
+								has_landed_title = e_awu_yong
+								primary_title = { has_title_flag = has_chinese_mandate }
+							}
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			hidden_tooltip = {
+				revoke_law = bureaucratic_war_declaration_0
+				revoke_law = bureaucratic_war_declaration_1
+			}
+			custom_tooltip = {
+				text = prevent_war_TT
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0.05
+			modifier = {
+				factor = 5
+				holder_scope = {
+					independent = no
+					top_liege = {
+						is_friend = PREV
+					}
+				}
+			}
+			modifier = {
+				factor = 0
+				holder_scope = {
+					independent = no
+					top_liege = {
+						is_rival = PREV
+					}
+				}
+			}
+			modifier = {
+				factor = 0
+				holder_scope = {
+					independent = no
+					NOT = {
+						opinion = {
+							who = top_liege
+							value = 1
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 1.5
+				holder_scope = {
+					independent = no
+					opinion = {
+						who = top_liege
+						value = 40
+					}
+				}
+			}
+		}
+		ai_will_revoke = {
+			factor = 0.5
+			modifier = {
+				factor = 0
+				holder_scope = {
+					independent = no
+					top_liege = {
+						is_friend = PREV
+					}
+				}
+			}
+			modifier = {
+				factor = 5
+				holder_scope = {
+					independent = no
+					top_liege = {
+						is_rival = PREV
+					}
+				}
+			}
+		}
+	}
+}

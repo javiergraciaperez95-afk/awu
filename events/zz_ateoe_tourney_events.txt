@@ -1,0 +1,114 @@
+# ATEO Expanded - court tournament: un retador llega a la corte y el resultado
+# depende del martial del jugador y de sus rasgos (duelist vs craven).
+
+namespace = ateoe_tourney
+
+character_event = {
+	id = ateoe_tourney.1
+	is_triggered_only = yes
+	title = ateoe_tourney_1_title
+	desc = ateoe_tourney_1_desc
+	picture = GFX_evt_ateoe_cath2_pageant
+
+	trigger = {
+		is_alive = yes
+		prisoner = no
+	}
+
+	immediate = {
+		create_character = {
+			name = "Kael"
+			female = no
+			culture = ROOT
+			religion = ROOT
+			martial = 14
+			trait = brave
+			trait = duelist
+			age = 28
+		}
+		new_character = {
+			save_event_target_as = ateoe_tourney_challenger
+		}
+		random_list = {
+			40 = { # victoria
+				trigger = { martial = 10 }
+				modifier = { factor = 2 trait = duelist }
+				modifier = { factor = 0.3 trait = craven }
+				character_event = { id = ateoe_tourney.10 days = 1 }
+			}
+			35 = { # victoria ajustada
+				character_event = { id = ateoe_tourney.11 days = 1 }
+			}
+			25 = { # derrota
+				modifier = { factor = 0.5 martial = 14 }
+				modifier = { factor = 2 trait = craven }
+				modifier = { factor = 0.4 trait = duelist }
+				character_event = { id = ateoe_tourney.12 days = 1 }
+			}
+		}
+	}
+
+	option = {
+		name = ateoe_tourney_1_o1
+		prestige = 150
+	}
+}
+
+# Victoria clara.
+character_event = {
+	id = ateoe_tourney.10
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+		is_alive = yes
+		prisoner = no
+	}
+
+	immediate = {
+		prestige = 400
+		if = {
+			limit = { NOT = { trait = duelist } }
+			add_trait = duelist
+		}
+		event_target:ateoe_tourney_challenger = { if = { limit = { is_alive = yes NOT = { character = ROOT } NOT = { trait = ateoe_conq_destiny } } death = yes } }
+	}
+}
+
+# Victoria ajustada.
+character_event = {
+	id = ateoe_tourney.11
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+		is_alive = yes
+		prisoner = no
+	}
+
+	immediate = {
+		prestige = 250
+		event_target:ateoe_tourney_challenger = { if = { limit = { is_alive = yes NOT = { character = ROOT } NOT = { trait = ateoe_conq_destiny } } death = yes } }
+	}
+}
+
+# Derrota: el retador se sale con la suya (o el jugador queda malherido).
+character_event = {
+	id = ateoe_tourney.12
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+		is_alive = yes
+		prisoner = no
+	}
+
+	immediate = {
+		prestige = -200
+		random_list = {
+			30 = { add_trait = wounded }
+			70 = { prestige = -100 }
+		}
+		event_target:ateoe_tourney_challenger = { if = { limit = { is_alive = yes NOT = { character = ROOT } NOT = { trait = ateoe_conq_destiny } } death = yes } }
+	}
+}

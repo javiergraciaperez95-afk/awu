@@ -1,0 +1,2166 @@
+# =============================================================================
+# H29 Shard 'au' - Australia, Sahul First Nations, Outback & Broome Events
+# Namespace: ateoe_h29_au (49 events across 27 decisions)
+# =============================================================================
+
+namespace = ateoe_h29_au
+
+# =============================================================================
+# 1. MANTLE OF SAFETY (.1-.3, .4-.5, .6)
+# =============================================================================
+
+# .1 [TP3] Pedal-Radio Medical Run: Numbered Tin Chest Distress Call
+character_event = {
+	id = ateoe_h29_au.1
+	title = EVTTITLE_ATEOE_H29_AU_1
+	desc = EVTDESC_ATEOE_H29_AU_1
+	picture = GFX_evt_plague_doctor
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_1
+		set_character_flag = h29_au_mantle_fast
+		piety = 20
+		custom_tooltip = { text = ateoe_h29_au_evt_1_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.2 days = 35 random = 15 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_1
+		set_character_flag = h29_au_mantle_convoy
+		wealth = -20
+		piety = 30
+		custom_tooltip = { text = ateoe_h29_au_evt_1_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.2 days = 42 random = 15 }
+		}
+	}
+}
+
+# .2 [TP4 SETBACK] Flash Flood Cuts the Causeway Between Two Sick Camps
+character_event = {
+	id = ateoe_h29_au.2
+	title = EVTTITLE_ATEOE_H29_AU_2
+	desc = EVTDESC_ATEOE_H29_AU_2
+	picture = GFX_evt_awu_22_monsoon_deluge_clouds
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_2
+		random_list = {
+			60 = {
+				modifier = { factor = 1.3 has_character_flag = h29_au_mantle_convoy }
+				set_character_flag = h29_au_mantle_hero
+				piety = 55
+				prestige = 30
+				if = {
+					limit = { NOT = { has_artifact = ateoe_h29_au_art_medical_chest } }
+					add_artifact = ateoe_h29_au_art_medical_chest
+				}
+			}
+			40 = {
+				set_character_flag = h29_au_mantle_lost
+				prestige = -25
+				capital_scope = {
+					add_province_modifier = { name = ateoe_h29_au_pm_mantle_shortage years = 4 }
+				}
+			}
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.3 days = 30 random = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_2
+		set_character_flag = h29_au_mantle_triage
+		add_character_modifier = { name = ateoe_h29_au_dm_mantle_triage years = 6 }
+		prestige = -15
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.3 days = 30 random = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_AU_2
+		set_character_flag = h29_au_mantle_hero
+		any_vassal = {
+			opinion = { modifier = ateoe_h29_au_op_commandeered_horses who = ROOT years = 6 }
+		}
+		piety = 35
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.3 days = 30 random = 12 }
+		}
+	}
+}
+
+# .3 [TP5 CLIMAX] Mud Drops on the Claypan; Return of the Circuit Warden
+character_event = {
+	id = ateoe_h29_au.3
+	title = EVTTITLE_ATEOE_H29_AU_3
+	desc = {
+		trigger = { has_character_flag = h29_au_mantle_hero }
+		text = EVTDESC_ATEOE_H29_AU_3
+	}
+	desc = {
+		trigger = { NOT = { has_character_flag = h29_au_mantle_hero } }
+		text = EVTDESC_ATEOE_H29_AU_3_ALT
+	}
+	picture = GFX_evt_awu_40_caravan_leaving_oasis
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_3
+		trigger = { has_character_flag = h29_au_mantle_hero }
+		add_character_modifier = { name = ateoe_h29_au_dm_mantle_vigil years = 8 }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_au_pm_mantle_sanitized years = 8 }
+		}
+		create_character = {
+			name = "Bronwyn"
+			random_traits = no
+			dynasty = none
+			female = yes
+			age = 34
+			religion = mantle_of_safety
+			culture = ROOT
+			attributes = { learning = 14 stewardship = 8 diplomacy = 9 martial = 5 intrigue = 4 }
+			trait = scholarly_theologian
+			trait = diligent
+			trait = patient
+			trait = kind
+		}
+		clr_character_flag = h29_au_mantle_fast
+		clr_character_flag = h29_au_mantle_convoy
+		clr_character_flag = h29_au_mantle_hero
+		clr_character_flag = h29_au_mantle_triage
+		clr_character_flag = h29_au_mantle_lost
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_AU_3
+		trigger = { NOT = { has_character_flag = h29_au_mantle_hero } }
+		if = {
+			limit = { has_character_flag = h29_au_mantle_triage }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_h29_au_pm_mantle_sanitized years = 5 }
+			}
+			piety = 25
+		}
+		else = {
+			piety = 20
+			wealth = -15
+		}
+		clr_character_flag = h29_au_mantle_fast
+		clr_character_flag = h29_au_mantle_convoy
+		clr_character_flag = h29_au_mantle_hero
+		clr_character_flag = h29_au_mantle_triage
+		clr_character_flag = h29_au_mantle_lost
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_3
+		piety = 45
+		if = {
+			limit = { NOT = { has_character_flag = h29_au_mantle_lost } }
+			add_character_modifier = { name = ateoe_h29_au_dm_mantle_vigil years = 6 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_h29_au_pm_mantle_sanitized years = 6 }
+			}
+		}
+		clr_character_flag = h29_au_mantle_fast
+		clr_character_flag = h29_au_mantle_convoy
+		clr_character_flag = h29_au_mantle_hero
+		clr_character_flag = h29_au_mantle_triage
+		clr_character_flag = h29_au_mantle_lost
+	}
+}
+
+# .4 [Targetted Step 1] Mantle Relief Rider Reaches Target's Holding
+character_event = {
+	id = ateoe_h29_au.4
+	title = EVTTITLE_ATEOE_H29_AU_4
+	desc = EVTDESC_ATEOE_H29_AU_4
+	picture = GFX_evt_merchant_caravan
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_4
+		set_character_flag = h29_au_relief_medicine
+		custom_tooltip = { text = ateoe_h29_au_evt_4_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.5 days = 25 random = 10 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_4
+		set_character_flag = h29_au_relief_bore
+		custom_tooltip = { text = ateoe_h29_au_evt_4_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.5 days = 25 random = 10 }
+		}
+	}
+}
+
+# .5 [Targetted Step 2] Station Overseer Contests the Bore Truce
+character_event = {
+	id = ateoe_h29_au.5
+	title = EVTTITLE_ATEOE_H29_AU_5
+	desc = EVTDESC_ATEOE_H29_AU_5
+	picture = GFX_evt_courtiers_talking
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_5
+		piety = 35
+		if = {
+			limit = { event_target:h29_au_relief_target = { is_alive = yes } }
+			event_target:h29_au_relief_target = {
+				opinion = { modifier = ateoe_h29_au_op_mantle_rescued who = ROOT years = 10 }
+				if = {
+					limit = {
+						ROOT = { has_character_flag = h29_au_relief_medicine }
+						OR = { trait = ill trait = wounded trait = pneumonic trait = stressed }
+					}
+					random_list = {
+						75 = {
+							remove_trait = ill
+							remove_trait = wounded
+							remove_trait = pneumonic
+							remove_trait = stressed
+						}
+						25 = {
+							add_character_modifier = { name = ateoe_h29_au_dm_mantle_vigil years = 4 }
+						}
+					}
+				}
+				if = {
+					limit = { is_landed = yes }
+					capital_scope = {
+						add_province_modifier = { name = ateoe_h29_au_pm_bore_truce years = 8 }
+					}
+				}
+			}
+		}
+		clr_character_flag = h29_au_relief_medicine
+		clr_character_flag = h29_au_relief_bore
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_5
+		wealth = 35
+		piety = -20
+		if = {
+			limit = { event_target:h29_au_relief_target = { is_alive = yes } }
+			event_target:h29_au_relief_target = {
+				opinion = { modifier = ateoe_h29_au_op_mantle_refused who = ROOT years = 8 }
+			}
+		}
+		clr_character_flag = h29_au_relief_medicine
+		clr_character_flag = h29_au_relief_bore
+	}
+}
+
+# .6 [Settlement] Consecrate Pedal-Radio Relay Shed & Bore Sanctuary
+character_event = {
+	id = ateoe_h29_au.6
+	title = EVTTITLE_ATEOE_H29_AU_6
+	desc = EVTDESC_ATEOE_H29_AU_6
+	picture = GFX_evt_castle_construction
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_6
+		wealth = -20
+		piety = 35
+		event_target:h29_au_relay_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_relay_sanctuary years = 12 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_au_art_pedal_transceiver } }
+			add_artifact = ateoe_h29_au_art_pedal_transceiver
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_6
+		wealth = 30
+		piety = -15
+		event_target:h29_au_relay_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_relay_sanctuary years = 10 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_AU_6
+		prestige = 30
+		event_target:h29_au_relay_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_relay_sanctuary years = 10 }
+		}
+		spawn_unit = {
+			province = event_target:h29_au_relay_prov
+			home = event_target:h29_au_relay_prov
+			owner = ROOT
+			earmark = ateoe_h29_au_mantle_riders
+			reinforces = no
+			cannot_inherit = yes
+			troops = {
+				light_cavalry = { 180 180 }
+			}
+		}
+	}
+}
+
+# =============================================================================
+# 2. SHINJU-BUGARRIGARRA (.10-.12, .13-.14, .15)
+# =============================================================================
+
+# .10 [TP3] O'Bon Floating Lanterns & Opening the Tide Ledger
+character_event = {
+	id = ateoe_h29_au.10
+	title = EVTTITLE_ATEOE_H29_AU_10
+	desc = EVTDESC_ATEOE_H29_AU_10
+	picture = GFX_evt_ateoe_stock_canoe_moonrise
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_10
+		set_character_flag = h29_au_shinju_cautious
+		piety = 30
+		custom_tooltip = { text = ateoe_h29_au_evt_10_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.11 days = 40 random = 15 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_10
+		set_character_flag = h29_au_shinju_greedy
+		wealth = 35
+		piety = -15
+		custom_tooltip = { text = ateoe_h29_au_evt_10_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.11 days = 35 random = 15 }
+		}
+	}
+}
+
+# .11 [TP4 SETBACK] Tropical Cyclone Strikes the Pearling Fleet on the Reef
+character_event = {
+	id = ateoe_h29_au.11
+	title = EVTTITLE_ATEOE_H29_AU_11
+	desc = EVTDESC_ATEOE_H29_AU_11
+	picture = GFX_evt_awu_21_monsoon_ocean_storm
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_11
+		set_character_flag = h29_au_saved_divers
+		wealth = -25
+		random_list = {
+			70 = {
+				modifier = { factor = 1.3 has_character_flag = h29_au_shinju_cautious }
+				piety = 70
+				prestige = 30
+				if = {
+					limit = { NOT = { has_artifact = ateoe_h29_au_art_lugger_compass } }
+					add_artifact = ateoe_h29_au_art_lugger_compass
+				}
+			}
+			30 = {
+				wealth = -25
+				piety = 40
+			}
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.12 days = 30 random = 10 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_11
+		set_character_flag = h29_au_saved_shell
+		wealth = 75
+		piety = -60
+		any_vassal = {
+			opinion = { modifier = ateoe_h29_au_op_abandoned_divers who = ROOT years = 8 }
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.12 days = 30 random = 10 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_AU_11
+		set_character_flag = h29_au_saved_divers
+		random_list = {
+			55 = {
+				modifier = { factor = 1.4 martial = 10 }
+				wealth = 40
+				prestige = 60
+				piety = 45
+				if = {
+					limit = { NOT = { has_artifact = ateoe_h29_au_art_lugger_compass } }
+					add_artifact = ateoe_h29_au_art_lugger_compass
+				}
+			}
+			45 = {
+				add_trait = wounded
+				piety = 50
+				prestige = 25
+			}
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.12 days = 30 random = 10 }
+		}
+	}
+}
+
+# .12 [TP5 CLIMAX] Low Water at the Divers' Cemetery; Closing the Tide Ledger
+character_event = {
+	id = ateoe_h29_au.12
+	title = EVTTITLE_ATEOE_H29_AU_12
+	desc = {
+		trigger = { has_character_flag = h29_au_saved_divers }
+		text = EVTDESC_ATEOE_H29_AU_12
+	}
+	desc = {
+		trigger = { NOT = { has_character_flag = h29_au_saved_divers } }
+		text = EVTDESC_ATEOE_H29_AU_12_ALT
+	}
+	picture = GFX_evt_awu_52_oceania_australis_coast
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_12
+		trigger = { has_character_flag = h29_au_saved_divers }
+		add_character_modifier = { name = ateoe_h29_au_dm_shinju_mercy years = 8 }
+		create_character = {
+			name = "Kazuo"
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 36
+			religion = shinju_syncretic
+			culture = shinju_broome
+			attributes = { stewardship = 13 martial = 11 diplomacy = 8 learning = 7 intrigue = 6 }
+			trait = fortune_builder
+			trait = brave
+			trait = patient
+			trait = gregarious
+		}
+		clr_character_flag = h29_au_shinju_cautious
+		clr_character_flag = h29_au_shinju_greedy
+		clr_character_flag = h29_au_saved_divers
+		clr_character_flag = h29_au_saved_shell
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_AU_12
+		trigger = { NOT = { has_character_flag = h29_au_saved_divers } }
+		add_character_modifier = { name = ateoe_h29_au_dm_shinju_cold_haul years = 7 }
+		wealth = -35
+		piety = 30
+		clr_character_flag = h29_au_shinju_cautious
+		clr_character_flag = h29_au_shinju_greedy
+		clr_character_flag = h29_au_saved_divers
+		clr_character_flag = h29_au_saved_shell
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_12
+		if = {
+			limit = { has_character_flag = h29_au_saved_divers }
+			add_character_modifier = { name = ateoe_h29_au_dm_shinju_mercy years = 6 }
+			wealth = 25
+		}
+		else = {
+			add_character_modifier = { name = ateoe_h29_au_dm_shinju_cold_haul years = 7 }
+			wealth = 35
+			prestige = -20
+		}
+		clr_character_flag = h29_au_shinju_cautious
+		clr_character_flag = h29_au_shinju_greedy
+		clr_character_flag = h29_au_saved_divers
+		clr_character_flag = h29_au_saved_shell
+	}
+}
+
+# .13 [Targetted Step 1] Negotiating Mixed-Crew Lugger Shifts
+character_event = {
+	id = ateoe_h29_au.13
+	title = EVTTITLE_ATEOE_H29_AU_13
+	desc = EVTDESC_ATEOE_H29_AU_13
+	picture = GFX_evt_awu_12_maritime_port_merchants
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_13
+		set_character_flag = h29_au_dive_fair
+		custom_tooltip = { text = ateoe_h29_au_evt_13_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.14 days = 30 random = 10 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_13
+		set_character_flag = h29_au_dive_skim
+		custom_tooltip = { text = ateoe_h29_au_evt_13_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.14 days = 30 random = 10 }
+		}
+	}
+}
+
+# .14 [Targetted Step 2] Dispute Over Bends-Compensation & Lead Weights
+character_event = {
+	id = ateoe_h29_au.14
+	title = EVTTITLE_ATEOE_H29_AU_14
+	desc = EVTDESC_ATEOE_H29_AU_14
+	picture = GFX_evt_awu_14_maritime_shellfish_tide
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_14
+		add_character_modifier = { name = ateoe_h29_au_dm_shinju_dive_pool years = 8 }
+		piety = 25
+		if = {
+			limit = { event_target:h29_au_dive_partner = { is_alive = yes } }
+			event_target:h29_au_dive_partner = {
+				opinion = { modifier = ateoe_h29_au_op_pearl_partner who = ROOT years = 10 }
+			}
+		}
+		clr_character_flag = h29_au_dive_fair
+		clr_character_flag = h29_au_dive_skim
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_14
+		wealth = 60
+		piety = -25
+		if = {
+			limit = { event_target:h29_au_dive_partner = { is_alive = yes } }
+			event_target:h29_au_dive_partner = {
+				opinion = { modifier = ateoe_h29_au_op_pearl_cheated who = ROOT years = 10 }
+			}
+		}
+		clr_character_flag = h29_au_dive_fair
+		clr_character_flag = h29_au_dive_skim
+	}
+}
+
+# .15 [Settlement] Tidal Careenage & Pearl-Shell Shrine
+character_event = {
+	id = ateoe_h29_au.15
+	title = EVTTITLE_ATEOE_H29_AU_15
+	desc = EVTDESC_ATEOE_H29_AU_15
+	picture = GFX_evt_ateoe_stock_canoe_reef_light
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_15
+		event_target:h29_au_careen_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_pearl_careenage years = 12 }
+		}
+		spawn_fleet = {
+			province = closest
+			owner = ROOT
+			earmark = ateoe_h29_au_shinju_luggers
+			cannot_inherit = yes
+			troops = {
+				galleys = { 12 12 }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_15
+		piety = 45
+		event_target:h29_au_careen_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_pearl_careenage years = 12 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_au_art_tide_ledger } }
+			add_artifact = ateoe_h29_au_art_tide_ledger
+		}
+	}
+}
+
+# =============================================================================
+# 3. saltway-WUNGGURR (+ REFORMED) - ICIP-Respectful Territorial Law (.20-.26)
+# =============================================================================
+
+# .20 [TP3] Build-up Heat: Seasonal Waterhole Truce Inspection
+character_event = {
+	id = ateoe_h29_au.20
+	title = EVTTITLE_ATEOE_H29_AU_20
+	desc = EVTDESC_ATEOE_H29_AU_20
+	picture = GFX_evt_elder_council
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_20
+		set_character_flag = h29_au_wunggurr_open
+		piety = 25
+		custom_tooltip = { text = ateoe_h29_au_evt_20_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.21 days = 35 random = 15 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_20
+		set_character_flag = h29_au_wunggurr_strict
+		prestige = 25
+		custom_tooltip = { text = ateoe_h29_au_evt_20_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.21 days = 35 random = 15 }
+		}
+	}
+}
+
+# .21 [TP4 SETBACK] Trespassers Foul a Protected Wunggurr Spring Before the Rains
+character_event = {
+	id = ateoe_h29_au.21
+	title = EVTTITLE_ATEOE_H29_AU_21
+	desc = EVTDESC_ATEOE_H29_AU_21
+	picture = GFX_evt_tribal_lands
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_21
+		set_character_flag = h29_au_wunggurr_law
+		prestige = -25
+		random_list = {
+			70 = {
+				modifier = { factor = 1.3 has_character_flag = h29_au_wunggurr_open }
+				piety = 55
+				any_vassal = {
+					opinion = { modifier = ateoe_h29_au_op_just_custodian who = ROOT years = 10 }
+				}
+			}
+			30 = {
+				prestige = -20
+				piety = 30
+			}
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.22 days = 30 random = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_21
+		set_character_flag = h29_au_wunggurr_force
+		prestige = 60
+		piety = -50
+		any_vassal = {
+			opinion = { modifier = ateoe_h29_au_op_truce_breaker who = ROOT years = 8 }
+		}
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					earmark = ateoe_h29_au_wunggurr_spears
+					reinforces = no
+					cannot_inherit = yes
+					troops = {
+						light_infantry = { 150 150 }
+						archers = { 100 100 }
+					}
+				}
+			}
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.22 days = 30 random = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_AU_21
+		set_character_flag = h29_au_wunggurr_law
+		wealth = -40
+		piety = 70
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_au_art_boab_vessel } }
+			add_artifact = ateoe_h29_au_art_boab_vessel
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.22 days = 30 random = 12 }
+		}
+	}
+}
+
+# .22 [TP5 CLIMAX] First Monsoon Thunder Over the Sandstone Scarps
+character_event = {
+	id = ateoe_h29_au.22
+	title = EVTTITLE_ATEOE_H29_AU_22
+	desc = {
+		trigger = { has_character_flag = h29_au_wunggurr_law }
+		text = EVTDESC_ATEOE_H29_AU_22
+	}
+	desc = {
+		trigger = { NOT = { has_character_flag = h29_au_wunggurr_law } }
+		text = EVTDESC_ATEOE_H29_AU_22_ALT
+	}
+	picture = GFX_evt_awu_24_monsoon_falls_moonlight
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_22
+		trigger = { has_character_flag = h29_au_wunggurr_law }
+		add_character_modifier = { name = ateoe_h29_au_dm_wunggurr_custodian years = 8 }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_au_pm_wunggurr_water_law years = 8 }
+		}
+		create_character = {
+			name = "Mowaljarlai"
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 46
+			religion = ROOT
+			culture = ROOT
+			attributes = { diplomacy = 13 learning = 13 stewardship = 8 martial = 5 intrigue = 6 }
+			trait = scholarly_theologian
+			trait = just
+			trait = patient
+			trait = temperate
+		}
+		clr_character_flag = h29_au_wunggurr_open
+		clr_character_flag = h29_au_wunggurr_strict
+		clr_character_flag = h29_au_wunggurr_law
+		clr_character_flag = h29_au_wunggurr_force
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_AU_22
+		trigger = { NOT = { has_character_flag = h29_au_wunggurr_law } }
+		add_character_modifier = { name = ateoe_h29_au_dm_wunggurr_hard_border years = 7 }
+		prestige = 30
+		clr_character_flag = h29_au_wunggurr_open
+		clr_character_flag = h29_au_wunggurr_strict
+		clr_character_flag = h29_au_wunggurr_law
+		clr_character_flag = h29_au_wunggurr_force
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_22
+		if = {
+			limit = { has_character_flag = h29_au_wunggurr_law }
+			add_character_modifier = { name = ateoe_h29_au_dm_wunggurr_custodian years = 6 }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_h29_au_pm_wunggurr_water_law years = 6 }
+			}
+			piety = 30
+		}
+		else = {
+			add_character_modifier = { name = ateoe_h29_au_dm_wunggurr_hard_border years = 6 }
+			piety = 25
+		}
+		clr_character_flag = h29_au_wunggurr_open
+		clr_character_flag = h29_au_wunggurr_strict
+		clr_character_flag = h29_au_wunggurr_law
+		clr_character_flag = h29_au_wunggurr_force
+	}
+}
+
+# .23 [Targetted Step 1] Barnman Healer & Mediator Arrives
+character_event = {
+	id = ateoe_h29_au.23
+	title = EVTTITLE_ATEOE_H29_AU_23
+	desc = EVTDESC_ATEOE_H29_AU_23
+	picture = GFX_evt_elder_council
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_23
+		set_character_flag = h29_au_barnman_heal
+		custom_tooltip = { text = ateoe_h29_au_evt_23_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.24 days = 25 random = 10 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_23
+		set_character_flag = h29_au_barnman_law
+		custom_tooltip = { text = ateoe_h29_au_evt_23_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.24 days = 25 random = 10 }
+		}
+	}
+}
+
+# .24 [Targetted Step 2] Bush-Smoke Healing or Country Arbitration Outcome
+character_event = {
+	id = ateoe_h29_au.24
+	title = EVTTITLE_ATEOE_H29_AU_24
+	desc = EVTDESC_ATEOE_H29_AU_24
+	picture = GFX_evt_tribal_lands
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_24
+		piety = 30
+		if = {
+			limit = { has_character_flag = h29_au_barnman_heal }
+			add_character_modifier = { name = ateoe_h29_au_dm_barnman_smoke years = 6 }
+			if = {
+				limit = { event_target:h29_au_barnman_target = { is_alive = yes } }
+				event_target:h29_au_barnman_target = {
+					opinion = { modifier = ateoe_h29_au_op_barnman_accord who = ROOT years = 10 }
+					if = {
+						limit = { OR = { trait = ill trait = stressed trait = depressed } }
+						random_list = {
+							75 = {
+								remove_trait = ill
+								remove_trait = stressed
+								remove_trait = depressed
+							}
+							25 = {
+								add_character_modifier = { name = ateoe_h29_au_dm_barnman_smoke years = 4 }
+							}
+						}
+					}
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { event_target:h29_au_barnman_target = { is_alive = yes } }
+				event_target:h29_au_barnman_target = {
+					opinion = { modifier = ateoe_h29_au_op_barnman_accord who = ROOT years = 10 }
+					if = {
+						limit = { is_landed = yes }
+						capital_scope = {
+							add_province_modifier = { name = ateoe_h29_au_pm_wunggurr_water_law years = 6 }
+						}
+					}
+				}
+			}
+		}
+		clr_character_flag = h29_au_barnman_heal
+		clr_character_flag = h29_au_barnman_law
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_24
+		wealth = -15
+		piety = 45
+		add_character_modifier = { name = ateoe_h29_au_dm_barnman_smoke years = 8 }
+		if = {
+			limit = { event_target:h29_au_barnman_target = { is_alive = yes } }
+			event_target:h29_au_barnman_target = {
+				opinion = { modifier = ateoe_h29_au_op_barnman_accord who = ROOT years = 10 }
+			}
+		}
+		clr_character_flag = h29_au_barnman_heal
+		clr_character_flag = h29_au_barnman_law
+	}
+}
+
+# .25 [Title Step 1] Cool-Season Mosaic Burning (Season-Aware!)
+character_event = {
+	id = ateoe_h29_au.25
+	title = EVTTITLE_ATEOE_H29_AU_25
+	desc = EVTDESC_ATEOE_H29_AU_25
+	picture = GFX_evt_hunting_scene
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_25
+		if = {
+			limit = {
+				month = 4
+				NOT = { month = 8 }
+			}
+			piety = 35
+			prestige = 25
+			event_target:h29_au_burn_prov = {
+				add_province_modifier = { name = ateoe_h29_au_pm_mosaic_burn years = 10 }
+			}
+		}
+		else_if = {
+			limit = {
+				month = 8
+				NOT = { month = 11 }
+			}
+			custom_tooltip = { text = ateoe_h29_au_evt_25_hot_tt }
+			hidden_tooltip = {
+				character_event = { id = ateoe_h29_au.26 days = 15 random = 10 }
+			}
+		}
+		else = {
+			piety = 20
+			event_target:h29_au_burn_prov = {
+				add_province_modifier = { name = ateoe_h29_au_pm_mosaic_burn years = 8 }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_25
+		random_list = {
+			50 = {
+				prestige = 45
+				wealth = 20
+				event_target:h29_au_burn_prov = {
+					add_province_modifier = { name = ateoe_h29_au_pm_mosaic_burn years = 10 }
+				}
+			}
+			50 = {
+				custom_tooltip = { text = ateoe_h29_au_evt_25_hot_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_h29_au.26 days = 15 random = 8 }
+				}
+			}
+		}
+	}
+}
+
+# .26 [Title Step 2 SETBACK] Afternoon Gusts Jump the Firebreak
+character_event = {
+	id = ateoe_h29_au.26
+	title = EVTTITLE_ATEOE_H29_AU_26
+	desc = EVTDESC_ATEOE_H29_AU_26
+	picture = GFX_evt_awu_23_monsoon_volcanic_twilight
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_26
+		random_list = {
+			65 = {
+				prestige = 40
+				piety = 25
+				event_target:h29_au_burn_prov = {
+					add_province_modifier = { name = ateoe_h29_au_pm_mosaic_burn years = 8 }
+				}
+			}
+			35 = {
+				wealth = -25
+				event_target:h29_au_burn_prov = {
+					add_province_modifier = { name = ateoe_h29_au_pm_wildfire_scar years = 5 }
+				}
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_26
+		prestige = -20
+		event_target:h29_au_burn_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_wildfire_scar years = 4 }
+		}
+	}
+}
+
+# =============================================================================
+# 4. JARRAKAN (.30-.31, .32-.33)
+# =============================================================================
+
+# .30 [Menu 06 Step 1] Silt Chokes the Old Ord River Sluice Gates
+character_event = {
+	id = ateoe_h29_au.30
+	title = EVTTITLE_ATEOE_H29_AU_30
+	desc = EVTDESC_ATEOE_H29_AU_30
+	picture = GFX_evt_ateoe_stock_otter_river_village
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_30
+		set_character_flag = h29_au_ord_billabong
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_au_pm_ord_floodplain years = 9 }
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.31 days = 40 random = 15 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_30
+		set_character_flag = h29_au_ord_ditches
+		wealth = 35
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_au_pm_ord_irrigation years = 9 }
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.31 days = 40 random = 15 }
+		}
+	}
+}
+
+# .31 [Menu 06 Step 2] Water-Rights Row on the China Wall Track
+character_event = {
+	id = ateoe_h29_au.31
+	title = EVTTITLE_ATEOE_H29_AU_31
+	desc = EVTDESC_ATEOE_H29_AU_31
+	picture = GFX_evt_council_quarrelling
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_31
+		if = {
+			limit = { has_character_flag = h29_au_ord_ditches }
+			wealth = -30
+			prestige = 30
+			piety = 25
+		}
+		else = {
+			prestige = 35
+			piety = 20
+		}
+		clr_character_flag = h29_au_ord_billabong
+		clr_character_flag = h29_au_ord_ditches
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_31
+		wealth = 30
+		prestige = -20
+		clr_character_flag = h29_au_ord_billabong
+		clr_character_flag = h29_au_ord_ditches
+	}
+}
+
+# .32 [Targetted Step 1] Inter-Country Ochre & Transit Message Stick
+character_event = {
+	id = ateoe_h29_au.32
+	title = EVTTITLE_ATEOE_H29_AU_32
+	desc = EVTDESC_ATEOE_H29_AU_32
+	picture = GFX_evt_emissary
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_32
+		prestige = 15
+		custom_tooltip = { text = ateoe_h29_au_evt_32_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.33 days = 30 random = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_32
+		wealth = -15
+		piety = 20
+		custom_tooltip = { text = ateoe_h29_au_evt_32_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.33 days = 30 random = 12 }
+		}
+	}
+}
+
+# .33 [Targetted Step 2] Neighbor's Outrider Caught Hunting Off the Track
+character_event = {
+	id = ateoe_h29_au.33
+	title = EVTTITLE_ATEOE_H29_AU_33
+	desc = EVTDESC_ATEOE_H29_AU_33
+	picture = GFX_evt_hunting_scene
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_33
+		prestige = 35
+		wealth = 20
+		if = {
+			limit = { event_target:h29_au_transit_neighbor = { is_alive = yes } }
+			event_target:h29_au_transit_neighbor = {
+				opinion = { modifier = ateoe_h29_au_op_country_passport who = ROOT years = 10 }
+				reverse_opinion = { modifier = ateoe_h29_au_op_country_passport who = ROOT years = 10 }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_33
+		wealth = 45
+		prestige = 15
+		if = {
+			limit = { event_target:h29_au_transit_neighbor = { is_alive = yes } }
+			event_target:h29_au_transit_neighbor = {
+				opinion = { modifier = ateoe_h29_au_op_transit_breach who = ROOT years = 8 }
+			}
+		}
+	}
+}
+
+# =============================================================================
+# 5. YAPA-BARKLY (.35-.36, .37)
+# =============================================================================
+
+# .35 [Menu 06 Step 1] Subsection Skin-Name Arbitration Across the Mulga Creek
+character_event = {
+	id = ateoe_h29_au.35
+	title = EVTTITLE_ATEOE_H29_AU_35
+	desc = EVTDESC_ATEOE_H29_AU_35
+	picture = GFX_evt_elder_council
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_35
+		set_character_flag = h29_au_yapa_kin
+		prestige = -15
+		add_character_modifier = { name = ateoe_h29_au_dm_yapa_skin_accord years = 8 }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.36 days = 35 random = 15 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_35
+		set_character_flag = h29_au_yapa_fine
+		wealth = 50
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.36 days = 35 random = 15 }
+		}
+	}
+}
+
+# .36 [Menu 06 Step 2] Hospitality Tested on the Dry Tanami Track
+character_event = {
+	id = ateoe_h29_au.36
+	title = EVTTITLE_ATEOE_H29_AU_36
+	desc = {
+		trigger = { has_character_flag = h29_au_yapa_kin }
+		text = EVTDESC_ATEOE_H29_AU_36
+	}
+	desc = {
+		trigger = { NOT = { has_character_flag = h29_au_yapa_kin } }
+		text = EVTDESC_ATEOE_H29_AU_36_ALT
+	}
+	picture = GFX_evt_desert
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_36
+		trigger = { has_character_flag = h29_au_yapa_kin }
+		prestige = 45
+		create_character = {
+			name = "Napaljarri"
+			random_traits = no
+			dynasty = none
+			female = yes
+			age = 38
+			religion = ROOT
+			culture = yapa_barkly
+			attributes = { diplomacy = 14 stewardship = 9 learning = 9 martial = 5 intrigue = 7 }
+			trait = charismatic_negotiator
+			trait = just
+			trait = gregarious
+			trait = patient
+		}
+		clr_character_flag = h29_au_yapa_kin
+		clr_character_flag = h29_au_yapa_fine
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_AU_36
+		trigger = { NOT = { has_character_flag = h29_au_yapa_kin } }
+		wealth = -20
+		add_character_modifier = { name = ateoe_h29_au_dm_yapa_tax_grudge years = 6 }
+		clr_character_flag = h29_au_yapa_kin
+		clr_character_flag = h29_au_yapa_fine
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_36
+		if = {
+			limit = { has_character_flag = h29_au_yapa_kin }
+			prestige = 30
+			wealth = 25
+		}
+		else = {
+			prestige = -25
+			add_character_modifier = { name = ateoe_h29_au_dm_yapa_tax_grudge years = 5 }
+		}
+		clr_character_flag = h29_au_yapa_kin
+		clr_character_flag = h29_au_yapa_fine
+	}
+}
+
+# .37 [Title] Clean Desert Soaks & Mitchell-Grass Seed Flats
+character_event = {
+	id = ateoe_h29_au.37
+	title = EVTTITLE_ATEOE_H29_AU_37
+	desc = EVTDESC_ATEOE_H29_AU_37
+	picture = GFX_evt_sand_desert
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_37
+		event_target:h29_au_yapa_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_yapa_soaks years = 12 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_au_art_barkly_charter } }
+			add_artifact = ateoe_h29_au_art_barkly_charter
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_37
+		prestige = 40
+		event_target:h29_au_yapa_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_yapa_soaks years = 12 }
+		}
+		spawn_unit = {
+			province = event_target:h29_au_yapa_prov
+			home = event_target:h29_au_yapa_prov
+			owner = ROOT
+			earmark = ateoe_h29_au_yapa_scouts
+			reinforces = no
+			cannot_inherit = yes
+			troops = {
+				archers = { 120 120 }
+				light_infantry = { 100 100 }
+			}
+		}
+	}
+}
+
+# =============================================================================
+# 6. GARAWA-GULF (.40-.41, .42)
+# =============================================================================
+
+# .40 [Menu 06 Step 1] Repairing Gulf Stone Fish-Weirs Before The Wet
+character_event = {
+	id = ateoe_h29_au.40
+	title = EVTTITLE_ATEOE_H29_AU_40
+	desc = EVTDESC_ATEOE_H29_AU_40
+	picture = GFX_evt_ateoe_stock_canoe_waiting_boats
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_40
+		prestige = 20
+		custom_tooltip = { text = ateoe_h29_au_evt_40_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.41 days = 42 random = 15 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_40
+		wealth = 20
+		custom_tooltip = { text = ateoe_h29_au_evt_40_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.41 days = 36 random = 15 }
+		}
+	}
+}
+
+# .41 [Menu 06 Step 2] King Tide & Crocodile Breach; Makassan Prahu in the Creek
+character_event = {
+	id = ateoe_h29_au.41
+	title = EVTTITLE_ATEOE_H29_AU_41
+	desc = EVTDESC_ATEOE_H29_AU_41
+	picture = GFX_evt_ateoe_stock_canoe_misty_bay
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_41
+		wealth = 45
+		piety = -15
+		add_character_modifier = { name = ateoe_h29_au_dm_gulf_trepang_trade years = 8 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_41
+		prestige = 45
+		if = {
+			limit = { capital_scope = { port = yes } }
+			spawn_fleet = {
+				province = closest
+				owner = ROOT
+				earmark = ateoe_h29_au_gulf_skiffs
+				cannot_inherit = yes
+				troops = {
+					galleys = { 8 8 }
+				}
+			}
+		}
+		else = {
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						earmark = ateoe_h29_au_gulf_boatmen
+						reinforces = no
+						cannot_inherit = yes
+						troops = {
+							light_infantry = { 160 160 }
+						}
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_AU_41
+		piety = 25
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_au_pm_gulf_fish_weirs years = 10 }
+		}
+	}
+}
+
+# .42 [Settlement] Caulk Wet-Season River Skiffs & Stilt Stores
+character_event = {
+	id = ateoe_h29_au.42
+	title = EVTTITLE_ATEOE_H29_AU_42
+	desc = EVTDESC_ATEOE_H29_AU_42
+	picture = GFX_evt_ateoe_stock_otter_refugees_deluge
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_42
+		wealth = 25
+		event_target:h29_au_barge_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_gulf_barges years = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_42
+		event_target:h29_au_barge_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_gulf_barges years = 12 }
+		}
+		spawn_unit = {
+			province = event_target:h29_au_barge_prov
+			home = event_target:h29_au_barge_prov
+			owner = ROOT
+			earmark = ateoe_h29_au_gulf_rangers
+			reinforces = no
+			cannot_inherit = yes
+			troops = {
+				light_infantry = { 140 140 }
+				archers = { 100 100 }
+			}
+		}
+	}
+}
+
+# =============================================================================
+# 7. WORRORRAN-BUNUBA (.45-.46, .47)
+# =============================================================================
+
+# .45 [Menu 06 Step 1] Posting the Windjana Limestone Gorge Watch
+character_event = {
+	id = ateoe_h29_au.45
+	title = EVTTITLE_ATEOE_H29_AU_45
+	desc = EVTDESC_ATEOE_H29_AU_45
+	picture = GFX_evt_awu_36_nature_cloudy_mountains
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_45
+		create_character = {
+			name = "Ellemarra"
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 31
+			religion = ROOT
+			culture = worrorran_bunuba
+			attributes = { martial = 15 intrigue = 9 diplomacy = 6 stewardship = 5 learning = 6 }
+			trait = skilled_tactician
+			trait = rough_terrain_leader
+			trait = trickster
+			trait = brave
+		}
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					earmark = ateoe_h29_au_bunuba_trackers
+					reinforces = no
+					cannot_inherit = yes
+					troops = {
+						light_infantry = { 160 160 }
+						archers = { 140 140 }
+					}
+				}
+			}
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.46 days = 35 random = 15 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_45
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_au_pm_gorge_defenses years = 10 }
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.46 days = 35 random = 15 }
+		}
+	}
+}
+
+# .46 [Menu 06 Step 2] Night Drovers Skirt the Fitzroy Limestone Narrows
+character_event = {
+	id = ateoe_h29_au.46
+	title = EVTTITLE_ATEOE_H29_AU_46
+	desc = EVTDESC_ATEOE_H29_AU_46
+	picture = GFX_evt_melee
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_46
+		random_list = {
+			70 = {
+				prestige = 60
+				wealth = 45
+				add_character_modifier = { name = ateoe_h29_au_dm_gorge_warden years = 8 }
+			}
+			30 = {
+				add_trait = wounded
+				prestige = 30
+				add_character_modifier = { name = ateoe_h29_au_dm_gorge_warden years = 6 }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_46
+		wealth = 55
+		prestige = 15
+	}
+}
+
+# .47 [Title] Inter-Country Pearl-Shell (Riji) & Stone Exchange
+character_event = {
+	id = ateoe_h29_au.47
+	title = EVTTITLE_ATEOE_H29_AU_47
+	desc = EVTDESC_ATEOE_H29_AU_47
+	picture = GFX_evt_market
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_47
+		prestige = 45
+		event_target:h29_au_riji_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_kimberley_exchange years = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_47
+		wealth = 45
+		event_target:h29_au_riji_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_kimberley_exchange years = 10 }
+		}
+	}
+}
+
+# =============================================================================
+# 8. BAMA RAINFOREST (.50-.51, .52)
+# =============================================================================
+
+# .50 [Menu 06 Step 1] Lawyer-Cane Baskets Anchored in Atherton Creeks
+character_event = {
+	id = ateoe_h29_au.50
+	title = EVTTITLE_ATEOE_H29_AU_50
+	desc = EVTDESC_ATEOE_H29_AU_50
+	picture = GFX_evt_mysterious_forest
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_50
+		set_character_flag = h29_au_bama_high
+		prestige = 15
+		custom_tooltip = { text = ateoe_h29_au_evt_50_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.51 days = 30 random = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_50
+		wealth = 20
+		custom_tooltip = { text = ateoe_h29_au_evt_50_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.51 days = 30 random = 12 }
+		}
+	}
+}
+
+# .51 [Menu 06 Step 2 SETBACK] Clay Slip Fouls the Nut-Leaching Creek
+character_event = {
+	id = ateoe_h29_au.51
+	title = EVTTITLE_ATEOE_H29_AU_51
+	desc = EVTDESC_ATEOE_H29_AU_51
+	picture = GFX_evt_awu_22_monsoon_deluge_clouds
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_51
+		wealth = -25
+		prestige = 25
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_au_pm_bama_nut_stores years = 10 }
+		}
+		clr_character_flag = h29_au_bama_high
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_51
+		random_list = {
+			55 = {
+				modifier = { factor = 1.3 has_character_flag = h29_au_bama_high }
+				wealth = 35
+				capital_scope = {
+					add_province_modifier = { name = ateoe_h29_au_pm_bama_nut_stores years = 9 }
+				}
+			}
+			45 = {
+				add_trait = ill
+				capital_scope = {
+					add_province_modifier = { name = ateoe_h29_au_pm_bama_sickness years = 4 }
+				}
+			}
+		}
+		clr_character_flag = h29_au_bama_high
+	}
+}
+
+# .52 [Settlement] Rainforest Pocket Clearings & Cairns Hardwood Boomerangs
+character_event = {
+	id = ateoe_h29_au.52
+	title = EVTTITLE_ATEOE_H29_AU_52
+	desc = EVTDESC_ATEOE_H29_AU_52
+	picture = GFX_evt_mysterious_forest
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_52
+		event_target:h29_au_bama_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_bama_clearings years = 12 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_au_art_bama_boomerang } }
+			add_artifact = ateoe_h29_au_art_bama_boomerang
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_52
+		event_target:h29_au_bama_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_bama_clearings years = 12 }
+		}
+		spawn_unit = {
+			province = event_target:h29_au_bama_prov
+			home = event_target:h29_au_bama_prov
+			owner = ROOT
+			earmark = ateoe_h29_au_bama_scouts
+			reinforces = no
+			cannot_inherit = yes
+			troops = {
+				archers = { 160 160 }
+				light_infantry = { 120 120 }
+			}
+		}
+	}
+}
+
+# =============================================================================
+# 9. MARTU SANDY (.55-.57, .58)
+# =============================================================================
+
+# .55 [TP3] Walking the Desert Jila Water-Chain
+character_event = {
+	id = ateoe_h29_au.55
+	title = EVTTITLE_ATEOE_H29_AU_55
+	desc = EVTDESC_ATEOE_H29_AU_55
+	picture = GFX_evt_sand_desert
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_55
+		set_character_flag = h29_au_martu_walk
+		prestige = 25
+		custom_tooltip = { text = ateoe_h29_au_evt_55_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.56 days = 35 random = 15 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_55
+		set_character_flag = h29_au_martu_scouts
+		wealth = -15
+		custom_tooltip = { text = ateoe_h29_au_evt_55_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.56 days = 35 random = 15 }
+		}
+	}
+}
+
+# .56 [TP4 SETBACK] Prospectors Camp Over the Jila; Escaped Fire in Spinifex
+character_event = {
+	id = ateoe_h29_au.56
+	title = EVTTITLE_ATEOE_H29_AU_56
+	desc = EVTDESC_ATEOE_H29_AU_56
+	picture = GFX_evt_awu_23_monsoon_volcanic_twilight
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_56
+		set_character_flag = h29_au_martu_saved
+		random_list = {
+			70 = {
+				modifier = { factor = 1.3 has_character_flag = h29_au_martu_walk }
+				prestige = 50
+				capital_scope = {
+					add_province_modifier = { name = ateoe_h29_au_pm_martu_jila_guarded years = 10 }
+				}
+				if = {
+					limit = { NOT = { has_artifact = ateoe_h29_au_art_soak_map } }
+					add_artifact = ateoe_h29_au_art_soak_map
+				}
+			}
+			30 = {
+				wealth = -25
+				prestige = 15
+			}
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.57 days = 30 random = 10 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_56
+		set_character_flag = h29_au_martu_harsh
+		wealth = 45
+		piety = -35
+		any_vassal = {
+			opinion = { modifier = ateoe_h29_au_op_desert_ruthless who = ROOT years = 8 }
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.57 days = 30 random = 10 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_AU_56
+		set_character_flag = h29_au_martu_deal
+		wealth = 35
+		add_character_modifier = { name = ateoe_h29_au_dm_martu_desert_pact years = 7 }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.57 days = 30 random = 10 }
+		}
+	}
+}
+
+# .57 [TP5 CLIMAX] Winter Rain on Black Spinifex Ash
+character_event = {
+	id = ateoe_h29_au.57
+	title = EVTTITLE_ATEOE_H29_AU_57
+	desc = {
+		trigger = { has_character_flag = h29_au_martu_saved }
+		text = EVTDESC_ATEOE_H29_AU_57
+	}
+	desc = {
+		trigger = { NOT = { has_character_flag = h29_au_martu_saved } }
+		text = EVTDESC_ATEOE_H29_AU_57_ALT
+	}
+	picture = GFX_evt_desert
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_57
+		trigger = { has_character_flag = h29_au_martu_saved }
+		add_character_modifier = { name = ateoe_h29_au_dm_martu_fire_keeper years = 8 }
+		create_character = {
+			name = "Jalurra"
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 33
+			religion = ROOT
+			culture = martu_sandy
+			attributes = { martial = 13 stewardship = 10 diplomacy = 7 learning = 7 intrigue = 8 }
+			trait = tough_soldier
+			trait = hunter
+			trait = patient
+			trait = stubborn
+		}
+		clr_character_flag = h29_au_martu_walk
+		clr_character_flag = h29_au_martu_scouts
+		clr_character_flag = h29_au_martu_saved
+		clr_character_flag = h29_au_martu_harsh
+		clr_character_flag = h29_au_martu_deal
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_AU_57
+		trigger = { NOT = { has_character_flag = h29_au_martu_saved } }
+		if = {
+			limit = { has_character_flag = h29_au_martu_deal }
+			capital_scope = {
+				add_province_modifier = { name = ateoe_h29_au_pm_martu_jila_guarded years = 6 }
+			}
+			prestige = 25
+		}
+		else = {
+			prestige = 30
+			piety = -10
+		}
+		clr_character_flag = h29_au_martu_walk
+		clr_character_flag = h29_au_martu_scouts
+		clr_character_flag = h29_au_martu_saved
+		clr_character_flag = h29_au_martu_harsh
+		clr_character_flag = h29_au_martu_deal
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_57
+		add_character_modifier = { name = ateoe_h29_au_dm_martu_fire_keeper years = 6 }
+		prestige = 20
+		clr_character_flag = h29_au_martu_walk
+		clr_character_flag = h29_au_martu_scouts
+		clr_character_flag = h29_au_martu_saved
+		clr_character_flag = h29_au_martu_harsh
+		clr_character_flag = h29_au_martu_deal
+	}
+}
+
+# .58 [Title] Patch-Burn Spinifex Sandplains
+character_event = {
+	id = ateoe_h29_au.58
+	title = EVTTITLE_ATEOE_H29_AU_58
+	desc = EVTDESC_ATEOE_H29_AU_58
+	picture = GFX_evt_desert
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_58
+		wealth = 30
+		event_target:h29_au_martu_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_martu_mosaic years = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_58
+		prestige = 40
+		event_target:h29_au_martu_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_martu_mosaic years = 12 }
+		}
+	}
+}
+
+# =============================================================================
+# 10. KRIOL STOCKMAN (.60-.62, .63)
+# =============================================================================
+
+# .60 [TP3] Dry-Season Muster: Bridles Dropped on the Homestead Rail
+character_event = {
+	id = ateoe_h29_au.60
+	title = EVTTITLE_ATEOE_H29_AU_60
+	desc = EVTDESC_ATEOE_H29_AU_60
+	picture = GFX_evt_awu_16_steppe_horse_stable_white
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_60
+		set_character_flag = h29_au_kriol_talk
+		prestige = -15
+		custom_tooltip = { text = ateoe_h29_au_evt_60_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.61 days = 35 random = 15 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_60
+		set_character_flag = h29_au_kriol_lock
+		wealth = 20
+		custom_tooltip = { text = ateoe_h29_au_evt_60_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.61 days = 35 random = 15 }
+		}
+	}
+}
+
+# .61 [TP4 SETBACK] Drought & Creek-Bed Walk-Off as the Cattle Buyer Arrives
+character_event = {
+	id = ateoe_h29_au.61
+	title = EVTTITLE_ATEOE_H29_AU_61
+	desc = EVTDESC_ATEOE_H29_AU_61
+	picture = GFX_evt_steppe_mercenaries
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_61
+		set_character_flag = h29_au_kriol_compact
+		wealth = -45
+		add_character_modifier = { name = ateoe_h29_au_dm_wave_hill_riders years = 10 }
+		any_vassal = {
+			opinion = { modifier = ateoe_h29_au_op_fair_boss who = ROOT years = 10 }
+		}
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					earmark = ateoe_h29_au_kriol_ringers
+					reinforces = no
+					cannot_inherit = yes
+					troops = {
+						light_cavalry = { 220 220 }
+					}
+				}
+			}
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.62 days = 30 random = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_61
+		set_character_flag = h29_au_kriol_scabs
+		wealth = 60
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_au_pm_station_walkoff years = 6 }
+		}
+		any_vassal = {
+			opinion = { modifier = ateoe_h29_au_op_scab_boss who = ROOT years = 10 }
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.62 days = 30 random = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_AU_61
+		set_character_flag = h29_au_kriol_compact
+		random_list = {
+			60 = {
+				modifier = { factor = 1.3 has_character_flag = h29_au_kriol_talk }
+				wealth = 40
+				prestige = 55
+				add_character_modifier = { name = ateoe_h29_au_dm_wave_hill_riders years = 7 }
+			}
+			40 = {
+				wealth = -25
+				prestige = -20
+			}
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.62 days = 30 random = 12 }
+		}
+	}
+}
+
+# .62 [TP5 CLIMAX] Billy-Tea Fire & Mouth-Organ by the River Yards
+character_event = {
+	id = ateoe_h29_au.62
+	title = EVTTITLE_ATEOE_H29_AU_62
+	desc = {
+		trigger = { has_character_flag = h29_au_kriol_compact }
+		text = EVTDESC_ATEOE_H29_AU_62
+	}
+	desc = {
+		trigger = { NOT = { has_character_flag = h29_au_kriol_compact } }
+		text = EVTDESC_ATEOE_H29_AU_62_ALT
+	}
+	picture = GFX_evt_awu_17_steppe_horse_stable_dark
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_62
+		trigger = { has_character_flag = h29_au_kriol_compact }
+		prestige = 40
+		create_character = {
+			name = "Lingiari"
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 42
+			religion = ROOT
+			culture = kriol_stockman
+			attributes = { martial = 14 diplomacy = 11 stewardship = 9 learning = 6 intrigue = 5 }
+			trait = skilled_tactician
+			trait = just
+			trait = stubborn
+			trait = organizer
+		}
+		clr_character_flag = h29_au_kriol_talk
+		clr_character_flag = h29_au_kriol_lock
+		clr_character_flag = h29_au_kriol_compact
+		clr_character_flag = h29_au_kriol_scabs
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_62
+		trigger = { has_character_flag = h29_au_kriol_compact }
+		prestige = 30
+		wealth = 20
+		clr_character_flag = h29_au_kriol_talk
+		clr_character_flag = h29_au_kriol_lock
+		clr_character_flag = h29_au_kriol_compact
+		clr_character_flag = h29_au_kriol_scabs
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_AU_62
+		trigger = { NOT = { has_character_flag = h29_au_kriol_compact } }
+		wealth = 25
+		prestige = -25
+		clr_character_flag = h29_au_kriol_talk
+		clr_character_flag = h29_au_kriol_lock
+		clr_character_flag = h29_au_kriol_compact
+		clr_character_flag = h29_au_kriol_scabs
+	}
+	option = {
+		name = EVTOPTD_ATEOE_H29_AU_62
+		trigger = { NOT = { has_character_flag = h29_au_kriol_compact } }
+		prestige = -15
+		clr_character_flag = h29_au_kriol_talk
+		clr_character_flag = h29_au_kriol_lock
+		clr_character_flag = h29_au_kriol_compact
+		clr_character_flag = h29_au_kriol_scabs
+	}
+}
+
+# .63 [Targetted] Appointing the Head Stockman Ringer in the Round Yard
+character_event = {
+	id = ateoe_h29_au.63
+	title = EVTTITLE_ATEOE_H29_AU_63
+	desc = EVTDESC_ATEOE_H29_AU_63
+	picture = GFX_evt_awu_18_steppe_kamo_horse_race
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_63
+		add_character_modifier = { name = ateoe_h29_au_dm_muster_corps years = 8 }
+		event_target:h29_au_ringer = {
+			change_martial = 2
+			opinion = { modifier = ateoe_h29_au_op_named_ringer who = ROOT years = 12 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_au_art_rawhide_whip } }
+			add_artifact = ateoe_h29_au_art_rawhide_whip
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_63
+		prestige = 35
+		add_character_modifier = { name = ateoe_h29_au_dm_muster_corps years = 6 }
+		event_target:h29_au_ringer = {
+			opinion = { modifier = ateoe_h29_au_op_named_ringer who = ROOT years = 10 }
+		}
+	}
+}
+
+# =============================================================================
+# 11. CLONCURRY DROVER (.65-.66, .67)
+# =============================================================================
+
+# .65 [Menu 06 Step 1] Cloncurry Campdraft Arena & Saleyard Bets
+character_event = {
+	id = ateoe_h29_au.65
+	title = EVTTITLE_ATEOE_H29_AU_65
+	desc = EVTDESC_ATEOE_H29_AU_65
+	picture = GFX_evt_awu_18_steppe_kamo_horse_race
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_65
+		random_list = {
+			60 = {
+				modifier = { factor = 1.4 martial = 10 }
+				prestige = 70
+				if = {
+					limit = { NOT = { has_artifact = ateoe_h29_au_art_branding_iron } }
+					add_artifact = ateoe_h29_au_art_branding_iron
+				}
+			}
+			40 = {
+				add_trait = wounded
+				prestige = -15
+			}
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.66 days = 30 random = 10 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_65
+		prestige = 35
+		create_character = {
+			name = "Clancy"
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 35
+			religion = ROOT
+			culture = cloncurry_drover
+			attributes = { martial = 14 stewardship = 8 diplomacy = 8 learning = 4 intrigue = 6 }
+			trait = tough_soldier
+			trait = brave
+			trait = gregarious
+			trait = stubborn
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.66 days = 30 random = 10 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_AU_65
+		wealth = 55
+		prestige = -10
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.66 days = 30 random = 10 }
+		}
+	}
+}
+
+# .66 [Menu 06 Step 2] Mount Isa Copper-Smelters vs Georgina Drovers at the Bore
+character_event = {
+	id = ateoe_h29_au.66
+	title = EVTTITLE_ATEOE_H29_AU_66
+	desc = EVTDESC_ATEOE_H29_AU_66
+	picture = GFX_evt_council_quarrelling
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_66
+		wealth = 40
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_au_pm_isa_copper_kilns years = 10 }
+		}
+		any_vassal = {
+			opinion = { modifier = ateoe_h29_au_op_bore_priority who = ROOT years = 6 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_66
+		prestige = 35
+		add_character_modifier = { name = ateoe_h29_au_dm_drover_mateship years = 8 }
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					earmark = ateoe_h29_au_cloncurry_drovers
+					reinforces = no
+					cannot_inherit = yes
+					troops = {
+						light_cavalry = { 160 160 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# .67 [Title] Repair Windmill Washers & Iron Telegraph Waymarkers on the Stock Route
+character_event = {
+	id = ateoe_h29_au.67
+	title = EVTTITLE_ATEOE_H29_AU_67
+	desc = EVTDESC_ATEOE_H29_AU_67
+	picture = GFX_evt_awu_40_caravan_leaving_oasis
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_67
+		prestige = 40
+		add_character_modifier = { name = ateoe_h29_au_dm_drover_mateship years = 6 }
+		event_target:h29_au_route_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_stock_route years = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_67
+		wealth = 55
+		event_target:h29_au_route_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_stock_route years = 10 }
+		}
+	}
+}
+
+# =============================================================================
+# 12. SHINJU BROOME (.70-.71, .72)
+# =============================================================================
+
+# .70 [Menu 06 Step 1] Shinju Matsuri Neap-Tide Fair Along Chinatown Verandas
+character_event = {
+	id = ateoe_h29_au.70
+	title = EVTTITLE_ATEOE_H29_AU_70
+	desc = EVTDESC_ATEOE_H29_AU_70
+	picture = GFX_evt_busy_trading_dock_republic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_70
+		set_character_flag = h29_au_broome_luggers
+		prestige = 30
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.71 days = 30 random = 15 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_70
+		set_character_flag = h29_au_broome_chinatown
+		wealth = 40
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.71 days = 30 random = 15 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_AU_70
+		set_character_flag = h29_au_broome_yawuru
+		piety = 35
+		prestige = 25
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_au.71 days = 30 random = 15 }
+		}
+	}
+}
+
+# .71 [Menu 06 Step 2] Jetty Bid for a South Sea Baroque Pearl on a Falling Tide
+character_event = {
+	id = ateoe_h29_au.71
+	title = EVTTITLE_ATEOE_H29_AU_71
+	desc = EVTDESC_ATEOE_H29_AU_71
+	picture = GFX_evt_awu_11_maritime_southern_ships
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_71
+		wealth = 65
+		add_character_modifier = { name = ateoe_h29_au_dm_shinju_broker years = 8 }
+		clr_character_flag = h29_au_broome_luggers
+		clr_character_flag = h29_au_broome_chinatown
+		clr_character_flag = h29_au_broome_yawuru
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_71
+		wealth = -30
+		prestige = 50
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_au_art_broome_nacre } }
+			add_artifact = ateoe_h29_au_art_broome_nacre
+		}
+		clr_character_flag = h29_au_broome_luggers
+		clr_character_flag = h29_au_broome_chinatown
+		clr_character_flag = h29_au_broome_yawuru
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_AU_71
+		create_character = {
+			name = "Ismail"
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 39
+			religion = ROOT
+			culture = shinju_broome
+			attributes = { stewardship = 14 diplomacy = 10 martial = 7 learning = 8 intrigue = 7 }
+			trait = fortune_builder
+			trait = shrewd
+			trait = diligent
+			trait = patient
+		}
+		clr_character_flag = h29_au_broome_luggers
+		clr_character_flag = h29_au_broome_chinatown
+		clr_character_flag = h29_au_broome_yawuru
+	}
+}
+
+# .72 [Settlement] Extend Ironbark & Steel Tide-Jetty Across Roebuck Mudflats
+character_event = {
+	id = ateoe_h29_au.72
+	title = EVTTITLE_ATEOE_H29_AU_72
+	desc = EVTDESC_ATEOE_H29_AU_72
+	picture = GFX_evt_awu_12_maritime_port_merchants
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_AU_72
+		event_target:h29_au_jetty_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_tide_jetty years = 12 }
+		}
+		spawn_fleet = {
+			province = closest
+			owner = ROOT
+			earmark = ateoe_h29_au_broome_patrol
+			cannot_inherit = yes
+			troops = {
+				galleys = { 10 10 }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_AU_72
+		wealth = 60
+		event_target:h29_au_jetty_prov = {
+			add_province_modifier = { name = ateoe_h29_au_pm_tide_jetty years = 12 }
+		}
+	}
+}

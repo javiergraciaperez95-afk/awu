@@ -1,0 +1,194 @@
+# ATEO Expanded - Developer Showcase: Kim (Yuilsasang / Eternal Sun).
+# Console-only test harness to preview all 16 narrative events sequentially,
+# 1 day apart (Day 0 through Day 15), without altering titles, laws, flags,
+# or killing any characters.
+#
+# Usage (in-game console):
+#   event ateoe_dev_kim.1
+#
+# Never fires in normal gameplay (is_triggered_only = yes, no MTTH, no on_actions entry).
+
+namespace = ateoe_dev_kim
+
+# Day 0 entry point: safely bind missing localization targets and queue all 16 chapters.
+character_event = {
+	id = ateoe_dev_kim.1
+	hide_window = yes
+	is_triggered_only = yes
+	ai = no
+
+	immediate = {
+		# Bind leader target if not already present (preserves an active Kim Conqueror).
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_kim_scourge = { always = yes } } }
+			save_global_event_target_as = ateoe_conq_kim_scourge
+		}
+
+		# Bind homeland province target if not already present.
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_kim_home = { always = yes } } }
+			if = {
+				limit = { is_landed = yes }
+				capital_scope = {
+					save_global_event_target_as = ateoe_conq_kim_home
+				}
+			}
+			else = {
+				location = {
+					save_global_event_target_as = ateoe_conq_kim_home
+				}
+			}
+		}
+
+		# Bind ateoe_conq_kim_lt1 (distinct living courtier, fallback to ROOT).
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_kim_lt1 = { always = yes } } }
+			if = {
+				limit = {
+					any_courtier = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_kim_scourge }
+					}
+				}
+				random_courtier = {
+					limit = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_kim_scourge }
+					}
+					save_global_event_target_as = ateoe_conq_kim_lt1
+				}
+			}
+			else = {
+				save_global_event_target_as = ateoe_conq_kim_lt1
+			}
+		}
+
+		# Bind ateoe_conq_kim_lt2 (distinct living courtier, fallback to ROOT).
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_kim_lt2 = { always = yes } } }
+			if = {
+				limit = {
+					any_courtier = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_kim_scourge }
+						NOT = { character = event_target:ateoe_conq_kim_lt1 }
+					}
+				}
+				random_courtier = {
+					limit = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_kim_scourge }
+						NOT = { character = event_target:ateoe_conq_kim_lt1 }
+					}
+					save_global_event_target_as = ateoe_conq_kim_lt2
+				}
+			}
+			else = {
+				save_global_event_target_as = ateoe_conq_kim_lt2
+			}
+		}
+
+		# Bind ateoe_conq_kim_lt3 (distinct living courtier, fallback to ROOT).
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_kim_lt3 = { always = yes } } }
+			if = {
+				limit = {
+					any_courtier = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_kim_scourge }
+						NOT = { character = event_target:ateoe_conq_kim_lt1 }
+						NOT = { character = event_target:ateoe_conq_kim_lt2 }
+					}
+				}
+				random_courtier = {
+					limit = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_kim_scourge }
+						NOT = { character = event_target:ateoe_conq_kim_lt1 }
+						NOT = { character = event_target:ateoe_conq_kim_lt2 }
+					}
+					save_global_event_target_as = ateoe_conq_kim_lt3
+				}
+			}
+			else = {
+				save_global_event_target_as = ateoe_conq_kim_lt3
+			}
+		}
+
+		# Bind ateoe_conq_kim_lt4 (distinct living courtier, fallback to ROOT).
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_kim_lt4 = { always = yes } } }
+			if = {
+				limit = {
+					any_courtier = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_kim_scourge }
+						NOT = { character = event_target:ateoe_conq_kim_lt1 }
+						NOT = { character = event_target:ateoe_conq_kim_lt2 }
+						NOT = { character = event_target:ateoe_conq_kim_lt3 }
+					}
+				}
+				random_courtier = {
+					limit = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_kim_scourge }
+						NOT = { character = event_target:ateoe_conq_kim_lt1 }
+						NOT = { character = event_target:ateoe_conq_kim_lt2 }
+						NOT = { character = event_target:ateoe_conq_kim_lt3 }
+					}
+					save_global_event_target_as = ateoe_conq_kim_lt4
+				}
+			}
+			else = {
+				save_global_event_target_as = ateoe_conq_kim_lt4
+			}
+		}
+
+		# Fire all 16 narrative events sequentially in story order, 1 day apart.
+		narrative_event = { id = ateoe_conq_kim.31 } # Day 0: E01 - The Novice of the Ten Principles
+		narrative_event = { id = ateoe_conq_kim.32 days = 1 } # Day 1: E02 - The Vault of the Arduous March
+		narrative_event = { id = ateoe_conq_kim.33 days = 2 } # Day 2: E03 - The High Missiles' Interdict
+		narrative_event = { id = ateoe_conq_kim.34 days = 3 } # Day 3: E04 - The Blind Singer of Pulgasari
+		narrative_event = { id = ateoe_conq_kim.35 days = 4 } # Day 4: E05 - The Heavenly Lake Looks Back
+		narrative_event = { id = ateoe_conq_kim.36 days = 5 } # Day 5: E06 - Supreme Governor of All-Korea
+		narrative_event = { id = ateoe_conq_kim.37 days = 6 } # Day 6: E07 - The Fire-Arrows of Hwasong
+		narrative_event = { id = ateoe_conq_kim.38 days = 7 } # Day 7: E08 - The Parade of Mansudae
+		narrative_event = { id = ateoe_conq_kim.39 days = 8 } # Day 8: E09 - The End of the Peninsula
+		narrative_event = { id = ateoe_conq_kim.40 days = 9 } # Day 9: E10 - The Storm at Tsushima
+		narrative_event = { id = ateoe_conq_kim.41 days = 10 } # Day 10: E11 - The Second Arduous March
+		narrative_event = { id = ateoe_conq_kim.42 days = 11 } # Day 11: E12 - Men Who Were Never Gods
+		narrative_event = { id = ateoe_conq_kim.43 days = 12 } # Day 12: E13 - The Blind Singer's Rebuke
+		narrative_event = { id = ateoe_conq_kim.44 days = 13 } # Day 13: E14 - The Eclipse Over Kumsusan
+		narrative_event = { id = ateoe_conq_kim.45 days = 14 } # Day 14: E15 - Cold Ash on the Rim
+		character_event = { id = ateoe_dev_kim.2 days = 15 } # Day 15: Relay -> E16 - The Idol of Mortal Men (.90)
+	}
+}
+
+# Day 15 relay: bind local event_target:ateoe_conq_fallen and immediately fire E16 (The Rotura).
+character_event = {
+	id = ateoe_dev_kim.2
+	hide_window = yes
+	is_triggered_only = yes
+	ai = no
+
+	immediate = {
+		if = {
+			limit = { event_target:ateoe_conq_kim_scourge = { always = yes } }
+			event_target:ateoe_conq_kim_scourge = {
+				save_event_target_as = ateoe_conq_fallen
+			}
+		}
+		else = {
+			save_event_target_as = ateoe_conq_fallen
+		}
+		narrative_event = { id = ateoe_conq_kim.90 }
+	}
+}

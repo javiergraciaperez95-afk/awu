@@ -1,0 +1,946 @@
+# A World Unmade - North America & Caribbean Regional Flavor Events
+# Namespace: awu_anf
+# ZERO MTTH: Every event is is_triggered_only = yes with strict C++ pre-triggers.
+#
+# Chain 1 (101-104): La Guerra de Peajes del Estrecho de Long Island
+# Chain 2 (201-204): Los Gigantes de Hormigon: Manic-5 y Churchill Falls
+# Chain 3 (301-304): Intrigas bajo la Cupula del Capitolio
+# Chain 4 (401-404): La Gran Regata del Alisio y los Corsarios del Estrecho
+# Chain 5 (501-504): Ecos de la Citadelle y los Montes Azules
+
+namespace = awu_anf
+
+###################################################################
+### CHAIN 1: LA GUERRA DE PEAJES DEL ESTRECHO DE LONG ISLAND
+###################################################################
+
+character_event = {
+	id = awu_anf.101
+	desc = EVTDESC_awu_anf_101
+	picture = GFX_evt_awu_anf_brooklyn_harbor
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		capital_scope = {
+			OR = {
+				empire = { title = e_awu_gotham }
+				kingdom = { title = k_awu_atl_new_england }
+			}
+		}
+		OR = {
+			NOT = { has_character_flag = awu_anf_active_chain }
+			had_character_flag = { flag = awu_anf_active_chain days = 730 }
+		}
+		OR = {
+			NOT = { has_character_flag = awu_anf_c1_cd }
+			had_character_flag = { flag = awu_anf_c1_cd days = 5475 }
+		}
+	}
+
+	immediate = {
+		clr_character_flag = awu_anf_active_chain
+		set_character_flag = awu_anf_active_chain
+		clr_character_flag = awu_anf_c1_cd
+		set_character_flag = awu_anf_c1_cd
+	}
+
+	option = {
+		name = EVTOPTA_awu_anf_101
+		wealth = 75
+		prestige = -20
+		hidden_tooltip = { character_event = { id = awu_anf.102 days = 45 } }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_101
+		wealth = -55
+		prestige = 55
+		change_diplomacy = 1
+		hidden_tooltip = { character_event = { id = awu_anf.102 days = 45 } }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0.25 NOT = { wealth = 80 } }
+		}
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_101
+		wealth = -35
+		add_character_modifier = { name = awu_anf_long_island_credit duration = 1460 }
+		hidden_tooltip = { character_event = { id = awu_anf.102 days = 35 } }
+		ai_chance = { factor = 25 }
+	}
+}
+
+character_event = {
+	id = awu_anf.102
+	desc = EVTDESC_awu_anf_102
+	picture = GFX_evt_awu_anf_cape_cod_light
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_anf_102
+		wealth = -70
+		prestige = 35
+		capital_scope = {
+			add_province_modifier = { name = awu_anf_cape_cod_beacon duration = 1825 }
+		}
+		hidden_tooltip = { character_event = { id = awu_anf.103 days = 60 } }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0.2 NOT = { wealth = 90 } }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_102
+		wealth = 90
+		piety = -30
+		add_character_modifier = { name = awu_anf_shoal_wreckers duration = 1460 }
+		hidden_tooltip = { character_event = { id = awu_anf.103 days = 60 } }
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_102
+		prestige = 40
+		piety = 15
+		hidden_tooltip = { character_event = { id = awu_anf.103 days = 60 } }
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = awu_anf.103
+	desc = EVTDESC_awu_anf_103
+	picture = GFX_evt_awu_anf_erie_canal
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_anf_103
+		wealth = -85
+		add_character_modifier = { name = awu_anf_mohawk_weir duration = 1825 }
+		hidden_tooltip = { character_event = { id = awu_anf.104 days = 75 } }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 0.2 NOT = { wealth = 110 } }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_103
+		wealth = 85
+		prestige = -30
+		add_character_modifier = { name = awu_anf_toll_resentment duration = 1095 }
+		hidden_tooltip = { character_event = { id = awu_anf.104 days = 60 } }
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_103
+		piety = -20
+		wealth = 40
+		hidden_tooltip = { character_event = { id = awu_anf.104 days = 70 } }
+		ai_chance = { factor = 25 }
+	}
+}
+
+character_event = {
+	id = awu_anf.104
+	desc = EVTDESC_awu_anf_104
+	picture = GFX_evt_awu_anf_brooklyn_harbor
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = awu_anf_active_chain
+	}
+
+	option = {
+		name = EVTOPTA_awu_anf_104
+		wealth = -50
+		prestige = 90
+		add_character_modifier = { name = awu_anf_two_shores_compact duration = 2555 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 0.3 NOT = { wealth = 70 } }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_104
+		wealth = 60
+		prestige = 45
+		add_character_modifier = { name = awu_anf_sound_escort duration = 2190 }
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_104
+		piety = 55
+		add_character_modifier = { name = awu_anf_open_anchorage duration = 2190 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+###################################################################
+### CHAIN 2: LOS GIGANTES DE HORMIGON (MANIC-5 Y CHURCHILL FALLS)
+###################################################################
+
+character_event = {
+	id = awu_anf.201
+	desc = EVTDESC_awu_anf_201
+	picture = GFX_evt_awu_anf_old_quebec
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		capital_scope = {
+			OR = {
+				empire = { title = e_awu_laurencia }
+				kingdom = { title = k_awu_atl_maritimes }
+				kingdom = { title = k_awu_atl_newfoundland }
+			}
+		}
+		OR = {
+			NOT = { has_character_flag = awu_anf_active_chain }
+			had_character_flag = { flag = awu_anf_active_chain days = 730 }
+		}
+		OR = {
+			NOT = { has_character_flag = awu_anf_c2_cd }
+			had_character_flag = { flag = awu_anf_c2_cd days = 5475 }
+		}
+	}
+
+	immediate = {
+		clr_character_flag = awu_anf_active_chain
+		set_character_flag = awu_anf_active_chain
+		clr_character_flag = awu_anf_c2_cd
+		set_character_flag = awu_anf_c2_cd
+	}
+
+	option = {
+		name = EVTOPTA_awu_anf_201
+		wealth = -60
+		prestige = 40
+		hidden_tooltip = { character_event = { id = awu_anf.202 days = 50 } }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0.25 NOT = { wealth = 85 } }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_201
+		piety = 35
+		wealth = -25
+		hidden_tooltip = { character_event = { id = awu_anf.202 days = 45 } }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_201
+		wealth = 45
+		prestige = 25
+		hidden_tooltip = { character_event = { id = awu_anf.202 days = 60 } }
+		ai_chance = { factor = 25 }
+	}
+}
+
+character_event = {
+	id = awu_anf.202
+	desc = EVTDESC_awu_anf_202
+	picture = GFX_evt_awu_anf_manic5_dam
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_anf_202
+		wealth = -75
+		prestige = 45
+		add_character_modifier = { name = awu_anf_dike_wardens duration = 1825 }
+		hidden_tooltip = { character_event = { id = awu_anf.203 days = 65 } }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0.25 NOT = { wealth = 95 } }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_202
+		piety = -20
+		add_character_modifier = { name = awu_anf_turbine_lore duration = 1825 }
+		hidden_tooltip = { character_event = { id = awu_anf.203 days = 65 } }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_202
+		wealth = 95
+		piety = -35
+		add_character_modifier = { name = awu_anf_crater_salvage duration = 1460 }
+		hidden_tooltip = { character_event = { id = awu_anf.203 days = 55 } }
+		ai_chance = { factor = 25 }
+	}
+}
+
+character_event = {
+	id = awu_anf.203
+	desc = EVTDESC_awu_anf_203
+	picture = GFX_evt_awu_anf_manic5_dam
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_anf_203
+		wealth = -45
+		prestige = 50
+		add_character_modifier = { name = awu_anf_labrador_truce duration = 1825 }
+		hidden_tooltip = { character_event = { id = awu_anf.204 days = 70 } }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_203
+		wealth = 65
+		add_character_modifier = { name = awu_anf_falls_monopoly duration = 1825 }
+		hidden_tooltip = { character_event = { id = awu_anf.204 days = 70 } }
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_203
+		piety = 40
+		add_character_modifier = { name = awu_anf_caribou_pact duration = 1825 }
+		hidden_tooltip = { character_event = { id = awu_anf.204 days = 70 } }
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = awu_anf.204
+	desc = EVTDESC_awu_anf_204
+	picture = GFX_evt_awu_anf_old_quebec
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = awu_anf_active_chain
+	}
+
+	option = {
+		name = EVTOPTA_awu_anf_204
+		prestige = 95
+		add_character_modifier = { name = awu_anf_compact_of_concrete duration = 2555 }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_204
+		wealth = 85
+		add_character_modifier = { name = awu_anf_iron_salvagers duration = 2190 }
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_204
+		piety = 75
+		add_character_modifier = { name = awu_anf_debacle_vigil duration = 2190 }
+		ai_chance = { factor = 30 }
+	}
+}
+
+###################################################################
+### CHAIN 3: INTRIGAS BAJO LA CUPULA DEL CAPITOLIO
+###################################################################
+
+character_event = {
+	id = awu_anf.301
+	desc = EVTDESC_awu_anf_301
+	picture = GFX_evt_awu_anf_capitol_dome
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		capital_scope = {
+			OR = {
+				empire = { title = e_awu_columbia }
+				kingdom = { title = k_awu_atl_keystone }
+			}
+		}
+		OR = {
+			NOT = { has_character_flag = awu_anf_active_chain }
+			had_character_flag = { flag = awu_anf_active_chain days = 730 }
+		}
+		OR = {
+			NOT = { has_character_flag = awu_anf_c3_cd }
+			had_character_flag = { flag = awu_anf_c3_cd days = 5475 }
+		}
+	}
+
+	immediate = {
+		clr_character_flag = awu_anf_active_chain
+		set_character_flag = awu_anf_active_chain
+		clr_character_flag = awu_anf_c3_cd
+		set_character_flag = awu_anf_c3_cd
+	}
+
+	option = {
+		name = EVTOPTA_awu_anf_301
+		wealth = -45
+		piety = 25
+		change_learning = 1
+		hidden_tooltip = { character_event = { id = awu_anf.302 days = 45 } }
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 0.3 NOT = { wealth = 70 } }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_301
+		prestige = 40
+		change_martial = 1
+		hidden_tooltip = { character_event = { id = awu_anf.302 days = 45 } }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_301
+		wealth = -30
+		change_intrigue = 1
+		hidden_tooltip = { character_event = { id = awu_anf.302 days = 45 } }
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = awu_anf.302
+	desc = EVTDESC_awu_anf_302
+	picture = GFX_evt_awu_anf_erie_canal
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_anf_302
+		wealth = -55
+		capital_scope = {
+			add_province_modifier = { name = awu_anf_fall_line_pact duration = 1825 }
+		}
+		hidden_tooltip = { character_event = { id = awu_anf.303 days = 60 } }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0.25 NOT = { wealth = 75 } }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_302
+		wealth = 80
+		add_character_modifier = { name = awu_anf_black_robe_rigor duration = 1460 }
+		hidden_tooltip = { character_event = { id = awu_anf.303 days = 60 } }
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_302
+		piety = 30
+		prestige = 25
+		hidden_tooltip = { character_event = { id = awu_anf.303 days = 60 } }
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = awu_anf.303
+	desc = EVTDESC_awu_anf_303
+	picture = GFX_evt_awu_anf_capitol_dome
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_anf_303
+		wealth = -40
+		add_character_modifier = { name = awu_anf_wagon_charter duration = 1825 }
+		hidden_tooltip = { character_event = { id = awu_anf.304 days = 65 } }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_303
+		wealth = -60
+		prestige = 60
+		hidden_tooltip = { character_event = { id = awu_anf.304 days = 65 } }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 0.25 NOT = { wealth = 85 } }
+		}
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_303
+		wealth = 50
+		piety = -25
+		hidden_tooltip = { character_event = { id = awu_anf.304 days = 55 } }
+		ai_chance = { factor = 30 }
+	}
+}
+
+character_event = {
+	id = awu_anf.304
+	desc = EVTDESC_awu_anf_304
+	picture = GFX_evt_awu_anf_capitol_dome
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = awu_anf_active_chain
+	}
+
+	option = {
+		name = EVTOPTA_awu_anf_304
+		prestige = 80
+		add_character_modifier = { name = awu_anf_balanced_charter duration = 2555 }
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_304
+		prestige = 110
+		add_character_modifier = { name = awu_anf_supreme_gavel duration = 2190 }
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_304
+		piety = 70
+		add_character_modifier = { name = awu_anf_open_archives duration = 2190 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+###################################################################
+### CHAIN 4: LA GRAN REGATA DEL ALISIO Y LOS CORSARIOS DEL ESTRECHO
+###################################################################
+
+character_event = {
+	id = awu_anf.401
+	desc = EVTDESC_awu_anf_401
+	picture = GFX_evt_awu_anf_el_morro
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		capital_scope = {
+			OR = {
+				region = awu_region_atl_caribbean
+				region = awu_region_antillas_occidente
+			}
+		}
+		OR = {
+			NOT = { has_character_flag = awu_anf_active_chain }
+			had_character_flag = { flag = awu_anf_active_chain days = 730 }
+		}
+		OR = {
+			NOT = { has_character_flag = awu_anf_c4_cd }
+			had_character_flag = { flag = awu_anf_c4_cd days = 5475 }
+		}
+	}
+
+	immediate = {
+		clr_character_flag = awu_anf_active_chain
+		set_character_flag = awu_anf_active_chain
+		clr_character_flag = awu_anf_c4_cd
+		set_character_flag = awu_anf_c4_cd
+	}
+
+	option = {
+		name = EVTOPTA_awu_anf_401
+		wealth = -60
+		prestige = 75
+		hidden_tooltip = { character_event = { id = awu_anf.402 days = 40 } }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0.25 NOT = { wealth = 85 } }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_401
+		wealth = 50
+		prestige = 25
+		hidden_tooltip = { character_event = { id = awu_anf.402 days = 40 } }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_401
+		wealth = 75
+		prestige = -25
+		hidden_tooltip = { character_event = { id = awu_anf.402 days = 45 } }
+		ai_chance = { factor = 25 }
+	}
+}
+
+character_event = {
+	id = awu_anf.402
+	desc = EVTDESC_awu_anf_402
+	picture = GFX_evt_awu_anf_willemstad
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_anf_402
+		wealth = -55
+		add_character_modifier = { name = awu_anf_snoa_ledger duration = 1825 }
+		hidden_tooltip = { character_event = { id = awu_anf.403 days = 60 } }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0.25 NOT = { wealth = 75 } }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_402
+		wealth = -45
+		add_character_modifier = { name = awu_anf_anegada_copper duration = 1825 }
+		hidden_tooltip = { character_event = { id = awu_anf.403 days = 60 } }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_402
+		wealth = 65
+		change_stewardship = 1
+		hidden_tooltip = { character_event = { id = awu_anf.403 days = 55 } }
+		ai_chance = { factor = 25 }
+	}
+}
+
+character_event = {
+	id = awu_anf.403
+	desc = EVTDESC_awu_anf_403
+	picture = GFX_evt_awu_anf_el_morro
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_anf_403
+		wealth = -40
+		add_character_modifier = { name = awu_anf_coast_articles duration = 1825 }
+		hidden_tooltip = { character_event = { id = awu_anf.404 days = 65 } }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_403
+		prestige = 65
+		change_martial = 1
+		hidden_tooltip = { character_event = { id = awu_anf.404 days = 65 } }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_403
+		wealth = 85
+		piety = -30
+		add_character_modifier = { name = awu_anf_windward_letters duration = 1460 }
+		hidden_tooltip = { character_event = { id = awu_anf.404 days = 60 } }
+		ai_chance = { factor = 25 }
+	}
+}
+
+character_event = {
+	id = awu_anf.404
+	desc = EVTDESC_awu_anf_404
+	picture = GFX_evt_awu_anf_willemstad
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = awu_anf_active_chain
+	}
+
+	option = {
+		name = EVTOPTA_awu_anf_404
+		prestige = 90
+		add_character_modifier = { name = awu_anf_alisio_charter duration = 2555 }
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_404
+		wealth = 95
+		add_character_modifier = { name = awu_anf_captured_sloops duration = 2190 }
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_404
+		piety = 65
+		add_character_modifier = { name = awu_anf_reef_sanctuaries duration = 2190 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+###################################################################
+### CHAIN 5: ECOS DE LA CITADELLE Y LOS MONTES AZULES
+###################################################################
+
+character_event = {
+	id = awu_anf.501
+	desc = EVTDESC_awu_anf_501
+	picture = GFX_evt_awu_anf_citadelle
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_atl_haiti }
+				kingdom = { title = k_awu_atl_quisqueya }
+				duchy = { title = d_awu_atl_jamaica }
+				kingdom = { title = k_awu_atl_oriente_cuba }
+			}
+		}
+		OR = {
+			NOT = { has_character_flag = awu_anf_active_chain }
+			had_character_flag = { flag = awu_anf_active_chain days = 730 }
+		}
+		OR = {
+			NOT = { has_character_flag = awu_anf_c5_cd }
+			had_character_flag = { flag = awu_anf_c5_cd days = 5475 }
+		}
+	}
+
+	immediate = {
+		clr_character_flag = awu_anf_active_chain
+		set_character_flag = awu_anf_active_chain
+		clr_character_flag = awu_anf_c5_cd
+		set_character_flag = awu_anf_c5_cd
+	}
+
+	option = {
+		name = EVTOPTA_awu_anf_501
+		wealth = -65
+		capital_scope = {
+			add_province_modifier = { name = awu_anf_citadelle_cisterns duration = 1825 }
+		}
+		hidden_tooltip = { character_event = { id = awu_anf.502 days = 50 } }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0.25 NOT = { wealth = 85 } }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_501
+		piety = 40
+		prestige = 25
+		hidden_tooltip = { character_event = { id = awu_anf.502 days = 45 } }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_501
+		prestige = 55
+		wealth = 35
+		hidden_tooltip = { character_event = { id = awu_anf.502 days = 50 } }
+		ai_chance = { factor = 25 }
+	}
+}
+
+character_event = {
+	id = awu_anf.502
+	desc = EVTDESC_awu_anf_502
+	picture = GFX_evt_awu_anf_blue_mountains
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_anf_502
+		wealth = -45
+		add_character_modifier = { name = awu_anf_maroon_accord duration = 1825 }
+		hidden_tooltip = { character_event = { id = awu_anf.503 days = 65 } }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_502
+		wealth = 75
+		hidden_tooltip = { character_event = { id = awu_anf.503 days = 60 } }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_502
+		change_intrigue = 1
+		prestige = 20
+		hidden_tooltip = { character_event = { id = awu_anf.503 days = 60 } }
+		ai_chance = { factor = 25 }
+	}
+}
+
+character_event = {
+	id = awu_anf.503
+	desc = EVTDESC_awu_anf_503
+	picture = GFX_evt_awu_anf_citadelle
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_anf_503
+		wealth = -40
+		piety = 50
+		add_character_modifier = { name = awu_anf_feast_of_free_peaks duration = 1825 }
+		hidden_tooltip = { character_event = { id = awu_anf.504 days = 65 } }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_503
+		add_character_modifier = { name = awu_anf_highland_oath duration = 1825 }
+		hidden_tooltip = { character_event = { id = awu_anf.504 days = 65 } }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_503
+		prestige = 65
+		piety = -20
+		hidden_tooltip = { character_event = { id = awu_anf.504 days = 60 } }
+		ai_chance = { factor = 25 }
+	}
+}
+
+character_event = {
+	id = awu_anf.504
+	desc = EVTDESC_awu_anf_504
+	picture = GFX_evt_awu_anf_blue_mountains
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = awu_anf_active_chain
+	}
+
+	option = {
+		name = EVTOPTA_awu_anf_504
+		piety = 65
+		add_character_modifier = { name = awu_anf_maroon_chronicle duration = 2555 }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_anf_504
+		wealth = 65
+		add_character_modifier = { name = awu_anf_ridge_markets duration = 2190 }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_anf_504
+		prestige = 65
+		add_character_modifier = { name = awu_anf_ridge_rangers duration = 2190 }
+		ai_chance = { factor = 25 }
+	}
+}

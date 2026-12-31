@@ -1,0 +1,774 @@
+# A World Unmade - Great Conquerors: The Heart of Parma (type parma).
+# Inspired by Alexei Ivanov's Heart of Parma: a Russian Siberian voyevoda weds a Khanty taiga shaman,
+# claims the Golden Idol of the Parma, binds Orthodox bell and forest drum for one impossible reign,
+# and watches the blizzard erase her tracks and reclaim the crown.
+# .1 start -> .2-.5 Act I (~2.2y) -> .6 Crowning -> .7-.15 Act II & III (9 chapters -> .37-.45) -> .16 Collapse; .90 The Rotura (16 chapters total).
+
+namespace = ateoe_conq_parma
+
+# Stage 1: The Pine Ostrog (narrative .31)
+character_event = {
+	id = ateoe_conq_parma.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_1 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_parma
+		ateoe_conq_mark_stg_1_effect = yes
+		set_character_flag = ateoe_conq_parma
+		set_global_flag = ateoe_conq_spawned_parma
+		set_global_flag = ateoe_conq_seen_parma
+		ateoe_conq_shield_effect = yes
+		if = {
+			limit = { NOT = { culture_group = dal_nevostochnyy } }
+			culture = sibiri
+		}
+		if = {
+			limit = { NOT = { religion_group = christian } }
+			religion = orthodox
+		}
+		save_global_event_target_as = ateoe_conq_parma_scourge
+		capital_scope = { save_global_event_target_as = ateoe_conq_parma_home }
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_parma.31 }
+			}
+		}
+		character_event = { id = ateoe_conq_parma.2 days = 150 random = 30 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_parma.31
+	title = ateoe_conq_parma_31_t
+	desc = ateoe_conq_parma_31_d
+	picture = GFX_evt_ateoe_conq_parma_ostrog
+	portrait = event_target:ateoe_conq_parma_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_parma_31_a
+	}
+}
+
+# Stage 2: The Whispering Pines (narrative .32)
+character_event = {
+	id = ateoe_conq_parma.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_parma
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_2 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_2_effect = yes
+		set_character_flag = ateoe_conq_omen_1
+		ateoe_conq_omen_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_parma.32 }
+			}
+		}
+		character_event = { id = ateoe_conq_parma.3 days = 150 random = 30 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_parma.32
+	title = ateoe_conq_parma_32_t
+	desc = ateoe_conq_parma_32_d
+	picture = GFX_evt_ateoe_conq_parma_pines
+	portrait = event_target:ateoe_conq_parma_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_parma_32_a
+	}
+}
+
+# Stage 3: The Bride of the Taiga (narrative .33, Lieutenant 1 & Spouse: Tiche)
+character_event = {
+	id = ateoe_conq_parma.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_parma
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_3 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_3_effect = yes
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = yes
+			age = 24
+			culture = khanty
+			religion = torumism
+			employer = ROOT
+			attributes = { martial = 9 diplomacy = 8 stewardship = 6 intrigue = 9 learning = 10 }
+		}
+		new_character = {
+			add_trait = skilled_tactician
+			add_trait = mystic
+			add_trait = shrewd
+			add_trait = winter_soldier
+			set_character_flag = ateoe_conq_lt_parma
+			save_global_event_target_as = ateoe_conq_parma_lt1
+			ateoe_conq_lieutenant_effect = yes
+			if = {
+				limit = { ROOT = { is_female = no } }
+				if = {
+					limit = { ROOT = { is_married = yes } }
+					ROOT = { remove_spouse = spouse }
+				}
+				add_spouse = ROOT
+			}
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_parma.33 }
+			}
+		}
+		character_event = { id = ateoe_conq_parma.4 days = 150 random = 30 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_parma.33
+	title = ateoe_conq_parma_33_t
+	desc = ateoe_conq_parma_33_d
+	picture = GFX_evt_ateoe_conq_parma_bride
+	portrait = event_target:ateoe_conq_parma_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_parma_33_a
+	}
+}
+
+# Stage 4: Fire on the Palisade (narrative .34, Lieutenants 2 & 3: Yermolai and Matvei)
+character_event = {
+	id = ateoe_conq_parma.4
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_parma
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_4 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_4_effect = yes
+		clr_character_flag = ateoe_conq_omen_1
+		set_character_flag = ateoe_conq_omen_2
+		ateoe_conq_omen_effect = yes
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = no
+			age = 36
+			culture = ROOT
+			religion = ROOT
+			employer = ROOT
+			attributes = { martial = 11 diplomacy = 6 stewardship = 5 intrigue = 6 learning = 4 }
+		}
+		new_character = {
+			add_trait = brilliant_strategist
+			add_trait = brave
+			add_trait = aggressive_leader
+			add_trait = winter_soldier
+			set_character_flag = ateoe_conq_lt_parma
+			save_global_event_target_as = ateoe_conq_parma_lt2
+			ateoe_conq_lieutenant_effect = yes
+		}
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = no
+			age = 33
+			culture = ROOT
+			religion = ROOT
+			employer = ROOT
+			attributes = { martial = 10 diplomacy = 6 stewardship = 7 intrigue = 5 learning = 5 }
+		}
+		new_character = {
+			add_trait = tough_soldier
+			add_trait = stubborn
+			add_trait = organizer
+			add_trait = zealous
+			set_character_flag = ateoe_conq_lt_parma
+			save_global_event_target_as = ateoe_conq_parma_lt3
+			ateoe_conq_lieutenant_effect = yes
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_parma.34 }
+			}
+		}
+		character_event = { id = ateoe_conq_parma.5 days = 150 random = 30 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_parma.34
+	title = ateoe_conq_parma_34_t
+	desc = ateoe_conq_parma_34_d
+	picture = GFX_evt_ateoe_conq_parma_fire
+	portrait = event_target:ateoe_conq_parma_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_parma_34_a
+	}
+}
+
+# Stage 5: The Golden Idol of the Parma (narrative .35)
+character_event = {
+	id = ateoe_conq_parma.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_parma
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_5 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_5_effect = yes
+		clr_character_flag = ateoe_conq_omen_2
+		set_character_flag = ateoe_conq_omen_3
+		ateoe_conq_omen_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_parma.35 }
+			}
+		}
+		character_event = { id = ateoe_conq_parma.6 days = 135 random = 25 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_parma.35
+	title = ateoe_conq_parma_35_t
+	desc = ateoe_conq_parma_35_d
+	picture = GFX_evt_ateoe_conq_parma_mask
+	portrait = event_target:ateoe_conq_parma_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_parma_35_a
+	}
+}
+
+# Stage 6: CROWNING - Lord of the Taiga Crown (narrative .36)
+character_event = {
+	id = ateoe_conq_parma.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_parma
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_6 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_6_effect = yes
+		if = {
+			limit = { independent = no }
+			set_defacto_liege = THIS
+		}
+		save_global_event_target_as = ateoe_conq_parma_scourge
+		ateoe_conq_crown_effect = yes
+		add_artifact = ateoe_conq_parma_idol
+		add_character_modifier = { name = ateoe_conq_parma_taiga_pact years = 25 }
+		if = {
+			limit = { NOT = { has_global_flag = ateoe_conq_parma_bl_done } }
+			set_global_flag = ateoe_conq_parma_bl_done
+			create_bloodline = { type = ateoe_conq_parma_bl }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_parma.36 }
+			}
+		}
+		character_event = { id = ateoe_conq_parma.7 days = 950 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_parma.36
+	title = ateoe_conq_parma_36_t
+	desc = ateoe_conq_parma_36_d
+	picture = GFX_evt_ateoe_conq_parma_crown
+	portrait = event_target:ateoe_conq_parma_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_parma_36_a
+	}
+}
+
+# Stage 7 (Act II, Chapter 7): The Iron Barges of the Ob (narrative .37)
+character_event = {
+	id = ateoe_conq_parma.7
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_parma
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_7 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_7_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_parma.37 }
+			}
+		}
+		character_event = { id = ateoe_conq_parma.8 days = 980 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_parma.37
+	title = ateoe_conq_parma_37_t
+	desc = ateoe_conq_parma_37_d
+	picture = GFX_evt_ateoe_conq_parma_barges
+	portrait = event_target:ateoe_conq_parma_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_parma_37_a
+	}
+}
+
+# Stage 8 (Act II, Chapter 8): Bell and Drum (narrative .38)
+character_event = {
+	id = ateoe_conq_parma.8
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_parma
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_8 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_8_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_parma.38 }
+			}
+		}
+		character_event = { id = ateoe_conq_parma.9 days = 1020 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_parma.38
+	title = ateoe_conq_parma_38_t
+	desc = ateoe_conq_parma_38_d
+	picture = GFX_evt_ateoe_conq_parma_council
+	portrait = event_target:ateoe_conq_parma_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_parma_38_a
+	}
+}
+
+# Stage 9 (Act II, Chapter 9): The Bell Cast in Tobolsk (narrative .42)
+character_event = {
+	id = ateoe_conq_parma.9
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_parma
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_9 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_9_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_parma.42 }
+			}
+		}
+		character_event = { id = ateoe_conq_parma.10 days = 1050 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_parma.42
+	title = ateoe_conq_parma_42_t
+	desc = ateoe_conq_parma_42_d
+	picture = GFX_evt_ateoe_conq_parma_foundry
+	portrait = event_target:ateoe_conq_parma_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_parma_42_a
+	}
+}
+
+# Stage 10 (Act II, Chapter 10): Beyond the Steppe and the Wall (narrative .39)
+character_event = {
+	id = ateoe_conq_parma.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_parma
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_10 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_10_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_parma.39 }
+			}
+		}
+		character_event = { id = ateoe_conq_parma.11 days = 1050 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_parma.39
+	title = ateoe_conq_parma_39_t
+	desc = ateoe_conq_parma_39_d
+	picture = GFX_evt_ateoe_conq_parma_wall
+	portrait = event_target:ateoe_conq_parma_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_parma_39_a
+	}
+}
+
+# Stage 11 (Act II, Chapter 11): The Winter Road Across Baikal (narrative .43)
+character_event = {
+	id = ateoe_conq_parma.11
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_parma
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_11 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_11_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_parma.43 }
+			}
+		}
+		character_event = { id = ateoe_conq_parma.12 days = 1050 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_parma.43
+	title = ateoe_conq_parma_43_t
+	desc = ateoe_conq_parma_43_d
+	picture = GFX_evt_ateoe_conq_parma_baikal
+	portrait = event_target:ateoe_conq_parma_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_parma_43_a
+	}
+}
+
+# Stage 12 (Act III, Chapter 12): The Bell Beneath the Ice (narrative .41)
+character_event = {
+	id = ateoe_conq_parma.12
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_parma
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_12 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_12_effect = yes
+		add_character_modifier = { name = ateoe_conq_parma_bell_ice years = 10 }
+		any_independent_ruler = {
+			limit = {
+				ateoe_conq_parma_boreal_trigger = yes
+				NOT = { ateoe_conq_story_char_live = yes }
+			}
+			add_character_modifier = { name = ateoe_conq_parma_bell_ice years = 6 }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_parma.41 }
+			}
+		}
+		character_event = { id = ateoe_conq_parma.13 days = 1020 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_parma.41
+	title = ateoe_conq_parma_41_t
+	desc = ateoe_conq_parma_41_d
+	picture = GFX_evt_ateoe_conq_parma_sunk_bell
+	portrait = event_target:ateoe_conq_parma_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_parma_41_a
+	}
+}
+
+# Stage 13 (Act III, Chapter 13): The Shaman's Curse (narrative .44, Tiche curses him and vanishes)
+character_event = {
+	id = ateoe_conq_parma.13
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_parma
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_13 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_13_effect = yes
+		if = {
+			limit = {
+				event_target:ateoe_conq_parma_lt1 = {
+					is_alive = yes
+					NOT = { has_character_flag = ateoe_conq_lt_gone }
+				}
+			}
+			event_target:ateoe_conq_parma_lt1 = {
+				if = {
+					limit = { is_married = ROOT }
+					remove_spouse = ROOT
+				}
+				set_character_flag = ateoe_conq_lt_gone
+				remove_character_modifier = ateoe_conq_lieutenant_mod
+				death = { death_reason = death_missing }
+			}
+			ateoe_conq_lt_lost_inc_effect = yes
+			ateoe_conq_tier_effect = yes
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_parma.44 }
+			}
+		}
+		character_event = { id = ateoe_conq_parma.14 days = 980 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_parma.44
+	title = ateoe_conq_parma_44_t
+	desc = ateoe_conq_parma_44_d
+	picture = GFX_evt_ateoe_conq_parma_curse
+	portrait = event_target:ateoe_conq_parma_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_parma_44_a
+	}
+}
+
+# Stage 14 (Act III, Chapter 14): No Footprints in the Snow (narrative .40)
+character_event = {
+	id = ateoe_conq_parma.14
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_parma
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_14 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_14_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_parma.40 }
+			}
+		}
+		character_event = { id = ateoe_conq_parma.15 days = 950 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_parma.40
+	title = ateoe_conq_parma_40_t
+	desc = ateoe_conq_parma_40_d
+	picture = GFX_evt_ateoe_conq_parma_snow
+	portrait = event_target:ateoe_conq_parma_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_parma_40_a
+	}
+}
+
+# Stage 15 (Act III, Chapter 15): The Dead Silence of the Pines (narrative .45)
+character_event = {
+	id = ateoe_conq_parma.15
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_parma
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_15 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_15_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_parma.45 }
+			}
+		}
+		character_event = { id = ateoe_conq_parma.16 days = 950 random = 150 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_parma.45
+	title = ateoe_conq_parma_45_t
+	desc = ateoe_conq_parma_45_d
+	picture = GFX_evt_ateoe_conq_parma_silence
+	portrait = event_target:ateoe_conq_parma_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_parma_45_a
+	}
+}
+
+# Stage 16: He dies deaf and abandoned inside his rotting timber palace. The Rotura follows at once.
+character_event = {
+	id = ateoe_conq_parma.16
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_parma
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_16 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_16_effect = yes
+		save_event_target_as = ateoe_conq_fallen
+		ateoe_conq_collapse_effect = yes
+		death = { death_reason = death_natural }
+	}
+}
+
+# THE ROTURA (ROOT = player, event_target:ateoe_conq_fallen = the dead Scourge)
+narrative_event = {
+	id = ateoe_conq_parma.90
+	title = ateoe_conq_parma_90_t
+	desc = ateoe_conq_parma_90_d
+	picture = GFX_evt_ateoe_conq_parma_rotura
+	portrait = event_target:ateoe_conq_parma_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_parma_90_a
+	}
+}

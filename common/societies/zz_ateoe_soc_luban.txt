@@ -1,0 +1,178 @@
+# AWU - Plan 07: The Plumb & Wedge (ateoe_plumb_wedge) - Lu Ban & Mohist Mechanical Engineering
+ateoe_plumb_wedge = {
+	primary_attribute = martial
+	is_secret = no
+	criminal = no
+	opinion_to_other_members = +10
+	opinion_per_rank_above = +5
+	sound = warrior_lodge_ambient_01
+	society_ranks_gfx = generic_ranks
+	society_influence = yes
+	active = { OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" } }
+	indestructible = yes
+
+	can_join_society = {
+		hidden_trigger = {
+			NAND = {
+				ai = yes
+				is_society_rank_full = { society = ateoe_plumb_wedge rank = 1 }
+			}
+			NOT = { has_character_flag = society_join_block }
+			NOT = { trait = incapable }
+		}
+		age = 16
+		prisoner = no
+		is_nomadic = no
+		OR = {
+			martial = 10
+			trait = architect
+			trait = siege_leader
+			trait = strategist
+			AND = {
+				trait = diligent
+				stewardship = 10
+			}
+			AND = { is_playable = yes any_realm_wonder = { always = yes } }
+		}
+	}
+
+	show_society = {
+		age = 16
+		is_nomadic = no
+		OR = {
+			society_member_of = ateoe_plumb_wedge
+			martial = 9
+			stewardship = 10
+			trait = architect
+			trait = siege_leader
+			trait = strategist
+			AND = {
+				trait = diligent
+				stewardship = 10
+			}
+			AND = { is_playable = yes any_realm_wonder = { always = yes } }
+		}
+	}
+	potential = {
+		age = 16
+		is_nomadic = no
+		OR = {
+			society_member_of = ateoe_plumb_wedge
+			ai = no
+			is_playable = yes
+			is_ruler = yes
+		}
+	}
+
+	society_rank = {
+		level = 1
+		limit = 100
+		startup_limit = 25
+		modifier = {
+			martial = 1
+			build_cost_modifier = -0.05
+		}
+		decisions = {
+			ateoe_luban_blessed_beam
+			ateoe_luban_siege_draft
+			ateoe_soc_luban_read_chronicle
+		}
+	}
+
+	society_rank = {
+		level = 2
+		limit = 120
+		startup_limit = 20
+		modifier = {
+			martial = 1
+			stewardship = 1
+			build_cost_modifier = -0.08
+			siege_speed = 0.10
+		}
+		decisions = {
+			ateoe_luban_curse_wedge
+			ateoe_luban_fortify_march
+		}
+	}
+
+	society_rank = {
+		level = 3
+		limit = 40
+		startup_limit = 8
+		modifier = {
+			martial = 2
+			stewardship = 1
+			build_cost_modifier = -0.12
+			build_time_modifier = -0.12
+			siege_speed = 0.15
+		}
+		decisions = {
+			ateoe_luban_sap_enemy_fort
+			ateoe_luban_accelerate_wonder
+		}
+	}
+
+	society_rank = {
+		level = 4
+		limit = 5
+		startup_limit = 1
+		modifier = {
+			martial = 3
+			stewardship = 2
+			build_cost_modifier = -0.18
+			build_time_modifier = -0.15
+			siege_speed = 0.20
+			siege_defence = 0.20
+		}
+		decisions = {
+			ateoe_luban_masterpiece
+		}
+	}
+
+	plots = { }
+
+	monthly_currency_gain = {
+		name = currency_name_ateoe_plumb_wedge
+		per_attribute = { name = martial value = 0.5 }
+		has_trait = { trait = architect value = 4 }
+		has_trait = { trait = siege_leader value = 3 }
+		has_trait = { trait = diligent value = 2 }
+		has_trait = { trait = patient value = 2 }
+		has_trait = { trait = strategist value = 2 }
+		has_trait = { trait = administrator value = 2 }
+		has_trait = { trait = shrewd value = 1 }
+		has_trait = { trait = erudite value = 1 }
+		society_rank = { rank = 4 value = 10 }
+	}
+
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = { factor = 1.6 trait = architect }
+		modifier = { factor = 1.5 trait = siege_leader }
+		modifier = { factor = 1.4 trait = strategist }
+	}
+
+	startup_populate = {
+		trigger = {
+			ai = yes
+			age = 16
+			is_in_society = no
+			controls_religion = no
+			prisoner = no
+			is_nomadic = no
+			OR = {
+				martial = 10
+				trait = architect
+				trait = siege_leader
+				trait = strategist
+				AND = {
+					trait = diligent
+					stewardship = 10
+				}
+				AND = { is_playable = yes any_realm_wonder = { always = yes } }
+			}
+		}
+	}
+}

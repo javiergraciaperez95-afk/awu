@@ -1,0 +1,1543 @@
+# ATEO Expanded - Plan 07: The Parlor of Seals events (namespace ateoe_soc_seals)
+namespace = ateoe_soc_seals
+
+character_event = {
+	id = ateoe_soc_seals.1
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		is_in_society = no
+		interested_in_society = ateoe_parlor_seals
+		NOT = { has_character_flag = ateoe_seals_invite_sent }
+	}
+	immediate = {
+		set_character_flag = ateoe_seals_invite_sent
+		set_character_flag = ateoe_secinit_target_seals
+		character_event = { id = ateoe_secinit.10 days = 12 random = 15 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.4
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		is_in_society = no
+		NOT = { has_character_flag = ateoe_secinit_active }
+		FROM = { is_society = ateoe_parlor_seals }
+	}
+	immediate = {
+		set_character_flag = ateoe_seals_via_ask
+		set_character_flag = ateoe_secinit_target_seals
+		character_event = { id = ateoe_secinit.10 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.3
+	title = ateoe_soc_seals_3_t
+	desc = ateoe_soc_seals_3_d
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		is_in_society = no
+		prisoner = no
+		can_join_society = ateoe_parlor_seals
+		OR = {
+			interested_in_society = ateoe_parlor_seals
+			has_character_flag = ateoe_seals_via_ask
+		}
+	}
+	fail_trigger_effect = {
+		clr_character_flag = ateoe_seals_invite_sent
+		clr_character_flag = ateoe_seals_via_ask
+	}
+	immediate = {
+		set_character_flag = society_join_block
+	}
+	option = {
+		name = ateoe_soc_seals_3_a
+		join_society = ateoe_parlor_seals
+		clr_character_flag = society_join_block
+		clr_character_flag = ateoe_seals_invite_sent
+		clr_character_flag = ateoe_seals_via_ask
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_seals_3_b
+		clr_character_flag = society_join_block
+		clr_character_flag = ateoe_seals_invite_sent
+		clr_character_flag = ateoe_seals_via_ask
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.2
+	title = ateoe_soc_seals_2_t
+	desc = ateoe_soc_seals_2_d
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		has_game_started = yes
+		society_member_of = ateoe_parlor_seals
+	}
+	option = {
+		name = ateoe_soc_seals_2_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.5
+	title = ateoe_soc_seals_5_t
+	desc = {
+		trigger = { society_rank == 2 }
+		text = ateoe_soc_seals_5_d0
+	}
+	desc = {
+		trigger = { society_rank == 3 }
+		text = ateoe_soc_seals_5_d1
+	}
+	desc = {
+		trigger = { society_rank == 4 }
+		text = ateoe_soc_seals_5_d2
+	}
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		society_member_of = ateoe_parlor_seals
+	}
+	option = {
+		name = ateoe_soc_seals_5_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+
+# Power 1: Salon Whisper (.10)
+character_event = {
+	id = ateoe_soc_seals.10
+	title = ateoe_soc_seals_10_t
+	desc = ateoe_soc_seals_10_d
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_seals_10_a
+		event_target:seals_whisper_target = {
+			add_character_modifier = { name = ateoe_seals_whisper_rumor years = 3 }
+		}
+		add_character_modifier = { name = ateoe_seals_salon_intel years = 5 }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ateoe_soc_seals_10_b
+		event_target:seals_whisper_target = {
+			opinion = { who = ROOT modifier = opinion_ateoe_seals_reconciled years = 4 }
+		}
+		change_society_currency = 45
+		prestige = 35
+		wealth = 30
+		ai_chance = { factor = 45 }
+	}
+	after = {
+		if = {
+			limit = {
+				has_quest = quest_ateoe_seals_whisper
+				quest_target = { character = event_target:seals_whisper_target }
+			}
+			clr_quest = quest_ateoe_seals_whisper
+			character_event = { id = ateoe_soc_seals.411 days = 2 }
+		}
+	}
+}
+
+# Power 1b: Smooth Tensions (.20)
+character_event = {
+	id = ateoe_soc_seals.20
+	title = ateoe_soc_seals_20_t
+	desc = ateoe_soc_seals_20_d
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_seals_20_a
+		event_target:seals_smooth_target = {
+			opinion = { who = ROOT modifier = opinion_ateoe_seals_reconciled years = 8 }
+			if = {
+				limit = {
+					ROOT = { diplomacy = 14 }
+					vassal_of = ROOT
+				}
+				opinion = { who = ROOT modifier = opinion_coerced_into_leaving_faction years = 5 }
+			}
+		}
+		prestige = 30
+		if = {
+			limit = { has_quest = quest_ateoe_seals_disarm_faction }
+			clr_quest = quest_ateoe_seals_disarm_faction
+			character_event = { id = ateoe_soc_seals.415 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Power 2: Secret Non-Aggression Pact (.30)
+character_event = {
+	id = ateoe_soc_seals.30
+	title = ateoe_soc_seals_30_t
+	desc = ateoe_soc_seals_30_d
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_seals_30_a
+		event_target:seals_pact_target = {
+			opinion = { who = ROOT modifier = opinion_ateoe_seals_secret_pact years = 10 origin_description = opinion_ateoe_seals_secret_pact }
+			set_character_flag = ateoe_seals_has_secret_pact
+		}
+		opinion = { who = event_target:seals_pact_target modifier = opinion_ateoe_seals_secret_pact years = 10 origin_description = opinion_ateoe_seals_secret_pact }
+		set_character_flag = ateoe_seals_has_secret_pact
+		prestige = 45
+		if = {
+			limit = {
+				OR = { has_character_flag = ateoe_seals_pact_veteran society_rank >= 3 }
+				NOT = { has_artifact = ateoe_art_seals_shaoxing_case }
+			}
+			add_artifact = ateoe_art_seals_shaoxing_case
+		}
+		if = {
+			limit = {
+				has_quest = quest_ateoe_seals_pact
+				quest_target = { character = event_target:seals_pact_target }
+			}
+			clr_quest = quest_ateoe_seals_pact
+			character_event = { id = ateoe_soc_seals.412 days = 2 }
+		}
+		set_character_flag = ateoe_seals_pact_veteran
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Power 2b: Plant Attache (.40)
+character_event = {
+	id = ateoe_soc_seals.40
+	title = ateoe_soc_seals_40_t
+	desc = ateoe_soc_seals_40_d
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_seals_40_a
+		event_target:seals_attache_target = {
+			opinion = { who = ROOT modifier = opinion_ateoe_seals_attache years = 8 }
+			add_character_modifier = { name = ateoe_seals_attache_court years = 6 }
+		}
+		add_character_modifier = { name = ateoe_seals_listening_post years = 6 }
+		if = {
+			limit = {
+				OR = { has_character_flag = ateoe_seals_attache_veteran society_rank >= 3 }
+				NOT = { has_artifact = ateoe_art_seals_rusui_teaset }
+			}
+			add_artifact = ateoe_art_seals_rusui_teaset
+		}
+		set_character_flag = ateoe_seals_attache_veteran
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ateoe_soc_seals_40_b
+		event_target:seals_attache_target = {
+			opinion = { who = ROOT modifier = opinion_ateoe_seals_attache years = 6 }
+		}
+		add_character_modifier = { name = ateoe_seals_salon_intel years = 6 }
+		wealth = 35
+		change_society_currency = 25
+		if = {
+			limit = {
+				OR = { has_character_flag = ateoe_seals_attache_veteran society_rank >= 3 }
+				NOT = { has_artifact = ateoe_art_seals_rusui_teaset }
+			}
+			add_artifact = ateoe_art_seals_rusui_teaset
+		}
+		set_character_flag = ateoe_seals_attache_veteran
+		ai_chance = { factor = 45 }
+	}
+}
+
+# Power 3: Mediate War / 3-Way Summit (.50)
+character_event = {
+	id = ateoe_soc_seals.50
+	title = ateoe_soc_seals_50_t
+	desc = ateoe_soc_seals_50_d
+	picture = GFX_evt_ateoe_gov_treaty_signing
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_seals_50_a
+		random_list = {
+			55 = {
+				modifier = { factor = 1.4 diplomacy = 15 }
+				modifier = { factor = 1.3 diplomacy = 18 }
+				modifier = { factor = 1.4 event_target:seals_war_target = { society_member_of = ateoe_parlor_seals } }
+				modifier = { factor = 0.5 event_target:seals_war_target = { any_war = { OR = { attacker = { character = event_target:seals_war_target } defender = { character = event_target:seals_war_target } } war_score = 40 } } }
+				event_target:seals_war_target = {
+					ROOT = { clr_character_flag = ateoe_seals_war_picked }
+					any_war = {
+						limit = {
+							NOT = { ROOT = { has_character_flag = ateoe_seals_war_picked } }
+							OR = {
+								attacker = { character = event_target:seals_war_target }
+								defender = { character = event_target:seals_war_target }
+							}
+						}
+						ROOT = { set_character_flag = ateoe_seals_war_picked }
+						end_war = whitepeace
+					}
+					ROOT = { clr_character_flag = ateoe_seals_war_picked }
+				}
+				prestige = 200
+				change_society_currency = 100
+				add_favor = event_target:seals_war_target
+				if = {
+					limit = {
+						has_quest = quest_ateoe_seals_mediate
+						quest_target = { character = event_target:seals_war_target }
+					}
+					clr_quest = quest_ateoe_seals_mediate
+					character_event = { id = ateoe_soc_seals.413 days = 2 }
+				}
+			}
+			45 = {
+				prestige = -25
+				change_society_currency = 40
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+	option = {
+		name = ateoe_soc_seals_50_b
+		trigger = { wealth = 80 }
+		wealth = -80
+		random_list = {
+			80 = {
+				modifier = { factor = 1.3 diplomacy = 14 }
+				modifier = { factor = 1.3 event_target:seals_war_target = { society_member_of = ateoe_parlor_seals } }
+				event_target:seals_war_target = {
+					ROOT = { clr_character_flag = ateoe_seals_war_picked }
+					any_war = {
+						limit = {
+							NOT = { ROOT = { has_character_flag = ateoe_seals_war_picked } }
+							OR = {
+								attacker = { character = event_target:seals_war_target }
+								defender = { character = event_target:seals_war_target }
+							}
+						}
+						ROOT = { set_character_flag = ateoe_seals_war_picked }
+						end_war = whitepeace
+					}
+					ROOT = { clr_character_flag = ateoe_seals_war_picked }
+					opinion = { who = ROOT modifier = opinion_ateoe_seals_reconciled years = 8 }
+				}
+				prestige = 180
+				change_society_currency = 110
+				add_favor = event_target:seals_war_target
+				if = {
+					limit = {
+						has_quest = quest_ateoe_seals_mediate
+						quest_target = { character = event_target:seals_war_target }
+					}
+					clr_quest = quest_ateoe_seals_mediate
+					character_event = { id = ateoe_soc_seals.413 days = 2 }
+				}
+			}
+			20 = {
+				prestige = -15
+				change_society_currency = 45
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ateoe_soc_seals_50_c
+		trigger = {
+			OR = {
+				intrigue = 12
+				wealth = 50
+			}
+		}
+		if = { limit = { wealth = 50 } wealth = -50 }
+		random_list = {
+			75 = {
+				modifier = { factor = 1.4 intrigue = 15 }
+				event_target:seals_war_target = {
+					ROOT = { clr_character_flag = ateoe_seals_war_picked }
+					any_war = {
+						limit = {
+							NOT = { ROOT = { has_character_flag = ateoe_seals_war_picked } }
+							OR = {
+								attacker = { character = event_target:seals_war_target }
+								defender = { character = event_target:seals_war_target }
+							}
+						}
+						ROOT = { set_character_flag = ateoe_seals_war_picked }
+						end_war = whitepeace
+					}
+					ROOT = { clr_character_flag = ateoe_seals_war_picked }
+				}
+				prestige = 120
+				change_society_currency = 90
+				if = {
+					limit = {
+						has_quest = quest_ateoe_seals_mediate
+						quest_target = { character = event_target:seals_war_target }
+					}
+					clr_quest = quest_ateoe_seals_mediate
+					character_event = { id = ateoe_soc_seals.413 days = 2 }
+				}
+			}
+			25 = {
+				prestige = -30
+				character_event = { id = ateoe_soc_seals.200 days = 10 random = 15 }
+			}
+		}
+		random = { chance = 20 character_event = { id = ateoe_soc_seals.200 days = 15 random = 20 } }
+		ai_chance = { factor = 20 }
+	}
+}
+
+# Power 3b: Fabricate Secret Accord (.60)
+character_event = {
+	id = ateoe_soc_seals.60
+	title = ateoe_soc_seals_60_t
+	desc = ateoe_soc_seals_60_d
+	picture = GFX_evt_ateoe_gov_imperial_patent
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_seals_60_a
+		add_character_modifier = { name = ateoe_seals_trade_codicil years = 6 }
+		wealth = 60
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		name = ateoe_soc_seals_60_b
+		add_favor = event_target:seals_accord_target
+		event_target:seals_accord_target = {
+			opinion = { who = ROOT modifier = opinion_ateoe_seals_reconciled years = 6 }
+		}
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		name = ateoe_soc_seals_60_c
+		event_target:seals_accord_target = {
+			random_realm_title = {
+				limit = { tier = COUNT }
+				ROOT = { add_weak_claim = PREV }
+			}
+		}
+		random = { chance = 25 character_event = { id = ateoe_soc_seals.200 days = 15 random = 20 } }
+		ai_chance = { factor = 20 }
+	}
+	after = {
+		if = {
+			limit = { has_quest = quest_ateoe_seals_draft }
+			clr_quest = quest_ateoe_seals_draft
+			character_event = { id = ateoe_soc_seals.416 days = 2 }
+		}
+	}
+}
+
+# Power 4: Secret Congress of Chancellors (.70)
+character_event = {
+	id = ateoe_soc_seals.70
+	title = ateoe_soc_seals_70_t
+	desc = ateoe_soc_seals_70_d
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_seals_70_a
+		random_neighbor_independent_ruler = {
+			limit = { NOT = { character = ROOT } NOT = { war_with = ROOT } }
+			save_event_target_as = seals_congress_n1
+			opinion = { who = ROOT modifier = opinion_ateoe_seals_secret_pact years = 10 origin_description = opinion_ateoe_seals_secret_pact }
+			set_character_flag = ateoe_seals_has_secret_pact
+			ROOT = { add_favor = PREV }
+		}
+		random_neighbor_independent_ruler = {
+			limit = {
+				NOT = { character = ROOT }
+				NOT = { war_with = ROOT }
+				NOT = { character = event_target:seals_congress_n1 }
+			}
+			opinion = { who = ROOT modifier = opinion_ateoe_seals_secret_pact years = 10 origin_description = opinion_ateoe_seals_secret_pact }
+			set_character_flag = ateoe_seals_has_secret_pact
+			ROOT = { add_favor = PREV }
+		}
+		set_character_flag = ateoe_seals_has_secret_pact
+		if = { limit = { NOT = { has_artifact = ateoe_art_seals_blank_charter } } add_artifact = ateoe_art_seals_blank_charter }
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		name = ateoe_soc_seals_70_b
+		add_character_modifier = { name = ateoe_seals_congress_goodwill years = 8 }
+		prestige = 250
+		if = { limit = { NOT = { has_artifact = ateoe_art_seals_blank_charter } } add_artifact = ateoe_art_seals_blank_charter }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = ateoe_soc_seals_70_c
+		if = {
+			limit = { has_dlc = "Jade Dragon" }
+			add_offmap_currency = { offmap = offmap_china value = 150 }
+			remove_character_modifier = ateoe_casa_hostile_waters
+		}
+		if = {
+			limit = { NOT = { has_dlc = "Jade Dragon" } }
+			add_character_modifier = { name = ateoe_seals_trade_codicil years = 8 }
+			wealth = 150
+		}
+		if = { limit = { NOT = { has_artifact = ateoe_art_seals_blank_charter } } add_artifact = ateoe_art_seals_blank_charter }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# Targeted Power: Broker Third-Party Truce (.80)
+character_event = {
+	id = ateoe_soc_seals.80
+	title = ateoe_soc_seals_80_t
+	desc = ateoe_soc_seals_80_d
+	picture = GFX_evt_ateoe_gov_treaty_signing
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	immediate = {
+		event_target:seals_truce_target = {
+			ROOT = { clr_character_flag = ateoe_seals_war_picked }
+			any_war = {
+				limit = {
+					NOT = { ROOT = { has_character_flag = ateoe_seals_war_picked } }
+					OR = {
+						attacker = { character = event_target:seals_truce_target }
+						defender = { character = event_target:seals_truce_target }
+					}
+				}
+				ROOT = { set_character_flag = ateoe_seals_war_picked }
+				if = {
+					limit = { attacker = { character = event_target:seals_truce_target } }
+					defender = { save_event_target_as = seals_truce_opponent }
+				}
+				else = {
+					attacker = { save_event_target_as = seals_truce_opponent }
+				}
+			}
+			ROOT = { clr_character_flag = ateoe_seals_war_picked }
+		}
+	}
+	option = {
+		name = ateoe_soc_seals_80_a
+		random_list = {
+			70 = {
+				modifier = { factor = 1.4 diplomacy = 15 }
+				event_target:seals_truce_target = {
+					ROOT = { clr_character_flag = ateoe_seals_war_picked }
+					any_war = {
+						limit = {
+							NOT = { ROOT = { has_character_flag = ateoe_seals_war_picked } }
+							OR = {
+								attacker = { character = event_target:seals_truce_target }
+								defender = { character = event_target:seals_truce_target }
+							}
+						}
+						ROOT = { set_character_flag = ateoe_seals_war_picked }
+						end_war = whitepeace
+					}
+					ROOT = { clr_character_flag = ateoe_seals_war_picked }
+					opinion = { who = ROOT modifier = opinion_ateoe_seals_reconciled years = 8 }
+				}
+				add_favor = event_target:seals_truce_target
+				if = {
+					limit = { event_target:seals_truce_opponent = { is_alive = yes NOT = { character = ROOT } } }
+					add_favor = event_target:seals_truce_opponent
+					event_target:seals_truce_opponent = {
+						opinion = { who = ROOT modifier = opinion_ateoe_seals_reconciled years = 8 }
+					}
+				}
+				add_character_modifier = { name = ateoe_seals_broker_repute years = 5 }
+				prestige = 160
+				change_society_currency = 80
+			}
+			30 = {
+				prestige = -20
+				change_society_currency = 30
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+
+character_event = {
+	id = ateoe_soc_seals.200
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_parlor_seals
+		is_society_discovered = no
+	}
+	immediate = {
+		if = {
+			limit = {
+				independent = no
+				liege = { society_member_of = ateoe_parlor_seals }
+			}
+			liege = { change_society_currency = 25 }
+			character_event = { id = ateoe_soc_seals.212 }
+		}
+		if = {
+			limit = {
+				OR = {
+					independent = yes
+					liege = { NOT = { society_member_of = ateoe_parlor_seals } }
+				}
+			}
+			set_discovered_society = yes
+			add_character_modifier = { name = ateoe_seals_scandal years = 6 }
+			character_event = { id = ateoe_soc_seals.201 }
+			if = {
+				limit = { independent = no }
+				liege = { character_event = { id = ateoe_soc_seals.210 days = 3 random = 5 } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.201
+	title = ateoe_soc_seals_201_t
+	desc = ateoe_soc_seals_201_d
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_seals_201_a
+		trigger = { diplomacy = 16 }
+		clr_discovered_society = yes
+		remove_character_modifier = ateoe_seals_scandal
+		prestige = 50
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = ateoe_soc_seals_201_b
+		trigger = { society_currency >= 120 }
+		change_society_currency = -120
+		clr_discovered_society = yes
+		remove_character_modifier = ateoe_seals_scandal
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ateoe_soc_seals_201_c
+		prestige = -35
+		ai_chance = { factor = 20 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.212
+	title = ateoe_soc_seals_212_t
+	desc = ateoe_soc_seals_212_d
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = { ai = no }
+	option = {
+		name = ateoe_soc_seals_212_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.210
+	title = ateoe_soc_seals_210_t
+	desc = ateoe_soc_seals_210_d
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		FROM = {
+			society_member_of = ateoe_parlor_seals
+			is_society_discovered = yes
+		}
+	}
+	option = {
+		name = ateoe_soc_seals_210_a
+		FROM = {
+			prestige = -60
+			opinion = { who = ROOT modifier = opinion_threatened_me years = 5 }
+		}
+		add_favor = FROM
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = ateoe_soc_seals_210_b
+		FROM = {
+			clr_discovered_society = yes
+			remove_character_modifier = ateoe_seals_scandal
+			opinion = { who = ROOT modifier = opinion_improved_relations years = 5 }
+		}
+		prestige = 15
+		ai_chance = { factor = 45 }
+	}
+}
+
+# Broken secret pact detector (on_war_started)
+character_event = {
+	id = ateoe_soc_seals.220
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			has_opinion_modifier = { who = FROM modifier = opinion_ateoe_seals_secret_pact }
+			FROM = { has_opinion_modifier = { who = ROOT modifier = opinion_ateoe_seals_secret_pact } }
+		}
+	}
+	immediate = {
+		remove_opinion = { who = FROM modifier = opinion_ateoe_seals_secret_pact }
+		FROM = {
+			remove_opinion = { who = ROOT modifier = opinion_ateoe_seals_secret_pact }
+			opinion = { who = ROOT modifier = opinion_ateoe_seals_pact_breaker years = 12 }
+		}
+		if = {
+			limit = { society_member_of = ateoe_parlor_seals }
+			any_society_member = {
+				limit = {
+					society_member_of = ateoe_parlor_seals
+					NOT = { character = ROOT }
+				}
+				opinion = { who = ROOT modifier = opinion_ateoe_seals_pact_breaker years = 10 }
+			}
+			character_event = { id = ateoe_soc_seals.200 days = 5 }
+		}
+	}
+}
+
+
+character_event = {
+	id = ateoe_soc_seals.300
+	title = ateoe_soc_seals_300_t
+	desc = ateoe_soc_seals_300_d
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_seals_300_a
+		character_event = { id = ateoe_soc_seals.301 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.301
+	title = ateoe_soc_seals_301_t
+	desc = ateoe_soc_seals_301_d
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_seals_301_a
+		character_event = { id = ateoe_soc_seals.302 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.302
+	title = ateoe_soc_seals_302_t
+	desc = ateoe_soc_seals_302_d
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_seals_302_a
+		character_event = { id = ateoe_soc_seals.303 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.303
+	title = ateoe_soc_seals_303_t
+	desc = ateoe_soc_seals_303_d
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_seals_303_a
+		character_event = { id = ateoe_soc_seals.304 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.304
+	title = ateoe_soc_seals_304_t
+	desc = ateoe_soc_seals_304_d
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_seals_304_a
+		change_society_currency = 40
+		add_character_modifier = { name = ateoe_seals_silken_tongue years = 3 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+
+society_quest_event = {
+	id = ateoe_soc_seals.401
+	title = ateoe_soc_seals_401_t
+	desc = ateoe_soc_seals_401_d
+	border = GFX_event_letter_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_parlor_seals
+		has_any_quest = no
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_seals_qtarget = { is_alive = yes } } }
+			random_playable_ruler = {
+				limit = {
+					is_within_diplo_range = ROOT
+					NOT = { character = ROOT }
+					NOT = { society_member_of = ateoe_parlor_seals }
+					is_adult = yes
+					prisoner = no
+				}
+				save_event_target_as = ateoe_seals_qtarget
+			}
+		}
+	}
+	option = {
+		name = ateoe_soc_seals_401_a
+		event_target:ateoe_seals_qtarget = {
+			set_quest_target = { id = quest_ateoe_seals_whisper holder = ROOT society = ateoe_parlor_seals }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_seals_401_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_seals.402
+	title = ateoe_soc_seals_402_t
+	desc = ateoe_soc_seals_402_d
+	border = GFX_event_letter_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_parlor_seals
+		has_any_quest = no
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_seals_qtarget = { is_alive = yes } } }
+			random_playable_ruler = {
+				limit = {
+					is_within_diplo_range = ROOT
+					NOT = { character = ROOT }
+					NOT = { society_member_of = ateoe_parlor_seals }
+					is_adult = yes
+					prisoner = no
+				}
+				save_event_target_as = ateoe_seals_qtarget
+			}
+		}
+	}
+	option = {
+		name = ateoe_soc_seals_402_a
+		event_target:ateoe_seals_qtarget = {
+			set_quest_target = { id = quest_ateoe_seals_pact holder = ROOT society = ateoe_parlor_seals }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_seals_402_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_seals.403
+	title = ateoe_soc_seals_403_t
+	desc = ateoe_soc_seals_403_d
+	border = GFX_event_letter_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_parlor_seals
+		has_any_quest = no
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_seals_qtarget = { is_alive = yes war = yes } } }
+			random_playable_ruler = {
+				limit = {
+					is_within_diplo_range = ROOT
+					NOT = { character = ROOT }
+					NOT = { society_member_of = ateoe_parlor_seals }
+					war = yes
+					is_adult = yes
+					prisoner = no
+				}
+				save_event_target_as = ateoe_seals_qtarget
+			}
+		}
+	}
+	option = {
+		name = ateoe_soc_seals_403_a
+		event_target:ateoe_seals_qtarget = {
+			set_quest_target = { id = quest_ateoe_seals_mediate holder = ROOT society = ateoe_parlor_seals }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_seals_403_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_seals.404
+	title = ateoe_soc_seals_404_t
+	desc = ateoe_soc_seals_404_d
+	border = GFX_event_letter_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_parlor_seals
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_seals_404_a
+		set_quest = quest_ateoe_seals_chancellor
+		hidden_effect = { character_event = { id = ateoe_soc_seals.501 days = 120 random = 120 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_seals_404_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_seals.405
+	title = ateoe_soc_seals_405_t
+	desc = ateoe_soc_seals_405_d
+	border = GFX_event_letter_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_parlor_seals
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_seals_405_a
+		set_quest = quest_ateoe_seals_disarm_faction
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_seals_405_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_seals.406
+	title = ateoe_soc_seals_406_t
+	desc = ateoe_soc_seals_406_d
+	border = GFX_event_letter_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_parlor_seals
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_seals_406_a
+		set_quest = quest_ateoe_seals_draft
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_seals_406_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.398
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_1 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_1
+				society_quest_event = { id = ateoe_soc_seals.401 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_2 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_2
+				society_quest_event = { id = ateoe_soc_seals.402 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_3 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_3
+				society_quest_event = { id = ateoe_soc_seals.403 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_4 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_4
+				society_quest_event = { id = ateoe_soc_seals.404 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_5 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_5
+				society_quest_event = { id = ateoe_soc_seals.405 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_6 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_6
+				society_quest_event = { id = ateoe_soc_seals.406 days = 5 random = 10 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.399
+	hide_window = yes
+	is_triggered_only = yes
+	capable_only = yes
+	ai = no
+	prisoner = no
+	trigger = {
+		ai = no
+		society_member_of = ateoe_parlor_seals
+		has_any_quest = no
+		NOT = { has_character_modifier = quest_cooldown_timer }
+		is_inaccessible_trigger = no
+		prisoner = no
+	}
+	immediate = {
+		if = {
+			limit = { society = { any_society_member = { is_society_grandmaster = yes NOT = { character = ROOT } } } }
+			society = { random_society_member = { limit = { is_society_grandmaster = yes NOT = { character = ROOT } } save_event_target_as = ateoe_soc_sender } }
+		}
+		else_if = {
+			limit = { society = { any_society_member = { NOT = { character = ROOT } } } }
+			society = { random_society_member = { limit = { NOT = { character = ROOT } } save_event_target_as = ateoe_soc_sender } }
+		}
+		else = {
+			save_event_target_as = ateoe_soc_sender
+		}
+		random_list = {
+			15 = {
+				trigger = {
+					society_rank >= 1
+					any_playable_ruler = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_parlor_seals }
+						is_adult = yes
+						prisoner = no
+					}
+				}
+				random_playable_ruler = {
+					limit = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_parlor_seals }
+						is_adult = yes
+						prisoner = no
+					}
+					save_event_target_as = ateoe_seals_qtarget
+				}
+				set_character_flag = ateoe_qpick_1 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_seals.398 } }
+			}
+			15 = {
+				trigger = {
+					society_rank >= 2
+					any_playable_ruler = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_parlor_seals }
+						is_adult = yes
+						prisoner = no
+					}
+				}
+				random_playable_ruler = {
+					limit = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_parlor_seals }
+						is_adult = yes
+						prisoner = no
+					}
+					save_event_target_as = ateoe_seals_qtarget
+				}
+				set_character_flag = ateoe_qpick_2 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_seals.398 } }
+			}
+			15 = {
+				trigger = {
+					society_rank >= 3
+					any_playable_ruler = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_parlor_seals }
+						war = yes
+						is_adult = yes
+						prisoner = no
+					}
+				}
+				random_playable_ruler = {
+					limit = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_parlor_seals }
+						war = yes
+						is_adult = yes
+						prisoner = no
+					}
+					save_event_target_as = ateoe_seals_qtarget
+				}
+				set_character_flag = ateoe_qpick_3 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_seals.398 } }
+			}
+			20 = {
+				trigger = { society_rank >= 1 }
+				set_character_flag = ateoe_qpick_4 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_seals.398 } }
+			}
+			20 = {
+				trigger = { society_rank >= 1 }
+				set_character_flag = ateoe_qpick_5 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_seals.398 } }
+			}
+			20 = {
+				trigger = { society_rank >= 3 }
+				set_character_flag = ateoe_qpick_6 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_seals.398 } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.411
+	title = ateoe_soc_seals_411_t
+	desc = ateoe_soc_seals_411_d
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_parlor_seals
+	}
+	immediate = {
+		change_society_currency = 120
+		prestige = 30
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_seals_411_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.412
+	title = ateoe_soc_seals_412_t
+	desc = ateoe_soc_seals_412_d
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_parlor_seals
+	}
+	immediate = {
+		change_society_currency = 170
+		prestige = 50
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_seals_412_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.413
+	title = ateoe_soc_seals_413_t
+	desc = ateoe_soc_seals_413_d
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_parlor_seals
+	}
+	immediate = {
+		change_society_currency = 240
+		add_character_modifier = { name = ateoe_seals_silken_tongue years = 5 }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_seals_413_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.414
+	title = ateoe_soc_seals_414_t
+	desc = ateoe_soc_seals_414_d
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_parlor_seals
+	}
+	immediate = {
+		change_society_currency = 150
+		prestige = 40
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_seals_414_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.415
+	title = ateoe_soc_seals_415_t
+	desc = ateoe_soc_seals_415_d
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_parlor_seals
+	}
+	immediate = {
+		change_society_currency = 130
+		prestige = 30
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_seals_415_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.416
+	title = ateoe_soc_seals_416_t
+	desc = ateoe_soc_seals_416_d
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_parlor_seals
+	}
+	immediate = {
+		change_society_currency = 200
+		wealth = 50
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_seals_416_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.490
+	hide_window = yes
+	is_triggered_only = yes
+	ai = no
+	trigger = {
+		ai = no
+		society_member_of = ateoe_parlor_seals
+		has_any_quest = yes
+	}
+	immediate = {
+		if = {
+			limit = {
+				has_quest = quest_ateoe_seals_whisper
+				NOT = { quest_target = { is_alive = yes } }
+			}
+			clr_quest = { id = quest_ateoe_seals_whisper failure = yes }
+		}
+		if = {
+			limit = {
+				has_quest = quest_ateoe_seals_pact
+				NOT = { quest_target = { is_alive = yes } }
+			}
+			clr_quest = { id = quest_ateoe_seals_pact failure = yes }
+		}
+		if = {
+			limit = {
+				has_quest = quest_ateoe_seals_mediate
+				OR = {
+					NOT = { quest_target = { is_alive = yes } }
+					quest_target = { war = no }
+				}
+			}
+			clr_quest = { id = quest_ateoe_seals_mediate failure = yes }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_seals.491
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		FROM = { is_society = ateoe_parlor_seals }
+	}
+	immediate = {
+		clr_character_flag = ateoe_qpick_1
+		clr_character_flag = ateoe_qpick_2
+		clr_character_flag = ateoe_qpick_3
+		clr_character_flag = ateoe_qpick_4
+		clr_character_flag = ateoe_qpick_5
+		clr_character_flag = ateoe_qpick_6
+		if = { limit = { has_quest = quest_ateoe_seals_whisper } clr_quest = { id = quest_ateoe_seals_whisper failure = yes } }
+		if = { limit = { has_quest = quest_ateoe_seals_pact } clr_quest = { id = quest_ateoe_seals_pact failure = yes } }
+		if = { limit = { has_quest = quest_ateoe_seals_mediate } clr_quest = { id = quest_ateoe_seals_mediate failure = yes } }
+		if = { limit = { has_quest = quest_ateoe_seals_chancellor } clr_quest = { id = quest_ateoe_seals_chancellor failure = yes } }
+		if = { limit = { has_quest = quest_ateoe_seals_disarm_faction } clr_quest = { id = quest_ateoe_seals_disarm_faction failure = yes } }
+		if = { limit = { has_quest = quest_ateoe_seals_draft } clr_quest = { id = quest_ateoe_seals_draft failure = yes } }
+	}
+}
+
+# Bi-yearly narrative events (.500-.509)
+character_event = {
+	id = ateoe_soc_seals.500
+	title = ateoe_soc_seals_500_t
+	desc = ateoe_soc_seals_500_d
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_parlor_seals prisoner = no NOT = { has_character_modifier = ateoe_seals_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_seals_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_seals_500_a change_society_currency = 85 prestige = 50 ai_chance = { factor = 55 } }
+	option = { name = ateoe_soc_seals_500_b wealth = 80 random = { chance = 20 character_event = { id = ateoe_soc_seals.200 days = 15 random = 20 } } ai_chance = { factor = 45 } }
+}
+
+character_event = {
+	id = ateoe_soc_seals.501
+	title = ateoe_soc_seals_501_t
+	desc = ateoe_soc_seals_501_d
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_parlor_seals prisoner = no OR = { has_quest = quest_ateoe_seals_chancellor NOT = { has_character_modifier = ateoe_seals_event_cd } } }
+	immediate = { add_character_modifier = { name = ateoe_seals_event_cd years = 3 hidden = yes } }
+	option = {
+		name = ateoe_soc_seals_501_a
+		change_society_currency = 60
+		if = {
+			limit = { has_quest = quest_ateoe_seals_chancellor }
+			clr_quest = quest_ateoe_seals_chancellor
+			character_event = { id = ateoe_soc_seals.414 days = 2 }
+		}
+		ai_chance = { factor = 60 }
+	}
+	option = { name = ateoe_soc_seals_501_b prestige = 40 if = { limit = { has_quest = quest_ateoe_seals_chancellor } clr_quest = quest_ateoe_seals_chancellor character_event = { id = ateoe_soc_seals.414 days = 2 } } ai_chance = { factor = 40 } }
+}
+
+character_event = {
+	id = ateoe_soc_seals.502
+	title = ateoe_soc_seals_502_t
+	desc = ateoe_soc_seals_502_d
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_parlor_seals prisoner = no NOT = { has_character_modifier = ateoe_seals_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_seals_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_seals_502_a add_character_modifier = { name = ateoe_seals_silken_tongue years = 5 } ai_chance = { factor = 60 } }
+	option = { name = ateoe_soc_seals_502_b change_society_currency = 55 ai_chance = { factor = 40 } }
+}
+
+character_event = {
+	id = ateoe_soc_seals.503
+	title = ateoe_soc_seals_503_t
+	desc = ateoe_soc_seals_503_d
+	picture = GFX_evt_ateoe_gov_treaty_signing
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_parlor_seals prisoner = no NOT = { has_character_modifier = ateoe_seals_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_seals_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_seals_503_a culture_techpoints = 20 change_society_currency = 45 ai_chance = { factor = 60 } }
+	option = { name = ateoe_soc_seals_503_b wealth = 55 ai_chance = { factor = 40 } }
+}
+
+character_event = {
+	id = ateoe_soc_seals.504
+	title = ateoe_soc_seals_504_t
+	desc = ateoe_soc_seals_504_d
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_parlor_seals prisoner = no NOT = { has_character_modifier = ateoe_seals_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_seals_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_seals_504_a prestige = 45 change_society_currency = 45 ai_chance = { factor = 60 } }
+	option = { name = ateoe_soc_seals_504_b random = { chance = 20 character_event = { id = ateoe_soc_seals.200 days = 12 random = 15 } } wealth = 85 ai_chance = { factor = 40 } }
+}
+
+character_event = {
+	id = ateoe_soc_seals.505
+	title = ateoe_soc_seals_505_t
+	desc = ateoe_soc_seals_505_d
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_parlor_seals prisoner = no NOT = { has_character_modifier = ateoe_seals_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_seals_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_seals_505_a change_society_currency = 65 ai_chance = { factor = 60 } }
+	option = { name = ateoe_soc_seals_505_b prestige = 35 ai_chance = { factor = 40 } }
+}
+
+character_event = {
+	id = ateoe_soc_seals.506
+	title = ateoe_soc_seals_506_t
+	desc = ateoe_soc_seals_506_d
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_parlor_seals prisoner = no NOT = { has_character_modifier = ateoe_seals_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_seals_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_seals_506_a add_character_modifier = { name = ateoe_seals_salon_intel years = 4 } ai_chance = { factor = 60 } }
+	option = { name = ateoe_soc_seals_506_b wealth = 50 ai_chance = { factor = 40 } }
+}
+
+character_event = {
+	id = ateoe_soc_seals.507
+	title = ateoe_soc_seals_507_t
+	desc = ateoe_soc_seals_507_d
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_parlor_seals prisoner = no NOT = { has_character_modifier = ateoe_seals_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_seals_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_seals_507_a prestige = 55 ai_chance = { factor = 55 } }
+	option = { name = ateoe_soc_seals_507_b change_society_currency = 55 ai_chance = { factor = 45 } }
+}
+
+character_event = {
+	id = ateoe_soc_seals.508
+	title = ateoe_soc_seals_508_t
+	desc = ateoe_soc_seals_508_d
+	picture = GFX_evt_ateoe_casa_charter
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_parlor_seals prisoner = no NOT = { has_character_modifier = ateoe_seals_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_seals_event_cd years = 3 hidden = yes } }
+	option = {
+		name = ateoe_soc_seals_508_a
+		if = { limit = { has_dlc = "Jade Dragon" } add_offmap_currency = { offmap = offmap_china value = 40 } }
+		change_society_currency = 40
+		ai_chance = { factor = 60 }
+	}
+	option = { name = ateoe_soc_seals_508_b wealth = 50 ai_chance = { factor = 40 } }
+}
+
+character_event = {
+	id = ateoe_soc_seals.509
+	title = ateoe_soc_seals_509_t
+	desc = ateoe_soc_seals_509_d
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_parlor_seals prisoner = no NOT = { has_character_modifier = ateoe_seals_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_seals_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_seals_509_a change_society_currency = 60 ai_chance = { factor = 50 } }
+	option = { name = ateoe_soc_seals_509_b prestige = 40 ai_chance = { factor = 50 } }
+}
+
+
+character_event = {
+	id = ateoe_soc_seals.900
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+	ai = yes
+	trigger = {
+		NOT = { has_global_flag = ateoe_soc_seals_seeded }
+		ai = yes
+	}
+	immediate = {
+		set_global_flag = ateoe_soc_seals_seeded
+		random_playable_ruler = {
+			limit = {
+				ai = yes
+				age = 16
+				is_in_society = no
+				controls_religion = no
+				prisoner = no
+				can_join_society = ateoe_parlor_seals
+			}
+			join_society = ateoe_parlor_seals
+			change_society_currency = 150
+			if = {
+				limit = { NOT = { society = { any_society_member = { is_society_grandmaster = yes } } } }
+				set_society_grandmaster = yes
+			}
+		}
+		while = {
+			count = 20
+			limit = { always = yes }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					controls_religion = no
+					prisoner = no
+					can_join_society = ateoe_parlor_seals
+				}
+				join_society = ateoe_parlor_seals
+				change_society_currency = 100
+				random_list = {
+					15 = { society_rank_up = 2 }
+					30 = { society_rank_up = 1 }
+					55 = { }
+				}
+			}
+		}
+	}
+}

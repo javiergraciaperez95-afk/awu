@@ -1,0 +1,163 @@
+# ATEO Expanded - Developer Showcase: lixian (Fo Zaizhi Tianguo / To Live).
+# Console-only test harness to preview all 16 narrative events sequentially,
+# 1 day apart (Day 0 through Day 15), without altering titles, laws, flags,
+# or killing any characters.
+#
+# Usage (in-game console):
+#   event ateoe_dev_sanmin.1
+#
+# Never fires in normal gameplay (is_triggered_only = yes, no MTTH, no on_actions entry).
+
+namespace = ateoe_dev_sanmin
+
+# Day 0 entry point: safely bind missing localization targets and queue all 16 chapters.
+character_event = {
+	id = ateoe_dev_sanmin.1
+	hide_window = yes
+	is_triggered_only = yes
+	ai = no
+
+	immediate = {
+		# Bind leader target if not already present (preserves an active lixian Conqueror).
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_sanmin_hero = { always = yes } } }
+			save_global_event_target_as = ateoe_conq_sanmin_hero
+		}
+
+		# Bind homeland province target if not already present.
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_sanmin_home = { always = yes } } }
+			if = {
+				limit = { is_landed = yes }
+				capital_scope = {
+					save_global_event_target_as = ateoe_conq_sanmin_home
+				}
+			}
+			else = {
+				location = {
+					save_global_event_target_as = ateoe_conq_sanmin_home
+				}
+			}
+		}
+
+		# Bind ateoe_conq_sanmin_gen_ext (distinct living courtier, fallback to ROOT).
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_sanmin_gen_ext = { always = yes } } }
+			if = {
+				limit = {
+					any_courtier = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_sanmin_hero }
+					}
+				}
+				random_courtier = {
+					limit = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_sanmin_hero }
+					}
+					save_global_event_target_as = ateoe_conq_sanmin_gen_ext
+				}
+			}
+			else = {
+				save_global_event_target_as = ateoe_conq_sanmin_gen_ext
+			}
+		}
+
+		# Bind ateoe_conq_sanmin_gen_int (distinct living courtier, fallback to ROOT).
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_sanmin_gen_int = { always = yes } } }
+			if = {
+				limit = {
+					any_courtier = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_sanmin_hero }
+						NOT = { character = event_target:ateoe_conq_sanmin_gen_ext }
+					}
+				}
+				random_courtier = {
+					limit = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_sanmin_hero }
+						NOT = { character = event_target:ateoe_conq_sanmin_gen_ext }
+					}
+					save_global_event_target_as = ateoe_conq_sanmin_gen_int
+				}
+			}
+			else = {
+				save_global_event_target_as = ateoe_conq_sanmin_gen_int
+			}
+		}
+
+		# Bind ateoe_conq_sanmin_gen_fra (distinct living courtier, fallback to ROOT).
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_sanmin_gen_fra = { always = yes } } }
+			if = {
+				limit = {
+					any_courtier = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_sanmin_hero }
+						NOT = { character = event_target:ateoe_conq_sanmin_gen_ext }
+						NOT = { character = event_target:ateoe_conq_sanmin_gen_int }
+					}
+				}
+				random_courtier = {
+					limit = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_sanmin_hero }
+						NOT = { character = event_target:ateoe_conq_sanmin_gen_ext }
+						NOT = { character = event_target:ateoe_conq_sanmin_gen_int }
+					}
+					save_global_event_target_as = ateoe_conq_sanmin_gen_fra
+				}
+			}
+			else = {
+				save_global_event_target_as = ateoe_conq_sanmin_gen_fra
+			}
+		}
+
+		# Fire all 16 narrative events sequentially in story order, 1 day apart.
+		narrative_event = { id = ateoe_conq_sanmin.31 } # Day 0: E01 - The House Lost at Dice
+		narrative_event = { id = ateoe_conq_sanmin.32 days = 1 } # Day 1: E02 - The Shadow-Puppet Box
+		narrative_event = { id = ateoe_conq_sanmin.33 days = 2 } # Day 2: E03 - Pressed Into the Gun-Line
+		narrative_event = { id = ateoe_conq_sanmin.34 days = 3 } # Day 3: E04 - The Long Walk Home
+		narrative_event = { id = ateoe_conq_sanmin.35 days = 4 } # Day 4: E05 - Nothing Left to Lose
+		narrative_event = { id = ateoe_conq_sanmin.36 days = 5 } # Day 5: E06 - The Republic of the Living
+		narrative_event = { id = ateoe_conq_sanmin.37 days = 6 } # Day 6: E07 - Crossing the Black Ditch
+		narrative_event = { id = ateoe_conq_sanmin.38 days = 7 } # Day 7: E08 - The Iron Pot Decree
+		narrative_event = { id = ateoe_conq_sanmin.39 days = 8 } # Day 8: E09 - Shadow-Play Before the River
+		narrative_event = { id = ateoe_conq_sanmin.40 days = 9 } # Day 9: E10 - The Northern Expedition
+		narrative_event = { id = ateoe_conq_sanmin.41 days = 10 } # Day 10: E11 - The Blind Ox of the Camp
+		narrative_event = { id = ateoe_conq_sanmin.42 days = 11 } # Day 11: E12 - Banner on the Broken Gate
+		narrative_event = { id = ateoe_conq_sanmin.43 days = 12 } # Day 12: E13 - Generals Who Wanted Palaces
+		narrative_event = { id = ateoe_conq_sanmin.44 days = 13 } # Day 13: E14 - The Last Leather Puppet
+		narrative_event = { id = ateoe_conq_sanmin.45 days = 14 } # Day 14: E15 - All This, For What?
+		character_event = { id = ateoe_dev_sanmin.2 days = 15 } # Day 15: Relay -> E16 - Nothing Changes (.90)
+	}
+}
+
+# Day 15 relay: bind local event_target:ateoe_conq_fallen and immediately fire E16 (The Rotura).
+character_event = {
+	id = ateoe_dev_sanmin.2
+	hide_window = yes
+	is_triggered_only = yes
+	ai = no
+
+	immediate = {
+		if = {
+			limit = { event_target:ateoe_conq_sanmin_hero = { always = yes } }
+			event_target:ateoe_conq_sanmin_hero = {
+				save_event_target_as = ateoe_conq_fallen
+			}
+		}
+		else = {
+			save_event_target_as = ateoe_conq_fallen
+		}
+		narrative_event = { id = ateoe_conq_sanmin.90 }
+	}
+}

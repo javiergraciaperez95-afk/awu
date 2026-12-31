@@ -1,0 +1,1265 @@
+# ============================================================================
+# A World Unmade-- Governments v2 Events (Plan 05 + 14)
+# Reserved IDs: ateoe_gov.550-559 (Reform Hub v2 & Startup Safeguard)
+#               ateoe_gov.600-999 (Plan 05 Government Chains)
+#               ateoe_gov.1000-1070 (Chosi Nyidren + Plan 14 Term Limits/Cenobitic/Communal)
+# Strictly O(1) self-scoped hooks, medieval warfare, 100% verified gfx!
+# ============================================================================
+namespace = ateoe_gov
+
+# ----------------------------------------------------------------------------
+# 0. STARTUP SAFEGUARD & CONSTITUTIONAL REFORM HUB v2 (550-559)
+# ----------------------------------------------------------------------------
+
+# ateoe_gov.559: Startup flag & Manila Strait Emporium safeguard (runs once)
+character_event = {
+	id = ateoe_gov.559
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		NOT = { has_global_flag = ateoe_gov_v2_init_done }
+	}
+
+	immediate = {
+		set_global_flag = ateoe_gov_v2_init_done
+		k_shuanghua = {
+			set_title_flag = ateoe_strait_emporium
+			holder_scope = { if = { limit = { is_patrician = yes NOT = { government = strait_emporium_government } } set_government_type = strait_emporium_government } }
+		}
+		k_lng_guangzhou = {
+			set_title_flag = ateoe_strait_emporium
+			holder_scope = { if = { limit = { is_patrician = yes NOT = { government = strait_emporium_government } } set_government_type = strait_emporium_government } }
+		}
+		k_lng_siyi = {
+			set_title_flag = ateoe_strait_emporium
+			holder_scope = { if = { limit = { is_patrician = yes NOT = { government = strait_emporium_government } } set_government_type = strait_emporium_government } }
+		}
+		k_lng_macau = {
+			set_title_flag = ateoe_strait_emporium
+			holder_scope = { if = { limit = { is_patrician = yes NOT = { government = strait_emporium_government } } set_government_type = strait_emporium_government } }
+		}
+		k_lng_chaoshan = {
+			set_title_flag = ateoe_kongsi_republic
+			holder_scope = { if = { limit = { is_patrician = yes NOT = { government = kongsi_republic_government } } set_government_type = kongsi_republic_government } }
+		}
+		k_lng_leizhou = {
+			set_title_flag = awu_tributary_maritime
+			holder_scope = { if = { limit = { is_patrician = yes NOT = { government = tributary_maritime_government } } set_government_type = tributary_maritime_government } }
+		}
+		d_lng_beihai = {
+			set_title_flag = awu_tributary_maritime
+			holder_scope = { if = { limit = { is_patrician = yes NOT = { government = tributary_maritime_government } } set_government_type = tributary_maritime_government } }
+		}
+		d_mah_manila = {
+			set_title_flag = ateoe_strait_emporium
+			holder_scope = {
+				if = {
+					limit = {
+						NOT = { government = strait_emporium_government }
+						is_patrician = yes
+					}
+					set_government_type = strait_emporium_government
+				}
+			}
+		}
+	}
+}
+
+# ateoe_gov.550: Constitutional Reform Hub v2 -- Page 1 (Civic, Monastic, Communal, Corporate)
+character_event = {
+	id = ateoe_gov.550
+	desc = EVTDESC_ateoe_gov_550
+	picture = GFX_evt_ateoe_gov_tongzhi_edict
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Proclaim a Constitutional Civic Republic (with Term Limits)
+		name = EVTOPTA_ateoe_gov_550
+		trigger = {
+			NOT = { government = civic_republic_government }
+			is_tribal = no
+			is_republic = no
+			is_theocracy = no
+			is_nomadic = no
+		}
+		wealth = -150
+		prestige = -500
+		primary_title = {
+			ateoe_clear_all_gov_title_flags_effect = yes
+			set_title_flag = ateoe_civic_republic
+			if = {
+				limit = {
+					NOR = {
+						has_law = republic_term_limit_law_0
+						has_law = republic_term_limit_law_1
+						has_law = republic_term_limit_law_2
+						has_law = republic_term_limit_law_3
+					}
+				}
+				add_law = { law = republic_term_limit_law_1 opinion_effect = no }
+			}
+		}
+		set_government_type = civic_republic_government
+		set_variable = { which = ateoe_term_years value = 0 }
+		add_character_modifier = { name = ateoe_reform_turmoil duration = 1825 }
+		any_vassal = { opinion = { modifier = opinion_ateoe_constitutional_reform who = ROOT } }
+	}
+
+	option = { # Consecrate a Contemplative Monastic State (Cenobitic)
+		name = EVTOPTB_ateoe_gov_550
+		trigger = {
+			NOT = { government = cenobitic_government }
+			is_tribal = no
+			is_republic = no
+			is_theocracy = no
+			is_nomadic = no
+			OR = {
+				piety = 500
+				trait = theologian
+				trait = scholar
+				trait = celibate
+			}
+		}
+		wealth = -150
+		prestige = -400
+		piety = -250
+		primary_title = {
+			ateoe_clear_all_gov_title_flags_effect = yes
+			set_title_flag = ateoe_cenobitic_state
+			if = {
+				limit = {
+					NOR = {
+						has_law = cenobitic_rule_law_0
+						has_law = cenobitic_rule_law_1
+						has_law = cenobitic_rule_law_2
+						has_law = cenobitic_rule_law_3
+					}
+				}
+				add_law = { law = cenobitic_rule_law_0 opinion_effect = no }
+			}
+		}
+		set_government_type = cenobitic_government
+		add_character_modifier = { name = ateoe_reform_turmoil duration = 1825 }
+		any_vassal = { opinion = { modifier = opinion_ateoe_constitutional_reform who = ROOT } }
+	}
+
+	option = { # Establish an Egalitarian Peoples Commune
+		name = EVTOPTC_ateoe_gov_550
+		trigger = {
+			NOT = { government = communal_government }
+			is_tribal = no
+			is_republic = no
+			is_theocracy = no
+			is_nomadic = no
+		}
+		wealth = -150
+		prestige = -500
+		primary_title = {
+			ateoe_clear_all_gov_title_flags_effect = yes
+			set_title_flag = ateoe_communal_realm
+		}
+		set_government_type = communal_government
+		add_character_modifier = { name = ateoe_reform_turmoil duration = 1825 }
+		any_vassal = { opinion = { modifier = opinion_ateoe_constitutional_reform who = ROOT } }
+	}
+
+	option = { # Next Page -- Regional & Specialized Constitutions
+		name = EVTOPTD_ateoe_gov_550
+		character_event = { id = ateoe_gov.551 }
+	}
+}
+
+# ateoe_gov.551: Constitutional Reform Hub v2 -- Page 2 (Corporate Hong, Militant Order, Railway, Regional)
+character_event = {
+	id = ateoe_gov.551
+	desc = EVTDESC_ateoe_gov_551
+	picture = GFX_evt_ateoe_gov_treaty_signing
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Privatize into a Corporate Hong / Zaibatsu Directorate
+		name = EVTOPTA_ateoe_gov_551
+		trigger = {
+			NOT = { government = corporate_zaibatsu_government }
+			is_tribal = no
+			is_republic = no
+			is_theocracy = no
+			is_nomadic = no
+			stewardship = 10
+		}
+		wealth = -200
+		prestige = -400
+		primary_title = {
+			ateoe_clear_all_gov_title_flags_effect = yes
+			set_title_flag = ateoe_corporate_hong
+		}
+		set_government_type = corporate_zaibatsu_government
+		add_character_modifier = { name = ateoe_reform_turmoil duration = 1825 }
+		any_vassal = { opinion = { modifier = opinion_ateoe_constitutional_reform who = ROOT } }
+	}
+
+	option = { # Proclaim a Sovereign Militant Order / Armed Sangha
+		name = EVTOPTB_ateoe_gov_551
+		trigger = {
+			NOT = { government = militant_sangha_government }
+			is_tribal = no
+			is_republic = no
+			is_theocracy = no
+			is_nomadic = no
+			OR = {
+				piety = 800
+				trait = zealous
+			}
+		}
+		wealth = -150
+		piety = -400
+		primary_title = {
+			ateoe_clear_all_gov_title_flags_effect = yes
+			set_title_flag = ateoe_militant_sangha
+		}
+		set_government_type = militant_sangha_government
+		add_character_modifier = { name = ateoe_reform_turmoil duration = 1825 }
+		any_vassal = { opinion = { modifier = opinion_ateoe_constitutional_reform who = ROOT } }
+	}
+
+	option = { # Charter a Kongsi Mining Republic / Railway Corridor / Civilianize Warlord Clique
+		name = EVTOPTC_ateoe_gov_551
+		character_event = { id = ateoe_gov.552 }
+	}
+
+	option = { # Keep Current Constitutional Order
+		name = EVTOPTD_ateoe_gov_551
+		ai_chance = { factor = 100 }
+	}
+}
+
+# ateoe_gov.552: Constitutional Reform Hub v2 -- Page 3 (Kongsi, Railway, Civilianize Clique, Tusi Ascend)
+character_event = {
+	id = ateoe_gov.552
+	desc = EVTDESC_ateoe_gov_552
+	picture = GFX_evt_ateoe_gov_nanjing_senate
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Charter a Kongsi Cooperative Republic
+		name = EVTOPTA_ateoe_gov_552
+		trigger = {
+			NOT = { government = kongsi_republic_government }
+			is_patrician = yes
+			is_tribal = no
+			is_feudal = no
+			OR = {
+				is_republic = yes
+				capital_holding = { holding_type = city }
+			}
+			capital_scope = { port = yes }
+			higher_tier_than = COUNT
+			OR = {
+				is_oversea_chinese = yes
+				culture_group = han
+				is_nusantaran_sphere = yes
+				culture_group = dayak
+			}
+		}
+		wealth = -150
+		prestige = -400
+		primary_title = {
+			ateoe_clear_all_gov_title_flags_effect = yes
+			set_title_flag = ateoe_kongsi_republic
+		}
+		set_government_type = kongsi_republic_government
+		add_character_modifier = { name = ateoe_reform_turmoil duration = 1825 }
+	}
+
+	option = { # Organize a Railway Corridor Authority
+		name = EVTOPTB_ateoe_gov_552
+		trigger = {
+			NOT = { government = railway_corridor_government }
+			is_tribal = no
+			is_republic = no
+			is_theocracy = no
+			is_nomadic = no
+			OR = {
+				culture_group = dal_nevostochnyy
+				culture_group = siberian
+				culture_group = turkic
+				culture_group = mongol
+				culture_group = tungusic
+				culture_group = han
+			}
+		}
+		wealth = -150
+		prestige = -400
+		primary_title = {
+			ateoe_clear_all_gov_title_flags_effect = yes
+			set_title_flag = ateoe_railway_corridor
+		}
+		set_government_type = railway_corridor_government
+		add_character_modifier = { name = ateoe_reform_turmoil duration = 1825 }
+	}
+
+	option = { # Civilianize Warlord Clique OR Elevate Tusi Highland Seat
+		name = EVTOPTC_ateoe_gov_552
+		trigger = {
+			OR = {
+				AND = {
+					government = warlord_clique_government
+					prestige = 1500
+					stewardship = 12
+				}
+				AND = {
+					government = zomia_tusi_government
+					primary_title = { has_law = zomia_autonomy_law_3 }
+				}
+			}
+		}
+		if = {
+			limit = { government = warlord_clique_government }
+			wealth = -150
+			prestige = -500
+			primary_title = {
+				ateoe_clear_all_gov_title_flags_effect = yes
+				set_title_flag = ateoe_sinic_restored
+			}
+			set_government_type = sinic_bureaucracy_government
+		}
+		else_if = {
+			limit = { government = zomia_tusi_government }
+			wealth = -150
+			prestige = -400
+			primary_title = {
+				ateoe_clear_all_gov_title_flags_effect = yes
+			}
+			capital_holding = {
+				if = {
+					limit = { holding_type = tribal }
+					convert_to = CASTLE
+				}
+			}
+			add_character_modifier = { name = ateoe_highland_heritage_mod duration = -1 }
+			set_correct_feudal_government_type_effect = yes
+		}
+		add_character_modifier = { name = ateoe_reform_turmoil duration = 1825 }
+	}
+
+	option = { # Return Without Changes
+		name = EVTOPTD_ateoe_gov_552
+		ai_chance = { factor = 100 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 1. WARLORD CLIQUE EVENTS (ateoe_gov.605 - 620)
+# ----------------------------------------------------------------------------
+
+# ateoe_gov.605: Bi-yearly Pay Arrears Mutiny when treasury is empty
+character_event = {
+	id = ateoe_gov.605
+	desc = EVTDESC_ateoe_gov_605
+	picture = GFX_evt_ateoe_gov_hwaseong
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		government = warlord_clique_government
+		NOT = { wealth = 25 }
+		NOT = { has_character_modifier = ateoe_warlord_pay_arrears }
+	}
+
+	option = { # Promise Double Share of the Next Raid
+		name = EVTOPTA_ateoe_gov_605
+		prestige = -100
+		add_character_modifier = { name = ateoe_warlord_pay_arrears duration = 730 }
+		ai_chance = { factor = 60 }
+	}
+
+	option = { # Squeeze the Capital Garrison Merchants
+		name = EVTOPTB_ateoe_gov_605
+		trigger = {
+			capital_scope = {
+				NOT = { has_province_modifier = ateoe_lijin_squeezed }
+			}
+		}
+		wealth = 60
+		capital_scope = {
+			add_province_modifier = { name = ateoe_lijin_squeezed duration = 1825 }
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+# ateoe_gov.610: Bribe Rival General Outcome
+character_event = {
+	id = ateoe_gov.610
+	desc = EVTDESC_ateoe_gov_610
+	picture = GFX_evt_ateoe_gov_treaty_signing
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = { # Seal the Secret Arrangement
+		name = EVTOPTA_ateoe_gov_610
+		event_target:ateoe_bribed_general = {
+			wealth = 120
+			opinion = { modifier = opinion_ateoe_warlord_bribed who = ROOT }
+			add_character_modifier = { name = ateoe_warlord_bribed_sabotage duration = 730 }
+		}
+		prestige = 50
+	}
+}
+
+# ateoe_gov.620: Dynamic Warlord Era Collapse on Catastrophic Sinic Defeat
+character_event = {
+	id = ateoe_gov.620
+	desc = EVTDESC_ateoe_gov_620
+	picture = GFX_evt_ateoe_gov_tongzhi_edict
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		independent = yes
+		higher_tier_than = COUNT
+		OR = {
+			government = sinic_bureaucracy_government
+			government = five_yuan_republic_government
+			government = vanguard_party_government
+			government = chinese_mandate_government
+		}
+		NOT = { prestige = 250 }
+		NOT = { has_character_modifier = ateoe_reform_turmoil }
+	}
+
+	option = { # The Marshals Seize Command -- Enter Warlord Clique Rule
+		name = EVTOPTA_ateoe_gov_620
+		primary_title = {
+			clr_title_flag = has_chinese_mandate
+			clr_title_flag = ateoe_five_yuan_republic
+			clr_title_flag = ateoe_vanguard_state
+			clr_title_flag = ateoe_sinic_restored
+			set_title_flag = ateoe_warlord_clique
+		}
+		set_government_type = warlord_clique_government
+		add_character_modifier = { name = ateoe_reform_turmoil duration = 1825 }
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 2 martial = 12 }
+		}
+	}
+
+	option = { # Uphold Civil Administration at Heavy Cost
+		name = EVTOPTB_ateoe_gov_620
+		prestige = -200
+		wealth = -100
+		ai_chance = { factor = 65 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 2. KONGSI REPUBLIC EVENTS (ateoe_gov.645 - 655)
+# ----------------------------------------------------------------------------
+
+# ateoe_gov.645: Mining Concession Gold Vein / Adat Boundary
+character_event = {
+	id = ateoe_gov.645
+	desc = EVTDESC_ateoe_gov_645
+	picture = GFX_evt_ateoe_gov_kraton_court
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = { # Share Royalties Fairly with Local Clan Elders
+		name = EVTOPTA_ateoe_gov_645
+		prestige = 75
+		wealth = 40
+		ai_chance = { factor = 65 }
+	}
+
+	option = { # Claim the Entire Vein for the Zongting Treasury
+		name = EVTOPTB_ateoe_gov_645
+		wealth = 120
+		prestige = -50
+		ai_chance = { factor = 35 }
+	}
+}
+
+# ateoe_gov.650: Sultan Lease & Protection Pact Signed
+character_event = {
+	id = ateoe_gov.650
+	desc = EVTDESC_ateoe_gov_650
+	picture = GFX_evt_ateoe_gov_treaty_signing
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Ratify the Lease Charter
+		name = EVTOPTA_ateoe_gov_650
+		add_character_modifier = { name = ateoe_kongsi_lease_pact duration = 3650 }
+		event_target:ateoe_lease_sultan = {
+			wealth = 75
+			prestige = 75
+			opinion = { modifier = opinion_ateoe_sultan_lease who = ROOT origin_description = EVTDESC_ateoe_gov_650 }
+		}
+		opinion = { modifier = opinion_ateoe_sultan_lease who = event_target:ateoe_lease_sultan origin_description = EVTDESC_ateoe_gov_650 }
+	}
+}
+
+# ateoe_gov.655: Bi-yearly Hakka/Teochew Settlers & Dayak Longhouse Arbitration
+character_event = {
+	id = ateoe_gov.655
+	desc = EVTDESC_ateoe_gov_655
+	picture = GFX_evt_ateoe_gov_kraton_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		government = kongsi_republic_government
+	}
+
+	option = { # Compensate the Dayak Betang Under Adat Custom
+		name = EVTOPTA_ateoe_gov_655
+		wealth = -40
+		prestige = 100
+		economy_techpoints = 25
+		ai_chance = { factor = 60 }
+	}
+
+	option = { # Arm the Kongsi Mining Guard to Hold the Valley
+		name = EVTOPTB_ateoe_gov_655
+		wealth = 50
+		military_techpoints = 20
+		ai_chance = { factor = 40 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 3. CORPORATE HONG EVENTS (ateoe_gov.690)
+# ----------------------------------------------------------------------------
+
+# ateoe_gov.690: Hostile Corporate Buyout Negotiation
+character_event = {
+	id = ateoe_gov.690
+	desc = EVTDESC_ateoe_gov_690
+	picture = GFX_evt_ateoe_gov_treaty_signing
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = { # Pay 350 Gold to Acquire the Holding Peacefully
+		name = EVTOPTA_ateoe_gov_690
+		trigger = {
+			wealth = 350
+		}
+		wealth = -350
+		event_target:ateoe_buyout_target = {
+			wealth = 350
+			primary_title = {
+				gain_title = ROOT
+			}
+		}
+		ai_chance = { factor = 70 }
+	}
+
+	option = { # Foreclose Through a Legal Claim Instead
+		name = EVTOPTB_ateoe_gov_690
+		prestige = -100
+		event_target:ateoe_buyout_target = {
+			opinion = { modifier = opinion_ateoe_hostile_buyout_refused who = ROOT }
+			primary_title = { add_claim = ROOT }
+		}
+		ai_chance = { factor = 30 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 4. RAILWAY STATE EVENTS (ateoe_gov.730)
+# ----------------------------------------------------------------------------
+
+# ateoe_gov.730: Bi-yearly Railworkers Grievance / Old World Locomotive Salvage
+character_event = {
+	id = ateoe_gov.730
+	desc = EVTDESC_ateoe_gov_730
+	picture = GFX_evt_ateoe_gov_iron_mill
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		government = railway_corridor_government
+	}
+
+	option = { # Fund Depot Rations & Salvage Old World Boiler Plates
+		name = EVTOPTA_ateoe_gov_730
+		wealth = -50
+		economy_techpoints = 35
+		military_techpoints = 20
+		ai_chance = { factor = 65 }
+	}
+
+	option = { # Enforce Strict Timetable Discipline
+		name = EVTOPTB_ateoe_gov_730
+		prestige = 80
+		add_character_modifier = { name = ateoe_rail_strike_mod duration = 730 }
+		ai_chance = { factor = 35 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 5. MILITANT ORDER EVENTS (ateoe_gov.760)
+# ----------------------------------------------------------------------------
+
+# ateoe_gov.760: Three Palaces (Cao Dai) / Sarbat Militant Assembly
+character_event = {
+	id = ateoe_gov.760
+	desc = EVTDESC_ateoe_gov_760
+	picture = GFX_evt_ateoe_gov_angkor_mandala
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Charity & Granary Wing (Phuoc Thien / Relief)
+		name = EVTOPTA_ateoe_gov_760
+		add_character_modifier = { name = ateoe_three_palaces_charity duration = 1825 }
+		ai_chance = { factor = 35 }
+	}
+
+	option = { # Doctrinal Mission Wing (Hiep Thien Dai / Teaching)
+		name = EVTOPTB_ateoe_gov_760
+		add_character_modifier = { name = ateoe_three_palaces_mission duration = 1825 }
+		ai_chance = { factor = 35 }
+	}
+
+	option = { # Armed Temple Vanguard Wing (Ikki / Defenders)
+		name = EVTOPTC_ateoe_gov_760
+		add_character_modifier = { name = ateoe_three_palaces_sword duration = 1825 }
+		ai_chance = { factor = 30 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 6. STRAIT EMPORIUM EVENTS (ateoe_gov.800)
+# ----------------------------------------------------------------------------
+
+# ateoe_gov.800: Monsoon & Silver Galeon Fair Returns
+character_event = {
+	id = ateoe_gov.800
+	desc = EVTDESC_ateoe_gov_800
+	picture = GFX_evt_ateoe_gov_diponegoro
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = { # Collect Strait Tolls & Send Gifts to the Casa de Contratacion
+		name = EVTOPTA_ateoe_gov_800
+		wealth = 140
+		prestige = 75
+		add_offmap_currency = { offmap = offmap_china value = 75 }
+		ai_chance = { factor = 60 }
+	}
+
+	option = { # Reinvest Profits into Cosmopolitan Navigation Charts
+		name = EVTOPTB_ateoe_gov_800
+		wealth = 75
+		economy_techpoints = 35
+		culture_techpoints = 25
+		ai_chance = { factor = 40 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 7. ZOMIA TUSI EVENTS (ateoe_gov.840 - 850)
+# ----------------------------------------------------------------------------
+
+# ateoe_gov.840: Imperial Tusi Patent Bargain
+character_event = {
+	id = ateoe_gov.840
+	desc = EVTDESC_ateoe_gov_840
+	picture = GFX_evt_ateoe_gov_imperial_patent
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Accept the Jade Seal of Highland Autonomy
+		name = EVTOPTA_ateoe_gov_840
+		wealth = 120
+		military_techpoints = 30
+		economy_techpoints = 30
+		add_character_modifier = { name = ateoe_tusi_imperial_patent duration = 3650 }
+		if = {
+			limit = { independent = no }
+			liege = {
+				prestige = 120
+				opinion = { modifier = opinion_ateoe_tusi_patent who = ROOT }
+			}
+		}
+	}
+}
+
+# ateoe_gov.845: Adat Longhouse Council
+character_event = {
+	id = ateoe_gov.845
+	desc = EVTDESC_ateoe_gov_845
+	picture = GFX_evt_ateoe_gov_kraton_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Reconcile Rival Longhouses Through Adat Law
+		name = EVTOPTA_ateoe_gov_845
+		add_character_modifier = { name = ateoe_adat_harmony_mod duration = 1825 }
+		prestige = 60
+		ai_chance = { factor = 60 }
+	}
+
+	option = { # Rally Highland Archers & Blowpipe Scouts for War
+		name = EVTOPTB_ateoe_gov_845
+		trigger = { war = yes }
+		add_character_modifier = { name = ateoe_adat_harmony_mod duration = 1095 }
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					troops = {
+						archers = { 450 450 }
+						light_infantry = { 450 450 }
+					}
+					attrition = 0.25
+					disband_on_peace = yes
+					maintenance_multiplier = 0.0
+				}
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+# ateoe_gov.850: Bi-yearly Resistance to Lowland Gaitu Guiliu Assimilation
+character_event = {
+	id = ateoe_gov.850
+	desc = EVTDESC_ateoe_gov_850
+	picture = GFX_evt_ateoe_gov_kampa_dzong
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		government = zomia_tusi_government
+	}
+
+	option = { # Fortify the Mountain Passes & Defy the Tax Collectors
+		name = EVTOPTA_ateoe_gov_850
+		prestige = 120
+		military_techpoints = 25
+		ai_chance = { factor = 60 }
+	}
+
+	option = { # Trade Timber & Forest Spices for Peace
+		name = EVTOPTB_ateoe_gov_850
+		wealth = 75
+		ai_chance = { factor = 40 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 8. WANTOK NETWORK EVENTS (ateoe_gov.880 - 890)
+# ----------------------------------------------------------------------------
+
+# ateoe_gov.880: Grand Moka Prestige-Debt Exchange
+character_event = {
+	id = ateoe_gov.880
+	desc = EVTDESC_ateoe_gov_880
+	picture = GFX_evt_ateoe_gov_aus_parliament
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Present the Kina Shells & Pigs -- Place Rival in Prestige Debt
+		name = EVTOPTA_ateoe_gov_880
+		prestige = 250
+		add_character_modifier = { name = ateoe_moka_host duration = 1825 }
+		event_target:ateoe_moka_recipient = {
+			wealth = 120
+			add_character_modifier = { name = ateoe_moka_debtor duration = 1825 }
+			opinion = { modifier = opinion_ateoe_moka_indebted who = ROOT origin_description = EVTDESC_ateoe_gov_880 }
+		}
+	}
+}
+
+# ateoe_gov.885: Grand Moka Ascension Celebration
+character_event = {
+	id = ateoe_gov.885
+	desc = EVTDESC_ateoe_gov_885
+	picture = GFX_evt_ateoe_gov_kraton_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # The Wantok Clans Acclaim a True Bikman
+		name = EVTOPTA_ateoe_gov_885
+		prestige = 100
+	}
+}
+
+# ateoe_gov.890: Bi-yearly Wantok Redistribution Pressure (anti-hoarding)
+character_event = {
+	id = ateoe_gov.890
+	desc = EVTDESC_ateoe_gov_890
+	picture = GFX_evt_ateoe_gov_aus_parliament
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		government = bigman_wantok_government
+		wealth = 400
+		NOT = { has_character_modifier = ateoe_moka_host }
+		NOT = { has_character_modifier = ateoe_wantok_stingy_mod }
+		NOT = { has_character_modifier = ateoe_gcl_wantok_hoarder_shame }
+	}
+
+	option = { # Host an Immediate Sing-Sing Feast for the Clans
+		name = EVTOPTA_ateoe_gov_890
+		wealth = -100
+		prestige = 175
+		add_character_modifier = { name = ateoe_moka_host duration = 1095 }
+		ai_chance = { factor = 70 }
+	}
+
+	option = { # Hoard the Treasury & Face Clan Whispering
+		name = EVTOPTB_ateoe_gov_890
+		add_character_modifier = { name = ateoe_wantok_stingy_mod duration = 1095 }
+		ai_chance = { factor = 30 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 9. SETTLED ULUS EVENTS (ateoe_gov.920 - 925)
+# ----------------------------------------------------------------------------
+
+# ateoe_gov.920: Great Summer Naadam / Ysyakh / Manas Recitation
+character_event = {
+	id = ateoe_gov.920
+	desc = EVTDESC_ateoe_gov_920
+	picture = GFX_evt_ateoe_gov_kurultai
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Honor the Wrestling & Horse-Archery Champions
+		name = EVTOPTA_ateoe_gov_920
+		prestige = 150
+		create_random_soldier = {
+			random_traits = yes
+			dynasty = random
+			culture = ROOT
+			religion = ROOT
+			attributes = { martial = 12 }
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	option = { # Open the Steppe Duma to Settle Pasture Disputes
+		name = EVTOPTB_ateoe_gov_920
+		prestige = 100
+		wealth = 40
+		culture_techpoints = 25
+		ai_chance = { factor = 40 }
+	}
+}
+
+# ateoe_gov.925: Clan Sedentarization into Federated Ulus
+character_event = {
+	id = ateoe_gov.925
+	desc = EVTDESC_ateoe_gov_925
+	picture = GFX_evt_ateoe_gov_kurultai
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Raise the Sulde Banner Above Our Winter Capital
+		name = EVTOPTA_ateoe_gov_925
+		prestige = 150
+		economy_techpoints = 30
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 10. CORSAIR ARMADA REDESIGN EVENTS (ateoe_gov.960 - 975)
+# ----------------------------------------------------------------------------
+
+# ateoe_gov.960: Hoisting the Corsair Flag
+character_event = {
+	id = ateoe_gov.960
+	desc = EVTDESC_ateoe_gov_960
+	picture = GFX_evt_ateoe_gov_diponegoro
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # By the Code of the Red Flag and the Open Sea
+		name = EVTOPTA_ateoe_gov_960
+		add_character_modifier = { name = ateoe_corsair_raider_zeal duration = 1825 }
+	}
+}
+
+# ateoe_gov.965: Legitimize the Corsair Armada
+character_event = {
+	id = ateoe_gov.965
+	desc = EVTDESC_ateoe_gov_965
+	picture = GFX_evt_ateoe_gov_treaty_signing
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Charter a Legitimate Strait Emporium (Keep Patrician Houses!)
+		name = EVTOPTA_ateoe_gov_965
+		trigger = {
+			is_patrician = yes
+			is_oversea_chinese = no
+			capital_scope = { port = yes }
+			OR = {
+				is_republic = yes
+				capital_holding = { holding_type = city }
+			}
+		}
+		prestige = -500
+		primary_title = {
+			clr_title_flag = ateoe_corsair_armada
+			set_title_flag = ateoe_strait_emporium
+		}
+		capital_scope = { remove_province_modifier = pirate_outpost }
+		set_government_type = strait_emporium_government
+		ai_chance = { factor = 75 }
+	}
+
+	option = { # Settle into Landed Regional Sovereignty
+		name = EVTOPTB_ateoe_gov_965
+		prestige = -500
+		primary_title = { clr_title_flag = ateoe_corsair_armada }
+		capital_scope = { remove_province_modifier = pirate_outpost }
+		set_correct_feudal_government_type_effect = yes
+		ai_chance = { factor = 25 }
+	}
+
+	option = { # Remain Free Corsairs of the Waves
+		name = EVTOPTC_ateoe_gov_965
+		ai_chance = { factor = 0 }
+	}
+}
+
+# ateoe_gov.970: Extort Baochuan Maritime Protection Toll
+character_event = {
+	id = ateoe_gov.970
+	desc = EVTDESC_ateoe_gov_970
+	picture = GFX_evt_ateoe_gov_diponegoro
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = { # Demand the Safe-Conduct Silver
+		name = EVTOPTA_ateoe_gov_970
+		if = {
+			limit = { event_target:ateoe_toll_target = { wealth = 80 } }
+			event_target:ateoe_toll_target = {
+				wealth = -80
+				opinion = { modifier = opinion_ateoe_corsair_truce who = ROOT origin_description = EVTDESC_ateoe_gov_970 }
+			}
+			opinion = { modifier = opinion_ateoe_corsair_truce who = event_target:ateoe_toll_target origin_description = EVTDESC_ateoe_gov_970 }
+			wealth = 80
+			prestige = 75
+		}
+		else = {
+			event_target:ateoe_toll_target = {
+				opinion = { modifier = opinion_ateoe_corsair_defied who = ROOT }
+			}
+			prestige = 120
+			add_character_modifier = { name = ateoe_corsair_raider_zeal duration = 1095 }
+		}
+	}
+}
+
+# ateoe_gov.975: Bi-yearly Red Flag Code Summary Trial
+character_event = {
+	id = ateoe_gov.975
+	desc = EVTDESC_ateoe_gov_975
+	picture = GFX_evt_ateoe_gov_sankin_bridge
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		government = pirate_government
+	}
+
+	option = { # Enforce the Red Flag Code Strictly -- Seize Concealed Plunder
+		name = EVTOPTA_ateoe_gov_975
+		wealth = 90
+		prestige = 80
+		add_character_modifier = { name = ateoe_corsair_raider_zeal duration = 730 }
+		ai_chance = { factor = 65 }
+	}
+
+	option = { # Spare the Captain in Exchange for Fleet Loyalty
+		name = EVTOPTB_ateoe_gov_975
+		prestige = -60
+		wealth = 35
+		ai_chance = { factor = 35 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 11. CHOSI NYIDREN DEEPENING EVENTS (ateoe_gov.1000 - 1005)
+# ----------------------------------------------------------------------------
+
+# ateoe_gov.1000: Consultation with the Nechung State Oracle
+character_event = {
+	id = ateoe_gov.1000
+	desc = EVTDESC_ateoe_gov_1000
+	picture = GFX_evt_ateoe_gov_lhasa_potala
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Seek the Protector's Martial Prophecy
+		name = EVTOPTA_ateoe_gov_1000
+		add_character_modifier = { name = ateoe_nechung_war_blessing duration = 1825 }
+		ai_chance = { factor = 35 }
+	}
+
+	option = { # Seek Counsel on Harmony Among the Dzongs
+		name = EVTOPTB_ateoe_gov_1000
+		add_character_modifier = { name = ateoe_nechung_diplomacy duration = 1825 }
+		ai_chance = { factor = 35 }
+	}
+
+	option = { # Accept Monastic Penance & Offerings
+		name = EVTOPTC_ateoe_gov_1000
+		add_character_modifier = { name = ateoe_nechung_penance duration = 1825 }
+		ai_chance = { factor = 30 }
+	}
+}
+
+# ateoe_gov.1005: The Golden Urn vs Free Spiritual Search
+character_event = {
+	id = ateoe_gov.1005
+	desc = EVTDESC_ateoe_gov_1005
+	picture = GFX_evt_ateoe_gov_kampa_dzong
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Draw Lots from the Golden Urn -- Assert Temporal Authority
+		name = EVTOPTA_ateoe_gov_1005
+		add_character_modifier = { name = ateoe_golden_urn_controlled duration = 3650 }
+		prestige = 120
+		any_vassal = {
+			limit = { religion = ngocholugspa }
+			opinion = { modifier = opinion_ateoe_golden_urn_anger who = ROOT }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0 religion = ngocholugspa }
+		}
+	}
+
+	option = { # Honor the Free Spiritual Search of the Monasteries
+		name = EVTOPTB_ateoe_gov_1005
+		add_character_modifier = { name = ateoe_free_tulku_search duration = 3650 }
+		piety = 120
+		ai_chance = { factor = 60 }
+	}
+}
+
+# ----------------------------------------------------------------------------
+# 12. PLAN 14 PLAYABLE ARCHETYPES: TERM LIMITS, MONASTIC STATE, COMMUNE (1050-1065)
+# ----------------------------------------------------------------------------
+
+# ateoe_gov.1051: Reset term counter on inheritance
+character_event = {
+	id = ateoe_gov.1051
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_variable = { which = ateoe_term_years value = 0 }
+	}
+}
+
+# ateoe_gov.1050: Annual Term Limit Tracker (O(1) self-scoped)
+character_event = {
+	id = ateoe_gov.1050
+	only_rulers = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		higher_tier_than = BARON
+		OR = {
+			government = civic_republic_government
+			government = five_yuan_republic_government
+			government = communal_government
+			government = frontier_assembly_government
+			government = confederation_government
+		}
+		primary_title = {
+			NOT = { has_law = republic_term_limit_law_3 }
+			OR = {
+				has_law = republic_term_limit_law_0
+				has_law = republic_term_limit_law_1
+				has_law = republic_term_limit_law_2
+			}
+		}
+	}
+
+	immediate = {
+		change_variable = { which = ateoe_term_years value = 1 }
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						primary_title = { has_law = republic_term_limit_law_0 }
+						check_variable = { which = ateoe_term_years value = 4 }
+					}
+					AND = {
+						primary_title = { has_law = republic_term_limit_law_1 }
+						check_variable = { which = ateoe_term_years value = 8 }
+					}
+					AND = {
+						primary_title = { has_law = republic_term_limit_law_2 }
+						check_variable = { which = ateoe_term_years value = 12 }
+					}
+				}
+			}
+			character_event = { id = ateoe_gov.1052 }
+		}
+	}
+}
+
+# ateoe_gov.1052: Constitutional Term Limit Expiry -- Election / Succession / Extension
+character_event = {
+	id = ateoe_gov.1052
+	desc = EVTDESC_ateoe_gov_1052
+	picture = GFX_evt_ateoe_gov_nanjing_senate
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Stand for Constitutional Re-election Before the Assembly
+		name = EVTOPTA_ateoe_gov_1052
+		trigger = {
+			OR = {
+				diplomacy = 10
+				prestige = 400
+				wealth = 120
+			}
+		}
+		if = {
+			limit = { wealth = 80 }
+			wealth = -80
+		}
+		else = {
+			prestige = -150
+		}
+		set_variable = { which = ateoe_term_years value = 0 }
+		add_character_modifier = { name = ateoe_renewed_mandate duration = 1460 }
+		ai_chance = { factor = 55 }
+	}
+
+	option = { # Step Down Honorably to Your Dynastic Successor (Zero Game Over!)
+		name = EVTOPTB_ateoe_gov_1052
+		trigger = {
+			current_heir = {
+				dynasty = ROOT
+				is_adult = yes
+				prisoner = no
+			}
+		}
+		set_variable = { which = ateoe_term_years value = 0 }
+		current_heir = {
+			prestige = 300
+			add_character_modifier = { name = ateoe_renewed_mandate duration = 1460 }
+		}
+		any_vassal = { opinion = { modifier = opinion_ateoe_honorable_stepdown who = ROOT } }
+		abdicate = yes
+		ai_chance = { factor = 25 }
+	}
+
+	option = { # Declare Emergency Mandate Extension
+		name = EVTOPTC_ateoe_gov_1052
+		set_variable = { which = ateoe_term_years value = 0 }
+		add_character_modifier = { name = ateoe_term_crisis_mod duration = 1460 }
+		any_vassal = { opinion = { modifier = opinion_ateoe_term_overstay who = ROOT } }
+		ai_chance = { factor = 15 }
+	}
+
+	option = { # Abolish Term Limits -- Proclaim Life Tenure
+		name = EVTOPTD_ateoe_gov_1052
+		trigger = {
+			OR = {
+				prestige = 1000
+				intrigue = 14
+			}
+		}
+		set_variable = { which = ateoe_term_years value = 0 }
+		primary_title = {
+			add_law = { law = republic_term_limit_law_3 opinion_effect = no }
+		}
+		any_vassal = { opinion = { modifier = opinion_ateoe_life_tenure_outrage who = ROOT } }
+		ai_chance = {
+			factor = 5
+			modifier = { factor = 4 trait = ambitious }
+		}
+	}
+}
+
+# ateoe_gov.1055: Civic Assembly Session
+character_event = {
+	id = ateoe_gov.1055
+	desc = EVTDESC_ateoe_gov_1055
+	picture = GFX_evt_ateoe_gov_nanjing_senate
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Pass Civic Infrastructure & Education Appropriations
+		name = EVTOPTA_ateoe_gov_1055
+		culture_techpoints = 30
+		economy_techpoints = 30
+		add_character_modifier = { name = ateoe_renewed_mandate duration = 1460 }
+		ai_chance = { factor = 60 }
+	}
+
+	option = { # Audit Regional Treasuries & Curb Corruption
+		name = EVTOPTB_ateoe_gov_1055
+		wealth = 120
+		prestige = 75
+		ai_chance = { factor = 40 }
+	}
+}
+
+# ateoe_gov.1060: Cenobitic Contemplative Retreat
+character_event = {
+	id = ateoe_gov.1060
+	desc = EVTDESC_ateoe_gov_1060
+	picture = GFX_evt_ateoe_gov_lhasa_potala
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Meditate on Sacred Texts & Healing Discipline
+		name = EVTOPTA_ateoe_gov_1060
+		piety = 120
+		if = {
+			limit = { trait = stressed }
+			remove_trait = stressed
+		}
+		if = {
+			limit = { trait = depressed }
+			remove_trait = depressed
+		}
+	}
+}
+
+# ateoe_gov.1065: Peoples Mir Commune Assembly
+character_event = {
+	id = ateoe_gov.1065
+	desc = EVTDESC_ateoe_gov_1065
+	picture = GFX_evt_ateoe_gov_cossack_krug
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Affirm Mutual Aid Among Villages & Artisans
+		name = EVTOPTA_ateoe_gov_1065
+		prestige = 100
+		economy_techpoints = 25
+		ai_chance = { factor = 60 }
+	}
+
+	option = { # Train the Communal Watch in Pike & Spear Drills
+		name = EVTOPTB_ateoe_gov_1065
+		military_techpoints = 30
+		prestige = 75
+		ai_chance = { factor = 40 }
+	}
+}

@@ -1,0 +1,336 @@
+# ATEO Expanded - Epidemics & Public Health Overhaul v2
+# Pillar 8: Yearly Maintenance, Visible Immunity & Survivor Scars, Dynastic Case-Notes Inheritance (on_death),
+#           Heir Apprenticeship & Pharmacopoeia (ateoe_epi.400 - 415)
+# Pillar 10: Post-Plague Resettlement Charters, Surviving Labor Leverage & Hospital Milestones (ateoe_epi.520 - 550)
+
+namespace = ateoe_epi
+
+# 400: O(1) Yearly Maintenance (on_yearly_pulse)
+character_event = {
+	id = ateoe_epi.400
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	immediate = {
+		# 1. Sync visible immunity & survivor scars from vanilla Reaper's Due recoveries (dual smallpox flag check!)
+		if = {
+			limit = {
+				has_character_flag = immune_bubonic_plague
+				NOT = { has_character_modifier = ateoe_epi_immune_plague }
+			}
+			add_character_modifier = { name = ateoe_epi_immune_plague duration = -1 }
+			if = {
+				limit = { NOT = { trait = ateoe_plague_hardened } NOT = { trait = ateoe_rasping_lungs } }
+				random_list = {
+					50 = { add_trait = ateoe_plague_hardened }
+					25 = { add_trait = ateoe_rasping_lungs }
+					25 = { }
+				}
+			}
+			ateoe_epi_add_reformer_point_effect = yes
+		}
+		if = {
+			limit = {
+				OR = {
+					has_character_flag = immune_small_pox
+					has_character_flag = immune_smallpox
+				}
+				NOT = { has_character_modifier = ateoe_epi_immune_pox }
+			}
+			set_character_flag = immune_small_pox
+			set_character_flag = immune_smallpox
+			add_character_modifier = { name = ateoe_epi_immune_pox duration = -1 }
+			if = {
+				limit = { NOT = { trait = ateoe_pockmarked } NOT = { trait = ateoe_variolated } }
+				random = { chance = 55 add_trait = ateoe_pockmarked }
+			}
+		}
+
+		# 2. Plague-Breaker Bloodline capital disease_defence ward
+		if = {
+			limit = {
+				any_owned_bloodline = { has_bloodline_flag = ateoe_plague_breaker_bl }
+				capital_scope = { NOT = { has_province_modifier = ateoe_epi_bloodline_capital } }
+			}
+			capital_scope = { add_province_modifier = { name = ateoe_epi_bloodline_capital years = 5 } }
+		}
+
+		# 3. Tropical heat spoilage check on unchilled Casa serum (ICH Climatic Zone IV! Unani Bimaristan counts as cold storage!)
+		if = {
+			limit = {
+				has_artifact = ateoe_epi_casa_serum
+				ateoe_epi_has_cold_storage_trigger = no
+				capital_scope = { ateoe_epi_has_tropical_climate_trigger = yes }
+			}
+			random = {
+				chance = 18
+				destroy_artifact = ateoe_epi_casa_serum
+				add_artifact = ateoe_epi_yellow_vials
+			}
+		}
+
+		# 4. Hill-Station Court yearly upkeep (FREE if demesne has Sowa Rigpa Highland Sanctuary!)
+		if = {
+			limit = { has_character_modifier = ateoe_hill_station_court }
+			if = {
+				limit = {
+					NOT = {
+						any_demesne_province = {
+							ateoe_epi_is_highland_retreat_terrain_trigger = yes
+							hospital_has_building = ateoe_hosp_sowa_sanctuary_1
+						}
+					}
+				}
+				if = {
+					limit = { wealth = 25 }
+					wealth = -25
+				}
+				else = {
+					remove_character_modifier = ateoe_hill_station_court
+				}
+			}
+		}
+
+		# 5. Clean cleared vector flags & Kampo Shutokan anti-scapegoat shield on demesne provinces
+		any_demesne_province = {
+			if = {
+				limit = {
+					has_disease = no
+					ateoe_epi_has_any_vector_flag_trigger = yes
+				}
+				ateoe_epi_clear_vector_flags_effect = yes
+			}
+			if = {
+				limit = {
+					hospital_has_building = ateoe_hosp_kampo_shutokan_1
+					OR = { has_province_modifier = epidemic_blame_1 has_province_modifier = epidemic_blame_2 }
+				}
+				remove_province_modifier = epidemic_blame_1
+				remove_province_modifier = epidemic_blame_2
+			}
+		}
+	}
+}
+
+# 405: on_death - Transfer ateoe_epi_case_notes to qualified primary heir (multi-generational epidemiology!)
+character_event = {
+	id = ateoe_epi.405
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		check_variable = { which = ateoe_epi_case_notes value = 1 }
+		current_heir = {
+			is_alive = yes
+			OR = {
+				learning = 8
+				trait = physician
+				trait = scholar
+				ateoe_epi_has_pharmacopoeia_trigger = yes
+				ROOT = { ateoe_epi_has_pharmacopoeia_trigger = yes }
+			}
+		}
+	}
+
+	immediate = {
+		current_heir = {
+			if = {
+				limit = { ROOT = { check_variable = { which = ateoe_epi_case_notes value = 4 } } }
+				change_variable = { which = ateoe_epi_case_notes value = 4 }
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { which = ateoe_epi_case_notes value = 3 } } }
+				change_variable = { which = ateoe_epi_case_notes value = 3 }
+			}
+			else_if = {
+				limit = { ROOT = { check_variable = { which = ateoe_epi_case_notes value = 2 } } }
+				change_variable = { which = ateoe_epi_case_notes value = 2 }
+			}
+			else = {
+				change_variable = { which = ateoe_epi_case_notes value = 1 }
+			}
+		}
+	}
+}
+
+# 410: Dynastic Heir / Ward Medical Apprenticeship (Rangaku Tekijuku grants scholar + physician!)
+character_event = {
+	id = ateoe_epi.410
+	desc = ateoe_epi_410_desc
+	picture = GFX_evt_ateoe_epi_kaitai
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Train Them Inside Active Plague Wards (Fast Mastery + Real Infection Risk!)
+		name = ateoe_epi_410_a
+		event_target:ateoe_med_apprentice = {
+			add_trait = physician
+			change_learning = 2
+			if = {
+				limit = { ROOT = { any_demesne_province = { hospital_has_building = ateoe_hosp_rangaku_tekijuku_1 } } }
+				add_trait = scholar
+			}
+			if = {
+				limit = {
+					ROOT = { capital_scope = { has_disease = yes } }
+					ateoe_epi_has_visible_immunity_trigger = no
+				}
+				random = { chance = 30 add_trait = fever }
+			}
+		}
+		any_vassal = {
+			limit = { OR = { trait = brave trait = wroth } }
+			opinion = { modifier = opinion_leech_prince who = ROOT }
+		}
+	}
+
+	option = { # Restrict Apprenticeship to Safe Texts and Herbal Gardens
+		name = ateoe_epi_410_b
+		event_target:ateoe_med_apprentice = {
+			change_learning = 2
+			if = {
+				limit = { ROOT = { any_demesne_province = { hospital_has_building = ateoe_hosp_rangaku_tekijuku_1 } } }
+				add_trait = physician
+				random = { chance = 50 add_trait = scholar }
+			}
+			else = {
+				random = { chance = 55 add_trait = physician }
+			}
+		}
+	}
+}
+
+# 415: Forge / Upgrade Multi-Generational Dynastic Pharmacopoeia (Quality 2 -> 3 -> 4 Masterwork!)
+character_event = {
+	id = ateoe_epi.415
+	desc = ateoe_epi_415_desc
+	picture = GFX_evt_ateoe_epi_kaitai
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_epi_415_a
+		change_variable = { which = ateoe_epi_case_notes value = -2 }
+		if = {
+			limit = { has_artifact = ateoe_epi_pharmacopoeia_2 }
+			destroy_artifact = ateoe_epi_pharmacopoeia_2
+			add_artifact = ateoe_epi_pharmacopoeia_3
+			prestige = 150
+		}
+		else_if = {
+			limit = { has_artifact = ateoe_epi_pharmacopoeia_1 }
+			destroy_artifact = ateoe_epi_pharmacopoeia_1
+			add_artifact = ateoe_epi_pharmacopoeia_2
+			prestige = 100
+		}
+		else = {
+			add_artifact = ateoe_epi_pharmacopoeia_1
+			prestige = 60
+		}
+		ateoe_epi_add_reformer_point_effect = yes
+	}
+}
+
+# --- PILLAR 10: POST-PLAGUE RESETTLEMENT CHARTERS, LABOR LEVERAGE & HOSPITAL MILESTONES ---
+
+character_event = { # 520: Charter Post-Plague Resettlement on Depopulated County
+	id = ateoe_epi.520
+	desc = ateoe_epi_520_desc
+	picture = GFX_evt_ateoe_epi_revival
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = { # Tax-Free Pioneer Charter (Invites Borderland Migrants, Fast Prosperity)
+		name = ateoe_epi_520_a
+		event_target:ateoe_resettle_prov = {
+			ateoe_epi_step_down_depopulation_effect = yes
+			add_province_modifier = { name = ateoe_epi_pioneer_holiday years = 5 }
+			change_variable = { which = prosperity_value value = 10 }
+		}
+	}
+
+	option = { # Veteran & Mercenary Allotment (Extra Gold, Rapid Levy Recovery, Slight Unrest)
+		name = ateoe_epi_520_b
+		trigger = { wealth = 75 }
+		wealth = -75
+		event_target:ateoe_resettle_prov = {
+			ateoe_epi_step_down_depopulation_effect = yes
+			add_province_modifier = { name = ateoe_epi_veteran_allotment years = 5 }
+		}
+	}
+
+	option = { # Guild & Peasant Liberties (High Tech Growth, Averting Post-Plague Labor Unrest)
+		name = ateoe_epi_520_c
+		event_target:ateoe_resettle_prov = {
+			ateoe_epi_step_down_depopulation_effect = yes
+			add_province_modifier = { name = ateoe_epi_free_tenants years = 10 }
+		}
+		prestige = 40
+	}
+}
+
+character_event = { # 530: Surviving Labor Leverage (Post-Plague Wage Revolution)
+	id = ateoe_epi.530
+	desc = ateoe_epi_530_desc
+	picture = GFX_evt_ateoe_epi_revival
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		any_demesne_province = {
+			has_disease = no
+			OR = { has_province_modifier = depopulated_2 has_province_modifier = depopulated_3 }
+			NOT = { has_province_modifier = ateoe_epi_free_tenants }
+			NOT = { has_province_modifier = ateoe_epi_labor_statute }
+		}
+		NOT = { has_character_modifier = ateoe_epi_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_epi_cd years = 4 hidden = yes }
+		random_demesne_province = {
+			limit = { has_disease = no OR = { has_province_modifier = depopulated_2 has_province_modifier = depopulated_3 } }
+			save_event_target_as = ateoe_labor_prov
+		}
+	}
+
+	option = { # Concede Free-Tenant Charters & Higher Wages (-15% Tax, +20% Tech Growth & Fast Recovery)
+		name = ateoe_epi_530_a
+		event_target:ateoe_labor_prov = {
+			add_province_modifier = { name = ateoe_epi_free_tenants years = 10 }
+			ateoe_epi_step_down_depopulation_effect = yes
+		}
+	}
+
+	option = { # Enforce a Strict Statute of Laborers (Keeps Full Tax, +8% Revolt Risk & Artisan Flight)
+		name = ateoe_epi_530_b
+		event_target:ateoe_labor_prov = { add_province_modifier = { name = ateoe_epi_labor_statute years = 6 } }
+		if = { limit = { NOT = { trait = cruel } } random = { chance = 20 add_trait = cruel } }
+	}
+}
+
+character_event = { # 550: on_hospital_construction_completed Milestone (+ sanitary_law_1 rebate!)
+	id = ateoe_epi.550
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		prestige = 35
+		piety = 25
+		if = {
+			limit = { primary_title = { has_law = sanitary_law_1 } }
+			wealth = 100 # Humane Hospices & Charity Endowment rebate (~35% average hospital building cost)
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_epi_hosp_bl_pt } }
+			set_character_flag = ateoe_epi_hosp_bl_pt
+			ateoe_epi_add_reformer_point_effect = yes
+		}
+	}
+}

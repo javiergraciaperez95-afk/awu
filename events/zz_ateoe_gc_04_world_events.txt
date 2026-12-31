@@ -1,0 +1,527 @@
+# Block 4 South Asia, Islamic, Monastic, Pirate, Steppe, Classic & AI - Asymmetric Loops & Events
+namespace = ateoe_govc
+
+# 4010: SARKARI - Gazette Backlog vs Clockwork Ledger (Yearly!)
+character_event = {
+	id = ateoe_govc.4010
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+	trigger = { government = sarkari_collectorate_government is_playable = yes }
+
+	immediate = {
+		if = {
+			limit = {
+				any_courtier_or_vassal = {
+					has_minor_title = title_ateoe_gc_sarkari_commissioner
+					NOT = { stewardship = 10 }
+				}
+			}
+			remove_character_modifier = ateoe_gcl_sarkari_clockwork
+			add_character_modifier = { name = ateoe_gcl_sarkari_backlog days = 400 }
+		}
+		else_if = {
+			limit = {
+				any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_sarkari_commissioner count = 2 }
+			}
+			remove_character_modifier = ateoe_gcl_sarkari_backlog
+			add_character_modifier = { name = ateoe_gcl_sarkari_clockwork days = 400 }
+		}
+	}
+}
+
+# 4011: SARKARI - Form 44-B Revenue Arrears Served
+character_event = {
+	id = ateoe_govc.4011
+	desc = EVTDESC_ateoe_govc_4011
+	picture = GFX_evt_library
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_4011
+		if = {
+			limit = { event_target:gc_officer = { stewardship = 14 } }
+			wealth = 190
+			prestige = 50
+		}
+		else_if = {
+			limit = { event_target:gc_officer = { stewardship = 10 } }
+			wealth = 110
+		}
+		else = {
+			wealth = 40
+			add_character_modifier = { name = ateoe_gcl_sarkari_backlog years = 3 }
+		}
+	}
+}
+
+# 4020: INDIAN RAJ - Imperial Durbar Precedence (Yearly)
+character_event = {
+	id = ateoe_govc.4020
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_rulers = yes
+	trigger = { government = indian_raj_government higher_tier_than = COUNT }
+
+	immediate = {
+		if = {
+			limit = {
+				any_courtier_or_vassal = { has_minor_title = title_ateoe_cncl_peshwa }
+				any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_raj_salute_prince count = 2 }
+			}
+			add_character_modifier = { name = ateoe_gcl_raj_durbar days = 400 }
+		}
+	}
+}
+
+# 4021: INDIAN RAJ - Royal War Elephants Parade & Deployment!
+character_event = {
+	id = ateoe_govc.4021
+	desc = EVTDESC_ateoe_govc_4021
+	picture = GFX_evt_battle
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_4021
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					owner = ROOT
+					troops = {
+						war_elephants = { 60 60 }
+						heavy_infantry = { 300 300 }
+						archers = { 200 200 }
+					}
+					attrition = 1.0
+					disband_on_peace = yes
+					maintenance_multiplier = 0.25
+				}
+			}
+		}
+	}
+}
+
+# 4030: GHAZI - Peace-Rot Mutiny of Border Uc Beys! (Bi-yearly when at peace!)
+character_event = {
+	id = ateoe_govc.4030
+	desc = EVTDESC_ateoe_govc_4030
+	picture = GFX_evt_battle
+	is_triggered_only = yes
+
+	trigger = {
+		government = ghazi_government
+		war = no
+		any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_ghazi_ucbey }
+		NOT = { has_character_modifier = ateoe_gcl_ghazi_banner }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_govc_4030
+		prestige = -60
+		remove_character_modifier = ateoe_gcl_ghazi_peace_rot
+		add_character_modifier = { name = ateoe_gcl_ghazi_bloodoath years = 4 }
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_4030
+		add_character_modifier = { name = ateoe_gcl_ghazi_peace_rot years = 4 }
+		ai_chance = { factor = 40 }
+	}
+}
+
+# 4031: GHAZI - Summon Border Ghazis from the Ribats!
+character_event = {
+	id = ateoe_govc.4031
+	desc = EVTDESC_ateoe_govc_4031
+	picture = GFX_evt_battle
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_4031
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					owner = ROOT
+					troops = {
+						light_cavalry = { 450 450 }
+						horse_archers = { 200 200 }
+						heavy_infantry = { 200 200 }
+					}
+					attrition = 1.0
+					disband_on_peace = yes
+					maintenance_multiplier = 0.20
+				}
+			}
+		}
+	}
+}
+
+# 4050: CHOSI NYIDREN (TIBET) - Monastic vs Lay Kashag Tug-of-War! (Bi-yearly)
+character_event = {
+	id = ateoe_govc.4050
+	desc = EVTDESC_ateoe_govc_4050
+	picture = GFX_evt_monk
+	is_triggered_only = yes
+
+	trigger = {
+		government = theocratic_feudal_government
+		any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_tibet_monk_kalon }
+		any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_tibet_lay_kalon }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_govc_4050
+		remove_character_modifier = ateoe_gcl_tibet_lay_banners
+		add_character_modifier = { name = ateoe_gcl_tibet_dharma_primacy years = 5 }
+		piety = 60
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_4050
+		remove_character_modifier = ateoe_gcl_tibet_dharma_primacy
+		add_character_modifier = { name = ateoe_gcl_tibet_lay_banners years = 5 }
+		prestige = 60
+		ai_chance = { factor = 50 }
+	}
+}
+
+# 4051: CHOSI NYIDREN (TIBET) - State Oracle Nechung Prophecy
+character_event = {
+	id = ateoe_govc.4051
+	desc = EVTDESC_ateoe_govc_4051
+	picture = GFX_evt_comet
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_4051
+		add_character_modifier = { name = ateoe_gcl_tibet_oracle_blessed years = 5 }
+		piety = 80
+	}
+}
+
+# 4060: MILITANT SANGHA - Vinaya Disciplinarian Denounces Sinful Sovereign! (Bi-yearly)
+character_event = {
+	id = ateoe_govc.4060
+	desc = EVTDESC_ateoe_govc_4060
+	picture = GFX_evt_monk
+	is_triggered_only = yes
+
+	trigger = {
+		government = militant_sangha_government
+		any_courtier_or_vassal = { has_minor_title = title_ateoe_go_sangha_vinaya }
+		NOT = { has_character_modifier = ateoe_gcl_sangha_censure }
+		OR = {
+			trait = greedy
+			trait = lustful
+			trait = drunkard
+			trait = gluttonous
+			trait = cruel
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_govc_4060
+		piety = -80
+		if = { limit = { trait = greedy } remove_trait = greedy }
+		else_if = { limit = { trait = lustful } remove_trait = lustful }
+		else_if = { limit = { trait = gluttonous } remove_trait = gluttonous }
+		add_character_modifier = { name = ateoe_gcl_sangha_vinaya_iron years = 5 }
+		ai_chance = { factor = 65 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_4060
+		add_character_modifier = { name = ateoe_gcl_sangha_censure years = 4 }
+		ai_chance = { factor = 35 }
+	}
+}
+
+# 4061: MILITANT SANGHA - Consecrate Warrior-Monk Phalanx!
+character_event = {
+	id = ateoe_govc.4061
+	desc = EVTDESC_ateoe_govc_4061
+	picture = GFX_evt_monk
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_4061
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					owner = ROOT
+					troops = {
+						heavy_infantry = { 500 500 }
+						pikemen = { 300 300 }
+					}
+					attrition = 1.0
+					disband_on_peace = yes
+					maintenance_multiplier = 0.20
+				}
+			}
+		}
+	}
+}
+
+# 4070: CENOBITIC - Sanctuary of Letters vs Worldly Bloodshed (Yearly!)
+character_event = {
+	id = ateoe_govc.4070
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+	trigger = { government = cenobitic_government is_playable = yes }
+
+	immediate = {
+		if = {
+			limit = {
+				war = no
+				any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_ceno_elder }
+			}
+			remove_character_modifier = ateoe_gcl_ceno_dismay
+			add_character_modifier = { name = ateoe_gcl_ceno_sanctuary days = 400 }
+		}
+		else_if = {
+			limit = {
+				war = yes
+				any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_ceno_elder }
+			}
+			remove_character_modifier = ateoe_gcl_ceno_sanctuary
+			add_character_modifier = { name = ateoe_gcl_ceno_dismay days = 400 }
+		}
+	}
+}
+
+# 4080: PIRATE - Quartermaster Demands Fair Loot-Share or Deck Mutiny! (Bi-yearly)
+character_event = {
+	id = ateoe_govc.4080
+	desc = EVTDESC_ateoe_govc_4080
+	picture = GFX_evt_kraken
+	is_triggered_only = yes
+
+	trigger = {
+		government = pirate_government
+		any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_pirate_quartermaster }
+		NOT = { has_character_modifier = ateoe_gcl_pirate_brotherhood }
+		NOT = { has_character_modifier = ateoe_gcl_pirate_mutiny }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_govc_4080
+		wealth = -85
+		add_character_modifier = { name = ateoe_gcl_pirate_brotherhood years = 5 }
+		prestige = 75
+		ai_chance = { factor = 60 modifier = { factor = 0.2 NOT = { wealth = 85 } } }
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_4080
+		add_character_modifier = { name = ateoe_gcl_pirate_mutiny years = 4 }
+		ai_chance = { factor = 40 }
+	}
+}
+
+# 4081: PIRATE - Squadron Captain Launches Raiding Flotilla!
+character_event = {
+	id = ateoe_govc.4081
+	desc = EVTDESC_ateoe_govc_4081
+	picture = GFX_evt_kraken
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_4081
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					owner = ROOT
+					troops = {
+						light_infantry = { 450 450 }
+						archers = { 200 200 }
+					}
+					attrition = 1.0
+					disband_on_peace = yes
+					maintenance_multiplier = 0.20
+				}
+				spawn_fleet = {
+					province = closest
+					owner = ROOT
+					troops = { galleys = { 22 22 } }
+					disband_on_peace = yes
+				}
+			}
+		}
+	}
+}
+
+# 4091: MERCHANT REPUBLIC - Arsenal Launches War-Galleys
+character_event = {
+	id = ateoe_govc.4091
+	desc = EVTDESC_ateoe_govc_4091
+	picture = GFX_evt_kraken
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_4091
+		spawn_fleet = {
+			province = closest
+			owner = ROOT
+			troops = { galleys = { 30 30 } }
+			disband_on_peace = yes
+		}
+	}
+}
+
+# 4100: COSSACK VOISKO - Krug War-Defeat Trial! (Triggered on on_war_ended_defeat!)
+character_event = {
+	id = ateoe_govc.4100
+	desc = EVTDESC_ateoe_govc_4100
+	picture = GFX_evt_council
+	is_triggered_only = yes
+
+	trigger = {
+		government = cossack_voisko_government
+		OR = {
+			any_courtier_or_vassal = { has_minor_title = title_ateoe_starshyna_judge }
+			any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_voisko_obozny }
+			any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_voisko_pisar }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_govc_4100
+		wealth = -90
+		prestige = -140
+		add_character_modifier = { name = ateoe_gcl_voisko_probation years = 4 }
+		ai_chance = { factor = 65 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_4100
+		add_character_modifier = { name = ateoe_gcl_voisko_krug_shame years = 5 }
+		ai_chance = { factor = 35 }
+	}
+}
+
+# 4101: COSSACK VOISKO - Cavalry Esaul Steppe Muster!
+character_event = {
+	id = ateoe_govc.4101
+	desc = EVTDESC_ateoe_govc_4101
+	picture = GFX_evt_battle
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_4101
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					owner = ROOT
+					troops = {
+						light_cavalry = { 450 450 }
+						horse_archers = { 250 250 }
+					}
+					attrition = 1.0
+					disband_on_peace = yes
+					maintenance_multiplier = 0.25
+				}
+			}
+		}
+	}
+}
+
+# 4110: KURULTAI ULUS - Saddle vs Abacus Clash (Noyan vs Sedentary Scribe, Bi-yearly)
+character_event = {
+	id = ateoe_govc.4110
+	desc = EVTDESC_ateoe_govc_4110
+	picture = GFX_evt_council
+	is_triggered_only = yes
+
+	trigger = {
+		government = kurultai_ulus_government
+		any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_ulus_noyan }
+		any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_ulus_scribe }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_govc_4110
+		remove_character_modifier = ateoe_gcl_ulus_abacus
+		add_character_modifier = { name = ateoe_gcl_ulus_steppe years = 5 }
+		prestige = 60
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_4110
+		remove_character_modifier = ateoe_gcl_ulus_steppe
+		add_character_modifier = { name = ateoe_gcl_ulus_abacus years = 5 }
+		wealth = 75
+		ai_chance = { factor = 50 }
+	}
+}
+
+# 4171: CHARTERED EMPIRE - Raise Colonial Sepoy Auxiliaries!
+character_event = {
+	id = ateoe_govc.4171
+	desc = EVTDESC_ateoe_govc_4171
+	picture = GFX_evt_battle
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_4171
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					owner = ROOT
+					troops = {
+						pikemen = { 400 400 }
+						light_infantry = { 400 400 }
+						archers = { 250 250 }
+					}
+					attrition = 1.0
+					disband_on_peace = yes
+					maintenance_multiplier = 0.25
+				}
+			}
+		}
+	}
+}
+
+# 4102: COSSACK VOISKO - on_war_ended_victory Router (ROOT = Defeated Defender)
+character_event = {
+	id = ateoe_govc.4102
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				government = cossack_voisko_government
+				NOT = { has_character_modifier = ateoe_gcl_voisko_krug_shame }
+				NOT = { has_character_modifier = ateoe_gcl_voisko_probation }
+			}
+			character_event = { id = ateoe_govc.4100 days = 7 }
+		}
+	}
+}
+
+# 4103: COSSACK VOISKO - on_war_ended_defeat Router (FROM = Defeated Attacker)
+character_event = {
+	id = ateoe_govc.4103
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		FROM = {
+			if = {
+				limit = {
+					government = cossack_voisko_government
+					NOT = { has_character_modifier = ateoe_gcl_voisko_krug_shame }
+					NOT = { has_character_modifier = ateoe_gcl_voisko_probation }
+				}
+				character_event = { id = ateoe_govc.4100 days = 7 }
+			}
+		}
+	}
+}

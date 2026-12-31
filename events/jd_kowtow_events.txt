@@ -1,0 +1,630 @@
+### ATEO Expanded - Voyage to Sevilla & Audience at the Casa de Contratacion ###
+### Keeps vanilla Jade Dragon IDs (JD.32000, JD.32200, JD.32290, JD.32298, JD.32299)
+### so decisions, war aborts, policy changes, and succession clears work seamlessly.
+
+namespace = JD
+
+################################################################################
+# ACT I: DEPARTURE & PASSAGE WARRANT (ENTRY POINT FROM DECISION OR CONSOLE)
+################################################################################
+
+character_event = {
+	id = JD.32000
+	has_dlc = "Jade Dragon"
+	title = ateoe_sevilla_title
+	desc = ateoe_sevilla_00_d
+	picture = GFX_evt_ateoe_casa_fleet
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_character_flag = do_not_disturb
+		save_event_target_as = kow_tow_traveler
+		# Clear any stale flags/variables from a previous reign or aborted voyage
+		clr_character_flag = ateoe_sevilla_rich_gift
+		clr_character_flag = ateoe_sevilla_lean_voyage
+		clr_character_flag = ateoe_sevilla_scholar_retinue
+		clr_character_flag = ateoe_sevilla_armed_retinue
+		clr_character_flag = ateoe_sevilla_defiant
+		clr_character_flag = ateoe_sevilla_knows_court
+		clr_character_flag = ateoe_sevilla_native_garb
+		clr_character_flag = ateoe_sevilla_iberian_garb
+		clr_character_flag = ateoe_sevilla_sailing_home
+		clr_character_flag = ateoe_sevilla_seen_doldrums
+		clr_character_flag = ateoe_sevilla_seen_cape
+		clr_character_flag = ateoe_sevilla_seen_corsairs
+		clr_character_flag = ateoe_sevilla_seen_aviso
+		clr_character_flag = ateoe_sevilla_seen_chess
+		clr_character_flag = ateoe_sevilla_seen_padron
+		clr_character_flag = ateoe_sevilla_seen_triana
+		clr_character_flag = ateoe_sevilla_seen_nave
+		clr_character_flag = ateoe_sevilla_seen_oidor
+		set_variable = {
+			which = kow_tow_emperor_impression_evaluation
+			value = 0
+		}
+		# Distance from Melaka (354), the Casa's eastern gate: 2 ocean legs if near, 3 if distant
+		capital_scope = {
+			if = {
+				limit = {
+					distance = {
+						where = 354
+						value < 800
+					}
+				}
+				ROOT = {
+					set_variable = {
+						which = ateoe_sevilla_ocean_legs
+						value = 2
+					}
+				}
+			}
+			else = {
+				ROOT = {
+					set_variable = {
+						which = ateoe_sevilla_ocean_legs
+						value = 3
+					}
+				}
+			}
+		}
+	}
+
+	option = { # Pack a sealed tribute chest of your realm's finest work
+		name = ateoe_sevilla_00_a
+		trigger = {
+			wealth = 40
+		}
+		scaled_wealth = { value = -0.25 min = -40 max = -150 }
+		set_character_flag = ateoe_sevilla_rich_gift
+		add_trait = kow_tow_travels
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 4
+				}
+			}
+		}
+		ai_chance = {
+			factor = 3
+			modifier = { factor = 0 NOT = { wealth = 120 } }
+		}
+	}
+
+	option = { # Bring a court scholar and astrolabe chest to measure the Casa in turn
+		name = ateoe_sevilla_00_b
+		tooltip_info = learning
+		trigger = {
+			OR = {
+				learning = 12
+				trait = scholar
+			}
+		}
+		set_character_flag = ateoe_sevilla_scholar_retinue
+		add_trait = kow_tow_travels
+		custom_tooltip = { text = ateoe_sevilla_00_b_tt }
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_small_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 2
+				}
+			}
+		}
+		ai_chance = {
+			factor = 4
+		}
+	}
+
+	option = { # Board lean with only your personal seal, sword, and two clerks
+		name = ateoe_sevilla_00_c
+		prestige = 50
+		set_character_flag = ateoe_sevilla_lean_voyage
+		add_trait = kow_tow_travels
+		ai_chance = {
+			factor = 2
+		}
+	}
+
+	after = {
+		hidden_effect = {
+			character_event = {
+				id = ateoe_sevilla.10 # Act I: Melaka roadstead & bonded locker
+				days = 45
+				random = 15
+			}
+			character_event = {
+				id = ateoe_sevilla.49 # 900-day anti-softlock safety watchdog
+				days = 900
+			}
+		}
+	}
+}
+
+################################################################################
+# SAVE-COMPATIBILITY BRIDGES (IF AN OLDER SAVE HAD VANILLA TOMBOLAS QUEUED)
+################################################################################
+
+character_event = {
+	id = JD.32001
+	has_dlc = "Jade Dragon"
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		trait = kow_tow_travels
+	}
+
+	immediate = {
+		set_variable = { which = ateoe_sevilla_ocean_legs value = 2 }
+		character_event = { id = ateoe_sevilla.10 days = 20 }
+	}
+}
+
+character_event = {
+	id = JD.32005
+	has_dlc = "Jade Dragon"
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		trait = kow_tow_travels
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { check_variable = { which = ateoe_sevilla_ocean_legs value = 1 } }
+			}
+			set_variable = { which = ateoe_sevilla_ocean_legs value = 2 }
+		}
+		character_event = { id = ateoe_sevilla.15 }
+	}
+}
+
+character_event = {
+	id = JD.32210
+	has_dlc = "Jade Dragon"
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		trait = kow_tow_travels
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { check_variable = { which = ateoe_sevilla_city_legs value = 1 } }
+			}
+			set_variable = { which = ateoe_sevilla_city_legs value = 2 }
+		}
+		character_event = { id = ateoe_sevilla.30 }
+	}
+}
+
+################################################################################
+# ACT III: SANLUCAR SANDBAR & UP THE GUADALQUIVIR TO SEVILLA
+################################################################################
+
+character_event = {
+	id = JD.32200
+	has_dlc = "Jade Dragon"
+	title = ateoe_sevilla_title
+	desc = ateoe_sevilla_200_d
+	picture = GFX_evt_ateoe_casa_iberia
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = kow_tow_travels
+	}
+
+	option = { # Accept the dark Iberian wool mantle offered by the Casa's protocol clerk
+		name = ateoe_sevilla_200_a
+		set_character_flag = ateoe_sevilla_iberian_garb
+		custom_tooltip = { text = ateoe_sevilla_200_a_tt }
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 3
+				}
+			}
+		}
+		ai_chance = {
+			factor = 3
+			modifier = { factor = 2 trait = humble }
+			modifier = { factor = 2 diplomacy = 12 }
+		}
+	}
+
+	option = { # Step onto El Arenal in the full ceremonial robes of your own realm
+		name = ateoe_sevilla_200_b
+		prestige = 75
+		set_character_flag = ateoe_sevilla_native_garb
+		custom_tooltip = { text = ateoe_sevilla_200_b_tt }
+		if = {
+			limit = {
+				OR = {
+					liked_by_offmap = { type = offmap_china }
+					diplomacy = 14
+				}
+			}
+			custom_tooltip = {
+				text = ateoe_sevilla_imp_up_small_tt
+				hidden_effect = {
+					change_variable = {
+						which = kow_tow_emperor_impression_evaluation
+						value = 2
+					}
+				}
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = ateoe_sevilla_imp_down_small_tt
+				hidden_effect = {
+					subtract_variable = {
+						which = kow_tow_emperor_impression_evaluation
+						value = 1
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 3 trait = proud }
+		}
+	}
+
+	after = {
+		hidden_effect = {
+			set_variable = {
+				which = ateoe_sevilla_city_legs
+				value = 2
+			}
+			character_event = {
+				id = ateoe_sevilla.30 # Act IV: Days of waiting in Sevilla
+				days = 30
+				random = 15
+			}
+		}
+	}
+}
+
+################################################################################
+# ACT V: THE AUDIENCE BEFORE THE PROVEDOR-MOR IN SEVILLA
+################################################################################
+
+character_event = {
+	id = JD.32290
+	has_dlc = "Jade Dragon"
+	title = ateoe_sevilla_title
+
+	desc = {
+		text = ateoe_sevilla_290_d_bad
+		picture = GFX_evt_ateoe_casa_ledger
+		trigger = {
+			has_character_flag = kow_tow_bad_outcome
+		}
+	}
+	desc = {
+		text = ateoe_sevilla_290_d_okay
+		picture = GFX_evt_ateoe_casa_charter
+		trigger = {
+			has_character_flag = kow_tow_okay_outcome
+		}
+	}
+	desc = {
+		text = ateoe_sevilla_290_d_great
+		picture = GFX_evt_ateoe_casa_iberia
+		trigger = {
+			has_character_flag = kow_tow_great_outcome
+		}
+	}
+
+	picture = GFX_evt_ateoe_casa_iberia
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = kow_tow_travels
+	}
+
+	immediate = {
+		export_to_variable = {
+			which = kow_tow_temp_calc
+			value = diplomacy
+		}
+		divide_variable = {
+			which = kow_tow_temp_calc
+			value = 2
+		}
+		change_variable = {
+			which = kow_tow_emperor_impression_evaluation
+			which = kow_tow_temp_calc
+		}
+		set_variable = {
+			which = kow_tow_temp_calc
+			value = 0
+		}
+		if = {
+			limit = { real_tier = KING }
+			change_variable = {
+				which = kow_tow_emperor_impression_evaluation
+				value = 6
+			}
+		}
+		else_if = {
+			limit = { real_tier = EMPEROR }
+			change_variable = {
+				which = kow_tow_emperor_impression_evaluation
+				value = 12
+			}
+		}
+
+		if = {
+			limit = {
+				disliked_by_offmap = { type = offmap_china }
+			}
+			subtract_variable = {
+				which = kow_tow_emperor_impression_evaluation
+				value = 5
+			}
+		}
+		else_if = {
+			limit = {
+				liked_by_offmap = { type = offmap_china }
+			}
+			change_variable = {
+				which = kow_tow_emperor_impression_evaluation
+				value = 5
+			}
+		}
+
+		random_list = {
+			40 = { # Cold antechamber portrait (Tier 1)
+				set_character_flag = kow_tow_bad_outcome
+				trigger = {
+					NOT = {
+						check_variable = {
+							which = kow_tow_emperor_impression_evaluation
+							value = 22
+						}
+					}
+				}
+				modifier = {
+					factor = 0.80
+					check_variable = { which = kow_tow_emperor_impression_evaluation value = 12 }
+				}
+				modifier = {
+					factor = 0.75
+					check_variable = { which = kow_tow_emperor_impression_evaluation value = 15 }
+				}
+				modifier = {
+					factor = 0.70
+					check_variable = { which = kow_tow_emperor_impression_evaluation value = 18 }
+				}
+				modifier = {
+					factor = 0.65
+					check_variable = { which = kow_tow_emperor_impression_evaluation value = 20 }
+				}
+			}
+			45 = { # Chamber of Accounts reception (Tier 2)
+				set_character_flag = kow_tow_okay_outcome
+			}
+			15 = { # Grand Hall & Libro Mayor in gold leaf (Tier 3)
+				set_character_flag = kow_tow_great_outcome
+				trigger = {
+					check_variable = {
+						which = kow_tow_emperor_impression_evaluation
+						value = 10
+					}
+				}
+				modifier = {
+					factor = 1.35
+					check_variable = { which = kow_tow_emperor_impression_evaluation value = 14 }
+				}
+				modifier = {
+					factor = 1.40
+					check_variable = { which = kow_tow_emperor_impression_evaluation value = 18 }
+				}
+				modifier = {
+					factor = 1.50
+					check_variable = { which = kow_tow_emperor_impression_evaluation value = 22 }
+				}
+				modifier = {
+					factor = 1.60
+					check_variable = { which = kow_tow_emperor_impression_evaluation value = 26 }
+				}
+				modifier = {
+					factor = 1.75
+					check_variable = { which = kow_tow_emperor_impression_evaluation value = 30 }
+				}
+			}
+		}
+	}
+
+	option = { # Bad outcome: swallow your pride and kneel before the portrait
+		name = ateoe_sevilla_290_a
+		trigger = {
+			has_character_flag = kow_tow_bad_outcome
+		}
+		add_trait = kow_tow_completed_tier_1
+		add_offmap_currency = {
+			offmap = offmap_china
+			value = 150
+		}
+		ateoe_sevilla_prestige_cost_effect = yes
+		ai_chance = {
+			factor = 3
+			modifier = { factor = 0.3 trait = proud }
+		}
+	}
+
+	option = { # Bad outcome: refuse the humiliation and walk back to the river quay
+		name = ateoe_sevilla_290_b
+		trigger = {
+			has_character_flag = kow_tow_bad_outcome
+		}
+		prestige = 50
+		add_offmap_currency = {
+			offmap = offmap_china
+			value = -25
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 3 trait = proud }
+		}
+	}
+
+	option = { # Okay outcome: present your credentials at the ebony desk
+		name = ateoe_sevilla_290_c
+		trigger = {
+			has_character_flag = kow_tow_okay_outcome
+		}
+		add_trait = kow_tow_completed_tier_2
+		add_offmap_currency = {
+			offmap = offmap_china
+			value = 275
+		}
+		add_character_modifier = {
+			name = ateoe_sevilla_accredited_envoy
+			years = 10
+		}
+		ateoe_sevilla_prestige_cost_effect = yes
+		ai_chance = { factor = 5 }
+	}
+
+	option = { # Great outcome: kiss the seal and enter the Libro Mayor in gold leaf
+		name = ateoe_sevilla_290_d_opt
+		trigger = {
+			has_character_flag = kow_tow_great_outcome
+		}
+		add_trait = kow_tow_completed_tier_3
+		add_offmap_currency = {
+			offmap = offmap_china
+			value = 450
+		}
+		add_character_modifier = {
+			name = ateoe_sevilla_golden_register
+			years = 15
+		}
+		if = {
+			limit = {
+				OR = {
+					has_character_flag = ateoe_sevilla_rich_gift
+					has_character_flag = ateoe_sevilla_knows_court
+				}
+			}
+			add_offmap_currency = {
+				offmap = offmap_china
+				value = 75
+			}
+			economy_techpoints = 40
+		}
+		ateoe_sevilla_prestige_cost_effect = yes
+		ai_chance = { factor = 5 }
+	}
+
+	after = {
+		clr_character_flag = kow_tow_bad_outcome
+		clr_character_flag = kow_tow_okay_outcome
+		clr_character_flag = kow_tow_great_outcome
+		set_character_flag = ateoe_sevilla_sailing_home
+		hidden_effect = {
+			character_event = {
+				id = ateoe_sevilla.40 # Homecoming & lasting Sevilla reform
+				days = 35
+				random = 15
+			}
+		}
+	}
+}
+
+################################################################################
+# ABORT HOOKS (ON_POLICY_CHANGE ISOLATIONIST & WAR WITH THE CASA)
+################################################################################
+
+# Fired from common/on_actions/00_on_actions.txt on_policy_change
+character_event = {
+	id = JD.32298
+	has_dlc = "Jade Dragon"
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = {
+			has_policy = china_isolationist
+		}
+	}
+
+	immediate = {
+		any_playable_ruler = {
+			limit = {
+				trait = kow_tow_travels
+				NOT = { has_character_flag = ateoe_sevilla_sailing_home }
+			}
+			set_character_flag = kow_tow_abort_isolationist
+			character_event = {
+				id = JD.32299
+			}
+		}
+	}
+}
+
+# Voyage aborted due to war with the Casa or Closed Ports
+character_event = {
+	id = JD.32299
+	has_dlc = "Jade Dragon"
+	title = ateoe_sevilla_title
+
+	desc = {
+		text = ateoe_sevilla_299_d_war
+		trigger = {
+			has_character_flag = kow_tow_abort_war
+		}
+	}
+	desc = {
+		text = ateoe_sevilla_299_d_iso
+		trigger = {
+			has_character_flag = kow_tow_abort_isolationist
+		}
+	}
+	desc = {
+		text = ateoe_sevilla_299_d_other
+		trigger = {
+			NOR = {
+				has_character_flag = kow_tow_abort_war
+				has_character_flag = kow_tow_abort_isolationist
+			}
+		}
+	}
+
+	picture = GFX_evt_ateoe_casa_fleet
+	border = GFX_event_normal_frame_diplomacy
+
+	hide_from = yes
+	is_triggered_only = yes
+
+	immediate = {
+		remove_trait = kow_tow_travels
+	}
+
+	option = {
+		name = ateoe_sevilla_299_a
+	}
+
+	after = {
+		# Fixed vanilla bug: execute cleanup for real (not inside tooltip = { ... })
+		ateoe_sevilla_cleanup_effect = yes
+	}
+}

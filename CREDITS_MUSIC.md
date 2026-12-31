@@ -1,0 +1,62 @@
+A World Unmade (AWU) - Curated Ethnomusicology Soundtrack Credits
+All recordings sourced from public Internet Archive (archive.org) items:
+
+- awu_cn_wo_mei_wo.ogg | Wo Mei Wo (Anthology of China) | [china/neutral] | https://archive.org/details/lp_an-anthology-of-the-worlds-music-china-2_ensemble-under-the-direction-of-tsai-hing
+- awu_cn_fei_shih_juan.ogg | Fei Shih Juan (Anthology of China) | [china/calm] | https://archive.org/details/lp_an-anthology-of-the-worlds-music-china-2_ensemble-under-the-direction-of-tsai-hing
+- awu_cn_fei_fei_shih.ogg | Fei Fei Shih Shih (Anthology of China) | [china/neutral] | https://archive.org/details/lp_an-anthology-of-the-worlds-music-china-2_ensemble-under-the-direction-of-tsai-hing
+- awu_cn_hsien_sui.ogg | Hsien Sui Kuan Jen (Anthology of China) | [china/war] | https://archive.org/details/lp_an-anthology-of-the-worlds-music-china-2_ensemble-under-the-direction-of-tsai-hing
+- awu_cn_iron_horse_bells.ogg | Midnight Iron Horse Bells (Guzheng) | [china/calm] | https://archive.org/details/lp_high-mountain-and-flowing-stream-chin_wangsheng-wangsheng
+- awu_cn_high_mountain.ogg | High Mountain and Flowing Stream (Guzheng) | [china/calm] | https://archive.org/details/lp_high-mountain-and-flowing-stream-chin_wangsheng-wangsheng
+- awu_cn_peaceful_heaven.ogg | Tai Ping Tian (Guzheng) | [china/calm] | https://archive.org/details/lp_high-mountain-and-flowing-stream-chin_wangsheng-wangsheng
+- awu_jp_gagaku_ryoo.ogg | Gagaku: Ryoo (UNESCO Imperial Court) | [japan/neutral] | https://archive.org/details/bm-30-l-2012-japan-ii-gagaku
+- awu_jp_gagaku_nasori.ogg | Gagaku: Nasori Mask Dance (UNESCO) | [japan/war] | https://archive.org/details/bm-30-l-2012-japan-ii-gagaku
+- awu_jp_shaku_koku_reibo.ogg | Koku-Reibo - Bell in the Empty Sky (Shakuhachi) | [japan/calm] | https://archive.org/details/lp_a-bell-ringing-in-the-empty-sky-japanese-s_goro-yamaguchi
+- awu_jp_shaku_sokaku_reibo.ogg | Sokaku-Reibo - Cranes in Their Nest (Shakuhachi) | [japan/calm] | https://archive.org/details/lp_a-bell-ringing-in-the-empty-sky-japanese-s_goro-yamaguchi
+- awu_jp_koto_echigojishi.ogg | Echigojishi (Koto Folk Song) | [japan/neutral] | https://archive.org/details/lp_the-koto-music-of-japan_various
+- awu_jp_koto_rokudan.ogg | Rokudan-no-Shirabe (Koto Six Steps) | [japan/calm] | https://archive.org/details/lp_the-koto-music-of-japan_various
+- awu_kr_komungo_sanjo.ogg | Komungo Sanjo (Korean Folk Archive) | [korea/calm] | https://archive.org/details/lp_korean-social-and-folk-music_john-levy
+- awu_kr_ajaeng_sanjo.ogg | Ajaeng Sanjo (Bowed Zither) | [korea/war] | https://archive.org/details/lp_korean-social-and-folk-music_john-levy
+- awu_kr_hojok_sanjo.ogg | Hojok Sanjo (Reed Shawm) | [korea/war] | https://archive.org/details/lp_korean-social-and-folk-music_john-levy
+- awu_kr_sae_taryong.ogg | Sae T'aryong (Bird Song) | [korea/calm] | https://archive.org/details/lp_korean-social-and-folk-music_john-levy
+- awu_st_hht_orphans_lament.ogg | Orphan's Lament (Huun-Huur-Tu Live) | [steppe/calm] | https://archive.org/details/kexp-hht2010-02-23.suggs.flac16
+- awu_st_hht_saryglarlar.ogg | Saryglarlar Maidens (Huun-Huur-Tu Live) | [steppe/war] | https://archive.org/details/kexp-hht2010-02-23.suggs.flac16
+- awu_st_hht_chirakhoor.ogg | Chirakhoor (Huun-Huur-Tu Live) | [steppe/war] | https://archive.org/details/kexp-hht2010-02-23.suggs.flac16
+- awu_st_mongol_throat.ogg | Mongolian Throat Singers | [steppe/neutral] | https://archive.org/details/Mongolia20170517
+- awu_sib_khanty_01.ogg | Khanty Song I (Ob River Archive) | [siberia/calm] | https://archive.org/details/khanty-songs
+- awu_sib_khanty_02.ogg | Khanty Song II (Ob River Archive) | [siberia/neutral] | https://archive.org/details/khanty-songs
+- awu_sib_khanty_03.ogg | Khanty Song III (Forest Spirit) | [siberia/war] | https://archive.org/details/khanty-songs
+- awu_sib_khanty_04.ogg | Khanty Song IV (Northern Ballad) | [siberia/calm] | https://archive.org/details/khanty-songs
+- awu_tib_gold_saddle.ogg | Gold Saddle (Tibetan Minstrel) | [tibet/war] | https://archive.org/details/lp_tibetan-folk-and-minstrel-music_various
+- awu_tib_riding_song.ogg | Highland Riding Song (Tibet) | [tibet/war] | https://archive.org/details/lp_tibetan-folk-and-minstrel-music_various
+- awu_tib_giyalary.ogg | Giyalary (Songs of Tibet) | [tibet/calm] | https://archive.org/details/lp_songs-and-music-of-tibet_howard-kaufman
+- awu_tib_rengoyegitawshela.ogg | Rengoyegitawshela (Tibet Dance) | [tibet/neutral] | https://archive.org/details/lp_songs-and-music-of-tibet_howard-kaufman
+- awu_tib_kajyola.ogg | Kajyola (Songs of Tibet) | [tibet/calm] | https://archive.org/details/lp_songs-and-music-of-tibet_howard-kaufman
+- awu_nus_degung_pajajaran.ogg | Degung Klasik - Pajajaran Cantrik | [nusantara/calm] | https://archive.org/details/DegungKlasikPajajaranCantrik
+- awu_nus_sabilulungan.ogg | Sabilulungan (Sundanese Gamelan) | [nusantara/neutral] | https://archive.org/details/degung-sabilulungan
+- awu_nus_karedok_leunca.ogg | Karedok Leunca (Sundanese Degung) | [nusantara/calm] | https://archive.org/details/degung-sabilulungan
+- awu_nus_colenak.ogg | Colenak (Sundanese Degung) | [nusantara/neutral] | https://archive.org/details/degung-sabilulungan
+- awu_sea_thai_nok_khao.ogg | Nok Khao Khamae (Cambodian White Dove) | [indochina/calm] | https://archive.org/details/lp_traditional-music-of-thailand_david-morton_0
+- awu_sea_thai_suite_1.ogg | Siamese Pinpeat Suite I | [indochina/neutral] | https://archive.org/details/lp_traditional-music-of-thailand_david-morton_0
+- awu_sea_thai_suite_2.ogg | Siamese Pinpeat Suite II | [indochina/war] | https://archive.org/details/lp_traditional-music-of-thailand_david-morton_0
+- awu_sea_thai_soi_son.ogg | Ruang Soi Son (Thai Classical) | [indochina/neutral] | https://archive.org/details/lp_traditional-music-of-thailand_david-morton_0
+- awu_ind_bhairavi_flute.ogg | Raag Bhairavi (Bansuri Flute) | [india/calm] | https://archive.org/details/RagaBhairavi
+- awu_ind_bhairavi_shehnai.ogg | Raag Bhairavi (Shehnai - Bismillah Khan) | [india/neutral] | https://archive.org/details/RagaBhairavi
+- awu_ind_bhairavi_sitar.ogg | Raga Bhairavi (Sitar and Tabla) | [india/war] | https://archive.org/details/RagaBhairavi
+- awu_ca_afghan_girya.ogg | Girya (UNESCO Afghanistan) | [central_asia/calm] | https://archive.org/details/lp_an-anthology-of-the-worlds-music-afghanist_various_0
+- awu_ca_uzbek_dance.ogg | Uzbek Dance Piece (Anthology) | [central_asia/war] | https://archive.org/details/lp_an-anthology-of-the-worlds-music-afghanist_various_0
+- awu_ca_gur_oghli.ogg | Gur-oghli (Central Asian Epic) | [central_asia/war] | https://archive.org/details/lp_an-anthology-of-the-worlds-music-afghanist_various_0
+- awu_ph_kulintang_binalig.ogg | Binalig I (Ancient Kulintang Gongs) | [philippines/war] | https://archive.org/details/world-kulintang-institute-kulintang-ancient-gong-drum-music-from-the-southern-philippines
+- awu_ph_kulintang_sinulog.ogg | Sinulog a Kangungudan (Kulintang) | [philippines/neutral] | https://archive.org/details/world-kulintang-institute-kulintang-ancient-gong-drum-music-from-the-southern-philippines
+- awu_ph_kulintang_kapagonor.ogg | Kapagonor (Ancient Kulintang) | [philippines/calm] | https://archive.org/details/world-kulintang-institute-kulintang-ancient-gong-drum-music-from-the-southern-philippines
+- awu_pap_badra_1.ogg | Badra of Mari and Djarai I (Papua) | [papua/neutral] | https://archive.org/details/lp_music-from-south-new-guinea_wolfgang-laade
+- awu_pap_badra_2.ogg | Badra of Mari and Djarai II (Papua) | [papua/war] | https://archive.org/details/lp_music-from-south-new-guinea_wolfgang-laade
+- awu_pap_dumir_dance.ogg | Dance Song from Dumir (Papua) | [papua/neutral] | https://archive.org/details/lp_music-from-south-new-guinea_wolfgang-laade
+- awu_pol_maori_oriori.ogg | Oriori: Popo E Tangi (Maori Lullaby) | [polynesia/calm] | https://archive.org/details/lp_maori-songs-of-new-zealand_various
+- awu_pol_maori_tangi.ogg | Tangi: Lament (Maori Archive) | [polynesia/calm] | https://archive.org/details/lp_maori-songs-of-new-zealand_various
+- awu_pol_maori_aroha.ogg | Waiata Aroha (Maori Song) | [polynesia/neutral] | https://archive.org/details/lp_maori-songs-of-new-zealand_various
+- awu_aus_port_keats.ogg | Chant of the Port Keats Men (Didgeridoo) | [australia/war] | https://archive.org/details/didjeridootheaustralianaboriginalmusic
+- awu_aus_maribata.ogg | Maribata Chant (Aboriginal Archive) | [australia/neutral] | https://archive.org/details/didjeridootheaustralianaboriginalmusic
+- awu_aus_mainor.ogg | Chants from Mainor (Didgeridoo) | [australia/calm] | https://archive.org/details/didjeridootheaustralianaboriginalmusic
+- awu_ib_llibre_vermeil_1.ogg | Llibre Vermeil de Montserrat I (Jordi Savall) | [iberia/calm] | https://archive.org/details/c-065-45641-llibre-vermeil-de-montserrat-jordi-savall
+- awu_ib_llibre_vermeil_2.ogg | Llibre Vermeil de Montserrat II (Jordi Savall) | [iberia/war] | https://archive.org/details/c-065-45641-llibre-vermeil-de-montserrat-jordi-savall
+- awu_ib_cantigas_1.ogg | Cantigas de Santa Maria (Clemencic Consort) | [iberia/neutral] | https://archive.org/details/cantigas-de-santa-maria-clemencic-consort

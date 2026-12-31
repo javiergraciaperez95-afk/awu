@@ -1,0 +1,603 @@
+# A World Unmade (AWU) - El Sol Blanco (sol_blanco) Unique Mechanics & Narrative Events
+# .1   San Min Living Vocation choice (Raiz / Paso / Vela branch traits, non-caste)
+# .2   Noon Without Shadow courtyard water-mirror ceremony
+# .10  Dawn Fog Omen (when the White Sun sees its Son stray into cruelty or darkness)
+# .20  Salute the Dawn from the Eastern Terrace (Emperor proves he stands straight before the White Sun)
+# .30  The Great Dawn Sundial Raised Above Taipei (permanent Taiwan beacon)
+# .40/.41 Pilgrimage to the First Ray (meeting all Three Peoples along the eastern road)
+# .50  The White Sun Returns to Nanjing (triumph of the Son of the Sun returning from Taiwan)
+# .100 Startup initializer (Son of the Sun trait + San Min watches on Day 1)
+# .101 Yearly Dawn Watch pulse (maintains Son of the Sun trait + evaluates Mandate clarity)
+
+namespace = awu_sol_blanco
+
+# ============================================================================
+# .1 - Choose or Shift Your Living San Min Watch (Raiz / Paso / Vela)
+# ============================================================================
+character_event = {
+	id = awu_sol_blanco.1
+	desc = EVTDESC_awu_sol_blanco_1
+	picture = GFX_evt_awu_05_imperial_palace_garden
+	is_triggered_only = yes
+
+	# Gente de Raiz: terraces, dikes, granaries and enduring craft
+	option = {
+		name = EVTOPTA_awu_sol_blanco_1
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 2 stewardship = 10 }
+			modifier = { factor = 1.5 trait = diligent }
+		}
+		hidden_tooltip = {
+			remove_trait = awu_sanmin_branch_paso
+			remove_trait = awu_sanmin_branch_vela
+		}
+		add_trait = awu_sanmin_branch_raiz
+		piety = 30
+	}
+
+	# Gente de Paso: crossings, bridges, salt junks and fair parley
+	option = {
+		name = EVTOPTB_awu_sol_blanco_1
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 2 diplomacy = 10 }
+			modifier = { factor = 1.5 trait = gregarious }
+		}
+		hidden_tooltip = {
+			remove_trait = awu_sanmin_branch_raiz
+			remove_trait = awu_sanmin_branch_vela
+		}
+		add_trait = awu_sanmin_branch_paso
+		piety = 30
+	}
+
+	# Gente de Vela: night lantern, counsel, study and straight judgment
+	option = {
+		name = EVTOPTC_awu_sol_blanco_1
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 learning = 10 }
+			modifier = { factor = 1.5 trait = just }
+		}
+		hidden_tooltip = {
+			remove_trait = awu_sanmin_branch_raiz
+			remove_trait = awu_sanmin_branch_paso
+		}
+		add_trait = awu_sanmin_branch_vela
+		piety = 30
+	}
+}
+
+# ============================================================================
+# .2 - Observe the Noon Without Shadow (Indigo Water Basin Court)
+# ============================================================================
+character_event = {
+	id = awu_sol_blanco.2
+	desc = EVTDESC_awu_sol_blanco_2
+	picture = GFX_evt_awu_47_festival_gold_scenes_a
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_sol_blanco_2
+		piety = 75
+		prestige = 50
+		add_character_modifier = {
+			name = awu_mediodia_sin_sombra
+			years = 3
+		}
+		random_list = {
+			25 = {
+				if = {
+					limit = { trait = arbitrary }
+					remove_trait = arbitrary
+				}
+				else_if = {
+					limit = { NOT = { trait = just } }
+					add_trait = just
+				}
+			}
+			25 = {
+				if = {
+					limit = { trait = gluttonous }
+					remove_trait = gluttonous
+				}
+				else_if = {
+					limit = { NOT = { trait = temperate } }
+					add_trait = temperate
+				}
+			}
+			25 = {
+				if = {
+					limit = { trait = cruel }
+					remove_trait = cruel
+				}
+				else_if = {
+					limit = { NOT = { trait = kind } }
+					add_trait = kind
+				}
+			}
+			25 = {
+				piety = 35
+			}
+		}
+	}
+}
+
+# ============================================================================
+# .10 - Dawn Fog Omen (The White Sun Rises Behind Gray Haze Over His Son)
+# ============================================================================
+character_event = {
+	id = awu_sol_blanco.10
+	desc = EVTDESC_awu_sol_blanco_10
+	picture = GFX_evt_awu_22_monsoon_deluge_clouds
+	is_triggered_only = yes
+
+	# Humble yourself publicly before the eastern terrace and amend your ways
+	option = {
+		name = EVTOPTA_awu_sol_blanco_10
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 2 trait = humble }
+		}
+		prestige = -75
+		piety = 60
+		if = {
+			limit = { trait = cruel }
+			remove_trait = cruel
+		}
+		else_if = {
+			limit = { trait = arbitrary }
+			remove_trait = arbitrary
+		}
+		else_if = {
+			limit = { trait = wroth }
+			remove_trait = wroth
+		}
+		else_if = {
+			limit = { trait = greedy }
+			remove_trait = greedy
+		}
+		remove_character_modifier = awu_sol_cielo_nublado
+	}
+
+	# Ignore the grey sunrise and rule by iron
+	option = {
+		name = EVTOPTB_awu_sol_blanco_10
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2 trait = proud }
+		}
+		prestige = 40
+		piety = -50
+	}
+}
+
+# ============================================================================
+# .20 - Salute the Dawn from the Eastern Terrace (Showing the White Sun You Are Well)
+# ============================================================================
+character_event = {
+	id = awu_sol_blanco.20
+	desc = EVTDESC_awu_sol_blanco_20
+	picture = GFX_evt_awu_01_imperial_court_visit
+	is_triggered_only = yes
+
+	# Option A: Open the granaries and remit salt arrears across all Three Peoples
+	option = {
+		name = EVTOPTA_awu_sol_blanco_20
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0 NOT = { wealth = 80 } }
+		}
+		wealth = -80
+		piety = 120
+		remove_character_modifier = awu_sol_cielo_nublado
+		add_character_modifier = {
+			name = awu_sol_hijo_en_paz
+			years = 5
+		}
+		if = {
+			limit = { trait = greedy }
+			remove_trait = greedy
+		}
+		else_if = {
+			limit = { trait = cruel }
+			remove_trait = cruel
+		}
+		else_if = {
+			limit = { NOT = { trait = charitable } }
+			random = { chance = 35 add_trait = charitable }
+		}
+	}
+
+	# Option B: Hold open parley between Root, Crossing, and Watch elders at sunrise
+	option = {
+		name = EVTOPTB_awu_sol_blanco_20
+		ai_chance = {
+			factor = 35
+		}
+		prestige = -60
+		piety = 90
+		remove_character_modifier = awu_sol_cielo_nublado
+		add_character_modifier = {
+			name = awu_sol_concordia_tres_gentes
+			years = 5
+		}
+		if = {
+			limit = { trait = arbitrary }
+			remove_trait = arbitrary
+		}
+		else_if = {
+			limit = { NOT = { trait = just } }
+			random = { chance = 35 add_trait = just }
+		}
+	}
+
+	# Option C: Stand alone in hemp robe facing the eastern sea until the noon ray clears
+	option = {
+		name = EVTOPTC_awu_sol_blanco_20
+		ai_chance = {
+			factor = 25
+		}
+		piety = 60
+		remove_character_modifier = awu_sol_cielo_nublado
+		if = {
+			limit = { NOT = { trait = temperate } }
+			random = { chance = 30 add_trait = temperate }
+		}
+		else = {
+			change_learning = 1
+		}
+	}
+}
+
+# ============================================================================
+# .30 - The Great Dawn Sundial Raised Above Taipei
+# ============================================================================
+narrative_event = {
+	id = awu_sol_blanco.30
+	title = EVTNAME_awu_sol_blanco_30
+	desc = EVTDESC_awu_sol_blanco_30
+	picture = GFX_evt_awu_11_maritime_southern_ships
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_sol_blanco_30
+	}
+}
+
+# ============================================================================
+# .40 & .41 - Pilgrimage to the First Ray (Meeting the Three Peoples on the Road)
+# ============================================================================
+character_event = {
+	id = awu_sol_blanco.40
+	desc = EVTDESC_awu_sol_blanco_40
+	picture = GFX_evt_awu_11_maritime_southern_ships
+	is_triggered_only = yes
+
+	# Walk beside a dike mason repairing stone steps (Root)
+	option = {
+		name = EVTOPTA_awu_sol_blanco_40
+		piety = 25
+		if = {
+			limit = { NOT = { trait = diligent } }
+			random = { chance = 30 add_trait = diligent }
+		}
+		character_event = { id = awu_sol_blanco.41 days = 20 }
+	}
+
+	# Share tea with a salt-junk pilot waiting out the tide (Crossing)
+	option = {
+		name = EVTOPTB_awu_sol_blanco_40
+		piety = 25
+		if = {
+			limit = { NOT = { trait = kind } }
+			random = { chance = 30 add_trait = kind }
+		}
+		character_event = { id = awu_sol_blanco.41 days = 20 }
+	}
+
+	# Keep the fourth watch with a blind cliffside lantern-keeper (Watch)
+	option = {
+		name = EVTOPTC_awu_sol_blanco_40
+		piety = 25
+		if = {
+			limit = { NOT = { trait = patient } }
+			random = { chance = 30 add_trait = patient }
+		}
+		character_event = { id = awu_sol_blanco.41 days = 20 }
+	}
+}
+
+character_event = {
+	id = awu_sol_blanco.41
+	desc = EVTDESC_awu_sol_blanco_41
+	picture = GFX_evt_awu_47_festival_gold_scenes_a
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_sol_blanco_41
+		clr_character_flag = awu_sol_pilgrim_active
+		add_trait = awu_peregrino_sol_blanco
+		piety = 80
+		prestige = 40
+	}
+}
+
+# ============================================================================
+# .50 - The White Sun Returns to Nanjing (Exiled Son of the Sun Triumph)
+# ============================================================================
+narrative_event = {
+	id = awu_sol_blanco.50
+	title = EVTNAME_awu_sol_blanco_50
+	desc = EVTDESC_awu_sol_blanco_50
+	picture = GFX_evt_awu_01_imperial_court_visit
+	is_triggered_only = yes
+
+	# Restore the imperial seat to Nanjing (1765) while keeping Taiwan honored
+	option = {
+		name = EVTOPTA_awu_sol_blanco_50
+		ai_chance = { factor = 70 }
+		if = {
+			limit = {
+				1765 = {
+					capital_holding = { holder = ROOT }
+				}
+			}
+			1765 = {
+				capital_holding = {
+					ROOT = { capital = PREV }
+				}
+			}
+		}
+		prestige = 200
+	}
+
+	# Keep the imperial court in Taipei, where the White Sun greets his Son first
+	option = {
+		name = EVTOPTB_awu_sol_blanco_50
+		ai_chance = { factor = 30 }
+		piety = 200
+	}
+}
+
+# ============================================================================
+# .100 - Startup Initializer (Son of the Sun + Initial San Min Vocation Watches)
+# ============================================================================
+character_event = {
+	id = awu_sol_blanco.100
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		NOT = { has_global_flag = awu_sol_blanco_initialized }
+	}
+
+	immediate = {
+		set_global_flag = awu_sol_blanco_initialized
+
+		# Grant Son of the Sun trait to reigning sol_blanco Emperors
+		any_independent_ruler = {
+			limit = {
+				religion = sol_blanco
+				tier = EMPEROR
+			}
+			add_trait = awu_hijo_del_sol
+		}
+
+		# Assign fitting San Min living watch to all starting adult sol_blanco rulers
+		any_playable_ruler = {
+			limit = {
+				religion = sol_blanco
+				is_adult = yes
+				NOR = {
+					trait = awu_sanmin_branch_raiz
+					trait = awu_sanmin_branch_paso
+					trait = awu_sanmin_branch_vela
+				}
+			}
+			if = {
+				limit = {
+					stewardship = 9
+				}
+				add_trait = awu_sanmin_branch_raiz
+			}
+			else_if = {
+				limit = {
+					diplomacy = 9
+				}
+				add_trait = awu_sanmin_branch_paso
+			}
+			else_if = {
+				limit = {
+					OR = {
+						learning = 9
+						martial = 10
+					}
+				}
+				add_trait = awu_sanmin_branch_vela
+			}
+			else = {
+				random_list = {
+					34 = { add_trait = awu_sanmin_branch_raiz }
+					33 = { add_trait = awu_sanmin_branch_paso }
+					33 = { add_trait = awu_sanmin_branch_vela }
+				}
+			}
+		}
+	}
+}
+
+# ============================================================================
+# .101 - Yearly Dawn Watch Pulse (Son of the Sun Maintenance & Mandate Evaluation)
+# ============================================================================
+character_event = {
+	id = awu_sol_blanco.101
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	immediate = {
+		# 1. Strip awu_hijo_del_sol if character lost Emperor rank or abandoned sol_blanco
+		if = {
+			limit = {
+				trait = awu_hijo_del_sol
+				OR = {
+					NOT = { religion = sol_blanco }
+					NOT = { tier = EMPEROR }
+				}
+			}
+			remove_trait = awu_hijo_del_sol
+			remove_character_modifier = awu_sol_hijo_en_paz
+			remove_character_modifier = awu_sol_cielo_nublado
+		}
+
+		# 2. For sol_blanco rulers: ensure San Min watch trait + evaluate Son of the Sun Dawn Watch
+		if = {
+			limit = { religion = sol_blanco }
+
+			if = {
+				limit = {
+					is_adult = yes
+					NOR = {
+						trait = awu_sanmin_branch_raiz
+						trait = awu_sanmin_branch_paso
+						trait = awu_sanmin_branch_vela
+					}
+				}
+				random_list = {
+					34 = { add_trait = awu_sanmin_branch_raiz }
+					33 = { add_trait = awu_sanmin_branch_paso }
+					33 = { add_trait = awu_sanmin_branch_vela }
+				}
+			}
+
+			if = {
+				limit = {
+					tier = EMPEROR
+					independent = yes
+				}
+				if = {
+					limit = { NOT = { trait = awu_hijo_del_sol } }
+					add_trait = awu_hijo_del_sol
+				}
+
+				# The White Sun rises each morning to check that His Son walks straight
+				if = {
+					limit = {
+						OR = {
+							trait = cruel
+							trait = arbitrary
+							trait = kinslayer
+							NOT = { piety = 0 }
+						}
+					}
+					remove_character_modifier = awu_sol_hijo_en_paz
+					add_character_modifier = {
+						name = awu_sol_cielo_nublado
+						years = 2
+					}
+					if = {
+						limit = {
+							OR = {
+								NOT = { has_character_flag = awu_sol_fog_omen_cd }
+								had_character_flag = { flag = awu_sol_fog_omen_cd days = 1095 }
+							}
+						}
+						clr_character_flag = awu_sol_fog_omen_cd
+						set_character_flag = awu_sol_fog_omen_cd
+						character_event = { id = awu_sol_blanco.10 days = 4 }
+					}
+				}
+				else_if = {
+					limit = {
+						piety = 100
+						OR = {
+							piety = 350
+							trait = just
+							trait = kind
+							trait = temperate
+							trait = diligent
+							trait = honest
+							trait = humble
+							trait = charitable
+							trait = patient
+						}
+					}
+					remove_character_modifier = awu_sol_cielo_nublado
+					add_character_modifier = {
+						name = awu_sol_hijo_en_paz
+						years = 2
+					}
+					any_vassal = {
+						limit = { religion = sol_blanco }
+						add_character_modifier = {
+							name = awu_sol_cielo_limpio
+							years = 2
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# ============================================================================
+# .60 - Adopt a Doctrinal School of El Sol Blanco (replaces generic fallback)
+# ============================================================================
+character_event = {
+	id = awu_sol_blanco.60
+	title = EVTTITLE_awu_sol_blanco_60
+	desc = EVTDESC_awu_sol_blanco_60
+	picture = GFX_evt_awu_05_imperial_palace_garden
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_tooltip = {
+			remove_trait = awu_school_orthodoxy
+			remove_trait = awu_school_zeal
+			remove_trait = awu_school_harmony
+			remove_trait = awu_sol_escuela_espejo
+			remove_trait = awu_sol_escuela_doce_horas
+			remove_trait = awu_sol_escuela_mandato
+		}
+	}
+
+	after = {
+		set_character_flag = ateoe_v3_has_branch
+		clr_character_flag = ateoe_v3_picking_branch
+	}
+
+	option = {
+		name = EVTOPTA_awu_sol_blanco_60
+		add_trait = awu_sol_escuela_espejo
+		piety = 25
+		ai_chance = {
+			factor = 34
+			modifier = { factor = 2 OR = { trait = just trait = erudite trait = scholar } }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_sol_blanco_60
+		add_trait = awu_sol_escuela_doce_horas
+		wealth = 25
+		ai_chance = {
+			factor = 33
+			modifier = { factor = 2 OR = { trait = diligent trait = charitable trait = patient } }
+		}
+	}
+
+	option = {
+		name = EVTOPTC_awu_sol_blanco_60
+		add_trait = awu_sol_escuela_mandato
+		prestige = 25
+		ai_chance = {
+			factor = 33
+			modifier = { factor = 2 OR = { trait = brave trait = proud trait = ambitious } }
+		}
+	}
+}

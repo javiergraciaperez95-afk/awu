@@ -1,0 +1,4593 @@
+# ATEO Expanded - Restored Works and Reclaimed Cities (zz_ateoe_restore_*).
+# 1 hidden yearly tick: advances works (province modifiers ateoe_restore_wip_*) and megacity projects (ateoe_restore_mega_p0-p4)
+#   once the wait modifier ateoe_restore_wait has run out. Keyed to the province / county title, never to a character.
+# 10-76 works: b start, b+1 commissioning, b+2 failure, b+3 success. 5-8 megacity setbacks. 101-176 megacities: +1..+4 stages, +5 finale, +6 world event.
+
+namespace = ateoe_restore
+
+character_event = {
+	id = ateoe_restore.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = c_shanghai
+			has_landed_title = c_tianjin
+			has_landed_title = c_hong_kong
+			has_landed_title = c_singapore
+			has_landed_title = c_manila
+			has_landed_title = c_sai_gon
+			has_landed_title = c_tokyo
+			has_landed_title = c_seoul
+			any_demesne_province = {
+				OR = {
+					has_province_modifier = ateoe_restore_wip_dam
+					has_province_modifier = ateoe_restore_wip_lighthouse
+					has_province_modifier = ateoe_restore_wip_radio
+					has_province_modifier = ateoe_restore_wip_seedvault
+					has_province_modifier = ateoe_restore_wip_railyard
+					has_province_modifier = ateoe_restore_wip_pumphouse
+					has_province_modifier = ateoe_restore_wip_forge
+				}
+				NOT = { has_province_modifier = ateoe_restore_wait }
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_demesne_province = {
+					has_province_modifier = ateoe_restore_wip_dam
+					NOT = { has_province_modifier = ateoe_restore_wait }
+				}
+			}
+			random_demesne_province = {
+				limit = {
+					has_province_modifier = ateoe_restore_wip_dam
+					NOT = { has_province_modifier = ateoe_restore_wait }
+				}
+				save_event_target_as = ateoe_restore_prov
+				add_province_modifier = { name = ateoe_restore_wait years = 1 }
+			}
+			character_event = { id = ateoe_restore.11 }
+		}
+		if = {
+			limit = {
+				any_demesne_province = {
+					has_province_modifier = ateoe_restore_wip_lighthouse
+					NOT = { has_province_modifier = ateoe_restore_wait }
+				}
+			}
+			random_demesne_province = {
+				limit = {
+					has_province_modifier = ateoe_restore_wip_lighthouse
+					NOT = { has_province_modifier = ateoe_restore_wait }
+				}
+				save_event_target_as = ateoe_restore_prov
+				add_province_modifier = { name = ateoe_restore_wait years = 1 }
+			}
+			character_event = { id = ateoe_restore.21 }
+		}
+		if = {
+			limit = {
+				any_demesne_province = {
+					has_province_modifier = ateoe_restore_wip_radio
+					NOT = { has_province_modifier = ateoe_restore_wait }
+				}
+			}
+			random_demesne_province = {
+				limit = {
+					has_province_modifier = ateoe_restore_wip_radio
+					NOT = { has_province_modifier = ateoe_restore_wait }
+				}
+				save_event_target_as = ateoe_restore_prov
+				add_province_modifier = { name = ateoe_restore_wait years = 1 }
+			}
+			character_event = { id = ateoe_restore.31 }
+		}
+		if = {
+			limit = {
+				any_demesne_province = {
+					has_province_modifier = ateoe_restore_wip_seedvault
+					NOT = { has_province_modifier = ateoe_restore_wait }
+				}
+			}
+			random_demesne_province = {
+				limit = {
+					has_province_modifier = ateoe_restore_wip_seedvault
+					NOT = { has_province_modifier = ateoe_restore_wait }
+				}
+				save_event_target_as = ateoe_restore_prov
+				add_province_modifier = { name = ateoe_restore_wait years = 1 }
+			}
+			character_event = { id = ateoe_restore.41 }
+		}
+		if = {
+			limit = {
+				any_demesne_province = {
+					has_province_modifier = ateoe_restore_wip_railyard
+					NOT = { has_province_modifier = ateoe_restore_wait }
+				}
+			}
+			random_demesne_province = {
+				limit = {
+					has_province_modifier = ateoe_restore_wip_railyard
+					NOT = { has_province_modifier = ateoe_restore_wait }
+				}
+				save_event_target_as = ateoe_restore_prov
+				add_province_modifier = { name = ateoe_restore_wait years = 1 }
+			}
+			character_event = { id = ateoe_restore.51 }
+		}
+		if = {
+			limit = {
+				any_demesne_province = {
+					has_province_modifier = ateoe_restore_wip_pumphouse
+					NOT = { has_province_modifier = ateoe_restore_wait }
+				}
+			}
+			random_demesne_province = {
+				limit = {
+					has_province_modifier = ateoe_restore_wip_pumphouse
+					NOT = { has_province_modifier = ateoe_restore_wait }
+				}
+				save_event_target_as = ateoe_restore_prov
+				add_province_modifier = { name = ateoe_restore_wait years = 1 }
+			}
+			character_event = { id = ateoe_restore.61 }
+		}
+		if = {
+			limit = {
+				any_demesne_province = {
+					has_province_modifier = ateoe_restore_wip_forge
+					NOT = { has_province_modifier = ateoe_restore_wait }
+				}
+			}
+			random_demesne_province = {
+				limit = {
+					has_province_modifier = ateoe_restore_wip_forge
+					NOT = { has_province_modifier = ateoe_restore_wait }
+				}
+				save_event_target_as = ateoe_restore_prov
+				add_province_modifier = { name = ateoe_restore_wait years = 1 }
+			}
+			character_event = { id = ateoe_restore.71 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_shanghai
+				c_shanghai = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p0
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_shanghai = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.101 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_shanghai
+				c_shanghai = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p1
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_shanghai = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.102 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_shanghai
+				c_shanghai = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p2
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_shanghai = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.103 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_shanghai
+				c_shanghai = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p3
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_shanghai = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.104 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_shanghai
+				c_shanghai = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p4
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_shanghai = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.105 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_tianjin
+				c_tianjin = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p0
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_tianjin = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.111 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_tianjin
+				c_tianjin = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p1
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_tianjin = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.112 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_tianjin
+				c_tianjin = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p2
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_tianjin = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.113 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_tianjin
+				c_tianjin = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p3
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_tianjin = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.114 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_tianjin
+				c_tianjin = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p4
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_tianjin = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.115 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_hong_kong
+				c_hong_kong = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p0
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_hong_kong = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.121 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_hong_kong
+				c_hong_kong = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p1
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_hong_kong = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.122 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_hong_kong
+				c_hong_kong = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p2
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_hong_kong = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.123 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_hong_kong
+				c_hong_kong = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p3
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_hong_kong = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.124 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_hong_kong
+				c_hong_kong = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p4
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_hong_kong = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.125 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_singapore
+				c_singapore = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p0
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_singapore = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.131 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_singapore
+				c_singapore = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p1
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_singapore = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.132 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_singapore
+				c_singapore = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p2
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_singapore = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.133 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_singapore
+				c_singapore = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p3
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_singapore = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.134 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_singapore
+				c_singapore = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p4
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_singapore = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.135 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_manila
+				c_manila = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p0
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_manila = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.141 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_manila
+				c_manila = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p1
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_manila = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.142 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_manila
+				c_manila = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p2
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_manila = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.143 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_manila
+				c_manila = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p3
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_manila = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.144 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_manila
+				c_manila = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p4
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_manila = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.145 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_sai_gon
+				c_sai_gon = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p0
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_sai_gon = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.151 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_sai_gon
+				c_sai_gon = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p1
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_sai_gon = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.152 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_sai_gon
+				c_sai_gon = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p2
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_sai_gon = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.153 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_sai_gon
+				c_sai_gon = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p3
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_sai_gon = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.154 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_sai_gon
+				c_sai_gon = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p4
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_sai_gon = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.155 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_tokyo
+				c_tokyo = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p0
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_tokyo = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.161 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_tokyo
+				c_tokyo = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p1
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_tokyo = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.162 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_tokyo
+				c_tokyo = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p2
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_tokyo = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.163 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_tokyo
+				c_tokyo = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p3
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_tokyo = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.164 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_tokyo
+				c_tokyo = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p4
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_tokyo = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.165 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_seoul
+				c_seoul = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p0
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_seoul = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.171 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_seoul
+				c_seoul = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p1
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_seoul = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.172 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_seoul
+				c_seoul = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p2
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_seoul = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.173 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_seoul
+				c_seoul = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p3
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_seoul = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.174 }
+		}
+		if = {
+			limit = {
+				has_landed_title = c_seoul
+				c_seoul = {
+					location = {
+						has_province_modifier = ateoe_restore_mega_p4
+						NOT = { has_province_modifier = ateoe_restore_wait }
+					}
+				}
+			}
+			c_seoul = {
+				location = { add_province_modifier = { name = ateoe_restore_wait years = 1 } }
+			}
+			character_event = { id = ateoe_restore.175 }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_restore.5
+	title = ateoe_restore_5_title
+	desc = ateoe_restore_5_desc
+	picture = GFX_evt_ateoe_c2_restore_light
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_sb_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 12 max = 90 }
+		}
+		scaled_wealth = { value = -0.1 min = -12 max = -90 }
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_sb_b
+		event_target:ateoe_restore_prov = { add_province_modifier = { name = ateoe_restore_setback years = 6 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.6
+	title = ateoe_restore_6_title
+	desc = ateoe_restore_6_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_sb_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 12 max = 90 }
+		}
+		scaled_wealth = { value = -0.1 min = -12 max = -90 }
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_sb_b
+		event_target:ateoe_restore_prov = { add_province_modifier = { name = ateoe_restore_setback years = 6 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.7
+	title = ateoe_restore_7_title
+	desc = ateoe_restore_7_desc
+	picture = GFX_evt_ateoe_c2_restore_harbor
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_sb_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 12 max = 90 }
+		}
+		scaled_wealth = { value = -0.1 min = -12 max = -90 }
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_sb_b
+		event_target:ateoe_restore_prov = { add_province_modifier = { name = ateoe_restore_setback years = 6 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.8
+	title = ateoe_restore_8_title
+	desc = ateoe_restore_8_desc
+	picture = GFX_evt_ateoe_c2_oldworld_factory
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_sb_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 12 max = 90 }
+		}
+		scaled_wealth = { value = -0.1 min = -12 max = -90 }
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_sb_b
+		event_target:ateoe_restore_prov = { add_province_modifier = { name = ateoe_restore_setback years = 6 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.10
+	title = ateoe_restore_10_title
+	desc = ateoe_restore_10_desc
+	picture = GFX_evt_ateoe_c2_oldworld_rail
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_w_a
+		trigger = {
+			society_member_of = ateoe_lantern_archive
+		}
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 4 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_w_b
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 3 }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_restore_w_c
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 12 max = 90 }
+		}
+		scaled_wealth = { value = -0.12 min = -12 max = -90 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.11
+	title = ateoe_restore_11_title
+	desc = ateoe_restore_11_desc
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_c_a
+		random_list = {
+			55 = {
+				modifier = { factor = 1.5 event_target:ateoe_restore_prov = { has_province_flag = ateoe_restore_good } }
+				modifier = { factor = 0.6 event_target:ateoe_restore_prov = { has_province_flag = ateoe_restore_poor } }
+				event_target:ateoe_restore_prov = {
+					remove_province_modifier = ateoe_restore_wip_dam
+					remove_province_modifier = ateoe_restore_wait
+					clr_province_flag = ateoe_restore_good
+					clr_province_flag = ateoe_restore_poor
+					add_province_modifier = { name = ateoe_restore_work_dam duration = -1 }
+					if = {
+						limit = { NOT = { has_province_modifier = ateoe_ds_channels } }
+						add_province_modifier = { name = ateoe_ds_channels duration = -1 }
+					}
+				}
+				prestige = 60
+				character_event = { id = ateoe_restore.13 }
+			}
+			45 = {
+				character_event = { id = ateoe_restore.12 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_c_b
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 6 max = 45 }
+		}
+		scaled_wealth = { value = -0.05 min = -6 max = -45 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.12
+	title = ateoe_restore_12_title
+	desc = ateoe_restore_12_desc
+	picture = GFX_evt_ateoe_c2_restore_dam
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_f_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 70 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -70 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 3 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_f_b
+		event_target:ateoe_restore_prov = {
+			remove_province_modifier = ateoe_restore_wip_dam
+			remove_province_modifier = ateoe_restore_wait
+			remove_province_modifier = ateoe_restore_work
+			clr_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			add_province_modifier = { name = ateoe_ruins_collapsed years = 8 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.13
+	title = ateoe_restore_13_title
+	desc = ateoe_restore_13_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_ok
+	}
+}
+
+character_event = {
+	id = ateoe_restore.20
+	title = ateoe_restore_20_title
+	desc = ateoe_restore_20_desc
+	picture = GFX_evt_ateoe_c2_restore_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_w_a
+		trigger = {
+			society_member_of = ateoe_lantern_archive
+		}
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 4 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_w_b
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 3 }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_restore_w_c
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 12 max = 90 }
+		}
+		scaled_wealth = { value = -0.12 min = -12 max = -90 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.21
+	title = ateoe_restore_21_title
+	desc = ateoe_restore_21_desc
+	picture = GFX_evt_ateoe_c2_restore_light
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_c_a
+		random_list = {
+			55 = {
+				modifier = { factor = 1.5 event_target:ateoe_restore_prov = { has_province_flag = ateoe_restore_good } }
+				modifier = { factor = 0.6 event_target:ateoe_restore_prov = { has_province_flag = ateoe_restore_poor } }
+				event_target:ateoe_restore_prov = {
+					remove_province_modifier = ateoe_restore_wip_lighthouse
+					remove_province_modifier = ateoe_restore_wait
+					clr_province_flag = ateoe_restore_good
+					clr_province_flag = ateoe_restore_poor
+					add_province_modifier = { name = ateoe_restore_work_lighthouse duration = -1 }
+				}
+				prestige = 60
+				if = {
+					limit = { society_member_of = ateoe_tide_compact }
+					prestige = 40
+				}
+				character_event = { id = ateoe_restore.23 }
+			}
+			45 = {
+				character_event = { id = ateoe_restore.22 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_c_b
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 6 max = 45 }
+		}
+		scaled_wealth = { value = -0.05 min = -6 max = -45 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.22
+	title = ateoe_restore_22_title
+	desc = ateoe_restore_22_desc
+	picture = GFX_evt_ateoe_c2_restore_light
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_f_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 70 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -70 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 3 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_f_b
+		event_target:ateoe_restore_prov = {
+			remove_province_modifier = ateoe_restore_wip_lighthouse
+			remove_province_modifier = ateoe_restore_wait
+			remove_province_modifier = ateoe_restore_work
+			clr_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			add_province_modifier = { name = ateoe_ruins_collapsed years = 8 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.23
+	title = ateoe_restore_23_title
+	desc = ateoe_restore_23_desc
+	picture = GFX_evt_ateoe_c2_powers_fleet
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_ok
+	}
+}
+
+character_event = {
+	id = ateoe_restore.30
+	title = ateoe_restore_30_title
+	desc = ateoe_restore_30_desc
+	picture = GFX_evt_ateoe_c2_restore_light
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_w_a
+		trigger = {
+			society_member_of = ateoe_lantern_archive
+		}
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 4 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_w_b
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 3 }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_restore_w_c
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 12 max = 90 }
+		}
+		scaled_wealth = { value = -0.12 min = -12 max = -90 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.31
+	title = ateoe_restore_31_title
+	desc = ateoe_restore_31_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_c_a
+		random_list = {
+			55 = {
+				modifier = { factor = 1.5 event_target:ateoe_restore_prov = { has_province_flag = ateoe_restore_good } }
+				modifier = { factor = 0.6 event_target:ateoe_restore_prov = { has_province_flag = ateoe_restore_poor } }
+				event_target:ateoe_restore_prov = {
+					remove_province_modifier = ateoe_restore_wip_radio
+					remove_province_modifier = ateoe_restore_wait
+					clr_province_flag = ateoe_restore_good
+					clr_province_flag = ateoe_restore_poor
+					add_province_modifier = { name = ateoe_restore_work_radio duration = -1 }
+				}
+				prestige = 60
+				add_character_modifier = { name = ateoe_restore_radio_ear years = 10 }
+				character_event = { id = ateoe_restore.33 }
+			}
+			45 = {
+				character_event = { id = ateoe_restore.32 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_c_b
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 6 max = 45 }
+		}
+		scaled_wealth = { value = -0.05 min = -6 max = -45 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.32
+	title = ateoe_restore_32_title
+	desc = ateoe_restore_32_desc
+	picture = GFX_evt_ateoe_c2_restore_harbor
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_f_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 70 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -70 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 3 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_f_b
+		event_target:ateoe_restore_prov = {
+			remove_province_modifier = ateoe_restore_wip_radio
+			remove_province_modifier = ateoe_restore_wait
+			remove_province_modifier = ateoe_restore_work
+			clr_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			add_province_modifier = { name = ateoe_ruins_collapsed years = 8 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.33
+	title = ateoe_restore_33_title
+	desc = ateoe_restore_33_desc
+	picture = GFX_evt_ateoe_c2_oldworld_factory
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_ok
+	}
+}
+
+character_event = {
+	id = ateoe_restore.40
+	title = ateoe_restore_40_title
+	desc = ateoe_restore_40_desc
+	picture = GFX_evt_ateoe_c2_oldworld_rail
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_w_a
+		trigger = {
+			society_member_of = ateoe_lantern_archive
+		}
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 4 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_w_b
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 3 }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_restore_w_c
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 12 max = 90 }
+		}
+		scaled_wealth = { value = -0.12 min = -12 max = -90 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.41
+	title = ateoe_restore_41_title
+	desc = ateoe_restore_41_desc
+	picture = GFX_evt_ateoe_c2_restore_dam
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_c_a
+		random_list = {
+			55 = {
+				modifier = { factor = 1.5 event_target:ateoe_restore_prov = { has_province_flag = ateoe_restore_good } }
+				modifier = { factor = 0.6 event_target:ateoe_restore_prov = { has_province_flag = ateoe_restore_poor } }
+				event_target:ateoe_restore_prov = {
+					remove_province_modifier = ateoe_restore_wip_seedvault
+					remove_province_modifier = ateoe_restore_wait
+					clr_province_flag = ateoe_restore_good
+					clr_province_flag = ateoe_restore_poor
+					add_province_modifier = { name = ateoe_restore_work_seedvault duration = -1 }
+				}
+				prestige = 60
+				character_event = { id = ateoe_restore.43 }
+			}
+			45 = {
+				character_event = { id = ateoe_restore.42 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_c_b
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 6 max = 45 }
+		}
+		scaled_wealth = { value = -0.05 min = -6 max = -45 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.42
+	title = ateoe_restore_42_title
+	desc = ateoe_restore_42_desc
+	picture = GFX_evt_ateoe_c2_restore_light
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_f_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 70 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -70 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 3 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_f_b
+		event_target:ateoe_restore_prov = {
+			remove_province_modifier = ateoe_restore_wip_seedvault
+			remove_province_modifier = ateoe_restore_wait
+			remove_province_modifier = ateoe_restore_work
+			clr_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			add_province_modifier = { name = ateoe_ruins_collapsed years = 8 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.43
+	title = ateoe_restore_43_title
+	desc = ateoe_restore_43_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_ok
+	}
+}
+
+character_event = {
+	id = ateoe_restore.50
+	title = ateoe_restore_50_title
+	desc = ateoe_restore_50_desc
+	picture = GFX_evt_ateoe_c2_restore_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_w_a
+		trigger = {
+			society_member_of = ateoe_lantern_archive
+		}
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 4 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_w_b
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 3 }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_restore_w_c
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 12 max = 90 }
+		}
+		scaled_wealth = { value = -0.12 min = -12 max = -90 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.51
+	title = ateoe_restore_51_title
+	desc = ateoe_restore_51_desc
+	picture = GFX_evt_ateoe_c2_oldworld_rail
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_c_a
+		random_list = {
+			55 = {
+				modifier = { factor = 1.5 event_target:ateoe_restore_prov = { has_province_flag = ateoe_restore_good } }
+				modifier = { factor = 0.6 event_target:ateoe_restore_prov = { has_province_flag = ateoe_restore_poor } }
+				event_target:ateoe_restore_prov = {
+					remove_province_modifier = ateoe_restore_wip_railyard
+					remove_province_modifier = ateoe_restore_wait
+					clr_province_flag = ateoe_restore_good
+					clr_province_flag = ateoe_restore_poor
+					add_province_modifier = { name = ateoe_restore_work_railyard duration = -1 }
+				}
+				prestige = 60
+				character_event = { id = ateoe_restore.53 }
+			}
+			45 = {
+				character_event = { id = ateoe_restore.52 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_c_b
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 6 max = 45 }
+		}
+		scaled_wealth = { value = -0.05 min = -6 max = -45 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.52
+	title = ateoe_restore_52_title
+	desc = ateoe_restore_52_desc
+	picture = GFX_evt_ateoe_c2_oldworld_rail
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_f_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 70 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -70 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 3 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_f_b
+		event_target:ateoe_restore_prov = {
+			remove_province_modifier = ateoe_restore_wip_railyard
+			remove_province_modifier = ateoe_restore_wait
+			remove_province_modifier = ateoe_restore_work
+			clr_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			add_province_modifier = { name = ateoe_ruins_collapsed years = 8 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.53
+	title = ateoe_restore_53_title
+	desc = ateoe_restore_53_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_ok
+	}
+}
+
+character_event = {
+	id = ateoe_restore.60
+	title = ateoe_restore_60_title
+	desc = ateoe_restore_60_desc
+	picture = GFX_evt_ateoe_c2_restore_light
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_w_a
+		trigger = {
+			society_member_of = ateoe_lantern_archive
+		}
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 4 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_w_b
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 3 }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_restore_w_c
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 12 max = 90 }
+		}
+		scaled_wealth = { value = -0.12 min = -12 max = -90 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.61
+	title = ateoe_restore_61_title
+	desc = ateoe_restore_61_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_c_a
+		random_list = {
+			55 = {
+				modifier = { factor = 1.5 event_target:ateoe_restore_prov = { has_province_flag = ateoe_restore_good } }
+				modifier = { factor = 0.6 event_target:ateoe_restore_prov = { has_province_flag = ateoe_restore_poor } }
+				event_target:ateoe_restore_prov = {
+					remove_province_modifier = ateoe_restore_wip_pumphouse
+					remove_province_modifier = ateoe_restore_wait
+					clr_province_flag = ateoe_restore_good
+					clr_province_flag = ateoe_restore_poor
+					add_province_modifier = { name = ateoe_restore_work_pumphouse duration = -1 }
+				}
+				prestige = 60
+				if = {
+					limit = { society_member_of = ateoe_white_thread }
+					prestige = 40
+				}
+				character_event = { id = ateoe_restore.63 }
+			}
+			45 = {
+				character_event = { id = ateoe_restore.62 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_c_b
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 6 max = 45 }
+		}
+		scaled_wealth = { value = -0.05 min = -6 max = -45 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.62
+	title = ateoe_restore_62_title
+	desc = ateoe_restore_62_desc
+	picture = GFX_evt_ateoe_c2_restore_harbor
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_f_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 70 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -70 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 3 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_f_b
+		event_target:ateoe_restore_prov = {
+			remove_province_modifier = ateoe_restore_wip_pumphouse
+			remove_province_modifier = ateoe_restore_wait
+			remove_province_modifier = ateoe_restore_work
+			clr_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			add_province_modifier = { name = ateoe_ruins_collapsed years = 8 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.63
+	title = ateoe_restore_63_title
+	desc = ateoe_restore_63_desc
+	picture = GFX_evt_ateoe_c2_oldworld_factory
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_ok
+	}
+}
+
+character_event = {
+	id = ateoe_restore.70
+	title = ateoe_restore_70_title
+	desc = ateoe_restore_70_desc
+	picture = GFX_evt_ateoe_c2_oldworld_rail
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_w_a
+		trigger = {
+			society_member_of = ateoe_lantern_archive
+		}
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 4 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_w_b
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 3 }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_restore_w_c
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 12 max = 90 }
+		}
+		scaled_wealth = { value = -0.12 min = -12 max = -90 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.71
+	title = ateoe_restore_71_title
+	desc = ateoe_restore_71_desc
+	picture = GFX_evt_ateoe_c2_oldworld_factory
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_c_a
+		random_list = {
+			55 = {
+				modifier = { factor = 1.5 event_target:ateoe_restore_prov = { has_province_flag = ateoe_restore_good } }
+				modifier = { factor = 0.6 event_target:ateoe_restore_prov = { has_province_flag = ateoe_restore_poor } }
+				event_target:ateoe_restore_prov = {
+					remove_province_modifier = ateoe_restore_wip_forge
+					remove_province_modifier = ateoe_restore_wait
+					clr_province_flag = ateoe_restore_good
+					clr_province_flag = ateoe_restore_poor
+					add_province_modifier = { name = ateoe_restore_work_forge duration = -1 }
+				}
+				prestige = 60
+				if = {
+					limit = { religion = gongye_shenjiao }
+					piety = 100
+				}
+				character_event = { id = ateoe_restore.73 }
+			}
+			45 = {
+				character_event = { id = ateoe_restore.72 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_c_b
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 6 max = 45 }
+		}
+		scaled_wealth = { value = -0.05 min = -6 max = -45 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.72
+	title = ateoe_restore_72_title
+	desc = ateoe_restore_72_desc
+	picture = GFX_evt_ateoe_c2_oldworld_factory
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_f_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 70 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -70 }
+		event_target:ateoe_restore_prov = {
+			set_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			remove_province_modifier = ateoe_restore_wait
+			add_province_modifier = { name = ateoe_restore_wait years = 3 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_f_b
+		event_target:ateoe_restore_prov = {
+			remove_province_modifier = ateoe_restore_wip_forge
+			remove_province_modifier = ateoe_restore_wait
+			remove_province_modifier = ateoe_restore_work
+			clr_province_flag = ateoe_restore_good
+			clr_province_flag = ateoe_restore_poor
+			add_province_modifier = { name = ateoe_ruins_collapsed years = 8 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.73
+	title = ateoe_restore_73_title
+	desc = ateoe_restore_73_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_ok
+	}
+}
+
+character_event = {
+	id = ateoe_restore.101
+	title = ateoe_restore_101_title
+	desc = ateoe_restore_101_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_shanghai
+	}
+
+	immediate = {
+		c_shanghai = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m1_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_shanghai = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p0
+				add_province_modifier = { name = ateoe_restore_mega_p1 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m1_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_shanghai = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p0
+				add_province_modifier = { name = ateoe_restore_mega_p1 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m1_c
+		c_shanghai = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.102
+	title = ateoe_restore_102_title
+	desc = ateoe_restore_102_desc
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_shanghai
+	}
+
+	immediate = {
+		c_shanghai = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m2_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_shanghai = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p1
+				add_province_modifier = { name = ateoe_restore_mega_p2 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m2_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_shanghai = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p1
+				add_province_modifier = { name = ateoe_restore_mega_p2 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.6 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m2_c
+		c_shanghai = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.103
+	title = ateoe_restore_103_title
+	desc = ateoe_restore_103_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_shanghai
+	}
+
+	immediate = {
+		c_shanghai = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m3_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 30 max = 220 }
+		}
+		scaled_wealth = { value = -0.2 min = -30 max = -220 }
+		c_shanghai = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p2
+				add_province_modifier = { name = ateoe_restore_mega_p3 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 4 }
+				set_province_flag = ateoe_restore_haven
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m3_b
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 30 max = 220 }
+		}
+		scaled_wealth = { value = -0.2 min = -30 max = -220 }
+		c_shanghai = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p2
+				add_province_modifier = { name = ateoe_restore_mega_p3 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 4 }
+				set_province_flag = ateoe_restore_market
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.7 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m3_c
+		c_shanghai = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.104
+	title = ateoe_restore_104_title
+	desc = ateoe_restore_104_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_shanghai
+	}
+
+	immediate = {
+		c_shanghai = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m4_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_shanghai = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p3
+				add_province_modifier = { name = ateoe_restore_mega_p4 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m4_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_shanghai = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p3
+				add_province_modifier = { name = ateoe_restore_mega_p4 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.8 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m4_c
+		c_shanghai = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.105
+	title = ateoe_restore_105_title
+	desc = ateoe_restore_105_desc
+	picture = GFX_evt_ateoe_c2_powers_fleet
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_shanghai
+	}
+
+	option = {
+		name = ateoe_restore_fin_a
+		c_shanghai = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p4
+				remove_province_modifier = ateoe_restore_wait
+				remove_province_modifier = ateoe_restore_setback
+				add_province_modifier = { name = ateoe_restore_done_shanghai duration = -1 }
+				if = {
+					limit = { has_province_flag = ateoe_restore_haven }
+					add_province_modifier = { name = ateoe_restore_haven duration = -1 }
+				}
+				if = {
+					limit = { has_province_flag = ateoe_restore_market }
+					add_province_modifier = { name = ateoe_restore_market duration = -1 }
+				}
+				clr_province_flag = ateoe_restore_haven
+				clr_province_flag = ateoe_restore_market
+				if = {
+					limit = { has_province_modifier = ateoe_ruins_site }
+					remove_province_modifier = ateoe_ruins_site
+				}
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_cleared } }
+					add_province_modifier = { name = ateoe_ruins_cleared duration = -1 }
+				}
+			}
+		}
+		prestige = 400
+		add_character_modifier = { name = ateoe_restore_rest_shanghai duration = -1 }
+		set_global_flag = ateoe_restore_done_shanghai
+		save_event_target_as = ateoe_restorer
+		any_player = {
+			limit = { NOT = { character = ROOT } }
+			character_event = { id = ateoe_restore.106 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.106
+	title = ateoe_restore_106_title
+	desc = ateoe_restore_106_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_wor_a
+		prestige = 5
+	}
+}
+
+character_event = {
+	id = ateoe_restore.111
+	title = ateoe_restore_111_title
+	desc = ateoe_restore_111_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_tianjin
+	}
+
+	immediate = {
+		c_tianjin = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m1_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_tianjin = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p0
+				add_province_modifier = { name = ateoe_restore_mega_p1 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m1_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_tianjin = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p0
+				add_province_modifier = { name = ateoe_restore_mega_p1 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m1_c
+		c_tianjin = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.112
+	title = ateoe_restore_112_title
+	desc = ateoe_restore_112_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_tianjin
+	}
+
+	immediate = {
+		c_tianjin = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m2_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_tianjin = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p1
+				add_province_modifier = { name = ateoe_restore_mega_p2 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m2_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_tianjin = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p1
+				add_province_modifier = { name = ateoe_restore_mega_p2 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.6 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m2_c
+		c_tianjin = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.113
+	title = ateoe_restore_113_title
+	desc = ateoe_restore_113_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_tianjin
+	}
+
+	immediate = {
+		c_tianjin = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m3_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 30 max = 220 }
+		}
+		scaled_wealth = { value = -0.2 min = -30 max = -220 }
+		c_tianjin = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p2
+				add_province_modifier = { name = ateoe_restore_mega_p3 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 4 }
+				set_province_flag = ateoe_restore_haven
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m3_b
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 30 max = 220 }
+		}
+		scaled_wealth = { value = -0.2 min = -30 max = -220 }
+		c_tianjin = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p2
+				add_province_modifier = { name = ateoe_restore_mega_p3 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 4 }
+				set_province_flag = ateoe_restore_market
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.7 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m3_c
+		c_tianjin = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.114
+	title = ateoe_restore_114_title
+	desc = ateoe_restore_114_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_tianjin
+	}
+
+	immediate = {
+		c_tianjin = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m4_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_tianjin = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p3
+				add_province_modifier = { name = ateoe_restore_mega_p4 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m4_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_tianjin = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p3
+				add_province_modifier = { name = ateoe_restore_mega_p4 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.8 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m4_c
+		c_tianjin = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.115
+	title = ateoe_restore_115_title
+	desc = ateoe_restore_115_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_tianjin
+	}
+
+	option = {
+		name = ateoe_restore_fin_a
+		c_tianjin = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p4
+				remove_province_modifier = ateoe_restore_wait
+				remove_province_modifier = ateoe_restore_setback
+				add_province_modifier = { name = ateoe_restore_done_tianjin duration = -1 }
+				if = {
+					limit = { has_province_flag = ateoe_restore_haven }
+					add_province_modifier = { name = ateoe_restore_haven duration = -1 }
+				}
+				if = {
+					limit = { has_province_flag = ateoe_restore_market }
+					add_province_modifier = { name = ateoe_restore_market duration = -1 }
+				}
+				clr_province_flag = ateoe_restore_haven
+				clr_province_flag = ateoe_restore_market
+				if = {
+					limit = { has_province_modifier = ateoe_ruins_site }
+					remove_province_modifier = ateoe_ruins_site
+				}
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_cleared } }
+					add_province_modifier = { name = ateoe_ruins_cleared duration = -1 }
+				}
+			}
+		}
+		prestige = 400
+		add_character_modifier = { name = ateoe_restore_rest_tianjin duration = -1 }
+		set_global_flag = ateoe_restore_done_tianjin
+		save_event_target_as = ateoe_restorer
+		any_player = {
+			limit = { NOT = { character = ROOT } }
+			character_event = { id = ateoe_restore.116 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.116
+	title = ateoe_restore_116_title
+	desc = ateoe_restore_116_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_wor_a
+		prestige = 5
+	}
+}
+
+character_event = {
+	id = ateoe_restore.121
+	title = ateoe_restore_121_title
+	desc = ateoe_restore_121_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_hong_kong
+	}
+
+	immediate = {
+		c_hong_kong = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m1_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_hong_kong = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p0
+				add_province_modifier = { name = ateoe_restore_mega_p1 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m1_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_hong_kong = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p0
+				add_province_modifier = { name = ateoe_restore_mega_p1 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m1_c
+		c_hong_kong = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.122
+	title = ateoe_restore_122_title
+	desc = ateoe_restore_122_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_hong_kong
+	}
+
+	immediate = {
+		c_hong_kong = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m2_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_hong_kong = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p1
+				add_province_modifier = { name = ateoe_restore_mega_p2 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m2_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_hong_kong = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p1
+				add_province_modifier = { name = ateoe_restore_mega_p2 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.6 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m2_c
+		c_hong_kong = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.123
+	title = ateoe_restore_123_title
+	desc = ateoe_restore_123_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_hong_kong
+	}
+
+	immediate = {
+		c_hong_kong = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m3_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 30 max = 220 }
+		}
+		scaled_wealth = { value = -0.2 min = -30 max = -220 }
+		c_hong_kong = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p2
+				add_province_modifier = { name = ateoe_restore_mega_p3 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 4 }
+				set_province_flag = ateoe_restore_haven
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m3_b
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 30 max = 220 }
+		}
+		scaled_wealth = { value = -0.2 min = -30 max = -220 }
+		c_hong_kong = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p2
+				add_province_modifier = { name = ateoe_restore_mega_p3 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 4 }
+				set_province_flag = ateoe_restore_market
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.7 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m3_c
+		c_hong_kong = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.124
+	title = ateoe_restore_124_title
+	desc = ateoe_restore_124_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_hong_kong
+	}
+
+	immediate = {
+		c_hong_kong = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m4_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_hong_kong = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p3
+				add_province_modifier = { name = ateoe_restore_mega_p4 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m4_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_hong_kong = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p3
+				add_province_modifier = { name = ateoe_restore_mega_p4 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.8 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m4_c
+		c_hong_kong = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.125
+	title = ateoe_restore_125_title
+	desc = ateoe_restore_125_desc
+	picture = GFX_evt_ateoe_c2_powers_fleet
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_hong_kong
+	}
+
+	option = {
+		name = ateoe_restore_fin_a
+		c_hong_kong = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p4
+				remove_province_modifier = ateoe_restore_wait
+				remove_province_modifier = ateoe_restore_setback
+				add_province_modifier = { name = ateoe_restore_done_hongkong duration = -1 }
+				if = {
+					limit = { has_province_flag = ateoe_restore_haven }
+					add_province_modifier = { name = ateoe_restore_haven duration = -1 }
+				}
+				if = {
+					limit = { has_province_flag = ateoe_restore_market }
+					add_province_modifier = { name = ateoe_restore_market duration = -1 }
+				}
+				clr_province_flag = ateoe_restore_haven
+				clr_province_flag = ateoe_restore_market
+				if = {
+					limit = { has_province_modifier = ateoe_ruins_site }
+					remove_province_modifier = ateoe_ruins_site
+				}
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_cleared } }
+					add_province_modifier = { name = ateoe_ruins_cleared duration = -1 }
+				}
+			}
+		}
+		prestige = 400
+		add_character_modifier = { name = ateoe_restore_rest_hongkong duration = -1 }
+		set_global_flag = ateoe_restore_done_hongkong
+		save_event_target_as = ateoe_restorer
+		any_player = {
+			limit = { NOT = { character = ROOT } }
+			character_event = { id = ateoe_restore.126 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.126
+	title = ateoe_restore_126_title
+	desc = ateoe_restore_126_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_wor_a
+		prestige = 5
+	}
+}
+
+character_event = {
+	id = ateoe_restore.131
+	title = ateoe_restore_131_title
+	desc = ateoe_restore_131_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_singapore
+	}
+
+	immediate = {
+		c_singapore = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m1_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_singapore = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p0
+				add_province_modifier = { name = ateoe_restore_mega_p1 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m1_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_singapore = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p0
+				add_province_modifier = { name = ateoe_restore_mega_p1 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m1_c
+		c_singapore = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.132
+	title = ateoe_restore_132_title
+	desc = ateoe_restore_132_desc
+	picture = GFX_evt_ateoe_c2_mercs_corsairs
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_singapore
+	}
+
+	immediate = {
+		c_singapore = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m2_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_singapore = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p1
+				add_province_modifier = { name = ateoe_restore_mega_p2 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m2_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_singapore = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p1
+				add_province_modifier = { name = ateoe_restore_mega_p2 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.6 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m2_c
+		c_singapore = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.133
+	title = ateoe_restore_133_title
+	desc = ateoe_restore_133_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_singapore
+	}
+
+	immediate = {
+		c_singapore = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m3_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 30 max = 220 }
+		}
+		scaled_wealth = { value = -0.2 min = -30 max = -220 }
+		c_singapore = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p2
+				add_province_modifier = { name = ateoe_restore_mega_p3 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 4 }
+				set_province_flag = ateoe_restore_haven
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m3_b
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 30 max = 220 }
+		}
+		scaled_wealth = { value = -0.2 min = -30 max = -220 }
+		c_singapore = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p2
+				add_province_modifier = { name = ateoe_restore_mega_p3 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 4 }
+				set_province_flag = ateoe_restore_market
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.7 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m3_c
+		c_singapore = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.134
+	title = ateoe_restore_134_title
+	desc = ateoe_restore_134_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_singapore
+	}
+
+	immediate = {
+		c_singapore = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m4_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_singapore = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p3
+				add_province_modifier = { name = ateoe_restore_mega_p4 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m4_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_singapore = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p3
+				add_province_modifier = { name = ateoe_restore_mega_p4 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.8 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m4_c
+		c_singapore = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.135
+	title = ateoe_restore_135_title
+	desc = ateoe_restore_135_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_singapore
+	}
+
+	option = {
+		name = ateoe_restore_fin_a
+		c_singapore = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p4
+				remove_province_modifier = ateoe_restore_wait
+				remove_province_modifier = ateoe_restore_setback
+				add_province_modifier = { name = ateoe_restore_done_singapore duration = -1 }
+				if = {
+					limit = { has_province_flag = ateoe_restore_haven }
+					add_province_modifier = { name = ateoe_restore_haven duration = -1 }
+				}
+				if = {
+					limit = { has_province_flag = ateoe_restore_market }
+					add_province_modifier = { name = ateoe_restore_market duration = -1 }
+				}
+				clr_province_flag = ateoe_restore_haven
+				clr_province_flag = ateoe_restore_market
+				if = {
+					limit = { has_province_modifier = ateoe_ruins_site }
+					remove_province_modifier = ateoe_ruins_site
+				}
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_cleared } }
+					add_province_modifier = { name = ateoe_ruins_cleared duration = -1 }
+				}
+			}
+		}
+		prestige = 400
+		add_character_modifier = { name = ateoe_restore_rest_singapore duration = -1 }
+		set_global_flag = ateoe_restore_done_singapore
+		save_event_target_as = ateoe_restorer
+		any_player = {
+			limit = { NOT = { character = ROOT } }
+			character_event = { id = ateoe_restore.136 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.136
+	title = ateoe_restore_136_title
+	desc = ateoe_restore_136_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_wor_a
+		prestige = 5
+	}
+}
+
+character_event = {
+	id = ateoe_restore.141
+	title = ateoe_restore_141_title
+	desc = ateoe_restore_141_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_manila
+	}
+
+	immediate = {
+		c_manila = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m1_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_manila = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p0
+				add_province_modifier = { name = ateoe_restore_mega_p1 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m1_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_manila = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p0
+				add_province_modifier = { name = ateoe_restore_mega_p1 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m1_c
+		c_manila = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.142
+	title = ateoe_restore_142_title
+	desc = ateoe_restore_142_desc
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_manila
+	}
+
+	immediate = {
+		c_manila = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m2_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_manila = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p1
+				add_province_modifier = { name = ateoe_restore_mega_p2 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m2_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_manila = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p1
+				add_province_modifier = { name = ateoe_restore_mega_p2 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.6 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m2_c
+		c_manila = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.143
+	title = ateoe_restore_143_title
+	desc = ateoe_restore_143_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_manila
+	}
+
+	immediate = {
+		c_manila = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m3_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 30 max = 220 }
+		}
+		scaled_wealth = { value = -0.2 min = -30 max = -220 }
+		c_manila = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p2
+				add_province_modifier = { name = ateoe_restore_mega_p3 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 4 }
+				set_province_flag = ateoe_restore_haven
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m3_b
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 30 max = 220 }
+		}
+		scaled_wealth = { value = -0.2 min = -30 max = -220 }
+		c_manila = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p2
+				add_province_modifier = { name = ateoe_restore_mega_p3 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 4 }
+				set_province_flag = ateoe_restore_market
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.7 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m3_c
+		c_manila = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.144
+	title = ateoe_restore_144_title
+	desc = ateoe_restore_144_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_manila
+	}
+
+	immediate = {
+		c_manila = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m4_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_manila = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p3
+				add_province_modifier = { name = ateoe_restore_mega_p4 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m4_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_manila = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p3
+				add_province_modifier = { name = ateoe_restore_mega_p4 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.8 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m4_c
+		c_manila = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.145
+	title = ateoe_restore_145_title
+	desc = ateoe_restore_145_desc
+	picture = GFX_evt_ateoe_c2_dis_typhoon
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_manila
+	}
+
+	option = {
+		name = ateoe_restore_fin_a
+		c_manila = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p4
+				remove_province_modifier = ateoe_restore_wait
+				remove_province_modifier = ateoe_restore_setback
+				add_province_modifier = { name = ateoe_restore_done_manila duration = -1 }
+				if = {
+					limit = { has_province_flag = ateoe_restore_haven }
+					add_province_modifier = { name = ateoe_restore_haven duration = -1 }
+				}
+				if = {
+					limit = { has_province_flag = ateoe_restore_market }
+					add_province_modifier = { name = ateoe_restore_market duration = -1 }
+				}
+				clr_province_flag = ateoe_restore_haven
+				clr_province_flag = ateoe_restore_market
+				if = {
+					limit = { has_province_modifier = ateoe_ruins_site }
+					remove_province_modifier = ateoe_ruins_site
+				}
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_cleared } }
+					add_province_modifier = { name = ateoe_ruins_cleared duration = -1 }
+				}
+			}
+		}
+		prestige = 400
+		add_character_modifier = { name = ateoe_restore_rest_manila duration = -1 }
+		set_global_flag = ateoe_restore_done_manila
+		save_event_target_as = ateoe_restorer
+		any_player = {
+			limit = { NOT = { character = ROOT } }
+			character_event = { id = ateoe_restore.146 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.146
+	title = ateoe_restore_146_title
+	desc = ateoe_restore_146_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_wor_a
+		prestige = 5
+	}
+}
+
+character_event = {
+	id = ateoe_restore.151
+	title = ateoe_restore_151_title
+	desc = ateoe_restore_151_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_sai_gon
+	}
+
+	immediate = {
+		c_sai_gon = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m1_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_sai_gon = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p0
+				add_province_modifier = { name = ateoe_restore_mega_p1 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m1_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_sai_gon = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p0
+				add_province_modifier = { name = ateoe_restore_mega_p1 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m1_c
+		c_sai_gon = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.152
+	title = ateoe_restore_152_title
+	desc = ateoe_restore_152_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_sai_gon
+	}
+
+	immediate = {
+		c_sai_gon = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m2_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_sai_gon = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p1
+				add_province_modifier = { name = ateoe_restore_mega_p2 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m2_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_sai_gon = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p1
+				add_province_modifier = { name = ateoe_restore_mega_p2 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.6 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m2_c
+		c_sai_gon = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.153
+	title = ateoe_restore_153_title
+	desc = ateoe_restore_153_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_sai_gon
+	}
+
+	immediate = {
+		c_sai_gon = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m3_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 30 max = 220 }
+		}
+		scaled_wealth = { value = -0.2 min = -30 max = -220 }
+		c_sai_gon = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p2
+				add_province_modifier = { name = ateoe_restore_mega_p3 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 4 }
+				set_province_flag = ateoe_restore_haven
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m3_b
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 30 max = 220 }
+		}
+		scaled_wealth = { value = -0.2 min = -30 max = -220 }
+		c_sai_gon = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p2
+				add_province_modifier = { name = ateoe_restore_mega_p3 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 4 }
+				set_province_flag = ateoe_restore_market
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.7 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m3_c
+		c_sai_gon = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.154
+	title = ateoe_restore_154_title
+	desc = ateoe_restore_154_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_sai_gon
+	}
+
+	immediate = {
+		c_sai_gon = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m4_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_sai_gon = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p3
+				add_province_modifier = { name = ateoe_restore_mega_p4 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m4_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_sai_gon = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p3
+				add_province_modifier = { name = ateoe_restore_mega_p4 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.8 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m4_c
+		c_sai_gon = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.155
+	title = ateoe_restore_155_title
+	desc = ateoe_restore_155_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_sai_gon
+	}
+
+	option = {
+		name = ateoe_restore_fin_a
+		c_sai_gon = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p4
+				remove_province_modifier = ateoe_restore_wait
+				remove_province_modifier = ateoe_restore_setback
+				add_province_modifier = { name = ateoe_restore_done_saigon duration = -1 }
+				if = {
+					limit = { has_province_flag = ateoe_restore_haven }
+					add_province_modifier = { name = ateoe_restore_haven duration = -1 }
+				}
+				if = {
+					limit = { has_province_flag = ateoe_restore_market }
+					add_province_modifier = { name = ateoe_restore_market duration = -1 }
+				}
+				clr_province_flag = ateoe_restore_haven
+				clr_province_flag = ateoe_restore_market
+				if = {
+					limit = { has_province_modifier = ateoe_ruins_site }
+					remove_province_modifier = ateoe_ruins_site
+				}
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_cleared } }
+					add_province_modifier = { name = ateoe_ruins_cleared duration = -1 }
+				}
+			}
+		}
+		prestige = 400
+		add_character_modifier = { name = ateoe_restore_rest_saigon duration = -1 }
+		set_global_flag = ateoe_restore_done_saigon
+		save_event_target_as = ateoe_restorer
+		any_player = {
+			limit = { NOT = { character = ROOT } }
+			character_event = { id = ateoe_restore.156 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.156
+	title = ateoe_restore_156_title
+	desc = ateoe_restore_156_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_wor_a
+		prestige = 5
+	}
+}
+
+character_event = {
+	id = ateoe_restore.161
+	title = ateoe_restore_161_title
+	desc = ateoe_restore_161_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_tokyo
+	}
+
+	immediate = {
+		c_tokyo = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m1_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_tokyo = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p0
+				add_province_modifier = { name = ateoe_restore_mega_p1 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m1_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_tokyo = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p0
+				add_province_modifier = { name = ateoe_restore_mega_p1 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m1_c
+		c_tokyo = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.162
+	title = ateoe_restore_162_title
+	desc = ateoe_restore_162_desc
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_tokyo
+	}
+
+	immediate = {
+		c_tokyo = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m2_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_tokyo = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p1
+				add_province_modifier = { name = ateoe_restore_mega_p2 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m2_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_tokyo = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p1
+				add_province_modifier = { name = ateoe_restore_mega_p2 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.6 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m2_c
+		c_tokyo = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.163
+	title = ateoe_restore_163_title
+	desc = ateoe_restore_163_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_tokyo
+	}
+
+	immediate = {
+		c_tokyo = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m3_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 30 max = 220 }
+		}
+		scaled_wealth = { value = -0.2 min = -30 max = -220 }
+		c_tokyo = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p2
+				add_province_modifier = { name = ateoe_restore_mega_p3 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 4 }
+				set_province_flag = ateoe_restore_haven
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m3_b
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 30 max = 220 }
+		}
+		scaled_wealth = { value = -0.2 min = -30 max = -220 }
+		c_tokyo = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p2
+				add_province_modifier = { name = ateoe_restore_mega_p3 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 4 }
+				set_province_flag = ateoe_restore_market
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.7 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m3_c
+		c_tokyo = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.164
+	title = ateoe_restore_164_title
+	desc = ateoe_restore_164_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_tokyo
+	}
+
+	immediate = {
+		c_tokyo = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m4_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_tokyo = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p3
+				add_province_modifier = { name = ateoe_restore_mega_p4 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m4_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_tokyo = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p3
+				add_province_modifier = { name = ateoe_restore_mega_p4 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.8 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m4_c
+		c_tokyo = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.165
+	title = ateoe_restore_165_title
+	desc = ateoe_restore_165_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_tokyo
+	}
+
+	option = {
+		name = ateoe_restore_fin_a
+		c_tokyo = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p4
+				remove_province_modifier = ateoe_restore_wait
+				remove_province_modifier = ateoe_restore_setback
+				add_province_modifier = { name = ateoe_restore_done_tokyo duration = -1 }
+				if = {
+					limit = { has_province_flag = ateoe_restore_haven }
+					add_province_modifier = { name = ateoe_restore_haven duration = -1 }
+				}
+				if = {
+					limit = { has_province_flag = ateoe_restore_market }
+					add_province_modifier = { name = ateoe_restore_market duration = -1 }
+				}
+				clr_province_flag = ateoe_restore_haven
+				clr_province_flag = ateoe_restore_market
+				if = {
+					limit = { has_province_modifier = ateoe_ruins_site }
+					remove_province_modifier = ateoe_ruins_site
+				}
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_cleared } }
+					add_province_modifier = { name = ateoe_ruins_cleared duration = -1 }
+				}
+			}
+		}
+		prestige = 400
+		add_character_modifier = { name = ateoe_restore_rest_tokyo duration = -1 }
+		set_global_flag = ateoe_restore_done_tokyo
+		save_event_target_as = ateoe_restorer
+		any_player = {
+			limit = { NOT = { character = ROOT } }
+			character_event = { id = ateoe_restore.166 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.166
+	title = ateoe_restore_166_title
+	desc = ateoe_restore_166_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_wor_a
+		prestige = 5
+	}
+}
+
+character_event = {
+	id = ateoe_restore.171
+	title = ateoe_restore_171_title
+	desc = ateoe_restore_171_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_seoul
+	}
+
+	immediate = {
+		c_seoul = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m1_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_seoul = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p0
+				add_province_modifier = { name = ateoe_restore_mega_p1 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m1_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_seoul = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p0
+				add_province_modifier = { name = ateoe_restore_mega_p1 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m1_c
+		c_seoul = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.172
+	title = ateoe_restore_172_title
+	desc = ateoe_restore_172_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_seoul
+	}
+
+	immediate = {
+		c_seoul = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m2_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_seoul = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p1
+				add_province_modifier = { name = ateoe_restore_mega_p2 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m2_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_seoul = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p1
+				add_province_modifier = { name = ateoe_restore_mega_p2 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.6 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m2_c
+		c_seoul = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.173
+	title = ateoe_restore_173_title
+	desc = ateoe_restore_173_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_seoul
+	}
+
+	immediate = {
+		c_seoul = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m3_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 30 max = 220 }
+		}
+		scaled_wealth = { value = -0.2 min = -30 max = -220 }
+		c_seoul = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p2
+				add_province_modifier = { name = ateoe_restore_mega_p3 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 4 }
+				set_province_flag = ateoe_restore_haven
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m3_b
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 30 max = 220 }
+		}
+		scaled_wealth = { value = -0.2 min = -30 max = -220 }
+		c_seoul = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p2
+				add_province_modifier = { name = ateoe_restore_mega_p3 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 4 }
+				set_province_flag = ateoe_restore_market
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.7 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m3_c
+		c_seoul = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.174
+	title = ateoe_restore_174_title
+	desc = ateoe_restore_174_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_seoul
+	}
+
+	immediate = {
+		c_seoul = {
+			location = { save_event_target_as = ateoe_restore_prov }
+		}
+	}
+
+	option = {
+		name = ateoe_restore_m4_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 35 max = 260 }
+		}
+		scaled_wealth = { value = -0.25 min = -35 max = -260 }
+		c_seoul = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p3
+				add_province_modifier = { name = ateoe_restore_mega_p4 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 5 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_restore_m4_b
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 18 max = 130 }
+		}
+		scaled_wealth = { value = -0.12 min = -18 max = -130 }
+		c_seoul = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p3
+				add_province_modifier = { name = ateoe_restore_mega_p4 duration = -1 }
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 3 }
+			}
+		}
+		random = {
+			chance = 35
+			character_event = { id = ateoe_restore.8 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_restore_m4_c
+		c_seoul = {
+			location = {
+				remove_province_modifier = ateoe_restore_wait
+				add_province_modifier = { name = ateoe_restore_wait years = 2 }
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.175
+	title = ateoe_restore_175_title
+	desc = ateoe_restore_175_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_seoul
+	}
+
+	option = {
+		name = ateoe_restore_fin_a
+		c_seoul = {
+			location = {
+				remove_province_modifier = ateoe_restore_mega_p4
+				remove_province_modifier = ateoe_restore_wait
+				remove_province_modifier = ateoe_restore_setback
+				add_province_modifier = { name = ateoe_restore_done_seoul duration = -1 }
+				if = {
+					limit = { has_province_flag = ateoe_restore_haven }
+					add_province_modifier = { name = ateoe_restore_haven duration = -1 }
+				}
+				if = {
+					limit = { has_province_flag = ateoe_restore_market }
+					add_province_modifier = { name = ateoe_restore_market duration = -1 }
+				}
+				clr_province_flag = ateoe_restore_haven
+				clr_province_flag = ateoe_restore_market
+				if = {
+					limit = { has_province_modifier = ateoe_ruins_site }
+					remove_province_modifier = ateoe_ruins_site
+				}
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_ruins_cleared } }
+					add_province_modifier = { name = ateoe_ruins_cleared duration = -1 }
+				}
+			}
+		}
+		prestige = 400
+		add_character_modifier = { name = ateoe_restore_rest_seoul duration = -1 }
+		set_global_flag = ateoe_restore_done_seoul
+		save_event_target_as = ateoe_restorer
+		any_player = {
+			limit = { NOT = { character = ROOT } }
+			character_event = { id = ateoe_restore.176 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_restore.176
+	title = ateoe_restore_176_title
+	desc = ateoe_restore_176_desc
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_restore_wor_a
+		prestige = 5
+	}
+}

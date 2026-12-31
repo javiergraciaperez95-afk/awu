@@ -1,0 +1,297 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_gov_decisions.txt)
+
+targetted_decisions = {
+	ateoe_gov_enforce_sankin = {
+		only_playable = yes
+		ai_check_interval = 48
+		filter = vassals
+		ai_target_filter = vassals
+		from_potential = {
+			government = bakuhan_government
+			higher_tier_than = DUKE
+			primary_title = {
+				OR = {
+					has_law = bakufu_shohatto_law_2
+					has_law = bakufu_shohatto_law_3
+				}
+			}
+		}
+		potential = {
+			vassal_of = FROM
+			higher_real_tier_than = COUNT
+			NOT = { has_character_modifier = ateoe_sankin_hostage }
+		}
+		allow = {
+			war = no
+			prisoner = no
+			FROM = { war = no prestige = 100 }
+		}
+		effect = {
+			FROM = { prestige = -100 }
+			save_event_target_as = ateoe_sankin_target
+			FROM = { character_event = { id = ateoe_gov.100 } }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 opinion = { who = FROM value = 30 } }
+			modifier = { factor = 0.05 always = yes }
+		}
+	}
+
+	ateoe_gov_censor_audit = {
+		only_playable = yes
+		ai_check_interval = 48
+		filter = vassals
+		ai_target_filter = vassals
+		from_potential = {
+			OR = {
+				government = sinic_bureaucracy_government
+				government = chinese_mandate_government
+				government = five_yuan_republic_government
+				government = ritsuryo_government
+			}
+			higher_tier_than = COUNT
+		}
+		potential = {
+			vassal_of = FROM
+			higher_real_tier_than = BARON
+			NOT = { has_opinion_modifier = { who = FROM modifier = opinion_ateoe_censor_audited } }
+		}
+		allow = {
+			prisoner = no
+			FROM = {
+				wealth = 40
+				OR = {
+					primary_title = { has_law = sinic_security_law_3 }
+					primary_title = { has_law = five_yuan_balance_law_2 }
+					primary_title = { has_law = ritsuryo_censor_audit_1 }
+					any_courtier_or_vassal = { has_minor_title = title_ateoe_yushitai_censor }
+					stewardship = 12
+				}
+			}
+		}
+		effect = {
+			FROM = { wealth = -40 }
+			save_event_target_as = ateoe_audit_target
+			FROM = { character_event = { id = ateoe_gov.150 } }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 opinion = { who = FROM value = 20 } }
+			modifier = { factor = 0.04 always = yes }
+		}
+	}
+
+	ateoe_gov_struggle_session = {
+		only_playable = yes
+		ai_check_interval = 48
+		filter = vassals
+		ai_target_filter = vassals
+		from_potential = {
+			government = vanguard_party_government
+			primary_title = { has_law = vanguard_cadre_law_3 }
+		}
+		potential = {
+			vassal_of = FROM
+			higher_real_tier_than = BARON
+			NOT = { has_opinion_modifier = { who = FROM modifier = opinion_ateoe_purge_victim } }
+		}
+		allow = {
+			prisoner = no
+			FROM = { prestige = 100 }
+		}
+		effect = {
+			FROM = { prestige = -100 }
+			save_event_target_as = ateoe_purge_target
+			FROM = { character_event = { id = ateoe_gov.200 } }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 opinion = { who = FROM value = -10 } }
+			modifier = { factor = 0.03 always = yes }
+		}
+	}
+
+	ateoe_gov_seal_sanduguan = {
+		only_playable = yes
+		ai_check_interval = 48
+		filter = realm
+		ai_target_filter = vassals
+		from_potential = {
+			OR = {
+				government = barangay_thalassocracy_government
+				government = malaysian_confederacy
+			}
+		}
+		potential = {
+			is_ruler = yes
+			higher_real_tier_than = BARON
+			NOT = { character = FROM }
+			NOT = { has_opinion_modifier = { who = FROM modifier = opinion_ateoe_sanduguan_brother } }
+		}
+		allow = {
+			war = no
+			prisoner = no
+			FROM = { war = no wealth = 40 }
+			opinion = { who = FROM value = -15 }
+		}
+		effect = {
+			FROM = { wealth = -40 }
+			save_event_target_as = ateoe_sanduguan_partner
+			FROM = { character_event = { id = ateoe_gov.330 } }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { FROM = { wealth = 120 } } }
+			modifier = { factor = 0.03 always = yes }
+		}
+	}
+
+	ateoe_gov_doctrine_of_lapse = {
+		only_playable = yes
+		ai_check_interval = 48
+		filter = vassals
+		ai_target_filter = vassals
+		from_potential = {
+			government = indian_raj_government
+			higher_tier_than = DUKE
+			primary_title = { has_law = raj_paramountcy_law_3 }
+		}
+		potential = {
+			vassal_of = FROM
+			higher_real_tier_than = COUNT
+			war = no
+			NOT = { any_child = { is_alive = yes } }
+		}
+		allow = {
+			war = no
+			FROM = { war = no prestige = 250 }
+		}
+		effect = {
+			FROM = { prestige = -250 }
+			save_event_target_as = ateoe_lapse_target
+			FROM = { character_event = { id = ateoe_gov.370 } }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 FROM = { trait = just } }
+			modifier = { factor = 0.03 always = yes }
+		}
+	}
+
+	ateoe_gov_biy_court = {
+		only_playable = yes
+		ai_check_interval = 48
+		filter = vassals
+		ai_target_filter = vassals
+		from_potential = {
+			OR = {
+				government = nomadic_tribal_government
+				government = nomadic_government
+			}
+		}
+		potential = {
+			vassal_of = FROM
+			higher_real_tier_than = BARON
+			NOT = { has_opinion_modifier = { who = FROM modifier = opinion_ateoe_biy_justice } }
+		}
+		allow = {
+			prisoner = no
+			FROM = { wealth = 30 }
+		}
+		effect = {
+			FROM = { wealth = -30 }
+			save_event_target_as = ateoe_biy_target
+			FROM = { character_event = { id = ateoe_gov.430 } }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 opinion = { who = FROM value = 15 } }
+			modifier = { factor = 0.04 always = yes }
+		}
+	}
+
+	ateoe_gov_demand_residency = {
+		only_playable = yes
+		ai_check_interval = 48
+		filter = independent_rulers
+		ai_target_filter = independent_rulers
+		from_potential = {
+			independent = yes
+			higher_tier_than = DUKE
+			OR = {
+				government = mandala_government
+				government = indian_raj_government
+			}
+		}
+		potential = {
+			independent = yes
+			is_tributary = no
+			lower_tier_than = FROM
+			higher_real_tier_than = BARON
+			NOT = { character = FROM }
+			any_realm_province = {
+				any_neighbor_province = {
+					owner = { top_liege = { character = FROM } }
+				}
+			}
+		}
+		allow = {
+			war = no
+			prisoner = no
+			FROM = { war = no prestige = 200 wealth = 50 }
+		}
+		effect = {
+			FROM = {
+				prestige = -200
+				wealth = -50
+				save_event_target_as = ateoe_trib_suzerain
+			}
+			character_event = { id = ateoe_gov.270 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { FROM = { prestige = 600 } } }
+			modifier = { factor = 0.02 always = yes }
+		}
+	}
+}
+
+title_decisions = {
+	ateoe_gov_frontier_charter = {
+		ai_check_interval = 60
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		from_potential = {
+			OR = {
+				government = cossack_voisko_government
+				government = frontier_assembly_government
+			}
+		}
+		potential = {
+			tier = COUNT
+			holder_scope = { character = FROM }
+			location = {
+				NOR = {
+					has_province_modifier = ateoe_stanitsa_charter
+					has_province_modifier = ateoe_selector_homestead
+					has_province_modifier = ateoe_pastoral_run
+				}
+			}
+		}
+		allow = {
+			FROM = { wealth = 50 prestige = 50 }
+		}
+		effect = {
+			FROM = { wealth = -50 prestige = -50 }
+			save_event_target_as = ateoe_frontier_county
+			FROM = { character_event = { id = ateoe_gov.470 } }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { FROM = { wealth = 150 } } }
+			modifier = { factor = 0.04 always = yes }
+		}
+	}
+}

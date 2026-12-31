@@ -1,0 +1,4421 @@
+# A World Unmade - Great Conquerors / Scourges, core v2 (zz_ateoe_conq_*).
+# All effects use THIS as the Scourge (or heir) and never ROOT.
+# API: ateoe_conq_crown_effect, ateoe_conq_found_empire_effect, ateoe_conq_collapse_effect (v1), ateoe_conq_lieutenant_effect, ateoe_conq_omen_effect (v2).
+
+############################################################################
+# CROWN: the threshold. THIS = the Scourge.
+############################################################################
+ateoe_conq_crown_effect = {
+	ateoe_conq_shield_effect = yes
+	set_character_flag = ateoe_conq_scourge
+	set_character_flag = ateoe_conq_crowned
+	set_global_flag = ateoe_conq_active
+	save_global_event_target_as = ateoe_conq_scourge
+	clr_global_flag = ateoe_conq_succ_told
+	wealth = 2500
+	prestige = 1500
+	ateoe_conq_found_empire_effect = yes
+	ateoe_conq_tier_effect = yes
+	hidden_effect = {
+		capital_scope = { save_event_target_as = ateoe_conq_crown_cap }
+		# Apocalyptic Initial Horde: 3 elite stacks of 18,000 (54,000 total)
+		spawn_unit = {
+			province = event_target:ateoe_conq_crown_cap
+			home = event_target:ateoe_conq_crown_cap
+			owner = THIS
+			troops = {
+				heavy_infantry = { 6000 6000 }
+				light_cavalry = { 5000 5000 }
+				horse_archers = { 2500 2500 }
+				pikemen = { 2500 2500 }
+				archers = { 2000 2000 }
+			}
+			earmark = ateoe_conq_troops
+			attrition = 0
+			cannot_inherit = yes
+			disband_on_peace = no
+			maintenance_multiplier = 0
+			reinforces = yes
+		}
+		spawn_unit = {
+			province = event_target:ateoe_conq_crown_cap
+			home = event_target:ateoe_conq_crown_cap
+			owner = THIS
+			troops = {
+				heavy_infantry = { 6000 6000 }
+				light_cavalry = { 5000 5000 }
+				horse_archers = { 2500 2500 }
+				pikemen = { 2500 2500 }
+				archers = { 2000 2000 }
+			}
+			earmark = ateoe_conq_troops
+			attrition = 0
+			cannot_inherit = yes
+			disband_on_peace = no
+			maintenance_multiplier = 0
+			reinforces = yes
+		}
+		spawn_unit = {
+			province = event_target:ateoe_conq_crown_cap
+			home = event_target:ateoe_conq_crown_cap
+			owner = THIS
+			troops = {
+				heavy_infantry = { 6000 6000 }
+				light_cavalry = { 5000 5000 }
+				horse_archers = { 2500 2500 }
+				pikemen = { 2500 2500 }
+				archers = { 2000 2000 }
+			}
+			earmark = ateoe_conq_troops
+			attrition = 0
+			cannot_inherit = yes
+			disband_on_peace = no
+			maintenance_multiplier = 0
+			reinforces = yes
+		}
+		# Permanent War Fleet: 600 galleys (60,000 transport capacity)
+		spawn_fleet = {
+			province = closest
+			owner = THIS
+			earmark = ateoe_conq_fleet
+			cannot_inherit = yes
+			disband_on_peace = no
+			troops = {
+				galleys = { 600 600 }
+			}
+		}
+		set_character_flag = ateoe_conq_has_fleet
+		add_character_modifier = { name = ateoe_conq_reinforce_cd years = 2 hidden = yes }
+		# Age of the Scourge: 20 years on every non-Scourge independent ruler
+		any_independent_ruler = {
+			limit = {
+				NOT = { character = PREV }
+				NOT = { ateoe_conq_story_char_live = yes }
+			}
+			add_character_modifier = { name = ateoe_conq_age_scourge years = 20 }
+		}
+		# Fear of the Scourge: non-Scourge rulers bordering him
+		any_neighbor_independent_ruler = {
+			limit = { NOT = { ateoe_conq_story_char_live = yes } }
+			add_character_modifier = { name = ateoe_conq_fear years = 3 }
+		}
+		# posture: every player in diplomatic range is offered a stance (once)
+		any_player = {
+			limit = {
+				ateoe_conq_posture_candidate = yes
+				is_within_diplo_range = PREV
+			}
+			narrative_event = { id = ateoe_conq.70 days = 40 random = 30 }
+		}
+		# war engine starts immediately; dynastic marriage/heir pulse starts; 40 year safety timer
+		character_event = { id = ateoe_conq.10 days = 20 }
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_dyn_on } }
+			set_character_flag = ateoe_conq_dyn_on
+			character_event = { id = ateoe_conq.16 days = 25 }
+		}
+		character_event = { id = ateoe_conq.30 days = 14600 }
+	}
+}
+
+############################################################################
+# TIER: THIS = the Scourge. Conquest modifier = 3 minus lieutenants lost, capped by realm size (overextension).
+############################################################################
+ateoe_conq_tier_effect = {
+	hidden_effect = {
+		remove_character_modifier = ateoe_conq_scourge_mod
+		remove_character_modifier = ateoe_conq_scourge_mod_3
+		remove_character_modifier = ateoe_conq_scourge_mod_2
+		remove_character_modifier = ateoe_conq_scourge_mod_1
+		if = {
+			limit = {
+				OR = {
+					has_character_flag = ateoe_conq_lt_lost_2
+					realm_size = 550
+				}
+			}
+			add_character_modifier = { name = ateoe_conq_scourge_mod_1 duration = -1 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_character_flag = ateoe_conq_lt_lost_1
+					realm_size = 350
+				}
+			}
+			add_character_modifier = { name = ateoe_conq_scourge_mod_2 duration = -1 }
+		}
+		else = {
+			add_character_modifier = { name = ateoe_conq_scourge_mod_3 duration = -1 }
+		}
+	}
+}
+
+############################################################################
+# LIEUTENANTS. Stories call ateoe_conq_lieutenant_effect on each new marshal (THIS = the marshal; the Scourge is
+# event_target:ateoe_conq_scourge, or PREV when the story has not crowned him yet).
+############################################################################
+ateoe_conq_lt_count_inc_effect = {
+	if = {
+		limit = { NOT = { has_character_flag = ateoe_conq_lt_count_1 } }
+		set_character_flag = ateoe_conq_lt_count_1
+	}
+	else_if = {
+		limit = { NOT = { has_character_flag = ateoe_conq_lt_count_2 } }
+		set_character_flag = ateoe_conq_lt_count_2
+	}
+	else_if = {
+		limit = { NOT = { has_character_flag = ateoe_conq_lt_count_3 } }
+		set_character_flag = ateoe_conq_lt_count_3
+	}
+	else_if = {
+		limit = { NOT = { has_character_flag = ateoe_conq_lt_count_4 } }
+		set_character_flag = ateoe_conq_lt_count_4
+	}
+	else_if = {
+		limit = { NOT = { has_character_flag = ateoe_conq_lt_count_5 } }
+		set_character_flag = ateoe_conq_lt_count_5
+	}
+	else_if = {
+		limit = { NOT = { has_character_flag = ateoe_conq_lt_count_6 } }
+		set_character_flag = ateoe_conq_lt_count_6
+	}
+}
+
+ateoe_conq_lt_lost_inc_effect = {
+	if = {
+		limit = { NOT = { has_character_flag = ateoe_conq_lt_lost_1 } }
+		set_character_flag = ateoe_conq_lt_lost_1
+	}
+	else_if = {
+		limit = { NOT = { has_character_flag = ateoe_conq_lt_lost_2 } }
+		set_character_flag = ateoe_conq_lt_lost_2
+	}
+	else_if = {
+		limit = { NOT = { has_character_flag = ateoe_conq_lt_lost_3 } }
+		set_character_flag = ateoe_conq_lt_lost_3
+	}
+	else_if = {
+		limit = { NOT = { has_character_flag = ateoe_conq_lt_lost_4 } }
+		set_character_flag = ateoe_conq_lt_lost_4
+	}
+	else_if = {
+		limit = { NOT = { has_character_flag = ateoe_conq_lt_lost_5 } }
+		set_character_flag = ateoe_conq_lt_lost_5
+	}
+	else_if = {
+		limit = { NOT = { has_character_flag = ateoe_conq_lt_lost_6 } }
+		set_character_flag = ateoe_conq_lt_lost_6
+	}
+}
+
+ateoe_conq_lieutenant_effect = {
+	set_character_flag = ateoe_conq_lieutenant
+	set_character_flag = special_marshal
+	add_character_modifier = { name = ateoe_conq_lieutenant_mod duration = -1 }
+	hidden_effect = {
+		# multi-Scourge safe: the creator (PREV) is the boss when he carries a Scourge type flag
+		if = {
+			limit = {
+				PREV = {
+					OR = {
+						has_character_flag = ateoe_conq_kim
+						has_character_flag = ateoe_conq_sanmin
+						has_character_flag = ateoe_conq_otter
+						has_character_flag = ateoe_conq_canoe
+						has_character_flag = ateoe_conq_kelly
+						has_character_flag = ateoe_conq_deer
+						has_character_flag = ateoe_conq_madan
+						has_character_flag = ateoe_conq_parma
+					}
+				}
+			}
+			PREV = { save_event_target_as = ateoe_conq_lt_boss }
+		}
+		else = {
+			event_target:ateoe_conq_scourge = { save_event_target_as = ateoe_conq_lt_boss }
+		}
+		event_target:ateoe_conq_lt_boss = {
+			ateoe_conq_lt_count_inc_effect = yes
+			if = { limit = { has_character_flag = ateoe_conq_kim } PREV = { set_character_flag = ateoe_conq_lt_kim } }
+			if = { limit = { has_character_flag = ateoe_conq_sanmin } PREV = { set_character_flag = ateoe_conq_lt_sanmin } }
+			if = { limit = { has_character_flag = ateoe_conq_otter } PREV = { set_character_flag = ateoe_conq_lt_otter } }
+			if = { limit = { has_character_flag = ateoe_conq_canoe } PREV = { set_character_flag = ateoe_conq_lt_canoe } }
+			if = { limit = { has_character_flag = ateoe_conq_kelly } PREV = { set_character_flag = ateoe_conq_lt_kelly } }
+			if = { limit = { has_character_flag = ateoe_conq_deer } PREV = { set_character_flag = ateoe_conq_lt_deer } }
+			if = { limit = { has_character_flag = ateoe_conq_madan } PREV = { set_character_flag = ateoe_conq_lt_madan } }
+			if = { limit = { has_character_flag = ateoe_conq_parma } PREV = { set_character_flag = ateoe_conq_lt_parma } }
+		}
+		character_event = { id = ateoe_conq.23 days = 90 random = 90 }
+	}
+}
+
+# THIS = the lieutenant who was just lost (dead, or a prisoner elsewhere). Steps the Scourge down one tier; all lost = early Rotura.
+ateoe_conq_lt_lost_effect = {
+	set_character_flag = ateoe_conq_lt_gone
+	remove_character_modifier = ateoe_conq_lieutenant_mod
+	save_global_event_target_as = ateoe_conq_lt_fallen
+	# multi-Scourge safe: find the living Scourge of the same type as this lieutenant
+	if = {
+		limit = { has_character_flag = ateoe_conq_lt_kim }
+		random_playable_ruler = {
+			limit = { has_character_flag = ateoe_conq_scourge has_character_flag = ateoe_conq_kim is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } }
+			ateoe_conq_lt_boss_lost_effect = yes
+		}
+	}
+	if = {
+		limit = { has_character_flag = ateoe_conq_lt_sanmin }
+		random_playable_ruler = {
+			limit = { has_character_flag = ateoe_conq_scourge has_character_flag = ateoe_conq_sanmin is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } }
+			ateoe_conq_lt_boss_lost_effect = yes
+		}
+	}
+	if = {
+		limit = { has_character_flag = ateoe_conq_lt_otter }
+		random_playable_ruler = {
+			limit = { has_character_flag = ateoe_conq_scourge has_character_flag = ateoe_conq_otter is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } }
+			ateoe_conq_lt_boss_lost_effect = yes
+		}
+	}
+	if = {
+		limit = { has_character_flag = ateoe_conq_lt_canoe }
+		random_playable_ruler = {
+			limit = { has_character_flag = ateoe_conq_scourge has_character_flag = ateoe_conq_canoe is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } }
+			ateoe_conq_lt_boss_lost_effect = yes
+		}
+	}
+	if = {
+		limit = { has_character_flag = ateoe_conq_lt_kelly }
+		random_playable_ruler = {
+			limit = { has_character_flag = ateoe_conq_scourge has_character_flag = ateoe_conq_kelly is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } }
+			ateoe_conq_lt_boss_lost_effect = yes
+		}
+	}
+	if = {
+		limit = { has_character_flag = ateoe_conq_lt_deer }
+		random_playable_ruler = {
+			limit = { has_character_flag = ateoe_conq_scourge has_character_flag = ateoe_conq_deer is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } }
+			ateoe_conq_lt_boss_lost_effect = yes
+		}
+	}
+	if = {
+		limit = { has_character_flag = ateoe_conq_lt_madan }
+		random_playable_ruler = {
+			limit = { has_character_flag = ateoe_conq_scourge has_character_flag = ateoe_conq_madan is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } }
+			ateoe_conq_lt_boss_lost_effect = yes
+		}
+	}
+	if = {
+		limit = { has_character_flag = ateoe_conq_lt_parma }
+		random_playable_ruler = {
+			limit = { has_character_flag = ateoe_conq_scourge has_character_flag = ateoe_conq_parma is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } }
+			ateoe_conq_lt_boss_lost_effect = yes
+		}
+	}
+}
+
+# scope = the Scourge who lost a lieutenant
+ateoe_conq_lt_boss_lost_effect = {
+	ateoe_conq_lt_lost_inc_effect = yes
+	ateoe_conq_tier_effect = yes
+	if = {
+		limit = { ateoe_conq_all_lost_trigger = yes }
+		any_player = { narrative_event = { id = ateoe_conq.24 } }
+		# v3: no early Rotura; the arc runs its full 30-40 years
+	}
+	else = {
+		any_player = { narrative_event = { id = ateoe_conq.24 } }
+	}
+}
+
+############################################################################
+# OMENS. THIS = the future Scourge, who carries ateoe_conq_<type> and one of ateoe_conq_omen_1/2/3.
+# Silent (no event): the story narrates. The independent rulers of the home kingdom get a small modifier; a higher level replaces a lower one.
+############################################################################
+ateoe_conq_omen_effect = {
+	ateoe_conq_shield_effect = yes
+	hidden_effect = {
+		capital_scope = { kingdom = { save_event_target_as = ateoe_conq_omen_k } }
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_kim
+				has_character_flag = ateoe_conq_omen_1
+				NOT = { has_character_flag = ateoe_conq_omen_2 }
+				NOT = { has_character_flag = ateoe_conq_omen_3 }
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						add_character_modifier = { name = ateoe_conq_omen_kim_1 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_kim
+				has_character_flag = ateoe_conq_omen_2
+				NOT = { has_character_flag = ateoe_conq_omen_3 }
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						remove_character_modifier = ateoe_conq_omen_kim_1
+						add_character_modifier = { name = ateoe_conq_omen_kim_2 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_kim
+				has_character_flag = ateoe_conq_omen_3
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						remove_character_modifier = ateoe_conq_omen_kim_1
+						remove_character_modifier = ateoe_conq_omen_kim_2
+						add_character_modifier = { name = ateoe_conq_omen_kim_3 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_sanmin
+				has_character_flag = ateoe_conq_omen_1
+				NOT = { has_character_flag = ateoe_conq_omen_2 }
+				NOT = { has_character_flag = ateoe_conq_omen_3 }
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						add_character_modifier = { name = ateoe_conq_omen_sanmin_1 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_sanmin
+				has_character_flag = ateoe_conq_omen_2
+				NOT = { has_character_flag = ateoe_conq_omen_3 }
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						remove_character_modifier = ateoe_conq_omen_sanmin_1
+						add_character_modifier = { name = ateoe_conq_omen_sanmin_2 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_sanmin
+				has_character_flag = ateoe_conq_omen_3
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						remove_character_modifier = ateoe_conq_omen_sanmin_1
+						remove_character_modifier = ateoe_conq_omen_sanmin_2
+						add_character_modifier = { name = ateoe_conq_omen_sanmin_3 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_otter
+				has_character_flag = ateoe_conq_omen_1
+				NOT = { has_character_flag = ateoe_conq_omen_2 }
+				NOT = { has_character_flag = ateoe_conq_omen_3 }
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						add_character_modifier = { name = ateoe_conq_omen_otter_1 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_otter
+				has_character_flag = ateoe_conq_omen_2
+				NOT = { has_character_flag = ateoe_conq_omen_3 }
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						remove_character_modifier = ateoe_conq_omen_otter_1
+						add_character_modifier = { name = ateoe_conq_omen_otter_2 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_otter
+				has_character_flag = ateoe_conq_omen_3
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						remove_character_modifier = ateoe_conq_omen_otter_1
+						remove_character_modifier = ateoe_conq_omen_otter_2
+						add_character_modifier = { name = ateoe_conq_omen_otter_3 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_canoe
+				has_character_flag = ateoe_conq_omen_1
+				NOT = { has_character_flag = ateoe_conq_omen_2 }
+				NOT = { has_character_flag = ateoe_conq_omen_3 }
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						add_character_modifier = { name = ateoe_conq_omen_canoe_1 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_canoe
+				has_character_flag = ateoe_conq_omen_2
+				NOT = { has_character_flag = ateoe_conq_omen_3 }
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						remove_character_modifier = ateoe_conq_omen_canoe_1
+						add_character_modifier = { name = ateoe_conq_omen_canoe_2 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_canoe
+				has_character_flag = ateoe_conq_omen_3
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						remove_character_modifier = ateoe_conq_omen_canoe_1
+						remove_character_modifier = ateoe_conq_omen_canoe_2
+						add_character_modifier = { name = ateoe_conq_omen_canoe_3 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_kelly
+				has_character_flag = ateoe_conq_omen_1
+				NOT = { has_character_flag = ateoe_conq_omen_2 }
+				NOT = { has_character_flag = ateoe_conq_omen_3 }
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						add_character_modifier = { name = ateoe_conq_omen_kelly_1 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_kelly
+				has_character_flag = ateoe_conq_omen_2
+				NOT = { has_character_flag = ateoe_conq_omen_3 }
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						remove_character_modifier = ateoe_conq_omen_kelly_1
+						add_character_modifier = { name = ateoe_conq_omen_kelly_2 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_kelly
+				has_character_flag = ateoe_conq_omen_3
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						remove_character_modifier = ateoe_conq_omen_kelly_1
+						remove_character_modifier = ateoe_conq_omen_kelly_2
+						add_character_modifier = { name = ateoe_conq_omen_kelly_3 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_deer
+				has_character_flag = ateoe_conq_omen_1
+				NOT = { has_character_flag = ateoe_conq_omen_2 }
+				NOT = { has_character_flag = ateoe_conq_omen_3 }
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						add_character_modifier = { name = ateoe_conq_omen_deer_1 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_deer
+				has_character_flag = ateoe_conq_omen_2
+				NOT = { has_character_flag = ateoe_conq_omen_3 }
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						remove_character_modifier = ateoe_conq_omen_deer_1
+						add_character_modifier = { name = ateoe_conq_omen_deer_2 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_deer
+				has_character_flag = ateoe_conq_omen_3
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						remove_character_modifier = ateoe_conq_omen_deer_1
+						remove_character_modifier = ateoe_conq_omen_deer_2
+						add_character_modifier = { name = ateoe_conq_omen_deer_3 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_madan
+				has_character_flag = ateoe_conq_omen_1
+				NOT = { has_character_flag = ateoe_conq_omen_2 }
+				NOT = { has_character_flag = ateoe_conq_omen_3 }
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						add_character_modifier = { name = ateoe_conq_omen_madan_1 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_madan
+				has_character_flag = ateoe_conq_omen_2
+				NOT = { has_character_flag = ateoe_conq_omen_3 }
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						remove_character_modifier = ateoe_conq_omen_madan_1
+						add_character_modifier = { name = ateoe_conq_omen_madan_2 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_madan
+				has_character_flag = ateoe_conq_omen_3
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						remove_character_modifier = ateoe_conq_omen_madan_1
+						remove_character_modifier = ateoe_conq_omen_madan_2
+						add_character_modifier = { name = ateoe_conq_omen_madan_3 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_parma
+				has_character_flag = ateoe_conq_omen_1
+				NOT = { has_character_flag = ateoe_conq_omen_2 }
+				NOT = { has_character_flag = ateoe_conq_omen_3 }
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						add_character_modifier = { name = ateoe_conq_omen_parma_1 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_parma
+				has_character_flag = ateoe_conq_omen_2
+				NOT = { has_character_flag = ateoe_conq_omen_3 }
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						remove_character_modifier = ateoe_conq_omen_parma_1
+						add_character_modifier = { name = ateoe_conq_omen_parma_2 years = 6 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_parma
+				has_character_flag = ateoe_conq_omen_3
+			}
+			event_target:ateoe_conq_omen_k = {
+				any_de_jure_vassal_title = {
+					limit = {
+						tier = COUNT
+						has_holder = yes
+						holder_scope = { independent = yes NOT = { ateoe_conq_story_char_live = yes } }
+					}
+					holder_scope = {
+						remove_character_modifier = ateoe_conq_omen_parma_1
+						remove_character_modifier = ateoe_conq_omen_parma_2
+						add_character_modifier = { name = ateoe_conq_omen_parma_3 years = 6 }
+					}
+				}
+			}
+		}
+	}
+}
+
+############################################################################
+# DIADOCHI. THIS = the heir (or the dying Scourge). Demesne counties outside the capital duchy go round-robin
+# to the living lieutenants, who become independent when the Rotura frees the realm.
+############################################################################
+ateoe_conq_diadochi_round_effect = {
+	any_courtier = {
+		limit = {
+			ateoe_conq_lt_living_trigger = yes
+			ateoe_conq_lt_matches_fallen_trigger = yes
+			NOT = { has_character_flag = ateoe_conq_rr_done }
+			NOT = { character = PREV }
+		}
+		set_character_flag = ateoe_conq_rr_done
+		set_character_flag = ateoe_conq_diadochus
+		save_event_target_as = ateoe_conq_diad
+		PREV = {
+			random_demesne_title = {
+				limit = {
+					tier = COUNT
+					NOT = { has_title_flag = ateoe_conq_keep }
+				}
+				grant_title = event_target:ateoe_conq_diad
+			}
+		}
+	}
+	any_realm_lord = {
+		limit = {
+			ateoe_conq_lt_living_trigger = yes
+			ateoe_conq_lt_matches_fallen_trigger = yes
+			NOT = { has_character_flag = ateoe_conq_rr_done }
+			NOT = { character = PREV }
+		}
+		set_character_flag = ateoe_conq_rr_done
+		set_character_flag = ateoe_conq_diadochus
+		save_event_target_as = ateoe_conq_diad
+		PREV = {
+			random_demesne_title = {
+				limit = {
+					tier = COUNT
+					NOT = { has_title_flag = ateoe_conq_keep }
+				}
+				grant_title = event_target:ateoe_conq_diad
+			}
+		}
+	}
+}
+
+ateoe_conq_diadochi_clear_effect = {
+	any_courtier = { limit = { has_character_flag = ateoe_conq_rr_done } clr_character_flag = ateoe_conq_rr_done }
+	any_realm_lord = { limit = { has_character_flag = ateoe_conq_rr_done } clr_character_flag = ateoe_conq_rr_done }
+}
+
+ateoe_conq_diadochi_effect = {
+	hidden_effect = {
+		ateoe_conq_diadochi_round_effect = yes
+		ateoe_conq_diadochi_clear_effect = yes
+		ateoe_conq_diadochi_round_effect = yes
+		ateoe_conq_diadochi_clear_effect = yes
+		ateoe_conq_diadochi_round_effect = yes
+		ateoe_conq_diadochi_clear_effect = yes
+		ateoe_conq_diadochi_round_effect = yes
+		ateoe_conq_diadochi_clear_effect = yes
+		# the War of the Successors begins in a couple of years, one event per successor
+		any_courtier = {
+			limit = {
+				has_character_flag = ateoe_conq_diadochus
+				is_alive = yes
+				NOT = { has_character_flag = ateoe_conq_succ_sched }
+			}
+			set_character_flag = ateoe_conq_succ_sched
+			character_event = { id = ateoe_conq.40 days = 700 random = 400 }
+		}
+		any_realm_lord = {
+			limit = {
+				has_character_flag = ateoe_conq_diadochus
+				is_alive = yes
+				NOT = { has_character_flag = ateoe_conq_succ_sched }
+			}
+			set_character_flag = ateoe_conq_succ_sched
+			character_event = { id = ateoe_conq.40 days = 700 random = 400 }
+		}
+	}
+}
+
+############################################################################
+# POSTURE. Player flags: ateoe_conq_p_asked, ateoe_conq_p_submit, ateoe_conq_coalition, ateoe_conq_p_profit.
+############################################################################
+# Title scope (a county that left the Scourge's demesne): a submitting player on its border gets a claim (one per player).
+ateoe_conq_submit_claim_effect = {
+	save_event_target_as = ateoe_conq_claim_title
+	location = {
+		any_neighbor_province = {
+			limit = {
+				owner = {
+					ai = no
+					has_character_flag = ateoe_conq_p_submit
+					NOT = { has_character_flag = ateoe_conq_claim_given }
+				}
+			}
+			owner = {
+				set_character_flag = ateoe_conq_claim_given
+				save_event_target_as = ateoe_conq_claimant
+				event_target:ateoe_conq_claim_title = { add_claim = event_target:ateoe_conq_claimant }
+			}
+		}
+	}
+}
+
+# Any character scope: end of the posture at the Rotura.
+ateoe_conq_posture_end_effect = {
+	if = {
+		limit = { has_character_flag = ateoe_conq_p_submit }
+		clr_character_flag = ateoe_conq_p_submit
+		save_event_target_as = ateoe_conq_trib_end
+		any_suzerain = {
+			limit = {
+				OR = {
+					has_character_flag = ateoe_conq_scourge
+					has_character_flag = ateoe_conq_collapsed
+					has_character_modifier = ateoe_conq_broken_empire
+				}
+			}
+			remove_tributary = event_target:ateoe_conq_trib_end
+		}
+	}
+	if = {
+		limit = { has_character_flag = ateoe_conq_coalition }
+		clr_character_flag = ateoe_conq_coalition
+		remove_character_modifier = ateoe_conq_coalition_mod
+		if = {
+			limit = { ai = no }
+			add_character_modifier = { name = ateoe_conq_spoils_right years = 10 }
+		}
+	}
+	if = {
+		limit = { has_character_flag = ateoe_conq_p_profit }
+		clr_character_flag = ateoe_conq_p_profit
+		remove_character_modifier = ateoe_conq_arms_profit
+		add_character_modifier = { name = ateoe_conq_collaborator years = 10 }
+	}
+	clr_character_flag = ateoe_conq_p_asked
+	clr_character_flag = ateoe_conq_claim_given
+}
+
+############################################################################
+# FOUND EMPIRE: THIS = the Scourge. Grants and makes primary e_ateoe_conq_<type> even if THIS already reached EMPEROR tier.
+############################################################################
+ateoe_conq_found_empire_effect = {
+	hidden_effect = {
+		if = {
+			limit = { is_landed = yes }
+			save_event_target_as = ateoe_conq_emperor
+			primary_title = { save_event_target_as = ateoe_conq_base_title }
+			if = {
+				limit = {
+					OR = {
+						has_character_flag = ateoe_conq_kim
+						has_character_flag = ateoe_conq_name_kim_kor
+					}
+					NOT = { has_landed_title = e_ateoe_conq_kim }
+					e_ateoe_conq_kim = { OR = { has_holder = no holder_scope = { NOT = { ateoe_conq_story_char_live = yes } } } }
+				}
+				activate_title = { title = e_ateoe_conq_kim status = yes }
+				e_ateoe_conq_kim = {
+					grant_title = event_target:ateoe_conq_emperor
+					copy_title_laws = event_target:ateoe_conq_base_title
+					set_title_flag = ateoe_conq_empire
+					make_primary_title = yes
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						has_character_flag = ateoe_conq_sanmin
+						has_character_flag = ateoe_conq_name_sanmin_chn
+					}
+					NOT = { has_landed_title = e_ateoe_conq_sanmin }
+					e_ateoe_conq_sanmin = { OR = { has_holder = no holder_scope = { NOT = { ateoe_conq_story_char_live = yes } } } }
+				}
+				activate_title = { title = e_ateoe_conq_sanmin status = yes }
+				e_ateoe_conq_sanmin = {
+					grant_title = event_target:ateoe_conq_emperor
+					copy_title_laws = event_target:ateoe_conq_base_title
+					set_title_flag = ateoe_conq_empire
+					make_primary_title = yes
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						has_character_flag = ateoe_conq_otter
+						has_character_flag = ateoe_conq_name_otter_chn
+						has_character_flag = ateoe_conq_name_otter_vie
+						has_character_flag = ateoe_conq_name_otter_kor
+						has_character_flag = ateoe_conq_name_otter_jap
+					}
+					NOT = { has_landed_title = e_ateoe_conq_otter }
+					e_ateoe_conq_otter = { OR = { has_holder = no holder_scope = { NOT = { ateoe_conq_story_char_live = yes } } } }
+				}
+				activate_title = { title = e_ateoe_conq_otter status = yes }
+				e_ateoe_conq_otter = {
+					grant_title = event_target:ateoe_conq_emperor
+					copy_title_laws = event_target:ateoe_conq_base_title
+					set_title_flag = ateoe_conq_empire
+					if = {
+						limit = {
+							event_target:ateoe_conq_emperor = {
+								OR = {
+									has_character_flag = ateoe_conq_name_otter_vie
+									culture_group = viet
+								}
+							}
+						}
+						set_name = "ATEOE_CONQ_OTTER_EMPIRE_VIE"
+					}
+					else_if = {
+						limit = {
+							event_target:ateoe_conq_emperor = {
+								OR = {
+									has_character_flag = ateoe_conq_name_otter_kor
+									culture_group = korean
+								}
+							}
+						}
+						set_name = "ATEOE_CONQ_OTTER_EMPIRE_KOR"
+					}
+					else_if = {
+						limit = {
+							event_target:ateoe_conq_emperor = {
+								OR = {
+									has_character_flag = ateoe_conq_name_otter_jap
+									culture_group = japonic
+								}
+							}
+						}
+						set_name = "ATEOE_CONQ_OTTER_EMPIRE_JAP"
+					}
+					else = {
+						set_name = "ATEOE_CONQ_OTTER_EMPIRE_CHN"
+					}
+					make_primary_title = yes
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						has_character_flag = ateoe_conq_canoe
+						has_character_flag = ateoe_conq_name_canoe_eng
+					}
+					NOT = { has_landed_title = e_ateoe_conq_canoe }
+					e_ateoe_conq_canoe = { OR = { has_holder = no holder_scope = { NOT = { ateoe_conq_story_char_live = yes } } } }
+				}
+				activate_title = { title = e_ateoe_conq_canoe status = yes }
+				e_ateoe_conq_canoe = {
+					grant_title = event_target:ateoe_conq_emperor
+					copy_title_laws = event_target:ateoe_conq_base_title
+					set_title_flag = ateoe_conq_empire
+					make_primary_title = yes
+				}
+			}
+			else_if = {
+				limit = {
+					has_character_flag = ateoe_conq_kelly
+					NOT = { has_landed_title = e_ateoe_conq_kelly }
+					e_ateoe_conq_kelly = { OR = { has_holder = no holder_scope = { NOT = { ateoe_conq_story_char_live = yes } } } }
+				}
+				activate_title = { title = e_ateoe_conq_kelly status = yes }
+				e_ateoe_conq_kelly = {
+					grant_title = event_target:ateoe_conq_emperor
+					copy_title_laws = event_target:ateoe_conq_base_title
+					set_title_flag = ateoe_conq_empire
+					make_primary_title = yes
+				}
+			}
+			else_if = {
+				limit = {
+					has_character_flag = ateoe_conq_deer
+					NOT = { has_landed_title = e_ateoe_conq_deer }
+					e_ateoe_conq_deer = { OR = { has_holder = no holder_scope = { NOT = { ateoe_conq_story_char_live = yes } } } }
+				}
+				activate_title = { title = e_ateoe_conq_deer status = yes }
+				e_ateoe_conq_deer = {
+					grant_title = event_target:ateoe_conq_emperor
+					copy_title_laws = event_target:ateoe_conq_base_title
+					add_law = true_cognatic_succession
+					set_title_flag = ateoe_conq_empire
+					make_primary_title = yes
+				}
+			}
+			else_if = {
+				limit = {
+					has_character_flag = ateoe_conq_madan
+					NOT = { has_landed_title = e_ateoe_conq_madan }
+					e_ateoe_conq_madan = { OR = { has_holder = no holder_scope = { NOT = { ateoe_conq_story_char_live = yes } } } }
+				}
+				activate_title = { title = e_ateoe_conq_madan status = yes }
+				e_ateoe_conq_madan = {
+					grant_title = event_target:ateoe_conq_emperor
+					copy_title_laws = event_target:ateoe_conq_base_title
+					set_title_flag = ateoe_conq_empire
+					make_primary_title = yes
+				}
+			}
+			else_if = {
+				limit = {
+					has_character_flag = ateoe_conq_parma
+					NOT = { has_landed_title = e_ateoe_conq_parma }
+					e_ateoe_conq_parma = { OR = { has_holder = no holder_scope = { NOT = { ateoe_conq_story_char_live = yes } } } }
+				}
+				activate_title = { title = e_ateoe_conq_parma status = yes }
+				e_ateoe_conq_parma = {
+					grant_title = event_target:ateoe_conq_emperor
+					copy_title_laws = event_target:ateoe_conq_base_title
+					set_title_flag = ateoe_conq_empire
+					make_primary_title = yes
+				}
+			}
+		}
+	}
+}
+
+############################################################################
+# GIVE COUNTY: THIS = the old holder; event_target:ateoe_conq_cur = the county title,
+# event_target:ateoe_conq_prov = its province. Creates a local lord and makes him independent.
+############################################################################
+# The new lords are the fallen realm's own generals and governors: they share its culture and faith.
+ateoe_conq_give_county_effect = {
+	create_character = {
+		random_traits = yes
+		dynasty = random
+		religion = THIS
+		culture = THIS
+		age = 35
+	}
+	new_character = {
+		wealth = 150
+		event_target:ateoe_conq_cur = {
+			grant_title = PREV
+		}
+		set_defacto_liege = THIS
+	}
+	event_target:ateoe_conq_cur = { ateoe_conq_submit_claim_effect = yes }
+}
+
+############################################################################
+# COLLAPSE = THE ROTURA. THIS = the Scourge (alive or dying) or his heir.
+# event_target:ateoe_conq_fallen is saved here if THIS is the Scourge, else it must exist already.
+############################################################################
+ateoe_conq_collapse_effect = {
+	if = {
+		limit = {
+			NOT = { has_character_flag = ateoe_conq_lieutenant }
+			OR = {
+				has_character_flag = ateoe_conq_scourge
+				has_character_flag = ateoe_conq_crowned
+				has_character_flag = ateoe_conq_kim
+				has_character_flag = ateoe_conq_sanmin
+				has_character_flag = ateoe_conq_otter
+				has_character_flag = ateoe_conq_canoe
+				has_character_flag = ateoe_conq_kelly
+				has_character_flag = ateoe_conq_deer
+				has_character_flag = ateoe_conq_madan
+				has_character_flag = ateoe_conq_parma
+			}
+		}
+		save_event_target_as = ateoe_conq_fallen
+	}
+	if = {
+		limit = {
+			event_target:ateoe_conq_fallen = {
+				NOT = { has_character_flag = ateoe_conq_collapsed }
+			}
+		}
+		event_target:ateoe_conq_fallen = {
+			set_character_flag = ateoe_conq_stg_16
+			set_character_flag = ateoe_conq_collapsed
+			remove_trait = ateoe_conq_destiny
+			# free direct tributaries of this specific fallen Scourge immediately
+			any_tributary = {
+				save_event_target_as = ateoe_conq_trib_free
+				event_target:ateoe_conq_fallen = { remove_tributary = event_target:ateoe_conq_trib_free }
+			}
+		}
+		set_character_flag = ateoe_conq_stg_16
+		set_character_flag = ateoe_conq_collapsed
+		remove_trait = ateoe_conq_destiny
+		# legacy: aux and the controller read these
+		if = { limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_kim } } set_global_flag = ateoe_conq_legacy_kim }
+		if = { limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_sanmin } } set_global_flag = ateoe_conq_legacy_sanmin }
+		if = { limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_otter } } set_global_flag = ateoe_conq_legacy_otter }
+		if = { limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_canoe } } set_global_flag = ateoe_conq_legacy_canoe }
+		if = { limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_kelly } } set_global_flag = ateoe_conq_legacy_kelly }
+		if = { limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_deer } } set_global_flag = ateoe_conq_legacy_deer }
+		if = { limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_madan } } set_global_flag = ateoe_conq_legacy_madan }
+		if = { limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_parma } } set_global_flag = ateoe_conq_legacy_parma }
+		save_global_event_target_as = ateoe_conq_heir
+		# protect the capital duchy (it stays with the heir)
+		capital_scope = {
+			duchy = {
+				set_title_flag = ateoe_conq_keep
+				any_de_jure_vassal_title = { set_title_flag = ateoe_conq_keep }
+			}
+		}
+		# DIADOCHI: living lieutenants of THIS fallen Scourge take the outer demesne counties first
+		ateoe_conq_diadochi_effect = yes
+		# v3: every kingdom and empire inside the realm is shattered; only duchies and counties survive
+		any_realm_lord = {
+			limit = { higher_real_tier_than = DUKE }
+			ateoe_conq_shatter_effect = yes
+		}
+		# every duke and count (and higher) vassal of the realm becomes independent
+		any_realm_lord = {
+			limit = { higher_tier_than = BARON }
+			set_defacto_liege = THIS
+		}
+		# remaining demesne counties go to freshly created local lords
+		any_demesne_title = {
+			limit = {
+				tier = COUNT
+				NOT = { has_title_flag = ateoe_conq_keep }
+			}
+			save_event_target_as = ateoe_conq_cur
+			location = { save_event_target_as = ateoe_conq_prov }
+			PREV = { ateoe_conq_give_county_effect = yes }
+		}
+		# the empire dissolves and all spawned Scourge armies and fleets disband
+		ateoe_conq_shatter_effect = yes
+		ateoe_conq_shatter_duchies_effect = yes
+		disband_event_forces = ateoe_conq_troops
+		disband_event_forces = ateoe_conq_fleet
+		disband_event_forces = ateoe_conq_guard
+		disband_event_forces = ateoe_conq_uprising
+		disband_event_forces = ateoe_conq_landing
+		disband_event_forces = ateoe_conq_blitz
+		remove_character_modifier = ateoe_conq_scourge_mod
+		remove_character_modifier = ateoe_conq_scourge_mod_3
+		remove_character_modifier = ateoe_conq_scourge_mod_2
+		remove_character_modifier = ateoe_conq_scourge_mod_1
+		remove_character_modifier = ateoe_conq_reinforce_cd
+		event_target:ateoe_conq_fallen = { ateoe_conq_shatter_effect = yes ateoe_conq_shatter_duchies_effect = yes }
+		random_demesne_title = { limit = { has_title_flag = ateoe_conq_empire } destroy_landed_title = THIS }
+		random_demesne_title = { limit = { has_title_flag = ateoe_conq_empire } destroy_landed_title = THIS }
+		event_target:ateoe_conq_fallen = {
+			random_demesne_title = { limit = { has_title_flag = ateoe_conq_empire } destroy_landed_title = THIS }
+			random_demesne_title = { limit = { has_title_flag = ateoe_conq_empire } destroy_landed_title = THIS }
+			disband_event_forces = ateoe_conq_troops
+			disband_event_forces = ateoe_conq_fleet
+			disband_event_forces = ateoe_conq_guard
+			disband_event_forces = ateoe_conq_uprising
+			disband_event_forces = ateoe_conq_landing
+			disband_event_forces = ateoe_conq_blitz
+			remove_character_modifier = ateoe_conq_scourge_mod
+			remove_character_modifier = ateoe_conq_scourge_mod_3
+			remove_character_modifier = ateoe_conq_scourge_mod_2
+			remove_character_modifier = ateoe_conq_scourge_mod_1
+			remove_character_modifier = ateoe_conq_reinforce_cd
+		}
+		# deactivate the fallen Scourge's dedicated titular Empire after destroying it
+		if = { limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_kim } } e_ateoe_conq_kim = { if = { limit = { has_holder = yes } destroy_landed_title = THIS } } activate_title = { title = e_ateoe_conq_kim status = no } }
+		if = { limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_sanmin } } e_ateoe_conq_sanmin = { if = { limit = { has_holder = yes } destroy_landed_title = THIS } } activate_title = { title = e_ateoe_conq_sanmin status = no } }
+		if = { limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_otter } } e_ateoe_conq_otter = { if = { limit = { has_holder = yes } destroy_landed_title = THIS } } activate_title = { title = e_ateoe_conq_otter status = no } ateoe_nhi_thien_rotura_awakening_effect = yes }
+		if = { limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_canoe } } e_ateoe_conq_canoe = { if = { limit = { has_holder = yes } destroy_landed_title = THIS } } activate_title = { title = e_ateoe_conq_canoe status = no } }
+		if = { limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_kelly } } e_ateoe_conq_kelly = { if = { limit = { has_holder = yes } destroy_landed_title = THIS } } activate_title = { title = e_ateoe_conq_kelly status = no } }
+		if = { limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_deer } } e_ateoe_conq_deer = { if = { limit = { has_holder = yes } destroy_landed_title = THIS } } activate_title = { title = e_ateoe_conq_deer status = no } }
+		if = { limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_madan } } e_ateoe_conq_madan = { if = { limit = { has_holder = yes } destroy_landed_title = THIS } } activate_title = { title = e_ateoe_conq_madan status = no } }
+		if = { limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_parma } } e_ateoe_conq_parma = { if = { limit = { has_holder = yes } destroy_landed_title = THIS } } activate_title = { title = e_ateoe_conq_parma status = no } }
+		capital_scope = {
+			duchy = {
+				clr_title_flag = ateoe_conq_keep
+				any_de_jure_vassal_title = { clr_title_flag = ateoe_conq_keep }
+			}
+		}
+		# the heir keeps the broken capital duchy
+		if = {
+			limit = { is_alive = yes }
+			add_character_modifier = { name = ateoe_conq_broken_empire years = 10 }
+		}
+		# multi-Scourge safe world aftermath: never slap plunder onto other living Conquerors, and only end global Age of Scourge / postures when no other Conqueror lives
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					NOT = { ateoe_conq_story_char_live = yes }
+					is_within_diplo_range = event_target:ateoe_conq_fallen
+				}
+				add_character_modifier = { name = ateoe_conq_age_plunder years = 10 }
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_playable_ruler = {
+							ateoe_conq_story_char_live = yes
+							NOT = { character = event_target:ateoe_conq_fallen }
+						}
+					}
+				}
+				any_independent_ruler = {
+					remove_character_modifier = ateoe_conq_age_scourge
+					remove_character_modifier = ateoe_conq_fear
+					if = {
+						limit = { NOT = { ateoe_conq_story_char_live = yes } }
+						add_character_modifier = { name = ateoe_conq_age_plunder years = 10 }
+					}
+					ateoe_conq_posture_end_effect = yes
+				}
+				any_player = {
+					limit = { has_character_flag = ateoe_conq_p_asked }
+					ateoe_conq_posture_end_effect = yes
+				}
+				clr_global_flag = ateoe_conq_active
+				set_global_flag = ateoe_conq_cooldown
+			}
+			else = {
+				# keep global event_target:ateoe_conq_scourge pointed at a living active Scourge for society events
+				random_playable_ruler = {
+					limit = {
+						ateoe_conq_is_active_scourge = yes
+						NOT = { character = event_target:ateoe_conq_fallen }
+					}
+					save_global_event_target_as = ateoe_conq_scourge
+				}
+			}
+		}
+		# clean up lieutenant flags for ALL 8 Conqueror types
+		if = {
+			limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_kim } }
+			any_character = {
+				limit = { has_character_flag = ateoe_conq_lt_kim }
+				clr_character_flag = ateoe_conq_lt_kim
+				set_character_flag = ateoe_conq_lt_gone
+				remove_character_modifier = ateoe_conq_lieutenant_mod
+			}
+		}
+		if = {
+			limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_sanmin } }
+			any_independent_ruler = {
+				limit = {
+					culture_group = han
+					NOT = { ateoe_conq_story_char_live = yes }
+				}
+				add_character_modifier = { name = ateoe_conq_sanmin_war_principles years = 15 }
+			}
+			any_character = {
+				limit = { has_character_flag = ateoe_conq_lt_sanmin }
+				clr_character_flag = ateoe_conq_lt_sanmin
+				set_character_flag = ateoe_conq_lt_gone
+				remove_character_modifier = ateoe_conq_lieutenant_mod
+			}
+		}
+		if = {
+			limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_otter } }
+			any_character = {
+				limit = { has_character_flag = ateoe_conq_lt_otter }
+				clr_character_flag = ateoe_conq_lt_otter
+				set_character_flag = ateoe_conq_lt_gone
+				remove_character_modifier = ateoe_conq_lieutenant_mod
+			}
+		}
+		if = {
+			limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_canoe } }
+			any_character = {
+				limit = { has_character_flag = ateoe_conq_lt_canoe }
+				clr_character_flag = ateoe_conq_lt_canoe
+				set_character_flag = ateoe_conq_lt_gone
+				remove_character_modifier = ateoe_conq_lieutenant_mod
+			}
+		}
+		if = {
+			limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_kelly } }
+			any_character = {
+				limit = { has_character_flag = ateoe_conq_lt_kelly }
+				clr_character_flag = ateoe_conq_lt_kelly
+				set_character_flag = ateoe_conq_lt_gone
+				remove_character_modifier = ateoe_conq_lieutenant_mod
+			}
+		}
+		if = {
+			limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_deer } }
+			any_character = {
+				limit = { has_character_flag = ateoe_conq_lt_deer }
+				clr_character_flag = ateoe_conq_lt_deer
+				set_character_flag = ateoe_conq_lt_gone
+				remove_character_modifier = ateoe_conq_lieutenant_mod
+			}
+		}
+		if = {
+			limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_madan } }
+			any_character = {
+				limit = { has_character_flag = ateoe_conq_lt_madan }
+				clr_character_flag = ateoe_conq_lt_madan
+				set_character_flag = ateoe_conq_lt_gone
+				remove_character_modifier = ateoe_conq_lieutenant_mod
+			}
+		}
+		if = {
+			limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_parma } }
+			any_character = {
+				limit = { has_character_flag = ateoe_conq_lt_parma }
+				clr_character_flag = ateoe_conq_lt_parma
+				set_character_flag = ateoe_conq_lt_gone
+				remove_character_modifier = ateoe_conq_lieutenant_mod
+			}
+		}
+		# the story's Rotura narrative event to every player
+		if = {
+			limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_kim } }
+			any_player = { narrative_event = { id = ateoe_conq_kim.90 } }
+		}
+		if = {
+			limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_sanmin } }
+			any_player = { narrative_event = { id = ateoe_conq_sanmin.90 } }
+			clr_global_flag = ateoe_conq_sanmin_gens
+			clr_global_flag = ateoe_conq_sanmin_rotura
+		}
+		if = {
+			limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_otter } }
+			any_player = { narrative_event = { id = ateoe_conq_otter.90 } }
+		}
+		if = {
+			limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_canoe } }
+			any_player = { narrative_event = { id = ateoe_conq_canoe.90 } }
+		}
+		if = {
+			limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_kelly } }
+			any_player = { narrative_event = { id = ateoe_conq_kelly.90 } }
+		}
+		if = {
+			limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_deer } }
+			any_player = { narrative_event = { id = ateoe_conq_deer.90 } }
+		}
+		if = {
+			limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_madan } }
+			any_player = { narrative_event = { id = ateoe_conq_madan.90 } }
+		}
+		if = {
+			limit = { event_target:ateoe_conq_fallen = { has_character_flag = ateoe_conq_parma } }
+			any_player = { narrative_event = { id = ateoe_conq_parma.90 } }
+		}
+	}
+}
+
+############################################################################
+# PER-TYPE WAR ENGINE. event_target:ateoe_conq_boss = the Scourge, event_target:ateoe_conq_target = the victim.
+############################################################################
+# Province scope: twice-baptized rebels rise inside the victim's land (owned by the Scourge).
+ateoe_conq_spawn_rebels_effect = {
+	spawn_unit = {
+		province = THIS
+		home = THIS
+		owner = event_target:ateoe_conq_boss
+		troops = {
+			heavy_infantry = { 3500 3500 }
+			light_infantry = { 3500 3500 }
+			archers = { 2000 2000 }
+			light_cavalry = { 1000 1000 }
+		}
+		earmark = ateoe_conq_uprising
+		attrition = 0
+		cannot_inherit = yes
+		disband_on_peace = yes
+		maintenance_multiplier = 0
+	}
+}
+
+# Province scope: a landing from the sea on the victim's coast (amphibious assault force).
+ateoe_conq_spawn_landing_effect = {
+	spawn_unit = {
+		province = THIS
+		home = THIS
+		owner = event_target:ateoe_conq_boss
+		troops = {
+			heavy_infantry = { 4500 4500 }
+			light_infantry = { 3500 3500 }
+			archers = { 2500 2500 }
+			light_cavalry = { 1500 1500 }
+		}
+		earmark = ateoe_conq_landing
+		attrition = 0
+		cannot_inherit = yes
+		disband_on_peace = yes
+		maintenance_multiplier = 0
+	}
+}
+
+# THIS = the Scourge, who has just declared war on event_target:ateoe_conq_target.
+ateoe_conq_type_raid_effect = {
+	# otter: double uprisings (2x 10,000) in the victim's provinces, Zhen Mo/Christian or flood-afflicted first
+	if = {
+		limit = { has_character_flag = ateoe_conq_otter }
+		event_target:ateoe_conq_target = {
+			if = {
+				limit = { any_realm_province = { ateoe_conq_otter_pref_prov = yes } }
+				random_realm_province = {
+					limit = { ateoe_conq_otter_pref_prov = yes }
+					ateoe_conq_spawn_rebels_effect = yes
+					ateoe_conq_spawn_rebels_effect = yes
+				}
+			}
+			else = {
+				random_realm_province = {
+					ateoe_conq_spawn_rebels_effect = yes
+					ateoe_conq_spawn_rebels_effect = yes
+				}
+			}
+		}
+	}
+	# canoe and lixian: landings on the victim's coast
+	if = {
+		limit = {
+			OR = {
+				has_character_flag = ateoe_conq_canoe
+				has_character_flag = ateoe_conq_sanmin
+			}
+		}
+		event_target:ateoe_conq_target = {
+			if = {
+				limit = { any_realm_province = { is_coastal = yes } }
+				random_realm_province = {
+					limit = { is_coastal = yes }
+					ateoe_conq_spawn_landing_effect = yes
+				}
+			}
+		}
+	}
+	# kim: coastal amphibious assault or front-line mechanized blitz
+	if = {
+		limit = { has_character_flag = ateoe_conq_kim }
+		if = {
+			limit = {
+				any_realm_province = {
+					any_neighbor_province = {
+						owner = { same_realm = event_target:ateoe_conq_target }
+					}
+				}
+			}
+			random_realm_province = {
+				limit = {
+					any_neighbor_province = {
+						owner = { same_realm = event_target:ateoe_conq_target }
+					}
+				}
+				save_event_target_as = ateoe_conq_raid_prov
+			}
+			spawn_unit = {
+				province = event_target:ateoe_conq_raid_prov
+				home = event_target:ateoe_conq_raid_prov
+				owner = THIS
+				troops = {
+					heavy_infantry = { 3000 3000 }
+					light_cavalry = { 4500 4500 }
+					horse_archers = { 2500 2500 }
+				}
+				earmark = ateoe_conq_blitz
+				attrition = 0
+				cannot_inherit = yes
+				disband_on_peace = yes
+				maintenance_multiplier = 0
+			}
+		}
+		else_if = {
+			limit = { event_target:ateoe_conq_target = { any_realm_province = { is_coastal = yes } } }
+			event_target:ateoe_conq_target = {
+				random_realm_province = {
+					limit = { is_coastal = yes }
+					ateoe_conq_spawn_landing_effect = yes
+				}
+			}
+		}
+		else = {
+			spawn_unit = {
+				province = event_target:ateoe_conq_cap
+				home = event_target:ateoe_conq_cap
+				owner = THIS
+				troops = {
+					heavy_infantry = { 3000 3000 }
+					light_cavalry = { 4500 4500 }
+					horse_archers = { 2500 2500 }
+				}
+				earmark = ateoe_conq_blitz
+				attrition = 0
+				cannot_inherit = yes
+				disband_on_peace = yes
+				maintenance_multiplier = 0
+			}
+		}
+	}
+	# kelly: coastal amphibious raid across the Arafura Sea into Indonesian (or any coastal) realms
+	if = {
+		limit = { has_character_flag = ateoe_conq_kelly }
+		event_target:ateoe_conq_target = {
+			if = {
+				limit = { ateoe_conq_victim_coastal = yes }
+				random_realm_province = {
+					limit = { is_coastal = yes }
+					ateoe_conq_spawn_landing_effect = yes
+				}
+			}
+		}
+	}
+	# deer: fast steppe raid on the border corridor toward the sea
+	if = {
+		limit = { has_character_flag = ateoe_conq_deer }
+		if = {
+			limit = {
+				any_realm_province = {
+					any_neighbor_province = {
+						owner = { same_realm = event_target:ateoe_conq_target }
+					}
+				}
+			}
+			random_realm_province = {
+				limit = {
+					any_neighbor_province = {
+						owner = { same_realm = event_target:ateoe_conq_target }
+					}
+				}
+				save_event_target_as = ateoe_conq_raid_prov
+			}
+		}
+		else = {
+			event_target:ateoe_conq_cap = { save_event_target_as = ateoe_conq_raid_prov }
+		}
+		spawn_unit = {
+			province = event_target:ateoe_conq_raid_prov
+			home = event_target:ateoe_conq_raid_prov
+			owner = THIS
+			troops = {
+				light_cavalry = { 5500 5500 }
+				horse_archers = { 3500 3500 }
+				heavy_infantry = { 1000 1000 }
+			}
+			earmark = ateoe_conq_blitz
+			attrition = 0
+			cannot_inherit = yes
+			disband_on_peace = yes
+			maintenance_multiplier = 0
+		}
+	}
+	# madan: mountain raid against Tibetan and Indian border realms
+	if = {
+		limit = { has_character_flag = ateoe_conq_madan }
+		if = {
+			limit = {
+				any_realm_province = {
+					any_neighbor_province = {
+						owner = { same_realm = event_target:ateoe_conq_target }
+					}
+				}
+			}
+			random_realm_province = {
+				limit = {
+					any_neighbor_province = {
+						owner = { same_realm = event_target:ateoe_conq_target }
+					}
+				}
+				save_event_target_as = ateoe_conq_raid_prov
+			}
+		}
+		else = {
+			event_target:ateoe_conq_cap = { save_event_target_as = ateoe_conq_raid_prov }
+		}
+		spawn_unit = {
+			province = event_target:ateoe_conq_raid_prov
+			home = event_target:ateoe_conq_raid_prov
+			owner = THIS
+			troops = {
+				heavy_infantry = { 4500 4500 }
+				pikemen = { 3000 3000 }
+				archers = { 2500 2500 }
+			}
+			earmark = ateoe_conq_blitz
+			attrition = 0
+			cannot_inherit = yes
+			disband_on_peace = yes
+			maintenance_multiplier = 0
+		}
+	}
+	# parma: winter river and taiga raid against Siberian and Eurasian border realms
+	if = {
+		limit = { has_character_flag = ateoe_conq_parma }
+		if = {
+			limit = {
+				any_realm_province = {
+					any_neighbor_province = {
+						owner = { same_realm = event_target:ateoe_conq_target }
+					}
+				}
+			}
+			random_realm_province = {
+				limit = {
+					any_neighbor_province = {
+						owner = { same_realm = event_target:ateoe_conq_target }
+					}
+				}
+				save_event_target_as = ateoe_conq_raid_prov
+			}
+		}
+		else = {
+			event_target:ateoe_conq_cap = { save_event_target_as = ateoe_conq_raid_prov }
+		}
+		spawn_unit = {
+			province = event_target:ateoe_conq_raid_prov
+			home = event_target:ateoe_conq_raid_prov
+			owner = THIS
+			troops = {
+				heavy_infantry = { 4500 4500 }
+				light_infantry = { 3000 3000 }
+				light_cavalry = { 2500 2500 }
+			}
+			earmark = ateoe_conq_blitz
+			attrition = 0
+			cannot_inherit = yes
+			disband_on_peace = yes
+			maintenance_multiplier = 0
+		}
+	}
+}
+
+############################################################################
+# TARGET FINDING: THIS = the Scourge. Sets ateoe_conq_has_target and ateoe_conq_target/prize through the pick effect.
+# Passes: type-preferred neighbours of fitting size, then any size, then in range; then the same without preference.
+############################################################################
+ateoe_conq_find_target_effect = {
+	clr_character_flag = ateoe_conq_has_target
+	# Priority Pass 0: prioritize substantial bordering kingdoms/empires (realm_size >= 8) so the Scourge paints empires instead of stalling on 1-county OPMs!
+	random_neighbor_independent_ruler = {
+		limit = {
+			ateoe_conq_valid_victim_trigger = yes
+			realm_size = 8
+		}
+		ateoe_conq_pick_target_effect = yes
+	}
+	if = {
+		limit = { has_character_flag = ateoe_conq_kim }
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_kim_1 = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_kim_1 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_kim_1 = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_kim_1 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_kim_2 = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_kim_2 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_kim_2 = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_kim_2 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { has_character_flag = ateoe_conq_sanmin }
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_sanmin_1 = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_sanmin_1 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_sanmin_1 = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_sanmin_1 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_sanmin_2 = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_sanmin_2 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_sanmin_2 = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_sanmin_2 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { has_character_flag = ateoe_conq_otter }
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { has_character_flag = ateoe_conq_canoe }
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_victim_coastal = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_victim_coastal = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_victim_coastal = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_victim_coastal = yes
+					is_within_diplo_range = PREV
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { has_character_flag = ateoe_conq_kelly }
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_kelly_1 = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_kelly_1 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_kelly_1 = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_kelly_1 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_kelly_2 = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_kelly_2 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_kelly_2 = yes
+					ateoe_conq_victim_coastal = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_kelly_2 = yes
+					ateoe_conq_victim_coastal = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_kelly_2 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_victim_coastal = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { has_character_flag = ateoe_conq_deer }
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_deer_1 = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_deer_1 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_deer_2 = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_deer_2 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_deer_3 = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_deer_3 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_deer_1 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_deer_2 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_deer_3 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { has_character_flag = ateoe_conq_madan }
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_madan_1 = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_madan_1 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_madan_2 = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_madan_2 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_madan_1 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_madan_2 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { has_character_flag = ateoe_conq_parma }
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_parma_1 = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_parma_1 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_parma_2 = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_pref_parma_2 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					ateoe_conq_victim_size_ok = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_neighbor_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_parma_1 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+					ateoe_conq_pref_parma_2 = yes
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_has_target } }
+			random_independent_ruler = {
+				limit = {
+					ateoe_conq_valid_victim_trigger = yes
+					is_within_diplo_range = PREV
+				}
+				ateoe_conq_pick_target_effect = yes
+			}
+		}
+	}
+}
+
+############################################################################
+# TARGET PICK: scope = candidate victim, PREV = the Scourge.
+# Saves ateoe_conq_target and a De Jure Kingdom (tier = KING) as ateoe_conq_prize.
+# Only sets ateoe_conq_has_target if a valid de jure kingdom is found.
+############################################################################
+ateoe_conq_pick_target_effect = {
+	save_event_target_as = ateoe_conq_target
+	# Prefer a de jure kingdom containing a province bordering the Scourge
+	random_realm_province = {
+		limit = {
+			any_neighbor_province = {
+				owner = { same_realm = event_target:ateoe_conq_boss }
+			}
+		}
+		kingdom = {
+			save_event_target_as = ateoe_conq_prize
+			event_target:ateoe_conq_boss = { set_character_flag = ateoe_conq_has_target }
+		}
+	}
+	# Fallback 1: capital's de jure kingdom (for overseas / naval targets)
+	if = {
+		limit = {
+			event_target:ateoe_conq_boss = { NOT = { has_character_flag = ateoe_conq_has_target } }
+		}
+		capital_scope = {
+			kingdom = {
+				save_event_target_as = ateoe_conq_prize
+				event_target:ateoe_conq_boss = { set_character_flag = ateoe_conq_has_target }
+			}
+		}
+	}
+	# Fallback 2: any realm province's de jure kingdom
+	if = {
+		limit = {
+			event_target:ateoe_conq_boss = { NOT = { has_character_flag = ateoe_conq_has_target } }
+		}
+		random_realm_province = {
+			kingdom = {
+				save_event_target_as = ateoe_conq_prize
+				event_target:ateoe_conq_boss = { set_character_flag = ateoe_conq_has_target }
+			}
+		}
+	}
+}
+
+############################################################################
+# REALM MANAGEMENT & POST-VICTORY: THIS = the Scourge.
+# Keeps treasury full and distributes excess demesne counties (and baronies)
+# to fresh loyal governors so conquest never stalls from demesne penalties.
+############################################################################
+ateoe_conq_manage_realm_effect = {
+	hidden_effect = {
+		if = {
+			limit = { NOT = { wealth = 1200 } }
+			wealth = 1500
+		}
+		save_event_target_as = ateoe_conq_mgr
+		# Consolidate spare duchies to loyal vassals so the Scourge never busts vassal_limit!
+		while = {
+			count = 6
+			limit = {
+				higher_tier_than = DUKE
+				any_demesne_title = {
+					tier = DUKE
+					can_be_given_away = yes
+					is_titular = no
+					NOT = {
+						any_direct_de_jure_vassal_title = {
+							location = { is_capital = yes }
+						}
+					}
+				}
+				any_vassal = {
+					is_alive = yes
+					higher_tier_than = BARON
+					NOT = { higher_tier_than = DUKE }
+					is_feudal = yes
+				}
+			}
+			random_demesne_title = {
+				limit = {
+					tier = DUKE
+					can_be_given_away = yes
+					is_titular = no
+					NOT = {
+						any_direct_de_jure_vassal_title = {
+							location = { is_capital = yes }
+						}
+					}
+				}
+				save_event_target_as = ateoe_conq_grant_d
+			}
+			random_vassal = {
+				limit = {
+					is_alive = yes
+					higher_tier_than = BARON
+					NOT = { higher_tier_than = DUKE }
+					is_feudal = yes
+				}
+				event_target:ateoe_conq_grant_d = {
+					grant_title = PREV
+				}
+			}
+		}
+		while = {
+			count = 20
+			limit = {
+				higher_tier_than = COUNT
+				over_max_demesne_size = 1
+				any_demesne_title = {
+					tier = COUNT
+					can_be_given_away = yes
+					location = { is_capital = no }
+				}
+			}
+			random_demesne_title = {
+				limit = {
+					tier = COUNT
+					can_be_given_away = yes
+					location = { is_capital = no }
+				}
+				save_event_target_as = ateoe_conq_grant_c
+			}
+			if = {
+				limit = { event_target:ateoe_conq_mgr = { has_character_flag = ateoe_conq_otter } }
+				event_target:ateoe_conq_grant_c = {
+					location = {
+						create_character = {
+							random_traits = yes
+							dynasty = random
+							female = no
+							age = 30
+							religion = THIS
+							culture = THIS
+						}
+					}
+				}
+			}
+			else = {
+				create_character = {
+					random_traits = yes
+					dynasty = random
+					female = no
+					age = 30
+					religion = event_target:ateoe_conq_mgr
+					culture = event_target:ateoe_conq_mgr
+				}
+			}
+			new_character = {
+				wealth = 100
+				event_target:ateoe_conq_grant_c = {
+					grant_title = PREV
+				}
+				set_defacto_liege = event_target:ateoe_conq_mgr
+			}
+		}
+		while = {
+			count = 8
+			limit = {
+				over_max_demesne_size = 1
+				any_demesne_title = {
+					tier = BARON
+					is_capital = no
+					can_be_given_away = yes
+				}
+			}
+			random_demesne_title = {
+				limit = {
+					tier = BARON
+					is_capital = no
+					can_be_given_away = yes
+				}
+				save_event_target_as = ateoe_conq_grant_b
+			}
+			if = {
+				limit = { event_target:ateoe_conq_mgr = { has_character_flag = ateoe_conq_otter } }
+				event_target:ateoe_conq_grant_b = {
+					location = {
+						create_character = {
+							random_traits = yes
+							dynasty = random
+							female = no
+							age = 30
+							religion = THIS
+							culture = THIS
+						}
+					}
+				}
+			}
+			else = {
+				create_character = {
+					random_traits = yes
+					dynasty = random
+					female = no
+					age = 30
+					religion = event_target:ateoe_conq_mgr
+					culture = event_target:ateoe_conq_mgr
+				}
+			}
+			new_character = {
+				event_target:ateoe_conq_grant_b = {
+					grant_title = PREV
+				}
+				set_defacto_liege = event_target:ateoe_conq_mgr
+			}
+		}
+	}
+}
+
+ateoe_conq_post_victory_effect = {
+	ateoe_conq_manage_realm_effect = yes
+	ateoe_conq_tier_effect = yes
+}
+
+############################################################################
+# ZERO-TO-HERO ATOMIC SEED HELPERS (Tick-0 locked: sets type flag, spawned flag, shield, and hop_ts immediately)
+# Save event_target:ateoe_conq_seed_prov and event_target:ateoe_conq_seed_hero.
+############################################################################
+ateoe_conq_seed_kim_effect = {
+	random_province = {
+		limit = { ateoe_conq_seed_prov_kim = yes }
+		save_event_target_as = ateoe_conq_seed_prov
+		owner = { save_event_target_as = ateoe_conq_seed_owner }
+	}
+	event_target:ateoe_conq_seed_owner = {
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			female = no
+			age = 26
+			culture = event_target:ateoe_conq_seed_owner
+			religion = yuilsasang
+			attributes = { martial = 9 diplomacy = 7 stewardship = 6 intrigue = 5 learning = 6 }
+		}
+		new_character = { save_event_target_as = ateoe_conq_seed_hero }
+	}
+	event_target:ateoe_conq_seed_hero = {
+		if = { limit = { NOT = { culture_group = korean } } culture = chosunin }
+	}
+	event_target:ateoe_conq_seed_prov = { county = { grant_title = event_target:ateoe_conq_seed_hero } }
+	event_target:ateoe_conq_seed_prov = {
+		duchy = {
+			if = {
+				limit = { OR = { has_holder = no holder_scope = { ai = yes top_liege = { ai = yes } NOT = { ateoe_conq_story_char_live = yes } } } }
+				grant_title = event_target:ateoe_conq_seed_hero
+			}
+			any_de_jure_vassal_title = {
+				limit = { tier = COUNT holder_scope = { ai = yes top_liege = { ai = yes } NOT = { ateoe_conq_story_char_live = yes } NOT = { character = event_target:ateoe_conq_seed_hero } } location = { is_capital = no } }
+				grant_title = event_target:ateoe_conq_seed_hero
+			}
+		}
+	}
+	event_target:ateoe_conq_seed_hero = {
+		set_defacto_liege = THIS
+		wealth = 200
+		capital_scope = { save_event_target_as = ateoe_conq_seed_cap }
+		spawn_unit = {
+			province = event_target:ateoe_conq_seed_prov
+			home = event_target:ateoe_conq_seed_prov
+			owner = THIS
+			troops = { light_infantry = { 900 900 } archers = { 400 400 } light_cavalry = { 200 200 } }
+			earmark = ateoe_conq_guard
+			attrition = 0
+			cannot_inherit = yes
+			maintenance_multiplier = 0.25
+		}
+		set_character_flag = ateoe_conq_kim
+		set_global_flag = ateoe_conq_spawned_kim
+		set_global_flag = ateoe_conq_seen_kim
+		clr_character_flag = ateoe_conq_hop_ts
+		set_character_flag = ateoe_conq_hop_ts
+		ateoe_conq_shield_effect = yes
+		ateoe_conq_refresh_story_targets_effect = yes
+	}
+}
+
+ateoe_conq_seed_sanmin_effect = {
+	random_province = {
+		limit = { ateoe_conq_seed_prov_sanmin = yes }
+		save_event_target_as = ateoe_conq_seed_prov
+		owner = { save_event_target_as = ateoe_conq_seed_owner }
+	}
+	event_target:ateoe_conq_seed_owner = {
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			female = no
+			age = 26
+			culture = event_target:ateoe_conq_seed_owner
+			religion = event_target:ateoe_conq_seed_owner
+			attributes = { martial = 9 diplomacy = 7 stewardship = 6 intrigue = 5 learning = 6 }
+		}
+		new_character = { save_event_target_as = ateoe_conq_seed_hero }
+	}
+	event_target:ateoe_conq_seed_prov = { county = { grant_title = event_target:ateoe_conq_seed_hero } }
+	event_target:ateoe_conq_seed_prov = {
+		duchy = {
+			if = {
+				limit = { OR = { has_holder = no holder_scope = { ai = yes top_liege = { ai = yes } NOT = { ateoe_conq_story_char_live = yes } } } }
+				grant_title = event_target:ateoe_conq_seed_hero
+			}
+			any_de_jure_vassal_title = {
+				limit = { tier = COUNT holder_scope = { ai = yes top_liege = { ai = yes } NOT = { ateoe_conq_story_char_live = yes } NOT = { character = event_target:ateoe_conq_seed_hero } } location = { is_capital = no } }
+				grant_title = event_target:ateoe_conq_seed_hero
+			}
+		}
+	}
+	event_target:ateoe_conq_seed_hero = {
+		set_defacto_liege = THIS
+		wealth = 200
+		capital_scope = { save_event_target_as = ateoe_conq_seed_cap }
+		spawn_unit = {
+			province = event_target:ateoe_conq_seed_prov
+			home = event_target:ateoe_conq_seed_prov
+			owner = THIS
+			troops = { light_infantry = { 900 900 } archers = { 400 400 } light_cavalry = { 200 200 } }
+			earmark = ateoe_conq_guard
+			attrition = 0
+			cannot_inherit = yes
+			maintenance_multiplier = 0.25
+		}
+		set_character_flag = ateoe_conq_sanmin
+		set_global_flag = ateoe_conq_spawned_sanmin
+		set_global_flag = ateoe_conq_seen_sanmin
+		clr_character_flag = ateoe_conq_hop_ts
+		set_character_flag = ateoe_conq_hop_ts
+		ateoe_conq_shield_effect = yes
+		ateoe_conq_refresh_story_targets_effect = yes
+	}
+}
+
+ateoe_conq_seed_canoe_effect = {
+	random_province = {
+		limit = { ateoe_conq_seed_prov_canoe = yes }
+		save_event_target_as = ateoe_conq_seed_prov
+		owner = { save_event_target_as = ateoe_conq_seed_owner }
+	}
+	event_target:ateoe_conq_seed_owner = {
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			female = no
+			age = 26
+			culture = event_target:ateoe_conq_seed_owner
+			religion = event_target:ateoe_conq_seed_owner
+			attributes = { martial = 9 diplomacy = 7 stewardship = 6 intrigue = 5 learning = 6 }
+		}
+		new_character = { save_event_target_as = ateoe_conq_seed_hero }
+	}
+	event_target:ateoe_conq_seed_prov = { county = { grant_title = event_target:ateoe_conq_seed_hero } }
+	event_target:ateoe_conq_seed_prov = {
+		duchy = {
+			if = {
+				limit = { OR = { has_holder = no holder_scope = { ai = yes top_liege = { ai = yes } NOT = { ateoe_conq_story_char_live = yes } } } }
+				grant_title = event_target:ateoe_conq_seed_hero
+			}
+			any_de_jure_vassal_title = {
+				limit = { tier = COUNT holder_scope = { ai = yes top_liege = { ai = yes } NOT = { ateoe_conq_story_char_live = yes } NOT = { character = event_target:ateoe_conq_seed_hero } } location = { is_capital = no } }
+				grant_title = event_target:ateoe_conq_seed_hero
+			}
+		}
+	}
+	event_target:ateoe_conq_seed_hero = {
+		set_defacto_liege = THIS
+		wealth = 200
+		capital_scope = { save_event_target_as = ateoe_conq_seed_cap }
+		spawn_unit = {
+			province = event_target:ateoe_conq_seed_prov
+			home = event_target:ateoe_conq_seed_prov
+			owner = THIS
+			troops = { light_infantry = { 900 900 } archers = { 400 400 } light_cavalry = { 200 200 } }
+			earmark = ateoe_conq_guard
+			attrition = 0
+			cannot_inherit = yes
+			maintenance_multiplier = 0.25
+		}
+		set_character_flag = ateoe_conq_canoe
+		set_global_flag = ateoe_conq_spawned_canoe
+		set_global_flag = ateoe_conq_seen_canoe
+		clr_character_flag = ateoe_conq_hop_ts
+		set_character_flag = ateoe_conq_hop_ts
+		ateoe_conq_shield_effect = yes
+		ateoe_conq_refresh_story_targets_effect = yes
+	}
+}
+
+ateoe_conq_seed_kelly_effect = {
+	if = {
+		limit = { any_province = { ateoe_conq_seed_prov_kelly = yes culture = strine } }
+		random_province = {
+			limit = { ateoe_conq_seed_prov_kelly = yes culture = strine }
+			save_event_target_as = ateoe_conq_seed_prov
+			owner = { save_event_target_as = ateoe_conq_seed_owner }
+		}
+	}
+	else = {
+		random_province = {
+			limit = { ateoe_conq_seed_prov_kelly = yes }
+			save_event_target_as = ateoe_conq_seed_prov
+			owner = { save_event_target_as = ateoe_conq_seed_owner }
+		}
+	}
+	event_target:ateoe_conq_seed_owner = {
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			female = no
+			age = 26
+			culture = strine
+			religion = remembrancer
+			attributes = { martial = 9 diplomacy = 7 stewardship = 6 intrigue = 5 learning = 6 }
+		}
+		new_character = { save_event_target_as = ateoe_conq_seed_hero }
+	}
+	event_target:ateoe_conq_seed_prov = { county = { grant_title = event_target:ateoe_conq_seed_hero } }
+	event_target:ateoe_conq_seed_prov = {
+		duchy = {
+			if = {
+				limit = { OR = { has_holder = no holder_scope = { ai = yes top_liege = { ai = yes } NOT = { ateoe_conq_story_char_live = yes } } } }
+				grant_title = event_target:ateoe_conq_seed_hero
+			}
+			any_de_jure_vassal_title = {
+				limit = { tier = COUNT holder_scope = { ai = yes top_liege = { ai = yes } NOT = { ateoe_conq_story_char_live = yes } NOT = { character = event_target:ateoe_conq_seed_hero } } location = { is_capital = no } }
+				grant_title = event_target:ateoe_conq_seed_hero
+			}
+		}
+	}
+	event_target:ateoe_conq_seed_hero = {
+		set_defacto_liege = THIS
+		wealth = 200
+		capital_scope = { save_event_target_as = ateoe_conq_seed_cap }
+		spawn_unit = {
+			province = event_target:ateoe_conq_seed_prov
+			home = event_target:ateoe_conq_seed_prov
+			owner = THIS
+			troops = { light_infantry = { 900 900 } archers = { 400 400 } light_cavalry = { 200 200 } }
+			earmark = ateoe_conq_guard
+			attrition = 0
+			cannot_inherit = yes
+			maintenance_multiplier = 0.25
+		}
+		set_character_flag = ateoe_conq_kelly
+		set_global_flag = ateoe_conq_spawned_kelly
+		set_global_flag = ateoe_conq_seen_kelly
+		clr_character_flag = ateoe_conq_hop_ts
+		set_character_flag = ateoe_conq_hop_ts
+		ateoe_conq_shield_effect = yes
+		ateoe_conq_refresh_story_targets_effect = yes
+	}
+}
+
+ateoe_conq_seed_deer_effect = {
+	if = {
+		limit = { any_province = { ateoe_conq_seed_prov_deer = yes culture = kazakh } }
+		random_province = {
+			limit = { ateoe_conq_seed_prov_deer = yes culture = kazakh }
+			save_event_target_as = ateoe_conq_seed_prov
+			owner = { save_event_target_as = ateoe_conq_seed_owner }
+		}
+	}
+	else = {
+		random_province = {
+			limit = { ateoe_conq_seed_prov_deer = yes }
+			save_event_target_as = ateoe_conq_seed_prov
+			owner = { save_event_target_as = ateoe_conq_seed_owner }
+		}
+	}
+	event_target:ateoe_conq_seed_owner = {
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			female = yes
+			age = 24
+			culture = kazakh
+			religion = qorghan
+			attributes = { martial = 9 diplomacy = 7 stewardship = 6 intrigue = 5 learning = 6 }
+		}
+		new_character = { save_event_target_as = ateoe_conq_seed_hero }
+	}
+	event_target:ateoe_conq_seed_prov = { county = { grant_title = event_target:ateoe_conq_seed_hero } }
+	event_target:ateoe_conq_seed_prov = {
+		duchy = {
+			if = {
+				limit = { OR = { has_holder = no holder_scope = { ai = yes top_liege = { ai = yes } NOT = { ateoe_conq_story_char_live = yes } } } }
+				grant_title = event_target:ateoe_conq_seed_hero
+			}
+			any_de_jure_vassal_title = {
+				limit = { tier = COUNT holder_scope = { ai = yes top_liege = { ai = yes } NOT = { ateoe_conq_story_char_live = yes } NOT = { character = event_target:ateoe_conq_seed_hero } } location = { is_capital = no } }
+				grant_title = event_target:ateoe_conq_seed_hero
+			}
+		}
+	}
+	event_target:ateoe_conq_seed_hero = {
+		set_defacto_liege = THIS
+		wealth = 200
+		capital_scope = { save_event_target_as = ateoe_conq_seed_cap }
+		spawn_unit = {
+			province = event_target:ateoe_conq_seed_prov
+			home = event_target:ateoe_conq_seed_prov
+			owner = THIS
+			troops = { light_infantry = { 900 900 } archers = { 400 400 } light_cavalry = { 200 200 } }
+			earmark = ateoe_conq_guard
+			attrition = 0
+			cannot_inherit = yes
+			maintenance_multiplier = 0.25
+		}
+		set_character_flag = ateoe_conq_deer
+		set_global_flag = ateoe_conq_spawned_deer
+		set_global_flag = ateoe_conq_seen_deer
+		clr_character_flag = ateoe_conq_hop_ts
+		set_character_flag = ateoe_conq_hop_ts
+		ateoe_conq_shield_effect = yes
+		ateoe_conq_refresh_story_targets_effect = yes
+	}
+}
+
+ateoe_conq_seed_madan_effect = {
+	if = {
+		limit = { any_province = { ateoe_conq_seed_prov_madan = yes kingdom = { title = k_nepal } } }
+		random_province = {
+			limit = { ateoe_conq_seed_prov_madan = yes kingdom = { title = k_nepal } }
+			save_event_target_as = ateoe_conq_seed_prov
+			owner = { save_event_target_as = ateoe_conq_seed_owner }
+		}
+	}
+	else = {
+		random_province = {
+			limit = { ateoe_conq_seed_prov_madan = yes }
+			save_event_target_as = ateoe_conq_seed_prov
+			owner = { save_event_target_as = ateoe_conq_seed_owner }
+		}
+	}
+	event_target:ateoe_conq_seed_owner = {
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			female = no
+			age = 25
+			culture = nepali
+			religion = hindu
+			attributes = { martial = 9 diplomacy = 7 stewardship = 6 intrigue = 5 learning = 6 }
+		}
+		new_character = { save_event_target_as = ateoe_conq_seed_hero }
+	}
+	event_target:ateoe_conq_seed_prov = { county = { grant_title = event_target:ateoe_conq_seed_hero } }
+	event_target:ateoe_conq_seed_prov = {
+		duchy = {
+			if = {
+				limit = { OR = { has_holder = no holder_scope = { ai = yes top_liege = { ai = yes } NOT = { ateoe_conq_story_char_live = yes } } } }
+				grant_title = event_target:ateoe_conq_seed_hero
+			}
+			any_de_jure_vassal_title = {
+				limit = { tier = COUNT holder_scope = { ai = yes top_liege = { ai = yes } NOT = { ateoe_conq_story_char_live = yes } NOT = { character = event_target:ateoe_conq_seed_hero } } location = { is_capital = no } }
+				grant_title = event_target:ateoe_conq_seed_hero
+			}
+		}
+	}
+	event_target:ateoe_conq_seed_hero = {
+		set_defacto_liege = THIS
+		wealth = 200
+		capital_scope = { save_event_target_as = ateoe_conq_seed_cap }
+		spawn_unit = {
+			province = event_target:ateoe_conq_seed_prov
+			home = event_target:ateoe_conq_seed_prov
+			owner = THIS
+			troops = { light_infantry = { 900 900 } archers = { 400 400 } light_cavalry = { 200 200 } }
+			earmark = ateoe_conq_guard
+			attrition = 0
+			cannot_inherit = yes
+			maintenance_multiplier = 0.25
+		}
+		set_character_flag = ateoe_conq_madan
+		set_global_flag = ateoe_conq_spawned_madan
+		set_global_flag = ateoe_conq_seen_madan
+		clr_character_flag = ateoe_conq_hop_ts
+		set_character_flag = ateoe_conq_hop_ts
+		ateoe_conq_shield_effect = yes
+		ateoe_conq_refresh_story_targets_effect = yes
+	}
+}
+
+ateoe_conq_seed_parma_effect = {
+	if = {
+		limit = {
+			any_province = {
+				ateoe_conq_seed_prov_parma = yes
+				OR = { culture = tobolskiy culture = sibiri }
+			}
+		}
+		random_province = {
+			limit = {
+				ateoe_conq_seed_prov_parma = yes
+				OR = { culture = tobolskiy culture = sibiri }
+			}
+			save_event_target_as = ateoe_conq_seed_prov
+			owner = { save_event_target_as = ateoe_conq_seed_owner }
+		}
+	}
+	else_if = {
+		limit = { any_province = { ateoe_conq_seed_prov_parma = yes } }
+		random_province = {
+			limit = { ateoe_conq_seed_prov_parma = yes }
+			save_event_target_as = ateoe_conq_seed_prov
+			owner = { save_event_target_as = ateoe_conq_seed_owner }
+		}
+	}
+	else = {
+		random_province = {
+			limit = { ateoe_conq_seed_prov_parma_fallback = yes }
+			save_event_target_as = ateoe_conq_seed_prov
+			owner = { save_event_target_as = ateoe_conq_seed_owner }
+		}
+	}
+	if = {
+		limit = { event_target:ateoe_conq_seed_prov = { culture = tobolskiy } }
+		event_target:ateoe_conq_seed_owner = {
+			create_character = {
+				random_traits = yes
+				dynasty = random
+				female = no
+				age = 27
+				culture = tobolskiy
+				religion = old_believer
+				attributes = { martial = 9 diplomacy = 7 stewardship = 6 intrigue = 5 learning = 6 }
+			}
+			new_character = { save_event_target_as = ateoe_conq_seed_hero }
+		}
+	}
+	else = {
+		event_target:ateoe_conq_seed_owner = {
+			create_character = {
+				random_traits = yes
+				dynasty = random
+				female = no
+				age = 27
+				culture = sibiri
+				religion = old_believer
+				attributes = { martial = 9 diplomacy = 7 stewardship = 6 intrigue = 5 learning = 6 }
+			}
+			new_character = { save_event_target_as = ateoe_conq_seed_hero }
+		}
+	}
+	event_target:ateoe_conq_seed_prov = { county = { grant_title = event_target:ateoe_conq_seed_hero } }
+	event_target:ateoe_conq_seed_prov = {
+		duchy = {
+			if = {
+				limit = { OR = { has_holder = no holder_scope = { ai = yes top_liege = { ai = yes } NOT = { ateoe_conq_story_char_live = yes } } } }
+				grant_title = event_target:ateoe_conq_seed_hero
+			}
+			any_de_jure_vassal_title = {
+				limit = { tier = COUNT holder_scope = { ai = yes top_liege = { ai = yes } NOT = { ateoe_conq_story_char_live = yes } NOT = { character = event_target:ateoe_conq_seed_hero } } location = { is_capital = no } }
+				grant_title = event_target:ateoe_conq_seed_hero
+			}
+		}
+	}
+	event_target:ateoe_conq_seed_hero = {
+		set_defacto_liege = THIS
+		wealth = 200
+		capital_scope = { save_event_target_as = ateoe_conq_seed_cap }
+		spawn_unit = {
+			province = event_target:ateoe_conq_seed_prov
+			home = event_target:ateoe_conq_seed_prov
+			owner = THIS
+			troops = { light_infantry = { 900 900 } archers = { 400 400 } light_cavalry = { 200 200 } }
+			earmark = ateoe_conq_guard
+			attrition = 0
+			cannot_inherit = yes
+			maintenance_multiplier = 0.25
+		}
+		set_character_flag = ateoe_conq_parma
+		set_global_flag = ateoe_conq_spawned_parma
+		set_global_flag = ateoe_conq_seen_parma
+		clr_character_flag = ateoe_conq_hop_ts
+		set_character_flag = ateoe_conq_hop_ts
+		ateoe_conq_shield_effect = yes
+		ateoe_conq_refresh_story_targets_effect = yes
+	}
+}
+
+############################################################################
+# CONTROLLER PICK: scope = any character. One entry per type: unseen types weigh 5x, a legacy artifact or bloodline
+# (global flag ateoe_conq_legacy_<type>) 1.5x, a matching disaster in the home region 1.6x.
+############################################################################
+ateoe_conq_pick_effect = {
+	random_list = {
+		2 = {
+			trigger = {
+				NOT = { has_global_flag = ateoe_conq_spawned_kim }
+				NOT = { ateoe_conq_type_live_kim = yes }
+				any_playable_ruler = {
+					ai = yes
+					ateoe_conq_kim_candidate_trigger = yes
+				}
+			}
+			modifier = {
+				factor = 5
+				NOT = { has_global_flag = ateoe_conq_seen_kim }
+			}
+			modifier = {
+				factor = 1.5
+				has_global_flag = ateoe_conq_legacy_kim
+			}
+			modifier = {
+				factor = 1.6
+				ateoe_conq_disaster_kim = yes
+			}
+			set_global_flag = ateoe_conq_active
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					ateoe_conq_kim_candidate_trigger = yes
+				}
+				character_event = { id = ateoe_conq_kim.1 }
+			}
+		}
+		2 = {
+			trigger = {
+				NOT = { has_global_flag = ateoe_conq_spawned_sanmin }
+				NOT = { ateoe_conq_type_live_sanmin = yes }
+				any_playable_ruler = {
+					ai = yes
+					ateoe_conq_sanmin_candidate_trigger = yes
+				}
+			}
+			modifier = {
+				factor = 5
+				NOT = { has_global_flag = ateoe_conq_seen_sanmin }
+			}
+			modifier = {
+				factor = 1.5
+				has_global_flag = ateoe_conq_legacy_sanmin
+			}
+			modifier = {
+				factor = 1.6
+				ateoe_conq_disaster_sanmin = yes
+			}
+			set_global_flag = ateoe_conq_active
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					ateoe_conq_sanmin_candidate_trigger = yes
+				}
+				character_event = { id = ateoe_conq_sanmin.1 }
+			}
+		}
+		2 = {
+			trigger = {
+				NOT = { has_global_flag = ateoe_conq_spawned_otter }
+				NOT = { ateoe_conq_type_live_otter = yes }
+				any_playable_ruler = {
+					ai = yes
+					ateoe_conq_otter_candidate_trigger = yes
+				}
+			}
+			modifier = {
+				factor = 5
+				NOT = { has_global_flag = ateoe_conq_seen_otter }
+			}
+			modifier = {
+				factor = 1.5
+				has_global_flag = ateoe_conq_legacy_otter
+			}
+			modifier = {
+				factor = 1.6
+				ateoe_conq_disaster_otter = yes
+			}
+			set_global_flag = ateoe_conq_active
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					ateoe_conq_otter_candidate_trigger = yes
+				}
+				character_event = { id = ateoe_conq_otter.1 }
+			}
+		}
+		2 = {
+			trigger = {
+				NOT = { has_global_flag = ateoe_conq_spawned_canoe }
+				NOT = { ateoe_conq_type_live_canoe = yes }
+				any_playable_ruler = {
+					ai = yes
+					ateoe_conq_canoe_candidate_trigger = yes
+				}
+			}
+			modifier = {
+				factor = 5
+				NOT = { has_global_flag = ateoe_conq_seen_canoe }
+			}
+			modifier = {
+				factor = 1.5
+				has_global_flag = ateoe_conq_legacy_canoe
+			}
+			modifier = {
+				factor = 1.6
+				ateoe_conq_disaster_canoe = yes
+			}
+			set_global_flag = ateoe_conq_active
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					ateoe_conq_canoe_candidate_trigger = yes
+				}
+				character_event = { id = ateoe_conq_canoe.1 }
+			}
+		}
+		2 = {
+			trigger = {
+				NOT = { has_global_flag = ateoe_conq_spawned_kelly }
+				NOT = { ateoe_conq_type_live_kelly = yes }
+				any_province = { ateoe_conq_seed_prov_kelly = yes }
+			}
+			modifier = {
+				factor = 5
+				NOT = { has_global_flag = ateoe_conq_seen_kelly }
+			}
+			modifier = {
+				factor = 1.5
+				has_global_flag = ateoe_conq_legacy_kelly
+			}
+			modifier = {
+				factor = 1.6
+				ateoe_conq_disaster_kelly = yes
+			}
+			set_global_flag = ateoe_conq_active
+			ateoe_conq_seed_kelly_effect = yes
+			event_target:ateoe_conq_seed_hero = {
+				character_event = { id = ateoe_conq_kelly.1 }
+			}
+		}
+		2 = {
+			trigger = {
+				NOT = { has_global_flag = ateoe_conq_spawned_deer }
+				NOT = { ateoe_conq_type_live_deer = yes }
+				any_province = { ateoe_conq_seed_prov_deer = yes }
+			}
+			modifier = {
+				factor = 5
+				NOT = { has_global_flag = ateoe_conq_seen_deer }
+			}
+			modifier = {
+				factor = 1.5
+				has_global_flag = ateoe_conq_legacy_deer
+			}
+			modifier = {
+				factor = 1.6
+				ateoe_conq_disaster_deer = yes
+			}
+			set_global_flag = ateoe_conq_active
+			ateoe_conq_seed_deer_effect = yes
+			event_target:ateoe_conq_seed_hero = {
+				character_event = { id = ateoe_conq_deer.1 }
+			}
+		}
+		2 = {
+			trigger = {
+				NOT = { has_global_flag = ateoe_conq_spawned_madan }
+				NOT = { ateoe_conq_type_live_madan = yes }
+				any_province = { ateoe_conq_seed_prov_madan = yes }
+			}
+			modifier = {
+				factor = 5
+				NOT = { has_global_flag = ateoe_conq_seen_madan }
+			}
+			modifier = {
+				factor = 1.5
+				has_global_flag = ateoe_conq_legacy_madan
+			}
+			modifier = {
+				factor = 1.6
+				ateoe_conq_disaster_madan = yes
+			}
+			set_global_flag = ateoe_conq_active
+			ateoe_conq_seed_madan_effect = yes
+			event_target:ateoe_conq_seed_hero = {
+				character_event = { id = ateoe_conq_madan.1 }
+			}
+		}
+		2 = {
+			trigger = {
+				NOT = { has_global_flag = ateoe_conq_spawned_parma }
+				NOT = { ateoe_conq_type_live_parma = yes }
+				any_province = {
+					OR = {
+						ateoe_conq_seed_prov_parma = yes
+						ateoe_conq_seed_prov_parma_fallback = yes
+					}
+				}
+			}
+			modifier = {
+				factor = 5
+				NOT = { has_global_flag = ateoe_conq_seen_parma }
+			}
+			modifier = {
+				factor = 1.5
+				has_global_flag = ateoe_conq_legacy_parma
+			}
+			modifier = {
+				factor = 1.6
+				ateoe_conq_disaster_parma = yes
+			}
+			set_global_flag = ateoe_conq_active
+			ateoe_conq_seed_parma_effect = yes
+			event_target:ateoe_conq_seed_hero = {
+				character_event = { id = ateoe_conq_parma.1 }
+			}
+		}
+	}
+}
+
+############################################################################
+# VITALITY CLEANSE: THIS = active Conqueror (Act I or Act II, not yet collapsed).
+# Re-enforces ateoe_conq_destiny (immortal + health 50 + fertility 0.5), purges every disease, symptom,
+# injury, mental cripple, fertility blocker, and prison state so the Scourge can NEVER die early.
+############################################################################
+ateoe_conq_vitality_cleanse_effect = {
+	if = {
+		limit = {
+			is_alive = yes
+			NOT = { has_character_flag = ateoe_conq_collapsed }
+		}
+		if = { limit = { NOT = { trait = ateoe_conq_destiny } } add_trait = ateoe_conq_destiny }
+		if = { limit = { prisoner = yes } imprison = no }
+		remove_disease_trait_effect = yes
+		remove_symptoms_effect = yes
+		remove_disease_flags_effect = yes
+		clear_disease_level_effect = yes
+		if = { limit = { trait = pneumonic } remove_trait = pneumonic }
+		if = { limit = { trait = cancer } remove_trait = cancer }
+		if = { limit = { trait = rabies } remove_trait = rabies }
+		if = { limit = { trait = gout } remove_trait = gout }
+		if = { limit = { trait = food_poisoning } remove_trait = food_poisoning }
+		if = { limit = { trait = scurvy } remove_trait = scurvy }
+		if = { limit = { trait = dancing_plague } remove_trait = dancing_plague }
+		if = { limit = { trait = leper } remove_trait = leper }
+		if = { limit = { trait = syphilitic } remove_trait = syphilitic }
+		if = { limit = { trait = lovers_pox } remove_trait = lovers_pox }
+		if = { limit = { trait = wounded } remove_trait = wounded }
+		if = { limit = { trait = severely_injured } remove_trait = severely_injured }
+		if = { limit = { trait = maimed } remove_trait = maimed }
+		if = { limit = { trait = mangled } remove_trait = mangled }
+		if = { limit = { trait = infection } remove_trait = infection }
+		if = { limit = { trait = infirm } remove_trait = infirm }
+		if = { limit = { trait = incapable } remove_trait = incapable }
+		if = { limit = { trait = sick_incapable } remove_trait = sick_incapable }
+		if = { limit = { trait = stressed } remove_trait = stressed }
+		if = { limit = { trait = depressed } remove_trait = depressed }
+		if = { limit = { trait = blinded } remove_trait = blinded }
+		if = { limit = { trait = eunuch } remove_trait = eunuch }
+		if = { limit = { trait = celibate } remove_trait = celibate }
+		if = { limit = { trait = monk } remove_trait = monk }
+		if = { limit = { trait = nun } remove_trait = nun }
+		if = { limit = { trait = chaste } remove_trait = chaste }
+		if = { limit = { trait = homosexual } remove_trait = homosexual }
+		if = { limit = { trait = is_malnourished } remove_trait = is_malnourished }
+		if = { limit = { trait = troubled_pregnancy } remove_trait = troubled_pregnancy }
+		if = { limit = { trait = hard_pregnancy } remove_trait = hard_pregnancy }
+		# Strip victim/friendly-fire modifiers so Conquerors never debuff each other
+		remove_character_modifier = ateoe_conq_age_scourge
+		remove_character_modifier = ateoe_conq_fear
+		remove_character_modifier = ateoe_conq_age_plunder
+		remove_character_modifier = ateoe_conq_otter_uprisings
+		remove_character_modifier = ateoe_conq_otter_unrest
+		remove_character_modifier = ateoe_conq_otter_flock
+		remove_character_modifier = ateoe_conq_otter_refugees
+		remove_character_modifier = ateoe_conq_otter_horde
+		remove_character_modifier = ateoe_conq_kim_hwasong_fall
+		remove_character_modifier = ateoe_conq_kim_burning_isles
+		remove_character_modifier = ateoe_conq_kim_second_march
+		remove_character_modifier = ateoe_conq_canoe_white_sails
+		remove_character_modifier = ateoe_conq_canoe_closed_harbours
+		remove_character_modifier = ateoe_conq_canoe_japan_alarm
+		remove_character_modifier = ateoe_conq_canoe_empty_horizon
+		remove_character_modifier = ateoe_conq_kelly_iron_fear
+		remove_character_modifier = ateoe_conq_kelly_quays_burnt
+		if = { limit = { NOT = { has_character_flag = ateoe_conq_parma } } remove_character_modifier = ateoe_conq_parma_bell_ice }
+		# Protect a pregnant spouse carrying the Conqueror's bloodline heir
+		any_spouse = {
+			limit = { is_alive = yes is_pregnant = yes }
+			if = { limit = { trait = troubled_pregnancy } remove_trait = troubled_pregnancy }
+			if = { limit = { trait = hard_pregnancy } remove_trait = hard_pregnancy }
+			remove_disease_trait_effect = yes
+			clear_disease_level_effect = yes
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_wd_on } }
+			set_character_flag = ateoe_conq_wd_on
+			character_event = { id = ateoe_conq.15 days = 30 }
+		}
+	}
+}
+
+############################################################################
+# SHIELD (Act I): called by each story's .1 right after the type flag, by the omens, the crown and every war tick.
+# scope = the (future) Scourge. Guarantees destiny (immortal), land and independence; the first call also adds
+# truces with all neighbours, a bastion on his seat and a guard host so a weak count survives to the threshold.
+############################################################################
+ateoe_conq_shield_effect = {
+	ateoe_conq_vitality_cleanse_effect = yes
+	ateoe_conq_ensure_land_effect = yes
+	if = {
+		limit = { NOT = { has_character_flag = ateoe_conq_shielded } is_landed = yes }
+		set_character_flag = ateoe_conq_shielded
+		any_neighbor_independent_ruler = { set_truce = { who = PREV years = 2 } }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_conq_bastion years = 8 }
+			save_event_target_as = ateoe_conq_seat_prov
+		}
+		spawn_unit = {
+			province = event_target:ateoe_conq_seat_prov
+			home = event_target:ateoe_conq_seat_prov
+			owner = THIS
+			troops = { light_infantry = { 1800 1800 } heavy_infantry = { 600 600 } archers = { 600 600 } }
+			earmark = ateoe_conq_guard
+			attrition = 0
+			cannot_inherit = yes
+			disband_on_peace = no
+			maintenance_multiplier = 0
+			reinforces = yes
+		}
+	}
+}
+
+# scope = the (future) Scourge. Landless: give him back his home seat (or a fitting county of his region) with a
+# host. Swallowed by a liege: independent again. Remembers his home seat.
+ateoe_conq_ensure_land_effect = {
+	if = {
+		limit = { is_landed = yes }
+		if = { limit = { has_character_flag = ateoe_conq_kim } capital_scope = { set_province_flag = ateoe_conq_home_kim } }
+		if = { limit = { has_character_flag = ateoe_conq_sanmin } capital_scope = { set_province_flag = ateoe_conq_home_sanmin } }
+		if = { limit = { has_character_flag = ateoe_conq_otter } capital_scope = { set_province_flag = ateoe_conq_home_otter } }
+		if = { limit = { has_character_flag = ateoe_conq_canoe } capital_scope = { set_province_flag = ateoe_conq_home_canoe } }
+		if = { limit = { has_character_flag = ateoe_conq_kelly } capital_scope = { set_province_flag = ateoe_conq_home_kelly } }
+		if = { limit = { has_character_flag = ateoe_conq_deer } capital_scope = { set_province_flag = ateoe_conq_home_deer } }
+		if = { limit = { has_character_flag = ateoe_conq_madan } capital_scope = { set_province_flag = ateoe_conq_home_madan } }
+		if = { limit = { has_character_flag = ateoe_conq_parma } capital_scope = { set_province_flag = ateoe_conq_home_parma } }
+		if = { limit = { independent = no } set_defacto_liege = THIS }
+	}
+	else = {
+		save_event_target_as = ateoe_conq_seat_who
+		if = {
+			limit = { has_character_flag = ateoe_conq_kim }
+			if = {
+				limit = { any_province = { has_province_flag = ateoe_conq_home_kim } }
+				random_province = { limit = { has_province_flag = ateoe_conq_home_kim } save_event_target_as = ateoe_conq_seat_prov }
+			}
+			else = {
+				random_province = { limit = { ateoe_conq_seed_prov_kim = yes } save_event_target_as = ateoe_conq_seat_prov }
+			}
+		}
+		if = {
+			limit = { has_character_flag = ateoe_conq_sanmin }
+			if = {
+				limit = { any_province = { has_province_flag = ateoe_conq_home_sanmin } }
+				random_province = { limit = { has_province_flag = ateoe_conq_home_sanmin } save_event_target_as = ateoe_conq_seat_prov }
+			}
+			else = {
+				random_province = { limit = { ateoe_conq_seed_prov_sanmin = yes } save_event_target_as = ateoe_conq_seat_prov }
+			}
+		}
+		if = {
+			limit = { has_character_flag = ateoe_conq_otter }
+			if = {
+				limit = { any_province = { has_province_flag = ateoe_conq_home_otter } }
+				random_province = { limit = { has_province_flag = ateoe_conq_home_otter } save_event_target_as = ateoe_conq_seat_prov }
+			}
+			else = {
+				random_province = { limit = { ateoe_conq_seed_prov_base = yes owner = { ateoe_conq_otter_region_ruler_trigger = yes } } save_event_target_as = ateoe_conq_seat_prov }
+			}
+		}
+		if = {
+			limit = { has_character_flag = ateoe_conq_canoe }
+			if = {
+				limit = { any_province = { has_province_flag = ateoe_conq_home_canoe } }
+				random_province = { limit = { has_province_flag = ateoe_conq_home_canoe } save_event_target_as = ateoe_conq_seat_prov }
+			}
+			else = {
+				random_province = { limit = { ateoe_conq_seed_prov_canoe = yes } save_event_target_as = ateoe_conq_seat_prov }
+			}
+		}
+		if = {
+			limit = { has_character_flag = ateoe_conq_kelly }
+			if = {
+				limit = { any_province = { has_province_flag = ateoe_conq_home_kelly } }
+				random_province = { limit = { has_province_flag = ateoe_conq_home_kelly } save_event_target_as = ateoe_conq_seat_prov }
+			}
+			else = {
+				random_province = { limit = { ateoe_conq_seed_prov_kelly = yes } save_event_target_as = ateoe_conq_seat_prov }
+			}
+		}
+		if = {
+			limit = { has_character_flag = ateoe_conq_deer }
+			if = {
+				limit = { any_province = { has_province_flag = ateoe_conq_home_deer } }
+				random_province = { limit = { has_province_flag = ateoe_conq_home_deer } save_event_target_as = ateoe_conq_seat_prov }
+			}
+			else = {
+				random_province = { limit = { ateoe_conq_seed_prov_deer = yes } save_event_target_as = ateoe_conq_seat_prov }
+			}
+		}
+		if = {
+			limit = { has_character_flag = ateoe_conq_madan }
+			if = {
+				limit = { any_province = { has_province_flag = ateoe_conq_home_madan } }
+				random_province = { limit = { has_province_flag = ateoe_conq_home_madan } save_event_target_as = ateoe_conq_seat_prov }
+			}
+			else = {
+				random_province = { limit = { ateoe_conq_seed_prov_madan = yes } save_event_target_as = ateoe_conq_seat_prov }
+			}
+		}
+		if = {
+			limit = { has_character_flag = ateoe_conq_parma }
+			if = {
+				limit = { any_province = { has_province_flag = ateoe_conq_home_parma } }
+				random_province = { limit = { has_province_flag = ateoe_conq_home_parma } save_event_target_as = ateoe_conq_seat_prov }
+			}
+			else_if = {
+				limit = { any_province = { ateoe_conq_seed_prov_parma = yes } }
+				random_province = { limit = { ateoe_conq_seed_prov_parma = yes } save_event_target_as = ateoe_conq_seat_prov }
+			}
+			else = {
+				random_province = { limit = { ateoe_conq_seed_prov_parma_fallback = yes } save_event_target_as = ateoe_conq_seat_prov }
+			}
+		}
+		event_target:ateoe_conq_seat_prov = { county = { grant_title = event_target:ateoe_conq_seat_who } }
+		if = { limit = { independent = no } set_defacto_liege = THIS }
+		spawn_unit = {
+			province = event_target:ateoe_conq_seat_prov
+			home = event_target:ateoe_conq_seat_prov
+			owner = THIS
+			troops = { light_infantry = { 2000 2000 } archers = { 800 800 } light_cavalry = { 400 400 } }
+			earmark = ateoe_conq_guard
+			attrition = 0
+			cannot_inherit = yes
+			disband_on_peace = no
+			maintenance_multiplier = 0
+		}
+	}
+}
+
+# v3 ROTURA: destroy every kingdom and empire title this character holds (scope = character).
+# Loops safely up to 40 times so even a Scourge who conquered dozens of kingdoms shatters down to counties/duchies only.
+ateoe_conq_shatter_effect = {
+	while = {
+		count = 40
+		limit = {
+			any_demesne_title = { lower_tier_than = KING }
+			any_demesne_title = {
+				OR = {
+					tier = KING
+					tier = EMPEROR
+				}
+				is_landless_type_title = no
+				controls_religion = no
+				holy_order = no
+				mercenary = no
+			}
+		}
+		random_demesne_title = {
+			limit = {
+				OR = {
+					tier = KING
+					tier = EMPEROR
+				}
+				is_landless_type_title = no
+				controls_religion = no
+				holy_order = no
+				mercenary = no
+			}
+			destroy_landed_title = THIS
+		}
+	}
+}
+
+# v3 ROTURA: the fallen realm keeps no duchy title but the capital one (flagged ateoe_conq_keep).
+ateoe_conq_shatter_duchies_effect = {
+	while = {
+		count = 40
+		limit = {
+			any_demesne_title = { tier = COUNT }
+			any_demesne_title = {
+				tier = DUKE
+				NOT = { has_title_flag = ateoe_conq_keep }
+				is_landless_type_title = no
+				controls_religion = no
+				holy_order = no
+				mercenary = no
+			}
+		}
+		random_demesne_title = {
+			limit = {
+				tier = DUKE
+				NOT = { has_title_flag = ateoe_conq_keep }
+				is_landless_type_title = no
+				controls_religion = no
+				holy_order = no
+				mercenary = no
+			}
+			destroy_landed_title = THIS
+		}
+	}
+}
+
+
+############################################################################
+# STORY TARGETS, CUMULATIVE STAGE STAMPS (stg_1..16), DEDUPLICATOR & SELF-HEALING STORY WATCHDOG
+############################################################################
+
+# THIS = a living Conqueror. Refreshes all global event targets used by narrative localisation so text never renders blank.
+ateoe_conq_refresh_story_targets_effect = {
+	hidden_effect = {
+		set_global_flag = ateoe_conq_active
+		if = {
+			limit = {
+				ateoe_conq_is_active_scourge = yes
+				NOT = { event_target:ateoe_conq_scourge = { ateoe_conq_is_active_scourge = yes } }
+			}
+			save_global_event_target_as = ateoe_conq_scourge
+		}
+		if = {
+			limit = { has_character_flag = ateoe_conq_kim }
+			save_global_event_target_as = ateoe_conq_kim_scourge
+			if = {
+				limit = { any_province = { has_province_flag = ateoe_conq_home_kim } }
+				random_province = { limit = { has_province_flag = ateoe_conq_home_kim } save_global_event_target_as = ateoe_conq_kim_home }
+			}
+			else_if = {
+				limit = { is_landed = yes }
+				capital_scope = { set_province_flag = ateoe_conq_home_kim save_global_event_target_as = ateoe_conq_kim_home }
+			}
+		}
+		if = {
+			limit = { has_character_flag = ateoe_conq_sanmin }
+			save_global_event_target_as = ateoe_conq_sanmin_hero
+			if = {
+				limit = { any_province = { has_province_flag = ateoe_conq_home_sanmin } }
+				random_province = { limit = { has_province_flag = ateoe_conq_home_sanmin } save_global_event_target_as = ateoe_conq_sanmin_home }
+			}
+			else_if = {
+				limit = { is_landed = yes }
+				capital_scope = { set_province_flag = ateoe_conq_home_sanmin save_global_event_target_as = ateoe_conq_sanmin_home }
+			}
+		}
+		if = {
+			limit = { has_character_flag = ateoe_conq_otter }
+			save_global_event_target_as = ateoe_conq_otter_scourge
+		}
+		if = {
+			limit = { has_character_flag = ateoe_conq_canoe }
+			save_global_event_target_as = ateoe_conq_canoe_chief
+			if = {
+				limit = { any_province = { has_province_flag = ateoe_conq_home_canoe } }
+				random_province = { limit = { has_province_flag = ateoe_conq_home_canoe } save_global_event_target_as = ateoe_conq_canoe_home }
+			}
+			else_if = {
+				limit = { is_landed = yes }
+				capital_scope = { set_province_flag = ateoe_conq_home_canoe save_global_event_target_as = ateoe_conq_canoe_home }
+			}
+			# Save-compat backfill for Canoe lieutenants if loaded from a pre-16ch save
+			if = {
+				limit = { NOT = { event_target:ateoe_conq_canoe_lt1 = { always = yes } } }
+				if = {
+					limit = { any_character = { has_character_flag = ateoe_conq_lt_canoe } }
+					random_character = { limit = { has_character_flag = ateoe_conq_lt_canoe } save_global_event_target_as = ateoe_conq_canoe_lt1 }
+				}
+				else_if = {
+					limit = { has_character_flag = ateoe_conq_crowned }
+					save_global_event_target_as = ateoe_conq_canoe_lt1
+				}
+			}
+			if = {
+				limit = { NOT = { event_target:ateoe_conq_canoe_lt2 = { always = yes } } }
+				if = {
+					limit = { any_character = { has_character_flag = ateoe_conq_lt_canoe NOT = { character = event_target:ateoe_conq_canoe_lt1 } } }
+					random_character = { limit = { has_character_flag = ateoe_conq_lt_canoe NOT = { character = event_target:ateoe_conq_canoe_lt1 } } save_global_event_target_as = ateoe_conq_canoe_lt2 }
+				}
+				else_if = {
+					limit = { event_target:ateoe_conq_canoe_lt1 = { always = yes } }
+					event_target:ateoe_conq_canoe_lt1 = { save_global_event_target_as = ateoe_conq_canoe_lt2 }
+				}
+			}
+			if = {
+				limit = { NOT = { event_target:ateoe_conq_canoe_lt3 = { always = yes } } }
+				if = {
+					limit = { any_character = { has_character_flag = ateoe_conq_lt_canoe NOT = { character = event_target:ateoe_conq_canoe_lt1 } NOT = { character = event_target:ateoe_conq_canoe_lt2 } } }
+					random_character = { limit = { has_character_flag = ateoe_conq_lt_canoe NOT = { character = event_target:ateoe_conq_canoe_lt1 } NOT = { character = event_target:ateoe_conq_canoe_lt2 } } save_global_event_target_as = ateoe_conq_canoe_lt3 }
+				}
+				else_if = {
+					limit = { event_target:ateoe_conq_canoe_lt2 = { always = yes } }
+					event_target:ateoe_conq_canoe_lt2 = { save_global_event_target_as = ateoe_conq_canoe_lt3 }
+				}
+			}
+			if = {
+				limit = { NOT = { event_target:ateoe_conq_canoe_lt4 = { always = yes } } }
+				if = {
+					limit = { any_character = { has_character_flag = ateoe_conq_lt_canoe NOT = { character = event_target:ateoe_conq_canoe_lt1 } NOT = { character = event_target:ateoe_conq_canoe_lt2 } NOT = { character = event_target:ateoe_conq_canoe_lt3 } } }
+					random_character = { limit = { has_character_flag = ateoe_conq_lt_canoe NOT = { character = event_target:ateoe_conq_canoe_lt1 } NOT = { character = event_target:ateoe_conq_canoe_lt2 } NOT = { character = event_target:ateoe_conq_canoe_lt3 } } save_global_event_target_as = ateoe_conq_canoe_lt4 }
+				}
+				else_if = {
+					limit = { event_target:ateoe_conq_canoe_lt3 = { always = yes } }
+					event_target:ateoe_conq_canoe_lt3 = { save_global_event_target_as = ateoe_conq_canoe_lt4 }
+				}
+			}
+		}
+		if = {
+			limit = { has_character_flag = ateoe_conq_kelly }
+			save_global_event_target_as = ateoe_conq_kelly_scourge
+			if = {
+				limit = { any_province = { has_province_flag = ateoe_conq_home_kelly } }
+				random_province = { limit = { has_province_flag = ateoe_conq_home_kelly } save_global_event_target_as = ateoe_conq_kelly_home }
+			}
+			else_if = {
+				limit = { is_landed = yes }
+				capital_scope = { set_province_flag = ateoe_conq_home_kelly save_global_event_target_as = ateoe_conq_kelly_home }
+			}
+		}
+		if = {
+			limit = { has_character_flag = ateoe_conq_deer }
+			save_global_event_target_as = ateoe_conq_deer_scourge
+			if = {
+				limit = { any_province = { has_province_flag = ateoe_conq_home_deer } }
+				random_province = { limit = { has_province_flag = ateoe_conq_home_deer } save_global_event_target_as = ateoe_conq_deer_home }
+			}
+			else_if = {
+				limit = { is_landed = yes }
+				capital_scope = { set_province_flag = ateoe_conq_home_deer save_global_event_target_as = ateoe_conq_deer_home }
+			}
+		}
+		if = {
+			limit = { has_character_flag = ateoe_conq_madan }
+			save_global_event_target_as = ateoe_conq_madan_scourge
+			if = {
+				limit = { any_province = { has_province_flag = ateoe_conq_home_madan } }
+				random_province = { limit = { has_province_flag = ateoe_conq_home_madan } save_global_event_target_as = ateoe_conq_madan_home }
+			}
+			else_if = {
+				limit = { is_landed = yes }
+				capital_scope = { set_province_flag = ateoe_conq_home_madan save_global_event_target_as = ateoe_conq_madan_home }
+			}
+		}
+		if = {
+			limit = { has_character_flag = ateoe_conq_parma }
+			save_global_event_target_as = ateoe_conq_parma_scourge
+			if = {
+				limit = { any_province = { has_province_flag = ateoe_conq_home_parma } }
+				random_province = { limit = { has_province_flag = ateoe_conq_home_parma } save_global_event_target_as = ateoe_conq_parma_home }
+			}
+			else_if = {
+				limit = { is_landed = yes }
+				capital_scope = { set_province_flag = ateoe_conq_home_parma save_global_event_target_as = ateoe_conq_parma_home }
+			}
+		}
+	}
+}
+
+ateoe_conq_hop_stamp_effect = {
+	clr_character_flag = ateoe_conq_hop_ts
+	set_character_flag = ateoe_conq_hop_ts
+	ateoe_conq_refresh_story_targets_effect = yes
+}
+
+ateoe_conq_mark_stg_1_effect = { set_character_flag = ateoe_conq_stg_1 ateoe_conq_hop_stamp_effect = yes }
+ateoe_conq_mark_stg_2_effect = { set_character_flag = ateoe_conq_stg_1 set_character_flag = ateoe_conq_stg_2 ateoe_conq_hop_stamp_effect = yes }
+ateoe_conq_mark_stg_3_effect = { set_character_flag = ateoe_conq_stg_1 set_character_flag = ateoe_conq_stg_2 set_character_flag = ateoe_conq_stg_3 ateoe_conq_hop_stamp_effect = yes }
+ateoe_conq_mark_stg_4_effect = { set_character_flag = ateoe_conq_stg_1 set_character_flag = ateoe_conq_stg_2 set_character_flag = ateoe_conq_stg_3 set_character_flag = ateoe_conq_stg_4 ateoe_conq_hop_stamp_effect = yes }
+ateoe_conq_mark_stg_5_effect = { set_character_flag = ateoe_conq_stg_1 set_character_flag = ateoe_conq_stg_2 set_character_flag = ateoe_conq_stg_3 set_character_flag = ateoe_conq_stg_4 set_character_flag = ateoe_conq_stg_5 ateoe_conq_hop_stamp_effect = yes }
+ateoe_conq_mark_stg_6_effect = { set_character_flag = ateoe_conq_stg_1 set_character_flag = ateoe_conq_stg_2 set_character_flag = ateoe_conq_stg_3 set_character_flag = ateoe_conq_stg_4 set_character_flag = ateoe_conq_stg_5 set_character_flag = ateoe_conq_stg_6 ateoe_conq_hop_stamp_effect = yes }
+ateoe_conq_mark_stg_7_effect = { ateoe_conq_mark_stg_6_effect = yes set_character_flag = ateoe_conq_stg_7 }
+ateoe_conq_mark_stg_8_effect = { ateoe_conq_mark_stg_7_effect = yes set_character_flag = ateoe_conq_stg_8 }
+ateoe_conq_mark_stg_9_effect = { ateoe_conq_mark_stg_8_effect = yes set_character_flag = ateoe_conq_stg_9 }
+ateoe_conq_mark_stg_10_effect = { ateoe_conq_mark_stg_9_effect = yes set_character_flag = ateoe_conq_stg_10 }
+ateoe_conq_mark_stg_11_effect = { ateoe_conq_mark_stg_10_effect = yes set_character_flag = ateoe_conq_stg_11 }
+ateoe_conq_mark_stg_12_effect = { ateoe_conq_mark_stg_11_effect = yes set_character_flag = ateoe_conq_stg_12 }
+ateoe_conq_mark_stg_13_effect = { ateoe_conq_mark_stg_12_effect = yes set_character_flag = ateoe_conq_stg_13 }
+ateoe_conq_mark_stg_14_effect = { ateoe_conq_mark_stg_13_effect = yes set_character_flag = ateoe_conq_stg_14 }
+ateoe_conq_mark_stg_15_effect = { ateoe_conq_mark_stg_14_effect = yes set_character_flag = ateoe_conq_stg_15 }
+ateoe_conq_mark_stg_16_effect = { ateoe_conq_mark_stg_15_effect = yes set_character_flag = ateoe_conq_stg_16 }
+
+# THIS = duplicate clone of a Conqueror. Retires it silently so its queued events drop without firing duplicate chapters or a Rotura.
+ateoe_conq_retire_duplicate_effect = {
+	clr_character_flag = ateoe_conq_kim
+	clr_character_flag = ateoe_conq_sanmin
+	clr_character_flag = ateoe_conq_otter
+	clr_character_flag = ateoe_conq_canoe
+	clr_character_flag = ateoe_conq_kelly
+	clr_character_flag = ateoe_conq_deer
+	clr_character_flag = ateoe_conq_madan
+	clr_character_flag = ateoe_conq_parma
+	clr_character_flag = ateoe_conq_scourge
+	clr_character_flag = ateoe_conq_crowned
+	clr_character_flag = ateoe_conq_wd_on
+	clr_character_flag = ateoe_conq_dyn_on
+	set_character_flag = ateoe_conq_collapsed
+	remove_trait = ateoe_conq_destiny
+	remove_character_modifier = ateoe_conq_scourge_mod
+	remove_character_modifier = ateoe_conq_scourge_mod_3
+	remove_character_modifier = ateoe_conq_scourge_mod_2
+	remove_character_modifier = ateoe_conq_scourge_mod_1
+	remove_character_modifier = ateoe_conq_reinforce_cd
+	disband_event_forces = ateoe_conq_troops
+	disband_event_forces = ateoe_conq_fleet
+	disband_event_forces = ateoe_conq_guard
+	disband_event_forces = ateoe_conq_uprising
+	disband_event_forces = ateoe_conq_landing
+	disband_event_forces = ateoe_conq_blitz
+}
+
+# Any scope: heals savegames where two copies of the same Conqueror type were spawned simultaneously.
+ateoe_conq_dedup_effect = {
+	hidden_effect = {
+		if = {
+			limit = { any_playable_ruler = { count = 2 has_character_flag = ateoe_conq_kim is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } } }
+			if = {
+				limit = { e_ateoe_conq_kim = { has_holder = yes holder_scope = { is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } has_character_flag = ateoe_conq_kim } } }
+				e_ateoe_conq_kim = { holder_scope = { save_event_target_as = ateoe_conq_keep_kim } }
+			}
+			else_if = {
+				limit = { event_target:ateoe_conq_kim_scourge = { is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } has_character_flag = ateoe_conq_kim } }
+				event_target:ateoe_conq_kim_scourge = { save_event_target_as = ateoe_conq_keep_kim }
+			}
+			else = {
+				random_playable_ruler = { limit = { has_character_flag = ateoe_conq_kim is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } } save_event_target_as = ateoe_conq_keep_kim }
+			}
+			any_playable_ruler = {
+				limit = { has_character_flag = ateoe_conq_kim is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } NOT = { character = event_target:ateoe_conq_keep_kim } }
+				ateoe_conq_retire_duplicate_effect = yes
+			}
+			event_target:ateoe_conq_keep_kim = {
+				if = { limit = { has_character_flag = ateoe_conq_crowned NOT = { any_owned_bloodline = { always = yes } } } create_bloodline = { type = ateoe_conq_kim_ember } }
+				ateoe_conq_refresh_story_targets_effect = yes
+			}
+		}
+		if = {
+			limit = { any_playable_ruler = { count = 2 has_character_flag = ateoe_conq_sanmin is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } } }
+			if = {
+				limit = { e_ateoe_conq_sanmin = { has_holder = yes holder_scope = { is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } has_character_flag = ateoe_conq_sanmin } } }
+				e_ateoe_conq_sanmin = { holder_scope = { save_event_target_as = ateoe_conq_keep_sanmin } }
+			}
+			else_if = {
+				limit = { event_target:ateoe_conq_sanmin_hero = { is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } has_character_flag = ateoe_conq_sanmin } }
+				event_target:ateoe_conq_sanmin_hero = { save_event_target_as = ateoe_conq_keep_sanmin }
+			}
+			else = {
+				random_playable_ruler = { limit = { has_character_flag = ateoe_conq_sanmin is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } } save_event_target_as = ateoe_conq_keep_sanmin }
+			}
+			any_playable_ruler = {
+				limit = { has_character_flag = ateoe_conq_sanmin is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } NOT = { character = event_target:ateoe_conq_keep_sanmin } }
+				ateoe_conq_retire_duplicate_effect = yes
+			}
+			event_target:ateoe_conq_keep_sanmin = {
+				if = { limit = { has_character_flag = ateoe_conq_crowned NOT = { any_owned_bloodline = { always = yes } } } create_bloodline = { type = ateoe_conq_sanmin_bl } }
+				ateoe_conq_refresh_story_targets_effect = yes
+			}
+		}
+		if = {
+			limit = { any_playable_ruler = { count = 2 has_character_flag = ateoe_conq_otter is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } } }
+			if = {
+				limit = { e_ateoe_conq_otter = { has_holder = yes holder_scope = { is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } has_character_flag = ateoe_conq_otter } } }
+				e_ateoe_conq_otter = { holder_scope = { save_event_target_as = ateoe_conq_keep_otter } }
+			}
+			else_if = {
+				limit = { event_target:ateoe_conq_otter_scourge = { is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } has_character_flag = ateoe_conq_otter } }
+				event_target:ateoe_conq_otter_scourge = { save_event_target_as = ateoe_conq_keep_otter }
+			}
+			else = {
+				random_playable_ruler = { limit = { has_character_flag = ateoe_conq_otter is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } } save_event_target_as = ateoe_conq_keep_otter }
+			}
+			any_playable_ruler = {
+				limit = { has_character_flag = ateoe_conq_otter is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } NOT = { character = event_target:ateoe_conq_keep_otter } }
+				ateoe_conq_retire_duplicate_effect = yes
+			}
+			event_target:ateoe_conq_keep_otter = {
+				if = { limit = { has_character_flag = ateoe_conq_crowned NOT = { any_owned_bloodline = { always = yes } } } create_bloodline = { type = ateoe_conq_otter_bl } }
+				ateoe_conq_refresh_story_targets_effect = yes
+			}
+		}
+		if = {
+			limit = { any_playable_ruler = { count = 2 has_character_flag = ateoe_conq_canoe is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } } }
+			if = {
+				limit = { e_ateoe_conq_canoe = { has_holder = yes holder_scope = { is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } has_character_flag = ateoe_conq_canoe } } }
+				e_ateoe_conq_canoe = { holder_scope = { save_event_target_as = ateoe_conq_keep_canoe } }
+			}
+			else_if = {
+				limit = { event_target:ateoe_conq_canoe_chief = { is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } has_character_flag = ateoe_conq_canoe } }
+				event_target:ateoe_conq_canoe_chief = { save_event_target_as = ateoe_conq_keep_canoe }
+			}
+			else = {
+				random_playable_ruler = { limit = { has_character_flag = ateoe_conq_canoe is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } } save_event_target_as = ateoe_conq_keep_canoe }
+			}
+			any_playable_ruler = {
+				limit = { has_character_flag = ateoe_conq_canoe is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } NOT = { character = event_target:ateoe_conq_keep_canoe } }
+				ateoe_conq_retire_duplicate_effect = yes
+			}
+			event_target:ateoe_conq_keep_canoe = {
+				if = { limit = { has_character_flag = ateoe_conq_crowned NOT = { any_owned_bloodline = { always = yes } } } create_bloodline = { type = ateoe_conq_canoe_bl } }
+				ateoe_conq_refresh_story_targets_effect = yes
+			}
+		}
+		if = {
+			limit = { any_playable_ruler = { count = 2 has_character_flag = ateoe_conq_kelly is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } } }
+			if = {
+				limit = { e_ateoe_conq_kelly = { has_holder = yes holder_scope = { is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } has_character_flag = ateoe_conq_kelly } } }
+				e_ateoe_conq_kelly = { holder_scope = { save_event_target_as = ateoe_conq_keep_kelly } }
+			}
+			else_if = {
+				limit = { event_target:ateoe_conq_kelly_scourge = { is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } has_character_flag = ateoe_conq_kelly } }
+				event_target:ateoe_conq_kelly_scourge = { save_event_target_as = ateoe_conq_keep_kelly }
+			}
+			else = {
+				random_playable_ruler = { limit = { has_character_flag = ateoe_conq_kelly is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } } save_event_target_as = ateoe_conq_keep_kelly }
+			}
+			any_playable_ruler = {
+				limit = { has_character_flag = ateoe_conq_kelly is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } NOT = { character = event_target:ateoe_conq_keep_kelly } }
+				ateoe_conq_retire_duplicate_effect = yes
+			}
+			event_target:ateoe_conq_keep_kelly = {
+				if = { limit = { has_character_flag = ateoe_conq_crowned NOT = { any_owned_bloodline = { always = yes } } } create_bloodline = { type = ateoe_conq_kelly_bl } }
+				ateoe_conq_refresh_story_targets_effect = yes
+			}
+		}
+		if = {
+			limit = { any_playable_ruler = { count = 2 has_character_flag = ateoe_conq_deer is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } } }
+			if = {
+				limit = { e_ateoe_conq_deer = { has_holder = yes holder_scope = { is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } has_character_flag = ateoe_conq_deer } } }
+				e_ateoe_conq_deer = { holder_scope = { save_event_target_as = ateoe_conq_keep_deer } }
+			}
+			else_if = {
+				limit = { event_target:ateoe_conq_deer_scourge = { is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } has_character_flag = ateoe_conq_deer } }
+				event_target:ateoe_conq_deer_scourge = { save_event_target_as = ateoe_conq_keep_deer }
+			}
+			else = {
+				random_playable_ruler = { limit = { has_character_flag = ateoe_conq_deer is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } } save_event_target_as = ateoe_conq_keep_deer }
+			}
+			any_playable_ruler = {
+				limit = { has_character_flag = ateoe_conq_deer is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } NOT = { character = event_target:ateoe_conq_keep_deer } }
+				ateoe_conq_retire_duplicate_effect = yes
+			}
+			event_target:ateoe_conq_keep_deer = {
+				if = { limit = { has_character_flag = ateoe_conq_crowned NOT = { any_owned_bloodline = { always = yes } } } create_bloodline = { type = ateoe_conq_deer_bl } }
+				ateoe_conq_refresh_story_targets_effect = yes
+			}
+		}
+		if = {
+			limit = { any_playable_ruler = { count = 2 has_character_flag = ateoe_conq_madan is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } } }
+			if = {
+				limit = { e_ateoe_conq_madan = { has_holder = yes holder_scope = { is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } has_character_flag = ateoe_conq_madan } } }
+				e_ateoe_conq_madan = { holder_scope = { save_event_target_as = ateoe_conq_keep_madan } }
+			}
+			else_if = {
+				limit = { event_target:ateoe_conq_madan_scourge = { is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } has_character_flag = ateoe_conq_madan } }
+				event_target:ateoe_conq_madan_scourge = { save_event_target_as = ateoe_conq_keep_madan }
+			}
+			else = {
+				random_playable_ruler = { limit = { has_character_flag = ateoe_conq_madan is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } } save_event_target_as = ateoe_conq_keep_madan }
+			}
+			any_playable_ruler = {
+				limit = { has_character_flag = ateoe_conq_madan is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } NOT = { character = event_target:ateoe_conq_keep_madan } }
+				ateoe_conq_retire_duplicate_effect = yes
+			}
+			event_target:ateoe_conq_keep_madan = {
+				if = { limit = { has_character_flag = ateoe_conq_crowned NOT = { any_owned_bloodline = { always = yes } } } create_bloodline = { type = ateoe_conq_madan_bl } }
+				ateoe_conq_refresh_story_targets_effect = yes
+			}
+		}
+		if = {
+			limit = { any_playable_ruler = { count = 2 has_character_flag = ateoe_conq_parma is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } } }
+			if = {
+				limit = { e_ateoe_conq_parma = { has_holder = yes holder_scope = { is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } has_character_flag = ateoe_conq_parma } } }
+				e_ateoe_conq_parma = { holder_scope = { save_event_target_as = ateoe_conq_keep_parma } }
+			}
+			else_if = {
+				limit = { event_target:ateoe_conq_parma_scourge = { is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } has_character_flag = ateoe_conq_parma } }
+				event_target:ateoe_conq_parma_scourge = { save_event_target_as = ateoe_conq_keep_parma }
+			}
+			else = {
+				random_playable_ruler = { limit = { has_character_flag = ateoe_conq_parma is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } } save_event_target_as = ateoe_conq_keep_parma }
+			}
+			any_playable_ruler = {
+				limit = { has_character_flag = ateoe_conq_parma is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { has_character_flag = ateoe_conq_lieutenant } NOT = { character = event_target:ateoe_conq_keep_parma } }
+				ateoe_conq_retire_duplicate_effect = yes
+			}
+			event_target:ateoe_conq_keep_parma = {
+				if = { limit = { has_character_flag = ateoe_conq_crowned NOT = { any_owned_bloodline = { always = yes } } } create_bloodline = { type = ateoe_conq_parma_bl } }
+				ateoe_conq_refresh_story_targets_effect = yes
+			}
+		}
+	}
+}
+
+# THIS = a living, uncollapsed Conqueror. Dispatches the exact next unplayed stage (1..16) for THIS's type.
+ateoe_conq_dispatch_next_stage_effect = {
+	hidden_effect = {
+		ateoe_conq_hop_stamp_effect = yes
+		if = {
+			limit = { has_character_flag = ateoe_conq_kim }
+			if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_1 } } character_event = { id = ateoe_conq_kim.1 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_2 } } character_event = { id = ateoe_conq_kim.2 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_3 } } character_event = { id = ateoe_conq_kim.3 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_4 } } character_event = { id = ateoe_conq_kim.4 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_5 } } character_event = { id = ateoe_conq_kim.5 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_6 } } character_event = { id = ateoe_conq_kim.6 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_7 } } character_event = { id = ateoe_conq_kim.7 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_8 } } character_event = { id = ateoe_conq_kim.8 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_9 } } character_event = { id = ateoe_conq_kim.9 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_10 } } character_event = { id = ateoe_conq_kim.10 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_11 } } character_event = { id = ateoe_conq_kim.11 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_12 } } character_event = { id = ateoe_conq_kim.12 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_13 } } character_event = { id = ateoe_conq_kim.13 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_14 } } character_event = { id = ateoe_conq_kim.14 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_15 } } character_event = { id = ateoe_conq_kim.15 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_16 } } character_event = { id = ateoe_conq_kim.16 } }
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_conq_sanmin }
+			if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_1 } } character_event = { id = ateoe_conq_sanmin.1 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_2 } } character_event = { id = ateoe_conq_sanmin.2 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_3 } } character_event = { id = ateoe_conq_sanmin.3 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_4 } } character_event = { id = ateoe_conq_sanmin.4 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_5 } } character_event = { id = ateoe_conq_sanmin.5 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_6 } } character_event = { id = ateoe_conq_sanmin.6 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_7 } } character_event = { id = ateoe_conq_sanmin.7 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_8 } } character_event = { id = ateoe_conq_sanmin.8 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_9 } } character_event = { id = ateoe_conq_sanmin.9 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_10 } } character_event = { id = ateoe_conq_sanmin.10 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_11 } } character_event = { id = ateoe_conq_sanmin.11 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_12 } } character_event = { id = ateoe_conq_sanmin.12 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_13 } } character_event = { id = ateoe_conq_sanmin.13 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_14 } } character_event = { id = ateoe_conq_sanmin.14 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_15 } } character_event = { id = ateoe_conq_sanmin.15 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_16 } } character_event = { id = ateoe_conq_sanmin.16 } }
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_conq_otter }
+			# Anyone carrying ateoe_conq_otter was created by otter.1, so Stage 1 is always complete.
+			set_character_flag = ateoe_conq_stg_1
+			if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_2 } } character_event = { id = ateoe_conq_otter.2 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_3 } } character_event = { id = ateoe_conq_otter.3 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_4 } } character_event = { id = ateoe_conq_otter.4 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_5 } } character_event = { id = ateoe_conq_otter.5 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_6 } } character_event = { id = ateoe_conq_otter.20 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_7 } } character_event = { id = ateoe_conq_otter.6 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_8 } } character_event = { id = ateoe_conq_otter.7 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_9 } } character_event = { id = ateoe_conq_otter.34 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_10 } } character_event = { id = ateoe_conq_otter.35 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_11 } } character_event = { id = ateoe_conq_otter.8 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_12 } } character_event = { id = ateoe_conq_otter.9 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_13 } } character_event = { id = ateoe_conq_otter.22 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_14 } } character_event = { id = ateoe_conq_otter.23 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_15 } } character_event = { id = ateoe_conq_otter.24 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_16 } } character_event = { id = ateoe_conq_otter.26 } }
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_conq_canoe }
+			if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_1 } } character_event = { id = ateoe_conq_canoe.1 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_2 } } character_event = { id = ateoe_conq_canoe.2 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_3 } } character_event = { id = ateoe_conq_canoe.3 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_4 } } character_event = { id = ateoe_conq_canoe.4 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_5 } } character_event = { id = ateoe_conq_canoe.5 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_6 } } character_event = { id = ateoe_conq_canoe.6 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_7 } } character_event = { id = ateoe_conq_canoe.7 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_8 } } character_event = { id = ateoe_conq_canoe.8 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_9 } } character_event = { id = ateoe_conq_canoe.9 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_10 } } character_event = { id = ateoe_conq_canoe.10 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_11 } } character_event = { id = ateoe_conq_canoe.11 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_12 } } character_event = { id = ateoe_conq_canoe.12 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_13 } } character_event = { id = ateoe_conq_canoe.13 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_14 } } character_event = { id = ateoe_conq_canoe.14 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_15 } } character_event = { id = ateoe_conq_canoe.15 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_16 } } character_event = { id = ateoe_conq_canoe.16 } }
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_conq_kelly }
+			if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_1 } } character_event = { id = ateoe_conq_kelly.1 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_2 } } character_event = { id = ateoe_conq_kelly.2 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_3 } } character_event = { id = ateoe_conq_kelly.3 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_4 } } character_event = { id = ateoe_conq_kelly.4 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_5 } } character_event = { id = ateoe_conq_kelly.5 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_6 } } character_event = { id = ateoe_conq_kelly.6 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_7 } } character_event = { id = ateoe_conq_kelly.7 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_8 } } character_event = { id = ateoe_conq_kelly.8 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_9 } } character_event = { id = ateoe_conq_kelly.9 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_10 } } character_event = { id = ateoe_conq_kelly.10 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_11 } } character_event = { id = ateoe_conq_kelly.11 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_12 } } character_event = { id = ateoe_conq_kelly.12 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_13 } } character_event = { id = ateoe_conq_kelly.13 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_14 } } character_event = { id = ateoe_conq_kelly.14 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_15 } } character_event = { id = ateoe_conq_kelly.15 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_16 } } character_event = { id = ateoe_conq_kelly.16 } }
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_conq_deer }
+			if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_1 } } character_event = { id = ateoe_conq_deer.1 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_2 } } character_event = { id = ateoe_conq_deer.2 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_3 } } character_event = { id = ateoe_conq_deer.3 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_4 } } character_event = { id = ateoe_conq_deer.4 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_5 } } character_event = { id = ateoe_conq_deer.5 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_6 } } character_event = { id = ateoe_conq_deer.6 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_7 } } character_event = { id = ateoe_conq_deer.7 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_8 } } character_event = { id = ateoe_conq_deer.8 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_9 } } character_event = { id = ateoe_conq_deer.9 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_10 } } character_event = { id = ateoe_conq_deer.10 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_11 } } character_event = { id = ateoe_conq_deer.11 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_12 } } character_event = { id = ateoe_conq_deer.12 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_13 } } character_event = { id = ateoe_conq_deer.13 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_14 } } character_event = { id = ateoe_conq_deer.14 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_15 } } character_event = { id = ateoe_conq_deer.15 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_16 } } character_event = { id = ateoe_conq_deer.16 } }
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_conq_madan }
+			if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_1 } } character_event = { id = ateoe_conq_madan.1 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_2 } } character_event = { id = ateoe_conq_madan.2 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_3 } } character_event = { id = ateoe_conq_madan.3 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_4 } } character_event = { id = ateoe_conq_madan.4 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_5 } } character_event = { id = ateoe_conq_madan.5 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_6 } } character_event = { id = ateoe_conq_madan.6 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_7 } } character_event = { id = ateoe_conq_madan.7 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_8 } } character_event = { id = ateoe_conq_madan.8 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_9 } } character_event = { id = ateoe_conq_madan.9 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_10 } } character_event = { id = ateoe_conq_madan.10 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_11 } } character_event = { id = ateoe_conq_madan.11 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_12 } } character_event = { id = ateoe_conq_madan.12 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_13 } } character_event = { id = ateoe_conq_madan.13 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_14 } } character_event = { id = ateoe_conq_madan.14 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_15 } } character_event = { id = ateoe_conq_madan.15 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_16 } } character_event = { id = ateoe_conq_madan.16 } }
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_conq_parma }
+			if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_1 } } character_event = { id = ateoe_conq_parma.1 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_2 } } character_event = { id = ateoe_conq_parma.2 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_3 } } character_event = { id = ateoe_conq_parma.3 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_4 } } character_event = { id = ateoe_conq_parma.4 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_5 } } character_event = { id = ateoe_conq_parma.5 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_6 } } character_event = { id = ateoe_conq_parma.6 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_7 } } character_event = { id = ateoe_conq_parma.7 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_8 } } character_event = { id = ateoe_conq_parma.8 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_9 } } character_event = { id = ateoe_conq_parma.9 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_10 } } character_event = { id = ateoe_conq_parma.10 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_11 } } character_event = { id = ateoe_conq_parma.11 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_12 } } character_event = { id = ateoe_conq_parma.12 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_13 } } character_event = { id = ateoe_conq_parma.13 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_14 } } character_event = { id = ateoe_conq_parma.14 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_15 } } character_event = { id = ateoe_conq_parma.15 } }
+			else_if = { limit = { NOT = { has_character_flag = ateoe_conq_stg_16 } } character_event = { id = ateoe_conq_parma.16 } }
+		}
+	}
+}
+
+# THIS = a living, uncollapsed Conqueror. Backfills pre-patch saves, grants missing titular Empires, and rescues stalled chains.
+ateoe_conq_story_watchdog_effect = {
+	hidden_effect = {
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { has_character_flag = ateoe_conq_collapsed }
+				NOT = { has_character_flag = ateoe_conq_lieutenant }
+			}
+			ateoe_conq_refresh_story_targets_effect = yes
+			# 1. Backfill stage progress flags on Conquerors loaded from saves created before stg_1..16 existed
+			if = {
+				limit = {
+					NOT = { has_character_flag = ateoe_conq_stg_1 }
+					NOT = { has_character_flag = ateoe_conq_hop_ts }
+				}
+				if = {
+					limit = {
+						OR = {
+							has_character_flag = ateoe_conq_crowned
+							has_character_flag = ateoe_conq_scourge
+						}
+					}
+					ateoe_conq_mark_stg_6_effect = yes
+					if = { limit = { has_character_modifier = ateoe_conq_otter_hollow } ateoe_conq_mark_stg_15_effect = yes }
+					else_if = { limit = { has_character_flag = ateoe_conq_otter_first_dagger } ateoe_conq_mark_stg_12_effect = yes }
+					if = { limit = { has_character_flag = ateoe_conq_parma has_character_modifier = ateoe_conq_parma_bell_ice } ateoe_conq_mark_stg_12_effect = yes }
+					if = { limit = { has_character_flag = ateoe_conq_madan has_character_modifier = ateoe_conq_madan_debt_cancelled } ateoe_conq_mark_stg_10_effect = yes }
+				}
+				else_if = {
+					limit = { has_character_flag = ateoe_conq_omen_3 }
+					ateoe_conq_mark_stg_5_effect = yes
+				}
+				else_if = {
+					limit = { has_character_flag = ateoe_conq_omen_2 }
+					ateoe_conq_mark_stg_4_effect = yes
+				}
+				else_if = {
+					limit = { has_character_flag = ateoe_conq_omen_1 }
+					ateoe_conq_mark_stg_2_effect = yes
+				}
+				else_if = {
+					limit = { has_character_flag = ateoe_conq_otter }
+					ateoe_conq_mark_stg_1_effect = yes
+				}
+				else = {
+					ateoe_conq_hop_stamp_effect = yes
+				}
+			}
+			# 2. Guarantee every crowned Conqueror holds his dedicated titular Empire (with custom flag) and runs war/dynasty engines
+			if = {
+				limit = {
+					OR = {
+						has_character_flag = ateoe_conq_crowned
+						has_character_flag = ateoe_conq_scourge
+						has_character_flag = ateoe_conq_stg_6
+					}
+				}
+				set_character_flag = ateoe_conq_crowned
+				set_character_flag = ateoe_conq_scourge
+				ateoe_conq_found_empire_effect = yes
+			}
+			# 3. Stall detection: if Act I (> 320d) or Act II/III (> 1100d) went silent without advancing, fire the exact next stage
+			if = {
+				limit = {
+					NOT = { has_character_flag = ateoe_conq_stg_6 }
+					had_character_flag = { flag = ateoe_conq_hop_ts days = 320 }
+				}
+				ateoe_conq_shield_effect = yes
+				ateoe_conq_dispatch_next_stage_effect = yes
+			}
+			else_if = {
+				limit = {
+					has_character_flag = ateoe_conq_stg_6
+					NOT = { has_character_flag = ateoe_conq_stg_16 }
+					had_character_flag = { flag = ateoe_conq_hop_ts days = 1450 }
+				}
+				ateoe_conq_shield_effect = yes
+				ateoe_conq_dispatch_next_stage_effect = yes
+			}
+		}
+	}
+}

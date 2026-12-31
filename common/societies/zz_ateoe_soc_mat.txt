@@ -1,0 +1,196 @@
+# AWU - Plan 07: The Crimson Mat (ateoe_crimson_mat)
+ateoe_crimson_mat = {
+	primary_attribute = stewardship
+	is_secret = yes
+	criminal = yes
+	devil_worshipper = no
+	opinion_to_other_members = +10
+	opinion_per_rank_above = +5
+	opinion_to_pretenders = -25
+	opinion_to_perceived_members = -20
+	sound = secret_cults_interface
+	society_ranks_gfx = secret_ranks
+	society_influence = yes
+	active = { OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" } }
+	indestructible = yes
+
+	can_join_society = {
+		hidden_trigger = {
+			NAND = {
+				ai = yes
+				is_society_rank_full = { society = ateoe_crimson_mat rank = 1 }
+			}
+			NOT = { has_character_flag = society_join_block }
+			NOT = { trait = incapable }
+		}
+		age = 16
+		prisoner = no
+		NOT = { trait = zealous }
+		OR = {
+			trait = gamer
+			stewardship = 10
+			intrigue = 10
+			trait = greedy
+			trait = hedonist
+			trait = deceitful
+			trait = ambitious
+			trait = cynical
+			is_patrician = yes
+		}
+	}
+
+	show_society = {
+		age = 16
+		OR = {
+			society_member_of = ateoe_crimson_mat
+			stewardship = 8
+			intrigue = 10
+			trait = gamer
+			trait = greedy
+			trait = hedonist
+			trait = deceitful
+			trait = ambitious
+			trait = cynical
+			is_patrician = yes
+		}
+	}
+	potential = {
+		age = 16
+		OR = {
+			society_member_of = ateoe_crimson_mat
+			ai = no
+			is_playable = yes
+			is_ruler = yes
+		}
+	}
+
+	society_rank = {
+		level = 1
+		limit = 80
+		startup_limit = 25
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = ateoe_crimson_mat
+					FROM = { is_society_discovered = yes }
+				}
+			}
+			stewardship = 1
+			global_tax_modifier = 0.03
+		}
+		decisions = {
+			ateoe_mat_open_den
+			ateoe_mat_wager_ring
+			ateoe_soc_mat_read_chronicle
+		}
+	}
+
+	society_rank = {
+		level = 2
+		limit = 80
+		startup_limit = 12
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = ateoe_crimson_mat
+					FROM = { is_society_discovered = yes }
+				}
+			}
+			stewardship = 1
+			intrigue = 1
+			global_tax_modifier = 0.05
+		}
+		decisions = {
+			ateoe_mat_usury_loan
+			ateoe_mat_loaded_dice
+		}
+	}
+
+	society_rank = {
+		level = 3
+		limit = 25
+		startup_limit = 5
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = ateoe_crimson_mat
+					FROM = { is_society_discovered = yes }
+				}
+			}
+			stewardship = 2
+			intrigue = 1
+			global_tax_modifier = 0.08
+			plot_power_modifier = 0.08
+		}
+		decisions = {
+			ateoe_mat_rig_tournament
+			ateoe_mat_fix_war
+		}
+	}
+
+	society_rank = {
+		level = 4
+		limit = 5
+		startup_limit = 1
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = ateoe_crimson_mat
+					FROM = { is_society_discovered = yes }
+				}
+			}
+			stewardship = 3
+			intrigue = 2
+			global_tax_modifier = 0.12
+			monthly_character_prestige = 0.25
+		}
+		decisions = {
+			ateoe_mat_crown_table
+		}
+	}
+
+	plots = { }
+
+	monthly_currency_gain = {
+		name = currency_name_ateoe_crimson_mat
+		per_attribute = { name = stewardship value = 0.5 }
+		has_trait = { trait = gamer value = 4 }
+		has_trait = { trait = greedy value = 3 }
+		has_trait = { trait = deceitful value = 2 }
+		has_trait = { trait = hedonist value = 2 }
+		has_trait = { trait = shrewd value = 2 }
+		has_trait = { trait = socializer value = 2 }
+		has_trait = { trait = ambitious value = 1 }
+		has_trait = { trait = arbitrary value = 1 }
+		has_trait = { trait = temperate value = -2 }
+		has_trait = { trait = honest value = -2 }
+		society_rank = { rank = 4 value = 10 }
+	}
+
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = { factor = 1.6 trait = gamer }
+		modifier = { factor = 1.5 trait = greedy }
+		modifier = { factor = 1.3 trait = shrewd }
+	}
+
+	startup_populate = {
+		trigger = {
+			ai = yes
+			age = 16
+			is_in_society = no
+			controls_religion = no
+			prisoner = no
+			NOT = { trait = zealous }
+			OR = {
+				trait = gamer
+				stewardship = 10
+				trait = greedy
+				trait = hedonist
+				is_patrician = yes
+			}
+		}
+	}
+}

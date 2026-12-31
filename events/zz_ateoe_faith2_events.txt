@@ -1,0 +1,2078 @@
+# ATEO Expanded - faith-specific rites and flavour (zz_ateoe_faith2_*).
+# Complements the generic living faith system (ateoe_faith); does not repeat its festival, pilgrimage or omen events.
+# Blocks of ten ids per faith:
+#   10 Shenist  20 Gongye Shenjiao  30 Weizzane  40 Eastern Lightning  50 Wokou
+#   60 kanenone   70 kamuy_michi          80 Cao Dai   90 Kaharingan         100 Makasol
+# Chain events fire from the signature decisions in decisions/zz_ateoe_faith2_decisions.txt.
+# Random flavour events (13 22 33 43 52 62 72 82 92 102) fire from the ateoe_faith2_pulse list
+# (common/on_actions/zz_ateoe_faith2_on_actions.txt) and share a hidden 5-year cooldown.
+
+namespace = ateoe_faith2
+
+#################################################################
+# SHENIST - the Celestial Bureaucracy
+#################################################################
+
+# The medium delivers the Celestial Court's answer (from ateoe_f2_shen_memorial)
+character_event = {
+	id = ateoe_faith2.10
+	desc = ateoe_f2_10_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { is_landed = yes }
+
+	immediate = {
+		capital_scope = { save_event_target_as = ateoe_f2_cap }
+		father_even_if_dead = { save_event_target_as = ateoe_f2_ancestor }
+	}
+
+	option = {
+		name = ateoe_f2_10_a
+		prestige = 20
+		piety = 10
+		capital_scope = {
+			remove_province_modifier = ateoe_f2_shen_new_city_god
+			add_province_modifier = { name = ateoe_f2_shen_new_city_god years = 10 }
+		}
+		custom_tooltip = { text = ateoe_f2_shen_judged_tt }
+		hidden_tooltip = {
+			random_list = {
+				65 = { character_event = { id = ateoe_faith2.11 days = 365 random = 60 } }
+				35 = { character_event = { id = ateoe_faith2.12 days = 365 random = 60 } }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_f2_10_b
+		trigger = {
+			father_even_if_dead = { is_alive = no }
+			scaled_wealth = { value = 0.2 min = 15 max = 150 }
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -150 }
+		prestige = 60
+		add_character_modifier = { name = ateoe_f2_shen_ancestor_god years = 20 }
+		capital_scope = {
+			remove_province_modifier = ateoe_f2_shen_new_city_god
+			add_province_modifier = { name = ateoe_f2_shen_new_city_god years = 10 }
+		}
+		custom_tooltip = { text = ateoe_f2_shen_judged_tt }
+		hidden_tooltip = {
+			random_list = {
+				65 = { character_event = { id = ateoe_faith2.11 days = 365 random = 60 } }
+				35 = { character_event = { id = ateoe_faith2.12 days = 365 random = 60 } }
+			}
+		}
+		ai_chance = {
+			factor = 1.5
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+	option = {
+		name = ateoe_f2_10_c
+		piety = 25
+		prestige = -10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_f2_10_d
+		scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		piety = -40
+		ai_chance = {
+			factor = 0.2
+			modifier = { factor = 10 trait = cynical }
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+}
+
+# The new City God proves worthy
+character_event = {
+	id = ateoe_faith2.11
+	desc = ateoe_f2_11_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { is_landed = yes }
+
+	immediate = {
+		capital_scope = { save_event_target_as = ateoe_f2_cap }
+	}
+
+	option = {
+		name = ateoe_f2_11_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 80 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -80 }
+		prestige = 20
+		piety = 20
+		capital_scope = {
+			add_province_modifier = { name = ateoe_f2_shen_heaven_favour years = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_f2_11_b
+		prestige = 40
+		piety = -10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+}
+
+# The deposed god's grudge
+character_event = {
+	id = ateoe_faith2.12
+	desc = ateoe_f2_12_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { is_landed = yes }
+
+	immediate = {
+		capital_scope = { save_event_target_as = ateoe_f2_cap }
+	}
+
+	option = {
+		name = ateoe_f2_12_a
+		piety = 20
+		prestige = -30
+		capital_scope = { remove_province_modifier = ateoe_f2_shen_new_city_god }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = humble }
+		}
+	}
+	option = {
+		name = ateoe_f2_12_b
+		prestige = 10
+		capital_scope = {
+			add_province_modifier = { name = ateoe_f2_shen_heaven_wrath years = 3 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = stubborn }
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+	option = {
+		name = ateoe_f2_12_c
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 150 }
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -150 }
+		piety = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Random: hungry ghosts of the ruins in the Ghost Month
+character_event = {
+	id = ateoe_faith2.13
+	desc = ateoe_f2_13_desc
+	picture = GFX_evt_ateoe_c2_faith_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = xianghuo
+			religion = xianghuo
+		}
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_f2_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		capital_scope = { save_event_target_as = ateoe_f2_cap }
+	}
+
+	option = {
+		name = ateoe_f2_13_a
+		trigger = {
+			scaled_wealth = { value = 0.3 min = 20 max = 200 }
+		}
+		scaled_wealth = { value = -0.3 min = -20 max = -200 }
+		piety = 50
+		capital_scope = {
+			add_province_modifier = { name = ateoe_f2_shen_pudu years = 5 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = charitable }
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_f2_13_b
+		piety = 10
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_f2_13_c
+		piety = -20
+		capital_scope = {
+			add_province_modifier = { name = ateoe_f2_shen_restless_ghosts years = 3 }
+		}
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 5 trait = cynical }
+			modifier = { factor = 3 trait = greedy }
+		}
+	}
+}
+
+#################################################################
+# GONGYE SHENJIAO - the Great Electrician and the Iron Road
+#################################################################
+
+# The rails beneath the ash (from ateoe_f2_gong_uncover_iron)
+character_event = {
+	id = ateoe_faith2.20
+	desc = ateoe_f2_20_desc
+	picture = GFX_evt_ateoe_c2_faith_church
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { is_landed = yes }
+
+	immediate = {
+		capital_scope = { save_event_target_as = ateoe_f2_cap }
+	}
+
+	option = {
+		name = ateoe_f2_20_a
+		trigger = {
+			scaled_wealth = { value = 0.3 min = 20 max = 200 }
+		}
+		scaled_wealth = { value = -0.3 min = -20 max = -200 }
+		piety = 30
+		capital_scope = {
+			remove_province_modifier = ateoe_f2_gong_iron_road
+			add_province_modifier = { name = ateoe_f2_gong_iron_road years = 15 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = diligent }
+		}
+	}
+	option = {
+		name = ateoe_f2_20_b
+		scaled_wealth = { value = 0.3 min = 20 max = 200 }
+		piety = -40
+		ai_chance = {
+			factor = 0.5
+			modifier = { factor = 4 trait = greedy }
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_f2_20_c
+		piety = 10
+		custom_tooltip = { text = ateoe_f2_20_c_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_faith2.21 days = 30 random = 30 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = brave }
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+}
+
+# Waking the engine's heart
+character_event = {
+	id = ateoe_faith2.21
+	desc = ateoe_f2_21_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { is_landed = yes }
+
+	immediate = {
+		capital_scope = { save_event_target_as = ateoe_f2_cap }
+	}
+
+	option = {
+		name = ateoe_f2_21_a
+		random_list = {
+			50 = {
+				modifier = { factor = 1.5 trait = brave }
+				custom_tooltip = { text = ateoe_f2_21_wake_tt }
+				prestige = 100
+				piety = 50
+				add_character_modifier = { name = ateoe_f2_gong_engine_awoken years = 10 }
+				capital_scope = {
+					remove_province_modifier = ateoe_f2_gong_engine_shrine
+					add_province_modifier = { name = ateoe_f2_gong_engine_shrine years = 10 }
+				}
+			}
+			30 = {
+				custom_tooltip = { text = ateoe_f2_21_sputter_tt }
+				piety = 20
+			}
+			20 = {
+				custom_tooltip = { text = ateoe_f2_21_burst_tt }
+				prestige = 30
+				piety = 20
+				add_trait = wounded
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = brave }
+			modifier = { factor = 0.2 trait = craven }
+		}
+	}
+	option = {
+		name = ateoe_f2_21_b
+		random_list = {
+			50 = {
+				custom_tooltip = { text = ateoe_f2_21_wake_tt }
+				prestige = 40
+				piety = 25
+				capital_scope = {
+					remove_province_modifier = ateoe_f2_gong_engine_shrine
+					add_province_modifier = { name = ateoe_f2_gong_engine_shrine years = 10 }
+				}
+			}
+			50 = {
+				custom_tooltip = { text = ateoe_f2_21_burst_far_tt }
+				piety = 10
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = craven }
+		}
+	}
+	option = {
+		name = ateoe_f2_21_c
+		piety = 20
+		capital_scope = {
+			remove_province_modifier = ateoe_f2_gong_engine_shrine
+			add_province_modifier = { name = ateoe_f2_gong_engine_shrine years = 10 }
+		}
+		ai_chance = {
+			factor = 0.5
+			modifier = { factor = 2 trait = patient }
+		}
+	}
+}
+
+# Random: voices from the Ninth Sky
+character_event = {
+	id = ateoe_faith2.22
+	desc = ateoe_f2_22_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = gongye_shenjiao
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_f2_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_f2_22_a
+		piety = 40
+		random = {
+			chance = 10
+			if = {
+				limit = { NOT = { trait = zealous } }
+				remove_trait = cynical
+				add_trait = zealous
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_f2_22_b
+		piety = -5
+		add_character_modifier = { name = ateoe_f2_gong_listening years = 5 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 learning = 12 }
+		}
+	}
+	option = {
+		name = ateoe_f2_22_c
+		prestige = 30
+		piety = -60
+		random_list = {
+			60 = {
+				custom_tooltip = { text = ateoe_f2_22_silence_tt }
+			}
+			25 = {
+				custom_tooltip = { text = ateoe_f2_22_dread_tt }
+				add_character_modifier = { name = ateoe_f2_gong_sky_dread years = 5 }
+			}
+			15 = {
+				custom_tooltip = { text = ateoe_f2_22_dread_tt }
+				add_trait = stressed
+			}
+		}
+		ai_chance = {
+			factor = 0.05
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+}
+
+#################################################################
+# WEIZZANE - the treasures of the Cakravarti
+#################################################################
+
+# The pale lord of the forest (from ateoe_f2_weiz_seek_elephant)
+character_event = {
+	id = ateoe_faith2.30
+	desc = ateoe_f2_30_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { is_landed = yes }
+
+	option = {
+		name = ateoe_f2_30_a
+		trigger = {
+			scaled_wealth = { value = 0.3 min = 20 max = 200 }
+		}
+		scaled_wealth = { value = -0.3 min = -20 max = -200 }
+		piety = 10
+		custom_tooltip = { text = ateoe_f2_30_brought_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_faith2.31 days = 30 random = 30 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_f2_30_b
+		piety = 10
+		random_list = {
+			60 = {
+				modifier = { factor = 2 learning = 14 }
+				custom_tooltip = { text = ateoe_f2_30_brought_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_faith2.31 days = 30 random = 30 }
+				}
+			}
+			40 = {
+				custom_tooltip = { text = ateoe_f2_30_fled_tt }
+				prestige = -20
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 learning = 14 }
+		}
+	}
+	option = {
+		name = ateoe_f2_30_c
+		prestige = 10
+		piety = -20
+		random_list = {
+			50 = {
+				custom_tooltip = { text = ateoe_f2_30_brought_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_faith2.31 days = 30 random = 30 }
+				}
+			}
+			50 = {
+				custom_tooltip = { text = ateoe_f2_30_killed_tt }
+				piety = -50
+				prestige = -30
+			}
+		}
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 3 trait = wroth }
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+}
+
+# The Lord of the White Elephant enters the capital
+character_event = {
+	id = ateoe_faith2.31
+	desc = ateoe_f2_31_desc
+	picture = GFX_evt_ateoe_c2_faith_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { is_landed = yes }
+
+	immediate = {
+		capital_scope = { save_event_target_as = ateoe_f2_cap }
+	}
+
+	option = {
+		name = ateoe_f2_31_a
+		prestige = 50
+		add_character_modifier = { name = ateoe_f2_weiz_white_elephant years = 20 }
+		hidden_tooltip = {
+			random = {
+				chance = 50
+				character_event = { id = ateoe_faith2.32 days = 365 random = 730 }
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_f2_31_b
+		trigger = { independent = yes }
+		prestige = 100
+		piety = 50
+		add_character_modifier = { name = ateoe_f2_weiz_white_elephant years = 20 }
+		add_character_modifier = { name = ateoe_f2_weiz_cakravarti_path years = 10 }
+		any_neighbor_independent_ruler = {
+			limit = { NOT = { religion = ROOT } }
+			opinion = { modifier = opinion_insulted who = ROOT years = 10 }
+		}
+		hidden_tooltip = {
+			random = {
+				chance = 75
+				character_event = { id = ateoe_faith2.32 days = 365 random = 730 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 3 trait = ambitious }
+			modifier = { factor = 2 trait = zealous }
+			modifier = { factor = 0.2 trait = humble }
+		}
+	}
+	option = {
+		name = ateoe_f2_31_c
+		trigger = { independent = no }
+		prestige = 20
+		liege = {
+			opinion = { modifier = opinion_very_grateful who = ROOT years = 15 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = humble }
+			modifier = { factor = 2 trait = content }
+		}
+	}
+	option = {
+		name = ateoe_f2_31_d
+		piety = 100
+		prestige = 10
+		ai_chance = {
+			factor = 0.5
+			modifier = { factor = 3 trait = zealous }
+			modifier = { factor = 2 trait = humble }
+		}
+	}
+}
+
+# A neighbouring king covets the white elephant
+character_event = {
+	id = ateoe_faith2.32
+	desc = ateoe_f2_32_desc
+	picture = GFX_evt_ateoe_c2_faith_church
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		has_character_modifier = ateoe_f2_weiz_white_elephant
+		any_neighbor_independent_ruler = { is_adult = yes }
+	}
+
+	immediate = {
+		random_neighbor_independent_ruler = {
+			limit = { is_adult = yes }
+			save_event_target_as = ateoe_f2_rival_king
+		}
+	}
+
+	option = {
+		name = ateoe_f2_32_a
+		prestige = 30
+		event_target:ateoe_f2_rival_king = {
+			opinion = { modifier = opinion_insulted who = ROOT years = 10 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 2 trait = proud }
+			modifier = { factor = 2 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_f2_32_b
+		prestige = -50
+		remove_character_modifier = ateoe_f2_weiz_white_elephant
+		remove_character_modifier = ateoe_f2_weiz_cakravarti_path
+		event_target:ateoe_f2_rival_king = {
+			opinion = { modifier = opinion_very_grateful who = ROOT years = 15 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 3 trait = craven }
+			modifier = { factor = 2 trait = content }
+		}
+	}
+	option = {
+		name = ateoe_f2_32_c
+		scaled_wealth = { value = 0.4 min = 30 max = 300 }
+		prestige = -30
+		piety = -20
+		remove_character_modifier = ateoe_f2_weiz_white_elephant
+		remove_character_modifier = ateoe_f2_weiz_cakravarti_path
+		event_target:ateoe_f2_rival_king = {
+			opinion = { modifier = opinion_grateful who = ROOT years = 10 }
+		}
+		ai_chance = {
+			factor = 0.5
+			modifier = { factor = 4 trait = greedy }
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+}
+
+# Random: a weizza leaves the world to await Metteyya
+character_event = {
+	id = ateoe_faith2.33
+	desc = ateoe_f2_33_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = weizzane
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_f2_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		capital_scope = { save_event_target_as = ateoe_f2_cap }
+	}
+
+	option = {
+		name = ateoe_f2_33_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 80 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -80 }
+		piety = 50
+		capital_scope = {
+			remove_province_modifier = ateoe_f2_weiz_hermit_shrine
+			add_province_modifier = { name = ateoe_f2_weiz_hermit_shrine years = 10 }
+		}
+		random = {
+			chance = 10
+			add_trait = mystic
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_f2_33_b
+		random_list = {
+			40 = {
+				modifier = {
+					factor = 2
+					OR = {
+						has_character_modifier = ateoe_f2_weiz_white_elephant
+						has_character_modifier = ateoe_f2_weiz_cakravarti_path
+					}
+				}
+				custom_tooltip = { text = ateoe_f2_33_named_tt }
+				prestige = 50
+				add_character_modifier = { name = ateoe_f2_weiz_prophecy years = 10 }
+			}
+			60 = {
+				custom_tooltip = { text = ateoe_f2_33_silent_tt }
+				prestige = -10
+				piety = 10
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = ambitious }
+		}
+	}
+	option = {
+		name = ateoe_f2_33_c
+		piety = -30
+		prestige = 5
+		ai_chance = {
+			factor = 0.2
+			modifier = { factor = 10 trait = cynical }
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+}
+
+#################################################################
+# EASTERN LIGHTNING - the storm vigil and the Red Dragon
+#################################################################
+
+# Lightning out of the east (from ateoe_f2_el_storm_vigil)
+character_event = {
+	id = ateoe_faith2.40
+	desc = ateoe_f2_40_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { is_landed = yes }
+
+	immediate = {
+		capital_scope = { save_event_target_as = ateoe_f2_cap }
+	}
+
+	option = {
+		name = ateoe_f2_40_a
+		prestige = 20
+		random_list = {
+			25 = {
+				custom_tooltip = { text = ateoe_f2_40_struck_tt }
+				hidden_tooltip = { character_event = { id = ateoe_faith2.41 days = 2 } }
+			}
+			20 = {
+				custom_tooltip = { text = ateoe_f2_40_girl_tt }
+				hidden_tooltip = { character_event = { id = ateoe_faith2.42 days = 3 } }
+			}
+			55 = {
+				custom_tooltip = { text = ateoe_f2_40_passes_tt }
+				piety = 40
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 3 trait = zealous }
+			modifier = { factor = 2 trait = brave }
+			modifier = { factor = 0.1 trait = craven }
+		}
+	}
+	option = {
+		name = ateoe_f2_40_b
+		piety = 20
+		random_list = {
+			25 = {
+				custom_tooltip = { text = ateoe_f2_40_girl_tt }
+				hidden_tooltip = { character_event = { id = ateoe_faith2.42 days = 3 } }
+			}
+			75 = {
+				custom_tooltip = { text = ateoe_f2_40_passes_tt }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 3 trait = craven }
+		}
+	}
+	option = {
+		name = ateoe_f2_40_c
+		piety = 10
+		capital_scope = {
+			remove_province_modifier = ateoe_f2_el_storm_revival
+			add_province_modifier = { name = ateoe_f2_el_storm_revival years = 5 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 diplomacy = 12 }
+		}
+	}
+}
+
+# The ruler is marked by the lightning
+character_event = {
+	id = ateoe_faith2.41
+	desc = ateoe_f2_41_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_f2_41_a
+		piety = 150
+		prestige = 50
+		add_character_modifier = { name = ateoe_f2_el_lightning_marked years = 10 }
+		random = {
+			chance = 30
+			add_trait = wounded
+		}
+		random = {
+			chance = 20
+			if = {
+				limit = { NOT = { trait = zealous } }
+				remove_trait = cynical
+				add_trait = zealous
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 0.2 trait = humble }
+		}
+	}
+	option = {
+		name = ateoe_f2_41_b
+		piety = 40
+		prestige = -10
+		random = {
+			chance = 30
+			add_trait = wounded
+		}
+		random = {
+			chance = 20
+			if = {
+				limit = { NOT = { trait = humble } }
+				remove_trait = proud
+				add_trait = humble
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 3 trait = humble }
+		}
+	}
+}
+
+# A young believer is marked by the lightning
+character_event = {
+	id = ateoe_faith2.42
+	desc = ateoe_f2_42_desc
+	picture = GFX_evt_ateoe_c2_faith_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_f2_42_a
+		piety = 60
+		add_character_modifier = { name = ateoe_f2_el_handmaiden years = 10 }
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_f2_42_b
+		piety = 20
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_f2_42_c
+		piety = -40
+		prestige = 10
+		if = {
+			limit = { trait = zealous }
+			piety = -20
+		}
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 4 trait = paranoid }
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+}
+
+# Random: a red dragon is found in the ruins
+character_event = {
+	id = ateoe_faith2.43
+	desc = ateoe_f2_43_desc
+	picture = GFX_evt_ateoe_c2_faith_church
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = eastern_lightning
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_f2_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		capital_scope = { save_event_target_as = ateoe_f2_cap }
+	}
+
+	option = {
+		name = ateoe_f2_43_a
+		piety = 50
+		capital_scope = {
+			remove_province_modifier = ateoe_f2_el_storm_revival
+			add_province_modifier = { name = ateoe_f2_el_storm_revival years = 3 }
+		}
+		random = {
+			chance = 15
+			if = {
+				limit = { NOT = { trait = zealous } }
+				remove_trait = cynical
+				add_trait = zealous
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_f2_43_b
+		prestige = 50
+		piety = -10
+		add_character_modifier = { name = ateoe_f2_el_dragon_trophy years = 10 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+	option = {
+		name = ateoe_f2_43_c
+		scaled_wealth = { value = 0.2 min = 15 max = 120 }
+		piety = -40
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 5 trait = greedy }
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+}
+
+#################################################################
+# WOKOU - the chain-breakers
+#################################################################
+
+# The chain-breakers' oath (from ateoe_f2_wokou_break_chains)
+character_event = {
+	id = ateoe_faith2.50
+	desc = ateoe_f2_50_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { is_landed = yes }
+
+	immediate = {
+		capital_scope = { save_event_target_as = ateoe_f2_cap }
+	}
+
+	option = {
+		name = ateoe_f2_50_a
+		prestige = 30
+		add_character_modifier = { name = ateoe_f2_wokou_free_crews years = 10 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = ambitious }
+			modifier = { factor = 2 war = yes }
+		}
+	}
+	option = {
+		name = ateoe_f2_50_b
+		piety = 20
+		capital_scope = {
+			remove_province_modifier = ateoe_f2_wokou_freed_settlers
+			add_province_modifier = { name = ateoe_f2_wokou_freed_settlers years = 15 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 stewardship = 12 }
+		}
+	}
+	option = {
+		name = ateoe_f2_50_c
+		piety = 60
+		add_character_modifier = { name = ateoe_f2_wokou_free_spirit years = 5 }
+		custom_tooltip = { text = ateoe_f2_50_c_tt }
+		hidden_tooltip = {
+			random = {
+				chance = 60
+				character_event = { id = ateoe_faith2.51 days = 730 random = 730 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+}
+
+# A free crew returns from beyond the horizon
+character_event = {
+	id = ateoe_faith2.51
+	desc = ateoe_f2_51_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { is_landed = yes }
+
+	immediate = {
+		capital_scope = { save_event_target_as = ateoe_f2_cap }
+	}
+
+	option = {
+		name = ateoe_f2_51_a
+		scaled_wealth = { value = 0.4 min = 30 max = 300 }
+		prestige = 20
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+	option = {
+		name = ateoe_f2_51_b
+		prestige = 40
+		piety = 30
+		add_character_modifier = { name = ateoe_f2_wokou_beyond_horizon years = 10 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = charitable }
+		}
+	}
+	option = {
+		name = ateoe_f2_51_c
+		prestige = 20
+		add_character_modifier = { name = ateoe_f2_wokou_free_crews years = 10 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 war = yes }
+		}
+	}
+}
+
+# Random: Granny Mazu's lantern
+character_event = {
+	id = ateoe_faith2.52
+	desc = ateoe_f2_52_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = wokou
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		capital_scope = { port = yes }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_f2_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		capital_scope = { save_event_target_as = ateoe_f2_cap }
+	}
+
+	option = {
+		name = ateoe_f2_52_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 150 }
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -150 }
+		piety = 30
+		capital_scope = {
+			remove_province_modifier = ateoe_f2_wokou_mazu_shrine
+			add_province_modifier = { name = ateoe_f2_wokou_mazu_shrine years = 10 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_f2_52_b
+		piety = 20
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_f2_52_c
+		prestige = 30
+		piety = -20
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 5 trait = cynical }
+		}
+	}
+}
+
+#################################################################
+# kanenone - the hundred and eight days of Amida-Kirisuto
+#################################################################
+
+# The stranger on the road (from ateoe_f2_seirei_108_days)
+character_event = {
+	id = ateoe_faith2.60
+	desc = ateoe_f2_60_desc
+	picture = GFX_evt_ateoe_c2_faith_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { has_character_modifier = ateoe_f2_seirei_walking }
+
+	option = {
+		name = ateoe_f2_60_a
+		random_list = {
+			60 = {
+				custom_tooltip = { text = ateoe_f2_60_village_tt }
+				piety = 60
+				prestige = 20
+			}
+			40 = {
+				custom_tooltip = { text = ateoe_f2_60_lost_tt }
+				prestige = -10
+				add_trait = ill
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = brave }
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_f2_60_b
+		piety = 30
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_f2_60_c
+		prestige = 10
+		piety = -20
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 5 trait = paranoid }
+		}
+	}
+}
+
+# The last bead (108 days after ateoe_f2_seirei_108_days)
+character_event = {
+	id = ateoe_faith2.61
+	desc = ateoe_f2_61_desc
+	picture = GFX_evt_ateoe_c2_faith_church
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	immediate = {
+		remove_character_modifier = ateoe_f2_seirei_walking
+	}
+
+	option = {
+		name = ateoe_f2_61_a
+		trigger = { trait = proud }
+		remove_trait = proud
+		piety = 50
+		random = {
+			chance = 30
+			add_trait = humble
+		}
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_f2_61_b
+		trigger = { trait = greedy }
+		remove_trait = greedy
+		piety = 50
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_f2_61_c
+		trigger = { trait = wroth }
+		remove_trait = wroth
+		piety = 50
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_f2_61_d
+		trigger = {
+			trait = envious
+			NOT = { calc_true_if = { amount = 3 trait = proud trait = greedy trait = wroth } }
+		}
+		remove_trait = envious
+		piety = 50
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_f2_61_e
+		trigger = {
+			trait = lustful
+			NOT = { calc_true_if = { amount = 3 trait = proud trait = greedy trait = wroth trait = envious } }
+		}
+		remove_trait = lustful
+		piety = 50
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_f2_61_f
+		trigger = {
+			trait = gluttonous
+			NOT = { calc_true_if = { amount = 3 trait = proud trait = greedy trait = wroth trait = envious trait = lustful } }
+		}
+		remove_trait = gluttonous
+		piety = 50
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_f2_61_g
+		piety = 100
+		add_character_modifier = { name = ateoe_f2_seirei_walked years = 5 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Random: the Maria Kannon of the hidden believers
+character_event = {
+	id = ateoe_faith2.62
+	desc = ateoe_f2_62_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = kanenone
+			religion = kanenone_reformed
+		}
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_f2_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		capital_scope = { save_event_target_as = ateoe_f2_cap }
+	}
+
+	option = {
+		name = ateoe_f2_62_a
+		piety = 40
+		prestige = 20
+		capital_scope = {
+			remove_province_modifier = ateoe_f2_seirei_maria_kannon
+			add_province_modifier = { name = ateoe_f2_seirei_maria_kannon years = 10 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_f2_62_b
+		piety = 60
+		random = {
+			chance = 15
+			if = {
+				limit = { NOT = { trait = charitable } }
+				remove_trait = greedy
+				add_trait = charitable
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_f2_62_c
+		piety = 10
+		add_character_modifier = { name = ateoe_f2_seirei_private_kannon years = 10 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = shy }
+		}
+	}
+}
+
+#################################################################
+# kamuy_michi - the den of Kimun Kamuy
+#################################################################
+
+# The iron door in the mountain (from ateoe_f2_chinomi_bear_den)
+character_event = {
+	id = ateoe_faith2.70
+	desc = ateoe_f2_70_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_f2_70_a
+		piety = 10
+		custom_tooltip = { text = ateoe_f2_70_enter_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_faith2.71 days = 1 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = brave }
+			modifier = { factor = 0.2 trait = craven }
+		}
+	}
+	option = {
+		name = ateoe_f2_70_b
+		piety = 50
+		add_character_modifier = { name = ateoe_f2_chinomi_kamuy_grace years = 5 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = humble }
+			modifier = { factor = 2 trait = craven }
+		}
+	}
+	option = {
+		name = ateoe_f2_70_c
+		prestige = 10
+		piety = -30
+		set_character_flag = ateoe_f2_chinomi_forced
+		custom_tooltip = { text = ateoe_f2_70_enter_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_faith2.71 days = 1 }
+		}
+		ai_chance = {
+			factor = 0.2
+			modifier = { factor = 0 trait = zealous }
+			modifier = { factor = 3 trait = cynical }
+		}
+	}
+}
+
+# Inside the den
+character_event = {
+	id = ateoe_faith2.71
+	desc = ateoe_f2_71_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_f2_71_a
+		random_list = {
+			70 = {
+				modifier = { factor = 0.5 has_character_flag = ateoe_f2_chinomi_forced }
+				modifier = { factor = 1.5 trait = brave }
+				custom_tooltip = { text = ateoe_f2_71_blessed_tt }
+				piety = 80
+				add_character_modifier = { name = ateoe_f2_chinomi_bear_blessed years = 10 }
+			}
+			30 = {
+				custom_tooltip = { text = ateoe_f2_71_mauled_tt }
+				prestige = 20
+				add_trait = wounded
+			}
+		}
+		clr_character_flag = ateoe_f2_chinomi_forced
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_f2_71_b
+		piety = -20
+		add_character_modifier = { name = ateoe_f2_chinomi_den_relics years = 10 }
+		random_list = {
+			60 = {
+				custom_tooltip = { text = ateoe_f2_71_slept_tt }
+			}
+			40 = {
+				custom_tooltip = { text = ateoe_f2_71_mauled_tt }
+				add_trait = wounded
+			}
+		}
+		clr_character_flag = ateoe_f2_chinomi_forced
+		ai_chance = {
+			factor = 0.5
+			modifier = { factor = 3 trait = greedy }
+			modifier = { factor = 2 learning = 12 }
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_f2_71_c
+		piety = 20
+		prestige = -10
+		clr_character_flag = ateoe_f2_chinomi_forced
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 3 trait = craven }
+		}
+	}
+}
+
+# Random: Repun Kamuy drives a whale ashore
+character_event = {
+	id = ateoe_faith2.72
+	desc = ateoe_f2_72_desc
+	picture = GFX_evt_ateoe_c2_faith_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = kamuy_michi
+			religion = kamuy_michi
+		}
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		any_demesne_province = { port = yes }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_f2_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		random_demesne_province = {
+			limit = { port = yes }
+			save_event_target_as = ateoe_f2_coast
+		}
+	}
+
+	option = {
+		name = ateoe_f2_72_a
+		piety = 30
+		event_target:ateoe_f2_coast = {
+			remove_province_modifier = ateoe_f2_chinomi_whale_feast
+			add_province_modifier = { name = ateoe_f2_chinomi_whale_feast years = 5 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 2 trait = charitable }
+		}
+	}
+	option = {
+		name = ateoe_f2_72_b
+		scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		prestige = 10
+		piety = -20
+		ai_chance = {
+			factor = 0.5
+			modifier = { factor = 4 trait = greedy }
+		}
+	}
+	option = {
+		name = ateoe_f2_72_c
+		piety = 50
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+}
+
+#################################################################
+# CAO DAI - the Five Branches of the Great Way
+#################################################################
+
+# The council under the Divine Eye (from ateoe_f2_caodai_convene_council)
+character_event = {
+	id = ateoe_faith2.80
+	desc = ateoe_f2_80_desc
+	picture = GFX_evt_ateoe_c2_faith_church
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_f2_80_a
+		piety = 60
+		add_character_modifier = { name = ateoe_f2_caodai_presiding years = 5 }
+		hidden_tooltip = {
+			random = {
+				chance = 40
+				character_event = { id = ateoe_faith2.81 days = 3 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_f2_80_b
+		prestige = 30
+		add_character_modifier = { name = ateoe_f2_caodai_five_branches years = 10 }
+		custom_tooltip = {
+			text = ateoe_f2_80_b_tt
+			any_vassal = {
+				limit = { NOT = { religion = ROOT } }
+				opinion = { modifier = opinion_pleased who = ROOT years = 5 }
+			}
+		}
+		hidden_tooltip = {
+			random = {
+				chance = 20
+				character_event = { id = ateoe_faith2.81 days = 3 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 diplomacy = 12 }
+		}
+	}
+}
+
+# A guest denounces the council
+character_event = {
+	id = ateoe_faith2.81
+	desc = ateoe_f2_81_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_f2_81_a
+		piety = 40
+		random = {
+			chance = 10
+			if = {
+				limit = { NOT = { trait = humble } }
+				remove_trait = proud
+				add_trait = humble
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_f2_81_b
+		prestige = 20
+		custom_tooltip = {
+			text = ateoe_f2_81_b_tt
+			any_vassal = {
+				limit = { religion_group = christian }
+				opinion = { modifier = opinion_upset who = ROOT years = 5 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = wroth }
+		}
+	}
+	option = {
+		name = ateoe_f2_81_c
+		custom_tooltip = { text = ateoe_f2_81_c_tt }
+		if = {
+			limit = { learning = 12 }
+			prestige = 50
+			piety = 30
+		}
+		else = {
+			prestige = -30
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0 NOT = { learning = 12 } }
+		}
+	}
+}
+
+# Random: an old-world eye in the ruins
+character_event = {
+	id = ateoe_faith2.82
+	desc = ateoe_f2_82_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = cao_dai
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_f2_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		capital_scope = { save_event_target_as = ateoe_f2_cap }
+	}
+
+	option = {
+		name = ateoe_f2_82_a
+		piety = 30
+		capital_scope = {
+			remove_province_modifier = ateoe_f2_caodai_eye_shrine
+			add_province_modifier = { name = ateoe_f2_caodai_eye_shrine years = 10 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_f2_82_b
+		piety = 60
+		prestige = 10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = humble }
+		}
+	}
+	option = {
+		name = ateoe_f2_82_c
+		piety = -20
+		add_character_modifier = { name = ateoe_f2_caodai_lens_studied years = 5 }
+		ai_chance = {
+			factor = 0.5
+			modifier = { factor = 3 learning = 14 }
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+}
+
+#################################################################
+# KAHARINGAN - the Mamapas Lewu
+#################################################################
+
+# The basir speak in trance (from ateoe_f2_kaha_mamapas_lewu)
+character_event = {
+	id = ateoe_faith2.90
+	desc = ateoe_f2_90_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { is_landed = yes }
+
+	immediate = {
+		capital_scope = { save_event_target_as = ateoe_f2_cap }
+	}
+
+	option = {
+		name = ateoe_f2_90_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 120 }
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -120 }
+		piety = 40
+		capital_scope = {
+			remove_province_modifier = ateoe_f2_kaha_cleansed
+			add_province_modifier = { name = ateoe_f2_kaha_cleansed years = 8 }
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_faith2.91 days = 150 random = 60 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_f2_90_b
+		piety = 20
+		capital_scope = {
+			remove_province_modifier = ateoe_f2_kaha_forbidden_place
+			add_province_modifier = { name = ateoe_f2_kaha_forbidden_place years = 10 }
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_faith2.91 days = 150 random = 60 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_f2_90_c
+		prestige = 20
+		random_list = {
+			60 = {
+				modifier = { factor = 1.5 trait = brave }
+				custom_tooltip = { text = ateoe_f2_90_c_ok_tt }
+				capital_scope = {
+					remove_province_modifier = ateoe_f2_kaha_cleansed
+					add_province_modifier = { name = ateoe_f2_kaha_cleansed years = 8 }
+				}
+				hidden_tooltip = {
+					character_event = { id = ateoe_faith2.91 days = 150 random = 60 }
+				}
+			}
+			40 = {
+				custom_tooltip = { text = ateoe_f2_90_c_bad_tt }
+				piety = -20
+				capital_scope = {
+					remove_province_modifier = ateoe_f2_kaha_spirits_angered
+					add_province_modifier = { name = ateoe_f2_kaha_spirits_angered years = 5 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 0.5
+			modifier = { factor = 3 trait = brave }
+			modifier = { factor = 0 trait = craven }
+		}
+	}
+}
+
+# The hornbill returns
+character_event = {
+	id = ateoe_faith2.91
+	desc = ateoe_f2_91_desc
+	picture = GFX_evt_ateoe_c2_faith_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { is_landed = yes }
+
+	option = {
+		name = ateoe_f2_91_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 80 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -80 }
+		prestige = 40
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+	option = {
+		name = ateoe_f2_91_b
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 120 }
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -120 }
+		prestige = 10
+		custom_tooltip = {
+			text = ateoe_f2_91_b_tt
+			any_vassal = {
+				limit = { religion = ROOT }
+				opinion = { modifier = opinion_pleased who = ROOT years = 5 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = gregarious }
+		}
+	}
+	option = {
+		name = ateoe_f2_91_c
+		piety = 30
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Random: the young men ask to revive the ngayau
+character_event = {
+	id = ateoe_faith2.92
+	desc = ateoe_f2_92_desc
+	picture = GFX_evt_ateoe_c2_faith_church
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = kaharingan
+			religion = kaharingan_reformed
+		}
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_f2_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_f2_92_a
+		piety = 30
+		prestige = -10
+		add_character_modifier = { name = ateoe_f2_kaha_tumbang_anoi years = 10 }
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 2 trait = kind }
+			modifier = { factor = 2 trait = just }
+		}
+	}
+	option = {
+		name = ateoe_f2_92_b
+		prestige = 20
+		add_character_modifier = { name = ateoe_f2_kaha_young_warriors years = 5 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 war = yes }
+		}
+	}
+	option = {
+		name = ateoe_f2_92_c
+		prestige = 40
+		piety = -10
+		any_neighbor_independent_ruler = {
+			opinion = { modifier = opinion_angry who = ROOT years = 5 }
+		}
+		ai_chance = {
+			factor = 0.2
+			modifier = { factor = 4 trait = cruel }
+			modifier = { factor = 0 trait = kind }
+		}
+	}
+}
+
+#################################################################
+# MAKASOL - the gifts of Wing
+#################################################################
+
+# Torches along the field (from ateoe_f2_makasol_landing_field)
+character_event = {
+	id = ateoe_faith2.100
+	desc = ateoe_f2_100_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { is_landed = yes }
+
+	immediate = {
+		capital_scope = { save_event_target_as = ateoe_f2_cap }
+	}
+
+	option = {
+		name = ateoe_f2_100_a
+		piety = 20
+		add_character_modifier = { name = ateoe_f2_makasol_godly_conduct years = 5 }
+		random_list = {
+			50 = {
+				custom_tooltip = { text = ateoe_f2_100_wait_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_faith2.101 days = 90 random = 90 }
+				}
+			}
+			50 = {
+				custom_tooltip = { text = ateoe_f2_100_nothing_tt }
+				piety = 20
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 2 trait = patient }
+		}
+	}
+	option = {
+		name = ateoe_f2_100_b
+		prestige = 20
+		random_list = {
+			35 = {
+				custom_tooltip = { text = ateoe_f2_100_wait_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_faith2.101 days = 90 random = 90 }
+				}
+			}
+			65 = {
+				custom_tooltip = { text = ateoe_f2_100_nothing_tt }
+				prestige = -10
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+	option = {
+		name = ateoe_f2_100_c
+		prestige = -10
+		piety = -20
+		ai_chance = {
+			factor = 0.2
+			modifier = { factor = 5 trait = cynical }
+		}
+	}
+}
+
+# A star falls into the reef
+character_event = {
+	id = ateoe_faith2.101
+	desc = ateoe_f2_101_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { is_landed = yes }
+
+	immediate = {
+		capital_scope = { save_event_target_as = ateoe_f2_cap }
+	}
+
+	option = {
+		name = ateoe_f2_101_a
+		piety = 60
+		capital_scope = {
+			remove_province_modifier = ateoe_f2_makasol_shared_gifts
+			add_province_modifier = { name = ateoe_f2_makasol_shared_gifts years = 10 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 2 trait = charitable }
+		}
+	}
+	option = {
+		name = ateoe_f2_101_b
+		scaled_wealth = { value = 0.3 min = 20 max = 200 }
+		prestige = 30
+		piety = -30
+		ai_chance = {
+			factor = 0.5
+			modifier = { factor = 4 trait = greedy }
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_f2_101_c
+		piety = 20
+		add_character_modifier = { name = ateoe_f2_makasol_gift_of_wing years = 10 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 learning = 12 }
+		}
+	}
+}
+
+# Random: a steel house on the reef
+character_event = {
+	id = ateoe_faith2.102
+	desc = ateoe_f2_102_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			religion = makasol
+			religion = makasol_reformed
+		}
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		any_demesne_province = { port = yes }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_f2_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		capital_scope = { save_event_target_as = ateoe_f2_cap }
+	}
+
+	option = {
+		name = ateoe_f2_102_a
+		random_list = {
+			60 = {
+				custom_tooltip = { text = ateoe_f2_102_goods_tt }
+				scaled_wealth = { value = 0.2 min = 15 max = 150 }
+				piety = 20
+				capital_scope = {
+					remove_province_modifier = ateoe_f2_makasol_shared_gifts
+					add_province_modifier = { name = ateoe_f2_makasol_shared_gifts years = 5 }
+				}
+			}
+			40 = {
+				custom_tooltip = { text = ateoe_f2_102_rust_tt }
+				prestige = -10
+				piety = 10
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_f2_102_b
+		piety = 40
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+			modifier = { factor = 2 trait = craven }
+		}
+	}
+	option = {
+		name = ateoe_f2_102_c
+		random_list = {
+			60 = {
+				custom_tooltip = { text = ateoe_f2_102_goods_tt }
+				scaled_wealth = { value = 0.35 min = 25 max = 250 }
+				piety = -30
+			}
+			40 = {
+				custom_tooltip = { text = ateoe_f2_102_rust_tt }
+				prestige = -20
+				piety = -10
+			}
+		}
+		ai_chance = {
+			factor = 0.5
+			modifier = { factor = 4 trait = greedy }
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+}

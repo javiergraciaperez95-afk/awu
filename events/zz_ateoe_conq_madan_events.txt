@@ -1,0 +1,764 @@
+# A World Unmade - Great Conquerors: The Avalanche of Grief (type madan).
+# Inspired by Laxmi Prasad Devkota's Muna Madan: a Nepali householder betrayed on the road to Lhasa,
+# rescued by a casteless Tibetan shepherd, returns to an ash-sealed door and buries Tibet and India in mountain grief.
+# .1 start -> .2-.5 Act I (~2.2y) -> .6 Crowning -> .7-.15 Act II & III (9 chapters -> .37-.45) -> .16 Collapse; .90 The Rotura (16 chapters total).
+
+namespace = ateoe_conq_madan
+
+# Stage 1: The Terrace Above the Fog (narrative .31)
+character_event = {
+	id = ateoe_conq_madan.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_1 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_madan
+		ateoe_conq_mark_stg_1_effect = yes
+		set_character_flag = ateoe_conq_madan
+		set_global_flag = ateoe_conq_spawned_madan
+		set_global_flag = ateoe_conq_seen_madan
+		ateoe_conq_shield_effect = yes
+		if = {
+			limit = { NOT = { culture = nepali } }
+			culture = nepali
+		}
+		if = {
+			limit = {
+				NOT = { religion_group = indian_group }
+				NOT = { religion = vajracharya }
+			}
+			religion = hindu
+		}
+		save_global_event_target_as = ateoe_conq_madan_scourge
+		capital_scope = { save_global_event_target_as = ateoe_conq_madan_home }
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_madan.31 }
+			}
+		}
+		character_event = { id = ateoe_conq_madan.2 days = 150 random = 30 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_madan.31
+	title = ateoe_conq_madan_31_t
+	desc = ateoe_conq_madan_31_d
+	picture = GFX_evt_ateoe_conq_madan_terrace
+	portrait = event_target:ateoe_conq_madan_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_madan_31_a
+	}
+}
+
+# Stage 2: Betrayal on the High Pass (narrative .32)
+character_event = {
+	id = ateoe_conq_madan.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_madan
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_2 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_2_effect = yes
+		set_character_flag = ateoe_conq_omen_1
+		ateoe_conq_omen_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_madan.32 }
+			}
+		}
+		character_event = { id = ateoe_conq_madan.3 days = 150 random = 30 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_madan.32
+	title = ateoe_conq_madan_32_t
+	desc = ateoe_conq_madan_32_d
+	picture = GFX_evt_ateoe_conq_madan_snow
+	portrait = event_target:ateoe_conq_madan_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_madan_32_a
+	}
+}
+
+# Stage 3: The Shepherd of the Whiteout (narrative .33, Lieutenant 1: Tenzin)
+character_event = {
+	id = ateoe_conq_madan.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_madan
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_3 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_3_effect = yes
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = no
+			age = 34
+			culture = utsang
+			religion = gelugpa
+			employer = ROOT
+			attributes = { martial = 9 diplomacy = 8 stewardship = 6 intrigue = 5 learning = 7 }
+		}
+		new_character = {
+			add_trait = tough_soldier
+			add_trait = kind
+			add_trait = brave
+			add_trait = mountain_terrain_leader
+			set_character_flag = ateoe_conq_lt_madan
+			save_global_event_target_as = ateoe_conq_madan_lt1
+			ateoe_conq_lieutenant_effect = yes
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_madan.33 }
+			}
+		}
+		character_event = { id = ateoe_conq_madan.4 days = 150 random = 30 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_madan.33
+	title = ateoe_conq_madan_33_t
+	desc = ateoe_conq_madan_33_d
+	picture = GFX_evt_ateoe_conq_madan_shepherd
+	portrait = event_target:ateoe_conq_madan_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_madan_33_a
+	}
+}
+
+# Stage 4: The Ash-Sealed Door (narrative .34, Lieutenants 2 & 3: Bhimsen and Prithvi)
+character_event = {
+	id = ateoe_conq_madan.4
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_madan
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_4 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_4_effect = yes
+		clr_character_flag = ateoe_conq_omen_1
+		set_character_flag = ateoe_conq_omen_2
+		ateoe_conq_omen_effect = yes
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = no
+			age = 31
+			culture = nepali
+			religion = ROOT
+			employer = ROOT
+			attributes = { martial = 11 diplomacy = 6 stewardship = 5 intrigue = 5 learning = 4 }
+		}
+		new_character = {
+			add_trait = brilliant_strategist
+			add_trait = brave
+			add_trait = aggressive_leader
+			add_trait = mountain_terrain_leader
+			set_character_flag = ateoe_conq_lt_madan
+			save_global_event_target_as = ateoe_conq_madan_lt2
+			ateoe_conq_lieutenant_effect = yes
+		}
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = no
+			age = 29
+			culture = nepali
+			religion = ROOT
+			employer = ROOT
+			attributes = { martial = 10 diplomacy = 7 stewardship = 7 intrigue = 5 learning = 5 }
+		}
+		new_character = {
+			add_trait = skilled_tactician
+			add_trait = stubborn
+			add_trait = organizer
+			add_trait = just
+			set_character_flag = ateoe_conq_lt_madan
+			save_global_event_target_as = ateoe_conq_madan_lt3
+			ateoe_conq_lieutenant_effect = yes
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_madan.34 }
+			}
+		}
+		character_event = { id = ateoe_conq_madan.5 days = 150 random = 30 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_madan.34
+	title = ateoe_conq_madan_34_t
+	desc = ateoe_conq_madan_34_d
+	picture = GFX_evt_ateoe_conq_madan_ash
+	portrait = event_target:ateoe_conq_madan_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_madan_34_a
+	}
+}
+
+# Stage 5: The Mourner's Kukri (narrative .35)
+character_event = {
+	id = ateoe_conq_madan.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_madan
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_5 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_5_effect = yes
+		clr_character_flag = ateoe_conq_omen_2
+		set_character_flag = ateoe_conq_omen_3
+		ateoe_conq_omen_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_madan.35 }
+			}
+		}
+		character_event = { id = ateoe_conq_madan.6 days = 135 random = 25 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_madan.35
+	title = ateoe_conq_madan_35_t
+	desc = ateoe_conq_madan_35_d
+	picture = GFX_evt_ateoe_conq_madan_kukri
+	portrait = event_target:ateoe_conq_madan_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_madan_35_a
+	}
+}
+
+# Stage 6: CROWNING - The Avalanche of Grief (narrative .36)
+character_event = {
+	id = ateoe_conq_madan.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_madan
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_6 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_6_effect = yes
+		if = {
+			limit = { independent = no }
+			set_defacto_liege = THIS
+		}
+		save_global_event_target_as = ateoe_conq_madan_scourge
+		ateoe_conq_crown_effect = yes
+		add_artifact = ateoe_conq_madan_kukri
+		add_character_modifier = { name = ateoe_conq_madan_pass_fury years = 25 }
+		if = {
+			limit = { NOT = { has_global_flag = ateoe_conq_madan_bl_done } }
+			set_global_flag = ateoe_conq_madan_bl_done
+			create_bloodline = { type = ateoe_conq_madan_bl }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_madan.36 }
+			}
+		}
+		character_event = { id = ateoe_conq_madan.7 days = 950 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_madan.36
+	title = ateoe_conq_madan_36_t
+	desc = ateoe_conq_madan_36_d
+	picture = GFX_evt_ateoe_conq_madan_crown
+	portrait = event_target:ateoe_conq_madan_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_madan_36_a
+	}
+}
+
+# Stage 7 (Act II, Chapter 7): The Road Back to Lhasa (narrative .37)
+character_event = {
+	id = ateoe_conq_madan.7
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_madan
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_7 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_7_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_madan.37 }
+			}
+		}
+		character_event = { id = ateoe_conq_madan.8 days = 980 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_madan.37
+	title = ateoe_conq_madan_37_t
+	desc = ateoe_conq_madan_37_d
+	picture = GFX_evt_ateoe_conq_madan_lhasa
+	portrait = event_target:ateoe_conq_madan_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_madan_37_a
+	}
+}
+
+# Stage 8 (Act II, Chapter 8): The Monastery of the High Wind (narrative .42)
+character_event = {
+	id = ateoe_conq_madan.8
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_madan
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_8 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_8_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_madan.42 }
+			}
+		}
+		character_event = { id = ateoe_conq_madan.9 days = 1020 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_madan.42
+	title = ateoe_conq_madan_42_t
+	desc = ateoe_conq_madan_42_d
+	picture = GFX_evt_ateoe_conq_madan_monastery
+	portrait = event_target:ateoe_conq_madan_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_madan_42_a
+	}
+}
+
+# Stage 9 (Act II, Chapter 9): Avalanche on the Ganges (narrative .38)
+character_event = {
+	id = ateoe_conq_madan.9
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_madan
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_9 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_9_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_madan.38 }
+			}
+		}
+		character_event = { id = ateoe_conq_madan.10 days = 1050 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_madan.38
+	title = ateoe_conq_madan_38_t
+	desc = ateoe_conq_madan_38_d
+	picture = GFX_evt_ateoe_conq_madan_ganges
+	portrait = event_target:ateoe_conq_madan_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_madan_38_a
+	}
+}
+
+# Stage 10 (Act II, Chapter 10): The Pure Heart and the Iron Hand (narrative .39)
+character_event = {
+	id = ateoe_conq_madan.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_madan
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_10 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_10_effect = yes
+		add_character_modifier = { name = ateoe_conq_madan_debt_cancelled years = 12 }
+		any_independent_ruler = {
+			limit = {
+				ateoe_conq_madan_tibet_india_trigger = yes
+				NOT = { ateoe_conq_story_char_live = yes }
+			}
+			add_character_modifier = { name = ateoe_conq_fear years = 3 }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_madan.39 }
+			}
+		}
+		character_event = { id = ateoe_conq_madan.11 days = 1050 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_madan.39
+	title = ateoe_conq_madan_39_t
+	desc = ateoe_conq_madan_39_d
+	picture = GFX_evt_ateoe_conq_madan_iron
+	portrait = event_target:ateoe_conq_madan_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_madan_39_a
+	}
+}
+
+# Stage 11 (Act II, Chapter 11): The Silver Scales of Bengal (narrative .43)
+character_event = {
+	id = ateoe_conq_madan.11
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_madan
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_11 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_11_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_madan.43 }
+			}
+		}
+		character_event = { id = ateoe_conq_madan.12 days = 1050 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_madan.43
+	title = ateoe_conq_madan_43_t
+	desc = ateoe_conq_madan_43_d
+	picture = GFX_evt_ateoe_conq_madan_scales
+	portrait = event_target:ateoe_conq_madan_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_madan_43_a
+	}
+}
+
+# Stage 12 (Act III, Chapter 12): The Empty Courtyard (narrative .40)
+character_event = {
+	id = ateoe_conq_madan.12
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_madan
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_12 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_12_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_madan.40 }
+			}
+		}
+		character_event = { id = ateoe_conq_madan.13 days = 1020 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_madan.40
+	title = ateoe_conq_madan_40_t
+	desc = ateoe_conq_madan_40_d
+	picture = GFX_evt_ateoe_conq_madan_courtyard
+	portrait = event_target:ateoe_conq_madan_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_madan_40_a
+	}
+}
+
+# Stage 13 (Act III, Chapter 13): The Shepherd Walks Away (narrative .44, Tenzin departs)
+character_event = {
+	id = ateoe_conq_madan.13
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_madan
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_13 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_13_effect = yes
+		if = {
+			limit = {
+				event_target:ateoe_conq_madan_lt1 = {
+					is_alive = yes
+					NOT = { has_character_flag = ateoe_conq_lt_gone }
+				}
+			}
+			event_target:ateoe_conq_madan_lt1 = {
+				set_character_flag = ateoe_conq_lt_gone
+				remove_character_modifier = ateoe_conq_lieutenant_mod
+				death = { death_reason = death_missing }
+			}
+			ateoe_conq_lt_lost_inc_effect = yes
+			ateoe_conq_tier_effect = yes
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_madan.44 }
+			}
+		}
+		character_event = { id = ateoe_conq_madan.14 days = 980 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_madan.44
+	title = ateoe_conq_madan_44_t
+	desc = ateoe_conq_madan_44_d
+	picture = GFX_evt_ateoe_conq_madan_farewell
+	portrait = event_target:ateoe_conq_madan_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_madan_44_a
+	}
+}
+
+# Stage 14 (Act III, Chapter 14): The Winter of the Two Roofs (narrative .41)
+character_event = {
+	id = ateoe_conq_madan.14
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_madan
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_14 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_14_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_madan.41 }
+			}
+		}
+		character_event = { id = ateoe_conq_madan.15 days = 950 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_madan.41
+	title = ateoe_conq_madan_41_t
+	desc = ateoe_conq_madan_41_d
+	picture = GFX_evt_ateoe_conq_madan_two_roofs
+	portrait = event_target:ateoe_conq_madan_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_madan_41_a
+	}
+}
+
+# Stage 15 (Act III, Chapter 15): Gold in an Empty House (narrative .45)
+character_event = {
+	id = ateoe_conq_madan.15
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_madan
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_15 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_15_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_madan.45 }
+			}
+		}
+		character_event = { id = ateoe_conq_madan.16 days = 950 random = 150 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_madan.45
+	title = ateoe_conq_madan_45_t
+	desc = ateoe_conq_madan_45_d
+	picture = GFX_evt_ateoe_conq_madan_empty_gold
+	portrait = event_target:ateoe_conq_madan_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_madan_45_a
+	}
+}
+
+# Stage 16: Madan dies alone in Muna's cold house. The Rotura follows at once.
+character_event = {
+	id = ateoe_conq_madan.16
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_madan
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_16 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_16_effect = yes
+		save_event_target_as = ateoe_conq_fallen
+		ateoe_conq_collapse_effect = yes
+		death = { death_reason = death_natural }
+	}
+}
+
+# THE ROTURA (ROOT = player, event_target:ateoe_conq_fallen = the dead Scourge)
+narrative_event = {
+	id = ateoe_conq_madan.90
+	title = ateoe_conq_madan_90_t
+	desc = ateoe_conq_madan_90_d
+	picture = GFX_evt_ateoe_conq_madan_rotura
+	portrait = event_target:ateoe_conq_madan_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_madan_90_a
+	}
+}

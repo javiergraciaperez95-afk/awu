@@ -1,0 +1,479 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_menu_03_banca_y_comercio.txt)
+
+decisions = {
+	ateoe_ui_open_banca = {
+		only_playable = yes
+		ai = no
+
+		potential = {
+			is_playable = yes
+			ai = no
+			NOT = { has_character_flag = ateoe_ui_show_banca }
+		}
+		allow = {
+			always = yes
+		}
+		effect = {
+			custom_tooltip = { text = ateoe_ui_open_banca_tt }
+			hidden_tooltip = {
+				set_character_flag = ateoe_ui_show_banca
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ateoe_ui_close_banca = {
+		only_playable = yes
+		ai = no
+
+		potential = {
+			is_playable = yes
+			ai = no
+			has_character_flag = ateoe_ui_show_banca
+		}
+		allow = {
+			always = yes
+		}
+		effect = {
+			custom_tooltip = { text = ateoe_ui_close_banca_tt }
+			hidden_tooltip = {
+				clr_character_flag = ateoe_ui_show_banca
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	ateoe_epi_launch_inquiry = {
+		only_playable = yes
+		ai_check_interval = 48
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_banca }
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { has_character_modifier = ateoe_epi_inquiry_cd }
+			NOT = { has_character_flag = ateoe_epi_inquiry_active }
+			any_demesne_province = {
+				has_disease = yes
+				NOT = { has_province_modifier = ateoe_epi_vector_countered }
+			}
+		}
+		allow = {
+			OR = {
+				scaled_wealth = { value = 0.25 min = 25 max = 150 }
+				AND = { primary_title = { has_law = sanitary_law_2 } scaled_wealth = { value = 0.16 min = 16 max = 98 } }
+			}
+			NOT = { trait = incapable }
+		}
+		effect = {
+			if = {
+				limit = { primary_title = { has_law = sanitary_law_2 } }
+				scaled_wealth = { value = -0.16 min = -98 max = -16 }
+			}
+			else = {
+				scaled_wealth = { value = -0.25 min = -150 max = -25 }
+			}
+			set_character_flag = ateoe_epi_inquiry_active
+			add_character_modifier = { name = ateoe_epi_inquiry_cd years = 3 hidden = yes }
+			character_event = { id = ateoe_epi.100 }
+		}
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 2 learning = 12 }
+			modifier = { factor = 2 capital_scope = { has_disease = yes } }
+		}
+	}
+
+	ateoe_epi_hill_station_retreat = {
+		only_playable = yes
+		ai_check_interval = 48
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_banca }
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { has_character_modifier = ateoe_hill_station_court }
+			NOT = { has_character_modifier = in_seclusion }
+			OR = {
+				capital_scope = { has_disease = yes }
+				capital_scope = { any_neighbor_province = { has_disease = yes } }
+			}
+		}
+		allow = {
+			scaled_wealth = { value = 0.40 min = 50 max = 250 }
+			war = no
+			NOT = { trait = incapable }
+			OR = {
+				any_realm_province = {
+					ateoe_epi_is_highland_retreat_terrain_trigger = yes
+					has_disease = no
+				}
+				wealth = 150
+			}
+		}
+		effect = {
+			scaled_wealth = { value = -0.40 min = -250 max = -50 }
+			character_event = { id = ateoe_epi.150 }
+		}
+		ai_will_do = {
+			factor = 0.20
+			modifier = { factor = 2 OR = { trait = craven trait = paranoid trait = decadent } }
+			modifier = { factor = 0.2 trait = brave }
+			modifier = { factor = 0 NOT = { wealth = 200 } }
+		}
+	}
+
+	ateoe_epi_return_from_hills = {
+		only_playable = yes
+		ai_check_interval = 36
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_banca }
+			has_character_modifier = ateoe_hill_station_court
+		}
+		allow = {
+			always = yes
+		}
+		effect = {
+			character_event = { id = ateoe_epi.165 }
+		}
+		ai_will_do = {
+			factor = 0.1
+			modifier = {
+				factor = 10
+				capital_scope = {
+					has_disease = no
+					NOT = { any_neighbor_province = { has_disease = yes } }
+				}
+			}
+		}
+	}
+
+	ateoe_epi_convene_congress = {
+		only_playable = yes
+		ai_check_interval = 36
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_banca }
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			OR = {
+				higher_real_tier_than = DUKE
+				AND = {
+					real_tier = DUKE
+					OR = {
+						learning = 15
+						society_member_of = ateoe_white_thread
+						society_member_of = ateoe_lantern_archive
+					}
+				}
+			}
+			NOT = { has_character_modifier = ateoe_epi_congress_cd }
+			OR = {
+				any_demesne_province = {
+					OR = {
+						has_disease = yes
+						has_province_modifier = depopulated_1
+						has_province_modifier = depopulated_2
+						has_province_modifier = depopulated_3
+					}
+				}
+				has_character_flag = ateoe_epi_solved_vector
+			}
+		}
+		allow = {
+			war = no
+			scaled_wealth = { value = 0.60 min = 100 max = 400 }
+			prestige = 150
+			NOT = { trait = incapable }
+		}
+		effect = {
+			scaled_wealth = { value = -0.60 min = -400 max = -100 }
+			add_character_modifier = { name = ateoe_epi_congress_cd years = 12 hidden = yes }
+			character_event = { id = ateoe_epi.190 }
+		}
+		ai_will_do = {
+			factor = 0.12
+			modifier = { factor = 3 learning = 15 }
+			modifier = { factor = 2 OR = { society_member_of = ateoe_white_thread society_member_of = ateoe_lantern_archive } }
+			modifier = { factor = 0 NOT = { wealth = 350 } }
+		}
+	}
+
+	ateoe_epi_procure_medicine = {
+		only_playable = yes
+		ai_check_interval = 36
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_banca }
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { has_character_modifier = ateoe_epi_procure_cd }
+		}
+		allow = {
+			wealth = 50
+			NOT = { trait = incapable }
+		}
+		effect = {
+			add_character_modifier = { name = ateoe_epi_procure_cd years = 5 hidden = yes }
+			character_event = { id = ateoe_epi.300 }
+		}
+		ai_will_do = {
+			factor = 0.10
+			modifier = { factor = 4 any_demesne_province = { has_disease = yes } }
+			modifier = { factor = 0 NOT = { wealth = 150 } }
+		}
+	}
+
+	ateoe_epi_upgrade_pharmacopoeia = {
+		only_playable = yes
+		ai_check_interval = 36
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_banca }
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			check_variable = { which = ateoe_epi_case_notes value = 2 }
+			NOT = { has_artifact = ateoe_epi_pharmacopoeia_3 }
+		}
+		allow = {
+			wealth = 80
+			NOT = { trait = incapable }
+		}
+		effect = {
+			wealth = -80
+			character_event = { id = ateoe_epi.415 }
+		}
+		ai_will_do = {
+			factor = 0.5
+		}
+	}
+
+	ateoe_set_tariff_policy = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 36
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_banca }
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			any_realm_province = {
+				ateoe_is_on_any_trade_route_trigger = yes
+			}
+		}
+		allow = {
+			prestige = 50
+			NOT = { trait = incapable }
+			NOT = { has_character_modifier = ateoe_trade_tariff_cd }
+		}
+		effect = {
+			prestige = -50
+			add_character_modifier = { name = ateoe_trade_tariff_cd years = 5 hidden = yes }
+			character_event = { id = ateoe_trade.10 }
+		}
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 3.0 NOT = { ateoe_has_any_tariff_policy_trigger = yes } }
+			modifier = { factor = 0.05 ateoe_has_any_tariff_policy_trigger = yes }
+			modifier = { factor = 2.0 stewardship = 14 }
+		}
+	}
+
+	ateoe_claim_route_monopoly = {
+		only_playable = yes
+		ai_check_interval = 48
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_banca }
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { has_character_modifier = ateoe_trade_monopoly_char }
+			OR = {
+				any_realm_province = {
+					ateoe_is_mega_entrepot_trigger = yes
+				}
+				any_realm_province = {
+					count = 3
+					has_trade_post = yes
+					ateoe_is_on_any_trade_route_trigger = yes
+				}
+			}
+		}
+		allow = {
+			prestige = 300
+			war = no
+			NOT = { trait = incapable }
+			NOT = { has_character_modifier = ateoe_trade_monopoly_cd }
+			trigger_if = {
+				limit = { society_member_of = banking_society }
+				wealth = 300
+			}
+			trigger_else = {
+				wealth = 400
+			}
+		}
+		effect = {
+			if = {
+				limit = { society_member_of = banking_society }
+				wealth = -300
+			}
+			else = {
+				wealth = -400
+			}
+			prestige = -300
+			add_character_modifier = { name = ateoe_trade_monopoly_cd years = 15 hidden = yes }
+			add_character_modifier = { name = ateoe_trade_monopoly_char years = 15 }
+			hidden_effect = {
+				ateoe_trade_activate_monopoly_flag_effect = yes
+				ateoe_trade_recalc_all_routes_effect = yes
+				any_neighbor_independent_ruler = {
+					limit = {
+						any_realm_province = { ateoe_is_on_any_trade_route_trigger = yes }
+					}
+					opinion = { who = ROOT modifier = opinion_ateoe_trade_monopoly_rival years = 15 }
+				}
+			}
+			character_event = { id = ateoe_trade.15 }
+		}
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 2.0 OR = { government = sinic_bureaucracy_government government = bakuhan_government government = merchant_republic_government } }
+			modifier = { factor = 1.8 society_member_of = banking_society }
+			modifier = { factor = 1.5 trait = ambitious }
+			modifier = { factor = 0.2 trait = content }
+			modifier = { factor = 0 NOT = { wealth = 500 } }
+		}
+	}
+
+	ateoe_maritime_patrol_or_privateer = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 36
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_banca }
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			OR = {
+				any_realm_province = { ateoe_is_maritime_trade_route_trigger = yes }
+				government = pirate_government
+				government = barangay_thalassocracy_government
+				society_member_of = ateoe_tide_compact
+			}
+		}
+		allow = {
+			wealth = 120
+			NOT = { trait = incapable }
+			NOT = { has_character_modifier = ateoe_trade_patrol_cd }
+		}
+		effect = {
+			wealth = -120
+			add_character_modifier = { name = ateoe_trade_patrol_cd years = 5 hidden = yes }
+			character_event = { id = ateoe_trade.20 }
+		}
+		ai_will_do = {
+			factor = 0.20
+			modifier = { factor = 3.0 any_realm_province = { has_province_modifier = ateoe_trade_pirate_infested } }
+			modifier = { factor = 2.0 OR = { government = pirate_government government = barangay_thalassocracy_government society_member_of = ateoe_tide_compact } }
+			modifier = { factor = 0 NOT = { wealth = 220 } }
+		}
+	}
+
+	ateoe_launch_grand_expedition = {
+		only_playable = yes
+		is_high_prio = no
+		ai_check_interval = 48
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_banca }
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			any_realm_province = {
+				has_trade_post = yes
+				ateoe_is_on_any_trade_route_trigger = yes
+			}
+		}
+		allow = {
+			wealth = 150
+			war = no
+			NOT = { trait = incapable }
+			NOT = { has_character_modifier = ateoe_trade_expedition_cd }
+		}
+		effect = {
+			wealth = -150
+			add_character_modifier = { name = ateoe_trade_expedition_cd years = 10 hidden = yes }
+			character_event = { id = ateoe_trade.30 }
+		}
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 2.0 stewardship = 14 }
+			modifier = { factor = 1.5 OR = { trait = ambitious trait = diligent trait = greedy } }
+			modifier = { factor = 0 NOT = { wealth = 300 } }
+		}
+	}
+
+	ateoe_open_smuggling_network = {
+		only_playable = yes
+		ai_check_interval = 36
+		potential = {
+			OR = { ai = yes has_character_flag = ateoe_ui_show_banca }
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			OR = {
+				society_member_of = ateoe_night_bazaar
+				intrigue = 14
+			}
+			any_realm_province = { ateoe_is_on_any_trade_route_trigger = yes }
+			OR = {
+				offmap_china = { has_policy = china_isolationist }
+				has_character_modifier = ateoe_tariff_closed
+				any_realm_province = {
+					OR = {
+						has_province_modifier = ateoe_trade_chokepoint_blockade
+						has_province_modifier = ateoe_prov_tariff_closed
+					}
+				}
+				has_global_flag = ateoe_disrupt_malacca
+				has_global_flag = ateoe_disrupt_manila
+				has_global_flag = ateoe_disrupt_fujian
+				has_global_flag = ateoe_disrupt_silk_n
+			}
+		}
+		allow = {
+			wealth = 100
+			prestige = 100
+			NOT = { trait = incapable }
+			NOT = { has_character_modifier = ateoe_trade_smuggle_cd }
+		}
+		effect = {
+			wealth = -100
+			prestige = -100
+			add_character_modifier = { name = ateoe_trade_smuggle_cd years = 8 hidden = yes }
+			add_character_modifier = { name = ateoe_trade_smuggling_char years = 5 }
+			add_character_modifier = { name = ateoe_casa_contraband_profit years = 5 }
+			hidden_effect = {
+				ateoe_trade_activate_smuggle_flag_effect = yes
+				ateoe_trade_recalc_all_routes_effect = yes
+				character_event = { id = ateoe_trade.305 days = 420 random = 360 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 3.0 society_member_of = ateoe_night_bazaar }
+			modifier = { factor = 2.0 trait = deceitful }
+			modifier = { factor = 0.1 trait = honest }
+			modifier = { factor = 0 NOT = { wealth = 200 } }
+		}
+	}
+}

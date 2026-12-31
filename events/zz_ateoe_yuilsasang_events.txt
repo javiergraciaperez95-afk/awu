@@ -1,0 +1,3069 @@
+# A World Unmade - Yuilsasang: the Faith of the Eternal Sun (zz_ateoe_yuilsasang_*).
+# A millennium after the Cataclysm, the hymns, parades and fire-tubes of the northern mountain courts have become
+# sacred ritual and folk religion, half-understood. Founders appear only as myth (the Eternal Sun,
+# the Bright Star); no real person is named.
+#
+#   10-14  Pulgasari Stirs (random)                      -> bloodline ateoe_yu_pulgasari_tamer
+#   20-22  The Dokkaebi's Wager (random)
+#   30-31  Embers of the Flame Emperor (random)          -> marks a ruler for CB ateoe_yu_smite_flame_heir
+#   40-42  The Warm Box: the Atomic Spirits (random)
+#   50-52  A Chollima Sighting (random)                  -> bloodline ateoe_yu_chollima_rider
+#   60-62  The Night Crossing: defectors (random)        -> trait ateoe_yu_defector_hunter
+#   70     The Mudang's Drum: Musok (random)             -> may bless the next Rocket Rite
+#   71     Balloons from the South (random)
+#   72     The Heavenly Way Debate: Chondogyo (random)
+#   80     The Eleventh Principle (random; ruler with a Keeper of the Ten Principles)
+#   90-93  The Bright Star (random proclamation; 93 from on_new_holder_inheritance) -> bloodline ateoe_yu_bright_star_line
+#   100-102 The Mass Games (decision ateoe_yu_mass_games)
+#   110-113 The Rocket Rite (decision ateoe_yu_rocket_rite)          -> trait ateoe_yu_star_power
+#   120-122 The Climb to the Heavenly Lake (decision ateoe_yu_ascend_paektu) -> trait ateoe_yu_star_power
+#   130-132 The Chollima Movement (decision ateoe_yu_chollima_movement)     -> trait ateoe_yu_chollima_worker
+#   140-141 The Vow of Self-Reliance (decision ateoe_yu_self_reliance)
+#   150-152 The Loyalty Session (decision ateoe_yu_loyalty_session)
+#   160-161 Recitation of the Ten Principles (decision ateoe_yu_recite_principles)
+#
+# Every decision opens its visible event at once (no delay). Random entry events (10 20 30 40 50 60
+# 70 71 72 80 90) fire from the ateoe_yuil_pulse list in common/on_actions/zz_ateoe_yuilsasang_on_actions.txt.
+# They check religion first, set a hidden 5-year cooldown (ateoe_yu_event_cd) and respect the faith
+# cooldowns (ateoe_faith_event_cd, ateoe_f2_event_cd).
+
+namespace = ateoe_yuil
+
+#################################################################
+# PULGASARI STIRS
+#################################################################
+
+# The iron of the armouries vanishes overnight
+character_event = {
+	id = ateoe_yuil.10
+	only_rulers = yes
+	desc = ateoe_yu_10_desc
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = yuilsasang
+		NOR = {
+			has_character_modifier = ateoe_yu_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+		higher_real_tier_than = BARON
+		NOT = { has_character_modifier = ateoe_yu_pulgasari_fed }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_yu_event_cd
+		add_character_modifier = { name = ateoe_yu_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		capital_scope = { save_event_target_as = ateoe_yu_cap }
+	}
+
+	option = {
+		name = ateoe_yu_10_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 120 }
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -120 }
+		remove_character_modifier = ateoe_yu_pulgasari_fed
+		add_character_modifier = { name = ateoe_yu_pulgasari_fed years = 10 }
+		custom_tooltip = { text = ateoe_yu_10_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_yuil.11 days = 365 random = 365 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 1.5 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_yu_10_b
+		piety = -50
+		custom_tooltip = { text = ateoe_yu_10_b_tt }
+		hidden_tooltip = {
+			random_list = {
+				50 = {
+					modifier = { factor = 1.5 learning = 12 }
+					modifier = { factor = 1.5 trait = ateoe_yu_star_power }
+					character_event = { id = ateoe_yuil.12 days = 7 }
+				}
+				50 = {
+					character_event = { id = ateoe_yuil.14 days = 7 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_yu_10_c
+		trigger = {
+			any_neighbor_independent_ruler = {
+				NOT = { religion = yuilsasang }
+			}
+		}
+		random_neighbor_independent_ruler = {
+			limit = {
+				NOT = { religion = yuilsasang }
+			}
+			save_event_target_as = ateoe_yu_victim
+		}
+		custom_tooltip = { text = ateoe_yu_10_c_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_yuil.13 days = 30 random = 30 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = wroth }
+			modifier = { factor = 0.5 trait = kind }
+		}
+	}
+}
+
+# Pulgasari grows: the farmers miss their ploughshares
+character_event = {
+	id = ateoe_yuil.11
+	desc = ateoe_yu_11_desc
+	picture = GFX_evt_ateoe_c2_oldworld_factory
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_11_a
+		scaled_wealth = { value = -0.2 min = -15 max = -120 }
+		prestige = 50
+		remove_character_modifier = ateoe_yu_pulgasari_fed
+		add_character_modifier = { name = ateoe_yu_pulgasari_fed years = 10 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_yu_11_b
+		piety = -25
+		custom_tooltip = { text = ateoe_yu_11_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_yuil.12 days = 7 }
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 1.5 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_yu_11_c
+		remove_character_modifier = ateoe_yu_pulgasari_fed
+		event_target:ateoe_yu_cap = {
+			remove_province_modifier = ateoe_yu_pulgasari_trampled
+			add_province_modifier = { name = ateoe_yu_pulgasari_trampled years = 3 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+}
+
+# The binding of Pulgasari
+character_event = {
+	id = ateoe_yuil.12
+	desc = ateoe_yu_12_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_12_a
+		trigger = {
+			has_dlc = "Holy Fury"
+			NOT = { has_global_flag = ateoe_yu_pulgasari_line_done }
+			NOT = {
+				any_owned_bloodline = {
+					has_bloodline_flag = ateoe_yu_pulgasari_tamer_bl
+				}
+			}
+		}
+		set_global_flag = ateoe_yu_pulgasari_line_done
+		remove_character_modifier = ateoe_yu_pulgasari_fed
+		prestige = 100
+		if = {
+			limit = { is_female = yes }
+			create_bloodline = {
+				type = ateoe_yu_pulgasari_tamer
+				inheritance = matrilineal
+			}
+		}
+		else = {
+			create_bloodline = {
+				type = ateoe_yu_pulgasari_tamer
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_yu_12_b
+		remove_character_modifier = ateoe_yu_pulgasari_fed
+		prestige = 100
+		piety = 50
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Pulgasari unleashed on a neighbour
+character_event = {
+	id = ateoe_yuil.13
+	desc = ateoe_yu_13_desc
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:ateoe_yu_victim = {
+			is_alive = yes
+			is_landed = yes
+		}
+	}
+	immediate = {
+		event_target:ateoe_yu_victim = {
+			capital_scope = { save_event_target_as = ateoe_yu_victim_cap }
+		}
+	}
+
+	option = {
+		name = ateoe_yu_13_a
+		prestige = 100
+		remove_character_modifier = ateoe_yu_pulgasari_fed
+		event_target:ateoe_yu_victim_cap = {
+			remove_province_modifier = ateoe_yu_pulgasari_trampled
+			add_province_modifier = { name = ateoe_yu_pulgasari_trampled years = 5 }
+		}
+		event_target:ateoe_yu_victim = {
+			opinion = { modifier = opinion_angry who = ROOT years = 10 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yu_13_b
+		prestige = 25
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		remove_character_modifier = ateoe_yu_pulgasari_fed
+		event_target:ateoe_yu_victim_cap = {
+			remove_province_modifier = ateoe_yu_pulgasari_trampled
+			add_province_modifier = { name = ateoe_yu_pulgasari_trampled years = 5 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+}
+
+# Pulgasari breaks its chains
+character_event = {
+	id = ateoe_yuil.14
+	desc = ateoe_yu_14_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_14_a
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		piety = 10
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_yu_14_b
+		prestige = 10
+		piety = -15
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = cruel }
+		}
+	}
+}
+
+#################################################################
+# THE DOKKAEBI'S WAGER
+#################################################################
+
+# A dokkaebi on the road at dusk demands a wrestling match
+character_event = {
+	id = ateoe_yuil.20
+	desc = ateoe_yu_20_desc
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = yuilsasang
+		NOR = {
+			has_character_modifier = ateoe_yu_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+		NOR = {
+			has_character_modifier = ateoe_yu_dokkaebi_club
+			has_character_modifier = ateoe_yu_dokkaebi_pranked
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_yu_event_cd
+		add_character_modifier = { name = ateoe_yu_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_yu_20_a
+		custom_tooltip = { text = ateoe_yu_20_a_tt }
+		hidden_tooltip = {
+			random_list = {
+				50 = {
+					modifier = { factor = 1.5 martial = 12 }
+					modifier = { factor = 1.5 trait = strong }
+					modifier = { factor = 1.5 trait = brave }
+					modifier = { factor = 0.5 trait = weak }
+					character_event = { id = ateoe_yuil.21 days = 1 }
+				}
+				50 = {
+					character_event = { id = ateoe_yuil.22 days = 30 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = brave }
+			modifier = { factor = 0.2 trait = craven }
+		}
+	}
+	option = {
+		name = ateoe_yu_20_b
+		scaled_wealth = { value = -0.05 min = -5 max = -30 }
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_yu_20_c
+		piety = 25
+		custom_tooltip = { text = ateoe_yu_20_c_tt }
+		hidden_tooltip = {
+			random = {
+				chance = 50
+				character_event = { id = ateoe_yuil.22 days = 30 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+}
+
+# The club of the dokkaebi
+character_event = {
+	id = ateoe_yuil.21
+	desc = ateoe_yu_21_desc
+	picture = GFX_evt_ateoe_c2_oldworld_factory
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_21_a
+		prestige = 25
+		remove_character_modifier = ateoe_yu_dokkaebi_club
+		add_character_modifier = { name = ateoe_yu_dokkaebi_club years = 5 }
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+	option = {
+		name = ateoe_yu_21_b
+		prestige = 25
+		piety = 75
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+}
+
+# Dokkaebi mischief at court
+character_event = {
+	id = ateoe_yuil.22
+	desc = ateoe_yu_22_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_22_a
+		remove_character_modifier = ateoe_yu_dokkaebi_pranked
+		add_character_modifier = { name = ateoe_yu_dokkaebi_pranked years = 2 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_yu_22_b
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		piety = -25
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0.2 trait = zealous }
+		}
+	}
+}
+
+#################################################################
+# EMBERS OF THE FLAME EMPEROR
+#################################################################
+
+# A cell of Flame Emperor worshippers in the capital
+character_event = {
+	id = ateoe_yuil.30
+	only_rulers = yes
+	desc = ateoe_yu_30_desc
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = yuilsasang
+		NOR = {
+			has_character_modifier = ateoe_yu_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+		higher_real_tier_than = BARON
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_yu_event_cd
+		add_character_modifier = { name = ateoe_yu_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		capital_scope = { save_event_target_as = ateoe_yu_cap }
+	}
+
+	option = {
+		name = ateoe_yu_30_a
+		piety = 50
+		prestige = 25
+		remove_character_modifier = ateoe_yu_purge_unrest
+		add_character_modifier = { name = ateoe_yu_purge_unrest years = 2 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_yu_30_b
+		trigger = {
+			any_neighbor_independent_ruler = {
+				NOT = { religion = yuilsasang }
+			}
+		}
+		random_neighbor_independent_ruler = {
+			limit = {
+				NOT = { religion = yuilsasang }
+			}
+			save_event_target_as = ateoe_yu_flame
+		}
+		custom_tooltip = { text = ateoe_yu_30_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_yuil.31 days = 60 random = 30 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 intrigue = 12 }
+		}
+	}
+	option = {
+		name = ateoe_yu_30_c
+		remove_character_modifier = ateoe_yu_fire_dancers
+		add_character_modifier = { name = ateoe_yu_fire_dancers years = 5 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = cynical }
+			modifier = { factor = 0.2 trait = zealous }
+		}
+	}
+}
+
+# The patron of the embers
+character_event = {
+	id = ateoe_yuil.31
+	desc = ateoe_yu_31_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:ateoe_yu_flame = {
+			is_alive = yes
+			is_landed = yes
+		}
+	}
+
+	option = {
+		name = ateoe_yu_31_a
+		prestige = 25
+		event_target:ateoe_yu_flame = {
+			remove_character_modifier = ateoe_yu_flame_heir
+			add_character_modifier = { name = ateoe_yu_flame_heir years = 20 }
+			opinion = { modifier = opinion_angry who = ROOT years = 10 }
+		}
+		custom_tooltip = { text = ateoe_yu_31_a_tt }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yu_31_b
+		piety = 10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = content }
+		}
+	}
+}
+
+#################################################################
+# THE WARM BOX: THE ATOMIC SPIRITS
+#################################################################
+
+# Scavengers bring a warm lead box out of the ruins
+character_event = {
+	id = ateoe_yuil.40
+	only_rulers = yes
+	desc = ateoe_yu_40_desc
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = yuilsasang
+		NOR = {
+			has_character_modifier = ateoe_yu_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+		higher_real_tier_than = BARON
+		NOR = {
+			has_character_modifier = ateoe_yu_atomic_touch
+			has_character_modifier = ateoe_yu_atomic_lantern
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_yu_event_cd
+		add_character_modifier = { name = ateoe_yu_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		capital_scope = { save_event_target_as = ateoe_yu_cap }
+	}
+
+	option = {
+		name = ateoe_yu_40_a
+		piety = 50
+		event_target:ateoe_yu_cap = {
+			remove_province_modifier = ateoe_yu_atomic_shrine
+			add_province_modifier = { name = ateoe_yu_atomic_shrine years = 10 }
+		}
+		custom_tooltip = { text = ateoe_yu_40_a_tt }
+		hidden_tooltip = {
+			random = {
+				chance = 40
+				character_event = { id = ateoe_yuil.41 days = 365 random = 365 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_yu_40_b
+		custom_tooltip = { text = ateoe_yu_40_b_tt }
+		hidden_tooltip = {
+			random_list = {
+				50 = {
+					modifier = { factor = 1.5 learning = 12 }
+					modifier = { factor = 1.5 learning = 18 }
+					modifier = { factor = 1.3 trait = scholar }
+					character_event = { id = ateoe_yuil.42 days = 30 }
+				}
+				50 = {
+					character_event = { id = ateoe_yuil.41 days = 30 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 learning = 15 }
+			modifier = { factor = 2 trait = ambitious }
+		}
+	}
+	option = {
+		name = ateoe_yu_40_c
+		scaled_wealth = { value = -0.05 min = -5 max = -30 }
+		piety = 25
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = craven }
+			modifier = { factor = 2 trait = content }
+		}
+	}
+}
+
+# The warm sickness
+character_event = {
+	id = ateoe_yuil.41
+	desc = ateoe_yu_41_desc
+	picture = GFX_evt_ateoe_c2_oldworld_factory
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_41_a
+		piety = 50
+		remove_character_modifier = ateoe_yu_atomic_touch
+		add_character_modifier = { name = ateoe_yu_atomic_touch years = 10 }
+		event_target:ateoe_yu_cap = {
+			remove_province_modifier = ateoe_yu_atomic_blight
+			add_province_modifier = { name = ateoe_yu_atomic_blight years = 5 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_yu_41_b
+		scaled_wealth = { value = -0.15 min = -10 max = -90 }
+		event_target:ateoe_yu_cap = {
+			remove_province_modifier = ateoe_yu_atomic_shrine
+			remove_province_modifier = ateoe_yu_atomic_blight
+			add_province_modifier = { name = ateoe_yu_atomic_blight years = 2 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+# The atomic lantern
+character_event = {
+	id = ateoe_yuil.42
+	desc = ateoe_yu_42_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_42_a
+		remove_character_modifier = ateoe_yu_atomic_lantern
+		add_character_modifier = { name = ateoe_yu_atomic_lantern years = 10 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yu_42_b
+		scaled_wealth = { value = 0.3 min = 20 max = 200 }
+		prestige = 25
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+}
+
+#################################################################
+# A CHOLLIMA SIGHTING
+#################################################################
+
+# Herdsmen see a winged horse over the hills
+character_event = {
+	id = ateoe_yuil.50
+	desc = ateoe_yu_50_desc
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = yuilsasang
+		NOR = {
+			has_character_modifier = ateoe_yu_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+		NOT = { age = 60 }
+		NOT = { has_character_flag = ateoe_yu_chollima_seen }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		set_character_flag = ateoe_yu_chollima_seen
+		remove_character_modifier = ateoe_yu_event_cd
+		add_character_modifier = { name = ateoe_yu_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_yu_50_a
+		custom_tooltip = { text = ateoe_yu_50_a_tt }
+		hidden_tooltip = {
+			random_list = {
+				40 = {
+					modifier = { factor = 1.5 martial = 12 }
+					modifier = { factor = 1.5 trait = ateoe_yu_star_power }
+					modifier = { factor = 1.3 trait = brave }
+					modifier = { factor = 1.3 trait = strong }
+					character_event = { id = ateoe_yuil.51 days = 3 }
+				}
+				60 = {
+					character_event = { id = ateoe_yuil.52 days = 3 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = brave }
+			modifier = { factor = 0.2 trait = craven }
+		}
+	}
+	option = {
+		name = ateoe_yu_50_b
+		piety = 25
+		remove_character_modifier = ateoe_yu_chollima_blessing
+		add_character_modifier = { name = ateoe_yu_chollima_blessing years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_yu_50_c
+		piety = -10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = cynical }
+		}
+	}
+}
+
+# The Chollima kneels
+character_event = {
+	id = ateoe_yuil.51
+	desc = ateoe_yu_51_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_51_a
+		trigger = {
+			has_dlc = "Holy Fury"
+			NOT = { has_global_flag = ateoe_yu_chollima_line_done }
+			NOT = {
+				any_owned_bloodline = {
+					has_bloodline_flag = ateoe_yu_chollima_rider_bl
+				}
+			}
+		}
+		set_global_flag = ateoe_yu_chollima_line_done
+		prestige = 100
+		if = {
+			limit = { is_female = yes }
+			create_bloodline = {
+				type = ateoe_yu_chollima_rider
+				inheritance = matrilineal
+			}
+		}
+		else = {
+			create_bloodline = {
+				type = ateoe_yu_chollima_rider
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_yu_51_b
+		prestige = 100
+		remove_character_modifier = ateoe_yu_chollima_blessing
+		add_character_modifier = { name = ateoe_yu_chollima_blessing years = 5 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Thrown from the sky
+character_event = {
+	id = ateoe_yuil.52
+	desc = ateoe_yu_52_desc
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_52_a
+		prestige = -25
+		if = {
+			limit = {
+				NOR = {
+					trait = wounded
+					trait = maimed
+				}
+			}
+			add_trait = wounded
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+#################################################################
+# THE NIGHT CROSSING: DEFECTORS
+#################################################################
+
+# A fisherman's family rows south in the night
+character_event = {
+	id = ateoe_yuil.60
+	only_rulers = yes
+	desc = ateoe_yu_60_desc
+	picture = GFX_evt_ateoe_c2_oldworld_factory
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = yuilsasang
+		NOR = {
+			has_character_modifier = ateoe_yu_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+		higher_real_tier_than = BARON
+		any_neighbor_independent_ruler = {
+			NOT = { religion = yuilsasang }
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_yu_event_cd
+		add_character_modifier = { name = ateoe_yu_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		capital_scope = { save_event_target_as = ateoe_yu_cap }
+		random_neighbor_independent_ruler = {
+			limit = {
+				NOT = { religion = yuilsasang }
+			}
+			save_event_target_as = ateoe_yu_south
+		}
+	}
+
+	option = {
+		name = ateoe_yu_60_a
+		custom_tooltip = { text = ateoe_yu_60_a_tt }
+		hidden_tooltip = {
+			random_list = {
+				50 = {
+					modifier = { factor = 1.5 intrigue = 12 }
+					modifier = { factor = 1.5 martial = 12 }
+					modifier = { factor = 1.5 trait = ateoe_yu_defector_hunter }
+					character_event = { id = ateoe_yuil.61 days = 7 }
+				}
+				50 = {
+					character_event = { id = ateoe_yuil.62 days = 30 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = paranoid }
+			modifier = { factor = 2 trait = cruel }
+			modifier = { factor = 0.5 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_yu_60_b
+		piety = -25
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = kind }
+			modifier = { factor = 2 trait = content }
+		}
+	}
+	option = {
+		name = ateoe_yu_60_c
+		piety = 10
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Caught at the shore
+character_event = {
+	id = ateoe_yuil.61
+	desc = ateoe_yu_61_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_61_a
+		prestige = 10
+		piety = 10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = kind }
+			modifier = { factor = 2 trait = just }
+		}
+	}
+	option = {
+		name = ateoe_yu_61_b
+		if = {
+			limit = { NOT = { trait = ateoe_yu_defector_hunter } }
+			add_trait = ateoe_yu_defector_hunter
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = cruel }
+			modifier = { factor = 2 trait = paranoid }
+		}
+	}
+}
+
+# The southern broadcast
+character_event = {
+	id = ateoe_yuil.62
+	desc = ateoe_yu_62_desc
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_62_a
+		piety = 25
+		remove_character_modifier = ateoe_yu_southern_broadcast
+		add_character_modifier = { name = ateoe_yu_southern_broadcast years = 3 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_yu_62_b
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		prestige = 10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+}
+
+#################################################################
+# RIVAL FAITHS: MUSOK, THE SOUTHERN GOSPELS, THE HEAVENLY WAY
+#################################################################
+
+# A mudang drums in the market
+character_event = {
+	id = ateoe_yuil.70
+	only_rulers = yes
+	desc = ateoe_yu_70_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = yuilsasang
+		NOR = {
+			has_character_modifier = ateoe_yu_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+		higher_real_tier_than = BARON
+		NOR = {
+			has_character_modifier = ateoe_yu_musok_banned
+			has_character_modifier = ateoe_yu_musok_tolerated
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_yu_event_cd
+		add_character_modifier = { name = ateoe_yu_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		capital_scope = { save_event_target_as = ateoe_yu_cap }
+	}
+
+	option = {
+		name = ateoe_yu_70_a
+		piety = 50
+		remove_character_modifier = ateoe_yu_musok_banned
+		add_character_modifier = { name = ateoe_yu_musok_banned years = 3 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_yu_70_b
+		piety = -25
+		remove_character_modifier = ateoe_yu_musok_tolerated
+		add_character_modifier = { name = ateoe_yu_musok_tolerated years = 5 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = kind }
+			modifier = { factor = 0.2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_yu_70_c
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		piety = -10
+		set_character_flag = ateoe_yu_mudang_blessing
+		custom_tooltip = { text = ateoe_yu_70_c_tt }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = cynical }
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+}
+
+# Paper balloons carry southern leaflets north
+character_event = {
+	id = ateoe_yuil.71
+	desc = ateoe_yu_71_desc
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = yuilsasang
+		NOR = {
+			has_character_modifier = ateoe_yu_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+		any_neighbor_independent_ruler = {
+			OR = {
+				religion = fuyin
+				religion = concordanist
+				religion = unificationist
+				religion = cheondoist
+			}
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_yu_event_cd
+		add_character_modifier = { name = ateoe_yu_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_yu_71_a
+		piety = 25
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_yu_71_b
+		remove_character_modifier = ateoe_yu_read_leaflet
+		add_character_modifier = { name = ateoe_yu_read_leaflet years = 3 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = curious }
+			modifier = { factor = 2 trait = cynical }
+		}
+	}
+	option = {
+		name = ateoe_yu_71_c
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		prestige = 25
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+}
+
+# A Chondogyo teacher asks to debate
+character_event = {
+	id = ateoe_yuil.72
+	desc = ateoe_yu_72_desc
+	picture = GFX_evt_ateoe_c2_oldworld_factory
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = yuilsasang
+		NOR = {
+			has_character_modifier = ateoe_yu_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+		OR = {
+			any_neighbor_independent_ruler = {
+				religion = cheondoist
+			}
+			any_vassal = {
+				religion = cheondoist
+			}
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_yu_event_cd
+		add_character_modifier = { name = ateoe_yu_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_yu_72_a
+		random_list = {
+			50 = {
+				modifier = { factor = 1.5 learning = 12 }
+				modifier = { factor = 1.5 learning = 18 }
+				modifier = { factor = 1.3 trait = theologian }
+				piety = 75
+				prestige = 25
+			}
+			50 = {
+				prestige = -25
+				piety = 10
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 learning = 15 }
+		}
+	}
+	option = {
+		name = ateoe_yu_72_b
+		piety = 15
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_yu_72_c
+		remove_character_modifier = ateoe_yu_heavenly_way_heard
+		add_character_modifier = { name = ateoe_yu_heavenly_way_heard years = 5 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = kind }
+			modifier = { factor = 0.2 trait = zealous }
+		}
+	}
+}
+
+#################################################################
+# THE ELEVENTH PRINCIPLE (Keeper of the Ten Principles)
+#################################################################
+
+character_event = {
+	id = ateoe_yuil.80
+	desc = ateoe_yu_80_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = yuilsasang
+		NOR = {
+			has_character_modifier = ateoe_yu_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+		NOT = { has_character_modifier = ateoe_yu_eleventh_principle }
+		any_courtier = {
+			has_minor_title = title_ateoe_yu_keeper
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_yu_event_cd
+		add_character_modifier = { name = ateoe_yu_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		random_courtier = {
+			limit = { has_minor_title = title_ateoe_yu_keeper }
+			save_event_target_as = ateoe_yu_keeper
+		}
+	}
+
+	option = {
+		name = ateoe_yu_80_a
+		piety = 50
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_yu_80_b
+		remove_character_modifier = ateoe_yu_eleventh_principle
+		add_character_modifier = { name = ateoe_yu_eleventh_principle years = 10 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = kind }
+			modifier = { factor = 2 trait = content }
+		}
+	}
+	option = {
+		name = ateoe_yu_80_c
+		trigger = {
+			event_target:ateoe_yu_keeper = {
+				learning = 15
+			}
+		}
+		piety = 25
+		prestige = 25
+		event_target:ateoe_yu_keeper = {
+			opinion = { modifier = opinion_happy who = ROOT years = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+#################################################################
+# THE BRIGHT STAR
+#################################################################
+
+# Omens around the heir
+character_event = {
+	id = ateoe_yuil.90
+	only_rulers = yes
+	desc = ateoe_yu_90_desc
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 35
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = yuilsasang
+		NOR = {
+			has_character_modifier = ateoe_yu_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+		higher_real_tier_than = COUNT
+		NOT = { has_character_flag = ateoe_yu_star_proclaimed }
+		player_heir = {
+			is_adult = yes
+			religion = yuilsasang
+			NOT = { has_character_modifier = ateoe_yu_bright_star }
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+		modifier = { factor = 2 age = 50 }
+	}
+	immediate = {
+		set_character_flag = ateoe_yu_star_proclaimed
+		remove_character_modifier = ateoe_yu_event_cd
+		add_character_modifier = { name = ateoe_yu_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		capital_scope = { save_event_target_as = ateoe_yu_cap }
+		player_heir = { save_event_target_as = ateoe_yu_heir }
+	}
+
+	option = {
+		name = ateoe_yu_90_a
+		piety = -100
+		event_target:ateoe_yu_heir = {
+			remove_character_modifier = ateoe_yu_bright_star
+			add_character_modifier = { name = ateoe_yu_bright_star duration = -1 }
+		}
+		custom_tooltip = { text = ateoe_yu_90_a_tt }
+		hidden_tooltip = {
+			event_target:ateoe_yu_heir = {
+				if = {
+					limit = {
+						any_sibling = {
+							is_adult = yes
+							is_alive = yes
+						}
+					}
+					random_sibling = {
+						limit = {
+							is_adult = yes
+							is_alive = yes
+						}
+						save_event_target_as = ateoe_yu_sibling
+					}
+					ROOT = {
+						character_event = { id = ateoe_yuil.91 days = 180 random = 180 }
+					}
+				}
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_yu_90_b
+		piety = 10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = humble }
+		}
+	}
+}
+
+# The overlooked sibling
+character_event = {
+	id = ateoe_yuil.91
+	desc = ateoe_yu_91_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:ateoe_yu_sibling = {
+			is_alive = yes
+		}
+	}
+
+	option = {
+		name = ateoe_yu_91_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 120 }
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -120 }
+		event_target:ateoe_yu_sibling = {
+			opinion = { modifier = opinion_happy who = ROOT years = 10 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_yu_91_b
+		prestige = 10
+		event_target:ateoe_yu_sibling = {
+			opinion = { modifier = opinion_angry who = ROOT years = 10 }
+			opinion = { modifier = opinion_angry who = event_target:ateoe_yu_heir years = 10 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+}
+
+# The Bright Star ascends (from ateoe_yuil.93, three days after the inheritance, once all titles have passed)
+character_event = {
+	id = ateoe_yuil.92
+	desc = ateoe_yu_92_desc
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_modifier = ateoe_yu_bright_star
+		is_ruler = yes
+	}
+
+	immediate = {
+		remove_character_modifier = ateoe_yu_bright_star
+		remove_character_modifier = ateoe_yu_bright_star_reign
+		add_character_modifier = { name = ateoe_yu_bright_star_reign years = 5 }
+	}
+
+	option = {
+		name = ateoe_yu_92_a
+		trigger = {
+			has_dlc = "Holy Fury"
+			higher_real_tier_than = DUKE
+			NOT = { has_global_flag = ateoe_yu_bright_star_line_done }
+			NOT = {
+				any_owned_bloodline = {
+					has_bloodline_flag = ateoe_yu_bright_star_line_bl
+				}
+			}
+		}
+		set_global_flag = ateoe_yu_bright_star_line_done
+		prestige = 100
+		if = {
+			limit = { is_female = yes }
+			create_bloodline = {
+				type = ateoe_yu_bright_star_line
+				inheritance = matrilineal
+			}
+		}
+		else = {
+			create_bloodline = {
+				type = ateoe_yu_bright_star_line
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_yu_92_b
+		prestige = 100
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Hidden dispatcher (on_new_holder_inheritance: ROOT new holder, FROM title, FROMFROM old holder).
+# Fires once per title inherited: checks religion first, accepts only an inheritance from the ruler
+# who proclaimed the Bright Star, and sets a flag so that 92 is sent once, after all titles have passed.
+character_event = {
+	id = ateoe_yuil.93
+	hide_window = yes
+	is_triggered_only = yes
+
+	religion = yuilsasang
+	trigger = {
+		religion = yuilsasang
+		has_character_modifier = ateoe_yu_bright_star
+		NOT = { has_character_flag = ateoe_yu_star_ascended }
+		FROMFROM = {
+			has_character_flag = ateoe_yu_star_proclaimed
+		}
+	}
+
+	immediate = {
+		set_character_flag = ateoe_yu_star_ascended
+		character_event = { id = ateoe_yuil.92 days = 3 }
+	}
+}
+
+#################################################################
+# THE MASS GAMES (decision ateoe_yu_mass_games)
+#################################################################
+
+# The stadium is full
+character_event = {
+	id = ateoe_yuil.100
+	desc = ateoe_yu_100_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	immediate = {
+		capital_scope = { save_event_target_as = ateoe_yu_cap }
+	}
+
+	option = {
+		name = ateoe_yu_100_a
+		custom_tooltip = { text = ateoe_yu_100_a_tt }
+		hidden_tooltip = {
+			random_list = {
+				60 = {
+					modifier = { factor = 1.5 stewardship = 12 }
+					modifier = { factor = 1.5 stewardship = 18 }
+					modifier = { factor = 1.3 trait = ateoe_yu_chollima_worker }
+					character_event = { id = ateoe_yuil.101 }
+				}
+				40 = {
+					character_event = { id = ateoe_yuil.102 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 stewardship = 15 }
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+	option = {
+		name = ateoe_yu_100_b
+		prestige = 50
+		piety = 25
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+}
+
+# The perfect mosaic
+character_event = {
+	id = ateoe_yuil.101
+	desc = ateoe_yu_101_desc
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_101_a
+		prestige = 50
+		remove_character_modifier = ateoe_yu_games_perfect
+		add_character_modifier = { name = ateoe_yu_games_perfect years = 5 }
+		custom_tooltip = {
+			text = ateoe_yu_vassal_opinion_tt
+			any_vassal = {
+				limit = { religion = ROOT }
+				opinion = { modifier = opinion_held_great_festival who = ROOT years = 5 }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_yu_101_b
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		piety = 50
+		remove_character_modifier = ateoe_yu_games_perfect
+		add_character_modifier = { name = ateoe_yu_games_perfect years = 5 }
+		custom_tooltip = {
+			text = ateoe_yu_vassal_opinion_tt
+			any_vassal = {
+				limit = { religion = ROOT }
+				opinion = { modifier = opinion_held_great_festival who = ROOT years = 5 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = charitable }
+		}
+	}
+}
+
+# The upside-down card
+character_event = {
+	id = ateoe_yuil.102
+	desc = ateoe_yu_102_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_102_a
+		piety = 25
+		prestige = -10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_yu_102_b
+		prestige = 25
+		remove_character_modifier = ateoe_yu_winking_sun
+		add_character_modifier = { name = ateoe_yu_winking_sun years = 3 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = cynical }
+		}
+	}
+	option = {
+		name = ateoe_yu_102_c
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 120 }
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -120 }
+		prestige = 50
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+}
+
+#################################################################
+# THE ROCKET RITE (decision ateoe_yu_rocket_rite)
+#################################################################
+
+# The relic on the launch altar
+character_event = {
+	id = ateoe_yuil.110
+	desc = ateoe_yu_110_desc
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	immediate = {
+		capital_scope = { save_event_target_as = ateoe_yu_cap }
+	}
+
+	option = {
+		name = ateoe_yu_110_a
+		custom_tooltip = { text = ateoe_yu_110_a_tt }
+		hidden_tooltip = {
+			random_list = {
+				50 = {
+					modifier = { factor = 1.3 learning = 12 }
+					modifier = { factor = 1.3 trait = ateoe_yu_star_power }
+					modifier = { factor = 1.5 has_character_flag = ateoe_yu_mudang_blessing }
+					character_event = { id = ateoe_yuil.111 }
+				}
+				30 = {
+					character_event = { id = ateoe_yuil.112 }
+				}
+				20 = {
+					modifier = { factor = 0.5 has_character_flag = ateoe_yu_mudang_blessing }
+					character_event = { id = ateoe_yuil.113 }
+				}
+			}
+			clr_character_flag = ateoe_yu_mudang_blessing
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yu_110_b
+		set_character_flag = ateoe_yu_double_powder
+		custom_tooltip = { text = ateoe_yu_110_b_tt }
+		hidden_tooltip = {
+			random_list = {
+				40 = {
+					modifier = { factor = 1.3 learning = 12 }
+					modifier = { factor = 1.5 has_character_flag = ateoe_yu_mudang_blessing }
+					character_event = { id = ateoe_yuil.111 }
+				}
+				20 = {
+					character_event = { id = ateoe_yuil.112 }
+				}
+				40 = {
+					modifier = { factor = 0.5 has_character_flag = ateoe_yu_mudang_blessing }
+					character_event = { id = ateoe_yuil.113 }
+				}
+			}
+			clr_character_flag = ateoe_yu_mudang_blessing
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = proud }
+			modifier = { factor = 2 trait = ambitious }
+			modifier = { factor = 0.2 trait = craven }
+		}
+	}
+	option = {
+		name = ateoe_yu_110_c
+		trigger = {
+			piety = 50
+		}
+		piety = -50
+		custom_tooltip = { text = ateoe_yu_110_c_tt }
+		hidden_tooltip = {
+			random_list = {
+				60 = {
+					modifier = { factor = 1.3 learning = 12 }
+					modifier = { factor = 1.5 has_character_flag = ateoe_yu_mudang_blessing }
+					character_event = { id = ateoe_yuil.111 }
+				}
+				30 = {
+					character_event = { id = ateoe_yuil.112 }
+				}
+				10 = {
+					modifier = { factor = 0.5 has_character_flag = ateoe_yu_mudang_blessing }
+					character_event = { id = ateoe_yuil.113 }
+				}
+			}
+			clr_character_flag = ateoe_yu_mudang_blessing
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+			modifier = { factor = 2 trait = craven }
+		}
+	}
+}
+
+# A star is lit
+character_event = {
+	id = ateoe_yuil.111
+	desc = ateoe_yu_111_desc
+	picture = GFX_evt_ateoe_c2_oldworld_factory
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_111_a
+		prestige = 100
+		piety = 25
+		if = {
+			limit = { has_character_flag = ateoe_yu_double_powder }
+			prestige = 50
+		}
+		remove_character_modifier = ateoe_yu_rocket_triumph
+		add_character_modifier = { name = ateoe_yu_rocket_triumph years = 5 }
+		if = {
+			limit = { NOT = { trait = ateoe_yu_star_power } }
+			random = {
+				chance = 33
+				add_trait = ateoe_yu_star_power
+			}
+		}
+		clr_character_flag = ateoe_yu_double_powder
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yu_111_b
+		piety = 100
+		prestige = 25
+		clr_character_flag = ateoe_yu_double_powder
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = humble }
+		}
+	}
+}
+
+# The rocket considers its options
+character_event = {
+	id = ateoe_yuil.112
+	desc = ateoe_yu_112_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_112_a
+		prestige = 25
+		remove_character_modifier = ateoe_yu_rocket_gazette
+		add_character_modifier = { name = ateoe_yu_rocket_gazette years = 3 }
+		clr_character_flag = ateoe_yu_double_powder
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+	option = {
+		name = ateoe_yu_112_b
+		piety = 25
+		prestige = -25
+		clr_character_flag = ateoe_yu_double_powder
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = honest }
+		}
+	}
+}
+
+# Fire on the altar
+character_event = {
+	id = ateoe_yuil.113
+	desc = ateoe_yu_113_desc
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_113_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 120 }
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -120 }
+		piety = 25
+		event_target:ateoe_yu_cap = {
+			remove_province_modifier = ateoe_yu_launch_crater
+			add_province_modifier = { name = ateoe_yu_launch_crater years = 3 }
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_yu_double_powder
+				NOR = {
+					trait = wounded
+					trait = maimed
+				}
+			}
+			add_trait = wounded
+		}
+		clr_character_flag = ateoe_yu_double_powder
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_yu_113_b
+		prestige = -10
+		event_target:ateoe_yu_cap = {
+			remove_province_modifier = ateoe_yu_launch_crater
+			add_province_modifier = { name = ateoe_yu_launch_crater years = 5 }
+		}
+		if = {
+			limit = {
+				has_character_flag = ateoe_yu_double_powder
+				NOR = {
+					trait = wounded
+					trait = maimed
+				}
+			}
+			add_trait = wounded
+		}
+		clr_character_flag = ateoe_yu_double_powder
+		ai_chance = { factor = 1 }
+	}
+}
+
+#################################################################
+# THE CLIMB TO THE HEAVENLY LAKE (decision ateoe_yu_ascend_paektu)
+#################################################################
+
+# The climb
+character_event = {
+	id = ateoe_yuil.120
+	desc = ateoe_yu_120_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_120_a
+		custom_tooltip = { text = ateoe_yu_120_a_tt }
+		hidden_tooltip = {
+			random_list = {
+				60 = {
+					modifier = { factor = 1.3 trait = zealous }
+					modifier = { factor = 1.3 learning = 12 }
+					modifier = { factor = 0.7 trait = cynical }
+					character_event = { id = ateoe_yuil.121 }
+				}
+				40 = {
+					modifier = { factor = 0.7 trait = robust }
+					character_event = { id = ateoe_yuil.122 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+			modifier = { factor = 2 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_yu_120_b
+		piety = 50
+		prestige = 25
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = craven }
+		}
+	}
+}
+
+# The sun in the lake
+character_event = {
+	id = ateoe_yuil.121
+	desc = ateoe_yu_121_desc
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_121_a
+		remove_character_modifier = ateoe_yu_lake_vision
+		add_character_modifier = { name = ateoe_yu_lake_vision years = 5 }
+		if = {
+			limit = { NOT = { trait = ateoe_yu_star_power } }
+			add_trait = ateoe_yu_star_power
+		}
+		else = {
+			piety = 100
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Storm on Paektu
+character_event = {
+	id = ateoe_yuil.122
+	desc = ateoe_yu_122_desc
+	picture = GFX_evt_ateoe_c2_oldworld_factory
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_122_a
+		piety = 25
+		remove_character_modifier = ateoe_yu_frostbitten
+		add_character_modifier = { name = ateoe_yu_frostbitten years = 2 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+#################################################################
+# THE CHOLLIMA MOVEMENT (decision ateoe_yu_chollima_movement)
+#################################################################
+
+# Rush forward at the speed of the Chollima
+character_event = {
+	id = ateoe_yuil.130
+	desc = ateoe_yu_130_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	immediate = {
+		capital_scope = { save_event_target_as = ateoe_yu_cap }
+	}
+
+	option = {
+		name = ateoe_yu_130_a
+		prestige = 25
+		event_target:ateoe_yu_cap = {
+			remove_province_modifier = ateoe_yu_chollima_steady
+			remove_province_modifier = ateoe_yu_chollima_speed
+			add_province_modifier = { name = ateoe_yu_chollima_speed years = 5 }
+		}
+		custom_tooltip = { text = ateoe_yu_130_a_tt }
+		hidden_tooltip = {
+			random_list = {
+				60 = {
+					modifier = { factor = 1.3 stewardship = 12 }
+					character_event = { id = ateoe_yuil.131 days = 365 random = 365 }
+				}
+				40 = {
+					modifier = { factor = 0.7 stewardship = 15 }
+					character_event = { id = ateoe_yuil.132 days = 365 random = 365 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = ambitious }
+			modifier = { factor = 2 trait = diligent }
+		}
+	}
+	option = {
+		name = ateoe_yu_130_b
+		event_target:ateoe_yu_cap = {
+			remove_province_modifier = ateoe_yu_chollima_speed
+			remove_province_modifier = ateoe_yu_chollima_steady
+			add_province_modifier = { name = ateoe_yu_chollima_steady years = 5 }
+		}
+		custom_tooltip = { text = ateoe_yu_130_b_tt }
+		hidden_tooltip = {
+			random = {
+				chance = 30
+				character_event = { id = ateoe_yuil.131 days = 730 random = 365 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = content }
+			modifier = { factor = 2 trait = patient }
+		}
+	}
+}
+
+# A hero of labour
+character_event = {
+	id = ateoe_yuil.131
+	desc = ateoe_yu_131_desc
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_131_a
+		prestige = 50
+		if = {
+			limit = { NOT = { trait = ateoe_yu_chollima_worker } }
+			add_trait = ateoe_yu_chollima_worker
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = diligent }
+		}
+	}
+	option = {
+		name = ateoe_yu_131_b
+		prestige = 25
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			religion = ROOT
+			culture = ROOT
+			female = no
+			age = 28
+			attributes = {
+				stewardship = 10
+			}
+			trait = ateoe_yu_chollima_worker
+			trait = diligent
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Finished ahead of schedule
+character_event = {
+	id = ateoe_yuil.132
+	desc = ateoe_yu_132_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_132_a
+		prestige = 10
+		event_target:ateoe_yu_cap = {
+			remove_province_modifier = ateoe_yu_chollima_speed
+			remove_province_modifier = ateoe_yu_chollima_collapse
+			add_province_modifier = { name = ateoe_yu_chollima_collapse years = 5 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_yu_132_b
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 120 }
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -120 }
+		piety = 25
+		event_target:ateoe_yu_cap = {
+			remove_province_modifier = ateoe_yu_chollima_speed
+			remove_province_modifier = ateoe_yu_chollima_collapse
+			add_province_modifier = { name = ateoe_yu_chollima_collapse years = 2 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = just }
+		}
+	}
+}
+
+#################################################################
+# THE VOW OF SELF-RELIANCE (decision ateoe_yu_self_reliance)
+#################################################################
+
+# The Mountain Vow
+character_event = {
+	id = ateoe_yuil.140
+	desc = ateoe_yu_140_desc
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_140_a
+		piety = 50
+		remove_character_modifier = ateoe_yu_open_gates
+		remove_character_modifier = ateoe_yu_self_reliance_vow
+		add_character_modifier = { name = ateoe_yu_self_reliance_vow years = 10 }
+		hidden_tooltip = {
+			character_event = { id = ateoe_yuil.141 days = 1095 random = 730 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yu_140_b
+		piety = 25
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+}
+
+# Smugglers at the gate
+character_event = {
+	id = ateoe_yuil.141
+	desc = ateoe_yu_141_desc
+	picture = GFX_evt_ateoe_c2_oldworld_factory
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_modifier = ateoe_yu_self_reliance_vow
+	}
+
+	option = {
+		name = ateoe_yu_141_a
+		piety = 50
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+			modifier = { factor = 2 trait = just }
+		}
+	}
+	option = {
+		name = ateoe_yu_141_b
+		piety = -25
+		remove_character_modifier = ateoe_yu_smuggler_cut
+		add_character_modifier = { name = ateoe_yu_smuggler_cut years = 5 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+	option = {
+		name = ateoe_yu_141_c
+		prestige = 25
+		remove_character_modifier = ateoe_yu_self_reliance_vow
+		add_character_modifier = { name = ateoe_yu_open_gates years = 5 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = cynical }
+			modifier = { factor = 2 stewardship = 15 }
+		}
+	}
+}
+
+#################################################################
+# THE LOYALTY SESSION (decision ateoe_yu_loyalty_session)
+#################################################################
+
+# The court gathers to confess
+character_event = {
+	id = ateoe_yuil.150
+	desc = ateoe_yu_150_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_150_a
+		piety = 25
+		remove_character_modifier = ateoe_yu_humble_confession
+		add_character_modifier = { name = ateoe_yu_humble_confession years = 5 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = humble }
+			modifier = { factor = 2 trait = honest }
+		}
+	}
+	option = {
+		name = ateoe_yu_150_b
+		custom_tooltip = { text = ateoe_yu_150_b_tt }
+		hidden_tooltip = {
+			if = {
+				limit = {
+					any_courtier = {
+						is_adult = yes
+						prisoner = no
+						NOT = { has_minor_title = title_ateoe_yu_keeper }
+						OR = {
+							trait = ambitious
+							trait = deceitful
+							trait = schemer
+							trait = cynical
+						}
+					}
+				}
+				random_courtier = {
+					limit = {
+						is_adult = yes
+						prisoner = no
+						NOT = { has_minor_title = title_ateoe_yu_keeper }
+						OR = {
+							trait = ambitious
+							trait = deceitful
+							trait = schemer
+							trait = cynical
+						}
+					}
+					save_event_target_as = ateoe_yu_accused
+				}
+				character_event = { id = ateoe_yuil.151 }
+			}
+			else = {
+				character_event = { id = ateoe_yuil.152 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = paranoid }
+			modifier = { factor = 0.5 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_yu_150_c
+		trigger = {
+			any_courtier = {
+				has_minor_title = title_ateoe_yu_keeper
+			}
+		}
+		piety = 25
+		prestige = 25
+		random_courtier = {
+			limit = { has_minor_title = title_ateoe_yu_keeper }
+			opinion = { modifier = opinion_happy who = ROOT years = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+# A name is spoken
+character_event = {
+	id = ateoe_yuil.151
+	desc = ateoe_yu_151_desc
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_151_a
+		prestige = 10
+		event_target:ateoe_yu_accused = {
+			imprison = ROOT
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = paranoid }
+			modifier = { factor = 0.5 trait = just }
+		}
+	}
+	option = {
+		name = ateoe_yu_151_b
+		prestige = 25
+		piety = 10
+		event_target:ateoe_yu_accused = {
+			opinion = { modifier = opinion_angry who = ROOT years = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yu_151_c
+		prestige = -10
+		event_target:ateoe_yu_accused = {
+			opinion = { modifier = opinion_happy who = ROOT years = 5 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = kind }
+			modifier = { factor = 2 trait = trusting }
+		}
+	}
+}
+
+# The session without end
+character_event = {
+	id = ateoe_yuil.152
+	desc = ateoe_yu_152_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_152_a
+		piety = 10
+		remove_character_modifier = ateoe_yu_endless_session
+		add_character_modifier = { name = ateoe_yu_endless_session years = 1 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_yu_152_b
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 5 max = 30 }
+		}
+		scaled_wealth = { value = -0.05 min = -5 max = -30 }
+		prestige = 10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = gluttonous }
+		}
+	}
+}
+
+#################################################################
+# RECITATION OF THE TEN PRINCIPLES (decision ateoe_yu_recite_principles)
+#################################################################
+
+character_event = {
+	id = ateoe_yuil.160
+	desc = ateoe_yu_160_desc
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_160_a
+		remove_character_modifier = ateoe_yu_principle_study
+		remove_character_modifier = ateoe_yu_principle_continuity
+		remove_character_modifier = ateoe_yu_principle_devotion
+		add_character_modifier = { name = ateoe_yu_principle_devotion years = 3 }
+		hidden_tooltip = {
+			random = {
+				chance = 25
+				character_event = { id = ateoe_yuil.161 days = 3 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_yu_160_b
+		remove_character_modifier = ateoe_yu_principle_devotion
+		remove_character_modifier = ateoe_yu_principle_continuity
+		remove_character_modifier = ateoe_yu_principle_study
+		add_character_modifier = { name = ateoe_yu_principle_study years = 3 }
+		hidden_tooltip = {
+			random = {
+				chance = 25
+				character_event = { id = ateoe_yuil.161 days = 3 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = scholar }
+		}
+	}
+	option = {
+		name = ateoe_yu_160_c
+		remove_character_modifier = ateoe_yu_principle_devotion
+		remove_character_modifier = ateoe_yu_principle_study
+		remove_character_modifier = ateoe_yu_principle_continuity
+		add_character_modifier = { name = ateoe_yu_principle_continuity years = 3 }
+		hidden_tooltip = {
+			random = {
+				chance = 25
+				character_event = { id = ateoe_yuil.161 days = 3 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+}
+
+# A word nobody knows
+character_event = {
+	id = ateoe_yuil.161
+	desc = ateoe_yu_161_desc
+	picture = GFX_evt_ateoe_c2_oldworld_factory
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_yu_161_a
+		piety = 50
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_yu_161_b
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -60 }
+		remove_character_modifier = ateoe_yu_seeking_electricity
+		add_character_modifier = { name = ateoe_yu_seeking_electricity years = 5 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = curious }
+			modifier = { factor = 2 learning = 15 }
+		}
+	}
+}
+
+# A World Unmade - Yuilsasang depth pack (yui2).
+
+character_event = {
+	id = ateoe_yuil.201
+	title = ateoe_yui2_201_t
+	desc = ateoe_yui2_201_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	option = {
+		name = ateoe_yui2_201_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_yuil.202 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_201_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_yuil.202
+	title = ateoe_yui2_202_t
+	desc = ateoe_yui2_202_desc
+	picture = GFX_evt_ateoe_cath3_procession
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	immediate = {
+		random_list = {
+			30 = { set_character_flag = ateoe_yui2_shortest_marcher }
+			70 = { clr_character_flag = ateoe_yui2_shortest_marcher }
+			}
+	}
+	option = {
+		name = ateoe_yui2_202_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_yui2_shortest_marcher }
+		}
+		piety = 15
+		prestige = 10
+		add_character_modifier = { name = ateoe_yui2_the_vanguard_youth years = 5 }
+		any_vassal = {
+				limit = { religion = yuilsasang }
+				opinion = { who = ROOT modifier = ateoe_yui2_op_the_vanguard_youth }
+				}
+		clr_character_flag = ateoe_yui2_shortest_marcher
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_202_b
+		trigger = { has_character_flag = ateoe_yui2_shortest_marcher }
+		piety = 10
+		prestige = 5
+		add_character_modifier = { name = ateoe_yui2_the_shortest_marcher years = 5 }
+		clr_character_flag = ateoe_yui2_shortest_marcher
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_yuil.211
+	title = ateoe_yui2_211_t
+	desc = ateoe_yui2_211_desc
+	picture = GFX_evt_ateoe_yhw2_pages
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	option = {
+		name = ateoe_yui2_211_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_yuil.212 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_211_b
+		piety = -5
+		clr_character_flag = ateoe_yui2_history_done
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_yuil.212
+	title = ateoe_yui2_212_t
+	desc = ateoe_yui2_212_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	immediate = {
+		random_list = {
+			30 = { set_character_flag = ateoe_yui2_corrected_farmer }
+			70 = { clr_character_flag = ateoe_yui2_corrected_farmer }
+			}
+	}
+	option = {
+		name = ateoe_yui2_212_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_yui2_corrected_farmer }
+		}
+		piety = 20
+		prestige = 5
+		add_character_modifier = { name = ateoe_yui2_the_pocket_history years = 15 }
+		clr_character_flag = ateoe_yui2_corrected_farmer
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_212_b
+		trigger = { has_character_flag = ateoe_yui2_corrected_farmer }
+		piety = 10
+		prestige = 5
+		add_character_modifier = { name = ateoe_yui2_the_corrected_farmer years = 10 }
+		clr_character_flag = ateoe_yui2_corrected_farmer
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_yuil.221
+	title = ateoe_yui2_221_t
+	desc = ateoe_yui2_221_desc
+	picture = GFX_evt_ateoe_fuy3_hall
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	option = {
+		name = ateoe_yui2_221_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_yuil.222 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_221_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_yuil.222
+	title = ateoe_yui2_222_t
+	desc = ateoe_yui2_222_desc
+	picture = GFX_evt_ateoe_jby3_flowers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	immediate = {
+		random_list = {
+			30 = { set_character_flag = ateoe_yui2_booed_villain }
+			70 = { clr_character_flag = ateoe_yui2_booed_villain }
+			}
+	}
+	option = {
+		name = ateoe_yui2_222_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_yui2_booed_villain }
+		}
+		piety = 20
+		prestige = 10
+		add_character_modifier = { name = ateoe_yui2_the_revolutionary_opera years = 10 }
+		any_vassal = {
+				limit = { religion = yuilsasang }
+				opinion = { who = ROOT modifier = ateoe_yui2_op_the_revolutionary_opera }
+				}
+		clr_character_flag = ateoe_yui2_booed_villain
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_222_b
+		trigger = { has_character_flag = ateoe_yui2_booed_villain }
+		piety = 15
+		prestige = 5
+		add_character_modifier = { name = ateoe_yui2_the_booed_villain years = 10 }
+		clr_character_flag = ateoe_yui2_booed_villain
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_yuil.231
+	title = ateoe_yui2_231_t
+	desc = ateoe_yui2_231_desc
+	picture = GFX_evt_ateoe_jby3_forge
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	option = {
+		name = ateoe_yui2_231_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_yuil.232 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_231_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_yuil.232
+	title = ateoe_yui2_232_t
+	desc = ateoe_yui2_232_desc
+	picture = GFX_evt_ateoe_jby3_commune
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	immediate = {
+		random_list = {
+			30 = { set_character_flag = ateoe_yui2_backwards_wire }
+			70 = { clr_character_flag = ateoe_yui2_backwards_wire }
+			}
+	}
+	option = {
+		name = ateoe_yui2_232_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_yui2_backwards_wire }
+		}
+		piety = 15
+		wealth = 25
+		add_character_modifier = { name = ateoe_yui2_the_factory_loudspeakers years = 10 }
+		clr_character_flag = ateoe_yui2_backwards_wire
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_232_b
+		trigger = { has_character_flag = ateoe_yui2_backwards_wire }
+		piety = 10
+		wealth = 15
+		add_character_modifier = { name = ateoe_yui2_the_backwards_wire years = 10 }
+		clr_character_flag = ateoe_yui2_backwards_wire
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_yuil.241
+	title = ateoe_yui2_241_t
+	desc = ateoe_yui2_241_desc
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	option = {
+		name = ateoe_yui2_241_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_yuil.242 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_241_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_yuil.242
+	title = ateoe_yui2_242_t
+	desc = ateoe_yui2_242_desc
+	picture = GFX_evt_ateoe_jby2_grain
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	immediate = {
+		random_list = {
+			30 = { set_character_flag = ateoe_yui2_twice_moved_harvest }
+			70 = { clr_character_flag = ateoe_yui2_twice_moved_harvest }
+			}
+	}
+	option = {
+		name = ateoe_yui2_242_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_yui2_twice_moved_harvest }
+		}
+		piety = 15
+		wealth = 25
+		add_character_modifier = { name = ateoe_yui2_the_harvest_brigades years = 5 }
+		any_vassal = {
+				limit = { religion = yuilsasang }
+				opinion = { who = ROOT modifier = ateoe_yui2_op_the_harvest_brigades }
+				}
+		clr_character_flag = ateoe_yui2_twice_moved_harvest
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_242_b
+		trigger = { has_character_flag = ateoe_yui2_twice_moved_harvest }
+		piety = 10
+		wealth = 15
+		add_character_modifier = { name = ateoe_yui2_the_twice_moved_harvest years = 5 }
+		clr_character_flag = ateoe_yui2_twice_moved_harvest
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_yuil.251
+	title = ateoe_yui2_251_t
+	desc = ateoe_yui2_251_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	option = {
+		name = ateoe_yui2_251_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_yuil.252 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_251_b
+		piety = -5
+		clr_character_flag = ateoe_yui2_census_done
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_yuil.252
+	title = ateoe_yui2_252_t
+	desc = ateoe_yui2_252_desc
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	immediate = {
+		random_list = {
+			30 = { set_character_flag = ateoe_yui2_reclassified_neighbor }
+			70 = { clr_character_flag = ateoe_yui2_reclassified_neighbor }
+			}
+	}
+	option = {
+		name = ateoe_yui2_252_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_yui2_reclassified_neighbor }
+		}
+		piety = 15
+		wealth = 10
+		add_character_modifier = { name = ateoe_yui2_the_class_census years = 15 }
+		clr_character_flag = ateoe_yui2_reclassified_neighbor
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_252_b
+		trigger = { has_character_flag = ateoe_yui2_reclassified_neighbor }
+		piety = 10
+		add_character_modifier = { name = ateoe_yui2_the_reclassified_neighbor years = 10 }
+		clr_character_flag = ateoe_yui2_reclassified_neighbor
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_yuil.261
+	title = ateoe_yui2_261_t
+	desc = ateoe_yui2_261_desc
+	picture = GFX_evt_ateoe_c2_ruins_columns
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	option = {
+		name = ateoe_yui2_261_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_yuil.262 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_261_b
+		piety = -5
+		clr_character_flag = ateoe_yui2_portraits_run
+		set_dynasty_flag = ateoe_yui2_portraits_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_yuil.262
+	title = ateoe_yui2_262_t
+	desc = ateoe_yui2_262_desc
+	picture = GFX_evt_ateoe_jby2_ancestor
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	immediate = {
+		random_list = {
+			30 = { set_character_flag = ateoe_yui2_mattress_portrait }
+			70 = { clr_character_flag = ateoe_yui2_mattress_portrait }
+			}
+	}
+	option = {
+		name = ateoe_yui2_262_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_yui2_mattress_portrait }
+		}
+		piety = 20
+		prestige = 5
+		set_dynasty_flag = ateoe_yui2_portraits_dyn
+		add_character_modifier = { name = ateoe_yui2_the_altar_portraits years = 15 }
+		clr_character_flag = ateoe_yui2_mattress_portrait
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_262_b
+		trigger = { has_character_flag = ateoe_yui2_mattress_portrait }
+		piety = 15
+		prestige = 5
+		set_dynasty_flag = ateoe_yui2_portraits_dyn
+		add_character_modifier = { name = ateoe_yui2_the_mattress_portrait years = 10 }
+		clr_character_flag = ateoe_yui2_mattress_portrait
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_yuil.271
+	title = ateoe_yui2_271_t
+	desc = ateoe_yui2_271_desc
+	picture = GFX_evt_ateoe_c2_oldworld_factory
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	option = {
+		name = ateoe_yui2_271_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_yuil.272 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_271_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_yuil.272
+	title = ateoe_yui2_272_t
+	desc = ateoe_yui2_272_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	immediate = {
+		random_list = {
+			30 = { set_character_flag = ateoe_yui2_overlong_confession }
+			70 = { clr_character_flag = ateoe_yui2_overlong_confession }
+			}
+	}
+	option = {
+		name = ateoe_yui2_272_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_yui2_overlong_confession }
+		}
+		piety = 15
+		add_character_modifier = { name = ateoe_yui2_the_study_circle years = 10 }
+		clr_character_flag = ateoe_yui2_overlong_confession
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_272_b
+		trigger = { has_character_flag = ateoe_yui2_overlong_confession }
+		piety = 10
+		add_character_modifier = { name = ateoe_yui2_the_overlong_confession years = 5 }
+		clr_character_flag = ateoe_yui2_overlong_confession
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_yuil.281
+	title = ateoe_yui2_281_t
+	desc = ateoe_yui2_281_desc
+	picture = GFX_evt_ateoe_cath3_ruins
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	option = {
+		name = ateoe_yui2_281_a
+		piety = 15
+		hidden_tooltip = { character_event = { id = ateoe_yuil.282 days = 60 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_281_b
+		piety = -5
+		clr_character_flag = ateoe_yui2_palace_run
+		set_dynasty_flag = ateoe_yui2_palace_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_yuil.282
+	title = ateoe_yui2_282_t
+	desc = ateoe_yui2_282_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	immediate = {
+		random_list = {
+			30 = { set_character_flag = ateoe_yui2_off_shade_marble }
+			70 = { clr_character_flag = ateoe_yui2_off_shade_marble }
+			}
+	}
+	option = {
+		name = ateoe_yui2_282_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_yui2_off_shade_marble }
+		}
+		piety = 25
+		prestige = 15
+		set_dynasty_flag = ateoe_yui2_palace_dyn
+		add_character_modifier = { name = ateoe_yui2_the_palace_of_culture years = 15 }
+		any_vassal = {
+				limit = { religion = yuilsasang }
+				opinion = { who = ROOT modifier = ateoe_yui2_op_the_palace_of_culture }
+				}
+		clr_character_flag = ateoe_yui2_off_shade_marble
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_282_b
+		trigger = { has_character_flag = ateoe_yui2_off_shade_marble }
+		piety = 15
+		prestige = 10
+		set_dynasty_flag = ateoe_yui2_palace_dyn
+		add_character_modifier = { name = ateoe_yui2_the_off_shade_marble years = 10 }
+		clr_character_flag = ateoe_yui2_off_shade_marble
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_yuil.291
+	title = ateoe_yui2_291_t
+	desc = ateoe_yui2_291_desc
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	option = {
+		name = ateoe_yui2_291_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_yuil.292 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_291_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_yuil.292
+	title = ateoe_yui2_292_t
+	desc = ateoe_yui2_292_desc
+	picture = GFX_evt_ateoe_c2_oldworld_factory
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = yuilsasang
+	}
+	immediate = {
+		random_list = {
+			30 = { set_character_flag = ateoe_yui2_doubting_agronomist }
+			70 = { clr_character_flag = ateoe_yui2_doubting_agronomist }
+			}
+	}
+	option = {
+		name = ateoe_yui2_292_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_yui2_doubting_agronomist }
+		}
+		piety = 20
+		wealth = 30
+		add_character_modifier = { name = ateoe_yui2_the_double_furrow years = 10 }
+		any_vassal = {
+				limit = { religion = yuilsasang }
+				opinion = { who = ROOT modifier = ateoe_yui2_op_the_double_furrow }
+				}
+		clr_character_flag = ateoe_yui2_doubting_agronomist
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_yui2_292_b
+		trigger = { has_character_flag = ateoe_yui2_doubting_agronomist }
+		piety = 10
+		wealth = 20
+		add_character_modifier = { name = ateoe_yui2_the_doubting_agronomist years = 10 }
+		clr_character_flag = ateoe_yui2_doubting_agronomist
+		ai_chance = { factor = 1 }
+	}
+}

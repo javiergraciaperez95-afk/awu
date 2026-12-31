@@ -1,0 +1,344 @@
+# ATEO Expanded - Empire post-formation mechanics (Japan, Nusantara, Indochina, China, Tibet/Steppe, Siberia)
+# Namespace: ateoe_imp
+
+namespace = ateoe_imp
+
+################################################################################
+# 1. JAPAN - SANKIN-KOTAI & BAKUFU / KUGE BALANCE (10)
+################################################################################
+
+character_event = {
+	id = ateoe_imp.10
+	title = ateoe_imp_10_t
+	desc = ateoe_imp_10_d
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_imp_10_a # Enforce strict Sankin-kotai alternate attendance
+		wealth = 120
+		prestige = 75
+		add_character_modifier = { name = ateoe_imp_sankin_strict years = 10 }
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_imp_10_b # Patronize Kuge court arts and poetry in the capital
+		prestige = 90
+		culture_techpoints = 40
+		add_character_modifier = { name = ateoe_imp_kuge_patron years = 10 }
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_imp_10_c # Grant extra koku stipends to frontier daimyo
+		trigger = { wealth = 60 }
+		wealth = -60
+		prestige = 60
+		add_character_modifier = { name = ateoe_imp_daimyo_stipends years = 10 }
+		ai_chance = { factor = 1.5 }
+	}
+}
+
+################################################################################
+# 2. NUSANTARA - THE PALAPA OATH & MANDALA COURT (20)
+################################################################################
+
+character_event = {
+	id = ateoe_imp.20
+	title = ateoe_imp_20_t
+	desc = ateoe_imp_20_d
+	picture = GFX_evt_ateoe_c2_powers_fleet
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_imp_20_a # Swear the Palapa Oath to unite the seas of Nusantara!
+		prestige = 100
+		military_techpoints = 30
+		add_character_modifier = { name = ateoe_imp_palapa_vow years = 10 }
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_imp_20_b # Host an archipelago embassy of spices and gamelan
+		trigger = { wealth = 50 }
+		wealth = 60
+		prestige = 60
+		add_character_modifier = { name = ateoe_imp_mandala_court years = 10 }
+		ai_chance = { factor = 1.5 }
+	}
+}
+
+################################################################################
+# 3. INDOCHINA - SACRED WHITE ELEPHANT & CHAKRAVARTIN MANDALA (30-31)
+################################################################################
+
+# 30: Capture of a Sacred White Elephant (Periodic pulse for Indochinese Emperors)
+character_event = {
+	id = ateoe_imp.30
+	only_rulers = yes
+	title = ateoe_imp_30_t
+	desc = ateoe_imp_30_d
+	picture = GFX_evt_ateoe_c2_beast_elephant
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		age = 16
+		prisoner = no
+		NOT = { trait = incapable }
+		NOT = { has_character_modifier = ateoe_imp_white_elephant }
+		NOT = { has_character_modifier = ateoe_imp_event_cd }
+		OR = {
+			has_landed_title = e_awu_chao_phraya
+			has_landed_title = e_awu_irrawaddy
+			has_landed_title = e_awu_mekong_kambuja
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_imp_event_cd years = 10 hidden = yes }
+	}
+
+	weight_multiplier = {
+		days = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+
+	option = {
+		name = ateoe_imp_30_a # Build a gilded royal pavilion to house the White Elephant
+		trigger = { wealth = 80 }
+		wealth = -80
+		prestige = 150
+		piety = 75
+		add_character_modifier = { name = ateoe_imp_white_elephant years = 20 }
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_imp_30_b # Present the sacred beast to the great Sangha monasteries
+		piety = 120
+		prestige = 50
+		add_character_modifier = { name = ateoe_imp_sangha_patron years = 10 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 31: Hold a Chakravartin Mandala Audience (Decision)
+character_event = {
+	id = ateoe_imp.31
+	title = ateoe_imp_31_t
+	desc = ateoe_imp_31_d
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_imp_31_a # Receive tributary gold trees and silk from outer lords
+		wealth = 95
+		prestige = 75
+		add_character_modifier = { name = ateoe_imp_mandala_court years = 8 }
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_imp_31_b # Review the royal elephant corps before the ambassadors
+		prestige = 80
+		military_techpoints = 35
+		add_character_modifier = { name = ateoe_imp_war_elephants years = 10 }
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_imp_31_c # Distribute royal alms across the temple precincts
+		trigger = { wealth = 50 }
+		wealth = -50
+		piety = 110
+		add_character_modifier = { name = ateoe_imp_sangha_patron years = 10 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+################################################################################
+# 4. CHINA MANDATE EMPIRES - GRAND CANAL & YELLOW RIVER DYKES (40-41)
+################################################################################
+
+# 40: Maintain the Grand Canal & River Dykes (Decision)
+character_event = {
+	id = ateoe_imp.40
+	title = ateoe_imp_40_t
+	desc = ateoe_imp_40_d
+	picture = GFX_evt_ateoe_c2_restore_dam
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_imp_40_a # Finance full masonry dredging and stone embankments
+		trigger = { wealth = 90 }
+		wealth = -90
+		prestige = 100
+		economy_techpoints = 40
+		add_character_modifier = { name = ateoe_imp_canal_prosperity years = 10 }
+		capital_scope = { remove_province_modifier = ateoe_imp_dyke_breach }
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_imp_40_b # Levy unpaid corvee labour along the riverbanks
+		prestige = 40
+		add_character_modifier = { name = ateoe_imp_canal_corvee years = 8 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 41: High Waters Threaten the River Dykes (Periodic pulse if canal maintenance lapsed)
+character_event = {
+	id = ateoe_imp.41
+	only_rulers = yes
+	title = ateoe_imp_41_t
+	desc = ateoe_imp_41_d
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		age = 16
+		prisoner = no
+		NOT = { trait = incapable }
+		NOT = { has_character_modifier = ateoe_imp_canal_prosperity }
+		NOT = { has_character_modifier = ateoe_imp_event_cd }
+		OR = {
+			has_landed_title = e_awu_yong
+			has_landed_title = e_awu_dongting_poyang
+			has_landed_title = e_awu_yanyun
+			has_landed_title = e_awu_jiangnan
+			has_landed_title = e_awu_guanzhong_hexi
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_imp_event_cd years = 10 hidden = yes }
+	}
+
+	weight_multiplier = {
+		days = 1
+		modifier = { factor = 1.5 war = yes }
+		modifier = { factor = 0.4 ai = yes }
+	}
+
+	option = {
+		name = ateoe_imp_41_a # Rush silver and timber to hold the embankments
+		trigger = { wealth = 70 }
+		wealth = -70
+		prestige = 60
+		add_character_modifier = { name = ateoe_imp_canal_prosperity years = 8 }
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_imp_41_b # Let the outer polders flood to save the treasury
+		prestige = -50
+		random_demesne_province = {
+			add_province_modifier = { name = ateoe_imp_dyke_breach years = 4 }
+		}
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+################################################################################
+# 5. TIBET (CHO-YON) & MONGOLIA / RED HORDE (GREAT NAADAM) (50, 55)
+################################################################################
+
+# 50: Renew the Cho-Yon Patron-Priest Compact (Tibet)
+character_event = {
+	id = ateoe_imp.50
+	title = ateoe_imp_50_t
+	desc = ateoe_imp_50_d
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_imp_50_a # Elevate the monastic regents of the great lamaseries
+		piety = 100
+		culture_techpoints = 35
+		add_character_modifier = { name = ateoe_imp_choyon_monastic years = 10 }
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_imp_50_b # Back the secular mountain lords guarding the passes
+		prestige = 100
+		military_techpoints = 35
+		add_character_modifier = { name = ateoe_imp_choyon_frontier years = 10 }
+		ai_chance = { factor = 1.5 }
+	}
+}
+
+# 55: Hold the Great Naadam (Mongolia / Red Horde)
+character_event = {
+	id = ateoe_imp.55
+	title = ateoe_imp_55_t
+	desc = ateoe_imp_55_d
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_imp_55_a # Open the horse races, archery, and wrestling before the banners!
+		prestige = 100
+		military_techpoints = 30
+		add_character_modifier = { name = ateoe_imp_great_naadam years = 8 }
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_imp_55_b # Use the assembly to arbitrate clan pasture feuds
+		prestige = 75
+		wealth = 75
+		add_character_modifier = { name = ateoe_imp_great_naadam years = 8 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+################################################################################
+# 6. FAR EASTERN SIBERIA - THE TRANS-SIBERIAN RAIL BARONS (60)
+################################################################################
+
+# 60: Restore Iron Handcar Lines (Siberia / Novorusskiy / Priamurye / Baikal / Sakha / Kamchatka)
+character_event = {
+	id = ateoe_imp.60
+	title = ateoe_imp_60_t
+	desc = ateoe_imp_60_d
+	picture = GFX_evt_ateoe_c2_oldworld_rail
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_imp_60_a # Re-lay iron sleepers and horse-drawn railcars across two counties
+		prestige = 75
+		economy_techpoints = 40
+		capital_scope = {
+			add_province_modifier = { name = ateoe_imp_rail_line years = 12 }
+		}
+		random_demesne_province = {
+			limit = { NOT = { has_province_modifier = ateoe_imp_rail_line } }
+			add_province_modifier = { name = ateoe_imp_rail_line years = 12 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_imp_60_b # Fortify our main rail junction as an imperial supply depot
+		prestige = 60
+		military_techpoints = 45
+		capital_scope = {
+			add_province_modifier = { name = ateoe_imp_rail_line years = 15 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+}

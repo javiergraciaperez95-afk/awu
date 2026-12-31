@@ -1,0 +1,119 @@
+# A World Unmade- Nhi Thien Dynamic Emergence & Spread Effects
+
+# Called from ateoe_conq_cb.on_success_title whenever the Second Otter conquers a kingdom
+# ROOT = Second Otter (remains zhen_mo!)
+ateoe_nhi_thien_conquest_spread_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = ateoe_nhi_thien_emerged }
+		}
+		set_global_flag = ateoe_nhi_thien_emerged
+	}
+	# Roll ~15% on every newly subjugated/conquered noble under the Second Otter who has not rolled yet
+	any_realm_lord = {
+		limit = {
+			NOT = { character = ROOT }
+			NOT = { has_character_flag = ateoe_conq_otter }
+			NOT = { has_character_flag = ateoe_conq_otter_elder }
+			NOT = { has_character_flag = ateoe_conq_otter_possessed_lord }
+			NOT = { has_character_flag = ateoe_conq_lt_otter }
+			NOT = { has_character_flag = ateoe_nhi_thien_rolled }
+			NOT = { religion = nhi_thien }
+			NOT = { religion = zhen_mo }
+		}
+		set_character_flag = ateoe_nhi_thien_rolled
+		if = {
+			limit = { ai = no }
+			# Human player subjugated by the Second Otter gets an active choice event
+			character_event = { id = ateoe_nhi_thien.10 days = 4 }
+		}
+		else = {
+			random = {
+				chance = 15
+				religion = nhi_thien
+				add_trait = zealous
+				add_character_modifier = { name = ateoe_nhi_thien_vow_fervor years = 25 }
+				if = {
+					limit = { NOT = { has_global_flag = ateoe_nhi_thien_ra_seeded } }
+					set_global_flag = ateoe_nhi_thien_ra_seeded
+					religion_authority = { modifier = ateoe_nhi_thien_miracle_ra years = 60 }
+				}
+				# Convert unlanded spouse/children in court so dynasty persists
+				any_spouse = {
+					limit = { is_ruler = no }
+					religion = nhi_thien
+				}
+				any_child = {
+					limit = { is_ruler = no }
+					religion = nhi_thien
+				}
+				# 35% chance their capital county flips so Nhi Thien survives the Rotura on the map
+				capital_scope = {
+					random = {
+						chance = 35
+						religion = nhi_thien
+					}
+				}
+			}
+		}
+	}
+}
+
+# Reinforced secret-altar surge on Chapter 7 (ateoe_conq_otter.6)
+ateoe_nhi_thien_secret_altars_effect = {
+	set_global_flag = ateoe_nhi_thien_emerged
+	# Ensure at least one conquered vassal & one province hold Nhi Thien if RNG stayed dry
+	if = {
+		limit = {
+			NOT = {
+				any_realm_lord = {
+					religion = nhi_thien
+				}
+			}
+		}
+		random_realm_lord = {
+			limit = {
+				ai = yes
+				NOT = { character = ROOT }
+				NOT = { has_character_flag = ateoe_conq_lt_otter }
+				NOT = { has_character_flag = ateoe_conq_otter_elder }
+			}
+			religion = nhi_thien
+			add_trait = zealous
+			add_character_modifier = { name = ateoe_nhi_thien_vow_fervor years = 25 }
+			if = {
+				limit = { NOT = { has_global_flag = ateoe_nhi_thien_ra_seeded } }
+				set_global_flag = ateoe_nhi_thien_ra_seeded
+				religion_authority = { modifier = ateoe_nhi_thien_miracle_ra years = 60 }
+			}
+			capital_scope = { religion = nhi_thien }
+		}
+	}
+	# Notify any Nhi Thien player vassals about the cellar incident
+	any_realm_lord = {
+		limit = {
+			religion = nhi_thien
+			ai = no
+		}
+		character_event = { id = ateoe_nhi_thien.12 days = 5 }
+	}
+}
+
+# Post-Rotura awakening on Chapter 16 or any Second Otter collapse
+ateoe_nhi_thien_rotura_awakening_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = ateoe_nhi_thien_post_rotura }
+		}
+		set_global_flag = ateoe_nhi_thien_post_rotura
+		# Boost RA via first surviving Nhi Thien ruler
+		random_independent_ruler = {
+			limit = { religion = nhi_thien }
+			religion_authority = { modifier = ateoe_nhi_thien_ascension_ra years = 40 }
+		}
+		any_player = {
+			limit = { religion = nhi_thien }
+			narrative_event = { id = ateoe_nhi_thien.15 days = 6 }
+		}
+	}
+}

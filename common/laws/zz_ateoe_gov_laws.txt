@@ -1,0 +1,1432 @@
+# ============================================================================
+# A World Unmade - Unified Constitutional Law System
+# 16 clean 4-tier law groups (14 government-exclusive + 2 universal realm laws).
+# Every group has strictly 4 options (284px fit inside 438px domestic_law.gui),
+# identical potential across all 4 options, exact 1 default = yes, verified CK2
+# law modifiers only, and full Conclave voting in zz_ateoe_council_voting.txt.
+# ============================================================================
+
+law_groups = {
+	bakufu_shohatto_law = { law_type = realm allowed_for_councillors = yes }
+	yamato_dual_power_law = { law_type = realm allowed_for_councillors = yes }
+	sinic_security_law = { law_type = realm allowed_for_councillors = yes }
+	five_yuan_balance_law = { law_type = realm allowed_for_councillors = yes }
+	vanguard_cadre_law = { law_type = realm allowed_for_councillors = yes }
+	syndicate_quota_law = { law_type = realm allowed_for_councillors = yes }
+	mandala_ring_law = { law_type = realm allowed_for_councillors = yes }
+	chosi_estate_law = { law_type = realm allowed_for_councillors = yes }
+	sarkari_revenue_law = { law_type = realm allowed_for_councillors = yes }
+	raj_paramountcy_law = { law_type = realm allowed_for_councillors = yes }
+	nusantara_maritime_law = { law_type = realm allowed_for_councillors = yes }
+	cossack_krug_law = { law_type = realm allowed_for_councillors = yes }
+	frontier_compact_law = { law_type = realm allowed_for_councillors = yes }
+	steppe_law_code = { law_type = realm allowed_for_councillors = yes }
+	judicial_charter = { law_type = realm allowed_for_councillors = yes }
+	military_doctrine = { law_type = realm allowed_for_councillors = yes }
+}
+
+laws = {
+
+	# ========================================================================
+	# 1. BUKE SHOHATTO (Bakuhan Shogunate - Japan)
+	# ========================================================================
+	bakufu_shohatto_law_0 = { # Sengoku Autonomy
+		group = bakufu_shohatto_law
+		potential = { holder_scope = { government = bakuhan_government } }
+		allow = { OR = { has_law = bakufu_shohatto_law_1 has_law = bakufu_shohatto_law_2 has_law = bakufu_shohatto_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.2 modifier = { factor = 3 holder_scope = { trait = content } } }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = bakufu_shohatto_law_0_tt }
+			hidden_tooltip = { revoke_law = bakufu_shohatto_law_1 revoke_law = bakufu_shohatto_law_2 revoke_law = bakufu_shohatto_law_3 }
+		}
+		feudal_opinion = 10
+		castle_vassal_max_levy = 0.10
+		castle_vassal_tax_modifier = -0.10
+	}
+
+	bakufu_shohatto_law_1 = { # Ikkoku Ichijo (One Province, One Castle)
+		group = bakufu_shohatto_law
+		default = yes
+		potential = { holder_scope = { government = bakuhan_government } }
+		allow = { OR = { has_law = bakufu_shohatto_law_0 has_law = bakufu_shohatto_law_2 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.6 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = bakufu_shohatto_law_1_tt }
+			hidden_tooltip = { revoke_law = bakufu_shohatto_law_0 revoke_law = bakufu_shohatto_law_2 revoke_law = bakufu_shohatto_law_3 }
+		}
+		demesne_size = 1
+		global_revolt_risk = -0.01
+		castle_vassal_max_levy = -0.05
+	}
+
+	bakufu_shohatto_law_2 = { # Sankin-kotai Alternate Attendance
+		group = bakufu_shohatto_law
+		potential = { holder_scope = { government = bakuhan_government } }
+		allow = {
+			OR = { has_law = bakufu_shohatto_law_1 has_law = bakufu_shohatto_law_3 }
+			holder_scope = { prestige = 400 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.2 modifier = { factor = 2 holder_scope = { higher_tier_than = DUKE } } }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = bakufu_shohatto_law_2_tt }
+			hidden_tooltip = { revoke_law = bakufu_shohatto_law_0 revoke_law = bakufu_shohatto_law_1 revoke_law = bakufu_shohatto_law_3 }
+		}
+		vassal_limit = 6
+		global_tax_modifier = 0.08
+		feudal_opinion = -8
+	}
+
+	bakufu_shohatto_law_3 = { # Sakoku Maritime Seclusion
+		group = bakufu_shohatto_law
+		potential = { holder_scope = { government = bakuhan_government } }
+		allow = {
+			has_law = bakufu_shohatto_law_2
+			holder_scope = { prestige = 750 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.4 modifier = { factor = 3 holder_scope = { OR = { trait = paranoid trait = zealous } } } }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = bakufu_shohatto_law_3_tt }
+			hidden_tooltip = { revoke_law = bakufu_shohatto_law_0 revoke_law = bakufu_shohatto_law_1 revoke_law = bakufu_shohatto_law_2 }
+		}
+		global_revolt_risk = -0.03
+		religion_flex = 0.5
+		tech_growth_modifier = -0.08
+		town_opinion = -10
+	}
+
+	# ========================================================================
+	# 2. YAMATO DUAL POWER (Bakuhan <-> Ritsuryo Constitutional Slider)
+	# ========================================================================
+	yamato_dual_power_law_0 = { # Ritsuryo Imperial Court (Transitions to ritsuryo_government)
+		group = yamato_dual_power_law
+		potential = {
+			holder_scope = {
+				OR = { government = bakuhan_government government = ritsuryo_government }
+			}
+		}
+		allow = {
+			has_law = yamato_dual_power_law_1
+			holder_scope = {
+				independent = yes
+				prestige = 600
+				piety = 250
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.2
+			modifier = { factor = 4 holder_scope = { OR = { learning = 14 trait = scholar trait = zealous } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = yamato_dual_power_law_0_tt }
+			hidden_tooltip = {
+				revoke_law = yamato_dual_power_law_1
+				revoke_law = yamato_dual_power_law_2
+				revoke_law = yamato_dual_power_law_3
+				set_title_flag = ateoe_ritsuryo_court
+				clr_title_flag = ateoe_bakuhan_realm
+			}
+			holder_scope = {
+				if = {
+					limit = { NOT = { government = ritsuryo_government } }
+					set_government_type = ritsuryo_government
+				}
+			}
+		}
+		tech_growth_modifier = 0.08
+		church_opinion = 10
+		feudal_opinion = -8
+	}
+
+	yamato_dual_power_law_1 = { # Kampaku Regency Balance
+		group = yamato_dual_power_law
+		potential = {
+			holder_scope = {
+				OR = { government = bakuhan_government government = ritsuryo_government }
+			}
+		}
+		allow = { OR = { has_law = yamato_dual_power_law_0 has_law = yamato_dual_power_law_2 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.5 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = yamato_dual_power_law_1_tt }
+			hidden_tooltip = { revoke_law = yamato_dual_power_law_0 revoke_law = yamato_dual_power_law_2 revoke_law = yamato_dual_power_law_3 }
+		}
+		vassal_limit = 4
+		church_opinion = 5
+		levy_size = -0.05
+	}
+
+	yamato_dual_power_law_2 = { # Balanced Court & Camp
+		group = yamato_dual_power_law
+		default = yes
+		potential = {
+			holder_scope = {
+				OR = { government = bakuhan_government government = ritsuryo_government }
+			}
+		}
+		allow = { OR = { has_law = yamato_dual_power_law_1 has_law = yamato_dual_power_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.5 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = yamato_dual_power_law_2_tt }
+			hidden_tooltip = { revoke_law = yamato_dual_power_law_0 revoke_law = yamato_dual_power_law_1 revoke_law = yamato_dual_power_law_3 }
+		}
+		vassal_opinion = 4
+	}
+
+	yamato_dual_power_law_3 = { # Shogunal Supremacy (Transitions to bakuhan_government)
+		group = yamato_dual_power_law
+		potential = {
+			holder_scope = {
+				OR = { government = bakuhan_government government = ritsuryo_government }
+			}
+		}
+		allow = {
+			has_law = yamato_dual_power_law_2
+			holder_scope = { prestige = 400 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.4
+			modifier = { factor = 3 holder_scope = { OR = { martial = 14 trait = ambitious } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = yamato_dual_power_law_3_tt }
+			hidden_tooltip = {
+				revoke_law = yamato_dual_power_law_0
+				revoke_law = yamato_dual_power_law_1
+				revoke_law = yamato_dual_power_law_2
+				clr_title_flag = ateoe_ritsuryo_court
+				set_title_flag = ateoe_bakuhan_realm
+			}
+			holder_scope = {
+				hidden_tooltip = {
+					any_demesne_title = {
+						clr_title_flag = ateoe_ritsuryo_court
+					}
+					any_realm_lord = {
+						any_demesne_title = {
+							clr_title_flag = ateoe_ritsuryo_court
+						}
+					}
+				}
+				if = {
+					limit = { NOT = { government = bakuhan_government } }
+					set_government_type = bakuhan_government
+				}
+			}
+		}
+		levy_size = 0.10
+		castle_vassal_min_levy = 0.05
+		church_opinion = -8
+	}
+
+	# ========================================================================
+	# 3. SINIC SECURITY & CENSORATE (Sinic Bureaucracy, Celestial Mandate, Ritsuryo)
+	# ========================================================================
+	sinic_security_law_0 = { # Tuanlian Local Gentry Militia
+		group = sinic_security_law
+		default = yes
+		potential = {
+			holder_scope = {
+				OR = {
+					government = sinic_bureaucracy_government
+					government = chinese_mandate_government
+					government = ritsuryo_government
+				}
+			}
+		}
+		allow = { OR = { has_law = sinic_security_law_1 has_law = sinic_security_law_2 has_law = sinic_security_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.2 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = sinic_security_law_0_tt }
+			hidden_tooltip = { revoke_law = sinic_security_law_1 revoke_law = sinic_security_law_2 revoke_law = sinic_security_law_3 }
+		}
+		vassal_opinion = 5
+		levy_reinforce_rate = 0.05
+		global_tax_modifier = -0.05
+	}
+
+	sinic_security_law_1 = { # Baojia Mutual Responsibility
+		group = sinic_security_law
+		potential = {
+			holder_scope = {
+				OR = {
+					government = sinic_bureaucracy_government
+					government = chinese_mandate_government
+					government = ritsuryo_government
+				}
+			}
+		}
+		allow = { OR = { has_law = sinic_security_law_0 has_law = sinic_security_law_2 has_law = sinic_security_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.0 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = sinic_security_law_1_tt }
+			hidden_tooltip = { revoke_law = sinic_security_law_0 revoke_law = sinic_security_law_2 revoke_law = sinic_security_law_3 }
+		}
+		global_revolt_risk = -0.02
+		global_tax_modifier = 0.08
+		town_opinion = -5
+	}
+
+	sinic_security_law_2 = { # Tuntian Agricultural Soldier-Colonies
+		group = sinic_security_law
+		potential = {
+			holder_scope = {
+				OR = {
+					government = sinic_bureaucracy_government
+					government = chinese_mandate_government
+					government = ritsuryo_government
+				}
+			}
+		}
+		allow = { OR = { has_law = sinic_security_law_0 has_law = sinic_security_law_1 has_law = sinic_security_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.9 modifier = { factor = 2 holder_scope = { martial = 12 } } }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = sinic_security_law_2_tt }
+			hidden_tooltip = { revoke_law = sinic_security_law_0 revoke_law = sinic_security_law_1 revoke_law = sinic_security_law_3 }
+		}
+		levy_size = 0.12
+		build_cost_modifier = -0.05
+		vassal_opinion = -5
+	}
+
+	sinic_security_law_3 = { # Yushitai Supreme Censorate
+		group = sinic_security_law
+		potential = {
+			holder_scope = {
+				OR = {
+					government = sinic_bureaucracy_government
+					government = chinese_mandate_government
+					government = ritsuryo_government
+				}
+			}
+		}
+		allow = {
+			OR = { has_law = sinic_security_law_1 has_law = sinic_security_law_2 }
+			holder_scope = { OR = { stewardship = 12 intrigue = 12 prestige = 500 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.8 modifier = { factor = 2 holder_scope = { OR = { trait = just trait = paranoid } } } }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = sinic_security_law_3_tt }
+			hidden_tooltip = { revoke_law = sinic_security_law_0 revoke_law = sinic_security_law_1 revoke_law = sinic_security_law_2 }
+		}
+		vassal_limit = 8
+		city_vassal_tax_modifier = 0.10
+		castle_vassal_tax_modifier = 0.08
+		vassal_opinion = -10
+	}
+
+	# ========================================================================
+	# 4. FIVE-YUAN CONSTITUTIONAL BALANCE (Five-Yuan Republic)
+	# ========================================================================
+	five_yuan_balance_law_0 = { # Political Tutelage (Xunzheng)
+		group = five_yuan_balance_law
+		default = yes
+		potential = { holder_scope = { government = five_yuan_republic_government } }
+		allow = { OR = { has_law = five_yuan_balance_law_1 has_law = five_yuan_balance_law_2 has_law = five_yuan_balance_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.3 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = five_yuan_balance_law_0_tt }
+			hidden_tooltip = { revoke_law = five_yuan_balance_law_1 revoke_law = five_yuan_balance_law_2 revoke_law = five_yuan_balance_law_3 }
+		}
+		demesne_size = 1
+		levy_size = 0.08
+		town_opinion = -6
+	}
+
+	five_yuan_balance_law_1 = { # Examination Yuan Primacy
+		group = five_yuan_balance_law
+		potential = { holder_scope = { government = five_yuan_republic_government } }
+		allow = { OR = { has_law = five_yuan_balance_law_0 has_law = five_yuan_balance_law_2 has_law = five_yuan_balance_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.1 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = five_yuan_balance_law_1_tt }
+			hidden_tooltip = { revoke_law = five_yuan_balance_law_0 revoke_law = five_yuan_balance_law_2 revoke_law = five_yuan_balance_law_3 }
+		}
+		tech_growth_modifier = 0.12
+		vassal_limit = 5
+		levy_size = -0.05
+	}
+
+	five_yuan_balance_law_2 = { # Control Yuan Impeachment Authority
+		group = five_yuan_balance_law
+		potential = { holder_scope = { government = five_yuan_republic_government } }
+		allow = { OR = { has_law = five_yuan_balance_law_0 has_law = five_yuan_balance_law_1 has_law = five_yuan_balance_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.0 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = five_yuan_balance_law_2_tt }
+			hidden_tooltip = { revoke_law = five_yuan_balance_law_0 revoke_law = five_yuan_balance_law_1 revoke_law = five_yuan_balance_law_3 }
+		}
+		global_tax_modifier = 0.10
+		global_revolt_risk = -0.02
+		vassal_opinion = -8
+	}
+
+	five_yuan_balance_law_3 = { # Full Five-Yuan Constitutionalism
+		group = five_yuan_balance_law
+		potential = { holder_scope = { government = five_yuan_republic_government } }
+		allow = {
+			OR = { has_law = five_yuan_balance_law_1 has_law = five_yuan_balance_law_2 }
+			holder_scope = { prestige = 500 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.2 modifier = { factor = 2 holder_scope = { trait = just } } }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = five_yuan_balance_law_3_tt }
+			hidden_tooltip = { revoke_law = five_yuan_balance_law_0 revoke_law = five_yuan_balance_law_1 revoke_law = five_yuan_balance_law_2 }
+		}
+		vassal_opinion = 8
+		town_opinion = 10
+		culture_flex = -0.5
+		demesne_size = -1
+	}
+
+	# ========================================================================
+	# 5. VANGUARD CADRE DOCTRINE (Vanguard Party-State)
+	# ========================================================================
+	vanguard_cadre_law_0 = { # Collective Politburo Leadership
+		group = vanguard_cadre_law
+		default = yes
+		potential = { holder_scope = { government = vanguard_party_government } }
+		allow = { OR = { has_law = vanguard_cadre_law_1 has_law = vanguard_cadre_law_2 has_law = vanguard_cadre_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.3 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = vanguard_cadre_law_0_tt }
+			hidden_tooltip = { revoke_law = vanguard_cadre_law_1 revoke_law = vanguard_cadre_law_2 revoke_law = vanguard_cadre_law_3 }
+		}
+		vassal_opinion = 6
+		vassal_limit = 4
+		demesne_size = -1
+	}
+
+	vanguard_cadre_law_1 = { # Political Commissariat
+		group = vanguard_cadre_law
+		potential = { holder_scope = { government = vanguard_party_government } }
+		allow = { OR = { has_law = vanguard_cadre_law_0 has_law = vanguard_cadre_law_2 has_law = vanguard_cadre_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.1 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = vanguard_cadre_law_1_tt }
+			hidden_tooltip = { revoke_law = vanguard_cadre_law_0 revoke_law = vanguard_cadre_law_2 revoke_law = vanguard_cadre_law_3 }
+		}
+		levy_size = 0.10
+		levy_reinforce_rate = 0.10
+		global_tax_modifier = -0.05
+	}
+
+	vanguard_cadre_law_2 = { # Songbun / Class-Line Registry
+		group = vanguard_cadre_law
+		potential = { holder_scope = { government = vanguard_party_government } }
+		allow = { OR = { has_law = vanguard_cadre_law_0 has_law = vanguard_cadre_law_1 has_law = vanguard_cadre_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.9 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = vanguard_cadre_law_2_tt }
+			hidden_tooltip = { revoke_law = vanguard_cadre_law_0 revoke_law = vanguard_cadre_law_1 revoke_law = vanguard_cadre_law_3 }
+		}
+		global_revolt_risk = -0.02
+		global_tax_modifier = 0.08
+		zealous_opinion = 8
+		town_opinion = -8
+	}
+
+	vanguard_cadre_law_3 = { # Eternal Bloodline & Rectification Purges
+		group = vanguard_cadre_law
+		potential = { holder_scope = { government = vanguard_party_government } }
+		allow = {
+			OR = { has_law = vanguard_cadre_law_1 has_law = vanguard_cadre_law_2 }
+			holder_scope = { OR = { prestige = 600 piety = 300 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.7 modifier = { factor = 3 holder_scope = { OR = { trait = paranoid trait = ambitious trait = cruel } } } }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = vanguard_cadre_law_3_tt }
+			hidden_tooltip = { revoke_law = vanguard_cadre_law_0 revoke_law = vanguard_cadre_law_1 revoke_law = vanguard_cadre_law_2 }
+		}
+		demesne_size = 2
+		dynasty_opinion = 10
+		vassal_opinion = -12
+		global_revolt_risk = 0.02
+	}
+
+	# ========================================================================
+	# 6. INDUSTRIAL QUOTA LAW (Industrial Syndicate & Vanguard Party-State)
+	# ========================================================================
+	syndicate_quota_law_0 = { # Guild Artisan Workshops
+		group = syndicate_quota_law
+		default = yes
+		potential = {
+			holder_scope = {
+				OR = { government = industrial_syndicate_government government = vanguard_party_government }
+			}
+		}
+		allow = { OR = { has_law = syndicate_quota_law_1 has_law = syndicate_quota_law_2 has_law = syndicate_quota_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.2 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = syndicate_quota_law_0_tt }
+			hidden_tooltip = { revoke_law = syndicate_quota_law_1 revoke_law = syndicate_quota_law_2 revoke_law = syndicate_quota_law_3 }
+		}
+		town_opinion = 8
+		global_revolt_risk = -0.01
+		build_cost_modifier = 0.05
+	}
+
+	syndicate_quota_law_1 = { # Workers' Shop Councils
+		group = syndicate_quota_law
+		potential = {
+			holder_scope = {
+				OR = { government = industrial_syndicate_government government = vanguard_party_government }
+			}
+		}
+		allow = { OR = { has_law = syndicate_quota_law_0 has_law = syndicate_quota_law_2 has_law = syndicate_quota_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.0 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = syndicate_quota_law_1_tt }
+			hidden_tooltip = { revoke_law = syndicate_quota_law_0 revoke_law = syndicate_quota_law_2 revoke_law = syndicate_quota_law_3 }
+		}
+		city_vassal_tax_modifier = 0.08
+		tech_growth_modifier = 0.08
+		feudal_opinion = -6
+	}
+
+	syndicate_quota_law_2 = { # Technocrat Plant Directors
+		group = syndicate_quota_law
+		potential = {
+			holder_scope = {
+				OR = { government = industrial_syndicate_government government = vanguard_party_government }
+			}
+		}
+		allow = { OR = { has_law = syndicate_quota_law_0 has_law = syndicate_quota_law_1 has_law = syndicate_quota_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.1 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = syndicate_quota_law_2_tt }
+			hidden_tooltip = { revoke_law = syndicate_quota_law_0 revoke_law = syndicate_quota_law_1 revoke_law = syndicate_quota_law_3 }
+		}
+		build_cost_modifier = -0.10
+		build_time_modifier = -0.10
+		town_opinion = -6
+	}
+
+	syndicate_quota_law_3 = { # Stakhanovite Shock-Quotas
+		group = syndicate_quota_law
+		potential = {
+			holder_scope = {
+				OR = { government = industrial_syndicate_government government = vanguard_party_government }
+			}
+		}
+		allow = {
+			OR = { has_law = syndicate_quota_law_1 has_law = syndicate_quota_law_2 }
+			holder_scope = { OR = { stewardship = 12 prestige = 400 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.6 modifier = { factor = 2 holder_scope = { OR = { trait = diligent trait = greedy trait = ambitious } } } }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = syndicate_quota_law_3_tt }
+			hidden_tooltip = { revoke_law = syndicate_quota_law_0 revoke_law = syndicate_quota_law_1 revoke_law = syndicate_quota_law_2 }
+		}
+		global_tax_modifier = 0.15
+		build_time_modifier = -0.15
+		global_revolt_risk = 0.03
+		vassal_opinion = -10
+	}
+
+	# ========================================================================
+	# 7. MANDALA CONCENTRIC RINGS (Mandala Government)
+	# ========================================================================
+	mandala_ring_law_0 = { # Loose Kedatuan Confederates
+		group = mandala_ring_law
+		default = yes
+		potential = { holder_scope = { government = mandala_government } }
+		allow = { OR = { has_law = mandala_ring_law_1 has_law = mandala_ring_law_2 has_law = mandala_ring_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.3 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = mandala_ring_law_0_tt }
+			hidden_tooltip = { revoke_law = mandala_ring_law_1 revoke_law = mandala_ring_law_2 revoke_law = mandala_ring_law_3 }
+		}
+		vassal_opinion = 8
+		culture_flex = -0.5
+		castle_vassal_tax_modifier = -0.08
+	}
+
+	mandala_ring_law_1 = { # Bunga Mas Golden Flower Tribute
+		group = mandala_ring_law
+		potential = { holder_scope = { government = mandala_government } }
+		allow = { OR = { has_law = mandala_ring_law_0 has_law = mandala_ring_law_2 has_law = mandala_ring_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.0 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = mandala_ring_law_1_tt }
+			hidden_tooltip = { revoke_law = mandala_ring_law_0 revoke_law = mandala_ring_law_2 revoke_law = mandala_ring_law_3 }
+		}
+		global_tax_modifier = 0.08
+		town_opinion = 5
+		levy_size = -0.05
+	}
+
+	mandala_ring_law_2 = { # Sakdina Manpower Corvee
+		group = mandala_ring_law
+		potential = { holder_scope = { government = mandala_government } }
+		allow = { OR = { has_law = mandala_ring_law_0 has_law = mandala_ring_law_1 has_law = mandala_ring_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.1 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = mandala_ring_law_2_tt }
+			hidden_tooltip = { revoke_law = mandala_ring_law_0 revoke_law = mandala_ring_law_1 revoke_law = mandala_ring_law_3 }
+		}
+		levy_size = 0.12
+		build_cost_modifier = -0.08
+		global_revolt_risk = 0.01
+	}
+
+	mandala_ring_law_3 = { # Sacred Devaraja Temple-Center
+		group = mandala_ring_law
+		potential = { holder_scope = { government = mandala_government } }
+		allow = {
+			OR = { has_law = mandala_ring_law_1 has_law = mandala_ring_law_2 }
+			holder_scope = { piety = 400 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.9 modifier = { factor = 2 holder_scope = { trait = zealous } } }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = mandala_ring_law_3_tt }
+			hidden_tooltip = { revoke_law = mandala_ring_law_0 revoke_law = mandala_ring_law_1 revoke_law = mandala_ring_law_2 }
+		}
+		temple_opinion = 12
+		vassal_limit = 6
+		temple_vassal_tax_modifier = 0.10
+		feudal_opinion = -8
+	}
+
+	# ========================================================================
+	# 8. CHOSI NYIDREN ESTATE LAW (Tibetan Theocratic-Feudal)
+	# ========================================================================
+	chosi_estate_law_0 = { # Ganden Phodrang Dual Synthesis
+		group = chosi_estate_law
+		default = yes
+		potential = { holder_scope = { government = theocratic_feudal_government } }
+		allow = { OR = { has_law = chosi_estate_law_1 has_law = chosi_estate_law_2 has_law = chosi_estate_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.4 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = chosi_estate_law_0_tt }
+			hidden_tooltip = { revoke_law = chosi_estate_law_1 revoke_law = chosi_estate_law_2 revoke_law = chosi_estate_law_3 }
+		}
+		church_opinion = 5
+		feudal_opinion = 5
+	}
+
+	chosi_estate_law_1 = { # Labrang Monastic Supremacy
+		group = chosi_estate_law
+		potential = { holder_scope = { government = theocratic_feudal_government } }
+		allow = { OR = { has_law = chosi_estate_law_0 has_law = chosi_estate_law_2 has_law = chosi_estate_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.0 modifier = { factor = 2 holder_scope = { trait = zealous } } }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = chosi_estate_law_1_tt }
+			hidden_tooltip = { revoke_law = chosi_estate_law_0 revoke_law = chosi_estate_law_2 revoke_law = chosi_estate_law_3 }
+		}
+		temple_opinion = 15
+		tech_growth_modifier = 0.10
+		temple_vassal_tax_modifier = 0.10
+		feudal_opinion = -10
+	}
+
+	chosi_estate_law_2 = { # Gerpa Aristocratic Dzongs
+		group = chosi_estate_law
+		potential = { holder_scope = { government = theocratic_feudal_government } }
+		allow = { OR = { has_law = chosi_estate_law_0 has_law = chosi_estate_law_1 has_law = chosi_estate_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.9 modifier = { factor = 2 holder_scope = { martial = 12 } } }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = chosi_estate_law_2_tt }
+			hidden_tooltip = { revoke_law = chosi_estate_law_0 revoke_law = chosi_estate_law_1 revoke_law = chosi_estate_law_3 }
+		}
+		feudal_opinion = 10
+		levy_size = 0.12
+		temple_opinion = -10
+	}
+
+	chosi_estate_law_3 = { # Zhabdrung Unitary Regency
+		group = chosi_estate_law
+		potential = { holder_scope = { government = theocratic_feudal_government } }
+		allow = {
+			OR = { has_law = chosi_estate_law_1 has_law = chosi_estate_law_2 }
+			holder_scope = { piety = 400 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.7 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = chosi_estate_law_3_tt }
+			hidden_tooltip = { revoke_law = chosi_estate_law_0 revoke_law = chosi_estate_law_1 revoke_law = chosi_estate_law_2 }
+		}
+		demesne_size = 1
+		vassal_limit = 5
+		global_revolt_risk = -0.02
+		vassal_opinion = -8
+	}
+
+	# ========================================================================
+	# 9. SARKARI REVENUE SETTLEMENT (Sarkari Collectorate)
+	# ========================================================================
+	sarkari_revenue_law_0 = { # Village Panchayat Autonomy
+		group = sarkari_revenue_law
+		potential = { holder_scope = { government = sarkari_collectorate_government } }
+		allow = { OR = { has_law = sarkari_revenue_law_1 has_law = sarkari_revenue_law_2 has_law = sarkari_revenue_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.3 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = sarkari_revenue_law_0_tt }
+			hidden_tooltip = { revoke_law = sarkari_revenue_law_1 revoke_law = sarkari_revenue_law_2 revoke_law = sarkari_revenue_law_3 }
+		}
+		global_revolt_risk = -0.03
+		town_opinion = 10
+		global_tax_modifier = -0.08
+	}
+
+	sarkari_revenue_law_1 = { # Permanent Zamindari Settlement
+		group = sarkari_revenue_law
+		default = yes
+		potential = { holder_scope = { government = sarkari_collectorate_government } }
+		allow = { OR = { has_law = sarkari_revenue_law_0 has_law = sarkari_revenue_law_2 has_law = sarkari_revenue_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.7 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = sarkari_revenue_law_1_tt }
+			hidden_tooltip = { revoke_law = sarkari_revenue_law_0 revoke_law = sarkari_revenue_law_2 revoke_law = sarkari_revenue_law_3 }
+		}
+		feudal_opinion = 6
+		castle_vassal_tax_modifier = 0.08
+		town_opinion = -5
+	}
+
+	sarkari_revenue_law_2 = { # Direct Ryotwari Assessment
+		group = sarkari_revenue_law
+		potential = { holder_scope = { government = sarkari_collectorate_government } }
+		allow = { OR = { has_law = sarkari_revenue_law_0 has_law = sarkari_revenue_law_1 has_law = sarkari_revenue_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.2 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = sarkari_revenue_law_2_tt }
+			hidden_tooltip = { revoke_law = sarkari_revenue_law_0 revoke_law = sarkari_revenue_law_1 revoke_law = sarkari_revenue_law_3 }
+		}
+		global_tax_modifier = 0.12
+		demesne_size = 1
+		feudal_opinion = -8
+	}
+
+	sarkari_revenue_law_3 = { # Official Gazette & Red-Tape Centralism
+		group = sarkari_revenue_law
+		potential = { holder_scope = { government = sarkari_collectorate_government } }
+		allow = {
+			OR = { has_law = sarkari_revenue_law_1 has_law = sarkari_revenue_law_2 }
+			holder_scope = { OR = { stewardship = 12 piety = 300 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.0 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = sarkari_revenue_law_3_tt }
+			hidden_tooltip = { revoke_law = sarkari_revenue_law_0 revoke_law = sarkari_revenue_law_1 revoke_law = sarkari_revenue_law_2 }
+		}
+		vassal_limit = 10
+		tech_growth_modifier = 0.10
+		build_time_modifier = 0.10
+		vassal_opinion = -6
+	}
+
+	# ========================================================================
+	# 10. PARAMOUNT RAJ PARAMOUNTCY LAW (Indian Raj)
+	# ========================================================================
+	raj_paramountcy_law_0 = { # Sovereign Princely Autonomy
+		group = raj_paramountcy_law
+		default = yes
+		potential = { holder_scope = { government = indian_raj_government } }
+		allow = { OR = { has_law = raj_paramountcy_law_1 has_law = raj_paramountcy_law_2 has_law = raj_paramountcy_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.2 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = raj_paramountcy_law_0_tt }
+			hidden_tooltip = { revoke_law = raj_paramountcy_law_1 revoke_law = raj_paramountcy_law_2 revoke_law = raj_paramountcy_law_3 }
+		}
+		feudal_opinion = 10
+		castle_vassal_min_levy = -0.05
+	}
+
+	raj_paramountcy_law_1 = { # Political Residency Network
+		group = raj_paramountcy_law
+		potential = { holder_scope = { government = indian_raj_government } }
+		allow = { OR = { has_law = raj_paramountcy_law_0 has_law = raj_paramountcy_law_2 has_law = raj_paramountcy_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.0 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = raj_paramountcy_law_1_tt }
+			hidden_tooltip = { revoke_law = raj_paramountcy_law_0 revoke_law = raj_paramountcy_law_2 revoke_law = raj_paramountcy_law_3 }
+		}
+		vassal_limit = 5
+		castle_vassal_tax_modifier = 0.08
+		feudal_opinion = -4
+	}
+
+	raj_paramountcy_law_2 = { # Gun-Salute Precedence Charter
+		group = raj_paramountcy_law
+		potential = { holder_scope = { government = indian_raj_government } }
+		allow = {
+			OR = { has_law = raj_paramountcy_law_1 has_law = raj_paramountcy_law_3 }
+			holder_scope = { prestige = 400 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.1 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = raj_paramountcy_law_2_tt }
+			hidden_tooltip = { revoke_law = raj_paramountcy_law_0 revoke_law = raj_paramountcy_law_1 revoke_law = raj_paramountcy_law_3 }
+		}
+		vassal_limit = 8
+		castle_vassal_max_levy = 0.10
+		global_tax_modifier = -0.05
+	}
+
+	raj_paramountcy_law_3 = { # Doctrine of Lapse
+		group = raj_paramountcy_law
+		potential = { holder_scope = { government = indian_raj_government } }
+		allow = {
+			has_law = raj_paramountcy_law_2
+			holder_scope = { prestige = 800 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.5 modifier = { factor = 3 holder_scope = { OR = { trait = ambitious trait = greedy } } } }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = raj_paramountcy_law_3_tt }
+			hidden_tooltip = { revoke_law = raj_paramountcy_law_0 revoke_law = raj_paramountcy_law_1 revoke_law = raj_paramountcy_law_2 }
+		}
+		demesne_size = 2
+		feudal_opinion = -15
+		global_revolt_risk = 0.02
+	}
+
+	# ========================================================================
+	# 11. NUSANTARA MARITIME CODE (Barangay Thalassocracy & Malaysian Confederacy)
+	# ========================================================================
+	nusantara_maritime_law_0 = { # Customary Adat & Barangay Autonomy
+		group = nusantara_maritime_law
+		default = yes
+		potential = {
+			holder_scope = {
+				OR = { government = barangay_thalassocracy_government government = malaysian_confederacy }
+			}
+		}
+		allow = { OR = { has_law = nusantara_maritime_law_1 has_law = nusantara_maritime_law_2 has_law = nusantara_maritime_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.3 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = nusantara_maritime_law_0_tt }
+			hidden_tooltip = { revoke_law = nusantara_maritime_law_1 revoke_law = nusantara_maritime_law_2 revoke_law = nusantara_maritime_law_3 }
+		}
+		vassal_opinion = 8
+		culture_flex = -0.5
+		city_vassal_tax_modifier = -0.05
+	}
+
+	nusantara_maritime_law_1 = { # Syahbandar Free Port Consuls
+		group = nusantara_maritime_law
+		potential = {
+			holder_scope = {
+				OR = { government = barangay_thalassocracy_government government = malaysian_confederacy }
+			}
+		}
+		allow = { OR = { has_law = nusantara_maritime_law_0 has_law = nusantara_maritime_law_2 has_law = nusantara_maritime_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.2 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = nusantara_maritime_law_1_tt }
+			hidden_tooltip = { revoke_law = nusantara_maritime_law_0 revoke_law = nusantara_maritime_law_2 revoke_law = nusantara_maritime_law_3 }
+		}
+		city_vassal_tax_modifier = 0.12
+		town_opinion = 8
+		levy_size = -0.05
+	}
+
+	nusantara_maritime_law_2 = { # Undang-Undang Laut Maritime Law
+		group = nusantara_maritime_law
+		potential = {
+			holder_scope = {
+				OR = { government = barangay_thalassocracy_government government = malaysian_confederacy }
+			}
+		}
+		allow = { OR = { has_law = nusantara_maritime_law_0 has_law = nusantara_maritime_law_1 has_law = nusantara_maritime_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.0 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = nusantara_maritime_law_2_tt }
+			hidden_tooltip = { revoke_law = nusantara_maritime_law_0 revoke_law = nusantara_maritime_law_1 revoke_law = nusantara_maritime_law_3 }
+		}
+		global_tax_modifier = 0.08
+		tech_growth_modifier = 0.08
+		global_revolt_risk = -0.01
+	}
+
+	nusantara_maritime_law_3 = { # Hulu-Hilir Royal Trade Monopoly
+		group = nusantara_maritime_law
+		potential = {
+			holder_scope = {
+				OR = { government = barangay_thalassocracy_government government = malaysian_confederacy }
+			}
+		}
+		allow = {
+			OR = { has_law = nusantara_maritime_law_1 has_law = nusantara_maritime_law_2 }
+			holder_scope = { prestige = 400 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.7 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = nusantara_maritime_law_3_tt }
+			hidden_tooltip = { revoke_law = nusantara_maritime_law_0 revoke_law = nusantara_maritime_law_1 revoke_law = nusantara_maritime_law_2 }
+		}
+		global_tax_modifier = 0.15
+		demesne_size = 1
+		town_opinion = -12
+		feudal_opinion = -6
+	}
+
+	# ========================================================================
+	# 12. COSSACK VOISKO CHARTER (Cossack Voisko - Siberia & Far East)
+	# ========================================================================
+	cossack_krug_law_0 = { # Free Steppe Krug
+		group = cossack_krug_law
+		default = yes
+		potential = { holder_scope = { government = cossack_voisko_government } }
+		allow = { OR = { has_law = cossack_krug_law_1 has_law = cossack_krug_law_2 has_law = cossack_krug_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.3 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = cossack_krug_law_0_tt }
+			hidden_tooltip = { revoke_law = cossack_krug_law_1 revoke_law = cossack_krug_law_2 revoke_law = cossack_krug_law_3 }
+		}
+		vassal_opinion = 10
+		levy_reinforce_rate = 0.10
+		global_tax_modifier = -0.10
+	}
+
+	cossack_krug_law_1 = { # Frontier Stanitsa Homesteads
+		group = cossack_krug_law
+		potential = { holder_scope = { government = cossack_voisko_government } }
+		allow = { OR = { has_law = cossack_krug_law_0 has_law = cossack_krug_law_2 has_law = cossack_krug_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.2 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = cossack_krug_law_1_tt }
+			hidden_tooltip = { revoke_law = cossack_krug_law_0 revoke_law = cossack_krug_law_2 revoke_law = cossack_krug_law_3 }
+		}
+		build_cost_modifier = -0.10
+		levy_size = 0.08
+		global_revolt_risk = -0.01
+	}
+
+	cossack_krug_law_2 = { # Starshyna Officer Estates
+		group = cossack_krug_law
+		potential = { holder_scope = { government = cossack_voisko_government } }
+		allow = { OR = { has_law = cossack_krug_law_0 has_law = cossack_krug_law_1 has_law = cossack_krug_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.9 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = cossack_krug_law_2_tt }
+			hidden_tooltip = { revoke_law = cossack_krug_law_0 revoke_law = cossack_krug_law_1 revoke_law = cossack_krug_law_3 }
+		}
+		castle_vassal_tax_modifier = 0.12
+		castle_vassal_min_levy = 0.08
+		tribal_opinion = -10
+	}
+
+	cossack_krug_law_3 = { # Supreme Hetmanate Command
+		group = cossack_krug_law
+		potential = { holder_scope = { government = cossack_voisko_government } }
+		allow = {
+			OR = { has_law = cossack_krug_law_1 has_law = cossack_krug_law_2 }
+			holder_scope = { prestige = 500 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.7 modifier = { factor = 2 holder_scope = { trait = ambitious } } }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = cossack_krug_law_3_tt }
+			hidden_tooltip = { revoke_law = cossack_krug_law_0 revoke_law = cossack_krug_law_1 revoke_law = cossack_krug_law_2 }
+		}
+		demesne_size = 1
+		vassal_limit = 6
+		levy_size = 0.15
+		vassal_opinion = -10
+	}
+
+	# ========================================================================
+	# 13. FRONTIER COMPACT & PACIFIC FONO (Frontier Assembly)
+	# ========================================================================
+	frontier_compact_law_0 = { # Eureka Free Selectors
+		group = frontier_compact_law
+		default = yes
+		potential = { holder_scope = { government = frontier_assembly_government } }
+		allow = { OR = { has_law = frontier_compact_law_1 has_law = frontier_compact_law_2 has_law = frontier_compact_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.3 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = frontier_compact_law_0_tt }
+			hidden_tooltip = { revoke_law = frontier_compact_law_1 revoke_law = frontier_compact_law_2 revoke_law = frontier_compact_law_3 }
+		}
+		town_opinion = 10
+		global_revolt_risk = -0.02
+		global_tax_modifier = -0.06
+	}
+
+	frontier_compact_law_1 = { # Squattocracy Pastoral Leases
+		group = frontier_compact_law
+		potential = { holder_scope = { government = frontier_assembly_government } }
+		allow = { OR = { has_law = frontier_compact_law_0 has_law = frontier_compact_law_2 has_law = frontier_compact_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.0 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = frontier_compact_law_1_tt }
+			hidden_tooltip = { revoke_law = frontier_compact_law_0 revoke_law = frontier_compact_law_2 revoke_law = frontier_compact_law_3 }
+		}
+		global_tax_modifier = 0.12
+		feudal_opinion = 6
+		town_opinion = -8
+	}
+
+	frontier_compact_law_2 = { # Citizen Frontier Militia
+		group = frontier_compact_law
+		potential = { holder_scope = { government = frontier_assembly_government } }
+		allow = { OR = { has_law = frontier_compact_law_0 has_law = frontier_compact_law_1 has_law = frontier_compact_law_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.0 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = frontier_compact_law_2_tt }
+			hidden_tooltip = { revoke_law = frontier_compact_law_0 revoke_law = frontier_compact_law_1 revoke_law = frontier_compact_law_3 }
+		}
+		levy_size = 0.12
+		levy_reinforce_rate = 0.10
+		build_cost_modifier = 0.05
+	}
+
+	frontier_compact_law_3 = { # Federal Commonwealth Charter
+		group = frontier_compact_law
+		potential = { holder_scope = { government = frontier_assembly_government } }
+		allow = {
+			OR = { has_law = frontier_compact_law_1 has_law = frontier_compact_law_2 }
+			holder_scope = { prestige = 400 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.1 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = frontier_compact_law_3_tt }
+			hidden_tooltip = { revoke_law = frontier_compact_law_0 revoke_law = frontier_compact_law_1 revoke_law = frontier_compact_law_2 }
+		}
+		vassal_limit = 8
+		tech_growth_modifier = 0.10
+		culture_flex = -0.5
+		demesne_size = -1
+	}
+
+	# ========================================================================
+	# 14. STEPPE LAW CODE (Nomadic Tribal & Nomadic Hordes - Kyrgyz/Steppe/Arctic)
+	# ========================================================================
+	steppe_law_code_0 = { # Biy Oral Adat Arbitration
+		group = steppe_law_code
+		default = yes
+		potential = {
+			holder_scope = {
+				OR = { government = nomadic_tribal_government government = nomadic_government }
+			}
+		}
+		allow = { OR = { has_law = steppe_law_code_1 has_law = steppe_law_code_2 has_law = steppe_law_code_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.3 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = steppe_law_code_0_tt }
+			hidden_tooltip = { revoke_law = steppe_law_code_1 revoke_law = steppe_law_code_2 revoke_law = steppe_law_code_3 }
+		}
+		tribal_opinion = 10
+		global_revolt_risk = -0.02
+	}
+
+	steppe_law_code_1 = { # Jailoo Seasonal Grazing Pacts
+		group = steppe_law_code
+		potential = {
+			holder_scope = {
+				OR = { government = nomadic_tribal_government government = nomadic_government }
+			}
+		}
+		allow = { OR = { has_law = steppe_law_code_0 has_law = steppe_law_code_2 has_law = steppe_law_code_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.0 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = steppe_law_code_1_tt }
+			hidden_tooltip = { revoke_law = steppe_law_code_0 revoke_law = steppe_law_code_2 revoke_law = steppe_law_code_3 }
+		}
+		global_tax_modifier = 0.10
+		build_cost_modifier = -0.10
+		levy_size = -0.05
+	}
+
+	steppe_law_code_2 = { # Great Yassa Martial Code
+		group = steppe_law_code
+		potential = {
+			holder_scope = {
+				OR = { government = nomadic_tribal_government government = nomadic_government }
+			}
+		}
+		allow = { OR = { has_law = steppe_law_code_0 has_law = steppe_law_code_1 has_law = steppe_law_code_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.1 modifier = { factor = 2 holder_scope = { martial = 12 } } }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = steppe_law_code_2_tt }
+			hidden_tooltip = { revoke_law = steppe_law_code_0 revoke_law = steppe_law_code_1 revoke_law = steppe_law_code_3 }
+		}
+		levy_size = 0.15
+		levy_reinforce_rate = 0.12
+		tribal_opinion = -8
+	}
+
+	steppe_law_code_3 = { # Ulus Khanate Confederation
+		group = steppe_law_code
+		potential = {
+			holder_scope = {
+				OR = { government = nomadic_tribal_government government = nomadic_government }
+			}
+		}
+		allow = {
+			OR = { has_law = steppe_law_code_1 has_law = steppe_law_code_2 }
+			holder_scope = { prestige = 400 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.8 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = steppe_law_code_3_tt }
+			hidden_tooltip = { revoke_law = steppe_law_code_0 revoke_law = steppe_law_code_1 revoke_law = steppe_law_code_2 }
+		}
+		vassal_limit = 6
+		tribal_vassal_tax_modifier = 0.12
+		tribal_opinion = -10
+	}
+
+	# ========================================================================
+	# 15. UNIVERSAL REALM LAW: JUDICIAL CHARTER (All Non-Nomad Realms)
+	# ========================================================================
+	judicial_charter_0 = { # Customary Folk Law
+		group = judicial_charter
+		default = yes
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = { is_nomadic = no }
+		}
+		allow = { OR = { has_law = judicial_charter_1 has_law = judicial_charter_2 has_law = judicial_charter_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.2 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = judicial_charter_0_tt }
+			hidden_tooltip = { revoke_law = judicial_charter_1 revoke_law = judicial_charter_2 revoke_law = judicial_charter_3 }
+		}
+		vassal_opinion = 5
+		global_revolt_risk = -0.01
+	}
+
+	judicial_charter_1 = { # Sacred Canonical Courts
+		group = judicial_charter
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = { is_nomadic = no }
+		}
+		allow = { OR = { has_law = judicial_charter_0 has_law = judicial_charter_2 has_law = judicial_charter_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.8 modifier = { factor = 3 holder_scope = { trait = zealous } } }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = judicial_charter_1_tt }
+			hidden_tooltip = { revoke_law = judicial_charter_0 revoke_law = judicial_charter_2 revoke_law = judicial_charter_3 }
+		}
+		church_opinion = 10
+		zealous_opinion = 5
+		religion_flex = 0.5
+		town_opinion = -5
+	}
+
+	judicial_charter_2 = { # Codified Statutory Courts
+		group = judicial_charter
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = { is_nomadic = no }
+		}
+		allow = {
+			OR = { has_law = judicial_charter_0 has_law = judicial_charter_1 has_law = judicial_charter_3 }
+			holder_scope = { OR = { stewardship = 10 learning = 10 prestige = 300 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.0 modifier = { factor = 2 holder_scope = { trait = just } } }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = judicial_charter_2_tt }
+			hidden_tooltip = { revoke_law = judicial_charter_0 revoke_law = judicial_charter_1 revoke_law = judicial_charter_3 }
+		}
+		global_tax_modifier = 0.06
+		tech_growth_modifier = 0.06
+		town_opinion = 5
+		feudal_opinion = -5
+	}
+
+	judicial_charter_3 = { # Martial Drumhead Tribunals
+		group = judicial_charter
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = { is_nomadic = no }
+		}
+		allow = {
+			OR = { has_law = judicial_charter_0 has_law = judicial_charter_1 has_law = judicial_charter_2 }
+			holder_scope = { OR = { martial = 12 intrigue = 12 trait = cruel trait = arbitrary } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.4 modifier = { factor = 3 holder_scope = { OR = { trait = cruel trait = wroth } } } }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = judicial_charter_3_tt }
+			hidden_tooltip = { revoke_law = judicial_charter_0 revoke_law = judicial_charter_1 revoke_law = judicial_charter_2 }
+		}
+		global_revolt_risk = -0.03
+		levy_reinforce_rate = 0.08
+		vassal_opinion = -8
+		town_opinion = -8
+	}
+
+	# ========================================================================
+	# 16. UNIVERSAL REALM LAW: MILITARY SERVICE DOCTRINE (All Non-Nomad Realms)
+	# ========================================================================
+	military_doctrine_0 = { # Feudal & Communal Levies
+		group = military_doctrine
+		default = yes
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = { is_nomadic = no }
+		}
+		allow = { OR = { has_law = military_doctrine_1 has_law = military_doctrine_2 has_law = military_doctrine_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.3 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = military_doctrine_0_tt }
+			hidden_tooltip = { revoke_law = military_doctrine_1 revoke_law = military_doctrine_2 revoke_law = military_doctrine_3 }
+		}
+		levy_size = 0.05
+		feudal_opinion = 5
+	}
+
+	military_doctrine_1 = { # Garrison Militia Defense
+		group = military_doctrine
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = { is_nomadic = no }
+		}
+		allow = { OR = { has_law = military_doctrine_0 has_law = military_doctrine_2 has_law = military_doctrine_3 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.8 }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = military_doctrine_1_tt }
+			hidden_tooltip = { revoke_law = military_doctrine_0 revoke_law = military_doctrine_2 revoke_law = military_doctrine_3 }
+		}
+		levy_reinforce_rate = 0.15
+		build_cost_modifier = -0.05
+		castle_vassal_max_levy = -0.05
+	}
+
+	military_doctrine_2 = { # Standing Professional Retinues
+		group = military_doctrine
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = { is_nomadic = no }
+		}
+		allow = {
+			OR = { has_law = military_doctrine_0 has_law = military_doctrine_1 has_law = military_doctrine_3 }
+			holder_scope = { OR = { martial = 10 prestige = 300 } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1.0 modifier = { factor = 2 holder_scope = { martial = 14 } } }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = military_doctrine_2_tt }
+			hidden_tooltip = { revoke_law = military_doctrine_0 revoke_law = military_doctrine_1 revoke_law = military_doctrine_3 }
+		}
+		levy_size = 0.05
+		retinuesize_perc = 0.25
+		retinue_maintenence_cost = -0.10
+		global_tax_modifier = -0.06
+		castle_vassal_min_levy = 0.05
+	}
+
+	military_doctrine_3 = { # Chartered Free Companies
+		group = military_doctrine
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = { is_nomadic = no }
+		}
+		allow = { OR = { has_law = military_doctrine_0 has_law = military_doctrine_1 has_law = military_doctrine_2 } }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.7 modifier = { factor = 2 holder_scope = { stewardship = 12 } } }
+		ai_will_revoke = { factor = 0 }
+		pass_effect = { }
+		effect = {
+			custom_tooltip = { text = military_doctrine_3_tt }
+			hidden_tooltip = { revoke_law = military_doctrine_0 revoke_law = military_doctrine_1 revoke_law = military_doctrine_2 }
+		}
+		global_tax_modifier = 0.08
+		town_opinion = 6
+		levy_size = -0.10
+	}
+}

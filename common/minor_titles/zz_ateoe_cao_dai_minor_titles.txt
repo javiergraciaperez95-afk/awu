@@ -1,0 +1,56 @@
+# ATEO Expanded - Cao Dai rework (zz_ateoe_cao_dai_*).
+# The Ho Phap, Protector of the Law: the armed arm of the Cao Dai faith at a ruler's court.
+# Its bonuses live in the character modifier ateoe_cd_ho_phap_arms (minor title modifiers do not
+# support combat_rating), added on gain and removed on every way of losing the title.
+
+title_ateoe_ho_phap = {
+	dignity = 0.2
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+
+	monthly_salary = 0.1
+	monthly_prestige = 0.5
+
+	allowed_to_grant = {
+		religion = cao_dai
+		OR = {
+			higher_real_tier_than = COUNT
+			has_landed_title = d_rel_cao_dai
+		}
+	}
+
+	allowed_to_hold = {
+		religion = cao_dai
+		is_ruler = no
+		is_adult = yes
+		martial = 8
+		OR = {
+			male_can_hold_minor_title_trigger = yes
+			female_can_hold_minor_commander_title_trigger = yes
+		}
+		NOT = { primary_title = { temporary = yes } }
+		NOT = { trait = incapable }
+		prisoner = no
+	}
+
+	revoke_trigger = {
+		always = yes
+	}
+
+	gain_effect = {
+		remove_character_modifier = ateoe_cd_ho_phap_arms
+		add_character_modifier = { name = ateoe_cd_ho_phap_arms duration = -1 }
+	}
+	lose_effect = {
+		remove_character_modifier = ateoe_cd_ho_phap_arms
+	}
+	retire_effect = {
+		remove_character_modifier = ateoe_cd_ho_phap_arms
+	}
+	death_effect = {
+		remove_character_modifier = ateoe_cd_ho_phap_arms
+	}
+
+	message = yes
+}

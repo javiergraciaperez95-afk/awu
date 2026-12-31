@@ -1,0 +1,210 @@
+# =============================================================================
+# Holy and Celestial Antillean Empire - Slow Archipelago Melting Pot (~200 yrs)
+# Namespace: awu_antillean
+# =============================================================================
+
+namespace = awu_antillean
+
+# -----------------------------------------------------------------------------
+# awu_antillean.1 - Yearly pulse on the Antillean Emperor (hidden)
+# ~33% chance per year (~1 province every 3 years -> ~190-200 years for 61 islands)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = awu_antillean.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = e_awu_imperio_antilleano
+		culture = antilleano
+		NOT = { has_global_flag = awu_antillean_unity_complete }
+	}
+
+	immediate = {
+		# Check if any de jure Antilles province in the realm still holds a local island culture
+		if = {
+			limit = {
+				NOT = {
+					any_realm_province = {
+						empire = { title = e_awu_imperio_antilleano }
+						NOT = { culture = antilleano }
+					}
+				}
+			}
+			set_global_flag = awu_antillean_unity_complete
+			character_event = { id = awu_antillean.20 }
+			break = yes
+		}
+
+		# ~33% chance per year -> ~1 conversion every 3 years (~200 years total)
+		random = {
+			chance = 33
+
+			# Priority 1: Bordering an already Antillean province (organic spread across islands)
+			if = {
+				limit = {
+					any_realm_province = {
+						empire = { title = e_awu_imperio_antilleano }
+						NOT = { culture = antilleano }
+						any_neighbor_province = {
+							culture = antilleano
+						}
+					}
+				}
+				random_realm_province = {
+					limit = {
+						empire = { title = e_awu_imperio_antilleano }
+						NOT = { culture = antilleano }
+						any_neighbor_province = {
+							culture = antilleano
+						}
+					}
+					culture = antilleano
+					save_event_target_as = antillean_converted_prov
+					owner = {
+						if = {
+							limit = {
+								NOT = { culture = antilleano }
+								NOT = { character = ROOT }
+							}
+							random = {
+								chance = 45
+								culture = antilleano
+							}
+						}
+						if = {
+							limit = {
+								ai = no
+								NOT = { character = ROOT }
+							}
+							character_event = { id = awu_antillean.10 }
+						}
+					}
+				}
+			}
+			# Priority 2: Jump across sea to Revuelta de los Santos islands first
+			else_if = {
+				limit = {
+					any_realm_province = {
+						empire = { title = e_awu_imperio_antilleano }
+						NOT = { culture = antilleano }
+						religion = revuelta_de_santos
+					}
+				}
+				random_realm_province = {
+					limit = {
+						empire = { title = e_awu_imperio_antilleano }
+						NOT = { culture = antilleano }
+						religion = revuelta_de_santos
+					}
+					culture = antilleano
+					save_event_target_as = antillean_converted_prov
+					owner = {
+						if = {
+							limit = {
+								NOT = { culture = antilleano }
+								NOT = { character = ROOT }
+							}
+							random = {
+								chance = 45
+								culture = antilleano
+							}
+						}
+						if = {
+							limit = {
+								ai = no
+								NOT = { character = ROOT }
+							}
+							character_event = { id = awu_antillean.10 }
+						}
+					}
+				}
+			}
+			# Priority 3: Any remaining island province in the Antilles
+			else = {
+				random_realm_province = {
+					limit = {
+						empire = { title = e_awu_imperio_antilleano }
+						NOT = { culture = antilleano }
+					}
+					culture = antilleano
+					save_event_target_as = antillean_converted_prov
+					owner = {
+						if = {
+							limit = {
+								NOT = { culture = antilleano }
+								NOT = { character = ROOT }
+							}
+							random = {
+								chance = 45
+								culture = antilleano
+							}
+						}
+						if = {
+							limit = {
+								ai = no
+								NOT = { character = ROOT }
+							}
+							character_event = { id = awu_antillean.10 }
+						}
+					}
+				}
+			}
+
+			# Notify player Emperor of the island's cultural shift
+			if = {
+				limit = { ai = no }
+				character_event = { id = awu_antillean.10 }
+			}
+
+			# Check if this was the final island province
+			if = {
+				limit = {
+					NOT = {
+						any_realm_province = {
+							empire = { title = e_awu_imperio_antilleano }
+							NOT = { culture = antilleano }
+						}
+					}
+				}
+				set_global_flag = awu_antillean_unity_complete
+				character_event = { id = awu_antillean.20 days = 15 }
+			}
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# awu_antillean.10 - Province shifts to Antillean culture
+# -----------------------------------------------------------------------------
+character_event = {
+	id = awu_antillean.10
+	title = EVTTITLE_awu_antillean_10
+	desc = EVTDESC_awu_antillean_10
+	picture = GFX_evt_market
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_antillean_10
+		prestige = 15
+	}
+}
+
+# -----------------------------------------------------------------------------
+# awu_antillean.20 - All Antilles unified under Antillean culture (~200 years)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = awu_antillean.20
+	title = EVTTITLE_awu_antillean_20
+	desc = EVTDESC_awu_antillean_20
+	picture = GFX_evt_coronation
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_antillean_20
+		prestige = 250
+		piety = 150
+	}
+}

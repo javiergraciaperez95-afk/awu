@@ -1,0 +1,525 @@
+# ATEO Expanded - Bankers Guild powers & AWU Banking Expansion (banking_society)
+#   1 Liquidate Shares (boom/crash aware)  2 Subsidize Construction  3 Invest in Research  4 Increase Prosperity
+#   10-14 Extend / Call Guild Loan         15 Clearinghouse Decree + Syndic's Master Ledger
+#   30-33 Bi-yearly rotating AWU Banking quests (underwrite trade, merchant dispute, Jiaozi crisis)
+namespace = ateoe_banking
+
+character_event = {
+	id = ateoe_banking.1
+	title = ateoe_banking_1_t
+	desc = ateoe_banking_1_desc
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_banking_1_a
+		trigger = { society_currency >= 200 }
+		change_society_currency = -200
+		if = {
+			limit = { has_global_flag = awu_global_credit_boom }
+			wealth = 140
+		}
+		else_if = {
+			limit = { has_global_flag = awu_global_credit_crash }
+			wealth = 75
+		}
+		else = {
+			wealth = 100
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_banking_1_b
+		trigger = { society_currency >= 500 }
+		change_society_currency = -500
+		if = {
+			limit = { has_global_flag = awu_global_credit_boom }
+			wealth = 350
+		}
+		else_if = {
+			limit = { has_global_flag = awu_global_credit_crash }
+			wealth = 185
+		}
+		else = {
+			wealth = 250
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_banking_1_c
+		trigger = { society_currency >= 1000 }
+		change_society_currency = -1000
+		if = {
+			limit = { has_global_flag = awu_global_credit_boom }
+			wealth = 700
+		}
+		else_if = {
+			limit = { has_global_flag = awu_global_credit_crash }
+			wealth = 375
+		}
+		else = {
+			wealth = 500
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_banking_1_d
+		remove_character_modifier = ateoe_banking_cd_sell_shares
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_banking.2
+	title = ateoe_banking_2_t
+	desc = ateoe_banking_2_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_banking_2_a
+		add_character_modifier = { name = ateoe_banking_cheap_stone years = 1 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_banking_2_b
+		add_character_modifier = { name = ateoe_banking_fast_masons years = 1 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_banking_2_c
+		change_society_currency = 250
+		remove_character_modifier = ateoe_banking_cd_subsidize_construction
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_banking.3
+	title = ateoe_banking_3_t
+	desc = ateoe_banking_3_desc
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_banking_3_a
+		economy_techpoints = 40
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_banking_3_b
+		culture_techpoints = 40
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_banking_3_c
+		military_techpoints = 40
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_banking_3_d
+		change_society_currency = 500
+		remove_character_modifier = ateoe_banking_cd_invest_research
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_banking.4
+	title = ateoe_banking_4_t
+	desc = ateoe_banking_4_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_banking_4_a
+		trigger = {
+			capital_scope = {
+				NOT = { has_province_modifier = prosperity_modifier_3 }
+				NOR = {
+					has_province_modifier = depopulated_1
+					has_province_modifier = depopulated_2
+					has_province_modifier = depopulated_3
+				}
+			}
+		}
+		capital_scope = { increase_prosperity_effect = yes }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_banking_4_b
+		trigger = {
+			any_demesne_province = {
+				NOT = { has_province_modifier = prosperity_modifier_3 }
+				NOR = {
+					has_province_modifier = depopulated_1
+					has_province_modifier = depopulated_2
+					has_province_modifier = depopulated_3
+				}
+			}
+		}
+		random_demesne_province = {
+			limit = {
+				NOT = { has_province_modifier = prosperity_modifier_3 }
+				NOR = {
+					has_province_modifier = depopulated_1
+					has_province_modifier = depopulated_2
+					has_province_modifier = depopulated_3
+				}
+			}
+			increase_prosperity_effect = yes
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_banking_4_c
+		change_society_currency = 1000
+		remove_character_modifier = ateoe_banking_cd_increase_prosperity
+		ai_chance = { factor = 0 }
+	}
+}
+
+### AWU Banking Loan System ###
+
+# 10: Lender drafts 5-year Guild Loan offer
+character_event = {
+	id = ateoe_banking.10
+	title = awu_banking_10_t
+	desc = awu_banking_10_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_banking_10_a # Dispatch standard 100g loan (135g due in 5 years)
+		wealth = -100
+		change_society_currency = 60
+		add_character_modifier = { name = awu_banking_lender_active years = 5 }
+		event_target:awu_loan_borrower = {
+			character_event = { id = ateoe_banking.11 days = 5 }
+		}
+		ai_chance = { factor = 80 }
+	}
+	option = {
+		name = awu_banking_10_b # Cancel offer
+		remove_character_modifier = awu_banking_extend_loan_cd
+		ai_chance = { factor = 20 }
+	}
+}
+
+# 11: Borrower receives 5-year Guild Loan offer
+character_event = {
+	id = ateoe_banking.11
+	title = awu_banking_11_t
+	desc = awu_banking_11_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_banking_11_a # Accept the Guild Loan
+		wealth = 100
+		set_character_flag = awu_banking_active_debtor
+		opinion = { who = FROM modifier = opinion_awu_banking_creditor years = 10 }
+		ai_chance = {
+			factor = 70
+			modifier = {
+				factor = 2
+				NOT = { wealth = 80 }
+			}
+			modifier = {
+				factor = 0.4
+				wealth = 300
+			}
+		}
+	}
+	option = {
+		name = awu_banking_11_b # Refuse the note
+		FROM = {
+			wealth = 100
+			change_society_currency = -60
+		}
+		ai_chance = { factor = 30 }
+	}
+}
+
+# 12: Lender calls in the loan
+character_event = {
+	id = ateoe_banking.12
+	title = awu_banking_12_t
+	desc = awu_banking_12_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_banking_12_a # Demand full repayment (135g)
+		event_target:awu_loan_borrower = {
+			character_event = { id = ateoe_banking.13 days = 5 }
+		}
+		ai_chance = { factor = 75 }
+	}
+	option = {
+		name = awu_banking_12_b # Demand a Favor instead of gold
+		event_target:awu_loan_borrower = {
+			clr_character_flag = awu_banking_active_debtor
+			remove_opinion = { who = ROOT modifier = opinion_awu_banking_creditor }
+			add_favor = ROOT
+		}
+		change_society_currency = 80
+		ai_chance = { factor = 25 }
+	}
+}
+
+# 13: Borrower responds to called loan
+character_event = {
+	id = ateoe_banking.13
+	title = awu_banking_13_t
+	desc = awu_banking_13_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_banking_13_a # Repay principal + interest (135g)
+		trigger = { wealth = 135 }
+		wealth = -135
+		clr_character_flag = awu_banking_active_debtor
+		remove_opinion = { who = FROM modifier = opinion_awu_banking_creditor }
+		FROM = {
+			wealth = 135
+			change_society_currency = 100
+			character_event = { id = ateoe_banking.14 days = 2 }
+		}
+		ai_chance = { factor = 80 }
+	}
+	option = {
+		name = awu_banking_13_b # Pledge a Favor to settle the ledger
+		clr_character_flag = awu_banking_active_debtor
+		remove_opinion = { who = FROM modifier = opinion_awu_banking_creditor }
+		add_favor = FROM
+		FROM = {
+			change_society_currency = 60
+		}
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = awu_banking_13_c # Default on the Guild!
+		clr_character_flag = awu_banking_active_debtor
+		remove_opinion = { who = FROM modifier = opinion_awu_banking_creditor }
+		prestige = -100
+		add_character_modifier = { name = awu_banking_debtor_defaulted years = 6 }
+		add_rival = FROM
+		FROM = {
+			opinion = { who = ROOT modifier = opinion_awu_banking_debt_default years = 15 }
+			change_society_currency = 50
+		}
+		ai_chance = { factor = 25 }
+	}
+}
+
+# 14: Lender confirmation of repayment
+character_event = {
+	id = ateoe_banking.14
+	title = awu_banking_14_t
+	desc = awu_banking_14_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_banking_14_a
+		prestige = 40
+	}
+}
+
+# 15: Rank 4 Clearinghouse Decree (Credit Boom or Crash + Syndic's Master Ledger)
+character_event = {
+	id = ateoe_banking.15
+	title = awu_banking_15_t
+	desc = awu_banking_15_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_artifact = awu_syndic_master_ledger } }
+			add_artifact = awu_syndic_master_ledger
+		}
+	}
+
+	option = {
+		name = awu_banking_15_a # Aggressive credit expansion (Boom chance scaled by Stewardship)
+		random_list = {
+			70 = {
+				modifier = { factor = 1.4 stewardship = 15 }
+				set_global_flag = awu_global_credit_boom
+				clr_global_flag = awu_global_credit_crash
+				add_character_modifier = { name = awu_banking_credit_boom years = 6 }
+				wealth = 180
+			}
+			30 = {
+				modifier = { factor = 1.5 NOT = { stewardship = 10 } }
+				set_global_flag = awu_global_credit_crash
+				clr_global_flag = awu_global_credit_boom
+				add_character_modifier = { name = awu_banking_credit_crash years = 5 }
+				prestige = -60
+			}
+		}
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = awu_banking_15_b # Prudent bullion-backed clearing
+		clr_global_flag = awu_global_credit_crash
+		set_global_flag = awu_global_credit_boom
+		add_character_modifier = { name = awu_banking_jiaozi_stabilized years = 6 }
+		economy_techpoints = 50
+		ai_chance = { factor = 40 }
+	}
+}
+
+### Bi-yearly Rotating AWU Banking Quests (3 distinct quests) ###
+
+# 30: Dispatcher fired on on_society_bi_yearly_pulse
+character_event = {
+	id = ateoe_banking.30
+	hide_window = yes
+	is_triggered_only = yes
+
+	ai = no
+	prisoner = no
+	min_age = 16
+	trigger = {
+		society_member_of = banking_society
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+		has_any_quest = no
+		is_landed = yes
+		ai = no
+	}
+
+	immediate = {
+		random_list = {
+			34 = { character_event = { id = ateoe_banking.31 days = 5 } }
+			33 = { character_event = { id = ateoe_banking.32 days = 5 } }
+			33 = { character_event = { id = ateoe_banking.33 days = 5 } }
+		}
+	}
+}
+
+# 31: Rotating Quest 1 - Underwrite a Trade Province
+character_event = {
+	id = ateoe_banking.31
+	title = awu_banking_31_t
+	desc = awu_banking_31_d
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_banking_31_a # Fund the warehouse charter (50g)
+		trigger = { wealth = 50 }
+		wealth = -50
+		change_society_currency = 180
+		economy_techpoints = 25
+		capital_scope = {
+			add_province_modifier = { name = awu_banking_underwritten_trade years = 5 }
+		}
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = awu_banking_31_b # Negotiate syndicate insurance (Stewardship check)
+		if = {
+			limit = { stewardship = 12 }
+			change_society_currency = 150
+			wealth = 40
+		}
+		else = {
+			change_society_currency = 75
+			prestige = -25
+		}
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = awu_banking_31_c # Decline the underwriting
+		change_society_currency = -20
+		ai_chance = { factor = 15 }
+	}
+}
+
+# 32: Rotating Quest 2 - Stabilize a Merchant Dispute
+character_event = {
+	id = ateoe_banking.32
+	title = awu_banking_32_t
+	desc = awu_banking_32_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_banking_32_a # Arbitrate impartially (Diplomacy check)
+		if = {
+			limit = { diplomacy = 12 }
+			change_society_currency = 175
+			prestige = 60
+		}
+		else = {
+			change_society_currency = 80
+			wealth = -20
+		}
+		ai_chance = { factor = 45 }
+	}
+	option = {
+		name = awu_banking_32_b # Side with the richest Guild factor
+		wealth = 75
+		change_society_currency = 130
+		prestige = -40
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		name = awu_banking_32_c # Refuse to intervene
+		change_society_currency = -15
+		ai_chance = { factor = 15 }
+	}
+}
+
+# 33: Rotating Quest 3 - Resolve a Currency / Jiaozi Crisis
+character_event = {
+	id = ateoe_banking.33
+	title = awu_banking_33_t
+	desc = awu_banking_33_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_banking_33_a # Back the notes with treasury silver (60g)
+		trigger = { wealth = 60 }
+		wealth = -60
+		change_society_currency = 220
+		add_character_modifier = { name = awu_banking_jiaozi_stabilized years = 4 }
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = awu_banking_33_b # Hunt the counterfeiters (Intrigue check)
+		if = {
+			limit = { intrigue = 11 }
+			change_society_currency = 180
+			wealth = 50
+		}
+		else = {
+			change_society_currency = 60
+			prestige = -35
+		}
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		name = awu_banking_33_c # Let the notes depreciate and pocket the spread
+		wealth = 90
+		change_society_currency = -40
+		prestige = -60
+		ai_chance = { factor = 15 }
+	}
+}

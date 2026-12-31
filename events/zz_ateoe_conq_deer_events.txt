@@ -1,0 +1,820 @@
+# A World Unmade - Great Conquerors: The Horned Mother (type deer).
+# A Kazakh woman raised on the dry steppe with a cracked brass field-glass and the legend of the
+# Horned Mother Deer rises from icy Irtysh waters to drag half of Eurasia toward the salt wind.
+# .1-.5 Act I (~2.2y), .6 Crowning (Empire + true_cognatic_succession + antlers + matrilineal bloodline),
+# .7-.15 Act II/III (~19y, 9 chapters -> .37-.45, with .19/.39 Salt Wind sharing Chapter 11 slot with .49 inland),
+# .16 hidden finale collapse, .90 The Rotura (16 chapters total in every run).
+
+namespace = ateoe_conq_deer
+
+# Stage 1: START (called by the core 30 days after seed creation or candidate pick).
+character_event = {
+	id = ateoe_conq_deer.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_1 }
+	}
+
+	immediate = {
+		clr_global_flag = ateoe_conq_deer_saw_sea
+		clr_global_flag = ateoe_conq_deer_sea_slot_done
+		set_character_flag = ateoe_conq_deer
+		ateoe_conq_mark_stg_1_effect = yes
+		set_character_flag = ateoe_conq_deer
+		set_global_flag = ateoe_conq_spawned_deer
+		set_global_flag = ateoe_conq_seen_deer
+		ateoe_conq_shield_effect = yes
+		primary_title = {
+			add_law = true_cognatic_succession
+		}
+		save_global_event_target_as = ateoe_conq_deer_scourge
+		capital_scope = { save_global_event_target_as = ateoe_conq_deer_home }
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_deer.31 }
+			}
+		}
+		character_event = { id = ateoe_conq_deer.2 days = 130 random = 30 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_deer.31
+	title = ateoe_conq_deer_31_t
+	desc = ateoe_conq_deer_31_d
+	picture = GFX_evt_ateoe_conq_deer_fieldglass
+	portrait = event_target:ateoe_conq_deer_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_deer_31_a
+	}
+}
+
+# Stage 2: Song of the Horned Mother (Omen 1).
+character_event = {
+	id = ateoe_conq_deer.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_deer
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_2 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_2_effect = yes
+		set_character_flag = ateoe_conq_omen_1
+		ateoe_conq_omen_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_deer.32 }
+			}
+		}
+		character_event = { id = ateoe_conq_deer.3 days = 140 random = 35 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_deer.32
+	title = ateoe_conq_deer_32_t
+	desc = ateoe_conq_deer_32_d
+	picture = GFX_evt_ateoe_conq_deer_mother
+	portrait = event_target:ateoe_conq_deer_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_deer_32_a
+	}
+}
+
+# Stage 3: The Slaughter in the Pine Valley (spawns Aigul and Baurzhan).
+character_event = {
+	id = ateoe_conq_deer.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_deer
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_3 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_3_effect = yes
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = yes
+			age = 26
+			culture = ROOT
+			religion = ROOT
+			employer = ROOT
+			attributes = { martial = 10 diplomacy = 6 stewardship = 6 intrigue = 6 learning = 5 }
+		}
+		new_character = {
+			add_trait = brilliant_strategist
+			add_trait = brave
+			add_trait = cavalry_leader
+			add_trait = aggressive_leader
+			save_global_event_target_as = ateoe_conq_deer_lt1
+			set_character_flag = ateoe_conq_lt_deer
+			ateoe_conq_lieutenant_effect = yes
+		}
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = no
+			age = 35
+			culture = ROOT
+			religion = ROOT
+			employer = ROOT
+			attributes = { martial = 10 diplomacy = 6 stewardship = 6 intrigue = 6 learning = 5 }
+		}
+		new_character = {
+			add_trait = skilled_tactician
+			add_trait = just
+			add_trait = patient
+			add_trait = flanker
+			save_global_event_target_as = ateoe_conq_deer_lt2
+			set_character_flag = ateoe_conq_lt_deer
+			ateoe_conq_lieutenant_effect = yes
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_deer.33 }
+			}
+		}
+		character_event = { id = ateoe_conq_deer.4 days = 150 random = 35 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_deer.33
+	title = ateoe_conq_deer_33_t
+	desc = ateoe_conq_deer_33_d
+	picture = GFX_evt_ateoe_conq_deer_antlers
+	portrait = event_target:ateoe_conq_deer_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_deer_33_a
+	}
+}
+
+# Stage 4: Baptism in the Cold Irtysh (Omen 2, spawns Kuralai).
+character_event = {
+	id = ateoe_conq_deer.4
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_deer
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_4 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_4_effect = yes
+		clr_character_flag = ateoe_conq_omen_1
+		set_character_flag = ateoe_conq_omen_2
+		ateoe_conq_omen_effect = yes
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = yes
+			age = 24
+			culture = ROOT
+			religion = ROOT
+			employer = ROOT
+			attributes = { martial = 10 diplomacy = 6 stewardship = 6 intrigue = 6 learning = 5 }
+		}
+		new_character = {
+			add_trait = tough_soldier
+			add_trait = brave
+			add_trait = diligent
+			add_trait = organizer
+			save_global_event_target_as = ateoe_conq_deer_lt3
+			set_character_flag = ateoe_conq_lt_deer
+			ateoe_conq_lieutenant_effect = yes
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_deer.34 }
+			}
+		}
+		character_event = { id = ateoe_conq_deer.5 days = 150 random = 35 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_deer.34
+	title = ateoe_conq_deer_34_t
+	desc = ateoe_conq_deer_34_d
+	picture = GFX_evt_ateoe_conq_deer_river
+	portrait = event_target:ateoe_conq_deer_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_deer_34_a
+	}
+}
+
+# Stage 5: The Return to the Yurta (Omen 3).
+character_event = {
+	id = ateoe_conq_deer.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_deer
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_5 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_5_effect = yes
+		clr_character_flag = ateoe_conq_omen_2
+		set_character_flag = ateoe_conq_omen_3
+		ateoe_conq_omen_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_deer.35 }
+			}
+		}
+		character_event = { id = ateoe_conq_deer.6 days = 160 random = 40 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_deer.35
+	title = ateoe_conq_deer_35_t
+	desc = ateoe_conq_deer_35_d
+	picture = GFX_evt_ateoe_conq_deer_return
+	portrait = event_target:ateoe_conq_deer_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_deer_35_a
+	}
+}
+
+# Stage 6: CROWNING - Khagan of the White Stag (Empire, true_cognatic, antlers artifact, sea quest mod, matrilineal bloodline).
+character_event = {
+	id = ateoe_conq_deer.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_deer
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_6 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_6_effect = yes
+		if = {
+			limit = { independent = no }
+			set_defacto_liege = THIS
+		}
+		ateoe_conq_crown_effect = yes
+		primary_title = {
+			add_law = true_cognatic_succession
+		}
+		add_artifact = ateoe_conq_deer_antlers
+		add_character_modifier = { name = ateoe_conq_deer_sea_quest years = 35 }
+		if = {
+			limit = { NOT = { has_global_flag = ateoe_conq_deer_bl_done } }
+			set_global_flag = ateoe_conq_deer_bl_done
+			create_bloodline = { type = ateoe_conq_deer_bl }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_deer.36 }
+			}
+		}
+		character_event = { id = ateoe_conq_deer.7 days = 950 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_deer.36
+	title = ateoe_conq_deer_36_t
+	desc = ateoe_conq_deer_36_d
+	picture = GFX_evt_ateoe_conq_deer_crown
+	portrait = event_target:ateoe_conq_deer_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_deer_36_a
+	}
+}
+
+# Stage 7 (Act II, Chapter 7): Iron Gates Shattered (narrative .37).
+character_event = {
+	id = ateoe_conq_deer.7
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_deer
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_7 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_7_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_deer.37 }
+			}
+		}
+		character_event = { id = ateoe_conq_deer.8 days = 980 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_deer.37
+	title = ateoe_conq_deer_37_t
+	desc = ateoe_conq_deer_37_d
+	picture = GFX_evt_ateoe_conq_deer_gates
+	portrait = event_target:ateoe_conq_deer_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_deer_37_a
+	}
+}
+
+# Stage 8 (Act II, Chapter 8): Half a Continent Under Hoof (narrative .38).
+character_event = {
+	id = ateoe_conq_deer.8
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_deer
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_8 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_8_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_deer.38 }
+			}
+		}
+		character_event = { id = ateoe_conq_deer.9 days = 1020 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_deer.38
+	title = ateoe_conq_deer_38_t
+	desc = ateoe_conq_deer_38_d
+	picture = GFX_evt_ateoe_conq_deer_march
+	portrait = event_target:ateoe_conq_deer_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_deer_38_a
+	}
+}
+
+# Stage 9 (Act II, Chapter 9): The Nomads Who Forgot Horses (narrative .42).
+character_event = {
+	id = ateoe_conq_deer.9
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_deer
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_9 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_9_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_deer.42 }
+			}
+		}
+		character_event = { id = ateoe_conq_deer.10 days = 1050 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_deer.42
+	title = ateoe_conq_deer_42_t
+	desc = ateoe_conq_deer_42_d
+	picture = GFX_evt_ateoe_conq_deer_bazaar
+	portrait = event_target:ateoe_conq_deer_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_deer_42_a
+	}
+}
+
+# Stage 10 (Act II, Chapter 10): The False Sea of Salt (narrative .43).
+character_event = {
+	id = ateoe_conq_deer.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_deer
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_10 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_10_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_deer.43 }
+			}
+		}
+		character_event = { id = ateoe_conq_deer.11 days = 1050 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_deer.43
+	title = ateoe_conq_deer_43_t
+	desc = ateoe_conq_deer_43_d
+	picture = GFX_evt_ateoe_conq_deer_salt
+	portrait = event_target:ateoe_conq_deer_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_deer_43_a
+	}
+}
+
+# SPECIAL DYNAMIC SEA EVENT: fired by Core (ateoe_conq.10) or synchronously by Stage 11/12 when deer holds her first coastal province.
+# Shares Chapter 11 narrative slot with .49 so the player ALWAYS experiences exactly 16 narrative chapters.
+character_event = {
+	id = ateoe_conq_deer.19
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_deer
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		ateoe_conq_deer_sea_trigger = yes
+		NOT = { has_global_flag = ateoe_conq_deer_saw_sea }
+	}
+
+	immediate = {
+		ateoe_conq_refresh_story_targets_effect = yes
+		set_global_flag = ateoe_conq_deer_saw_sea
+		remove_character_modifier = ateoe_conq_deer_sea_quest
+		add_character_modifier = { name = ateoe_conq_deer_salt_wind years = 30 }
+		if = {
+			limit = { NOT = { has_global_flag = ateoe_conq_deer_sea_slot_done } }
+			set_global_flag = ateoe_conq_deer_sea_slot_done
+			hidden_tooltip = {
+				any_player = {
+					narrative_event = { id = ateoe_conq_deer.39 }
+				}
+			}
+		}
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_deer.39
+	title = ateoe_conq_deer_39_t
+	desc = ateoe_conq_deer_39_d
+	picture = GFX_evt_ateoe_conq_deer_sea
+	portrait = event_target:ateoe_conq_deer_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_deer_39_a
+	}
+}
+
+# Stage 11 (Act II, Chapter 11): Coastal/Inland slot - fires .39 synchronously if coastal, or .49 if inland (never duplicates .39).
+character_event = {
+	id = ateoe_conq_deer.11
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_deer
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_11 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_11_effect = yes
+		if = {
+			limit = {
+				ateoe_conq_deer_sea_trigger = yes
+				NOT = { has_global_flag = ateoe_conq_deer_saw_sea }
+			}
+			character_event = { id = ateoe_conq_deer.19 }
+			set_character_flag = ateoe_conq_deer_ch11_just_fired
+		}
+		if = {
+			limit = { NOT = { has_global_flag = ateoe_conq_deer_sea_slot_done } }
+			set_global_flag = ateoe_conq_deer_sea_slot_done
+			set_character_flag = ateoe_conq_deer_ch11_just_fired
+			hidden_tooltip = {
+				any_player = {
+					narrative_event = { id = ateoe_conq_deer.49 }
+				}
+			}
+		}
+		if = {
+			limit = { has_character_flag = ateoe_conq_deer_ch11_just_fired }
+			clr_character_flag = ateoe_conq_deer_ch11_just_fired
+			character_event = { id = ateoe_conq_deer.12 days = 1050 random = 140 }
+		}
+		else = {
+			character_event = { id = ateoe_conq_deer.12 days = 180 random = 60 }
+		}
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_deer.49
+	title = ateoe_conq_deer_49_t
+	desc = ateoe_conq_deer_49_d
+	picture = GFX_evt_ateoe_conq_deer_lens
+	portrait = event_target:ateoe_conq_deer_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_deer_49_a
+	}
+}
+
+# Stage 12 (Act III, Chapter 12): The Weight of the Antlers (synchronous .19 sync before dynamic .40).
+character_event = {
+	id = ateoe_conq_deer.12
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_deer
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_12 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_12_effect = yes
+		if = {
+			limit = {
+				ateoe_conq_deer_sea_trigger = yes
+				NOT = { has_global_flag = ateoe_conq_deer_saw_sea }
+			}
+			character_event = { id = ateoe_conq_deer.19 }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_deer.40 }
+			}
+		}
+		character_event = { id = ateoe_conq_deer.13 days = 1020 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_deer.40
+	title = ateoe_conq_deer_40_t
+	desc = {
+		trigger = { has_global_flag = ateoe_conq_deer_saw_sea }
+		text = ateoe_conq_deer_40_da
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = ateoe_conq_deer_saw_sea } }
+		text = ateoe_conq_deer_40_db
+	}
+	picture = GFX_evt_ateoe_conq_deer_weight
+	portrait = event_target:ateoe_conq_deer_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_deer_40_a
+	}
+}
+
+# Stage 13 (Act III, Chapter 13): The Broken Field-Glass (narrative .44).
+character_event = {
+	id = ateoe_conq_deer.13
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_deer
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_13 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_13_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_deer.44 }
+			}
+		}
+		character_event = { id = ateoe_conq_deer.14 days = 980 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_deer.44
+	title = ateoe_conq_deer_44_t
+	desc = ateoe_conq_deer_44_d
+	picture = GFX_evt_ateoe_conq_deer_broken
+	portrait = event_target:ateoe_conq_deer_scourge
+	border = GFX_event_narrative_frame_war
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_deer_44_a
+	}
+}
+
+# Stage 14 (Act III, Chapter 14): To Swim Without a Crown (narrative .41).
+character_event = {
+	id = ateoe_conq_deer.14
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_deer
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_14 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_14_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_deer.41 }
+			}
+		}
+		character_event = { id = ateoe_conq_deer.15 days = 950 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_deer.41
+	title = ateoe_conq_deer_41_t
+	desc = ateoe_conq_deer_41_d
+	picture = GFX_evt_ateoe_conq_deer_nocrown
+	portrait = event_target:ateoe_conq_deer_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_deer_41_a
+	}
+}
+
+# Stage 15 (Act III, Chapter 15): A Shore of Our Own Dead (narrative .45).
+character_event = {
+	id = ateoe_conq_deer.15
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_deer
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_15 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_15_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_deer.45 }
+			}
+		}
+		character_event = { id = ateoe_conq_deer.16 days = 950 random = 150 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_deer.45
+	title = ateoe_conq_deer_45_t
+	desc = ateoe_conq_deer_45_d
+	picture = GFX_evt_ateoe_conq_deer_cairns
+	portrait = event_target:ateoe_conq_deer_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_deer_45_a
+	}
+}
+
+# Stage 16: She dies alone on the dark beach. The Rotura follows at once.
+character_event = {
+	id = ateoe_conq_deer.16
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_deer
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_16 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_16_effect = yes
+		save_event_target_as = ateoe_conq_fallen
+		ateoe_conq_collapse_effect = yes
+		death = { death_reason = death_natural }
+	}
+}
+
+# THE ROTURA (ROOT = player, event_target:ateoe_conq_fallen = the fallen Scourge).
+narrative_event = {
+	id = ateoe_conq_deer.90
+	title = ateoe_conq_deer_90_t
+	desc = ateoe_conq_deer_90_d
+	picture = GFX_evt_ateoe_conq_deer_rotura
+	portrait = event_target:ateoe_conq_deer_scourge
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_conq_deer_90_a
+	}
+}

@@ -1,0 +1,304 @@
+# A World Unmade - Teatro 1 El Gran Norte Fragmentado Casus Belli
+# 2 optimized DUKE-tier CBs with strict neighbor border checks (ZERO check_all_titles)
+
+awu_t1_arctic_domain_war = {
+	name = CB_NAME_AWU_T1_ARCTIC_DOMAIN
+	war_name = WAR_NAME_AWU_T1_ARCTIC_DOMAIN
+	sprite = 17
+	truce_days = 1460
+	is_permanent = yes
+	check_de_jure_tier = DUKE
+	can_ask_to_join_war = yes
+	allowed_to_target_tributaries = no
+
+	can_use_gui = {
+		ROOT = {
+			prestige = 150
+		}
+	}
+
+	can_use = {
+		ROOT = {
+			independent = yes
+			OR = {
+				religion = white_dome
+				religion = arctic_vault
+				religion = deaf_watch
+				religion = north_flare
+				religion = lead_pit
+				religion = hutlaanee
+				religion = ellam_yua
+			}
+			NOT = { same_realm = FROM }
+			NOT = { is_vassal_or_below = FROM }
+		}
+		FROM = {
+			independent = yes
+			NOT = { religion = ROOT }
+		}
+	}
+
+	can_use_title = {
+		OR = {
+			kingdom = { title = k_awu_alaska }
+			kingdom = { title = k_awu_beringia_aleutians }
+			kingdom = { title = k_awu_w_alaska_oriental }
+			kingdom = { title = k_awu_w_yukon }
+			kingdom = { title = k_awu_w_mackenzie }
+			kingdom = { title = k_awu_g_nunavut_oeste }
+			kingdom = { title = k_awu_g_esclavo }
+			kingdom = { title = k_awu_a_kivalliq_foxe }
+			kingdom = { title = k_awu_a_paso_noroeste }
+		}
+		any_direct_de_jure_vassal_title = {
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_liege_or_above = FROM
+				}
+			}
+			location = {
+				any_neighbor_province = {
+					has_owner = yes
+					owner = {
+						OR = {
+							character = ROOT
+							is_liege_or_above = ROOT
+						}
+					}
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			independent = yes
+			NOT = { same_realm = FROM }
+		}
+	}
+
+	is_valid_title = {
+		any_direct_de_jure_vassal_title = {
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_liege_or_above = FROM
+				}
+			}
+		}
+	}
+
+	on_add = {
+		ROOT = {
+			prestige = -150
+		}
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+		}
+		FROM = {
+			prestige = -150
+		}
+	}
+
+	on_success_title = {
+		ROOT = {
+			vassalize_or_take_under_title = {
+				title = PREV
+				enemy = FROM
+				type = invasion
+			}
+		}
+	}
+
+	on_fail = {
+		ROOT = {
+			prestige = -150
+		}
+		FROM = {
+			prestige = 150
+		}
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -250
+			transfer_scaled_wealth = {
+				to = FROM
+				value = 2.0
+			}
+		}
+		FROM = {
+			prestige = 250
+		}
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+
+	ai_will_do = {
+		factor = 2
+		modifier = {
+			factor = 1.5
+			ROOT = {
+				OR = {
+					has_character_modifier = awu_t1_radome_sweep
+					has_character_modifier = awu_t1_pipeline_vigil
+					has_character_modifier = awu_t1_deaf_watch_defiance
+				}
+			}
+		}
+	}
+}
+
+awu_t1_shield_charter_war = {
+	name = CB_NAME_AWU_T1_SHIELD_CHARTER
+	war_name = WAR_NAME_AWU_T1_SHIELD_CHARTER
+	sprite = 17
+	truce_days = 1460
+	is_permanent = yes
+	check_de_jure_tier = DUKE
+	can_ask_to_join_war = yes
+	allowed_to_target_tributaries = no
+
+	can_use_gui = {
+		ROOT = {
+			prestige = 150
+		}
+	}
+
+	can_use = {
+		ROOT = {
+			independent = yes
+			OR = {
+				religion = carta_del_escudo
+				religion = hoja_escarlata
+				religion = estrella_polar
+				religion = apagadores_del_norte
+				religion = scrap_seeker
+			}
+			NOT = { same_realm = FROM }
+			NOT = { is_vassal_or_below = FROM }
+		}
+		FROM = {
+			independent = yes
+			NOT = { religion = ROOT }
+		}
+	}
+
+	can_use_title = {
+		OR = {
+			kingdom = { title = k_awu_a_nelson_hudson }
+			kingdom = { title = k_awu_a_escudo_norte }
+			kingdom = { title = k_awu_a_kivalliq_foxe }
+			kingdom = { title = k_awu_g_esclavo }
+		}
+		any_direct_de_jure_vassal_title = {
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_liege_or_above = FROM
+				}
+			}
+			location = {
+				any_neighbor_province = {
+					has_owner = yes
+					owner = {
+						OR = {
+							character = ROOT
+							is_liege_or_above = ROOT
+						}
+					}
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			independent = yes
+			NOT = { same_realm = FROM }
+		}
+	}
+
+	is_valid_title = {
+		any_direct_de_jure_vassal_title = {
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_liege_or_above = FROM
+				}
+			}
+		}
+	}
+
+	on_add = {
+		ROOT = {
+			prestige = -150
+		}
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+		}
+		FROM = {
+			prestige = -150
+		}
+	}
+
+	on_success_title = {
+		ROOT = {
+			vassalize_or_take_under_title = {
+				title = PREV
+				enemy = FROM
+				type = invasion
+			}
+		}
+	}
+
+	on_fail = {
+		ROOT = {
+			prestige = -150
+		}
+		FROM = {
+			prestige = 150
+		}
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -250
+			transfer_scaled_wealth = {
+				to = FROM
+				value = 2.0
+			}
+		}
+		FROM = {
+			prestige = 250
+		}
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+
+	ai_will_do = {
+		factor = 2
+		modifier = {
+			factor = 1.5
+			ROOT = {
+				OR = {
+					has_character_modifier = awu_t1_guild_charter_pulse
+					has_character_modifier = awu_t1_orangist_march_pressure
+				}
+			}
+		}
+	}
+}

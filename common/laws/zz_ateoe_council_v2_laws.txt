@@ -1,0 +1,1748 @@
+# ============================================================================
+# A World Unmade - Conclave Council V2 Law Architecture
+# Clean 6-Row UI:
+#   Rows 1-4: 8 base Conclave laws (ze_council_power_laws.txt)
+#   Row 5:    2 Universal Pillars (treasury_voting_power, office_voting_power)
+#   Row 6:    14 Mutually-Exclusive Government Pairs (28 groups = max 2 shown)
+# STRICT UI RULE: Every law_type = council group has EXACTLY 2 laws (2x71px).
+# Identical potential on both options; exactly 1 default = yes per group.
+# ============================================================================
+
+law_groups = {
+	# --- ROW 5: 2 UNIVERSAL COUNCIL PILLARS ---
+	treasury_voting_power = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	office_voting_power = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+
+	# --- ROW 6: 14 MUTUALLY EXCLUSIVE GOVERNMENT PAIRS (28 GROUPS) ---
+	# 1. Ritsuryo Imperial Court
+	ritsuryo_kanpaku_seal = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	ritsuryo_censor_audit = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+
+	# 2. Bakuhan Shogunate
+	bakuhan_roju_rotation = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	bakuhan_ometsuke_watch = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+
+	# 3. Vanguard Party State
+	vanguard_politburo_quorum = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	vanguard_rectification_veto = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+
+	# 4. Industrial Syndicate
+	syndicate_quota_board = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	syndicate_patent_audit = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+
+	# 5. Five-Yuan Republic
+	five_yuan_impeachment = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	five_yuan_exam_veto = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+
+	# 6. Sarkari Collectorate
+	sarkari_gazette_countersign = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	sarkari_panchayat_appeal = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+
+	# 7. Indian Paramount Raj
+	raj_durbar_precedence = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	raj_peshwa_mandate = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+
+	# 8. Barangay Thalassocracy & Malaysian Confederacy
+	nusantara_audiencia_residencia = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	nusantara_syahbandar_charter = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+
+	# 9. Cossack Voisko
+	voisko_krug_recall = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	voisko_starshyna_booty = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+
+	# 10. Frontier Assembly & Pacific Fono
+	frontier_confidence_motion = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	frontier_fono_consensus = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+
+	# B1. Sinic Bureaucracy & Chinese Mandate
+	sinic_junjichu_privy = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	sinic_censorate_remonstrance = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+
+	# B2. Mandala & Chosi Nyidren (Theocratic Feudal)
+	mandala_kashag_synod = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	mandala_sangha_veto = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+
+	# B3. Diwan & Ghazi
+	islamic_diwan_vizier = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	islamic_qadi_shura = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+
+	# B4. Steppe Nomadic & Nomadic Tribal
+	steppe_kurultai_felt = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+	steppe_biy_kun = {
+		law_type = council
+		allowed_for_councillors = yes
+	}
+}
+
+laws = {
+
+	# ========================================================================
+	# ROW 5A: TREASURY & BUDGET AUTHORITY (Universal)
+	# ========================================================================
+	treasury_voting_power_0 = {
+		group = treasury_voting_power
+		default = yes
+
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+		}
+		allow = {
+			has_law = treasury_voting_power_1
+			holder_scope = { is_nomadic = no }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.08 always = yes }
+			modifier = { factor = 2 holder_scope = { trait = greedy } }
+		}
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = treasury_voting_power_0_tt }
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = treasury_voting_power_1
+						holder_scope = { primary_title = { title = PREVPREV } }
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = { NOT = { has_opinion_modifier = { who = PREV modifier = opinion_decreased_council_power } } }
+							opinion = { who = PREV modifier = opinion_decreased_council_power years = 5 }
+						}
+					}
+				}
+				revoke_law = treasury_voting_power_1
+			}
+		}
+		global_tax_modifier = 0.05
+	}
+
+	treasury_voting_power_1 = {
+		group = treasury_voting_power
+
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						government = five_yuan_republic_government
+						government = frontier_assembly_government
+						government = industrial_syndicate_government
+						government = barangay_thalassocracy_government
+						government = tributary_maritime_government
+						government = merchant_republic_government
+					}
+				}
+			}
+		}
+
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = treasury_voting_power_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = treasury_voting_power_1_tt }
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = treasury_voting_power_0
+						holder_scope = { primary_title = { title = PREVPREV } }
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = { NOT = { has_opinion_modifier = { who = PREV modifier = opinion_increased_council_power } } }
+							opinion = { who = PREV modifier = opinion_increased_council_power years = 5 }
+						}
+					}
+				}
+				revoke_law = treasury_voting_power_0
+			}
+		}
+		vassal_limit = 2
+		town_opinion = 6
+		build_cost_modifier = -0.05
+	}
+
+	# ========================================================================
+	# ROW 5B: OFFICES & CENSURE AUTHORITY (Universal)
+	# ========================================================================
+	office_voting_power_0 = {
+		group = office_voting_power
+		default = yes
+
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+		}
+		allow = {
+			has_law = office_voting_power_1
+			holder_scope = { is_nomadic = no }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0.08 always = yes }
+			modifier = { factor = 2 holder_scope = { trait = arbitrary } }
+		}
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = office_voting_power_0_tt }
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = office_voting_power_1
+						holder_scope = { primary_title = { title = PREVPREV } }
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = { NOT = { has_opinion_modifier = { who = PREV modifier = opinion_decreased_council_power } } }
+							opinion = { who = PREV modifier = opinion_decreased_council_power years = 5 }
+						}
+					}
+				}
+				revoke_law = office_voting_power_1
+			}
+		}
+	}
+
+	office_voting_power_1 = {
+		group = office_voting_power
+
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						government = ritsuryo_government
+						government = sarkari_collectorate_government
+					}
+				}
+			}
+		}
+
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = office_voting_power_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = office_voting_power_1_tt }
+			hidden_tooltip = {
+				if = {
+					limit = {
+						has_law = office_voting_power_0
+						holder_scope = { primary_title = { title = PREVPREV } }
+					}
+					holder_scope = {
+						any_vassal = {
+							limit = { NOT = { has_opinion_modifier = { who = PREV modifier = opinion_increased_council_power } } }
+							opinion = { who = PREV modifier = opinion_increased_council_power years = 5 }
+						}
+					}
+				}
+				revoke_law = office_voting_power_0
+			}
+		}
+		vassal_limit = 2
+		global_revolt_risk = -0.01
+		vassal_opinion = 4
+	}
+
+	# ========================================================================
+	# ROW 6 PAIR 1: RITSURYO COURT (ritsuryo_government)
+	# ========================================================================
+	ritsuryo_kanpaku_seal_0 = {
+		group = ritsuryo_kanpaku_seal
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_ritsuryo = yes }
+		}
+		allow = {
+			has_law = ritsuryo_kanpaku_seal_1
+			holder_scope = { prestige = 400 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.2
+			modifier = { factor = 2 holder_scope = { trait = ambitious } }
+		}
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = ritsuryo_kanpaku_seal_0_tt }
+			hidden_tooltip = { revoke_law = ritsuryo_kanpaku_seal_1 }
+		}
+		demesne_size = 1
+		vassal_opinion = -5
+	}
+
+	ritsuryo_kanpaku_seal_1 = {
+		group = ritsuryo_kanpaku_seal
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = { ateoe_cncl_gov_ritsuryo = yes }
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_ritsuryo = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = ritsuryo_kanpaku_seal_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = ritsuryo_kanpaku_seal_1_tt }
+			hidden_tooltip = { revoke_law = ritsuryo_kanpaku_seal_0 }
+		}
+		vassal_limit = 3
+		tech_growth_modifier = 0.08
+	}
+
+	ritsuryo_censor_audit_0 = {
+		group = ritsuryo_censor_audit
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_ritsuryo = yes }
+		}
+		allow = { has_law = ritsuryo_censor_audit_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = ritsuryo_censor_audit_0_tt }
+			hidden_tooltip = { revoke_law = ritsuryo_censor_audit_1 }
+		}
+		global_tax_modifier = 0.04
+	}
+
+	ritsuryo_censor_audit_1 = {
+		group = ritsuryo_censor_audit
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_ritsuryo = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = ritsuryo_censor_audit_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.1 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = ritsuryo_censor_audit_1_tt }
+			hidden_tooltip = { revoke_law = ritsuryo_censor_audit_0 }
+		}
+		global_revolt_risk = -0.02
+		vassal_opinion = 6
+	}
+
+	# ========================================================================
+	# ROW 6 PAIR 2: BAKUHAN SHOGUNATE (bakuhan_government)
+	# ========================================================================
+	bakuhan_roju_rotation_0 = {
+		group = bakuhan_roju_rotation
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_bakuhan = yes }
+		}
+		allow = {
+			has_law = bakuhan_roju_rotation_1
+			holder_scope = { prestige = 400 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.2
+			modifier = { factor = 2 holder_scope = { trait = ambitious } }
+		}
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = bakuhan_roju_rotation_0_tt }
+			hidden_tooltip = { revoke_law = bakuhan_roju_rotation_1 }
+		}
+		demesne_size = 1
+		feudal_opinion = -6
+	}
+
+	bakuhan_roju_rotation_1 = {
+		group = bakuhan_roju_rotation
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = { ateoe_cncl_gov_bakuhan = yes }
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_bakuhan = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = bakuhan_roju_rotation_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = bakuhan_roju_rotation_1_tt }
+			hidden_tooltip = { revoke_law = bakuhan_roju_rotation_0 }
+		}
+		vassal_limit = 3
+		feudal_opinion = 6
+	}
+
+	bakuhan_ometsuke_watch_0 = {
+		group = bakuhan_ometsuke_watch
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_bakuhan = yes }
+		}
+		allow = { has_law = bakuhan_ometsuke_watch_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = bakuhan_ometsuke_watch_0_tt }
+			hidden_tooltip = { revoke_law = bakuhan_ometsuke_watch_1 }
+		}
+		castle_vassal_tax_modifier = 0.05
+	}
+
+	bakuhan_ometsuke_watch_1 = {
+		group = bakuhan_ometsuke_watch
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_bakuhan = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = bakuhan_ometsuke_watch_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.1 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = bakuhan_ometsuke_watch_1_tt }
+			hidden_tooltip = { revoke_law = bakuhan_ometsuke_watch_0 }
+		}
+		global_revolt_risk = -0.02
+		feudal_opinion = 5
+	}
+
+	# ========================================================================
+	# ROW 6 PAIR 3: VANGUARD PARTY STATE (vanguard_party_government)
+	# ========================================================================
+	vanguard_politburo_quorum_0 = {
+		group = vanguard_politburo_quorum
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_vanguard = yes }
+		}
+		allow = {
+			has_law = vanguard_politburo_quorum_1
+			holder_scope = {
+				OR = {
+					prestige = 600
+					intrigue = 14
+					primary_title = { has_law = vanguard_cadre_law_3 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.2
+			modifier = { factor = 3 holder_scope = { OR = { trait = ambitious trait = paranoid } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = vanguard_politburo_quorum_0_tt }
+			hidden_tooltip = { revoke_law = vanguard_politburo_quorum_1 }
+		}
+		demesne_size = 1
+		vassal_opinion = -8
+	}
+
+	vanguard_politburo_quorum_1 = {
+		group = vanguard_politburo_quorum
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = { ateoe_cncl_gov_vanguard = yes }
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_vanguard = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = vanguard_politburo_quorum_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = vanguard_politburo_quorum_1_tt }
+			hidden_tooltip = { revoke_law = vanguard_politburo_quorum_0 }
+		}
+		vassal_limit = 4
+		vassal_opinion = 6
+		demesne_size = -1
+	}
+
+	vanguard_rectification_veto_0 = {
+		group = vanguard_rectification_veto
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_vanguard = yes }
+		}
+		allow = { has_law = vanguard_rectification_veto_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.2 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = vanguard_rectification_veto_0_tt }
+			hidden_tooltip = { revoke_law = vanguard_rectification_veto_1 }
+		}
+		global_tax_modifier = 0.05
+		vassal_opinion = -4
+	}
+
+	vanguard_rectification_veto_1 = {
+		group = vanguard_rectification_veto
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_vanguard = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = vanguard_rectification_veto_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = vanguard_rectification_veto_1_tt }
+			hidden_tooltip = { revoke_law = vanguard_rectification_veto_0 }
+		}
+		vassal_limit = 2
+		global_revolt_risk = -0.02
+		vassal_opinion = 6
+	}
+
+	# ========================================================================
+	# ROW 6 PAIR 4: INDUSTRIAL SYNDICATE (industrial_syndicate_government)
+	# ========================================================================
+	syndicate_quota_board_0 = {
+		group = syndicate_quota_board
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_syndicate = yes }
+		}
+		allow = { has_law = syndicate_quota_board_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = syndicate_quota_board_0_tt }
+			hidden_tooltip = { revoke_law = syndicate_quota_board_1 }
+		}
+		global_tax_modifier = 0.06
+		town_opinion = -6
+	}
+
+	syndicate_quota_board_1 = {
+		group = syndicate_quota_board
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = { ateoe_cncl_gov_syndicate = yes }
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_syndicate = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = syndicate_quota_board_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = syndicate_quota_board_1_tt }
+			hidden_tooltip = { revoke_law = syndicate_quota_board_0 }
+		}
+		town_opinion = 8
+		global_revolt_risk = -0.01
+		vassal_limit = 2
+	}
+
+	syndicate_patent_audit_0 = {
+		group = syndicate_patent_audit
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_syndicate = yes }
+		}
+		allow = { has_law = syndicate_patent_audit_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.1 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = syndicate_patent_audit_0_tt }
+			hidden_tooltip = { revoke_law = syndicate_patent_audit_1 }
+		}
+		build_cost_modifier = -0.05
+	}
+
+	syndicate_patent_audit_1 = {
+		group = syndicate_patent_audit
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_syndicate = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = syndicate_patent_audit_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = syndicate_patent_audit_1_tt }
+			hidden_tooltip = { revoke_law = syndicate_patent_audit_0 }
+		}
+		tech_growth_modifier = 0.10
+		town_opinion = 5
+	}
+
+	# ========================================================================
+	# ROW 6 PAIR 5: FIVE-YUAN REPUBLIC (five_yuan_republic_government)
+	# ========================================================================
+	five_yuan_impeachment_0 = {
+		group = five_yuan_impeachment
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_five_yuan = yes }
+		}
+		allow = {
+			has_law = five_yuan_impeachment_1
+			holder_scope = { prestige = 600 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.1
+			modifier = { factor = 3 holder_scope = { trait = arbitrary } }
+		}
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = five_yuan_impeachment_0_tt }
+			hidden_tooltip = { revoke_law = five_yuan_impeachment_1 }
+		}
+		demesne_size = 1
+		vassal_opinion = -8
+	}
+
+	five_yuan_impeachment_1 = {
+		group = five_yuan_impeachment
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_five_yuan = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = five_yuan_impeachment_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = five_yuan_impeachment_1_tt }
+			hidden_tooltip = { revoke_law = five_yuan_impeachment_0 }
+		}
+		vassal_opinion = 8
+		vassal_limit = 3
+	}
+
+	five_yuan_exam_veto_0 = {
+		group = five_yuan_exam_veto
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_five_yuan = yes }
+		}
+		allow = { has_law = five_yuan_exam_veto_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.1 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = five_yuan_exam_veto_0_tt }
+			hidden_tooltip = { revoke_law = five_yuan_exam_veto_1 }
+		}
+	}
+
+	five_yuan_exam_veto_1 = {
+		group = five_yuan_exam_veto
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_five_yuan = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = five_yuan_exam_veto_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.2 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = five_yuan_exam_veto_1_tt }
+			hidden_tooltip = { revoke_law = five_yuan_exam_veto_0 }
+		}
+		tech_growth_modifier = 0.08
+		global_tax_modifier = 0.05
+	}
+
+	# ========================================================================
+	# ROW 6 PAIR 6: SARKARI COLLECTORATE (sarkari_collectorate_government)
+	# ========================================================================
+	sarkari_gazette_countersign_0 = {
+		group = sarkari_gazette_countersign
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_sarkari = yes }
+		}
+		allow = { has_law = sarkari_gazette_countersign_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = sarkari_gazette_countersign_0_tt }
+			hidden_tooltip = { revoke_law = sarkari_gazette_countersign_1 }
+		}
+		build_time_modifier = -0.10
+	}
+
+	sarkari_gazette_countersign_1 = {
+		group = sarkari_gazette_countersign
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = { ateoe_cncl_gov_sarkari = yes }
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_sarkari = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = sarkari_gazette_countersign_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 1 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = sarkari_gazette_countersign_1_tt }
+			hidden_tooltip = { revoke_law = sarkari_gazette_countersign_0 }
+		}
+		global_tax_modifier = 0.08
+		vassal_limit = 4
+	}
+
+	sarkari_panchayat_appeal_0 = {
+		group = sarkari_panchayat_appeal
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_sarkari = yes }
+		}
+		allow = { has_law = sarkari_panchayat_appeal_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = sarkari_panchayat_appeal_0_tt }
+			hidden_tooltip = { revoke_law = sarkari_panchayat_appeal_1 }
+		}
+		global_tax_modifier = 0.04
+	}
+
+	sarkari_panchayat_appeal_1 = {
+		group = sarkari_panchayat_appeal
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_sarkari = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = sarkari_panchayat_appeal_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.1 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = sarkari_panchayat_appeal_1_tt }
+			hidden_tooltip = { revoke_law = sarkari_panchayat_appeal_0 }
+		}
+		global_revolt_risk = -0.03
+		town_opinion = 8
+	}
+
+	# ========================================================================
+	# ROW 6 PAIR 7: INDIAN PARAMOUNT RAJ (indian_raj_government)
+	# ========================================================================
+	raj_durbar_precedence_0 = {
+		group = raj_durbar_precedence
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_raj = yes }
+		}
+		allow = {
+			has_law = raj_durbar_precedence_1
+			holder_scope = { prestige = 500 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = raj_durbar_precedence_0_tt }
+			hidden_tooltip = { revoke_law = raj_durbar_precedence_1 }
+		}
+		demesne_size = 1
+		feudal_opinion = -8
+	}
+
+	raj_durbar_precedence_1 = {
+		group = raj_durbar_precedence
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = { ateoe_cncl_gov_raj = yes }
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_raj = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = raj_durbar_precedence_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = raj_durbar_precedence_1_tt }
+			hidden_tooltip = { revoke_law = raj_durbar_precedence_0 }
+		}
+		feudal_opinion = 10
+		vassal_limit = 2
+	}
+
+	raj_peshwa_mandate_0 = {
+		group = raj_peshwa_mandate
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_raj = yes }
+		}
+		allow = { has_law = raj_peshwa_mandate_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = raj_peshwa_mandate_0_tt }
+			hidden_tooltip = { revoke_law = raj_peshwa_mandate_1 }
+		}
+	}
+
+	raj_peshwa_mandate_1 = {
+		group = raj_peshwa_mandate
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_raj = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = raj_peshwa_mandate_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = raj_peshwa_mandate_1_tt }
+			hidden_tooltip = { revoke_law = raj_peshwa_mandate_0 }
+		}
+		global_tax_modifier = 0.12
+		vassal_limit = 4
+	}
+
+	# ========================================================================
+	# ROW 6 PAIR 8: BARANGAY THALASSOCRACY & MALAYSIAN CONFEDERACY
+	# ========================================================================
+	nusantara_audiencia_residencia_0 = {
+		group = nusantara_audiencia_residencia
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_nusantara = yes }
+		}
+		allow = { has_law = nusantara_audiencia_residencia_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = nusantara_audiencia_residencia_0_tt }
+			hidden_tooltip = { revoke_law = nusantara_audiencia_residencia_1 }
+		}
+		global_tax_modifier = 0.04
+	}
+
+	nusantara_audiencia_residencia_1 = {
+		group = nusantara_audiencia_residencia
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = { government = malaysian_confederacy }
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_nusantara = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = nusantara_audiencia_residencia_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = nusantara_audiencia_residencia_1_tt }
+			hidden_tooltip = { revoke_law = nusantara_audiencia_residencia_0 }
+		}
+		vassal_opinion = 6
+		global_revolt_risk = -0.02
+	}
+
+	nusantara_syahbandar_charter_0 = {
+		group = nusantara_syahbandar_charter
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_nusantara = yes }
+		}
+		allow = { has_law = nusantara_syahbandar_charter_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = nusantara_syahbandar_charter_0_tt }
+			hidden_tooltip = { revoke_law = nusantara_syahbandar_charter_1 }
+		}
+		global_tax_modifier = 0.06
+		town_opinion = -6
+	}
+
+	nusantara_syahbandar_charter_1 = {
+		group = nusantara_syahbandar_charter
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = { ateoe_cncl_gov_nusantara = yes }
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_nusantara = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = nusantara_syahbandar_charter_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = nusantara_syahbandar_charter_1_tt }
+			hidden_tooltip = { revoke_law = nusantara_syahbandar_charter_0 }
+		}
+		city_vassal_tax_modifier = 0.12
+		town_opinion = 8
+	}
+
+	# ========================================================================
+	# ROW 6 PAIR 9: COSSACK VOISKO (cossack_voisko_government)
+	# ========================================================================
+	voisko_krug_recall_0 = {
+		group = voisko_krug_recall
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_voisko = yes }
+		}
+		allow = {
+			has_law = voisko_krug_recall_1
+			holder_scope = { prestige = 600 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.15
+			modifier = { factor = 2 holder_scope = { trait = ambitious } }
+		}
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = voisko_krug_recall_0_tt }
+			hidden_tooltip = { revoke_law = voisko_krug_recall_1 }
+		}
+		demesne_size = 1
+		vassal_opinion = -8
+	}
+
+	voisko_krug_recall_1 = {
+		group = voisko_krug_recall
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = { ateoe_cncl_gov_voisko = yes }
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_voisko = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = voisko_krug_recall_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = voisko_krug_recall_1_tt }
+			hidden_tooltip = { revoke_law = voisko_krug_recall_0 }
+		}
+		levy_reinforce_rate = 0.15
+		vassal_opinion = 10
+	}
+
+	voisko_starshyna_booty_0 = {
+		group = voisko_starshyna_booty
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_voisko = yes }
+		}
+		allow = { has_law = voisko_starshyna_booty_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = voisko_starshyna_booty_0_tt }
+			hidden_tooltip = { revoke_law = voisko_starshyna_booty_1 }
+		}
+		global_tax_modifier = 0.05
+	}
+
+	voisko_starshyna_booty_1 = {
+		group = voisko_starshyna_booty
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_voisko = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = voisko_starshyna_booty_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.1 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = voisko_starshyna_booty_1_tt }
+			hidden_tooltip = { revoke_law = voisko_starshyna_booty_0 }
+		}
+		levy_size = 0.08
+		vassal_limit = 3
+	}
+
+	# ========================================================================
+	# ROW 6 PAIR 10: FRONTIER ASSEMBLY & PACIFIC FONO
+	# ========================================================================
+	frontier_confidence_motion_0 = {
+		group = frontier_confidence_motion
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_frontier = yes }
+		}
+		allow = {
+			has_law = frontier_confidence_motion_1
+			holder_scope = { prestige = 600 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.1 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = frontier_confidence_motion_0_tt }
+			hidden_tooltip = { revoke_law = frontier_confidence_motion_1 }
+		}
+		demesne_size = 1
+		town_opinion = -8
+	}
+
+	frontier_confidence_motion_1 = {
+		group = frontier_confidence_motion
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = { ateoe_cncl_gov_frontier = yes }
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_frontier = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = frontier_confidence_motion_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = frontier_confidence_motion_1_tt }
+			hidden_tooltip = { revoke_law = frontier_confidence_motion_0 }
+		}
+		town_opinion = 8
+		vassal_limit = 4
+	}
+
+	frontier_fono_consensus_0 = {
+		group = frontier_fono_consensus
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_frontier = yes }
+		}
+		allow = { has_law = frontier_fono_consensus_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.1 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = frontier_fono_consensus_0_tt }
+			hidden_tooltip = { revoke_law = frontier_fono_consensus_1 }
+		}
+	}
+
+	frontier_fono_consensus_1 = {
+		group = frontier_fono_consensus
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_frontier = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = frontier_fono_consensus_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.1 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = frontier_fono_consensus_1_tt }
+			hidden_tooltip = { revoke_law = frontier_fono_consensus_0 }
+		}
+		global_revolt_risk = -0.03
+		vassal_opinion = 8
+	}
+
+	# ========================================================================
+	# ROW 6 PAIR B1: SINIC BUREAUCRACY & CHINESE MANDATE (Inverted Junji Chu!)
+	# ========================================================================
+	sinic_junjichu_privy_0 = { # Collegiate Neige (Grand Secretariat)
+		group = sinic_junjichu_privy
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_sinic = yes }
+		}
+		allow = { has_law = sinic_junjichu_privy_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.1 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = sinic_junjichu_privy_0_tt }
+			hidden_tooltip = { revoke_law = sinic_junjichu_privy_1 }
+		}
+		vassal_limit = 6
+		global_revolt_risk = -0.02
+	}
+
+	sinic_junjichu_privy_1 = { # Inner-Court Junji Chu (Autocratic Bypass)
+		group = sinic_junjichu_privy
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					government = chinese_mandate_government
+					tier = EMPEROR
+				}
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_sinic = yes }
+		}
+		allow = {
+			has_law = sinic_junjichu_privy_0
+			holder_scope = {
+				OR = {
+					higher_tier_than = DUKE
+					stewardship = 14
+					intrigue = 14
+				}
+				prestige = 500
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 3 holder_scope = { OR = { trait = ambitious trait = diligent } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = sinic_junjichu_privy_1_tt }
+			hidden_tooltip = { revoke_law = sinic_junjichu_privy_0 }
+		}
+		demesne_size = 1
+		global_tax_modifier = 0.08
+		vassal_opinion = -8
+	}
+
+	sinic_censorate_remonstrance_0 = {
+		group = sinic_censorate_remonstrance
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_sinic = yes }
+		}
+		allow = { has_law = sinic_censorate_remonstrance_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = sinic_censorate_remonstrance_0_tt }
+			hidden_tooltip = { revoke_law = sinic_censorate_remonstrance_1 }
+		}
+		global_tax_modifier = 0.04
+	}
+
+	sinic_censorate_remonstrance_1 = {
+		group = sinic_censorate_remonstrance
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = { government = sinic_bureaucracy_government }
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_sinic = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = sinic_censorate_remonstrance_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = sinic_censorate_remonstrance_1_tt }
+			hidden_tooltip = { revoke_law = sinic_censorate_remonstrance_0 }
+		}
+		global_revolt_risk = -0.02
+		vassal_opinion = 6
+		tech_growth_modifier = 0.05
+	}
+
+	# ========================================================================
+	# ROW 6 PAIR B2: MANDALA & CHOSI NYIDREN (THEOCRATIC FEUDAL)
+	# ========================================================================
+	mandala_kashag_synod_0 = {
+		group = mandala_kashag_synod
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_mandala = yes }
+		}
+		allow = { has_law = mandala_kashag_synod_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = mandala_kashag_synod_0_tt }
+			hidden_tooltip = { revoke_law = mandala_kashag_synod_1 }
+		}
+		demesne_size = 1
+		church_opinion = -5
+	}
+
+	mandala_kashag_synod_1 = {
+		group = mandala_kashag_synod
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = { ateoe_cncl_gov_mandala = yes }
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_mandala = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = mandala_kashag_synod_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = mandala_kashag_synod_1_tt }
+			hidden_tooltip = { revoke_law = mandala_kashag_synod_0 }
+		}
+		vassal_limit = 4
+		church_opinion = 5
+		feudal_opinion = 5
+	}
+
+	mandala_sangha_veto_0 = {
+		group = mandala_sangha_veto
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_mandala = yes }
+		}
+		allow = { has_law = mandala_sangha_veto_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = mandala_sangha_veto_0_tt }
+			hidden_tooltip = { revoke_law = mandala_sangha_veto_1 }
+		}
+		levy_size = 0.05
+	}
+
+	mandala_sangha_veto_1 = {
+		group = mandala_sangha_veto
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						government = theocratic_feudal_government
+						government = militant_sangha_government
+					}
+				}
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_mandala = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = mandala_sangha_veto_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = mandala_sangha_veto_1_tt }
+			hidden_tooltip = { revoke_law = mandala_sangha_veto_0 }
+		}
+		church_opinion = 12
+		temple_vassal_tax_modifier = 0.08
+	}
+
+	# ========================================================================
+	# ROW 6 PAIR B3: DIWAN & GHAZI
+	# ========================================================================
+	islamic_diwan_vizier_0 = {
+		group = islamic_diwan_vizier
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_islamic = yes }
+		}
+		allow = { has_law = islamic_diwan_vizier_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = islamic_diwan_vizier_0_tt }
+			hidden_tooltip = { revoke_law = islamic_diwan_vizier_1 }
+		}
+		levy_size = 0.05
+	}
+
+	islamic_diwan_vizier_1 = {
+		group = islamic_diwan_vizier
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = { government = diwan_government }
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_islamic = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = islamic_diwan_vizier_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = islamic_diwan_vizier_1_tt }
+			hidden_tooltip = { revoke_law = islamic_diwan_vizier_0 }
+		}
+		global_tax_modifier = 0.08
+		vassal_limit = 3
+	}
+
+	islamic_qadi_shura_0 = {
+		group = islamic_qadi_shura
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_islamic = yes }
+		}
+		allow = { has_law = islamic_qadi_shura_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = islamic_qadi_shura_0_tt }
+			hidden_tooltip = { revoke_law = islamic_qadi_shura_1 }
+		}
+	}
+
+	islamic_qadi_shura_1 = {
+		group = islamic_qadi_shura
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_islamic = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = islamic_qadi_shura_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.1 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = islamic_qadi_shura_1_tt }
+			hidden_tooltip = { revoke_law = islamic_qadi_shura_0 }
+		}
+		church_opinion = 10
+		global_revolt_risk = -0.02
+	}
+
+	# ========================================================================
+	# ROW 6 PAIR B4: STEPPE NOMADIC & NOMADIC TRIBAL
+	# ========================================================================
+	steppe_kurultai_felt_0 = {
+		group = steppe_kurultai_felt
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_steppe = yes }
+		}
+		allow = {
+			has_law = steppe_kurultai_felt_1
+			holder_scope = { prestige = 750 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.1 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = steppe_kurultai_felt_0_tt }
+			hidden_tooltip = { revoke_law = steppe_kurultai_felt_1 }
+		}
+		demesne_size = 1
+		tribal_opinion = -8
+	}
+
+	steppe_kurultai_felt_1 = {
+		group = steppe_kurultai_felt
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = { ateoe_cncl_gov_steppe = yes }
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_steppe = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = steppe_kurultai_felt_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = steppe_kurultai_felt_1_tt }
+			hidden_tooltip = { revoke_law = steppe_kurultai_felt_0 }
+		}
+		levy_size = 0.10
+		tribal_opinion = 8
+	}
+
+	steppe_biy_kun_0 = {
+		group = steppe_biy_kun
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_steppe = yes }
+		}
+		allow = { has_law = steppe_biy_kun_1 }
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.1 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = steppe_biy_kun_0_tt }
+			hidden_tooltip = { revoke_law = steppe_biy_kun_1 }
+		}
+	}
+
+	steppe_biy_kun_1 = {
+		group = steppe_biy_kun
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = { ateoe_cncl_gov_steppe = yes }
+			}
+		}
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holder_scope = { ateoe_cncl_gov_steppe = yes }
+		}
+		allow = {
+			has_law = law_voting_power_1
+			has_law = steppe_biy_kun_0
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+		ai_will_revoke = { factor = 0 }
+		effect = {
+			custom_tooltip = { text = steppe_biy_kun_1_tt }
+			hidden_tooltip = { revoke_law = steppe_biy_kun_0 }
+		}
+		global_revolt_risk = -0.03
+		vassal_opinion = 6
+	}
+}

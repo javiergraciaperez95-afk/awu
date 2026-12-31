@@ -1,0 +1,219 @@
+# ============================================================================
+# A World Unmade-- Steppe Kurultai, Cossack Voisko & Frontier
+# ============================================================================
+namespace = ateoe_gov
+
+# ateoe_gov.420: Mandatory Succession Kurultai (Steppe & Kyrgyz Nomadic Herders)
+character_event = {
+	id = ateoe_gov.420
+	desc = EVTDESC_ateoe_gov_420
+	picture = GFX_evt_ateoe_gov_kurultai
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			government = nomadic_tribal_government
+			government = nomadic_government
+		}
+		higher_tier_than = COUNT
+		FROM = { is_primary_holder_title = yes }
+		NOT = { has_character_flag = ateoe_kurultai_held }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_kurultai_held
+	}
+
+	option = { # The Guardian of the Hearth (Otchigin) claims the White Felt!
+		name = EVTOPTD_ateoe_gov_420
+		trigger = {
+			has_character_flag = ateoe_otchigin_hearth
+		}
+		ai_chance = { factor = 95 }
+		prestige = 250
+		add_character_modifier = { name = ateoe_kurultai_confirmed duration = 3650 }
+		add_character_modifier = { name = ateoe_otchigin_hearth_guard duration = 3650 }
+	}
+	option = { # Ride onto the White Felt and distribute Ulus silver gifts!
+		name = EVTOPTA_ateoe_gov_420
+		trigger = { wealth = 50 }
+		ai_chance = { factor = 70 }
+		wealth = -50
+		prestige = 150
+		add_character_modifier = { name = ateoe_kurultai_confirmed duration = 3650 }
+	}
+	option = { # Win the Kurultai by martial prowess and duel challenges!
+		name = EVTOPTB_ateoe_gov_420
+		trigger = { OR = { martial = 12 trait = brave trait = duelist } }
+		ai_chance = { factor = 60 }
+		prestige = 200
+		add_character_modifier = { name = ateoe_kurultai_confirmed duration = 3650 }
+	}
+	option = { # Claim the tent without the Biys' assembly
+		name = EVTOPTC_ateoe_gov_420
+		ai_chance = { factor = 15 }
+		add_character_modifier = { name = ateoe_kurultai_unconfirmed duration = 1825 }
+	}
+}
+
+# ateoe_gov.430: Steppe & Kyrgyz Biy Arbitration Court (Kun silver)
+character_event = {
+	id = ateoe_gov.430
+	desc = EVTDESC_ateoe_gov_430
+	picture = GFX_evt_ateoe_gov_kurultai
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Award fair Kun blood-silver and reconcile the clans
+		name = EVTOPTA_ateoe_gov_430
+		ai_chance = { factor = 65 }
+		prestige = 60
+		event_target:ateoe_biy_target = {
+			opinion = { modifier = opinion_ateoe_biy_justice who = ROOT }
+		}
+	}
+	option = { # Levy a royal fine for breaking steppe peace
+		name = EVTOPTB_ateoe_gov_430
+		ai_chance = { factor = 35 }
+		wealth = 65
+		event_target:ateoe_biy_target = {
+			wealth = -35
+			opinion = { modifier = opinion_ateoe_censor_audited who = ROOT }
+		}
+	}
+}
+
+# ateoe_gov.440: Convene the Cossack Krug (Cossack Voisko)
+character_event = {
+	id = ateoe_gov.440
+	desc = EVTDESC_ateoe_gov_440
+	picture = GFX_evt_ateoe_gov_cossack_krug
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Raise the Bulava and rally the Host!
+		name = EVTOPTA_ateoe_gov_440
+		ai_chance = { factor = 60 }
+		add_character_modifier = { name = ateoe_krug_mandate duration = 1825 }
+		prestige = 100
+	}
+	option = { # Distribute vodka and frontier salt to buy unanimous cheers
+		name = EVTOPTB_ateoe_gov_440
+		trigger = { wealth = 50 }
+		ai_chance = { factor = 40 }
+		wealth = -50
+		add_character_modifier = { name = ateoe_krug_mandate duration = 2555 }
+		any_vassal = {
+			limit = { higher_real_tier_than = BARON }
+			opinion = { modifier = opinion_ateoe_biy_justice who = ROOT }
+		}
+	}
+}
+
+# ateoe_gov.450: Convene Outback Parliament / Grand Pacific Fono
+character_event = {
+	id = ateoe_gov.450
+	desc = EVTDESC_ateoe_gov_450
+	picture = GFX_evt_ateoe_gov_aus_parliament
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Pass a bipartisan public-works & shipping compact
+		name = EVTOPTA_ateoe_gov_450
+		ai_chance = { factor = 60 }
+		add_character_modifier = { name = ateoe_assembly_mandate duration = 2555 }
+		prestige = 120
+	}
+	option = { # Appeal directly to the bush delegates and orator-chiefs
+		name = EVTOPTB_ateoe_gov_450
+		ai_chance = { factor = 40 }
+		add_character_modifier = { name = ateoe_assembly_mandate duration = 1825 }
+		wealth = 75
+	}
+}
+
+# ateoe_gov.460: Bi-yearly pulse -- Squatter Run vs. Free Selector Dispute
+character_event = {
+	id = ateoe_gov.460
+	only_playable = yes
+	desc = EVTDESC_ateoe_gov_460
+	picture = GFX_evt_ateoe_gov_aus_parliament
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	prisoner = no
+	war = no
+	trigger = {
+		government = frontier_assembly_government
+		higher_tier_than = BARON
+		war = no
+		prisoner = no
+	}
+
+	option = { # Back the Free Selectors and smallholders
+		name = EVTOPTA_ateoe_gov_460
+		ai_chance = { factor = 55 }
+		prestige = 75
+		capital_scope = {
+			add_province_modifier = { name = ateoe_selector_homestead duration = 1825 }
+		}
+	}
+	option = { # Grant exclusive grazing leases to the Squatter magnates
+		name = EVTOPTB_ateoe_gov_460
+		ai_chance = { factor = 45 }
+		wealth = 110
+		capital_scope = {
+			add_province_modifier = { name = ateoe_pastoral_run duration = 1825 }
+		}
+	}
+}
+
+# ateoe_gov.470: County Frontier Charter (Stanitsa / Selector / Pastoral Run)
+character_event = {
+	id = ateoe_gov.470
+	desc = EVTDESC_ateoe_gov_470
+	picture = GFX_evt_ateoe_gov_cossack_krug
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = { # Charter a Cossack Stanitsa Fortress-Settlement
+		name = EVTOPTA_ateoe_gov_470
+		trigger = { government = cossack_voisko_government }
+		ai_chance = { factor = 100 }
+		event_target:ateoe_frontier_county = {
+			location = {
+				add_province_modifier = { name = ateoe_stanitsa_charter duration = 3650 }
+			}
+		}
+	}
+	option = { # Open County to Free Selector Homesteads
+		name = EVTOPTB_ateoe_gov_470
+		trigger = { government = frontier_assembly_government }
+		ai_chance = { factor = 55 }
+		event_target:ateoe_frontier_county = {
+			location = {
+				add_province_modifier = { name = ateoe_selector_homestead duration = 3650 }
+			}
+		}
+	}
+	option = { # Auction County as a Great Pastoral Run
+		name = EVTOPTC_ateoe_gov_470
+		trigger = { government = frontier_assembly_government }
+		ai_chance = { factor = 45 }
+		wealth = 60
+		event_target:ateoe_frontier_county = {
+			location = {
+				add_province_modifier = { name = ateoe_pastoral_run duration = 3650 }
+			}
+		}
+	}
+	option = {
+		name = ateoe_gov_470_fallback
+		trigger = {
+			NOT = { government = cossack_voisko_government }
+			NOT = { government = frontier_assembly_government }
+		}
+		ai_chance = { factor = 1 }
+	}
+}

@@ -1,0 +1,369 @@
+# ATEO Expanded - Signature religion events (Pancasila, Jinbenwei, Fourthist, kamuy_michi, Utaki Shinko, Rizalista)
+# Namespace: ateoe_rel
+
+namespace = ateoe_rel
+
+################################################################################
+# 1. PANCASILA - MUSYAWARAH ASSEMBLY OF THE FIVE FEATHERS (10)
+################################################################################
+
+character_event = {
+	id = ateoe_rel.10
+	title = ateoe_rel_10_t
+	desc = ateoe_rel_10_d
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_rel_10_a # Forge Mufakat consensus across all faiths in the realm
+		piety = 40
+		prestige = 40
+		add_character_modifier = { name = ateoe_rel_pancasila_mufakat years = 10 }
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_rel_10_b # Invoke the Wing of Unity to rally martial discipline
+		prestige = 60
+		military_techpoints = 25
+		add_character_modifier = { name = ateoe_rel_pancasila_unity years = 10 }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_rel_10_c # Grant market liberties under Social Justice
+		wealth = 65
+		economy_techpoints = 25
+		piety = 25
+		ai_chance = { factor = 1 }
+	}
+}
+
+################################################################################
+# 2. JINBENWEI - THE SCALES OF SHANG (20-21)
+################################################################################
+
+character_event = {
+	id = ateoe_rel.20
+	title = ateoe_rel_20_t
+	desc = ateoe_rel_20_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_rel_20_a # Strike pure bullion coin under the priests' assay scales
+		trigger = { wealth = 50 }
+		wealth = -50
+		piety = 100
+		prestige = 40
+		remove_character_modifier = ateoe_rel_jinbenwei_debased
+		add_character_modifier = { name = ateoe_rel_jinbenwei_pure_coin years = 8 }
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_rel_20_b # Debase the coinage with copper for emergency silver
+		wealth = 160
+		piety = -120
+		remove_character_modifier = ateoe_rel_jinbenwei_pure_coin
+		add_character_modifier = { name = ateoe_rel_jinbenwei_debased years = 6 }
+		ai_chance = {
+			factor = 0.5
+			modifier = { factor = 4 war = yes NOT = { wealth = 50 } }
+		}
+	}
+
+	option = {
+		name = ateoe_rel_20_c # Publish a clean ledger audit without recoining
+		piety = 35
+		economy_techpoints = 20
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 21: Counterfeiters in the Assay House (Jinbenwei pulse)
+character_event = {
+	id = ateoe_rel.21
+	only_rulers = yes
+	title = ateoe_rel_21_t
+	desc = ateoe_rel_21_d
+	picture = GFX_evt_ateoe_c2_banking_coins
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		age = 16
+		prisoner = no
+		NOT = { trait = incapable }
+		religion = lixian
+		NOT = { has_character_modifier = ateoe_rel_event_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_rel_event_cd years = 7 hidden = yes }
+	}
+
+	weight_multiplier = {
+		days = 1
+		modifier = { factor = 0.4 ai = yes }
+	}
+
+	option = {
+		name = ateoe_rel_21_a # Melt down every false bar publicly before the temple of Shang
+		piety = 70
+		prestige = 30
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_rel_21_b # Confiscate the clipped silver quietly for the treasury
+		wealth = 85
+		piety = -50
+		ai_chance = {
+			factor = 0.8
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+}
+
+################################################################################
+# 3. FOURTHIST - THE TOMBS OF THE THREE DEAD GODS (30-31)
+################################################################################
+
+character_event = {
+	id = ateoe_rel.30
+	title = ateoe_rel_30_t
+	desc = ateoe_rel_30_d
+	picture = GFX_evt_ateoe_c2_ruins_columns
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_rel_30_a # Burn the relics of the Three Slain Gods in a purifying pyre
+		piety = 80
+		prestige = 30
+		add_character_modifier = { name = ateoe_rel_fourthist_pyre years = 8 }
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_rel_30_b # Study their fallen doctrines to arm the Fourth God's servants
+		piety = -30
+		culture_techpoints = 40
+		military_techpoints = 40
+		add_character_modifier = { name = ateoe_rel_fourthist_synthesis years = 8 }
+		ai_chance = { factor = 1.5 }
+	}
+}
+
+# 31: A Prophet of the Fourth Steppe (Fourthist pulse)
+character_event = {
+	id = ateoe_rel.31
+	only_rulers = yes
+	title = ateoe_rel_31_t
+	desc = ateoe_rel_31_d
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		age = 16
+		prisoner = no
+		NOT = { trait = incapable }
+		religion = remembrancer
+		NOT = { has_character_modifier = ateoe_rel_event_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_rel_event_cd years = 7 hidden = yes }
+	}
+
+	weight_multiplier = {
+		days = 1
+		modifier = { factor = 0.4 ai = yes }
+	}
+
+	option = {
+		name = ateoe_rel_31_a # Welcome the Siberian visionary into my court
+		piety = 40
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			culture = ROOT
+			religion = remembrancer
+			female = no
+			age = 36
+			attributes = {
+				learning = 13
+				martial = 10
+			}
+			trait = zealous
+			trait = mystic
+		}
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_rel_31_b # Record his visions and send him onward with rations
+		piety = 55
+		culture_techpoints = 25
+		ai_chance = { factor = 1.5 }
+	}
+}
+
+################################################################################
+# 4. kamuy_michi & UTAKI SHINKO (40, 45)
+################################################################################
+
+# 40: The Iomante Bear-Sending Rite (kamuy_michi / kamuy_michi Reformed)
+character_event = {
+	id = ateoe_rel.40
+	title = ateoe_rel_40_t
+	desc = ateoe_rel_40_d
+	picture = GFX_evt_ateoe_c2_beast_bear
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_rel_40_a # Send the kamuy home with carved inau wands and feast
+		piety = 65
+		prestige = 40
+		add_character_modifier = { name = ateoe_rel_chinomi_kamuy years = 8 }
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_rel_40_b # Invite the northern Ainu elders to counsel our warriors
+		piety = 40
+		military_techpoints = 30
+		add_character_modifier = { name = ateoe_rel_chinomi_kamuy years = 8 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 45: Consult the Kikoe-ogimi at the Sacred Utaki Grove (Utaki Shinko)
+character_event = {
+	id = ateoe_rel.45
+	title = ateoe_rel_45_t
+	desc = ateoe_rel_45_d
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_rel_45_a # Seek the priestess's blessing for our coastal harvests and ships
+		piety = 55
+		prestige = 30
+		add_character_modifier = { name = ateoe_rel_shinko_blessing years = 8 }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_rel_shinko_grove_prov years = 8 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_rel_45_b # Offer white shells at Amamikyu's reef for wisdom
+		piety = 65
+		culture_techpoints = 30
+		add_character_modifier = { name = ateoe_rel_shinko_blessing years = 8 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+################################################################################
+# 5. RIZALISTA - MOUNT BANAHAW & LOST CHAPTERS OF NOLI (50-51)
+################################################################################
+
+# 50: Pilgrimage to Mount Banahaw (Decision)
+character_event = {
+	id = ateoe_rel.50
+	title = ateoe_rel_50_t
+	desc = ateoe_rel_50_d
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_rel_50_a # Drink from the mountain springs and pray in the caves
+		piety = 75
+		prestige = 30
+		if = { limit = { trait = ill } remove_trait = ill }
+		if = { limit = { trait = stressed } remove_trait = stressed }
+		add_character_modifier = { name = ateoe_rel_rizalista_banahaw years = 8 }
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_rel_50_b # Debate Jose Rizal's letters with the Banahaw mystics
+		piety = 50
+		culture_techpoints = 35
+		add_character_modifier = { name = ateoe_rel_rizalista_manuscript years = 8 }
+		ai_chance = { factor = 1.5 }
+	}
+}
+
+# 51: A Lost Chapter of Noli Surfaces (Rizalista pulse)
+character_event = {
+	id = ateoe_rel.51
+	only_rulers = yes
+	title = ateoe_rel_51_t
+	desc = ateoe_rel_51_d
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_landed = yes
+		age = 16
+		prisoner = no
+		NOT = { trait = incapable }
+		religion = rizalista
+		NOT = { has_character_modifier = ateoe_rel_event_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_rel_event_cd years = 7 hidden = yes }
+	}
+
+	weight_multiplier = {
+		days = 1
+		modifier = { factor = 0.4 ai = yes }
+	}
+
+	option = {
+		name = ateoe_rel_51_a # Authenticate the pages with scholars (Learning 12+)
+		tooltip_info = learning
+		trigger = { learning = 12 }
+		piety = 85
+		culture_techpoints = 40
+		add_character_modifier = { name = ateoe_rel_rizalista_manuscript years = 10 }
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_rel_51_b # Endorse the chapter publicly to inspire the faithful
+		random_list = {
+			65 = {
+				piety = 65
+				prestige = 30
+				add_character_modifier = { name = ateoe_rel_rizalista_manuscript years = 8 }
+			}
+			35 = {
+				piety = -35
+				prestige = -25
+			}
+		}
+		ai_chance = { factor = 1.5 }
+	}
+
+	option = {
+		name = ateoe_rel_51_c # Denounce it as an ambitious priest's forgery
+		piety = 30
+		prestige = 25
+		ai_chance = { factor = 1 }
+	}
+}

@@ -1,0 +1,100 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_menu_07_sociedades_quests.txt)
+
+decisions = {
+	# Deprecated: hermetics uses MNM.1000 quests instead of quest_ateoe_illuminati_cipher
+	ateoe_complete_illuminati_cipher = {
+		ai = no
+		only_playable = yes
+		ai_check_interval = 36
+		potential = {
+			always = no
+			has_quest = quest_ateoe_illuminati_cipher
+		}
+		allow = {
+			always = no
+		}
+		effect = {
+			clr_quest = quest_ateoe_illuminati_cipher
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	# Real audit fee + Stewardship check (no longer a 40g -> 80g free-money exploit)
+	ateoe_complete_banking_audit = {
+		only_playable = yes
+		ai_check_interval = 36
+		potential = { has_quest = quest_ateoe_banking_audit }
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			wealth = 50
+			stewardship = 6
+		}
+		effect = {
+			wealth = -50
+			random_list = {
+				60 = {
+					modifier = { factor = 1.5 stewardship = 12 }
+					modifier = { factor = 1.8 stewardship = 16 }
+					modifier = { factor = 1.3 trait = diligent }
+					character_event = { id = ateoe_secinit.42 }
+				}
+				40 = {
+					modifier = { factor = 0.5 stewardship = 14 }
+					modifier = { factor = 1.5 NOT = { stewardship = 10 } }
+					modifier = { factor = 1.4 trait = slothful }
+					clr_quest = quest_ateoe_banking_audit
+					change_society_currency = 60
+					prestige = -40
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0.5
+			modifier = { factor = 0 NOT = { wealth = 120 } }
+		}
+	}
+
+	# Real combat-rating / Martial check (no longer pay-40-prestige instant completion)
+	ateoe_complete_lodge_trial = {
+		only_playable = yes
+		ai_check_interval = 36
+		potential = { has_quest = quest_ateoe_lodge_trial }
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			martial = 6
+		}
+		effect = {
+			random_list = {
+				55 = {
+					modifier = { factor = 1.4 martial = 12 }
+					modifier = { factor = 1.7 martial = 16 }
+					modifier = { factor = 1.4 combat_rating = 20 }
+					modifier = { factor = 1.6 combat_rating = 45 }
+					character_event = { id = ateoe_secinit.43 }
+				}
+				25 = {
+					clr_quest = quest_ateoe_lodge_trial
+					change_society_currency = 110
+					prestige = 50
+					add_trait_wounded_effect = yes
+				}
+				20 = {
+					modifier = { factor = 0.5 combat_rating = 35 }
+					modifier = { factor = 1.5 NOT = { martial = 10 } }
+					clr_quest = quest_ateoe_lodge_trial
+					change_society_currency = 25
+					prestige = -50
+					add_trait_wounded_effect = yes
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0.5
+			modifier = { factor = 0 NOT = { health = 4 } }
+		}
+	}
+}

@@ -1,0 +1,1402 @@
+# A World Unmade (Year 3000) - Voyage to Sevilla & Audience at the Casa de Contratacion
+# Namespace: ateoe_sevilla
+# Entry/Arrival/Audience/Abort hooks remain in events/jd_kowtow_events.txt (JD.32000, JD.32200, JD.32290, JD.32298, JD.32299)
+# for 100% compatibility with Jade Dragon decisions, war aborts, policy changes, and succession clears.
+#
+# Flow:
+#   Act I   (Departure & Gate):  JD.32000 -> ateoe_sevilla.10 (Melaka roadstead & bonded locker)
+#   Act II  (Ocean Crossing):    ateoe_sevilla.15 (tombola, 2-3 legs) -> .20 Doldrums, .21 Cape of Storms,
+#                                .22 Cabo Verde Corsairs, .23 Azores Aviso (+ .231 letter), .24 Escribano's Chess
+#   Act III (Guadalquivir):      JD.32200 (Sanlucar sandbar & river barge up to Sevilla)
+#   Act IV  (Waiting in Sevilla):ateoe_sevilla.30 (tombola, 2 legs) -> .31 Padron Real, .32 Triana Quays,
+#                                .33 Great Nave Cathedral, .34 Oidor's Patio
+#   Act V   (Audience & Return): JD.32290 (Audience before the Provedor-Mor) -> ateoe_sevilla.40 (Homecoming)
+#   Safety Watchdog:             ateoe_sevilla.49 (900-day anti-softlock safety net)
+
+namespace = ateoe_sevilla
+
+################################################################################
+# ACT I: MELAKA ROADSTEAD & THE CAPTAIN-GENERAL'S BONDED LOCKER
+################################################################################
+
+character_event = {
+	id = ateoe_sevilla.10
+	has_dlc = "Jade Dragon"
+	title = ateoe_sevilla_title
+	desc = ateoe_sevilla_10_d
+	picture = GFX_evt_ateoe_casa_charter
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = kow_tow_travels
+	}
+
+	option = { # Surrender the retinue's blades with calm formality
+		name = ateoe_sevilla_10_a
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 3
+				}
+			}
+		}
+		add_offmap_currency = {
+			offmap = offmap_china
+			value = 25
+		}
+		if = {
+			limit = {
+				NOT = { trait = patient }
+				NOT = { trait = wroth }
+			}
+			random = {
+				chance = 25
+				add_trait = patient
+			}
+		}
+		ai_chance = {
+			factor = 3
+			modifier = { factor = 2 trait = patient }
+			modifier = { factor = 2 diplomacy = 12 }
+		}
+	}
+
+	option = { # Slip the harbour-master silver so your guard keeps their steel
+		name = ateoe_sevilla_10_b
+		trigger = {
+			wealth = 35
+		}
+		wealth = -35
+		set_character_flag = ateoe_sevilla_armed_retinue
+		custom_tooltip = { text = ateoe_sevilla_10_b_tt }
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_down_small_tt
+			hidden_effect = {
+				subtract_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 1
+				}
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 2 trait = paranoid }
+			modifier = { factor = 2 trait = deceitful }
+		}
+	}
+
+	option = { # Demand to inspect the Captain-General's own warrant
+		name = ateoe_sevilla_10_c
+		prestige = 60
+		set_character_flag = ateoe_sevilla_defiant
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_down_tt
+			hidden_effect = {
+				subtract_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 2
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = { trait = proud }
+				NOT = { trait = humble }
+			}
+			random = {
+				chance = 30
+				add_trait = proud
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 3 trait = proud }
+			modifier = { factor = 2 trait = wroth }
+		}
+	}
+
+	after = {
+		hidden_effect = {
+			character_event = {
+				id = ateoe_sevilla.15
+				days = 55
+				random = 20
+			}
+		}
+	}
+}
+
+################################################################################
+# ACT II: THE GREAT OCEAN CROSSING (TOMBOLA + 5 DISTINCT MARITIME SCENES)
+################################################################################
+
+character_event = {
+	id = ateoe_sevilla.15
+	has_dlc = "Jade Dragon"
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		trait = kow_tow_travels
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = {
+					check_variable = {
+						which = ateoe_sevilla_ocean_legs
+						value = 1
+					}
+				}
+			}
+			character_event = { id = JD.32200 days = 45 random = 20 }
+			break = yes
+		}
+
+		random_list = {
+			25 = {
+				trigger = { NOT = { has_character_flag = ateoe_sevilla_seen_doldrums } }
+				character_event = { id = ateoe_sevilla.20 }
+				break = yes
+			}
+			25 = {
+				trigger = { NOT = { has_character_flag = ateoe_sevilla_seen_cape } }
+				character_event = { id = ateoe_sevilla.21 }
+				break = yes
+			}
+			25 = {
+				trigger = { NOT = { has_character_flag = ateoe_sevilla_seen_corsairs } }
+				modifier = {
+					factor = 2
+					offmap_china = {
+						OR = {
+							has_status = china_mongol_invasion
+							has_status = china_unrest
+							has_status = china_civil_war
+							has_status = china_jurchen_invasion
+						}
+					}
+				}
+				character_event = { id = ateoe_sevilla.22 }
+				break = yes
+			}
+			25 = {
+				trigger = { NOT = { has_character_flag = ateoe_sevilla_seen_aviso } }
+				character_event = { id = ateoe_sevilla.23 }
+				break = yes
+			}
+			25 = {
+				trigger = { NOT = { has_character_flag = ateoe_sevilla_seen_chess } }
+				modifier = { factor = 1.6 trait = gamer }
+				character_event = { id = ateoe_sevilla.24 }
+				break = yes
+			}
+		}
+
+		# Fallback if all ocean events were already seen
+		character_event = { id = JD.32200 days = 45 random = 20 }
+	}
+}
+
+# 20: Seventeen Days in the Doldrums (Southern Ocean)
+character_event = {
+	id = ateoe_sevilla.20
+	has_dlc = "Jade Dragon"
+	title = ateoe_sevilla_title
+	desc = ateoe_sevilla_20_d
+	picture = GFX_evt_ateoe_casa_fleet
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = kow_tow_travels
+	}
+
+	immediate = {
+		set_character_flag = ateoe_sevilla_seen_doldrums
+	}
+
+	option = { # Share your cabin's pickled citrus and tea with the feverish deckhands
+		name = ateoe_sevilla_20_a
+		scaled_wealth = { value = -0.08 min = -10 max = -40 }
+		add_character_modifier = {
+			name = ateoe_sevilla_sailor_bond
+			years = 5
+		}
+		if = {
+			limit = { trait = greedy }
+			remove_trait = greedy
+		}
+		else_if = {
+			limit = { NOT = { trait = charitable } }
+			random = {
+				chance = 35
+				add_trait = charitable
+			}
+		}
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 3
+				}
+			}
+		}
+		ai_chance = {
+			factor = 3
+			modifier = { factor = 2 trait = charitable }
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+
+	option = { # Sit by the mainmast and trade prayers with the ship's chaplain
+		name = ateoe_sevilla_20_b
+		piety = 50
+		random = {
+			chance = 30
+			change_learning = 1
+		}
+		if = {
+			limit = {
+				trait = zealous
+				NOT = { religion_group = christian }
+			}
+			remove_trait = zealous
+		}
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_small_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 1
+				}
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 2 trait = scholar }
+			modifier = { factor = 2 trait = humble }
+		}
+	}
+
+	option = { # Bolt the cabin door and post your men over the fresh water butt
+		name = ateoe_sevilla_20_c
+		random = {
+			chance = 30
+			change_intrigue = 1
+		}
+		if = {
+			limit = {
+				NOT = { trait = paranoid }
+				NOT = { trait = trusting }
+			}
+			random = {
+				chance = 25
+				add_trait = paranoid
+			}
+		}
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_down_small_tt
+			hidden_effect = {
+				subtract_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 1
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 3 trait = paranoid }
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+
+	after = {
+		ateoe_sevilla_next_ocean_leg_effect = yes
+	}
+}
+
+# 21: Rounding the Cape of Storms & the Iron Reef
+character_event = {
+	id = ateoe_sevilla.21
+	has_dlc = "Jade Dragon"
+	title = ateoe_sevilla_title
+	desc = ateoe_sevilla_21_d
+	picture = GFX_evt_ateoe_casa_corsair
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = kow_tow_travels
+	}
+
+	immediate = {
+		set_character_flag = ateoe_sevilla_seen_cape
+	}
+
+	option = { # Climb onto the slick waist deck with your men to haul the cracked spar
+		name = ateoe_sevilla_21_a
+		prestige = 75
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 3
+				}
+			}
+		}
+		random_list = {
+			65 = {
+				modifier = { factor = 2 martial = 12 }
+				modifier = { factor = 2 trait = brave }
+				modifier = { factor = 1.5 is_strong_trigger = yes }
+				if = {
+					limit = { NOT = { trait = brave } NOT = { trait = craven } }
+					add_trait = brave
+				}
+				else = {
+					change_martial = 1
+				}
+			}
+			35 = {
+				modifier = { factor = 0.4 martial = 14 }
+				add_trait = wounded
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 3 trait = brave }
+			modifier = { factor = 2 martial = 12 }
+			modifier = { factor = 0.2 trait = craven }
+		}
+	}
+
+	option = { # Study the pilot's dead-reckoning log and reef sketches in the chart-box
+		name = ateoe_sevilla_21_b
+		economy_techpoints = 35
+		military_techpoints = 25
+		if = {
+			limit = {
+				OR = {
+					has_character_flag = ateoe_sevilla_scholar_retinue
+					trait = scholar
+					learning = 12
+				}
+			}
+			custom_tooltip = {
+				text = ateoe_sevilla_imp_up_small_tt
+				hidden_effect = {
+					change_variable = {
+						which = kow_tow_emperor_impression_evaluation
+						value = 2
+					}
+				}
+			}
+			random = {
+				chance = 35
+				change_stewardship = 1
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 2 trait = diligent }
+			modifier = { factor = 2 learning = 12 }
+		}
+	}
+
+	option = { # Keep quiet vigil below deck and write vows for your people at home
+		name = ateoe_sevilla_21_c
+		piety = 50
+		if = {
+			limit = { trait = stressed }
+			remove_trait = stressed
+		}
+		else = {
+			random = {
+				chance = 30
+				change_diplomacy = 1
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 2 trait = stressed }
+			modifier = { factor = 2 trait = craven }
+		}
+	}
+
+	after = {
+		ateoe_sevilla_next_ocean_leg_effect = yes
+	}
+}
+
+# 22: Lateen Shadows off Cabo Verde (Corsairs - reactive to Casa status)
+character_event = {
+	id = ateoe_sevilla.22
+	has_dlc = "Jade Dragon"
+	title = ateoe_sevilla_title
+	desc = {
+		text = ateoe_sevilla_22_d_trouble
+		trigger = {
+			offmap_china = {
+				OR = {
+					has_status = china_mongol_invasion
+					has_status = china_unrest
+					has_status = china_civil_war
+					has_status = china_jurchen_invasion
+				}
+			}
+		}
+	}
+	desc = {
+		text = ateoe_sevilla_22_d_calm
+		trigger = {
+			offmap_china = {
+				NOR = {
+					has_status = china_mongol_invasion
+					has_status = china_unrest
+					has_status = china_civil_war
+					has_status = china_jurchen_invasion
+				}
+			}
+		}
+	}
+	picture = GFX_evt_ateoe_casa_corsair
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = kow_tow_travels
+	}
+
+	immediate = {
+		set_character_flag = ateoe_sevilla_seen_corsairs
+	}
+
+	option = { # Form up on the quarterdeck with your armed guard to deter them
+		name = ateoe_sevilla_22_a
+		trigger = {
+			OR = {
+				has_character_flag = ateoe_sevilla_armed_retinue
+				martial = 12
+				trait = brave
+			}
+		}
+		prestige = 80
+		add_offmap_currency = {
+			offmap = offmap_china
+			value = 35
+		}
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 4
+				}
+			}
+		}
+		ai_chance = {
+			factor = 4
+			modifier = { factor = 2 trait = brave }
+		}
+	}
+
+	option = { # Signal the xebecs by lantern and buy passage with a chest of cloves
+		name = ateoe_sevilla_22_b
+		tooltip_info = diplomacy
+		trigger = {
+			diplomacy = 12
+		}
+		scaled_wealth = { value = -0.08 min = -15 max = -50 }
+		prestige = 30
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_small_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 2
+				}
+			}
+		}
+		ai_chance = {
+			factor = 3
+		}
+	}
+
+	option = { # Pay the master pilot to douse every lantern and slip into the night squall
+		name = ateoe_sevilla_22_c
+		scaled_wealth = { value = -0.10 min = -20 max = -60 }
+		random = {
+			chance = 30
+			change_intrigue = 1
+		}
+		ai_chance = {
+			factor = 2
+		}
+	}
+
+	option = { # Stand ready with a boarding pike beside the gunners
+		name = ateoe_sevilla_22_d_opt
+		trigger = {
+			NOR = {
+				has_character_flag = ateoe_sevilla_armed_retinue
+				martial = 12
+				trait = brave
+			}
+		}
+		prestige = 40
+		random_list = {
+			70 = {
+				custom_tooltip = {
+					text = ateoe_sevilla_imp_up_small_tt
+					hidden_effect = {
+						change_variable = {
+							which = kow_tow_emperor_impression_evaluation
+							value = 2
+						}
+					}
+				}
+			}
+			30 = {
+				add_trait = wounded
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+
+	after = {
+		ateoe_sevilla_next_ocean_leg_effect = yes
+	}
+}
+
+# 23: The Eastbound Aviso Packet at the Atlantic Isles
+character_event = {
+	id = ateoe_sevilla.23
+	has_dlc = "Jade Dragon"
+	title = ateoe_sevilla_title
+	desc = {
+		text = ateoe_sevilla_23_d_loved
+		trigger = {
+			event_target:person_missed = { is_alive = yes }
+		}
+	}
+	desc = {
+		text = ateoe_sevilla_23_d_realm
+		trigger = {
+			NOT = { event_target:person_missed = { is_alive = yes } }
+		}
+	}
+	picture = GFX_evt_ateoe_casa_ledger
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = kow_tow_travels
+	}
+
+	immediate = {
+		set_character_flag = ateoe_sevilla_seen_aviso
+		random_courtier_or_vassal = {
+			limit = {
+				is_alive = yes
+				OR = {
+					is_lover = ROOT
+					any_spouse = { character = ROOT }
+					is_mother = ROOT
+					is_father = ROOT
+					is_child_of = ROOT
+					is_friend = ROOT
+				}
+			}
+			preferred_limit = { is_lover = ROOT }
+			preferred_limit = { any_spouse = { character = ROOT } }
+			preferred_limit = { is_child_of = ROOT }
+			preferred_limit = { is_friend = ROOT }
+			save_event_target_as = person_missed
+		}
+	}
+
+	option = { # Send a sealed letter and a pressed Atlantic shell home on the packet
+		name = ateoe_sevilla_23_a
+		trigger = {
+			event_target:person_missed = { is_alive = yes }
+		}
+		scaled_wealth = { value = -0.05 min = -5 max = -25 }
+		if = {
+			limit = { trait = stressed }
+			remove_trait = stressed
+		}
+		if = {
+			limit = {
+				event_target:person_missed = {
+					OR = {
+						is_lover = ROOT
+						any_spouse = { character = ROOT }
+					}
+				}
+			}
+			reverse_opinion = {
+				who = event_target:person_missed
+				modifier = opinion_love_letters
+				years = 15
+			}
+		}
+		else = {
+			reverse_opinion = {
+				who = event_target:person_missed
+				modifier = opinion_pen_pal
+				years = 15
+			}
+		}
+		hidden_effect = {
+			event_target:person_missed = {
+				character_event = { id = ateoe_sevilla.231 days = 12 }
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = { # Send coded treasury instructions back to your Regent
+		name = ateoe_sevilla_23_b
+		wealth = 45
+		random = {
+			chance = 25
+			change_stewardship = 1
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = { # Buy a salvaged antique brass sextant off the aviso's bosun
+		name = ateoe_sevilla_23_c
+		trigger = {
+			wealth = 75
+		}
+		wealth = -75
+		economy_techpoints = 30
+		military_techpoints = 30
+		prestige = 30
+		ai_chance = { factor = 1 }
+	}
+
+	after = {
+		ateoe_sevilla_next_ocean_leg_effect = yes
+	}
+}
+
+# 231: Loved one receives the Atlantic packet letter back home
+character_event = {
+	id = ateoe_sevilla.231
+	has_dlc = "Jade Dragon"
+	title = ateoe_sevilla_title
+	desc = ateoe_sevilla_231_d
+	picture = GFX_evt_recieve_letter
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_sevilla_231_a
+		prestige = 15
+	}
+}
+
+# 24: Bitter Orange Wine & Ivory Chess in the Escribano's Cabin
+character_event = {
+	id = ateoe_sevilla.24
+	has_dlc = "Jade Dragon"
+	title = ateoe_sevilla_title
+	desc = ateoe_sevilla_24_d
+	picture = GFX_evt_ateoe_casa_ledger
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = kow_tow_travels
+	}
+
+	immediate = {
+		set_character_flag = ateoe_sevilla_seen_chess
+	}
+
+	option = { # Play him sharp and read every tell of the Sevilla court
+		name = ateoe_sevilla_24_a
+		trigger = {
+			OR = {
+				trait = gamer
+				diplomacy = 12
+				intrigue = 12
+			}
+		}
+		wealth = 35
+		set_character_flag = ateoe_sevilla_knows_court
+		custom_tooltip = { text = ateoe_sevilla_knows_court_tt }
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 4
+				}
+			}
+		}
+		ai_chance = { factor = 4 }
+	}
+
+	option = { # Let him win gracefully while soaking up the names of the Casa's council
+		name = ateoe_sevilla_24_b
+		set_character_flag = ateoe_sevilla_knows_court
+		custom_tooltip = { text = ateoe_sevilla_knows_court_tt }
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_small_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 2
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { trait = patient } NOT = { trait = wroth } }
+			random = {
+				chance = 25
+				add_trait = patient
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = { # Press him sharply on the Casa's real debts and ship losses
+		name = ateoe_sevilla_24_c
+		economy_techpoints = 25
+		random = {
+			chance = 35
+			change_intrigue = 1
+		}
+		random_list = {
+			60 = {
+				set_character_flag = ateoe_sevilla_knows_court
+				custom_tooltip = { text = ateoe_sevilla_knows_court_tt }
+			}
+			40 = {
+				custom_tooltip = {
+					text = ateoe_sevilla_imp_down_small_tt
+					hidden_effect = {
+						subtract_variable = {
+							which = kow_tow_emperor_impression_evaluation
+							value = 2
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = cynical }
+		}
+	}
+
+	after = {
+		ateoe_sevilla_next_ocean_leg_effect = yes
+	}
+}
+
+################################################################################
+# ACT IV: DAYS OF WAITING IN SEVILLA (TOMBOLA + 4 DISTINCT SEVILLE SCENES)
+################################################################################
+
+character_event = {
+	id = ateoe_sevilla.30
+	has_dlc = "Jade Dragon"
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		trait = kow_tow_travels
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = {
+					check_variable = {
+						which = ateoe_sevilla_city_legs
+						value = 1
+					}
+				}
+			}
+			character_event = { id = JD.32290 days = 35 random = 15 }
+			break = yes
+		}
+
+		random_list = {
+			25 = {
+				trigger = { NOT = { has_character_flag = ateoe_sevilla_seen_padron } }
+				modifier = { factor = 1.6 has_character_flag = ateoe_sevilla_scholar_retinue }
+				character_event = { id = ateoe_sevilla.31 }
+				break = yes
+			}
+			25 = {
+				trigger = { NOT = { has_character_flag = ateoe_sevilla_seen_triana } }
+				character_event = { id = ateoe_sevilla.32 }
+				break = yes
+			}
+			25 = {
+				trigger = { NOT = { has_character_flag = ateoe_sevilla_seen_nave } }
+				character_event = { id = ateoe_sevilla.33 }
+				break = yes
+			}
+			25 = {
+				trigger = { NOT = { has_character_flag = ateoe_sevilla_seen_oidor } }
+				character_event = { id = ateoe_sevilla.34 }
+				break = yes
+			}
+		}
+
+		# Fallback if all Sevilla scenes were already seen
+		character_event = { id = JD.32290 days = 35 random = 15 }
+	}
+}
+
+# 31: The Ink-Stained Room of the Padron Real (Master Sea-Chart)
+character_event = {
+	id = ateoe_sevilla.31
+	has_dlc = "Jade Dragon"
+	title = ateoe_sevilla_title
+	desc = ateoe_sevilla_31_d
+	picture = GFX_evt_ateoe_casa_charter
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = kow_tow_travels
+	}
+
+	immediate = {
+		set_character_flag = ateoe_sevilla_seen_padron
+	}
+
+	option = { # Correct their eastern coastline in exchange for hydrographic notes
+		name = ateoe_sevilla_31_a
+		trigger = {
+			OR = {
+				has_character_flag = ateoe_sevilla_scholar_retinue
+				trait = scholar
+				learning = 12
+			}
+		}
+		economy_techpoints = 45
+		military_techpoints = 30
+		add_offmap_currency = {
+			offmap = offmap_china
+			value = 40
+		}
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 4
+				}
+			}
+		}
+		ai_chance = { factor = 4 }
+	}
+
+	option = { # Say nothing of your shores and quietly memorize their Atlantic lanes
+		name = ateoe_sevilla_31_b
+		tooltip_info = intrigue
+		trigger = {
+			intrigue = 12
+		}
+		add_character_modifier = {
+			name = ateoe_sevilla_stolen_rutter
+			years = 10
+		}
+		random = {
+			chance = 30
+			custom_tooltip = {
+				text = ateoe_sevilla_imp_down_small_tt
+				hidden_effect = {
+					subtract_variable = {
+						which = kow_tow_emperor_impression_evaluation
+						value = 2
+					}
+				}
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = { # Commission a fair parchment copy of the Eastern Sheet for your court
+		name = ateoe_sevilla_31_c
+		trigger = {
+			wealth = 60
+		}
+		wealth = -60
+		prestige = 60
+		economy_techpoints = 25
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_small_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 2
+				}
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = { # Smile at the sea-monsters drawn over your ports and keep your counsel
+		name = ateoe_sevilla_31_d_opt
+		prestige = 25
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_small_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 1
+				}
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	after = {
+		ateoe_sevilla_next_city_leg_effect = yes
+	}
+}
+
+# 32: Over the Boat-Bridge to Triana (Quays, Silversmiths & Casa Treasures)
+character_event = {
+	id = ateoe_sevilla.32
+	has_dlc = "Jade Dragon"
+	title = ateoe_sevilla_title
+	desc = ateoe_sevilla_32_d
+	picture = GFX_evt_ateoe_casa_quay
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = kow_tow_travels
+	}
+
+	immediate = {
+		set_character_flag = ateoe_sevilla_seen_triana
+	}
+
+	option = { # Commission a fine piece from a Triana master workshop to carry home
+		name = ateoe_sevilla_32_a
+		trigger = {
+			wealth = 120
+			NOT = { ateoe_casa_has_all_50_artifacts_trigger = yes }
+		}
+		scaled_wealth = { value = -0.45 min = -120 max = -250 }
+		custom_tooltip = { text = ateoe_sevilla_32_a_tt }
+		ateoe_casa_add_unique_artifact_to_this_effect = yes
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 3
+				}
+			}
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 0 NOT = { wealth = 250 } }
+		}
+	}
+
+	option = { # Eat charcoal-grilled sardines at a riverside tavern with river pilots
+		name = ateoe_sevilla_32_b
+		add_offmap_currency = {
+			offmap = offmap_china
+			value = 25
+		}
+		if = {
+			limit = { trait = proud }
+			random = { chance = 35 remove_trait = proud }
+		}
+		else_if = {
+			limit = { NOT = { trait = gregarious } NOT = { trait = shy } }
+			random = { chance = 30 add_trait = gregarious }
+		}
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_small_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 2
+				}
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = { # Have a trusted agent lift a sealed Casa curiosity from the customs warehouse
+		name = ateoe_sevilla_32_c
+		tooltip_info = intrigue
+		trigger = {
+			OR = {
+				intrigue = 14
+				trait = elusive_shadow
+			}
+			NOT = { ateoe_casa_has_all_50_artifacts_trigger = yes }
+		}
+		custom_tooltip = { text = ateoe_sevilla_32_c_tt }
+		ateoe_casa_add_unique_artifact_to_this_effect = yes
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_down_tt
+			hidden_effect = {
+				subtract_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 3
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 3 trait = deceitful }
+		}
+	}
+
+	option = { # Watch the ferrymen haul timber barges and save your purse
+		name = ateoe_sevilla_32_d_opt
+		random = {
+			chance = 25
+			change_stewardship = 1
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	after = {
+		ateoe_sevilla_next_city_leg_effect = yes
+	}
+}
+
+# 33: Under the Vaults of the Great Nave (Cathedral & Canonists' Disputation)
+character_event = {
+	id = ateoe_sevilla.33
+	has_dlc = "Jade Dragon"
+	title = ateoe_sevilla_title
+	desc = ateoe_sevilla_33_d
+	picture = GFX_evt_ateoe_casa_iberia
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = kow_tow_travels
+	}
+
+	immediate = {
+		set_character_flag = ateoe_sevilla_seen_nave
+	}
+
+	option = { # Christian ruler: hear Mass at the high altar before the Casa's canonists
+		name = ateoe_sevilla_33_a
+		trigger = {
+			religion_group = christian
+		}
+		piety = 75
+		add_offmap_currency = {
+			offmap = offmap_china
+			value = 35
+		}
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 4
+				}
+			}
+		}
+		ai_chance = { factor = 4 }
+	}
+
+	option = { # Non-Christian (not zealous): answer their natural-law arguments calmly
+		name = ateoe_sevilla_33_b
+		trigger = {
+			NOT = { religion_group = christian }
+			NOT = { trait = zealous }
+		}
+		if = {
+			limit = { NOT = { trait = sympathy_christendom } }
+			add_trait = sympathy_christendom
+		}
+		random = {
+			chance = 30
+			change_learning = 1
+		}
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 3
+				}
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = { # Non-Christian zealous: declare your mandate owes nothing to Rome or Seville
+		name = ateoe_sevilla_33_c
+		trigger = {
+			NOT = { religion_group = christian }
+			trait = zealous
+		}
+		piety = 100
+		prestige = 60
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_down_tt
+			hidden_effect = {
+				subtract_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 4
+				}
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = { # Study the vaults and the antique brick buttresses in silence
+		name = ateoe_sevilla_33_d_opt
+		culture_techpoints = 30
+		economy_techpoints = 20
+		random = {
+			chance = 20
+			change_stewardship = 1
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	after = {
+		ateoe_sevilla_next_city_leg_effect = yes
+	}
+}
+
+# 34: The Blue-Tile Patio of the Oidor (The Protocol Trap)
+character_event = {
+	id = ateoe_sevilla.34
+	has_dlc = "Jade Dragon"
+	title = ateoe_sevilla_title
+	desc = ateoe_sevilla_34_d
+	picture = GFX_evt_ateoe_casa_treasure
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		trait = kow_tow_travels
+	}
+
+	immediate = {
+		set_character_flag = ateoe_sevilla_seen_oidor
+	}
+
+	option = { # Quote the Casa's own Charter Ordinances back at him
+		name = ateoe_sevilla_34_a
+		trigger = {
+			OR = {
+				has_character_flag = ateoe_sevilla_knows_court
+				stewardship = 13
+				diplomacy = 14
+			}
+		}
+		prestige = 60
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 5
+				}
+			}
+		}
+		ai_chance = { factor = 5 }
+	}
+
+	option = { # Refuse cleanly: a sovereign's seal needs no back-stair fee
+		name = ateoe_sevilla_34_b
+		if = {
+			limit = { NOT = { trait = just } NOT = { trait = arbitrary } }
+			random = { chance = 30 add_trait = just }
+		}
+		custom_tooltip = {
+			text = ateoe_sevilla_imp_up_tt
+			hidden_effect = {
+				change_variable = {
+					which = kow_tow_emperor_impression_evaluation
+					value = 3
+				}
+			}
+		}
+		ai_chance = {
+			factor = 3
+			modifier = { factor = 2 trait = just }
+		}
+	}
+
+	option = { # Slip the oidor seventy-five pieces of silver to jump the queue
+		name = ateoe_sevilla_34_c
+		trigger = {
+			wealth = 75
+		}
+		wealth = -75
+		random_list = {
+			65 = {
+				custom_tooltip = {
+					text = ateoe_sevilla_imp_up_tt
+					hidden_effect = {
+						change_variable = {
+							which = kow_tow_emperor_impression_evaluation
+							value = 4
+						}
+					}
+				}
+			}
+			35 = {
+				custom_tooltip = {
+					text = ateoe_sevilla_imp_down_tt
+					hidden_effect = {
+						subtract_variable = {
+							which = kow_tow_emperor_impression_evaluation
+							value = 3
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = deceitful }
+		}
+	}
+
+	after = {
+		ateoe_sevilla_next_city_leg_effect = yes
+	}
+}
+
+################################################################################
+# ACT V: HOMECOMING & ANTI-SOFTLOCK SAFETY WATCHDOG
+################################################################################
+
+# 40: Anchor Dropped in Home Waters (35 days after Audience)
+character_event = {
+	id = ateoe_sevilla.40
+	has_dlc = "Jade Dragon"
+	title = ateoe_sevilla_title
+	desc = {
+		text = ateoe_sevilla_40_d_high
+		trigger = {
+			OR = {
+				trait = kow_tow_completed_tier_2
+				trait = kow_tow_completed_tier_3
+			}
+		}
+	}
+	desc = {
+		text = ateoe_sevilla_40_d_low
+		trigger = {
+			NOR = {
+				trait = kow_tow_completed_tier_2
+				trait = kow_tow_completed_tier_3
+			}
+		}
+	}
+	picture = GFX_evt_ateoe_casa_quay
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		OR = {
+			trait = kow_tow_travels
+			has_character_flag = ateoe_sevilla_sailing_home
+		}
+	}
+
+	immediate = {
+		remove_trait = kow_tow_travels
+	}
+
+	option = { # Reform your chancery with the Casa's double-entry customs books
+		name = ateoe_sevilla_40_a
+		add_character_modifier = {
+			name = ateoe_sevilla_chancery_ledgers
+			years = 10
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 2 stewardship = 10 }
+		}
+	}
+
+	option = { # Model your slipways and charts after Triana and the Padron Real
+		name = ateoe_sevilla_40_b
+		add_character_modifier = {
+			name = ateoe_sevilla_triana_yards
+			years = 10
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 2 trait = scholar }
+		}
+	}
+
+	option = { # Host a grand court feast with tales of the Cape and the Guadalquivir
+		name = ateoe_sevilla_40_c
+		prestige = 120
+		add_character_modifier = {
+			name = ateoe_sevilla_tales_guadalquivir
+			years = 10
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 2 trait = gregarious }
+		}
+	}
+
+	after = {
+		ateoe_sevilla_cleanup_effect = yes
+	}
+}
+
+# 49: Hidden 900-day anti-softlock watchdog so no ruler can stay stuck on kow_tow_travels
+character_event = {
+	id = ateoe_sevilla.49
+	has_dlc = "Jade Dragon"
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		trait = kow_tow_travels
+	}
+
+	immediate = {
+		character_event = { id = ateoe_sevilla.40 }
+	}
+}

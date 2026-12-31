@@ -1,0 +1,163 @@
+# ATEO Expanded - Developer Showcase: Madan (Madan Rajya / Himalayan Conqueror).
+# Console-only test harness to preview all 16 narrative events sequentially,
+# 1 day apart (Day 0 through Day 15), without altering titles, laws, flags,
+# or killing any characters.
+#
+# Usage (in-game console):
+#   event ateoe_dev_madan.1
+#
+# Never fires in normal gameplay (is_triggered_only = yes, no MTTH, no on_actions entry).
+
+namespace = ateoe_dev_madan
+
+# Day 0 entry point: safely bind missing localization targets and queue all 16 chapters.
+character_event = {
+	id = ateoe_dev_madan.1
+	hide_window = yes
+	is_triggered_only = yes
+	ai = no
+
+	immediate = {
+		# Bind leader target if not already present (preserves an active Madan Conqueror).
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_madan_scourge = { always = yes } } }
+			save_global_event_target_as = ateoe_conq_madan_scourge
+		}
+
+		# Bind homeland province target if not already present.
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_madan_home = { always = yes } } }
+			if = {
+				limit = { is_landed = yes }
+				capital_scope = {
+					save_global_event_target_as = ateoe_conq_madan_home
+				}
+			}
+			else = {
+				location = {
+					save_global_event_target_as = ateoe_conq_madan_home
+				}
+			}
+		}
+
+		# Bind ateoe_conq_madan_lt1 (distinct living courtier, fallback to ROOT).
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_madan_lt1 = { always = yes } } }
+			if = {
+				limit = {
+					any_courtier = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_madan_scourge }
+					}
+				}
+				random_courtier = {
+					limit = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_madan_scourge }
+					}
+					save_global_event_target_as = ateoe_conq_madan_lt1
+				}
+			}
+			else = {
+				save_global_event_target_as = ateoe_conq_madan_lt1
+			}
+		}
+
+		# Bind ateoe_conq_madan_lt2 (distinct living courtier, fallback to ROOT).
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_madan_lt2 = { always = yes } } }
+			if = {
+				limit = {
+					any_courtier = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_madan_scourge }
+						NOT = { character = event_target:ateoe_conq_madan_lt1 }
+					}
+				}
+				random_courtier = {
+					limit = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_madan_scourge }
+						NOT = { character = event_target:ateoe_conq_madan_lt1 }
+					}
+					save_global_event_target_as = ateoe_conq_madan_lt2
+				}
+			}
+			else = {
+				save_global_event_target_as = ateoe_conq_madan_lt2
+			}
+		}
+
+		# Bind ateoe_conq_madan_lt3 (distinct living courtier, fallback to ROOT).
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_madan_lt3 = { always = yes } } }
+			if = {
+				limit = {
+					any_courtier = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_madan_scourge }
+						NOT = { character = event_target:ateoe_conq_madan_lt1 }
+						NOT = { character = event_target:ateoe_conq_madan_lt2 }
+					}
+				}
+				random_courtier = {
+					limit = {
+						is_alive = yes
+						NOT = { character = ROOT }
+						NOT = { character = event_target:ateoe_conq_madan_scourge }
+						NOT = { character = event_target:ateoe_conq_madan_lt1 }
+						NOT = { character = event_target:ateoe_conq_madan_lt2 }
+					}
+					save_global_event_target_as = ateoe_conq_madan_lt3
+				}
+			}
+			else = {
+				save_global_event_target_as = ateoe_conq_madan_lt3
+			}
+		}
+
+		# Fire all 16 narrative events sequentially in story order, 1 day apart.
+		narrative_event = { id = ateoe_conq_madan.31 } # Day 0: E01 - The Terrace Above the Fog
+		narrative_event = { id = ateoe_conq_madan.32 days = 1 } # Day 1: E02 - Betrayal on the High Pass
+		narrative_event = { id = ateoe_conq_madan.33 days = 2 } # Day 2: E03 - The Shepherd of the Whiteout
+		narrative_event = { id = ateoe_conq_madan.34 days = 3 } # Day 3: E04 - The Ash-Sealed Door
+		narrative_event = { id = ateoe_conq_madan.35 days = 4 } # Day 4: E05 - The Mourner's Kukri
+		narrative_event = { id = ateoe_conq_madan.36 days = 5 } # Day 5: E06 - The Avalanche of Grief
+		narrative_event = { id = ateoe_conq_madan.37 days = 6 } # Day 6: E07 - The Road Back to Lhasa
+		narrative_event = { id = ateoe_conq_madan.42 days = 7 } # Day 7: E08 - The Monastery of the High Wind
+		narrative_event = { id = ateoe_conq_madan.38 days = 8 } # Day 8: E09 - Avalanche on the Ganges
+		narrative_event = { id = ateoe_conq_madan.39 days = 9 } # Day 9: E10 - The Pure Heart and the Iron Hand
+		narrative_event = { id = ateoe_conq_madan.43 days = 10 } # Day 10: E11 - The Silver Scales of Bengal
+		narrative_event = { id = ateoe_conq_madan.40 days = 11 } # Day 11: E12 - The Empty Courtyard
+		narrative_event = { id = ateoe_conq_madan.44 days = 12 } # Day 12: E13 - The Shepherd Walks Away
+		narrative_event = { id = ateoe_conq_madan.41 days = 13 } # Day 13: E14 - The Winter of the Two Roofs
+		narrative_event = { id = ateoe_conq_madan.45 days = 14 } # Day 14: E15 - Gold in an Empty House
+		character_event = { id = ateoe_dev_madan.2 days = 15 } # Day 15: Relay -> E16 - Dirt Upon the Hands (.90)
+	}
+}
+
+# Day 15 relay: bind local event_target:ateoe_conq_fallen and immediately fire E16 (The Rotura).
+character_event = {
+	id = ateoe_dev_madan.2
+	hide_window = yes
+	is_triggered_only = yes
+	ai = no
+
+	immediate = {
+		if = {
+			limit = { event_target:ateoe_conq_madan_scourge = { always = yes } }
+			event_target:ateoe_conq_madan_scourge = {
+				save_event_target_as = ateoe_conq_fallen
+			}
+		}
+		else = {
+			save_event_target_as = ateoe_conq_fallen
+		}
+		narrative_event = { id = ateoe_conq_madan.90 }
+	}
+}

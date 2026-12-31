@@ -1,0 +1,346 @@
+# ATEO Expanded - Phase 3 Regional Powerhouse Events (namespace ateoe_relp3)
+namespace = ateoe_relp3
+
+# GONGYE: Re-Electrify Citadel
+character_event = {
+	id = ateoe_relp3.1
+	title = ateoe_relp3_1_t
+	desc = ateoe_relp3_1_d
+	picture = GFX_evt_construction_site
+	is_triggered_only = yes
+	option = {
+		name = ateoe_relp3_1_a
+		capital_scope = {
+			remove_province_modifier = ateoe_gongye_rust_prov
+			add_province_modifier = { name = ateoe_gongye_electrified_prov years = 12 }
+		}
+		random = {
+			chance = 20
+			if = { limit = { NOT = { has_artifact = ateoe_art_gongye_dynamo } } add_artifact = ateoe_art_gongye_dynamo }
+		}
+	}
+}
+character_event = {
+	id = ateoe_relp3.2
+	title = ateoe_relp3_2_t
+	desc = ateoe_relp3_2_d
+	picture = GFX_evt_council
+	is_triggered_only = yes
+	option = { name = ateoe_relp3_2_a }
+}
+# GONGYE: Yearly Rust Check (on_yearly_pulse)
+character_event = {
+	id = ateoe_relp3.5
+	hide_window = yes
+	is_triggered_only = yes
+	only_rulers = yes
+	religion = gongye_shenjiao
+	trigger = { religion = gongye_shenjiao is_landed = yes }
+	immediate = {
+		random = {
+			chance = 12
+			capital_scope = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_gongye_electrified_prov } }
+					add_province_modifier = { name = ateoe_gongye_rust_prov years = 6 }
+				}
+			}
+		}
+	}
+}
+
+# lixian: Committee Plenum
+character_event = {
+	id = ateoe_relp3.10
+	title = ateoe_relp3_10_t
+	desc = ateoe_relp3_10_d
+	picture = GFX_evt_chinese_bureaucrat
+	is_triggered_only = yes
+	option = {
+		name = ateoe_relp3_10_a
+		remove_character_modifier = ateoe_jiben_cadre_purge
+		add_character_modifier = { name = ateoe_jiben_mass_line years = 10 }
+	}
+	option = {
+		name = ateoe_relp3_10_b
+		remove_character_modifier = ateoe_jiben_mass_line
+		add_character_modifier = { name = ateoe_jiben_cadre_purge years = 10 }
+	}
+}
+character_event = {
+	id = ateoe_relp3.11
+	title = ateoe_relp3_11_t
+	desc = ateoe_relp3_11_d
+	picture = GFX_evt_chinese_bureaucrat
+	is_triggered_only = yes
+	option = { name = ateoe_relp3_11_a }
+}
+
+# ASWAJA: Pesantren or Wayang Kulit
+character_event = {
+	id = ateoe_relp3.20
+	title = ateoe_relp3_20_t
+	desc = ateoe_relp3_20_d
+	picture = GFX_evt_library
+	is_triggered_only = yes
+	option = {
+		name = ateoe_relp3_20_a
+		capital_scope = { add_province_modifier = { name = ateoe_nus_pesantren_prov years = 25 } }
+	}
+	option = {
+		name = ateoe_relp3_20_b
+		add_character_modifier = { name = ateoe_nus_wayang_calm years = 8 }
+	}
+}
+
+# MAHAYANA: Compassion Granaries or Monastery Loan
+character_event = {
+	id = ateoe_relp3.30
+	title = ateoe_relp3_30_t
+	desc = ateoe_relp3_30_d
+	picture = GFX_evt_india_temple
+	is_triggered_only = yes
+	option = {
+		name = ateoe_relp3_30_a
+		capital_scope = { add_province_modifier = { name = ateoe_maha_compassion_farm years = 15 } }
+	}
+	option = {
+		name = ateoe_relp3_30_b
+		wealth = 200
+		piety = -50
+	}
+}
+
+# GELUGPA: Tulku Reincarnation Search
+character_event = {
+	id = ateoe_relp3.40
+	title = ateoe_relp3_40_t
+	desc = ateoe_relp3_40_d
+	picture = GFX_evt_india_temple
+	is_triggered_only = yes
+	option = {
+		name = ateoe_relp3_40_a
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			culture = ROOT
+			religion = gelugpa
+			age = 18
+			attributes = { diplomacy = 10 learning = 14 }
+			trait = scholarly_theologian
+		}
+		piety = 120
+	}
+	option = {
+		name = ateoe_relp3_40_b
+		prestige = 150
+		piety = 150
+	}
+}
+
+# SHINTO: Ise Harae Purification + War Kegare hook
+character_event = {
+	id = ateoe_relp3.50
+	title = ateoe_relp3_50_t
+	desc = ateoe_relp3_50_d
+	picture = GFX_evt_india_temple
+	is_triggered_only = yes
+	option = {
+		name = ateoe_relp3_50_a
+		remove_character_modifier = ateoe_shinto_kegare
+		add_character_modifier = { name = ateoe_shinto_harae years = 8 }
+		piety = 80
+	}
+}
+character_event = {
+	id = ateoe_relp3.55
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { OR = { religion = shinto religion = shinko } NOT = { has_character_modifier = ateoe_shinto_harae } }
+	immediate = {
+		random = { chance = 35 add_character_modifier = { name = ateoe_shinto_kegare years = 4 } }
+	}
+}
+
+# DATONG: Charter Commonwealth Commune
+character_event = {
+	id = ateoe_relp3.60
+	title = ateoe_relp3_60_t
+	desc = ateoe_relp3_60_d
+	picture = GFX_evt_market
+	is_triggered_only = yes
+	option = {
+		name = ateoe_relp3_60_a
+		capital_scope = { add_province_modifier = { name = ateoe_datong_commune_prov years = 30 } }
+		piety = 80
+	}
+}
+
+# ZHENGYI (TAOIST): Grand Jiao Exorcism
+character_event = {
+	id = ateoe_relp3.70
+	title = ateoe_relp3_70_t
+	desc = ateoe_relp3_70_d
+	picture = GFX_evt_chinese_bureaucrat
+	is_triggered_only = yes
+	option = {
+		name = ateoe_relp3_70_a
+		add_character_modifier = { name = ateoe_tao_jiao_blessing years = 10 }
+		piety = 100
+	}
+}
+
+# QUANZHEN: Neidan Internal Alchemy (with Qi Deviation Risk)
+character_event = {
+	id = ateoe_relp3.80
+	title = ateoe_relp3_80_t
+	desc = ateoe_relp3_80_d
+	picture = GFX_evt_monk
+	is_triggered_only = yes
+	option = {
+		name = ateoe_relp3_80_a
+		if = {
+			limit = { has_character_modifier = ateoe_quanzhen_neidan_1 }
+			random_list = {
+				75 = { remove_character_modifier = ateoe_quanzhen_neidan_1 add_character_modifier = { name = ateoe_quanzhen_neidan_2 years = 20 } }
+				25 = { add_trait = wounded health = -0.5 }
+			}
+		}
+		else = {
+			add_character_modifier = { name = ateoe_quanzhen_neidan_1 years = 15 }
+		}
+	}
+}
+
+# HUIZU: Great Menhuan Choice
+character_event = {
+	id = ateoe_relp3.90
+	title = ateoe_relp3_90_t
+	desc = ateoe_relp3_90_d
+	picture = GFX_evt_carriage
+	is_triggered_only = yes
+	option = {
+		name = ateoe_relp3_90_a
+		remove_character_modifier = ateoe_hui_menhuan_jahriyya
+		add_character_modifier = { name = ateoe_hui_menhuan_khufiyya years = 12 }
+	}
+	option = {
+		name = ateoe_relp3_90_b
+		remove_character_modifier = ateoe_hui_menhuan_khufiyya
+		add_character_modifier = { name = ateoe_hui_menhuan_jahriyya years = 12 }
+	}
+}
+
+# SALAFI: Iconoclastic Purge
+character_event = {
+	id = ateoe_relp3.100
+	title = ateoe_relp3_100_t
+	desc = ateoe_relp3_100_d
+	picture = GFX_evt_burning_house
+	is_triggered_only = yes
+	option = {
+		name = ateoe_relp3_100_a
+		add_character_modifier = { name = ateoe_salafi_iconoclast_zeal years = 10 }
+		piety = 250
+	}
+}
+
+# SOKA GAKKAI: Shakubuku Public Debate resolution
+character_event = {
+	id = ateoe_relp3.105
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { FROM = { learning = 10 } }
+			religion = soka_gakkai
+			FROM = { piety = 120 character_event = { id = ateoe_relp3.106 } }
+		}
+		else = {
+			opinion = { modifier = ateoe_op_shakubuku_lost who = FROM }
+			FROM = { prestige = -60 character_event = { id = ateoe_relp3.106 } }
+		}
+	}
+}
+character_event = {
+	id = ateoe_relp3.106
+	title = ateoe_relp3_106_t
+	desc = ateoe_relp3_106_d
+	picture = GFX_evt_council
+	is_triggered_only = yes
+	option = { name = ateoe_relp3_106_a }
+}
+
+# WEIZZANE: Path Choice & Warrior Tattoo
+character_event = {
+	id = ateoe_relp3.110
+	title = ateoe_relp3_110_t
+	desc = ateoe_relp3_110_d
+	picture = GFX_evt_india_temple
+	is_triggered_only = yes
+	option = {
+		name = ateoe_relp3_110_a
+		remove_character_modifier = ateoe_weizza_runes_path
+		add_character_modifier = { name = ateoe_weizza_alchemy_path years = 12 }
+	}
+	option = {
+		name = ateoe_relp3_110_b
+		remove_character_modifier = ateoe_weizza_alchemy_path
+		add_character_modifier = { name = ateoe_weizza_runes_path years = 12 }
+	}
+}
+character_event = {
+	id = ateoe_relp3.111
+	title = ateoe_relp3_111_t
+	desc = ateoe_relp3_111_d
+	picture = GFX_evt_melee
+	is_triggered_only = yes
+	option = { name = ateoe_relp3_111_a }
+}
+
+# KHANIST: Sulde Banner & Yearly Peace Rot Pulse
+character_event = {
+	id = ateoe_relp3.120
+	title = ateoe_relp3_120_t
+	desc = ateoe_relp3_120_d
+	picture = GFX_evt_mongols
+	is_triggered_only = yes
+	option = { name = ateoe_relp3_120_a }
+}
+character_event = {
+	id = ateoe_relp3.125
+	hide_window = yes
+	is_triggered_only = yes
+	only_rulers = yes
+	trigger = { OR = { religion = khanist religion = khanist_reformed } is_landed = yes }
+	immediate = {
+		if = {
+			limit = { war = yes }
+			remove_character_modifier = ateoe_khan_sulde_dim
+			add_character_modifier = { name = ateoe_khan_sulde_blazing years = 4 }
+		}
+		else_if = {
+			limit = { NOT = { has_character_modifier = ateoe_khan_sulde_blazing } }
+			random = { chance = 20 add_character_modifier = { name = ateoe_khan_sulde_dim years = 3 } }
+		}
+	}
+}
+
+# SHAMANIST: Three-Worlds Drum Trance
+character_event = {
+	id = ateoe_relp3.130
+	title = ateoe_relp3_130_t
+	desc = ateoe_relp3_130_d
+	picture = GFX_evt_pagan
+	is_triggered_only = yes
+	option = {
+		name = ateoe_relp3_130_a
+		remove_character_modifier = ateoe_sham_lower_world
+		add_character_modifier = { name = ateoe_sham_upper_world years = 10 }
+	}
+	option = {
+		name = ateoe_relp3_130_b
+		remove_character_modifier = ateoe_sham_upper_world
+		add_character_modifier = { name = ateoe_sham_lower_world years = 10 }
+	}
+}

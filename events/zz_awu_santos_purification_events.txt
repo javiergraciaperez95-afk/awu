@@ -1,0 +1,888 @@
+# =============================================================================
+# Revuelta de los Santos - Moral Purification & Intransigence Events
+# Namespace: awu_santos_pur
+# =============================================================================
+
+namespace = awu_santos_pur
+
+# -----------------------------------------------------------------------------
+# awu_santos_pur.1 - Yearly maintenance & confrontation dispatcher (hidden)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = awu_santos_pur.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			religion = revuelta_de_santos
+			has_character_modifier = awu_santos_sin_tier_1
+			has_character_modifier = awu_santos_sin_tier_2
+			has_character_modifier = awu_santos_sin_tier_3
+			has_character_modifier = awu_santos_pure_exemplar
+			has_character_modifier = awu_santos_in_penance
+		}
+	}
+
+	immediate = {
+		# If character is no longer Revuelta de los Santos, clean everything up
+		if = {
+			limit = {
+				NOT = { religion = revuelta_de_santos }
+			}
+			remove_character_modifier = awu_santos_sin_tier_1
+			remove_character_modifier = awu_santos_sin_tier_2
+			remove_character_modifier = awu_santos_sin_tier_3
+			remove_character_modifier = awu_santos_pure_exemplar
+			remove_character_modifier = awu_santos_in_penance
+			remove_character_modifier = awu_santos_fasting_hardship
+			remove_character_modifier = awu_santos_public_humbling
+			remove_character_modifier = awu_santos_hospice_vigil
+			clr_character_flag = awu_santos_refused_cd
+			clr_character_flag = awu_santos_event_open
+			clr_character_flag = awu_santos_cat_ascetic
+			clr_character_flag = awu_santos_cat_humbling
+			clr_character_flag = awu_santos_cat_vigil
+			break = yes
+		}
+
+		# Only enforce on adults
+		if = {
+			limit = {
+				is_adult = no
+			}
+			break = yes
+		}
+
+		# Count active moral vices (zealous is POSITIVE and never punished)
+		set_variable = { which = local_awu_santos_vices value = 0 }
+		if = { limit = { trait = lustful } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = gluttonous } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = greedy } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = slothful } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = wroth } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = envious } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = proud } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = cruel } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = deceitful } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = arbitrary } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = craven } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = drunkard } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = hedonist } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = impaler } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = kinslayer } change_variable = { which = local_awu_santos_vices value = 1 } }
+
+		# Count virtues (zealous counts as positive)
+		set_variable = { which = local_awu_santos_virtues value = 0 }
+		if = { limit = { trait = chaste } change_variable = { which = local_awu_santos_virtues value = 1 } }
+		if = { limit = { trait = temperate } change_variable = { which = local_awu_santos_virtues value = 1 } }
+		if = { limit = { trait = charitable } change_variable = { which = local_awu_santos_virtues value = 1 } }
+		if = { limit = { trait = diligent } change_variable = { which = local_awu_santos_virtues value = 1 } }
+		if = { limit = { trait = patient } change_variable = { which = local_awu_santos_virtues value = 1 } }
+		if = { limit = { trait = kind } change_variable = { which = local_awu_santos_virtues value = 1 } }
+		if = { limit = { trait = humble } change_variable = { which = local_awu_santos_virtues value = 1 } }
+		if = { limit = { trait = just } change_variable = { which = local_awu_santos_virtues value = 1 } }
+		if = { limit = { trait = honest } change_variable = { which = local_awu_santos_virtues value = 1 } }
+		if = { limit = { trait = brave } change_variable = { which = local_awu_santos_virtues value = 1 } }
+		if = { limit = { trait = zealous } change_variable = { which = local_awu_santos_virtues value = 1 } }
+
+		# Case 1: Clean soul (0 vices)
+		if = {
+			limit = {
+				NOT = { check_variable = { which = local_awu_santos_vices value = 1 } }
+			}
+			clr_character_flag = awu_santos_event_open
+			remove_character_modifier = awu_santos_sin_tier_1
+			remove_character_modifier = awu_santos_sin_tier_2
+			remove_character_modifier = awu_santos_sin_tier_3
+			if = {
+				limit = {
+					check_variable = { which = local_awu_santos_virtues value = 2 }
+				}
+				if = {
+					limit = { NOT = { has_character_modifier = awu_santos_pure_exemplar } }
+					add_character_modifier = { name = awu_santos_pure_exemplar duration = -1 }
+				}
+			}
+			else = {
+				remove_character_modifier = awu_santos_pure_exemplar
+			}
+			break = yes
+		}
+
+		# Case 2: At least 1 vice -> lose Pure Exemplar
+		remove_character_modifier = awu_santos_pure_exemplar
+
+		# If currently undergoing penance, suspend sin debuffs
+		if = {
+			limit = {
+				has_character_modifier = awu_santos_in_penance
+			}
+			remove_character_modifier = awu_santos_sin_tier_1
+			remove_character_modifier = awu_santos_sin_tier_2
+			remove_character_modifier = awu_santos_sin_tier_3
+			break = yes
+		}
+
+		# If playable ruler, at peace, free, capable, not religious head, and not on 3-year refusal cooldown:
+		# Religious head confronts them with the purification choice
+		if = {
+			limit = {
+				is_playable = yes
+				war = no
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_landed_title = d_rel_revuelta_de_santos }
+				OR = {
+					NOT = { has_character_flag = awu_santos_event_open }
+					had_character_flag = { flag = awu_santos_event_open days = 60 }
+				}
+				OR = {
+					NOT = { has_character_flag = awu_santos_refused_cd }
+					had_character_flag = { flag = awu_santos_refused_cd days = 1095 }
+				}
+			}
+			clr_character_flag = awu_santos_event_open
+			set_character_flag = awu_santos_event_open
+			character_event = { id = awu_santos_pur.10 days = 10 random = 20 }
+			break = yes
+		}
+
+		# Otherwise (on cooldown, unplayable courtier, prisoner, incapable, or religious head):
+		# Apply or update scaled sin debuff tier
+		if = {
+			limit = { check_variable = { which = local_awu_santos_vices value = 3 } }
+			remove_character_modifier = awu_santos_sin_tier_1
+			remove_character_modifier = awu_santos_sin_tier_2
+			if = {
+				limit = { NOT = { has_character_modifier = awu_santos_sin_tier_3 } }
+				add_character_modifier = { name = awu_santos_sin_tier_3 duration = -1 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = local_awu_santos_vices value = 2 } }
+			remove_character_modifier = awu_santos_sin_tier_1
+			remove_character_modifier = awu_santos_sin_tier_3
+			if = {
+				limit = { NOT = { has_character_modifier = awu_santos_sin_tier_2 } }
+				add_character_modifier = { name = awu_santos_sin_tier_2 duration = -1 }
+			}
+		}
+		else = {
+			remove_character_modifier = awu_santos_sin_tier_2
+			remove_character_modifier = awu_santos_sin_tier_3
+			if = {
+				limit = { NOT = { has_character_modifier = awu_santos_sin_tier_1 } }
+				add_character_modifier = { name = awu_santos_sin_tier_1 duration = -1 }
+			}
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# awu_santos_pur.10 - Confrontation by the Religious Head
+# -----------------------------------------------------------------------------
+character_event = {
+	id = awu_santos_pur.10
+	title = EVTTITLE_awu_santos_pur_10
+	desc = EVTDESC_awu_santos_pur_10
+	picture = GFX_evt_bishop
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		religion = revuelta_de_santos
+		is_adult = yes
+		NOT = { has_character_modifier = awu_santos_in_penance }
+		OR = {
+			trait = lustful
+			trait = gluttonous
+			trait = greedy
+			trait = slothful
+			trait = wroth
+			trait = envious
+			trait = proud
+			trait = cruel
+			trait = deceitful
+			trait = arbitrary
+			trait = craven
+			trait = drunkard
+			trait = hedonist
+			trait = impaler
+			trait = kinslayer
+		}
+	}
+
+	immediate = {
+		clr_character_flag = awu_santos_refused_cd
+		religion_head = {
+			save_event_target_as = santos_head
+		}
+
+		# Clear any previous target/category flags
+		clr_character_flag = awu_santos_cat_ascetic
+		clr_character_flag = awu_santos_cat_humbling
+		clr_character_flag = awu_santos_cat_vigil
+		clr_character_flag = awu_santos_target_lustful
+		clr_character_flag = awu_santos_target_gluttonous
+		clr_character_flag = awu_santos_target_greedy
+		clr_character_flag = awu_santos_target_slothful
+		clr_character_flag = awu_santos_target_wroth
+		clr_character_flag = awu_santos_target_envious
+		clr_character_flag = awu_santos_target_proud
+		clr_character_flag = awu_santos_target_cruel
+		clr_character_flag = awu_santos_target_deceitful
+		clr_character_flag = awu_santos_target_arbitrary
+		clr_character_flag = awu_santos_target_craven
+		clr_character_flag = awu_santos_target_drunkard
+		clr_character_flag = awu_santos_target_hedonist
+		clr_character_flag = awu_santos_target_impaler
+		clr_character_flag = awu_santos_target_kinslayer
+
+		# Pick one active vice to purify
+		random_list = {
+			10 = {
+				modifier = { factor = 0 NOT = { trait = greedy } }
+				set_character_flag = awu_santos_target_greedy
+				set_character_flag = awu_santos_cat_ascetic
+			}
+			10 = {
+				modifier = { factor = 0 NOT = { trait = gluttonous } }
+				set_character_flag = awu_santos_target_gluttonous
+				set_character_flag = awu_santos_cat_ascetic
+			}
+			10 = {
+				modifier = { factor = 0 NOT = { trait = hedonist } }
+				set_character_flag = awu_santos_target_hedonist
+				set_character_flag = awu_santos_cat_ascetic
+			}
+			10 = {
+				modifier = { factor = 0 NOT = { trait = proud } }
+				set_character_flag = awu_santos_target_proud
+				set_character_flag = awu_santos_cat_humbling
+			}
+			10 = {
+				modifier = { factor = 0 NOT = { trait = wroth } }
+				set_character_flag = awu_santos_target_wroth
+				set_character_flag = awu_santos_cat_humbling
+			}
+			10 = {
+				modifier = { factor = 0 NOT = { trait = cruel } }
+				set_character_flag = awu_santos_target_cruel
+				set_character_flag = awu_santos_cat_humbling
+			}
+			10 = {
+				modifier = { factor = 0 NOT = { trait = arbitrary } }
+				set_character_flag = awu_santos_target_arbitrary
+				set_character_flag = awu_santos_cat_humbling
+			}
+			10 = {
+				modifier = { factor = 0 NOT = { trait = impaler } }
+				set_character_flag = awu_santos_target_impaler
+				set_character_flag = awu_santos_cat_humbling
+			}
+			10 = {
+				modifier = { factor = 0 NOT = { trait = kinslayer } }
+				set_character_flag = awu_santos_target_kinslayer
+				set_character_flag = awu_santos_cat_humbling
+			}
+			10 = {
+				modifier = { factor = 0 NOT = { trait = slothful } }
+				set_character_flag = awu_santos_target_slothful
+				set_character_flag = awu_santos_cat_vigil
+			}
+			10 = {
+				modifier = { factor = 0 NOT = { trait = craven } }
+				set_character_flag = awu_santos_target_craven
+				set_character_flag = awu_santos_cat_vigil
+			}
+			10 = {
+				modifier = { factor = 0 NOT = { trait = lustful } }
+				set_character_flag = awu_santos_target_lustful
+				set_character_flag = awu_santos_cat_vigil
+			}
+			10 = {
+				modifier = { factor = 0 NOT = { trait = deceitful } }
+				set_character_flag = awu_santos_target_deceitful
+				set_character_flag = awu_santos_cat_vigil
+			}
+			10 = {
+				modifier = { factor = 0 NOT = { trait = envious } }
+				set_character_flag = awu_santos_target_envious
+				set_character_flag = awu_santos_cat_vigil
+			}
+			10 = {
+				modifier = { factor = 0 NOT = { trait = drunkard } }
+				set_character_flag = awu_santos_target_drunkard
+				set_character_flag = awu_santos_cat_vigil
+			}
+		}
+
+		# Count current vices for Option B tooltip/effect
+		set_variable = { which = local_awu_santos_vices value = 0 }
+		if = { limit = { trait = lustful } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = gluttonous } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = greedy } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = slothful } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = wroth } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = envious } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = proud } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = cruel } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = deceitful } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = arbitrary } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = craven } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = drunkard } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = hedonist } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = impaler } change_variable = { which = local_awu_santos_vices value = 1 } }
+		if = { limit = { trait = kinslayer } change_variable = { which = local_awu_santos_vices value = 1 } }
+	}
+
+	# Option A: Accept purification (1-year penance chain, suspends sin debuffs)
+	option = {
+		name = EVTOPTA_awu_santos_pur_10
+		custom_tooltip = { text = TT_AWU_SANTOS_ACCEPT_PURIFICATION }
+
+		clr_character_flag = awu_santos_event_open
+		remove_character_modifier = awu_santos_sin_tier_1
+		remove_character_modifier = awu_santos_sin_tier_2
+		remove_character_modifier = awu_santos_sin_tier_3
+
+		add_character_modifier = { name = awu_santos_in_penance days = 400 }
+
+		if = {
+			limit = { has_character_flag = awu_santos_cat_ascetic }
+			scaled_wealth = -0.35
+			add_character_modifier = { name = awu_santos_fasting_hardship days = 365 }
+		}
+		else_if = {
+			limit = { has_character_flag = awu_santos_cat_humbling }
+			prestige = -150
+			add_character_modifier = { name = awu_santos_public_humbling days = 365 }
+		}
+		else = {
+			scaled_wealth = -0.20
+			prestige = -75
+			add_character_modifier = { name = awu_santos_hospice_vigil days = 365 }
+		}
+
+		hidden_tooltip = {
+			character_event = { id = awu_santos_pur.20 days = 180 random = 30 }
+		}
+
+		ai_chance = {
+			factor = 55
+			modifier = { factor = 1.6 trait = zealous }
+			modifier = { factor = 1.4 trait = humble }
+			modifier = { factor = 1.3 piety = 150 }
+			modifier = { factor = 0.5 trait = cynical }
+			modifier = { factor = 0.6 trait = proud }
+			modifier = { factor = 0.6 trait = arbitrary }
+		}
+	}
+
+	# Option B: Refuse purification (skip chain for 3 years, suffer scaled debuff)
+	option = {
+		name = EVTOPTB_awu_santos_pur_10
+		custom_tooltip = { text = TT_AWU_SANTOS_REFUSE_PURIFICATION }
+
+		clr_character_flag = awu_santos_event_open
+		clr_character_flag = awu_santos_cat_ascetic
+		clr_character_flag = awu_santos_cat_humbling
+		clr_character_flag = awu_santos_cat_vigil
+		set_character_flag = awu_santos_refused_cd
+
+		piety = -50
+		religion_head = {
+			opinion = {
+				modifier = opinion_awu_santos_refused_purification
+				who = ROOT
+				years = 3
+			}
+		}
+
+		if = {
+			limit = { check_variable = { which = local_awu_santos_vices value = 3 } }
+			remove_character_modifier = awu_santos_sin_tier_1
+			remove_character_modifier = awu_santos_sin_tier_2
+			add_character_modifier = { name = awu_santos_sin_tier_3 duration = -1 }
+		}
+		else_if = {
+			limit = { check_variable = { which = local_awu_santos_vices value = 2 } }
+			remove_character_modifier = awu_santos_sin_tier_1
+			remove_character_modifier = awu_santos_sin_tier_3
+			add_character_modifier = { name = awu_santos_sin_tier_2 duration = -1 }
+		}
+		else = {
+			remove_character_modifier = awu_santos_sin_tier_2
+			remove_character_modifier = awu_santos_sin_tier_3
+			add_character_modifier = { name = awu_santos_sin_tier_1 duration = -1 }
+		}
+
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2.0 trait = cynical }
+			modifier = { factor = 1.6 trait = proud }
+			modifier = { factor = 1.4 trait = slothful }
+			modifier = { factor = 0.4 trait = zealous }
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# awu_santos_pur.20 - Mid-penance temptation (~6 months in)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = awu_santos_pur.20
+	title = EVTTITLE_awu_santos_pur_20
+	desc = EVTDESC_awu_santos_pur_20
+	picture = GFX_evt_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		religion = revuelta_de_santos
+		has_character_modifier = awu_santos_in_penance
+	}
+
+	# Option A: Endure the hardship
+	option = {
+		name = EVTOPTA_awu_santos_pur_20
+		custom_tooltip = { text = TT_AWU_SANTOS_ENDURE_PENANCE }
+
+		if = {
+			limit = {
+				OR = {
+					AND = { has_character_flag = awu_santos_cat_vigil trait = ateoe_br_revuelta_de_santos_1 }
+					AND = { has_character_flag = awu_santos_cat_ascetic trait = ateoe_br_revuelta_de_santos_2 }
+					AND = { has_character_flag = awu_santos_cat_humbling trait = ateoe_br_revuelta_de_santos_3 }
+				}
+			}
+			piety = 25
+			random = {
+				chance = 10
+				if = {
+					limit = { NOT = { trait = stressed } }
+					add_trait = stressed
+				}
+			}
+		}
+		else = {
+			random = {
+				chance = 30
+				if = {
+					limit = { NOT = { trait = stressed } }
+					add_trait = stressed
+				}
+			}
+		}
+
+		hidden_tooltip = {
+			character_event = { id = awu_santos_pur.30 days = 180 random = 20 }
+		}
+
+		ai_chance = {
+			factor = 70
+			modifier = { factor = 1.5 trait = zealous }
+			modifier = { factor = 1.4 trait = diligent }
+			modifier = { factor = 1.3 trait = patient }
+			modifier = { factor = 0.5 trait = slothful }
+		}
+	}
+
+	# Option B: Give in and abandon penance
+	option = {
+		name = EVTOPTB_awu_santos_pur_20
+		custom_tooltip = { text = TT_AWU_SANTOS_ABANDON_PENANCE }
+
+		remove_character_modifier = awu_santos_in_penance
+		remove_character_modifier = awu_santos_fasting_hardship
+		remove_character_modifier = awu_santos_public_humbling
+		remove_character_modifier = awu_santos_hospice_vigil
+		clr_character_flag = awu_santos_cat_ascetic
+		clr_character_flag = awu_santos_cat_humbling
+		clr_character_flag = awu_santos_cat_vigil
+		set_character_flag = awu_santos_refused_cd
+
+		piety = -75
+		religion_head = {
+			opinion = {
+				modifier = opinion_awu_santos_refused_purification
+				who = ROOT
+				years = 3
+			}
+		}
+
+		hidden_tooltip = {
+			character_event = { id = awu_santos_pur.1 }
+		}
+
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2.0 trait = cynical }
+			modifier = { factor = 1.5 trait = slothful }
+			modifier = { factor = 0.4 trait = zealous }
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# awu_santos_pur.30 - Purification completed (1 year)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = awu_santos_pur.30
+	title = EVTTITLE_awu_santos_pur_30
+	desc = EVTDESC_awu_santos_pur_30
+	picture = GFX_evt_cathedral
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		religion = revuelta_de_santos
+		has_character_modifier = awu_santos_in_penance
+	}
+
+	immediate = {
+		clr_character_flag = awu_santos_refused_cd
+		religion_head = {
+			save_event_target_as = santos_head
+		}
+	}
+
+	option = {
+		name = EVTOPTA_awu_santos_pur_30
+
+		remove_character_modifier = awu_santos_in_penance
+		remove_character_modifier = awu_santos_fasting_hardship
+		remove_character_modifier = awu_santos_public_humbling
+		remove_character_modifier = awu_santos_hospice_vigil
+
+		piety = 100
+		religion_head = {
+			opinion = {
+				modifier = opinion_awu_santos_completed_purification
+				who = ROOT
+				years = 5
+			}
+		}
+
+		# Remove the targeted vice and roll for the opposite virtue
+		# Rito del Despojo Interior (trait 2) doubles the virtue chance (50% vs 25%)
+		if = {
+			limit = { has_character_flag = awu_santos_target_lustful }
+			remove_trait = lustful
+			if = {
+				limit = { trait = ateoe_br_revuelta_de_santos_2 }
+				random = { chance = 50 add_trait = chaste }
+			}
+			else = {
+				random = { chance = 25 add_trait = chaste }
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = awu_santos_target_gluttonous }
+			remove_trait = gluttonous
+			if = {
+				limit = { trait = ateoe_br_revuelta_de_santos_2 }
+				random = { chance = 50 add_trait = temperate }
+			}
+			else = {
+				random = { chance = 25 add_trait = temperate }
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = awu_santos_target_greedy }
+			remove_trait = greedy
+			if = {
+				limit = { trait = ateoe_br_revuelta_de_santos_2 }
+				random = { chance = 50 add_trait = charitable }
+			}
+			else = {
+				random = { chance = 25 add_trait = charitable }
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = awu_santos_target_slothful }
+			remove_trait = slothful
+			if = {
+				limit = { trait = ateoe_br_revuelta_de_santos_2 }
+				random = { chance = 50 add_trait = diligent }
+			}
+			else = {
+				random = { chance = 25 add_trait = diligent }
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = awu_santos_target_wroth }
+			remove_trait = wroth
+			if = {
+				limit = { trait = ateoe_br_revuelta_de_santos_2 }
+				random = { chance = 50 add_trait = patient }
+			}
+			else = {
+				random = { chance = 25 add_trait = patient }
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = awu_santos_target_envious }
+			remove_trait = envious
+			if = {
+				limit = { trait = ateoe_br_revuelta_de_santos_2 }
+				random = { chance = 50 add_trait = kind }
+			}
+			else = {
+				random = { chance = 25 add_trait = kind }
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = awu_santos_target_proud }
+			remove_trait = proud
+			if = {
+				limit = { trait = ateoe_br_revuelta_de_santos_2 }
+				random = { chance = 50 add_trait = humble }
+			}
+			else = {
+				random = { chance = 25 add_trait = humble }
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = awu_santos_target_cruel }
+			remove_trait = cruel
+			if = {
+				limit = { trait = ateoe_br_revuelta_de_santos_2 }
+				random = { chance = 50 add_trait = kind }
+			}
+			else = {
+				random = { chance = 25 add_trait = kind }
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = awu_santos_target_deceitful }
+			remove_trait = deceitful
+			if = {
+				limit = { trait = ateoe_br_revuelta_de_santos_2 }
+				random = { chance = 50 add_trait = honest }
+			}
+			else = {
+				random = { chance = 25 add_trait = honest }
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = awu_santos_target_arbitrary }
+			remove_trait = arbitrary
+			if = {
+				limit = { trait = ateoe_br_revuelta_de_santos_2 }
+				random = { chance = 50 add_trait = just }
+			}
+			else = {
+				random = { chance = 25 add_trait = just }
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = awu_santos_target_craven }
+			remove_trait = craven
+			if = {
+				limit = { trait = ateoe_br_revuelta_de_santos_2 }
+				random = { chance = 50 add_trait = brave }
+			}
+			else = {
+				random = { chance = 25 add_trait = brave }
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = awu_santos_target_drunkard }
+			remove_trait = drunkard
+			if = {
+				limit = { trait = ateoe_br_revuelta_de_santos_2 }
+				random = { chance = 50 add_trait = temperate }
+			}
+			else = {
+				random = { chance = 25 add_trait = temperate }
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = awu_santos_target_hedonist }
+			remove_trait = hedonist
+			if = {
+				limit = { trait = ateoe_br_revuelta_de_santos_2 }
+				random = { chance = 50 add_trait = temperate }
+			}
+			else = {
+				random = { chance = 25 add_trait = temperate }
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = awu_santos_target_impaler }
+			remove_trait = impaler
+			if = {
+				limit = { trait = ateoe_br_revuelta_de_santos_2 }
+				random = { chance = 50 add_trait = kind }
+			}
+			else = {
+				random = { chance = 25 add_trait = kind }
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = awu_santos_target_kinslayer }
+			remove_trait = kinslayer
+			if = {
+				limit = { trait = ateoe_br_revuelta_de_santos_2 }
+				random = { chance = 50 add_trait = humble }
+			}
+			else = {
+				random = { chance = 25 add_trait = humble }
+			}
+		}
+
+		# Synergy: Vigilias de la Luz Clara (Trait 1)
+		if = {
+			limit = { trait = ateoe_br_revuelta_de_santos_1 }
+			piety = 75
+			if = {
+				limit = { trait = stressed }
+				remove_trait = stressed
+			}
+		}
+
+		# Synergy: Procesion del Alba (Trait 3)
+		if = {
+			limit = { trait = ateoe_br_revuelta_de_santos_3 }
+			capital_scope = {
+				add_province_modifier = { name = awu_santos_alba_blessing days = 1825 }
+			}
+		}
+
+		hidden_tooltip = {
+			clr_character_flag = awu_santos_cat_ascetic
+			clr_character_flag = awu_santos_cat_humbling
+			clr_character_flag = awu_santos_cat_vigil
+			clr_character_flag = awu_santos_target_lustful
+			clr_character_flag = awu_santos_target_gluttonous
+			clr_character_flag = awu_santos_target_greedy
+			clr_character_flag = awu_santos_target_slothful
+			clr_character_flag = awu_santos_target_wroth
+			clr_character_flag = awu_santos_target_envious
+			clr_character_flag = awu_santos_target_proud
+			clr_character_flag = awu_santos_target_cruel
+			clr_character_flag = awu_santos_target_deceitful
+			clr_character_flag = awu_santos_target_arbitrary
+			clr_character_flag = awu_santos_target_craven
+			clr_character_flag = awu_santos_target_drunkard
+			clr_character_flag = awu_santos_target_hedonist
+			clr_character_flag = awu_santos_target_impaler
+			clr_character_flag = awu_santos_target_kinslayer
+			character_event = { id = awu_santos_pur.1 }
+		}
+	}
+}
+
+# =============================================================================
+# Faction Ultimatum Events: Demand Retirement of the Unworthy
+# =============================================================================
+
+# awu_santos_pur.100 - Liege receives ultimatum from virtuous vassals
+letter_event = {
+	id = awu_santos_pur.100
+	desc = EVTDESC_awu_santos_pur_100
+	border = GFX_event_letter_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { in_faction = faction_awu_santos_depose_unworthy }
+	}
+
+	immediate = {
+		FROM = {
+			diplomatic_immunity = yes
+			any_faction_backer = {
+				faction = faction_awu_santos_depose_unworthy
+				diplomatic_immunity = yes
+			}
+		}
+	}
+
+	# Option A: Abdicate peacefully
+	option = {
+		name = EVTOPTA_awu_santos_pur_100
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 3.0
+				FROM = { faction_power = { faction = faction_awu_santos_depose_unworthy power = 1.4 } }
+			}
+			modifier = { factor = 2.0 trait = content }
+			modifier = { factor = 2.0 trait = craven }
+		}
+		FROM = {
+			diplomatic_immunity = no
+			any_faction_backer = {
+				faction = faction_awu_santos_depose_unworthy
+				diplomatic_immunity = no
+			}
+			letter_event = { id = awu_santos_pur.102 }
+		}
+		if = {
+			limit = {
+				is_landed = yes
+				current_heir = { is_alive = yes }
+			}
+			abdicate = yes
+		}
+	}
+
+	# Option B: Defy the faction -> Overthrow war
+	option = {
+		name = EVTOPTB_awu_santos_pur_100
+		ai_chance = {
+			factor = 70
+			modifier = { factor = 2.0 OR = { trait = proud trait = brave trait = wroth } }
+			modifier = {
+				factor = 0.4
+				FROM = { faction_power = { faction = faction_awu_santos_depose_unworthy power = 1.25 } }
+			}
+		}
+		FROM = {
+			diplomatic_immunity = no
+			any_faction_backer = {
+				faction = faction_awu_santos_depose_unworthy
+				diplomatic_immunity = no
+			}
+			letter_event = { id = awu_santos_pur.101 }
+		}
+	}
+}
+
+# awu_santos_pur.101 - Faction leader launches moral overthrow war
+letter_event = {
+	id = awu_santos_pur.101
+	desc = EVTDESC_awu_santos_pur_101
+	border = GFX_event_letter_frame_war
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_santos_pur_101
+		clr_character_flag = awu_santos_faction_ultimatum_taken
+		war = {
+			target = FROM
+			casus_belli = overthrow_ruler
+			faction = faction_awu_santos_depose_unworthy
+		}
+	}
+}
+
+# awu_santos_pur.102 - Faction leader notified of peaceful abdication
+letter_event = {
+	id = awu_santos_pur.102
+	desc = EVTDESC_awu_santos_pur_102
+	border = GFX_event_letter_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_santos_pur_102
+		clr_character_flag = awu_santos_faction_ultimatum_taken
+		piety = 100
+		prestige = 100
+	}
+}

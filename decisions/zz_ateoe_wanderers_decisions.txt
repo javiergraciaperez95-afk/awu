@@ -1,0 +1,108 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_wanderers_decisions.txt)
+
+targeted_decisions = {
+	ateoe_wndr_hear_tales = {
+		only_playable = yes
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 120
+
+		from_potential = {
+			is_landed = yes
+			NOT = { has_character_modifier = ateoe_wndr_cd_tales }
+		}
+
+		potential = {
+			culture_group = far_travelers
+			is_landed = no
+			employer = { character = FROM }
+		}
+
+		allow = {
+			always = yes
+		}
+
+		effect = {
+			FROM = {
+				character_event = { id = ateoe_wndr.20 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.1
+		}
+	}
+
+	ateoe_wndr_bid_relic = {
+		only_playable = yes
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 120
+
+		from_potential = {
+			is_landed = yes
+		}
+
+		potential = {
+			culture_group = far_travelers
+			is_landed = no
+			employer = { character = FROM }
+			NOT = { has_character_flag = ateoe_wndr_relic_sold }
+		}
+
+		allow = {
+			FROM = {
+				scaled_wealth = { value = 0.15 min = 30 max = 150 }
+			}
+		}
+
+		effect = {
+			set_character_flag = ateoe_wndr_relic_sold
+			FROM = {
+				scaled_wealth = { value = -0.15 min = -30 max = -150 }
+				character_event = { id = ateoe_wndr.30 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.05
+		}
+	}
+
+	ateoe_wndr_fund_return = {
+		only_playable = yes
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 120
+
+		from_potential = {
+			is_landed = yes
+		}
+
+		potential = {
+			culture_group = far_travelers
+			is_landed = no
+			employer = { character = FROM }
+			NOT = { has_character_flag = ateoe_wndr_departed }
+		}
+
+		allow = {
+			FROM = {
+				scaled_wealth = { value = 0.35 min = 75 max = 400 }
+			}
+		}
+
+		effect = {
+			set_character_flag = ateoe_wndr_departed
+			save_event_target_as = ateoe_wndr_departing
+			FROM = {
+				scaled_wealth = { value = -0.35 min = -75 max = -400 }
+				character_event = { id = ateoe_wndr.40 }
+			}
+		}
+
+		ai_will_do = {
+			factor = 0.02
+		}
+	}
+}

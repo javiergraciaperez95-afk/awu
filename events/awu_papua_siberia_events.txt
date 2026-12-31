@@ -1,0 +1,318 @@
+# A World Unmade - Papua & Siberia Reactive Events
+# 100% is_triggered_only via on_actions (ZERO MTTH, ZERO any_character, ZERO decisions, ZERO mortal timers).
+
+namespace = awu_papsib
+
+# ============================================================================
+# PAPUA FRONT (.100 Koreri, .110 Kokoda & Sepik, .120 Highland Ambush)
+# ============================================================================
+character_event = {
+	id = awu_papsib.100
+	title = EVTNAME_awu_papsib_100
+	desc = EVTDESC_awu_papsib_100
+	picture = GFX_evt_ateoe_conq_canoe_sulu_storm
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		has_landed_title = d_mel_birds_head
+		NOT = { has_character_modifier = awu_papsib_koreri_canoes }
+		NOT = { has_character_modifier = awu_papsib_cenderawasih_trade }
+	}
+
+	option = {
+		name = EVTOPTA_awu_papsib_100
+		ai_chance = { factor = 60 }
+		prestige = 110
+		piety = 100
+		add_character_modifier = { name = awu_papsib_koreri_canoes years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_papsib_100
+		ai_chance = { factor = 40 }
+		wealth = 110
+		add_character_modifier = { name = awu_papsib_cenderawasih_trade years = 6 }
+	}
+}
+
+character_event = {
+	id = awu_papsib.110
+	title = EVTNAME_awu_papsib_110
+	desc = EVTDESC_awu_papsib_110
+	picture = GFX_evt_ateoe_c2_faith_church
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = d_mel_birds_tail
+			has_landed_title = d_mel_sepik
+		}
+		NOT = { has_character_modifier = awu_papsib_kokoda_watch }
+	}
+
+	option = {
+		name = EVTOPTA_awu_papsib_110
+		ai_chance = { factor = 65 }
+		prestige = 110
+		add_character_modifier = { name = awu_papsib_kokoda_watch years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_papsib_110
+		ai_chance = { factor = 35 }
+		wealth = 110
+	}
+}
+
+# .120 - Highland Ambush Defense (on_war_started: ROOT = Defender, FROM = Attacker)
+character_event = {
+	id = awu_papsib.120
+	title = EVTNAME_awu_papsib_120
+	desc = EVTDESC_awu_papsib_120
+	picture = GFX_evt_awu_07_temple_misty_mountain
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		independent = yes
+		is_tribal = yes
+		religion = animist
+		NOT = { has_character_modifier = awu_papsib_highland_ambush }
+		capital_scope = {
+			OR = {
+				duchy = { title = d_mel_enga }
+				duchy = { title = d_mel_eastern_highlands }
+				duchy = { title = d_mel_central_highlands }
+			}
+		}
+		FROM = {
+			OR = {
+				higher_tier_than = COUNT
+				NOT = { religion = animist }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_awu_papsib_120
+		prestige = 80
+		add_character_modifier = { name = awu_papsib_highland_ambush years = 4 }
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			earmark = awu_papsib_highland_warriors
+			troops = {
+				archers = { 500 500 }
+				light_infantry = { 500 500 }
+			}
+			attrition = 0.5
+			maintenance_multiplier = 0
+			disband_on_peace = yes
+			cannot_inherit = yes
+		}
+	}
+}
+
+# ============================================================================
+# SIBERIA & PACIFIC FRONT (.200 Cults, .210 Baikal/Amur, .220 Permafrost, .230 Tartary)
+# ============================================================================
+character_event = {
+	id = awu_papsib.200
+	title = EVTNAME_awu_papsib_200
+	desc = EVTDESC_awu_papsib_200
+	picture = GFX_evt_awu_07_temple_misty_mountain
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = d_yugra_gorzavod
+			has_landed_title = d_yugra_surgut_ob
+			has_landed_title = d_yenisei_krasnoyarsk
+			has_landed_title = d_kamchatka_magadan
+		}
+		NOT = { has_character_modifier = awu_papsib_cataclysm_fervor }
+		NOT = { has_character_modifier = awu_papsib_taiga_salvage }
+	}
+
+	option = {
+		name = EVTOPTA_awu_papsib_200
+		ai_chance = { factor = 60 }
+		piety = 110
+		prestige = 90
+		add_character_modifier = { name = awu_papsib_cataclysm_fervor years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_papsib_200
+		ai_chance = { factor = 40 }
+		wealth = 120
+		add_character_modifier = { name = awu_papsib_taiga_salvage years = 6 }
+	}
+}
+
+character_event = {
+	id = awu_papsib.210
+	title = EVTNAME_awu_papsib_210
+	desc = EVTDESC_awu_papsib_210
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = d_baikal_ulan_ude
+			has_landed_title = d_dauria_borochovia
+			has_landed_title = d_sahaliyan_sikhote
+		}
+		NOT = { has_character_modifier = awu_papsib_amur_baikal_guard }
+	}
+
+	option = {
+		name = EVTOPTA_awu_papsib_210
+		ai_chance = { factor = 60 }
+		prestige = 110
+		add_character_modifier = { name = awu_papsib_amur_baikal_guard years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_papsib_210
+		ai_chance = { factor = 40 }
+		wealth = 110
+	}
+}
+
+# .220 - Permafrost Defense (on_war_started: ROOT = Defender in Lena/Bering, FROM = Attacker)
+character_event = {
+	id = awu_papsib.220
+	title = EVTNAME_awu_papsib_220
+	desc = EVTDESC_awu_papsib_220
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		independent = yes
+		is_tribal = yes
+		NOT = { has_character_modifier = awu_papsib_permafrost_bite }
+		capital_scope = {
+			OR = {
+				empire = { title = e_awu_lena_arctic }
+				empire = { title = e_awu_bering_okhotsk }
+			}
+		}
+		FROM = {
+			OR = {
+				is_feudal = yes
+				higher_tier_than = COUNT
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_awu_papsib_220
+		prestige = 90
+		add_character_modifier = { name = awu_papsib_permafrost_bite years = 4 }
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			earmark = awu_papsib_permafrost_hunters
+			troops = {
+				archers = { 450 450 }
+				light_infantry = { 550 550 }
+			}
+			attrition = 0.5
+			maintenance_multiplier = 0
+			disband_on_peace = yes
+			cannot_inherit = yes
+		}
+	}
+}
+
+# .230 - Strait of Tartary: Feudal Primorie (Vladivostok) vs Feudal Sakhalin
+character_event = {
+	id = awu_papsib.230
+	title = EVTNAME_awu_papsib_230
+	desc = EVTDESC_awu_papsib_230
+	picture = GFX_evt_ateoe_c2_powers_fleet
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_sahaliyan_primorie
+			has_landed_title = k_sahaliyan_sakhalin
+		}
+		NOT = { has_character_modifier = awu_papsib_pacific_fleet_patrol }
+		NOT = { has_character_modifier = awu_papsib_tartary_fishing_trade }
+	}
+
+	option = {
+		name = EVTOPTA_awu_papsib_230
+		ai_chance = { factor = 60 }
+		prestige = 140
+		add_character_modifier = { name = awu_papsib_pacific_fleet_patrol years = 6 }
+		if = {
+			limit = { has_landed_title = k_sahaliyan_primorie k_sahaliyan_sakhalin = { has_holder = yes holder_scope = { independent = yes NOT = { character = ROOT } } } }
+			k_sahaliyan_sakhalin = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_tartary_rivalry who = ROOT }
+					reverse_opinion = { modifier = opinion_awu_tartary_rivalry who = ROOT }
+				}
+			}
+		}
+		else_if = {
+			limit = { has_landed_title = k_sahaliyan_sakhalin k_sahaliyan_primorie = { has_holder = yes holder_scope = { independent = yes NOT = { character = ROOT } } } }
+			k_sahaliyan_primorie = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_tartary_rivalry who = ROOT }
+					reverse_opinion = { modifier = opinion_awu_tartary_rivalry who = ROOT }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_papsib_230
+		ai_chance = { factor = 40 }
+		wealth = 140
+		add_character_modifier = { name = awu_papsib_tartary_fishing_trade years = 6 }
+		if = {
+			limit = { has_landed_title = k_sahaliyan_primorie k_sahaliyan_sakhalin = { has_holder = yes holder_scope = { independent = yes NOT = { war_with = ROOT } NOT = { character = ROOT } } } }
+			k_sahaliyan_sakhalin = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_tartary_accord who = ROOT origin_description = opinion_awu_tartary_accord }
+					reverse_opinion = { modifier = opinion_awu_tartary_accord who = ROOT origin_description = opinion_awu_tartary_accord }
+				}
+			}
+		}
+		else_if = {
+			limit = { has_landed_title = k_sahaliyan_sakhalin k_sahaliyan_primorie = { has_holder = yes holder_scope = { independent = yes NOT = { war_with = ROOT } NOT = { character = ROOT } } } }
+			k_sahaliyan_primorie = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_tartary_accord who = ROOT origin_description = opinion_awu_tartary_accord }
+					reverse_opinion = { modifier = opinion_awu_tartary_accord who = ROOT origin_description = opinion_awu_tartary_accord }
+				}
+			}
+		}
+	}
+}

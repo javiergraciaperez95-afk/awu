@@ -1,0 +1,1289 @@
+# A World Unmade - Great Conquerors: THE SECOND OTTER (zz_ateoe_conq_otter_*).
+# Type otter. Host = candidate AI ruler in Vietnam, Laos, or Cambodia (ateoe_conq_otter_candidate_trigger).
+# Indochina Betel & Areca (Su tich trau cau) tragedy x humble Christian devotion: two identical poor
+# river twins parted by silence, a quiet river otter leaving ONE single golden dagger, a woven crown
+# under one stern oath against worship, and a solitary dawn ascension realizing God's will too late.
+#
+# Exact 16-chapter player arc (15 story chapters + .90 Rotura; .18/.19 are mutually exclusive Ch 12):
+#   Act I (~2.3y):  .1->.10  .2->.11  .3->.12  .4->.13  .5->.14
+#   Coronation:     .20->.21 (accepts crown, 4 cultural empire names, 32k troops, war engine)
+#   Act II (6 ch):  .6->.15  .7->.16  .34->.32  .35->.33  .8->.17  .9->.18/.19
+#   Act III (3 ch): .22->.27 (live possessed brother spawns + war)  .23->.28  .24->.29
+#   Rotura (Ch 16): .26 (collapse -> .90, single golden dagger left in reeds, vanishes into dawn mist)
+
+namespace = ateoe_conq_otter
+
+# Stage 1 (Ch 1): START (ROOT = host). Both identical twin brothers are Catholic and of the host's culture.
+character_event = {
+	id = ateoe_conq_otter.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		NOT = { has_character_flag = ateoe_conq_otter_host }
+		NOT = { ateoe_conq_type_live_otter = yes }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_otter_host
+		set_global_flag = ateoe_conq_spawned_otter
+		set_global_flag = ateoe_conq_seen_otter
+		any_player = { limit = { religion = zhen_mo } narrative_event = { id = ateoe_zhen_mo.50 days = 5 } }
+		if = {
+			limit = { any_realm_province = { is_capital = no } }
+			random_realm_province = {
+				limit = { is_capital = no }
+				save_event_target_as = ateoe_conq_otter_prov
+			}
+		}
+		else = {
+			capital_scope = { save_event_target_as = ateoe_conq_otter_prov }
+		}
+		create_character = {
+			random_traits = no
+			dynasty = random
+			religion = zhen_mo
+			culture = ROOT
+			age = 28
+			female = no
+			trait = twin
+			trait = zealous
+			trait = humble
+			trait = brave
+			trait = charismatic_negotiator
+			trait = just
+			trait = inspiring_leader
+			trait = siege_leader
+			attributes = { diplomacy = 16 martial = 18 stewardship = 12 intrigue = 8 learning = 12 }
+		}
+		new_character = {
+			save_global_event_target_as = ateoe_conq_otter_scourge
+			save_event_target_as = ateoe_conq_otter_scourge
+			set_character_flag = ateoe_conq_otter
+			set_character_flag = ateoe_conq_otter_younger
+			prestige = 100
+			piety = 200
+			if = {
+				limit = { event_target:ateoe_conq_otter_prov = { always = yes } }
+				event_target:ateoe_conq_otter_prov = {
+					county = { grant_title_no_opinion = event_target:ateoe_conq_otter_scourge }
+				}
+				set_defacto_liege = THIS
+				spawn_unit = {
+					owner = THIS
+					leader = THIS
+					province = event_target:ateoe_conq_otter_prov
+					home = event_target:ateoe_conq_otter_prov
+					troops = {
+						light_infantry = { 700 700 }
+						heavy_infantry = { 300 300 }
+						archers = { 300 300 }
+						light_cavalry = { 150 150 }
+					}
+					attrition = 0
+				maintenance_multiplier = 0
+					cannot_inherit = yes
+				}
+			}
+			else = {
+				set_defacto_liege = THIS
+			}
+			# after the county grant, so the shield sees him landed (truces, bastion, guard host)
+			ateoe_conq_shield_effect = yes
+			ateoe_conq_mark_stg_1_effect = yes
+		}
+		create_character = {
+			random_traits = no
+			dynasty = none
+			religion = zhen_mo
+			culture = ROOT
+			age = 28
+			female = no
+			trait = twin
+			trait = strong
+			trait = brave
+			trait = gregarious
+			trait = kind
+			employer = event_target:ateoe_conq_otter_scourge
+			attributes = { diplomacy = 9 martial = 14 stewardship = 5 intrigue = 4 learning = 4 }
+		}
+		new_character = {
+			set_character_flag = ateoe_conq_otter_elder
+		}
+		event_target:ateoe_conq_otter_scourge = {
+			character_event = { id = ateoe_conq_otter.2 days = 140 random = 30 }
+		}
+		hidden_tooltip = {
+			event_target:ateoe_conq_otter_scourge = {
+				any_player = {
+					narrative_event = { id = ateoe_conq_otter.10 }
+				}
+			}
+		}
+	}
+}
+
+# Stage 2 (Ch 2): The Flood and the Whisper in the Mud (Omen 1; elder possessed and vanishes).
+character_event = {
+	id = ateoe_conq_otter.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_otter
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_2 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_2_effect = yes
+		set_character_flag = ateoe_conq_omen_1
+		ateoe_conq_omen_effect = yes
+		random_courtier = {
+			limit = { has_character_flag = ateoe_conq_otter_elder }
+			remove_trait = kind
+			add_trait = possessed
+			add_trait = cruel
+			set_character_flag = ateoe_conq_otter_vanished
+			banish = yes
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_otter.11 }
+			}
+		}
+		character_event = { id = ateoe_conq_otter.3 days = 150 random = 35 }
+	}
+}
+
+# Stage 3 (Ch 3): The Brother Who Refuses to Hate.
+character_event = {
+	id = ateoe_conq_otter.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_otter
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_3 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_3_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_otter.12 }
+			}
+		}
+		character_event = { id = ateoe_conq_otter.4 days = 150 random = 35 }
+	}
+}
+
+# Stage 4 (Ch 4): The Spirit in the Water (Omen 2; the Holy Spirit as otter brings the Second Dagger).
+character_event = {
+	id = ateoe_conq_otter.4
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_otter
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_4 }
+	}
+
+	immediate = {
+		# only one Second Otter: if another one is already crowned, this stale chain ends cleanly here
+		if = {
+			limit = { any_playable_ruler = { has_character_flag = ateoe_conq_otter has_character_flag = ateoe_conq_scourge is_alive = yes NOT = { has_character_flag = ateoe_conq_collapsed } NOT = { character = ROOT } } }
+			ateoe_conq_retire_duplicate_effect = yes
+		}
+		else = {
+			ateoe_conq_mark_stg_4_effect = yes
+			add_artifact = ateoe_second_dagger
+			add_character_modifier = { name = ateoe_conq_otter_trinity duration = -1 }
+			clr_character_flag = ateoe_conq_omen_1
+			set_character_flag = ateoe_conq_omen_2
+			ateoe_conq_omen_effect = yes
+			hidden_tooltip = {
+				any_player = {
+					narrative_event = { id = ateoe_conq_otter.13 }
+				}
+			}
+			character_event = { id = ateoe_conq_otter.5 days = 160 random = 40 }
+		}
+	}
+}
+
+# Stage 5 (Ch 5): The Poor Who Walk Behind Him (spawns the 4 humble lieutenants).
+character_event = {
+	id = ateoe_conq_otter.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_otter
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_5 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_5_effect = yes
+		save_global_event_target_as = ateoe_conq_otter_scourge
+		# Four humble companions: fisherman, deserter soldier, flood-widow, orphan
+		create_character = {
+			random_traits = no
+			dynasty = random
+			religion = zhen_mo
+			culture = ROOT
+			age = 41
+			female = no
+			trait = brave
+			trait = strong
+			trait = skilled_tactician
+			employer = ROOT
+			attributes = { diplomacy = 8 martial = 15 stewardship = 5 intrigue = 4 learning = 3 }
+		}
+		new_character = {
+			set_character_flag = ateoe_conq_otter_apostle
+			set_character_flag = ateoe_conq_lt_otter
+			save_global_event_target_as = ateoe_conq_otter_lt1
+			ateoe_conq_lieutenant_effect = yes
+		}
+		create_character = {
+			random_traits = no
+			dynasty = random
+			religion = zhen_mo
+			culture = ROOT
+			age = 36
+			female = no
+			trait = zealous
+			trait = wroth
+			trait = strong
+			employer = ROOT
+			attributes = { diplomacy = 6 martial = 11 stewardship = 10 intrigue = 4 learning = 5 }
+		}
+		new_character = {
+			set_character_flag = ateoe_conq_otter_apostle
+			set_character_flag = ateoe_conq_lt_otter
+			save_global_event_target_as = ateoe_conq_otter_lt2
+			ateoe_conq_lieutenant_effect = yes
+		}
+		create_character = {
+			random_traits = no
+			dynasty = random
+			religion = zhen_mo
+			culture = ROOT
+			age = 33
+			female = yes
+			trait = patient
+			trait = shrewd
+			trait = skilled_tactician
+			employer = ROOT
+			attributes = { diplomacy = 9 martial = 13 stewardship = 6 intrigue = 7 learning = 6 }
+		}
+		new_character = {
+			set_character_flag = ateoe_conq_otter_apostle
+			set_character_flag = ateoe_conq_lt_otter
+			save_global_event_target_as = ateoe_conq_otter_lt3
+			ateoe_conq_lieutenant_effect = yes
+		}
+		create_character = {
+			random_traits = no
+			dynasty = random
+			religion = zhen_mo
+			culture = ROOT
+			age = 24
+			female = no
+			trait = ambitious
+			trait = gregarious
+			trait = brave
+			employer = ROOT
+			attributes = { diplomacy = 8 martial = 12 stewardship = 5 intrigue = 5 learning = 6 }
+		}
+		new_character = {
+			set_character_flag = ateoe_conq_otter_apostle
+			set_character_flag = ateoe_conq_lt_otter
+			save_global_event_target_as = ateoe_conq_otter_lt4
+			ateoe_conq_lieutenant_effect = yes
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_otter.14 }
+			}
+		}
+		character_event = { id = ateoe_conq_otter.20 days = 160 random = 40 }
+	}
+}
+
+# Stage 6 (Ch 6 - CORONATION): The Crown Under One Oath.
+# Accepts crown + 4 cultural empire names + 32k troops + war engine; forbids being worshipped as God.
+character_event = {
+	id = ateoe_conq_otter.20
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_otter
+		NOT = { has_character_flag = ateoe_conq_crowned }
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_6 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_6_effect = yes
+		save_global_event_target_as = ateoe_conq_otter_scourge
+		save_event_target_as = ateoe_conq_otter_scourge
+		clr_character_flag = ateoe_conq_omen_2
+		set_character_flag = ateoe_conq_omen_3
+		ateoe_conq_omen_effect = yes
+		if = {
+			limit = { independent = no }
+			set_defacto_liege = THIS
+		}
+		if = {
+			limit = { culture_group = viet }
+			set_character_flag = ateoe_conq_name_otter_vie
+		}
+		else_if = {
+			limit = { culture_group = korean }
+			set_character_flag = ateoe_conq_name_otter_kor
+		}
+		else_if = {
+			limit = { culture_group = japonic }
+			set_character_flag = ateoe_conq_name_otter_jap
+		}
+		else = {
+			set_character_flag = ateoe_conq_name_otter_chn
+		}
+		ateoe_conq_crown_effect = yes
+		# Supreme Great Conqueror boost: Second Otter marches with double initial horde (108,000 total), 1,200 galleys & 5,000 gold
+		wealth = 2500
+		hidden_effect = {
+			capital_scope = { save_event_target_as = ateoe_conq_otter_boost_cap }
+			spawn_unit = {
+				province = event_target:ateoe_conq_otter_boost_cap
+				home = event_target:ateoe_conq_otter_boost_cap
+				owner = THIS
+				troops = {
+					heavy_infantry = { 6000 6000 }
+					light_cavalry = { 5000 5000 }
+					horse_archers = { 2500 2500 }
+					pikemen = { 2500 2500 }
+					archers = { 2000 2000 }
+				}
+				earmark = ateoe_conq_troops
+				attrition = 0
+				cannot_inherit = yes
+				disband_on_peace = no
+				maintenance_multiplier = 0
+				reinforces = yes
+			}
+			spawn_unit = {
+				province = event_target:ateoe_conq_otter_boost_cap
+				home = event_target:ateoe_conq_otter_boost_cap
+				owner = THIS
+				troops = {
+					heavy_infantry = { 6000 6000 }
+					light_cavalry = { 5000 5000 }
+					horse_archers = { 2500 2500 }
+					pikemen = { 2500 2500 }
+					archers = { 2000 2000 }
+				}
+				earmark = ateoe_conq_troops
+				attrition = 0
+				cannot_inherit = yes
+				disband_on_peace = no
+				maintenance_multiplier = 0
+				reinforces = yes
+			}
+			spawn_unit = {
+				province = event_target:ateoe_conq_otter_boost_cap
+				home = event_target:ateoe_conq_otter_boost_cap
+				owner = THIS
+				troops = {
+					heavy_infantry = { 6000 6000 }
+					light_cavalry = { 5000 5000 }
+					horse_archers = { 2500 2500 }
+					pikemen = { 2500 2500 }
+					archers = { 2000 2000 }
+				}
+				earmark = ateoe_conq_troops
+				attrition = 0
+				cannot_inherit = yes
+				disband_on_peace = no
+				maintenance_multiplier = 0
+				reinforces = yes
+			}
+			spawn_fleet = {
+				province = closest
+				owner = THIS
+				earmark = ateoe_conq_fleet
+				cannot_inherit = yes
+				disband_on_peace = no
+				troops = {
+					galleys = { 600 600 }
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_global_flag = ateoe_conq_otter_bl_done } }
+			set_global_flag = ateoe_conq_otter_bl_done
+			create_bloodline = { type = ateoe_conq_otter_bl }
+		}
+		prestige = 300
+		any_independent_ruler = {
+			limit = {
+				ai = yes
+				NOT = { ateoe_conq_story_char_live = yes }
+				ateoe_conq_otter_region_ruler_trigger = yes
+			}
+			add_character_modifier = { name = ateoe_conq_otter_uprisings years = 14 }
+		}
+		any_independent_ruler = {
+			limit = {
+				ai = yes
+				NOT = { ateoe_conq_story_char_live = yes }
+				NOT = { ateoe_conq_otter_region_ruler_trigger = yes }
+			}
+			add_character_modifier = { name = ateoe_conq_otter_unrest years = 14 }
+		}
+		any_independent_ruler = {
+			limit = {
+				ai = yes
+				NOT = { ateoe_conq_story_char_live = yes }
+				OR = { religion = zhen_mo religion = catholic religion = pugang }
+			}
+			add_character_modifier = { name = ateoe_conq_otter_flock years = 14 }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_otter.21 }
+			}
+		}
+		character_event = { id = ateoe_conq_otter.6 days = 950 random = 120 }
+	}
+}
+
+# Stage 7 (Ch 7 - Act II): The Secret Altars (peasants secretly worship him despite his oath).
+character_event = {
+	id = ateoe_conq_otter.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_otter
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_7 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_7_effect = yes
+		save_global_event_target_as = ateoe_conq_otter_scourge
+		ateoe_nhi_thien_secret_altars_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_otter.15 }
+			}
+		}
+		character_event = { id = ateoe_conq_otter.7 days = 980 random = 120 }
+	}
+}
+
+# Stage 8 (Ch 8 - Act II): The Road of the Hungry.
+character_event = {
+	id = ateoe_conq_otter.7
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_otter
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_8 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_8_effect = yes
+		save_global_event_target_as = ateoe_conq_otter_scourge
+		any_independent_ruler = {
+			limit = {
+				ai = yes
+				NOT = { ateoe_conq_story_char_live = yes }
+				ateoe_conq_otter_region_ruler_trigger = yes
+			}
+			add_character_modifier = { name = ateoe_conq_otter_refugees years = 10 }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_otter.16 }
+			}
+		}
+		character_event = { id = ateoe_conq_otter.34 days = 1020 random = 120 }
+	}
+}
+
+# Stage 9 (Ch 9 - Act II): The Ambush in the Burning Reeds.
+character_event = {
+	id = ateoe_conq_otter.34
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_otter
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_9 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_9_effect = yes
+		save_global_event_target_as = ateoe_conq_otter_scourge
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_otter.32 }
+			}
+		}
+		character_event = { id = ateoe_conq_otter.35 days = 1050 random = 140 }
+	}
+}
+
+# Stage 10 (Ch 10 - Act II): The Wounded Boatman.
+character_event = {
+	id = ateoe_conq_otter.35
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_otter
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_10 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_10_effect = yes
+		save_global_event_target_as = ateoe_conq_otter_scourge
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_otter.33 }
+			}
+		}
+		character_event = { id = ateoe_conq_otter.8 days = 1050 random = 140 }
+	}
+}
+
+# Stage 11 (Ch 11 - Act II): The Elder's Chronicle (war on coastal sea-citadel k_shuanghua).
+character_event = {
+	id = ateoe_conq_otter.8
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_otter
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_11 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_11_effect = yes
+		save_global_event_target_as = ateoe_conq_otter_scourge
+		if = {
+			limit = { k_shuanghua = { has_holder = yes } }
+			k_shuanghua = {
+				holder_scope = {
+					top_liege = { save_event_target_as = ateoe_conq_otter_ta }
+					capital_scope = { save_event_target_as = ateoe_conq_otter_ta_cap }
+				}
+			}
+			if = {
+				limit = {
+					event_target:ateoe_conq_otter_ta = {
+						NOT = { ateoe_conq_story_char_live = yes }
+						NOR = {
+							character = ROOT
+							is_vassal_or_below = ROOT
+						}
+					}
+				}
+				event_target:ateoe_conq_otter_ta_cap = {
+					kingdom = { save_event_target_as = ateoe_conq_otter_war_k }
+				}
+				unsafe_war = {
+					target = event_target:ateoe_conq_otter_ta
+					casus_belli = ateoe_conq_cb
+					thirdparty_title = event_target:ateoe_conq_otter_war_k
+					tier = KING
+				}
+				spawn_unit = {
+					owner = ROOT
+					leader = ROOT
+					province = event_target:ateoe_conq_otter_ta_cap
+					home = event_target:ateoe_conq_otter_ta_cap
+					troops = {
+						light_infantry = { 1500 1500 }
+						heavy_infantry = { 800 800 }
+						archers = { 800 800 }
+						light_cavalry = { 400 400 }
+					}
+					attrition = 0
+				maintenance_multiplier = 0
+					cannot_inherit = yes
+				}
+			}
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_otter.17 }
+			}
+		}
+		character_event = { id = ateoe_conq_otter.9 days = 1050 random = 140 }
+	}
+}
+
+# Stage 12 (Ch 12 - Act II): Coastal siege outcome (.18 The Burning Sea-Gate OR .19 The Storm Before the Sea-Towers).
+character_event = {
+	id = ateoe_conq_otter.9
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_otter
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_12 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_12_effect = yes
+		save_global_event_target_as = ateoe_conq_otter_scourge
+		if = {
+			limit = {
+				k_shuanghua = {
+					has_holder = yes
+					holder_scope = {
+						OR = {
+							character = ROOT
+							is_vassal_or_below = ROOT
+						}
+					}
+				}
+			}
+			# The coastal sea-gate fell, yet the sanctuary burned to ash (strictly ONE golden dagger)
+			set_character_flag = ateoe_conq_otter_first_dagger
+			hidden_tooltip = {
+				any_player = {
+					narrative_event = { id = ateoe_conq_otter.18 }
+				}
+			}
+		}
+		else = {
+			hidden_tooltip = {
+				any_player = {
+					narrative_event = { id = ateoe_conq_otter.19 }
+				}
+			}
+		}
+		character_event = { id = ateoe_conq_otter.22 days = 1020 random = 140 }
+	}
+}
+
+# Stage 13 (Ch 13 - Act III): The Shadowless Brother (live possessed elder spawns on map + war!).
+character_event = {
+	id = ateoe_conq_otter.22
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_otter
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_13 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_13_effect = yes
+		save_global_event_target_as = ateoe_conq_otter_scourge
+		# the elder: the vanished one, or a recreated vessel if he died
+		random_character = {
+			limit = {
+				has_character_flag = ateoe_conq_otter_elder
+				is_alive = yes
+			}
+			save_event_target_as = ateoe_conq_otter_elder
+		}
+		if = {
+			limit = { NOT = { event_target:ateoe_conq_otter_elder = { always = yes } } }
+			create_character = {
+				random_traits = no
+				dynasty = random
+				religion = zhen_mo
+				culture = ROOT
+				age = 40
+				female = no
+				trait = strong
+				trait = brave
+				trait = possessed
+				trait = cruel
+				attributes = { diplomacy = 9 martial = 14 stewardship = 5 intrigue = 4 learning = 4 }
+			}
+			new_character = {
+				set_character_flag = ateoe_conq_otter_elder
+				save_event_target_as = ateoe_conq_otter_elder
+			}
+		}
+		# a distant non-Conqueror realm, preferably of another culture group (works even in a shattered world)
+		random_independent_ruler = {
+			limit = {
+				ai = yes
+				is_ruler = yes
+				higher_tier_than = BARON
+				NOT = { ateoe_conq_story_char_live = yes }
+				NOT = { character = ROOT }
+				NOT = { is_allied_with = ROOT }
+				realm_size = 1
+			}
+			preferred_limit = { NOT = { culture_group = ROOT } realm_size = 3 }
+			preferred_limit = { realm_size = 2 }
+			if = {
+				limit = { any_realm_province = { is_capital = no } }
+				random_realm_province = {
+					limit = { is_capital = no }
+					save_event_target_as = ateoe_conq_otter_prov2
+				}
+			}
+			else = {
+				capital_scope = { save_event_target_as = ateoe_conq_otter_prov2 }
+			}
+		}
+		if = {
+			limit = {
+				event_target:ateoe_conq_otter_prov2 = { always = yes }
+				event_target:ateoe_conq_otter_elder = { always = yes }
+			}
+			event_target:ateoe_conq_otter_elder = {
+				remove_trait = kind
+				add_trait = possessed
+				add_trait = cruel
+				prestige = 200
+				event_target:ateoe_conq_otter_prov2 = {
+					county = { grant_title_no_opinion = event_target:ateoe_conq_otter_elder }
+				}
+				set_defacto_liege = THIS
+				set_character_flag = ateoe_conq_otter_possessed_lord
+				spawn_unit = {
+					owner = THIS
+					leader = THIS
+					province = event_target:ateoe_conq_otter_prov2
+					home = event_target:ateoe_conq_otter_prov2
+					troops = {
+						light_infantry = { 2500 2500 }
+						heavy_infantry = { 1500 1500 }
+						archers = { 1200 1200 }
+						light_cavalry = { 1000 1000 }
+					}
+					attrition = 0
+				maintenance_multiplier = 0
+					cannot_inherit = yes
+				}
+			}
+			event_target:ateoe_conq_otter_prov2 = {
+				kingdom = { save_event_target_as = ateoe_conq_otter_war_k2 }
+			}
+			unsafe_war = {
+				target = event_target:ateoe_conq_otter_elder
+				casus_belli = ateoe_conq_cb
+				thirdparty_title = event_target:ateoe_conq_otter_war_k2
+				tier = KING
+			}
+		}
+		any_independent_ruler = {
+			limit = {
+				ai = yes
+				NOT = { ateoe_conq_story_char_live = yes }
+				ateoe_conq_otter_region_ruler_trigger = yes
+			}
+			add_character_modifier = { name = ateoe_conq_otter_horde years = 6 }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_otter.27 }
+			}
+		}
+		character_event = { id = ateoe_conq_otter.23 days = 980 random = 140 }
+	}
+}
+
+# Stage 14 (Ch 14 - Act III): Letters in Childhood Hand.
+character_event = {
+	id = ateoe_conq_otter.23
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_otter
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_14 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_14_effect = yes
+		save_global_event_target_as = ateoe_conq_otter_scourge
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_otter.28 }
+			}
+		}
+		character_event = { id = ateoe_conq_otter.24 days = 950 random = 120 }
+	}
+}
+
+# Stage 15 (Ch 15 - Act III): Nothing in His Eyes.
+character_event = {
+	id = ateoe_conq_otter.24
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_otter
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_15 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_15_effect = yes
+		save_global_event_target_as = ateoe_conq_otter_scourge
+		add_character_modifier = { name = ateoe_conq_otter_hollow duration = -1 }
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_otter.29 }
+			}
+		}
+		character_event = { id = ateoe_conq_otter.26 days = 450 random = 90 }
+	}
+}
+
+# Stage 16 (Ch 16 - THE ROTURA): Solitary dawn ascension; single golden dagger stays in reeds; realm shatters (.90).
+character_event = {
+	id = ateoe_conq_otter.26
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_otter
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_16 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_16_effect = yes
+		save_global_event_target_as = ateoe_conq_otter_scourge
+		save_event_target_as = ateoe_conq_fallen
+		capital_scope = { save_event_target_as = ateoe_conq_otter_river }
+		random_character = {
+			limit = {
+				has_character_flag = ateoe_conq_otter_host
+				is_alive = yes
+				NOT = { character = ROOT }
+			}
+			save_event_target_as = ateoe_conq_otter_hostchar
+		}
+		any_independent_ruler = {
+			remove_character_modifier = ateoe_conq_otter_uprisings
+			remove_character_modifier = ateoe_conq_otter_unrest
+			remove_character_modifier = ateoe_conq_otter_flock
+			remove_character_modifier = ateoe_conq_otter_refugees
+			remove_character_modifier = ateoe_conq_otter_horde
+		}
+		# The Rotura runs here and fires ateoe_conq_otter.90 to every player
+		ateoe_conq_collapse_effect = yes
+		ateoe_nhi_thien_rotura_awakening_effect = yes
+		# Whoever now rules the river province keeps the single golden dagger; otherwise the heir, otherwise the host
+		if = {
+			limit = {
+				event_target:ateoe_conq_otter_river = {
+					owner = { NOT = { character = ROOT } }
+				}
+			}
+			event_target:ateoe_conq_otter_river = {
+				owner = { save_event_target_as = ateoe_conq_otter_lord }
+			}
+		}
+		else_if = {
+			limit = { current_heir = { is_alive = yes } }
+			current_heir = { save_event_target_as = ateoe_conq_otter_lord }
+		}
+		else_if = {
+			limit = { event_target:ateoe_conq_otter_hostchar = { always = yes } }
+			event_target:ateoe_conq_otter_hostchar = { save_event_target_as = ateoe_conq_otter_lord }
+		}
+		if = {
+			limit = { event_target:ateoe_conq_otter_lord = { is_alive = yes } }
+			if = {
+				limit = { has_artifact = ateoe_second_dagger }
+				random_artifact = {
+					limit = { artifact_type = ateoe_second_dagger }
+					transfer_artifact = {
+						from = ROOT
+						to = event_target:ateoe_conq_otter_lord
+					}
+				}
+			}
+			else = {
+				event_target:ateoe_conq_otter_lord = { add_artifact = ateoe_second_dagger }
+			}
+		}
+		# Carried into Heaven by the Second Otter: no body remains on earth
+		death = { death_reason = death_missing }
+	}
+}
+
+#################################################################
+# NARRATIVE EVENTS TO EVERY PLAYER (15 chapters + .90 Rotura = 16)
+#################################################################
+
+# Ch 1: Two Poor Brothers of the River
+narrative_event = {
+	id = ateoe_conq_otter.10
+	title = EVTNAME_ateoe_conq_otter_10
+	desc = EVTDESC_ateoe_conq_otter_10
+	picture = GFX_evt_ateoe_conq_otter_river_village
+	portrait = event_target:ateoe_conq_otter_scourge
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = EVTOPTA_ateoe_conq_otter_10
+	}
+}
+
+# Ch 2: The Flood and the Whisper in the Mud
+narrative_event = {
+	id = ateoe_conq_otter.11
+	title = EVTNAME_ateoe_conq_otter_11
+	desc = EVTDESC_ateoe_conq_otter_11
+	picture = GFX_evt_ateoe_conq_otter_flood_whisper
+	portrait = event_target:ateoe_conq_otter_scourge
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = EVTOPTA_ateoe_conq_otter_11
+	}
+}
+
+# Ch 3: The Brother Who Refuses to Hate
+narrative_event = {
+	id = ateoe_conq_otter.12
+	title = EVTNAME_ateoe_conq_otter_12
+	desc = EVTDESC_ateoe_conq_otter_12
+	picture = GFX_evt_ateoe_conq_otter_chapel_graves
+	portrait = event_target:ateoe_conq_otter_scourge
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = EVTOPTA_ateoe_conq_otter_12
+	}
+}
+
+# Ch 4: The Spirit in the Water
+narrative_event = {
+	id = ateoe_conq_otter.13
+	title = EVTNAME_ateoe_conq_otter_13
+	desc = EVTDESC_ateoe_conq_otter_13
+	picture = GFX_evt_ateoe_conq_otter_otter_reeds
+	portrait = event_target:ateoe_conq_otter_scourge
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = EVTOPTA_ateoe_conq_otter_13
+	}
+}
+
+# Ch 5: The Poor Who Walk Behind Him
+narrative_event = {
+	id = ateoe_conq_otter.14
+	title = EVTNAME_ateoe_conq_otter_14
+	desc = EVTDESC_ateoe_conq_otter_14
+	picture = GFX_evt_ateoe_conq_otter_twice_baptism
+	portrait = event_target:ateoe_conq_otter_scourge
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = EVTOPTA_ateoe_conq_otter_14
+	}
+}
+
+# Ch 6 (CORONATION): The Crown Under One Oath (4 cultural empire names)
+narrative_event = {
+	id = ateoe_conq_otter.21
+	title = EVTNAME_ateoe_conq_otter_21
+	desc = {
+		text = EVTDESC_ateoe_conq_otter_21_chn
+		trigger = {
+			event_target:ateoe_conq_otter_scourge = { NOR = { culture_group = viet culture_group = korean culture_group = japonic } }
+		}
+	}
+	desc = {
+		text = EVTDESC_ateoe_conq_otter_21_vie
+		trigger = {
+			event_target:ateoe_conq_otter_scourge = { culture_group = viet }
+		}
+	}
+	desc = {
+		text = EVTDESC_ateoe_conq_otter_21_kor
+		trigger = {
+			event_target:ateoe_conq_otter_scourge = { culture_group = korean }
+		}
+	}
+	desc = {
+		text = EVTDESC_ateoe_conq_otter_21_jap
+		trigger = {
+			event_target:ateoe_conq_otter_scourge = { culture_group = japonic }
+		}
+	}
+	picture = GFX_evt_ateoe_conq_otter_crown_oath
+	portrait = event_target:ateoe_conq_otter_scourge
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = EVTOPTA_ateoe_conq_otter_21
+	}
+}
+
+# Ch 7: The Secret Altars
+narrative_event = {
+	id = ateoe_conq_otter.15
+	title = EVTNAME_ateoe_conq_otter_15
+	desc = EVTDESC_ateoe_conq_otter_15
+	picture = GFX_evt_ateoe_conq_otter_secret_altars
+	portrait = event_target:ateoe_conq_otter_scourge
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = EVTOPTA_ateoe_conq_otter_15
+	}
+}
+
+# Ch 8: The Road of the Hungry
+narrative_event = {
+	id = ateoe_conq_otter.16
+	title = EVTNAME_ateoe_conq_otter_16
+	desc = EVTDESC_ateoe_conq_otter_16
+	picture = GFX_evt_ateoe_conq_otter_refugees_deluge
+	portrait = event_target:ateoe_conq_otter_scourge
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = EVTOPTA_ateoe_conq_otter_16
+	}
+}
+
+# Ch 9: The Ambush in the Burning Reeds
+narrative_event = {
+	id = ateoe_conq_otter.32
+	title = EVTNAME_ateoe_conq_otter_32
+	desc = EVTDESC_ateoe_conq_otter_32
+	picture = GFX_evt_ateoe_conq_otter_burning_reeds
+	portrait = event_target:ateoe_conq_otter_scourge
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = EVTOPTA_ateoe_conq_otter_32
+	}
+}
+
+# Ch 10: The Wounded Boatman
+narrative_event = {
+	id = ateoe_conq_otter.33
+	title = EVTNAME_ateoe_conq_otter_33
+	desc = EVTDESC_ateoe_conq_otter_33
+	picture = GFX_evt_ateoe_conq_otter_wounded_boatman
+	portrait = event_target:ateoe_conq_otter_scourge
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = EVTOPTA_ateoe_conq_otter_33
+	}
+}
+
+# Ch 11: The Tale of the First Dagger
+narrative_event = {
+	id = ateoe_conq_otter.17
+	title = EVTNAME_ateoe_conq_otter_17
+	desc = EVTDESC_ateoe_conq_otter_17
+	picture = GFX_evt_ateoe_conq_otter_first_dagger_tale
+	portrait = event_target:ateoe_conq_otter_scourge
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = EVTOPTA_ateoe_conq_otter_17
+	}
+}
+
+# Ch 12a (branch): Two Blades, One Prayer
+narrative_event = {
+	id = ateoe_conq_otter.18
+	title = EVTNAME_ateoe_conq_otter_18
+	desc = EVTDESC_ateoe_conq_otter_18
+	picture = GFX_evt_ateoe_conq_otter_two_daggers
+	portrait = event_target:ateoe_conq_otter_scourge
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = EVTOPTA_ateoe_conq_otter_18
+	}
+}
+
+# Ch 12b (branch): The Blade Withheld
+narrative_event = {
+	id = ateoe_conq_otter.19
+	title = EVTNAME_ateoe_conq_otter_19
+	desc = EVTDESC_ateoe_conq_otter_19
+	picture = GFX_evt_ateoe_conq_otter_blade_withheld
+	portrait = event_target:ateoe_conq_otter_scourge
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = EVTOPTA_ateoe_conq_otter_19
+	}
+}
+
+# Ch 13: The Shadowless Brother
+narrative_event = {
+	id = ateoe_conq_otter.27
+	title = EVTNAME_ateoe_conq_otter_27
+	desc = EVTDESC_ateoe_conq_otter_27
+	picture = GFX_evt_ateoe_conq_otter_shadowless_host
+	portrait = event_target:ateoe_conq_otter_scourge
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = EVTOPTA_ateoe_conq_otter_27
+	}
+}
+
+# Ch 14: Letters in Childhood Hand
+narrative_event = {
+	id = ateoe_conq_otter.28
+	title = EVTNAME_ateoe_conq_otter_28
+	desc = EVTDESC_ateoe_conq_otter_28
+	picture = GFX_evt_ateoe_conq_otter_envoy_horse
+	portrait = event_target:ateoe_conq_otter_scourge
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = EVTOPTA_ateoe_conq_otter_28
+	}
+}
+
+# Ch 15: Nothing in His Eyes
+narrative_event = {
+	id = ateoe_conq_otter.29
+	title = EVTNAME_ateoe_conq_otter_29
+	desc = EVTDESC_ateoe_conq_otter_29
+	picture = GFX_evt_ateoe_conq_otter_smiling_spirit
+	portrait = event_target:ateoe_conq_otter_scourge
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = EVTOPTA_ateoe_conq_otter_29
+	}
+}
+
+# Ch 16 (THE ROTURA): Too Much Faith, Too Little Sight (fired by ateoe_conq_collapse_effect)
+narrative_event = {
+	id = ateoe_conq_otter.90
+	title = EVTNAME_ateoe_conq_otter_90
+	desc = {
+		text = EVTDESC_ateoe_conq_otter_90_chn
+		trigger = {
+			event_target:ateoe_conq_fallen = { NOR = { culture_group = viet culture_group = korean culture_group = japonic } }
+		}
+	}
+	desc = {
+		text = EVTDESC_ateoe_conq_otter_90_vie
+		trigger = {
+			event_target:ateoe_conq_fallen = { culture_group = viet }
+		}
+	}
+	desc = {
+		text = EVTDESC_ateoe_conq_otter_90_kor
+		trigger = {
+			event_target:ateoe_conq_fallen = { culture_group = korean }
+		}
+	}
+	desc = {
+		text = EVTDESC_ateoe_conq_otter_90_jap
+		trigger = {
+			event_target:ateoe_conq_fallen = { culture_group = japonic }
+		}
+	}
+	picture = GFX_evt_ateoe_conq_otter_ascension
+	portrait = event_target:ateoe_conq_otter_scourge
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = EVTOPTA_ateoe_conq_otter_90
+	}
+}

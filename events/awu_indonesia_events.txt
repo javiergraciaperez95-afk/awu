@@ -1,0 +1,622 @@
+# A World Unmade - Indonesia (No Papua) 6-Front Reactive Events
+# 100% Event-Driven via on_actions & CBs (ZERO new decisions, ZERO MTTH, ZERO mortal-char timers).
+
+namespace = awu_indo
+
+# ============================================================================
+# FRONT 1: JAVA CAULDRON & SUMPAH PALAPA (.100, .110, .120, .121)
+# ============================================================================
+# .100 - Mataram (Kebatinan) vs Majapahit (Wali Songo) Hegemony Pulse (on_five_year_pulse)
+character_event = {
+	id = awu_indo.100
+	title = EVTNAME_awu_indo_100
+	desc = EVTDESC_awu_indo_100
+	picture = GFX_evt_ateoe_gov_kraton_court
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_jaw_mataraman
+			has_landed_title = k_jaw_majapahit_blambangan
+		}
+		NOT = { has_character_modifier = awu_indo_java_wayang_fervor }
+		NOT = { has_character_modifier = awu_indo_java_river_trade }
+	}
+
+	# Option A: Rally kraton mystics and wayang judges for Javanese supremacy
+	option = {
+		name = EVTOPTA_awu_indo_100
+		ai_chance = { factor = 65 }
+		prestige = 130
+		piety = 100
+		add_character_modifier = { name = awu_indo_java_wayang_fervor years = 6 }
+		if = {
+			limit = { has_landed_title = k_jaw_mataraman k_jaw_majapahit_blambangan = { has_holder = yes holder_scope = { NOT = { character = ROOT } } } }
+			k_jaw_majapahit_blambangan = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_java_hegemony_feud who = ROOT }
+					reverse_opinion = { modifier = opinion_awu_java_hegemony_feud who = ROOT }
+				}
+			}
+		}
+		else_if = {
+			limit = { has_landed_title = k_jaw_majapahit_blambangan k_jaw_mataraman = { has_holder = yes holder_scope = { NOT = { character = ROOT } } } }
+			k_jaw_mataraman = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_java_hegemony_feud who = ROOT }
+					reverse_opinion = { modifier = opinion_awu_java_hegemony_feud who = ROOT }
+				}
+			}
+		}
+	}
+
+	# Option B: Tax the Solo and Brantas rice barges in quiet prosperity
+	option = {
+		name = EVTOPTB_awu_indo_100
+		ai_chance = { factor = 35 }
+		wealth = 120
+		add_character_modifier = { name = awu_indo_java_river_trade years = 6 }
+	}
+}
+
+# .110 - Sunda (Monas) & Demak (Semarang / Sam Poo Kong) Java Sea Ports (on_five_year_pulse)
+character_event = {
+	id = awu_indo.110
+	title = EVTNAME_awu_indo_110
+	desc = EVTDESC_awu_indo_110
+	picture = GFX_evt_ateoe_c2_restore_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_jaw_banten_jakarta
+			has_landed_title = k_jaw_pesisir_tengah
+		}
+		NOT = { has_character_modifier = awu_indo_java_sea_league }
+	}
+
+	option = {
+		name = EVTOPTA_awu_indo_110
+		ai_chance = { factor = 60 }
+		prestige = 110
+		add_character_modifier = { name = awu_indo_java_sea_league years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_indo_110
+		ai_chance = { factor = 40 }
+		wealth = 150
+	}
+}
+
+# .120 - Echo of the Sumpah Palapa when one Javanese realm reaches 45+ counties (on_yearly_pulse)
+character_event = {
+	id = awu_indo.120
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		NOT = { has_global_flag = awu_sumpah_palapa_awakened }
+		capital_scope = { empire = { title = e_awu_jawadwipa } }
+		e_awu_jawadwipa = {
+			ROOT = {
+				num_of_realm_counties = { value = 45 title = PREV }
+			}
+		}
+	}
+
+	immediate = {
+		set_global_flag = awu_sumpah_palapa_awakened
+		add_character_modifier = { name = awu_indo_sumpah_palapa_ambition years = 20 }
+		any_player = {
+			limit = {
+				capital_scope = {
+					OR = {
+						empire = { title = e_awu_suvarnadvipa }
+						empire = { title = e_awu_jawadwipa }
+						empire = { title = e_awu_tanjungpura }
+						empire = { title = e_awu_banda_especias }
+					}
+				}
+			}
+			narrative_event = { id = awu_indo.121 days = 2 }
+		}
+		# Alert key outer powers (Palembang, Makassar, Bali) to brace defensively
+		if = {
+			limit = { k_sri_palembang = { has_holder = yes holder_scope = { independent = yes NOT = { character = ROOT } } } }
+			k_sri_palembang = { holder_scope = { add_character_modifier = { name = awu_indo_outer_islands_vigil years = 12 } } }
+		}
+		if = {
+			limit = { k_mal_makassar = { has_holder = yes holder_scope = { independent = yes NOT = { character = ROOT } } } }
+			k_mal_makassar = { holder_scope = { add_character_modifier = { name = awu_indo_outer_islands_vigil years = 12 } } }
+		}
+		if = {
+			limit = { d_jaw_bali = { has_holder = yes holder_scope = { independent = yes NOT = { character = ROOT } } } }
+			d_jaw_bali = { holder_scope = { add_character_modifier = { name = awu_indo_outer_islands_vigil years = 12 } } }
+		}
+	}
+}
+
+narrative_event = {
+	id = awu_indo.121
+	title = EVTNAME_awu_indo_121
+	desc = EVTDESC_awu_indo_121
+	picture = GFX_evt_ateoe_gov_kraton_court
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_indo_121
+	}
+}
+
+# ============================================================================
+# FRONT 2: SUMATRA & THE MIRROR OF THE STRAITS (.200 Aceh/Riau, .210 Palembang)
+# ============================================================================
+character_event = {
+	id = awu_indo.200
+	title = EVTNAME_awu_indo_200
+	desc = EVTDESC_awu_indo_200
+	picture = GFX_evt_ateoe_c2_powers_fleet
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_sri_aceh
+			has_landed_title = k_sri_riau_jambi
+		}
+		NOT = { has_character_modifier = awu_indo_malacca_strait_raiders }
+		NOT = { has_character_modifier = awu_indo_sunda_strait_tolls }
+	}
+
+	option = {
+		name = EVTOPTA_awu_indo_200
+		ai_chance = { factor = 60 }
+		prestige = 120
+		add_character_modifier = { name = awu_indo_malacca_strait_raiders years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_indo_200
+		ai_chance = { factor = 40 }
+		wealth = 130
+		add_character_modifier = { name = awu_indo_sunda_strait_tolls years = 6 }
+	}
+}
+
+character_event = {
+	id = awu_indo.210
+	title = EVTNAME_awu_indo_210
+	desc = EVTDESC_awu_indo_210
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		has_landed_title = k_sri_palembang
+		NOT = { has_character_modifier = awu_indo_sunda_strait_tolls }
+	}
+
+	option = {
+		name = EVTOPTA_awu_indo_210
+		ai_chance = { factor = 60 }
+		wealth = 110
+		add_character_modifier = { name = awu_indo_sunda_strait_tolls years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_indo_210
+		ai_chance = { factor = 40 }
+		prestige = 130
+		add_character_modifier = { name = awu_indo_malacca_strait_raiders years = 5 }
+	}
+}
+
+# ============================================================================
+# FRONT 3: BORNEO - COASTAL BRUNEI, DAYAK AMBUSH & RIVERS (.300, .310, .320)
+# ============================================================================
+# .300 - Golden Port of Brunei Bay (compensates compact 3c Brunei with wealth & defense)
+character_event = {
+	id = awu_indo.300
+	title = EVTNAME_awu_indo_300
+	desc = EVTDESC_awu_indo_300
+	picture = GFX_evt_ateoe_c2_restore_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		has_landed_title = d_tan_brunei
+		NOT = { has_character_modifier = awu_indo_brunei_golden_port }
+	}
+
+	option = {
+		name = EVTOPTA_awu_indo_300
+		ai_chance = { factor = 75 }
+		wealth = 140
+		prestige = 100
+		add_character_modifier = { name = awu_indo_brunei_golden_port years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_indo_300
+		ai_chance = { factor = 25 }
+		prestige = 140
+		add_character_modifier = { name = awu_indo_malacca_strait_raiders years = 5 }
+	}
+}
+
+# .310 - Apo Kayan Dayak Ambush Defense (on_war_started: ROOT = Defender Apo Kayan, FROM = Attacker)
+character_event = {
+	id = awu_indo.310
+	title = EVTNAME_awu_indo_310
+	desc = EVTDESC_awu_indo_310
+	picture = GFX_evt_awu_07_temple_misty_mountain
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = d_tan_apo_kayan
+		religion = bungan
+		NOT = { has_character_modifier = awu_indo_apokayan_jungle_ambush }
+		FROM = {
+			OR = {
+				has_landed_title = k_tan_sarawak
+				has_landed_title = k_tan_pontianak
+				has_landed_title = k_tan_banjar
+				has_landed_title = k_tan_kutai
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_awu_indo_310
+		prestige = 100
+		add_character_modifier = { name = awu_indo_apokayan_jungle_ambush years = 4 }
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			earmark = awu_indo_dayak_ambush_militia
+			troops = {
+				archers = { 900 900 }
+				light_infantry = { 800 800 }
+				pikemen = { 300 300 }
+			}
+			attrition = 0.5
+			maintenance_multiplier = 0
+			disband_on_peace = yes
+			cannot_inherit = yes
+		}
+	}
+}
+
+# .320 - River Sultanates of Borneo (Pontianak, Banjar, Kutai)
+character_event = {
+	id = awu_indo.320
+	title = EVTNAME_awu_indo_320
+	desc = EVTDESC_awu_indo_320
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_tan_pontianak
+			has_landed_title = k_tan_banjar
+			has_landed_title = k_tan_kutai
+		}
+		NOT = { has_character_modifier = awu_indo_borneo_river_gold }
+	}
+
+	option = {
+		name = EVTOPTA_awu_indo_320
+		ai_chance = { factor = 65 }
+		wealth = 120
+		add_character_modifier = { name = awu_indo_borneo_river_gold years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_indo_320
+		ai_chance = { factor = 35 }
+		prestige = 130
+		piety = 80
+	}
+}
+
+# ============================================================================
+# FRONT 4: SPICE SEA & SULAWESI STEEL (.400 Ternate, .410 Makassar, .420 Buton/Minahasa)
+# ============================================================================
+character_event = {
+	id = awu_indo.400
+	title = EVTNAME_awu_indo_400
+	desc = EVTDESC_awu_indo_400
+	picture = GFX_evt_ateoe_c2_restore_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		has_landed_title = d_mal_ternate_tidore
+		NOT = { has_character_modifier = awu_indo_ternate_clove_bounty }
+	}
+
+	option = {
+		name = EVTOPTA_awu_indo_400
+		ai_chance = { factor = 70 }
+		wealth = 150
+		prestige = 120
+		add_character_modifier = { name = awu_indo_ternate_clove_bounty years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_indo_400
+		ai_chance = { factor = 30 }
+		wealth = 100
+		if = {
+			limit = { k_mal_makassar = { has_holder = yes holder_scope = { independent = yes NOT = { war_with = ROOT } } } }
+			k_mal_makassar = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_strait_accord who = ROOT }
+					reverse_opinion = { modifier = opinion_awu_strait_accord who = ROOT }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = awu_indo.410
+	title = EVTNAME_awu_indo_410
+	desc = EVTDESC_awu_indo_410
+	picture = GFX_evt_ateoe_conq_canoe_sulu_storm
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		has_landed_title = k_mal_makassar
+		NOT = { has_character_modifier = awu_indo_makassar_pinisi_fleet }
+	}
+
+	option = {
+		name = EVTOPTA_awu_indo_410
+		ai_chance = { factor = 65 }
+		prestige = 140
+		add_character_modifier = { name = awu_indo_makassar_pinisi_fleet years = 6 }
+		if = {
+			limit = { d_mal_ternate_tidore = { has_holder = yes holder_scope = { NOT = { character = ROOT } } } }
+			d_mal_ternate_tidore = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_spice_rivalry who = ROOT }
+					reverse_opinion = { modifier = opinion_awu_spice_rivalry who = ROOT }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_indo_410
+		ai_chance = { factor = 35 }
+		wealth = 130
+	}
+}
+
+character_event = {
+	id = awu_indo.420
+	title = EVTNAME_awu_indo_420
+	desc = EVTDESC_awu_indo_420
+	picture = GFX_evt_ateoe_c2_faith_church
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			AND = {
+				has_landed_title = d_mal_buton
+				NOT = { has_character_modifier = awu_indo_keris_emas_steel }
+			}
+			AND = {
+				has_landed_title = k_mal_manado
+				religion = concordanist
+				NOT = { has_character_modifier = awu_indo_timor_cross_shield }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_awu_indo_420
+		ai_chance = { factor = 65 }
+		piety = 120
+		if = {
+			limit = { has_landed_title = d_mal_buton }
+			add_character_modifier = { name = awu_indo_keris_emas_steel years = 6 }
+		}
+		else = {
+			add_character_modifier = { name = awu_indo_timor_cross_shield years = 6 }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_indo_420
+		ai_chance = { factor = 35 }
+		wealth = 120
+	}
+}
+
+# ============================================================================
+# FRONT 5: HINDU REDOUBT OF BALI & KEDIRI (.500)
+# ============================================================================
+character_event = {
+	id = awu_indo.500
+	title = EVTNAME_awu_indo_500
+	desc = EVTDESC_awu_indo_500
+	picture = GFX_evt_awu_06_temple_summer_winter
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	religion = tirthaist
+	trigger = {
+		OR = {
+			has_landed_title = d_jaw_bali
+			has_landed_title = d_jaw_malang_kediri
+		}
+		religion = tirthaist
+		NOT = { has_character_modifier = awu_indo_tirtha_temple_pact }
+	}
+
+	option = {
+		name = EVTOPTA_awu_indo_500
+		ai_chance = { factor = 75 }
+		piety = 130
+		add_character_modifier = { name = awu_indo_tirtha_temple_pact years = 6 }
+		if = {
+			limit = { has_landed_title = d_jaw_bali d_jaw_malang_kediri = { has_holder = yes holder_scope = { religion = tirthaist independent = yes NOT = { war_with = ROOT } } } }
+			d_jaw_malang_kediri = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_tirtha_pact who = ROOT origin_description = opinion_awu_tirtha_pact }
+					reverse_opinion = { modifier = opinion_awu_tirtha_pact who = ROOT origin_description = opinion_awu_tirtha_pact }
+				}
+			}
+		}
+		else_if = {
+			limit = { has_landed_title = d_jaw_malang_kediri d_jaw_bali = { has_holder = yes holder_scope = { religion = tirthaist independent = yes NOT = { war_with = ROOT } } } }
+			d_jaw_bali = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_tirtha_pact who = ROOT origin_description = opinion_awu_tirtha_pact }
+					reverse_opinion = { modifier = opinion_awu_tirtha_pact who = ROOT origin_description = opinion_awu_tirtha_pact }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_indo_500
+		ai_chance = { factor = 25 }
+		wealth = 110
+	}
+}
+
+# ============================================================================
+# FRONT 6: CHRISTIAN & ANCESTRAL SHIELD OF FLORES, SUMBA & TIMOR (.600, .610)
+# ============================================================================
+character_event = {
+	id = awu_indo.600
+	title = EVTNAME_awu_indo_600
+	desc = EVTDESC_awu_indo_600
+	picture = GFX_evt_ateoe_c2_faith_church
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	religion_group = christian
+	trigger = {
+		OR = {
+			has_landed_title = d_mal_flores_occidental
+			has_landed_title = d_mal_lorosae
+			has_landed_title = d_mal_timbar
+			has_landed_title = d_mal_oekusi_tanimbar
+		}
+		religion_group = christian
+		NOT = { has_character_modifier = awu_indo_timor_cross_shield }
+	}
+
+	option = {
+		name = EVTOPTA_awu_indo_600
+		ai_chance = { factor = 70 }
+		piety = 110
+		add_character_modifier = { name = awu_indo_timor_cross_shield years = 6 }
+		if = {
+			limit = { NOT = { has_landed_title = d_mal_lorosae } d_mal_lorosae = { has_holder = yes holder_scope = { religion_group = christian independent = yes NOT = { war_with = ROOT } } } }
+			d_mal_lorosae = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_timor_flores_shield who = ROOT origin_description = opinion_awu_timor_flores_shield }
+					reverse_opinion = { modifier = opinion_awu_timor_flores_shield who = ROOT origin_description = opinion_awu_timor_flores_shield }
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_landed_title = d_mal_flores_occidental } d_mal_flores_occidental = { has_holder = yes holder_scope = { religion_group = christian independent = yes NOT = { war_with = ROOT } } } }
+			d_mal_flores_occidental = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_timor_flores_shield who = ROOT origin_description = opinion_awu_timor_flores_shield }
+					reverse_opinion = { modifier = opinion_awu_timor_flores_shield who = ROOT origin_description = opinion_awu_timor_flores_shield }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_indo_600
+		ai_chance = { factor = 30 }
+		wealth = 100
+	}
+}
+
+character_event = {
+	id = awu_indo.610
+	title = EVTNAME_awu_indo_610
+	desc = EVTDESC_awu_indo_610
+	picture = GFX_evt_awu_07_temple_misty_mountain
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = d_mal_oekusi_tanimbar
+			has_landed_title = d_mal_sumba
+		}
+		NOT = { has_character_modifier = awu_indo_ancestral_relic_vigil }
+	}
+
+	option = {
+		name = EVTOPTA_awu_indo_610
+		ai_chance = { factor = 65 }
+		prestige = 110
+		add_character_modifier = { name = awu_indo_ancestral_relic_vigil years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_indo_610
+		ai_chance = { factor = 35 }
+		wealth = 90
+	}
+}

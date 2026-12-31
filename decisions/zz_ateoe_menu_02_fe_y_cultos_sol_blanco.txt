@@ -1,0 +1,284 @@
+# A World Unmade (AWU) - El Sol Blanco (sol_blanco) Unique Religious Decisions
+# All 6 decisions live cleanly inside the Fe y Cultos dropdown (ateoe_ui_show_fe) with custom 28x28 icons.
+
+decisions = {
+
+	# 1. Discern or Shift Your Living San Min Watch (Raiz / Paso / Vela - never a birth caste)
+	awu_sol_blanco_choose_watch = {
+		only_playable = yes
+		ai_check_interval = 48
+
+		potential = {
+			religion = sol_blanco
+			OR = { ai = yes has_character_flag = ateoe_ui_show_fe }
+			is_adult = yes
+			OR = {
+				NOT = { has_character_flag = awu_sanmin_watch_chosen }
+				had_character_flag = { flag = awu_sanmin_watch_chosen days = 1825 }
+			}
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			piety = 25
+		}
+
+		effect = {
+			piety = -25
+			clr_character_flag = awu_sanmin_watch_chosen
+			set_character_flag = awu_sanmin_watch_chosen
+			character_event = { id = awu_sol_blanco.1 }
+		}
+
+		revoke_allowed = {
+			always = no
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				OR = {
+					trait = awu_sanmin_branch_raiz
+					trait = awu_sanmin_branch_paso
+					trait = awu_sanmin_branch_vela
+				}
+			}
+		}
+	}
+
+	# 2. Observe the Noon Without Shadow (indigo-water basin open court)
+	awu_sol_blanco_noon_mirror = {
+		only_playable = yes
+		ai_check_interval = 36
+
+		potential = {
+			religion = sol_blanco
+			OR = { ai = yes has_character_flag = ateoe_ui_show_fe }
+			is_adult = yes
+			OR = {
+				NOT = { has_character_flag = awu_noon_mirror_cd }
+				had_character_flag = { flag = awu_noon_mirror_cd days = 1825 }
+			}
+		}
+
+		allow = {
+			war = no
+			prisoner = no
+			is_incapable = no
+			wealth = 40
+		}
+
+		effect = {
+			wealth = -40
+			clr_character_flag = awu_noon_mirror_cd
+			set_character_flag = awu_noon_mirror_cd
+			character_event = { id = awu_sol_blanco.2 }
+		}
+
+		revoke_allowed = {
+			always = no
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0.25
+				NOT = { wealth = 150 }
+			}
+		}
+	}
+
+	# 3. Salute the Dawn from the Eastern Terrace (Son of the Sun shows the White Sun he stands straight)
+	awu_sol_blanco_dawn_salute = {
+		only_playable = yes
+		ai_check_interval = 60
+
+		potential = {
+			religion = sol_blanco
+			OR = { ai = yes has_character_flag = ateoe_ui_show_fe }
+			is_adult = yes
+			OR = {
+				tier = EMPEROR
+				trait = awu_hijo_del_sol
+				AND = {
+					tier = KING
+					OR = {
+						completely_controls = c_taipei
+						completely_controls = c_xuanwu
+					}
+				}
+			}
+			OR = {
+				has_character_modifier = awu_sol_cielo_nublado
+				NOT = { has_character_flag = awu_dawn_salute_cd }
+				had_character_flag = { flag = awu_dawn_salute_cd days = 1095 }
+			}
+		}
+
+		allow = {
+			prisoner = no
+			is_incapable = no
+			OR = {
+				NOT = { has_character_flag = awu_dawn_salute_cd }
+				had_character_flag = { flag = awu_dawn_salute_cd days = 365 }
+			}
+		}
+
+		effect = {
+			clr_character_flag = awu_dawn_salute_cd
+			set_character_flag = awu_dawn_salute_cd
+			character_event = { id = awu_sol_blanco.20 }
+		}
+
+		revoke_allowed = {
+			always = no
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 3
+				has_character_modifier = awu_sol_cielo_nublado
+			}
+		}
+	}
+
+	# 4. Pilgrimage to the First Ray (Eastern Cliff of Taiwan / Purple Mountain Dial)
+	awu_sol_blanco_pilgrimage_east = {
+		only_playable = yes
+		ai_check_interval = 48
+
+		potential = {
+			religion = sol_blanco
+			OR = { ai = yes has_character_flag = ateoe_ui_show_fe }
+			is_adult = yes
+			NOT = { trait = awu_peregrino_sol_blanco }
+			NOT = { has_character_flag = awu_sol_pilgrim_active }
+		}
+
+		allow = {
+			war = no
+			prisoner = no
+			is_incapable = no
+			wealth = 35
+			in_command = no
+		}
+
+		effect = {
+			wealth = -35
+			set_character_flag = awu_sol_pilgrim_active
+			character_event = { id = awu_sol_blanco.40 }
+		}
+
+		revoke_allowed = {
+			always = no
+		}
+
+		ai_will_do = {
+			factor = 0.5
+			modifier = {
+				factor = 2
+				trait = zealous
+			}
+			modifier = {
+				factor = 0.2
+				NOT = { wealth = 100 }
+			}
+		}
+	}
+
+	# 5. Raise the Great Dawn Sundial of Taiwan (permanent sanctuary monument in Taipei 1358)
+	awu_sol_blanco_taiwan_beacon = {
+		only_playable = yes
+		ai_check_interval = 36
+
+		potential = {
+			religion = sol_blanco
+			OR = { ai = yes has_character_flag = ateoe_ui_show_fe }
+			is_adult = yes
+			NOT = { has_global_flag = awu_taiwan_beacon_built }
+			completely_controls = c_taipei
+		}
+
+		allow = {
+			war = no
+			prisoner = no
+			is_incapable = no
+			wealth = 150
+			piety = 150
+			completely_controls = c_taipei
+		}
+
+		effect = {
+			set_global_flag = awu_taiwan_beacon_built
+			wealth = -150
+			piety = 300
+			prestige = 300
+			1358 = {
+				add_province_modifier = {
+					name = awu_faro_del_alba_taipei
+					duration = -1
+				}
+			}
+			narrative_event = { id = awu_sol_blanco.30 }
+		}
+
+		revoke_allowed = {
+			always = no
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# 6. Return the White Sun to Nanjing (Exiled Son of the Sun reclaiming the continent from Taiwan)
+	awu_sol_blanco_return_nanjing = {
+		only_independent = yes
+		ai_check_interval = 24
+
+		potential = {
+			religion = sol_blanco
+			OR = { ai = yes has_character_flag = ateoe_ui_show_fe }
+			tier = EMPEROR
+			has_global_flag = awu_china_shattered
+			NOT = { has_global_flag = awu_sol_blanco_returned_nanjing }
+		}
+
+		allow = {
+			war = no
+			prisoner = no
+			is_incapable = no
+			completely_controls = c_xuanwu
+			realm_size = 60
+			piety = 250
+		}
+
+		effect = {
+			set_global_flag = awu_sol_blanco_returned_nanjing
+			set_global_flag = awu_mandate_reforged
+			piety = 500
+			prestige = 1000
+			remove_character_modifier = awu_sol_cielo_nublado
+			add_character_modifier = {
+				name = awu_sol_hijo_en_paz
+				years = 20
+			}
+			add_character_modifier = {
+				name = awu_mandate_restored
+				years = 20
+			}
+			narrative_event = { id = awu_sol_blanco.50 }
+		}
+
+		revoke_allowed = {
+			always = no
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

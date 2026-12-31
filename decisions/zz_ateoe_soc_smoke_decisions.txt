@@ -1,0 +1,324 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_soc_smoke_decisions.txt)
+
+society_decisions = {
+	ateoe_smoke_brew_dose = {
+		is_in_society = yes
+		ai_check_interval = 48
+		potential = {
+			society_member_of = ateoe_green_smoke
+			society_rank >= 1
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_smoke_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_smoke_cd_dose } }
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 60
+		}
+		effect = {
+			change_society_currency = -60
+			custom_tooltip = { text = ateoe_smoke_brew_dose_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_smoke_cd_dose years = 3 hidden = yes }
+				character_event = { id = ateoe_soc_smoke.10 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.10 }
+	}
+
+	ateoe_smoke_run_caravan = {
+		is_in_society = yes
+		ai_check_interval = 48
+		potential = {
+			society_member_of = ateoe_green_smoke
+			society_rank >= 1
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_smoke_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_smoke_cd_caravan } }
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 80
+		}
+		effect = {
+			change_society_currency = -80
+			custom_tooltip = { text = ateoe_smoke_run_caravan_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_smoke_cd_caravan years = 4 hidden = yes }
+				character_event = { id = ateoe_soc_smoke.20 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.14 }
+	}
+
+	ateoe_smoke_open_den = {
+		is_in_society = yes
+		ai_check_interval = 48
+		potential = {
+			society_member_of = ateoe_green_smoke
+			society_rank >= 2
+			is_landed = yes
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_smoke_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_smoke_cd_den } }
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 160
+			wealth >= 50
+			any_demesne_province = {
+				NOT = { has_province_modifier = ateoe_smoke_den_prov }
+			}
+		}
+		effect = {
+			change_society_currency = -160
+			wealth = -50
+			custom_tooltip = { text = ateoe_smoke_open_den_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_smoke_cd_den years = 8 hidden = yes }
+				character_event = { id = ateoe_soc_smoke.30 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.08 }
+	}
+
+	ateoe_smoke_bribe_purge = {
+		is_in_society = yes
+		ai_check_interval = 48
+		potential = {
+			society_member_of = ateoe_green_smoke
+			society_rank >= 3
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_smoke_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_smoke_cd_purge } }
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 250
+		}
+		effect = {
+			change_society_currency = -250
+			custom_tooltip = { text = ateoe_smoke_bribe_purge_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_smoke_cd_purge years = 6 hidden = yes }
+				character_event = { id = ateoe_soc_smoke.60 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.06 }
+	}
+
+	ateoe_smoke_golden_monopoly = {
+		is_in_society = yes
+		ai_check_interval = 120
+		potential = {
+			society_member_of = ateoe_green_smoke
+			society_rank == 4
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_smoke_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_smoke_cd_monopoly } }
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 600
+		}
+		effect = {
+			change_society_currency = -600
+			custom_tooltip = { text = ateoe_smoke_golden_monopoly_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_smoke_cd_monopoly years = 10 hidden = yes }
+				character_event = { id = ateoe_soc_smoke.70 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.04 }
+	}
+
+	ateoe_soc_smoke_read_chronicle = {
+		is_in_society = yes
+		ai_check_interval = 120
+		potential = {
+			society_member_of = ateoe_green_smoke
+			society_rank >= 1
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_smoke_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_smoke_cd_chronicle } }
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+		}
+		effect = {
+			custom_tooltip = { text = ateoe_soc_smoke_read_chronicle_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_smoke_cd_chronicle years = 5 hidden = yes }
+				character_event = { id = ateoe_soc_smoke.300 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.02 }
+	}
+}
+
+targeted_decisions = {
+	ateoe_smoke_hook_noble = {
+		is_in_society = yes
+		filter = all
+		ai_target_filter = rivals
+		ai_check_interval = 84
+		from_potential = {
+			society_member_of = ateoe_green_smoke
+			society_rank = { society = ateoe_green_smoke rank >= 2 }
+			prisoner = no
+			is_adult = yes
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_adult = yes
+			prisoner = no
+			is_within_diplo_range = FROM
+			NOT = { society_member_of = ateoe_green_smoke }
+			NOT = { trait = ateoe_trait_opium_haze }
+			OR = {
+				FROM = { ai = no }
+				is_rival = FROM
+			}
+		}
+		allow = {
+			is_inaccessible_trigger = no
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 180
+				custom_tooltip = {
+					text = ateoe_smoke_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = ateoe_smoke_cd_hook } }
+				}
+			}
+		}
+		effect = {
+			save_event_target_as = smoke_hook_target
+			FROM = {
+				change_society_currency = -180
+				custom_tooltip = { text = ateoe_smoke_hook_noble_tt }
+				hidden_effect = {
+					add_character_modifier = { name = ateoe_smoke_cd_hook years = 5 hidden = yes }
+					character_event = { id = ateoe_soc_smoke.40 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.05 }
+	}
+
+	ateoe_smoke_flood_court = {
+		is_in_society = yes
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 120
+		from_potential = {
+			society_member_of = ateoe_green_smoke
+			society_rank = { society = ateoe_green_smoke rank >= 3 }
+			prisoner = no
+			is_adult = yes
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_landed = yes
+			is_adult = yes
+			is_within_diplo_range = FROM
+			NOT = { society_member_of = ateoe_green_smoke }
+			OR = {
+				FROM = { ai = no }
+				is_rival = FROM
+				war_with = FROM
+			}
+		}
+		allow = {
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 320
+				custom_tooltip = {
+					text = ateoe_smoke_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = ateoe_smoke_cd_flood } }
+				}
+			}
+		}
+		effect = {
+			save_event_target_as = smoke_flood_target
+			FROM = {
+				change_society_currency = -320
+				custom_tooltip = { text = ateoe_smoke_flood_court_tt }
+				hidden_effect = {
+					add_character_modifier = { name = ateoe_smoke_cd_flood years = 8 hidden = yes }
+					character_event = { id = ateoe_soc_smoke.50 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.03 }
+	}
+
+	ateoe_smoke_squeeze_addict = {
+		is_in_society = yes
+		filter = all
+		ai_target_filter = realm
+		ai_check_interval = 72
+		from_potential = {
+			society_member_of = ateoe_green_smoke
+			society_rank = { society = ateoe_green_smoke rank >= 2 }
+			prisoner = no
+			is_adult = yes
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_adult = yes
+			prisoner = no
+			trait = ateoe_trait_opium_haze
+			has_opinion_modifier = { who = FROM modifier = opinion_ateoe_smoke_hooked }
+			is_within_diplo_range = FROM
+		}
+		allow = {
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 70
+				custom_tooltip = {
+					text = ateoe_smoke_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = ateoe_smoke_cd_squeeze } }
+				}
+			}
+		}
+		effect = {
+			save_event_target_as = smoke_squeeze_target
+			FROM = {
+				change_society_currency = -70
+				custom_tooltip = { text = ateoe_smoke_squeeze_addict_tt }
+				hidden_effect = {
+					add_character_modifier = { name = ateoe_smoke_cd_squeeze years = 3 hidden = yes }
+					character_event = { id = ateoe_soc_smoke.80 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.06 }
+	}
+}

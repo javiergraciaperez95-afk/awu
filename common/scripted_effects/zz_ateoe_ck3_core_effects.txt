@@ -1,0 +1,59 @@
+# ATEO Expanded - CK3 Core Mechanics Shared API (zz_ateoe_ck3_core_*)
+# Public API for all waves:
+#   ateoe_ck3_init_standing_effect
+#   ateoe_ck3_sync_standing_effect
+#   ateoe_ck3_war_victory_effect
+#   ateoe_ck3_war_defeat_effect
+
+ateoe_ck3_init_standing_effect = {
+	if = {
+		limit = {
+			is_ruler = yes
+			is_landed = yes
+			age = 16
+			NOT = { has_character_flag = ateoe_ck3_standing_init }
+		}
+		set_character_flag = ateoe_ck3_standing_init
+		change_variable = { which = ateoe_ck3_stress value = 0 }
+		change_variable = { which = ateoe_ck3_dread value = 0 }
+		change_variable = { which = ateoe_ck3_legit value = 50 }
+	}
+}
+
+ateoe_ck3_sync_standing_effect = {
+	hidden_effect = { character_event = { id = awu_perf_opt.3 } }
+}
+
+ateoe_ck3_war_victory_effect = {
+	if = {
+		limit = {
+			is_ruler = yes
+			is_landed = yes
+			age = 16
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_ck3_standing_init } }
+			ateoe_ck3_init_standing_effect = yes
+		}
+		change_variable = { which = ateoe_ck3_legit value = 8 }
+		change_variable = { which = ateoe_ck3_dread value = 5 }
+		ateoe_ck3_sync_standing_effect = yes
+	}
+}
+
+ateoe_ck3_war_defeat_effect = {
+	if = {
+		limit = {
+			is_ruler = yes
+			is_landed = yes
+			age = 16
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_ck3_standing_init } }
+			ateoe_ck3_init_standing_effect = yes
+		}
+		change_variable = { which = ateoe_ck3_legit value = -8 }
+		change_variable = { which = ateoe_ck3_stress value = 20 }
+		ateoe_ck3_sync_standing_effect = yes
+	}
+}

@@ -1,0 +1,63 @@
+# A World Unmade (AWU) - Recovered decisions (sunset_invasion.txt)
+
+targetted_decisions = {
+	vassal_sacrifice_decision = {
+		ai = no
+		only_playable = yes
+	    diplomacy_icon = GFX_sacrifice_decision
+	
+		ai_target_filter = home_court
+		ai_check_interval = 48
+	
+		from_potential = {
+			always = no
+			is_playable = yes
+			NOT = { has_religion_feature = religion_peaceful } #Aztecs could reform as Peaceful.
+		}
+	
+		potential = {
+			prisoner = yes
+			is_adult = yes
+			host = { character = FROM }
+		}
+		
+		allow = {
+			NOT = { diplomatic_immunity = yes }
+			prisoner = yes
+		}
+		
+		effect = {
+			any_liege = {
+				limit = { 
+					ai = no
+					NOT = { character = FROM }
+				}
+				# AWU: SSI.60 stubbed
+				# character_event = { id = SSI.60 }
+			}
+			hidden_tooltip = {
+				FROM = {
+					# AWU: SSI.72 stubbed
+					# character_event = { id = SSI.72 }
+				}
+				if = {
+					limit = {
+						controls_religion = yes
+						FROM = { ai = no }
+					}
+					FROM = { set_character_flag = achievement_holy_smoke }
+				}
+			}
+			death = {
+				death_reason = death_execution_aztec_sacrifice
+				killer = FROM
+			}
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

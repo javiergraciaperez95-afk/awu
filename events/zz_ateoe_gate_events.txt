@@ -1,0 +1,83 @@
+# ATEO Expanded - the Caroline Gate: the lost island that is the door to the outer sea.
+
+namespace = ateoe_gate
+
+# One-time setup: the island carries the Gate modifier from day one.
+character_event = {
+	id = ateoe_gate.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_global_flag = ateoe_gate_setup_done }
+	}
+
+	immediate = {
+		set_global_flag = ateoe_gate_setup_done
+		c_caroline_gate = {
+			location = {
+				add_province_modifier = { name = ateoe_gate_caroline duration = -1 }
+			}
+		}
+	}
+}
+
+# Triggered check for the lord of the Gate (replaces 6,409-province MTTH scan).
+character_event = {
+	id = ateoe_gate.2
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		has_landed_title = c_caroline_gate
+		NOT = { has_character_flag = ateoe_gate_welcomed }
+	}
+
+	immediate = {
+		character_event = { id = ateoe_gate.10 days = 2 }
+	}
+}
+
+# Welcome event for the lord of the Gate.
+character_event = {
+	id = ateoe_gate.10
+	is_triggered_only = yes
+	title = ateoe_gate_10_title
+	desc = ateoe_gate_10_desc
+	picture = GFX_evt_ateoe_casa_quay
+
+	trigger = {
+		is_alive = yes
+		prisoner = no
+	}
+
+	immediate = {
+		set_character_flag = ateoe_gate_welcomed
+	}
+
+	option = {
+		name = ateoe_gate_10_o1
+		prestige = 100
+		c_caroline_gate = {
+			location = {
+				add_province_modifier = { name = ateoe_gate_fortified days = 1825 }
+			}
+		}
+	}
+
+	option = {
+		name = ateoe_gate_10_o2
+		wealth = 150
+		c_caroline_gate = {
+			location = {
+				add_province_modifier = { name = ateoe_gate_trade days = 1825 }
+			}
+		}
+	}
+
+	option = {
+		name = ateoe_gate_10_o3
+		prestige = -50
+	}
+}

@@ -1,0 +1,426 @@
+# A World Unmade (AWU) - Phase 6: Kuroshio Current & Southern Trade Winds Drifts
+# Brings real displaced Asian courtiers, charts, or active epidemics along the Kuroshio to Pacific North America,
+# and Andean/Central American rafts along the Southern Trade Winds to Polynesia & Fiji.
+
+namespace = awu_pac
+
+# ============================================================================
+# 600: Kuroshio Drifting East Asian Junk (Cascadia / California / Baja Coast)
+# ============================================================================
+character_event = {
+	id = awu_pac.600
+	only_rulers = yes
+	title = EVTNAME_awu_pac_600
+	desc = EVTDESC_awu_pac_600
+	picture = GFX_evt_awu_21_monsoon_ocean_storm
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		is_landed = yes
+		age = 16
+		prisoner = no
+		is_incapable = no
+		NOT = { has_character_modifier = awu_kuroshio_cd }
+		any_demesne_province = {
+			port = yes
+			OR = {
+				region = world_cascadia
+				region = world_california
+				region = world_baja_sonora
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = {
+			name = awu_kuroshio_cd
+			years = 6
+			hidden = yes
+		}
+		random_independent_ruler = {
+			limit = {
+				capital_scope = {
+					OR = {
+						region = world_japan
+						region = world_china
+						region = world_korea
+						region = world_the_philippines
+					}
+				}
+				any_courtier = {
+					is_alive = yes
+					is_adult = yes
+					is_ruler = no
+					is_landed = no
+					prisoner = no
+					is_incapable = no
+					NOT = { is_primary_heir = PREV }
+				}
+			}
+			random_courtier = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					is_ruler = no
+					is_landed = no
+					prisoner = no
+					is_incapable = no
+					NOT = { is_primary_heir = PREV }
+				}
+				save_event_target_as = awu_kuroshio_castaway
+			}
+		}
+	}
+
+	# Option A: Shelter the castaway at court and study their craft
+	option = {
+		name = EVTOPTA_awu_pac_600
+		ai_chance = { factor = 45 }
+		trigger = { wealth = 25 }
+		wealth = -25
+		prestige = 30
+		economy_techpoints = 25
+		if = {
+			limit = { event_target:awu_kuroshio_castaway = { is_alive = yes } }
+			event_target:awu_kuroshio_castaway = {
+				move_character = ROOT
+			}
+		}
+		else = {
+			create_character = {
+				random_traits = yes
+				dynasty = none
+				culture = min
+				religion = mahayana
+				female = no
+				age = 30
+				attributes = {
+					stewardship = 12
+					learning = 11
+				}
+				trait = diligent
+			}
+		}
+		custom_tooltip = { text = AWU_PAC_600_A_TT }
+	}
+
+	# Option B: Confiscate their portolan charts and bronze compass
+	option = {
+		name = EVTOPTB_awu_pac_600
+		ai_chance = { factor = 35 }
+		prestige = 20
+		add_character_modifier = {
+			name = awu_kuroshio_charts
+			years = 10
+		}
+	}
+
+	# Option C: Auction the salvaged lacquer and send them back via Hawaii
+	option = {
+		name = EVTOPTC_awu_pac_600
+		ai_chance = { factor = 20 }
+		wealth = 85
+		prestige = 15
+	}
+}
+
+# ============================================================================
+# 610: Kuroshio Contagion Hull (ONLY if an East Asian Coastal Port Has Disease)
+# ============================================================================
+character_event = {
+	id = awu_pac.610
+	title = EVTNAME_awu_pac_610
+	desc = EVTDESC_awu_pac_610
+	picture = GFX_evt_awu_15_maritime_canton_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	min_age = 16
+	prisoner = no
+	capable_only = yes
+
+	trigger = {
+		is_landed = yes
+		NOT = { has_character_modifier = awu_kuroshio_plague_cd }
+		any_demesne_province = {
+			port = yes
+			has_disease = no
+			OR = {
+				region = world_cascadia
+				region = world_california
+				region = world_baja_sonora
+				region = world_mexico_caribbean
+				region = world_polynesia
+			}
+		}
+		any_independent_ruler = {
+			any_realm_province = {
+				has_disease = yes
+				port = yes
+				OR = {
+					region = world_china
+					region = world_japan
+					region = world_the_philippines
+					region = world_indochina
+				}
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = {
+			name = awu_kuroshio_plague_cd
+			years = 8
+			hidden = yes
+		}
+		random_demesne_province = {
+			limit = {
+				port = yes
+				has_disease = no
+				OR = {
+					region = world_cascadia
+					region = world_california
+					region = world_baja_sonora
+					region = world_mexico_caribbean
+					region = world_polynesia
+				}
+			}
+			save_event_target_as = awu_plague_dst
+		}
+		random_independent_ruler = {
+			limit = {
+				any_realm_province = {
+					port = yes
+					has_disease = yes
+					OR = {
+						region = world_china
+						region = world_japan
+						region = world_the_philippines
+						region = world_indochina
+					}
+				}
+			}
+			random_realm_province = {
+				limit = {
+					port = yes
+					has_disease = yes
+					OR = {
+						region = world_china
+						region = world_japan
+						region = world_the_philippines
+						region = world_indochina
+					}
+				}
+				save_event_target_as = awu_plague_src
+			}
+		}
+	}
+
+	# Option A: Torch the drifting junk off the sandbar and enforce quarantine
+	option = {
+		name = EVTOPTA_awu_pac_610
+		ai_chance = {
+			factor = 70
+			modifier = { factor = 2 trait = paranoid }
+		}
+		wealth = -50
+		prestige = 40
+		piety = 30
+		custom_tooltip = { text = AWU_PAC_610_A_TT }
+	}
+
+	# Option B: Strip the porcelain and silk chests before sinking the hull
+	option = {
+		name = EVTOPTB_awu_pac_610
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2.5 trait = greedy }
+		}
+		wealth = 120
+		random = {
+			chance = 65
+			event_target:awu_plague_dst = {
+				if = {
+					limit = { has_disease = no }
+					if = {
+						limit = {
+							NOT = { has_game_rule = { name = epidemics value = off } }
+							has_global_flag = ateoe_epi_grippe_happened
+							event_target:awu_plague_src = { disease = great_pacific_grippe }
+						}
+						spawn_disease = great_pacific_grippe
+					}
+					else_if = {
+						limit = {
+							NOT = { has_game_rule = { name = epidemics value = off } }
+							has_global_flag = black_death_happened
+							event_target:awu_plague_src = { disease = bubonic_plague }
+						}
+						spawn_disease = bubonic_plague
+					}
+					else_if = {
+						limit = {
+							NOT = { has_game_rule = { name = epidemics value = off } }
+							has_global_flag = ateoe_epi_ganges_happened
+							event_target:awu_plague_src = { disease = ganges_great_cholera }
+						}
+						spawn_disease = ganges_great_cholera
+					}
+					else_if = {
+						limit = { event_target:awu_plague_src = { disease = small_pox } }
+						spawn_disease = small_pox
+					}
+					else_if = {
+						limit = { event_target:awu_plague_src = { disease = measles } }
+						spawn_disease = measles
+					}
+					else_if = {
+						limit = { event_target:awu_plague_src = { disease = typhus } }
+						spawn_disease = typhus
+					}
+					else_if = {
+						limit = { event_target:awu_plague_src = { disease = typhoid_fever } }
+						spawn_disease = typhoid_fever
+					}
+					else_if = {
+						limit = { event_target:awu_plague_src = { disease = tuberculosis } }
+						spawn_disease = tuberculosis
+					}
+					else_if = {
+						limit = { event_target:awu_plague_src = { disease = syphilis } }
+						spawn_disease = syphilis
+					}
+					else_if = {
+						limit = { event_target:awu_plague_src = { disease = monsoon_malaria } }
+						spawn_disease = monsoon_malaria
+					}
+					else_if = {
+						limit = { event_target:awu_plague_src = { disease = scrub_typhus } }
+						spawn_disease = scrub_typhus
+					}
+					else_if = {
+						limit = { event_target:awu_plague_src = { disease = autumn_harvest_fever } }
+						spawn_disease = autumn_harvest_fever
+					}
+					else_if = {
+						limit = { event_target:awu_plague_src = { disease = kakke_beriberi } }
+						spawn_disease = kakke_beriberi
+					}
+					else_if = {
+						limit = { event_target:awu_plague_src = { disease = monsoon_melioidosis } }
+						spawn_disease = monsoon_melioidosis
+					}
+					else_if = {
+						limit = { event_target:awu_plague_src = { disease = yaws_frambesia } }
+						spawn_disease = yaws_frambesia
+					}
+					else_if = {
+						limit = { event_target:awu_plague_src = { disease = paddy_encephalitis } }
+						spawn_disease = paddy_encephalitis
+					}
+					else_if = {
+						limit = { event_target:awu_plague_src = { disease = nipah_bat_fever } }
+						spawn_disease = nipah_bat_fever
+					}
+					else_if = {
+						limit = { event_target:awu_plague_src = { disease = snail_fever } }
+						spawn_disease = snail_fever
+					}
+					else = {
+						spawn_disease = typhus
+					}
+				}
+			}
+		}
+		custom_tooltip = { text = AWU_PAC_610_B_TT }
+	}
+}
+
+# ============================================================================
+# 620: Southern Trade Winds Balsa Rafts (Andes / Central America -> Polynesia / Fiji)
+# ============================================================================
+character_event = {
+	id = awu_pac.620
+	only_rulers = yes
+	title = EVTNAME_awu_pac_620
+	desc = EVTDESC_awu_pac_620
+	picture = GFX_evt_awu_53_oceania_outrigger_voyage
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		is_landed = yes
+		age = 16
+		prisoner = no
+		is_incapable = no
+		NOT = { has_character_modifier = awu_tradewinds_cd }
+		any_demesne_province = {
+			port = yes
+			OR = {
+				region = world_polynesia
+				region = world_oceania
+				region = world_melanesia
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = {
+			name = awu_tradewinds_cd
+			years = 6
+			hidden = yes
+		}
+	}
+
+	# Option A: Plant their upland tubers and maize across the valleys
+	option = {
+		name = EVTOPTA_awu_pac_620
+		ai_chance = { factor = 45 }
+		trigger = { wealth = 20 }
+		wealth = -20
+		economy_techpoints = 20
+		capital_scope = {
+			add_province_modifier = {
+				name = awu_southern_tradewind_crops
+				years = 10
+			}
+		}
+	}
+
+	# Option B: Barter shells and timber for Andean bronze
+	option = {
+		name = EVTOPTB_awu_pac_620
+		ai_chance = { factor = 35 }
+		wealth = 75
+		prestige = 25
+	}
+
+	# Option C: Recruit the Andean helmsman to guide island canoes
+	option = {
+		name = EVTOPTC_awu_pac_620
+		ai_chance = { factor = 20 }
+		trigger = { wealth = 20 }
+		wealth = -20
+		prestige = 30
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			culture = piurano_tumbesino
+			religion = hermandad_morada
+			female = no
+			age = 29
+			attributes = {
+				stewardship = 11
+				martial = 11
+			}
+			trait = diligent
+		}
+		custom_tooltip = { text = AWU_PAC_620_C_TT }
+	}
+}

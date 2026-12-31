@@ -1,0 +1,470 @@
+# A World Unmade - South Asia (India, Pakistan, Bangladesh, Nepal, Sri Lanka, Andaman) Events
+# 100% is_triggered_only via on_actions (ZERO MTTH, ZERO any_character, ZERO decisions, ZERO mortal timers).
+
+namespace = awu_india
+
+# ============================================================================
+# FRONT 1: INDUS FRACTURE & FIVE RIVERS (.100 Indus Schools, .110 Khalsa & Kashmir)
+# ============================================================================
+character_event = {
+	id = awu_india.100
+	title = EVTNAME_awu_india_100
+	desc = EVTDESC_awu_india_100
+	picture = GFX_evt_ateoe_c2_faith_church
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_indo_gandhara_punjab
+			has_landed_title = k_indo_punjab
+			has_landed_title = k_indo_sindh_saraiki
+		}
+		NOT = { has_character_modifier = awu_india_indus_sect_fervor }
+		NOT = { has_character_modifier = awu_india_indus_dargah_trade }
+	}
+
+	option = {
+		name = EVTOPTA_awu_india_100
+		ai_chance = { factor = 60 }
+		piety = 120
+		prestige = 110
+		add_character_modifier = { name = awu_india_indus_sect_fervor years = 6 }
+		if = {
+			limit = { NOT = { has_landed_title = k_indo_punjab } k_indo_punjab = { has_holder = yes holder_scope = { independent = yes NOT = { character = ROOT } } } }
+			k_indo_punjab = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_indus_schism who = ROOT }
+					reverse_opinion = { modifier = opinion_awu_indus_schism who = ROOT }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_india_100
+		ai_chance = { factor = 40 }
+		wealth = 140
+		add_character_modifier = { name = awu_india_indus_dargah_trade years = 6 }
+	}
+}
+
+character_event = {
+	id = awu_india.110
+	title = EVTNAME_awu_india_110
+	desc = EVTDESC_awu_india_110
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_himachal
+			has_landed_title = k_kashmir
+		}
+		NOT = { has_character_modifier = awu_india_khalsa_dal_muster }
+	}
+
+	option = {
+		name = EVTOPTA_awu_india_110
+		ai_chance = { factor = 65 }
+		prestige = 130
+		add_character_modifier = { name = awu_india_khalsa_dal_muster years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_india_110
+		ai_chance = { factor = 35 }
+		wealth = 120
+	}
+}
+
+# ============================================================================
+# FRONT 2: BROKEN SEAL OF THE GANGES (.200 Delhi Sarkari, .210 Awadh/Bihar, .220 Gujarat/Rajputana)
+# ============================================================================
+character_event = {
+	id = awu_india.200
+	title = EVTNAME_awu_india_200
+	desc = EVTDESC_awu_india_200
+	picture = GFX_evt_ateoe_gov_kraton_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		has_landed_title = k_raj_panchnad
+		NOT = { has_character_modifier = awu_india_sarkari_decrees }
+	}
+
+	option = {
+		name = EVTOPTA_awu_india_200
+		ai_chance = { factor = 65 }
+		prestige = 130
+		wealth = 100
+		add_character_modifier = { name = awu_india_sarkari_decrees years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_india_200
+		ai_chance = { factor = 35 }
+		wealth = 180
+	}
+}
+
+character_event = {
+	id = awu_india.210
+	title = EVTNAME_awu_india_210
+	desc = EVTDESC_awu_india_210
+	picture = GFX_evt_awu_06_temple_summer_winter
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_awadh
+			has_landed_title = k_bihar
+		}
+		NOT = { has_character_modifier = awu_india_ganges_ideology }
+	}
+
+	option = {
+		name = EVTOPTA_awu_india_210
+		ai_chance = { factor = 60 }
+		piety = 130
+		prestige = 110
+		add_character_modifier = { name = awu_india_ganges_ideology years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_india_210
+		ai_chance = { factor = 40 }
+		wealth = 140
+	}
+}
+
+character_event = {
+	id = awu_india.220
+	title = EVTNAME_awu_india_220
+	desc = EVTDESC_awu_india_220
+	picture = GFX_evt_ateoe_c2_restore_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_raj_gujarat
+			has_landed_title = k_raj_marudhara
+			has_landed_title = k_raj_malwa
+		}
+		NOT = { has_character_modifier = awu_india_western_bankers }
+		NOT = { has_character_modifier = awu_india_thar_cavalry }
+	}
+
+	option = {
+		name = EVTOPTA_awu_india_220
+		ai_chance = { factor = 55 }
+		wealth = 160
+		add_character_modifier = { name = awu_india_western_bankers years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_india_220
+		ai_chance = { factor = 45 }
+		prestige = 140
+		add_character_modifier = { name = awu_india_thar_cavalry years = 6 }
+	}
+}
+
+# ============================================================================
+# FRONT 3: ADIVASI GREEN BELT AMBUSH (.300 on_war_started)
+# ============================================================================
+character_event = {
+	id = awu_india.300
+	title = EVTNAME_awu_india_300
+	desc = EVTDESC_awu_india_300
+	picture = GFX_evt_awu_07_temple_misty_mountain
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		independent = yes
+		OR = {
+			has_landed_title = k_raj_madhyadesha
+			has_landed_title = k_jharkhand
+		}
+		OR = {
+			religion = koyapunem
+			religion = sarna
+		}
+		NOT = { has_character_modifier = awu_india_adivasi_grove_ambush }
+		FROM = {
+			NOT = { religion = koyapunem }
+			NOT = { religion = sarna }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_awu_india_300
+		prestige = 100
+		add_character_modifier = { name = awu_india_adivasi_grove_ambush years = 4 }
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			earmark = awu_india_adivasi_defenders
+			troops = {
+				archers = { 900 900 }
+				light_infantry = { 800 800 }
+				pikemen = { 300 300 }
+			}
+			attrition = 0.5
+			maintenance_multiplier = 0
+			disband_on_peace = yes
+			cannot_inherit = yes
+		}
+	}
+}
+
+# ============================================================================
+# FRONT 4: TWO BENGALS, ODISHA & NORTHEAST (.400 Bengals, .410 Odisha/Assam)
+# ============================================================================
+character_event = {
+	id = awu_india.400
+	title = EVTNAME_awu_india_400
+	desc = EVTDESC_awu_india_400
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_bangladesh
+			has_landed_title = k_paschimbanga
+		}
+		NOT = { has_character_modifier = awu_india_bengal_delta_fervor }
+		NOT = { has_character_modifier = awu_india_bengal_river_dykes }
+	}
+
+	option = {
+		name = EVTOPTA_awu_india_400
+		ai_chance = { factor = 55 }
+		prestige = 130
+		add_character_modifier = { name = awu_india_bengal_delta_fervor years = 6 }
+		if = {
+			limit = { has_landed_title = k_bangladesh k_paschimbanga = { has_holder = yes holder_scope = { independent = yes NOT = { character = ROOT } } } }
+			k_paschimbanga = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_bengal_rivalry who = ROOT }
+					reverse_opinion = { modifier = opinion_awu_bengal_rivalry who = ROOT }
+				}
+			}
+		}
+		else_if = {
+			limit = { has_landed_title = k_paschimbanga k_bangladesh = { has_holder = yes holder_scope = { independent = yes NOT = { character = ROOT } } } }
+			k_bangladesh = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_bengal_rivalry who = ROOT }
+					reverse_opinion = { modifier = opinion_awu_bengal_rivalry who = ROOT }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_india_400
+		ai_chance = { factor = 45 }
+		wealth = 140
+		add_character_modifier = { name = awu_india_bengal_river_dykes years = 6 }
+		if = {
+			limit = { has_landed_title = k_bangladesh k_paschimbanga = { has_holder = yes holder_scope = { independent = yes NOT = { war_with = ROOT } NOT = { character = ROOT } } } }
+			k_paschimbanga = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_bengal_river_accord who = ROOT origin_description = opinion_awu_bengal_river_accord }
+					reverse_opinion = { modifier = opinion_awu_bengal_river_accord who = ROOT origin_description = opinion_awu_bengal_river_accord }
+				}
+			}
+		}
+		else_if = {
+			limit = { has_landed_title = k_paschimbanga k_bangladesh = { has_holder = yes holder_scope = { independent = yes NOT = { war_with = ROOT } NOT = { character = ROOT } } } }
+			k_bangladesh = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_bengal_river_accord who = ROOT origin_description = opinion_awu_bengal_river_accord }
+					reverse_opinion = { modifier = opinion_awu_bengal_river_accord who = ROOT origin_description = opinion_awu_bengal_river_accord }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = awu_india.410
+	title = EVTNAME_awu_india_410
+	desc = EVTDESC_awu_india_410
+	picture = GFX_evt_ateoe_c2_powers_fleet
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_odisha
+			has_landed_title = k_assam
+			has_landed_title = k_purvottar_pradesh
+		}
+		NOT = { has_character_modifier = awu_india_puri_maritime_watch }
+	}
+
+	option = {
+		name = EVTOPTA_awu_india_410
+		ai_chance = { factor = 65 }
+		piety = 120
+		add_character_modifier = { name = awu_india_puri_maritime_watch years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_india_410
+		ai_chance = { factor = 35 }
+		wealth = 130
+	}
+}
+
+# ============================================================================
+# FRONT 5: DECCAN PILGRIMS & DRAVIDIAN SOUTH (.500 Deccan, .510 Tamilakam/Lanka)
+# ============================================================================
+character_event = {
+	id = awu_india.500
+	title = EVTNAME_awu_india_500
+	desc = EVTDESC_awu_india_500
+	picture = GFX_evt_awu_06_temple_summer_winter
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_dec_maharashtra
+			has_landed_title = k_dec_karnata_malabar
+			has_landed_title = k_dec_telangana
+			has_landed_title = d_dec_malabar_kerala
+		}
+		NOT = { has_character_modifier = awu_india_deccan_pilgrim_host }
+		NOT = { has_character_modifier = awu_india_ghats_spice_trade }
+	}
+
+	option = {
+		name = EVTOPTA_awu_india_500
+		ai_chance = { factor = 60 }
+		piety = 120
+		prestige = 110
+		add_character_modifier = { name = awu_india_deccan_pilgrim_host years = 6 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_india_500
+		ai_chance = { factor = 40 }
+		wealth = 150
+		add_character_modifier = { name = awu_india_ghats_spice_trade years = 6 }
+	}
+}
+
+character_event = {
+	id = awu_india.510
+	title = EVTNAME_awu_india_510
+	desc = EVTDESC_awu_india_510
+	picture = GFX_evt_ateoe_c2_powers_fleet
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_dra_tamilakam
+			has_landed_title = d_dra_rajarata_eelam
+			has_landed_title = d_dra_ruhuna_batticaloa
+		}
+		NOT = { has_character_modifier = awu_india_palk_strait_patrol }
+	}
+
+	option = {
+		name = EVTOPTA_awu_india_510
+		ai_chance = { factor = 65 }
+		prestige = 130
+		add_character_modifier = { name = awu_india_palk_strait_patrol years = 6 }
+		if = {
+			limit = { has_landed_title = k_dra_tamilakam d_dra_rajarata_eelam = { has_holder = yes holder_scope = { independent = yes NOT = { war_with = ROOT } } } }
+			d_dra_rajarata_eelam = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_tamil_jaffna_bond who = ROOT origin_description = opinion_awu_tamil_jaffna_bond }
+					reverse_opinion = { modifier = opinion_awu_tamil_jaffna_bond who = ROOT origin_description = opinion_awu_tamil_jaffna_bond }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_india_510
+		ai_chance = { factor = 35 }
+		wealth = 140
+	}
+}
+
+# ============================================================================
+# FRONT 6: NORTH SENTINEL FORBIDDEN ISLAND (.600 on_war_started)
+# ============================================================================
+character_event = {
+	id = awu_india.600
+	title = EVTNAME_awu_india_600
+	desc = EVTDESC_awu_india_600
+	picture = GFX_evt_ateoe_conq_canoe_sulu_storm
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_north_sentinel
+		religion = sentinelese_pagan
+		NOT = { has_character_modifier = awu_india_sentinel_arrows }
+	}
+
+	option = {
+		name = EVTOPTA_awu_india_600
+		prestige = 100
+		add_character_modifier = { name = awu_india_sentinel_arrows years = 4 }
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			earmark = awu_india_sentinel_archers
+			troops = {
+				archers = { 1200 1200 }
+				light_infantry = { 300 300 }
+			}
+			attrition = 0.2
+			maintenance_multiplier = 0
+			disband_on_peace = yes
+			cannot_inherit = yes
+		}
+	}
+}

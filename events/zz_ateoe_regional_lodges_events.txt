@@ -1,0 +1,1403 @@
+# A World Unmade (AWU) - Regional Warrior Lodges Events (namespace ateoe_lodge)
+namespace = ateoe_lodge
+
+#################################################################
+# HORDE OF THE ETERNAL SKY (Steppe Lodge: .11, .12, .13-.134)
+#################################################################
+
+# .11 Kurultai Muster - spawns real light_cavalry + horse_archers scaled to martial
+character_event = {
+	id = ateoe_lodge.11
+	title = ateoe_lodge_11_t
+	desc = ateoe_lodge_11_d
+	picture = GFX_evt_awu_55_siberia_steppe_nomads
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Heavy Kurultai Vanguard (costs gold, bigger cavalry host)
+		name = ateoe_lodge_11_a
+		trigger = { wealth = 50 }
+		wealth = -50
+		prestige = 120
+		if = {
+			limit = { martial = 20 }
+			capital_scope = {
+				spawn_unit = {
+					province = THIS
+					home = THIS
+					owner = ROOT
+					troops = { light_cavalry = { 900 900 } horse_archers = { 450 450 } }
+					attrition = 0.25
+					maintenance_multiplier = 0.0
+					cannot_inherit = yes
+					earmark = awu_lodge_steppe_host
+				}
+			}
+		}
+		else_if = {
+			limit = { martial = 14 }
+			capital_scope = {
+				spawn_unit = {
+					province = THIS
+					home = THIS
+					owner = ROOT
+					troops = { light_cavalry = { 650 650 } horse_archers = { 300 300 } }
+					attrition = 0.25
+					maintenance_multiplier = 0.0
+					cannot_inherit = yes
+					earmark = awu_lodge_steppe_host
+				}
+			}
+		}
+		else_if = {
+			limit = { martial = 8 }
+			capital_scope = {
+				spawn_unit = {
+					province = THIS
+					home = THIS
+					owner = ROOT
+					troops = { light_cavalry = { 450 450 } horse_archers = { 200 200 } }
+					attrition = 0.25
+					maintenance_multiplier = 0.0
+					cannot_inherit = yes
+					earmark = awu_lodge_steppe_host
+				}
+			}
+		}
+		else = {
+			capital_scope = {
+				spawn_unit = {
+					province = THIS
+					home = THIS
+					owner = ROOT
+					troops = { light_cavalry = { 300 300 } horse_archers = { 120 120 } }
+					attrition = 0.25
+					maintenance_multiplier = 0.0
+					cannot_inherit = yes
+					earmark = awu_lodge_steppe_host
+				}
+			}
+		}
+		if = {
+			limit = { OR = { war = yes is_nomadic = yes } }
+			capital_scope = {
+				spawn_unit = {
+					province = THIS
+					home = THIS
+					owner = ROOT
+					troops = { light_cavalry = { 250 250 } horse_archers = { 150 150 } }
+					attrition = 0.25
+					maintenance_multiplier = 0.0
+					cannot_inherit = yes
+					earmark = awu_lodge_steppe_host
+				}
+			}
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	option = { # Fast Scout Banners (free, smaller horse-archer host)
+		name = ateoe_lodge_11_b
+		prestige = 75
+		if = {
+			limit = { martial = 14 }
+			capital_scope = {
+				spawn_unit = {
+					province = THIS
+					home = THIS
+					owner = ROOT
+					troops = { light_cavalry = { 350 350 } horse_archers = { 250 250 } }
+					attrition = 0.25
+					maintenance_multiplier = 0.0
+					cannot_inherit = yes
+					earmark = awu_lodge_steppe_host
+				}
+			}
+		}
+		else = {
+			capital_scope = {
+				spawn_unit = {
+					province = THIS
+					home = THIS
+					owner = ROOT
+					troops = { light_cavalry = { 200 200 } horse_archers = { 150 150 } }
+					attrition = 0.25
+					maintenance_multiplier = 0.0
+					cannot_inherit = yes
+					earmark = awu_lodge_steppe_host
+				}
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+# .12 Great Nergue Circle Hunt - multi-choice beast stalk with combat risk + winter banner buff
+character_event = {
+	id = ateoe_lodge.12
+	title = ateoe_lodge_12_t
+	desc = ateoe_lodge_12_d
+	picture = GFX_evt_awu_20_steppe_tiger_hunt
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Stalk the Taiga Tiger (high risk, huge reward)
+		name = ateoe_lodge_12_a
+		add_character_modifier = { name = ateoe_lodge_winter_immune years = 6 }
+		add_character_modifier = { name = ateoe_lodge_sulde_banner years = 6 }
+		random_list = {
+			55 = {
+				modifier = { factor = 1.5 combat_rating = 40 }
+				modifier = { factor = 1.4 combat_rating = 70 }
+				modifier = { factor = 1.3 trait = hunter }
+				prestige = 250
+				change_society_currency = 150
+				if = { limit = { NOT = { trait = brave } } add_trait = brave }
+				if = { limit = { NOT = { trait = ateoe_lodge_steppe_hero } } add_trait = ateoe_lodge_steppe_hero }
+			}
+			30 = {
+				prestige = 120
+				add_trait = wounded
+				if = { limit = { NOT = { trait = ateoe_lodge_steppe_hero } } add_trait = ateoe_lodge_steppe_hero }
+			}
+			15 = {
+				modifier = { factor = 0.5 combat_rating = 50 }
+				add_trait = severely_injured
+				prestige = 40
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+
+	option = { # Track the White Steppe Wolf (moderate risk, hunter/cavalry focus)
+		name = ateoe_lodge_12_b
+		add_character_modifier = { name = ateoe_lodge_winter_immune years = 6 }
+		add_character_modifier = { name = ateoe_lodge_sulde_banner years = 6 }
+		random_list = {
+			70 = {
+				modifier = { factor = 1.3 martial = 14 }
+				prestige = 160
+				change_society_currency = 90
+				if = { limit = { NOT = { trait = hunter } } random = { chance = 35 add_trait = hunter } }
+				if = { limit = { NOT = { trait = winter_soldier } } random = { chance = 30 add_trait = winter_soldier } }
+			}
+			30 = {
+				prestige = 80
+				add_trait = wounded
+			}
+		}
+		ai_chance = { factor = 45 }
+	}
+
+	option = { # Lead the Encircling Ring carefully (safe, banner buff)
+		name = ateoe_lodge_12_c
+		add_character_modifier = { name = ateoe_lodge_winter_immune years = 6 }
+		add_character_modifier = { name = ateoe_lodge_sulde_banner years = 6 }
+		prestige = 100
+		change_martial = 1
+		ai_chance = { factor = 20 }
+	}
+}
+
+# .13 Ride Beyond the Horizon - 3-bout duel gauntlet (Stage 1)
+character_event = {
+	id = ateoe_lodge.13
+	title = ateoe_lodge_13_t
+	desc = ateoe_lodge_13_d
+	picture = GFX_evt_awu_18_steppe_kamo_horse_race
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Ride into Bout 1: Outrider of the Salt Waste
+		name = ateoe_lodge_13_a
+		random_list = {
+			70 = {
+				modifier = { factor = 1.5 combat_rating = 40 }
+				modifier = { factor = 1.3 combat_rating = 70 }
+				prestige = 80
+				character_event = { id = ateoe_lodge.131 days = 14 }
+			}
+			20 = {
+				add_trait = wounded
+				prestige = 40
+				character_event = { id = ateoe_lodge.131 days = 14 }
+			}
+			10 = {
+				modifier = { factor = 0.4 combat_rating = 60 }
+				add_trait = wounded
+				character_event = { id = ateoe_lodge.134 days = 7 }
+			}
+		}
+		ai_chance = { factor = 90 }
+	}
+
+	option = { # Turn back to camp
+		name = ateoe_lodge_13_b
+		change_society_currency = 250
+		prestige = -60
+		ai_chance = { factor = 10 }
+	}
+}
+
+# .131 Stage 2: Taiga Wolf-Champion
+character_event = {
+	id = ateoe_lodge.131
+	title = ateoe_lodge_131_t
+	desc = ateoe_lodge_131_d
+	picture = GFX_evt_awu_54_siberia_taiga_winter
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Charge the Wolf-Champion
+		name = ateoe_lodge_131_a
+		random_list = {
+			60 = {
+				modifier = { factor = 1.5 combat_rating = 55 }
+				modifier = { factor = 1.4 combat_rating = 85 }
+				prestige = 120
+				character_event = { id = ateoe_lodge.132 days = 14 }
+			}
+			25 = {
+				add_trait = wounded
+				prestige = 60
+				character_event = { id = ateoe_lodge.132 days = 14 }
+			}
+			15 = {
+				modifier = { factor = 0.45 combat_rating = 75 }
+				add_trait = severely_injured
+				character_event = { id = ateoe_lodge.134 days = 7 }
+			}
+		}
+		ai_chance = { factor = 85 }
+	}
+
+	option = { # Yield while still whole
+		name = ateoe_lodge_131_b
+		change_society_currency = 200
+		prestige = -40
+		ai_chance = { factor = 15 }
+	}
+}
+
+# .132 Stage 3: Grand Noyan of the Horizon
+character_event = {
+	id = ateoe_lodge.132
+	title = ateoe_lodge_132_t
+	desc = ateoe_lodge_132_d
+	picture = GFX_evt_awu_57_conqueror_war_banner
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Face the Grand Noyan beneath the Sulde
+		name = ateoe_lodge_132_a
+		random_list = {
+			55 = {
+				modifier = { factor = 1.5 combat_rating = 70 }
+				modifier = { factor = 1.5 combat_rating = 100 }
+				character_event = { id = ateoe_lodge.133 days = 7 }
+			}
+			25 = {
+				modifier = { factor = 1.2 trait = brave }
+				add_trait = wounded
+				character_event = { id = ateoe_lodge.133 days = 7 }
+			}
+			20 = {
+				modifier = { factor = 0.4 combat_rating = 90 }
+				add_trait = severely_injured
+				character_event = { id = ateoe_lodge.134 days = 7 }
+			}
+		}
+		ai_chance = { factor = 90 }
+	}
+
+	option = { # Withdraw with hard-won honor
+		name = ateoe_lodge_132_b
+		prestige = 60
+		change_society_currency = 150
+		ai_chance = { factor = 10 }
+	}
+}
+
+# .133 Steppe Legend Victory
+character_event = {
+	id = ateoe_lodge.133
+	title = ateoe_lodge_133_t
+	desc = ateoe_lodge_133_d
+	picture = GFX_evt_awu_57_conqueror_war_banner
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lodge_133_a
+		set_character_flag = ateoe_lodge_steppe_legend_done
+		remove_character_modifier = ateoe_lodge_legend_cd
+		prestige = 500
+		if = { limit = { NOT = { trait = ateoe_lodge_steppe_hero } } add_trait = ateoe_lodge_steppe_hero }
+		if = { limit = { NOT = { has_artifact = ateoe_art_steppe_bow } } add_artifact = ateoe_art_steppe_bow }
+		if = {
+			limit = { has_dlc = "Holy Fury" NOT = { any_owned_bloodline = { has_bloodline_flag = ateoe_bl_lodge_steppe_flag } } }
+			create_bloodline = { type = ateoe_bl_lodge_steppe }
+		}
+	}
+}
+
+# .134 Steppe Legend Setback
+character_event = {
+	id = ateoe_lodge.134
+	title = ateoe_lodge_134_t
+	desc = ateoe_lodge_134_d
+	picture = GFX_evt_awu_54_siberia_taiga_winter
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lodge_134_a
+		prestige = -75
+		change_society_currency = 150
+	}
+}
+
+#################################################################
+# ORDER OF THE BLADE (East Asia Lodge: .21, .22, .23-.234)
+#################################################################
+
+# .21 Ryuha Sword School - pick 1 of 3 schools + take a disciple
+character_event = {
+	id = ateoe_lodge.21
+	title = ateoe_lodge_21_t
+	desc = ateoe_lodge_21_d
+	picture = GFX_evt_awu_09_temple_muromachi_screen
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Iaijutsu School (duel / offense)
+		name = ateoe_lodge_21_a
+		remove_character_modifier = ateoe_lodge_ryuha_yari
+		remove_character_modifier = ateoe_lodge_ryuha_gunbai
+		add_character_modifier = { name = ateoe_lodge_ryuha_iaijutsu years = 8 }
+		prestige = 100
+		if = { limit = { NOT = { trait = duelist } } random = { chance = 30 add_trait = duelist } }
+		if = {
+			limit = { any_child = { age = 14 } }
+			random_child = { limit = { age = 14 } change_martial = 2 }
+		}
+		else_if = {
+			limit = { any_courtier = { age = 16 prisoner = no NOT = { character = ROOT } } }
+			random_courtier = { limit = { age = 16 prisoner = no NOT = { character = ROOT } } change_martial = 2 }
+		}
+		ai_chance = { factor = 40 }
+	}
+
+	option = { # Yari Defense School (heavy infantry / morale defense)
+		name = ateoe_lodge_21_b
+		remove_character_modifier = ateoe_lodge_ryuha_iaijutsu
+		remove_character_modifier = ateoe_lodge_ryuha_gunbai
+		add_character_modifier = { name = ateoe_lodge_ryuha_yari years = 8 }
+		prestige = 100
+		if = { limit = { NOT = { trait = defensive_leader } } random = { chance = 30 add_trait = defensive_leader } }
+		if = {
+			limit = { any_child = { age = 14 } }
+			random_child = { limit = { age = 14 } change_martial = 2 }
+		}
+		else_if = {
+			limit = { any_courtier = { age = 16 prisoner = no NOT = { character = ROOT } } }
+			random_courtier = { limit = { age = 16 prisoner = no NOT = { character = ROOT } } change_martial = 2 }
+		}
+		ai_chance = { factor = 35 }
+	}
+
+	option = { # Gunbai Siege School (siege / speed / tactics)
+		name = ateoe_lodge_21_c
+		remove_character_modifier = ateoe_lodge_ryuha_iaijutsu
+		remove_character_modifier = ateoe_lodge_ryuha_yari
+		add_character_modifier = { name = ateoe_lodge_ryuha_gunbai years = 8 }
+		prestige = 100
+		if = { limit = { NOT = { trait = strategist } } random = { chance = 30 add_trait = strategist } }
+		if = {
+			limit = { any_child = { age = 14 } }
+			random_child = { limit = { age = 14 } change_martial = 2 }
+		}
+		else_if = {
+			limit = { any_courtier = { age = 16 prisoner = no NOT = { character = ROOT } } }
+			random_courtier = { limit = { age = 16 prisoner = no NOT = { character = ROOT } } change_martial = 2 }
+		}
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .22 Ronin Blood-Vow - loyal bodyguard retainers (plot defense + martial + sworn ronin character)
+character_event = {
+	id = ateoe_lodge.22
+	title = ateoe_lodge_22_t
+	desc = ateoe_lodge_22_d
+	picture = GFX_evt_ateoe_conq_otter_blade_withheld
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Retain an Elite Sworn Ronin (costs gold, stronger commander + friend)
+		name = ateoe_lodge_22_a
+		trigger = { wealth = 50 }
+		wealth = -50
+		prestige = 150
+		add_character_modifier = { name = ateoe_lodge_kensei_honor years = 6 }
+		add_character_modifier = { name = ateoe_lodge_ronin_retainers years = 8 }
+		if = { limit = { NOT = { trait = ateoe_lodge_eastasia_hero } } add_trait = ateoe_lodge_eastasia_hero }
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			religion = ROOT
+			culture = ROOT
+			female = no
+			age = 27
+			attributes = { martial = 12 }
+			trait = brilliant_strategist
+			trait = duelist
+			trait = brave
+			trait = awu_lodge_kensei_duelist
+		}
+		new_character = {
+			add_friend = ROOT
+			if = { limit = { NOT = { is_in_society = yes } } join_society = ateoe_lodge_eastasia }
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	option = { # Swear the Austere Blood-Vow (free, loyal retainers modifier + modest prestige)
+		name = ateoe_lodge_22_b
+		prestige = 90
+		add_character_modifier = { name = ateoe_lodge_kensei_honor years = 6 }
+		add_character_modifier = { name = ateoe_lodge_ronin_retainers years = 6 }
+		if = { limit = { NOT = { trait = ateoe_lodge_eastasia_hero } } add_trait = ateoe_lodge_eastasia_hero }
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			religion = ROOT
+			culture = ROOT
+			female = no
+			age = 24
+			attributes = { martial = 8 }
+			trait = tough_soldier
+			trait = brave
+		}
+		new_character = {
+			if = { limit = { NOT = { is_in_society = yes } } join_society = ateoe_lodge_eastasia }
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+# .23 Musha Shugyo - 3-opponent duelist pilgrimage (Stage 1: Wokou Sea-Captain)
+character_event = {
+	id = ateoe_lodge.23
+	title = ateoe_lodge_23_t
+	desc = ateoe_lodge_23_d
+	picture = GFX_evt_awu_08_temple_azuma_night_rain
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Duel the Wokou Sea-Captain
+		name = ateoe_lodge_23_a
+		random_list = {
+			70 = {
+				modifier = { factor = 1.5 combat_rating = 40 }
+				modifier = { factor = 1.3 combat_rating = 70 }
+				prestige = 80
+				character_event = { id = ateoe_lodge.231 days = 14 }
+			}
+			20 = {
+				add_trait = wounded
+				prestige = 40
+				character_event = { id = ateoe_lodge.231 days = 14 }
+			}
+			10 = {
+				modifier = { factor = 0.4 combat_rating = 60 }
+				add_trait = wounded
+				character_event = { id = ateoe_lodge.234 days = 7 }
+			}
+		}
+		ai_chance = { factor = 90 }
+	}
+
+	option = { # Sheathe the blade and return
+		name = ateoe_lodge_23_b
+		change_society_currency = 250
+		prestige = -60
+		ai_chance = { factor = 10 }
+	}
+}
+
+# .231 Stage 2: Korean Hwarang Archer-Master
+character_event = {
+	id = ateoe_lodge.231
+	title = ateoe_lodge_231_t
+	desc = ateoe_lodge_231_d
+	picture = GFX_evt_awu_34_warrior_osaka_battle_screen
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Cross steel with the Hwarang Master
+		name = ateoe_lodge_231_a
+		random_list = {
+			60 = {
+				modifier = { factor = 1.5 combat_rating = 55 }
+				modifier = { factor = 1.4 combat_rating = 85 }
+				prestige = 120
+				character_event = { id = ateoe_lodge.232 days = 14 }
+			}
+			25 = {
+				add_trait = wounded
+				prestige = 60
+				character_event = { id = ateoe_lodge.232 days = 14 }
+			}
+			15 = {
+				modifier = { factor = 0.45 combat_rating = 75 }
+				add_trait = severely_injured
+				character_event = { id = ateoe_lodge.234 days = 7 }
+			}
+		}
+		ai_chance = { factor = 85 }
+	}
+
+	option = { # Bow out respectfully
+		name = ateoe_lodge_231_b
+		change_society_currency = 200
+		prestige = -40
+		ai_chance = { factor = 15 }
+	}
+}
+
+# .232 Stage 3: Kensei Mountain Hermit
+character_event = {
+	id = ateoe_lodge.232
+	title = ateoe_lodge_232_t
+	desc = ateoe_lodge_232_d
+	picture = GFX_evt_awu_09_temple_muromachi_screen
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Draw first against the Kensei Hermit
+		name = ateoe_lodge_232_a
+		random_list = {
+			55 = {
+				modifier = { factor = 1.5 combat_rating = 70 }
+				modifier = { factor = 1.5 combat_rating = 100 }
+				character_event = { id = ateoe_lodge.233 days = 7 }
+			}
+			25 = {
+				modifier = { factor = 1.2 trait = duelist }
+				add_trait = wounded
+				character_event = { id = ateoe_lodge.233 days = 7 }
+			}
+			20 = {
+				modifier = { factor = 0.4 combat_rating = 90 }
+				add_trait = severely_injured
+				character_event = { id = ateoe_lodge.234 days = 7 }
+			}
+		}
+		ai_chance = { factor = 90 }
+	}
+
+	option = { # Accept the hermit's lesson in defeat
+		name = ateoe_lodge_232_b
+		prestige = 60
+		change_society_currency = 150
+		ai_chance = { factor = 10 }
+	}
+}
+
+# .233 East Asia Legend Victory
+character_event = {
+	id = ateoe_lodge.233
+	title = ateoe_lodge_233_t
+	desc = ateoe_lodge_233_d
+	picture = GFX_evt_awu_34_warrior_osaka_battle_screen
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lodge_233_a
+		set_character_flag = ateoe_lodge_eastasia_legend_done
+		remove_character_modifier = ateoe_lodge_legend_cd
+		prestige = 500
+		if = { limit = { NOT = { trait = ateoe_lodge_eastasia_hero } } add_trait = ateoe_lodge_eastasia_hero }
+		if = { limit = { NOT = { has_artifact = ateoe_art_kensei_blade } } add_artifact = ateoe_art_kensei_blade }
+		if = {
+			limit = { has_dlc = "Holy Fury" NOT = { any_owned_bloodline = { has_bloodline_flag = ateoe_bl_lodge_eastasia_flag } } }
+			create_bloodline = { type = ateoe_bl_lodge_eastasia }
+		}
+	}
+}
+
+# .234 East Asia Legend Setback
+character_event = {
+	id = ateoe_lodge.234
+	title = ateoe_lodge_234_t
+	desc = ateoe_lodge_234_d
+	picture = GFX_evt_awu_08_temple_azuma_night_rain
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lodge_234_a
+		prestige = -75
+		change_society_currency = 150
+	}
+}
+
+#################################################################
+# ORDER OF THE KERIS (Nusantara Lodge: .31, .32, .33-.334)
+#################################################################
+
+# .31 Empu Keris-Forging - choose pamor material with spirit-bond payoff or cursed-blade risk
+character_event = {
+	id = ateoe_lodge.31
+	title = ateoe_lodge_31_t
+	desc = ateoe_lodge_31_d
+	picture = GFX_evt_ateoe_c4_tarekat_keris_emas
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Meteorite Iron (martial/CR, small curse risk)
+		name = ateoe_lodge_31_a
+		remove_character_modifier = ateoe_lodge_keris_coral
+		remove_character_modifier = ateoe_lodge_keris_venom
+		remove_character_modifier = ateoe_lodge_keris_cursed
+		random_list = {
+			80 = {
+				modifier = { factor = 1.3 martial = 14 }
+				add_character_modifier = { name = ateoe_lodge_keris_meteor years = 8 }
+				prestige = 140
+			}
+			20 = {
+				add_character_modifier = { name = ateoe_lodge_keris_cursed years = 5 }
+				prestige = 40
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+
+	option = { # Coral-Blessed Steel (diplomacy/stewardship, safe)
+		name = ateoe_lodge_31_b
+		remove_character_modifier = ateoe_lodge_keris_meteor
+		remove_character_modifier = ateoe_lodge_keris_venom
+		remove_character_modifier = ateoe_lodge_keris_cursed
+		add_character_modifier = { name = ateoe_lodge_keris_coral years = 8 }
+		prestige = 120
+		piety = 50
+		ai_chance = { factor = 35 }
+	}
+
+	option = { # Venom-Tempered Blade (intrigue/CR, higher curse risk)
+		name = ateoe_lodge_31_c
+		remove_character_modifier = ateoe_lodge_keris_meteor
+		remove_character_modifier = ateoe_lodge_keris_coral
+		remove_character_modifier = ateoe_lodge_keris_cursed
+		random_list = {
+			65 = {
+				modifier = { factor = 1.3 intrigue = 12 }
+				add_character_modifier = { name = ateoe_lodge_keris_venom years = 8 }
+				prestige = 160
+			}
+			35 = {
+				add_character_modifier = { name = ateoe_lodge_keris_cursed years = 5 }
+				add_trait = wounded
+			}
+		}
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .32 Monsoon War-Prahu Fleet - spawns real galleys + coastal raid troops + Amok option at war
+character_event = {
+	id = ateoe_lodge.32
+	title = ateoe_lodge_32_t
+	desc = ateoe_lodge_32_d
+	picture = GFX_evt_awu_11_maritime_southern_ships
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Charter a War-Prahu Armada (costs gold, big fleet + raiders)
+		name = ateoe_lodge_32_a
+		trigger = { wealth = 40 }
+		wealth = -40
+		prestige = 130
+		add_character_modifier = { name = ateoe_lodge_amok_fury years = 6 }
+		if = { limit = { NOT = { trait = ateoe_lodge_nusantara_hero } } add_trait = ateoe_lodge_nusantara_hero }
+		if = {
+			limit = { any_realm_province = { is_coastal = yes } }
+			spawn_fleet = {
+				province = closest
+				owner = ROOT
+				troops = { galleys = { 45 45 } }
+				cannot_inherit = yes
+				earmark = awu_lodge_nusantara_fleet
+			}
+		}
+		capital_scope = {
+			spawn_unit = {
+				province = THIS
+				home = THIS
+				owner = ROOT
+				troops = { light_infantry = { 700 700 } archers = { 250 250 } }
+				attrition = 0.25
+				maintenance_multiplier = 0.0
+				cannot_inherit = yes
+				earmark = awu_lodge_nusantara_host
+			}
+		}
+		ai_chance = { factor = 50 }
+	}
+
+	option = { # Enter the Controlled Amok Trance (war only! Injury risk, shock boost + raiders)
+		name = ateoe_lodge_32_b
+		trigger = { war = yes }
+		prestige = 180
+		add_character_modifier = { name = ateoe_lodge_amok_fury years = 6 }
+		if = { limit = { NOT = { trait = ateoe_lodge_nusantara_hero } } add_trait = ateoe_lodge_nusantara_hero }
+		random = { chance = 30 add_trait = wounded }
+		if = {
+			limit = { any_realm_province = { is_coastal = yes } }
+			spawn_fleet = {
+				province = closest
+				owner = ROOT
+				troops = { galleys = { 30 30 } }
+				cannot_inherit = yes
+				earmark = awu_lodge_nusantara_fleet
+			}
+		}
+		capital_scope = {
+			spawn_unit = {
+				province = THIS
+				home = THIS
+				owner = ROOT
+				troops = { light_infantry = { 900 900 } archers = { 300 300 } }
+				attrition = 0.25
+				maintenance_multiplier = 0.0
+				cannot_inherit = yes
+				earmark = awu_lodge_nusantara_host
+			}
+		}
+		ai_chance = { factor = 75 }
+	}
+
+	option = { # Rally Coastal Volunteers (free, modest fleet + raiders)
+		name = ateoe_lodge_32_c
+		prestige = 80
+		add_character_modifier = { name = ateoe_lodge_amok_fury years = 6 }
+		if = {
+			limit = { any_realm_province = { is_coastal = yes } }
+			spawn_fleet = {
+				province = closest
+				owner = ROOT
+				troops = { galleys = { 20 20 } }
+				cannot_inherit = yes
+				earmark = awu_lodge_nusantara_fleet
+			}
+		}
+		capital_scope = {
+			spawn_unit = {
+				province = THIS
+				home = THIS
+				owner = ROOT
+				troops = { light_infantry = { 400 400 } archers = { 150 150 } }
+				attrition = 0.25
+				maintenance_multiplier = 0.0
+				cannot_inherit = yes
+				earmark = awu_lodge_nusantara_host
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+}
+
+# .33 Seven Seas Voyage - 3-stop archipelago chain (Stop 1: Malacca Strait Storm)
+character_event = {
+	id = ateoe_lodge.33
+	title = ateoe_lodge_33_t
+	desc = ateoe_lodge_33_d
+	picture = GFX_evt_awu_21_monsoon_ocean_storm
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Sail through the monsoon gale
+		name = ateoe_lodge_33_a
+		random_list = {
+			70 = {
+				modifier = { factor = 1.4 stewardship = 12 }
+				modifier = { factor = 1.3 martial = 14 }
+				prestige = 80
+				character_event = { id = ateoe_lodge.331 days = 14 }
+			}
+			20 = {
+				wealth = -25
+				prestige = 40
+				character_event = { id = ateoe_lodge.331 days = 14 }
+			}
+			10 = {
+				modifier = { factor = 0.5 trait = seaking }
+				modifier = { factor = 0.5 trait = sea_queen }
+				add_trait = wounded
+				character_event = { id = ateoe_lodge.334 days = 7 }
+			}
+		}
+		ai_chance = { factor = 90 }
+	}
+
+	option = { # Shelter in port and abort the voyage
+		name = ateoe_lodge_33_b
+		change_society_currency = 250
+		prestige = -60
+		ai_chance = { factor = 10 }
+	}
+}
+
+# .331 Stop 2: Borneo Pirate Ambush
+character_event = {
+	id = ateoe_lodge.331
+	title = ateoe_lodge_331_t
+	desc = ateoe_lodge_331_d
+	picture = GFX_evt_awu_53_oceania_outrigger_voyage
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Board the pirate war-prahu
+		name = ateoe_lodge_331_a
+		random_list = {
+			60 = {
+				modifier = { factor = 1.5 combat_rating = 50 }
+				modifier = { factor = 1.4 combat_rating = 80 }
+				prestige = 120
+				wealth = 40
+				character_event = { id = ateoe_lodge.332 days = 14 }
+			}
+			25 = {
+				add_trait = wounded
+				prestige = 60
+				character_event = { id = ateoe_lodge.332 days = 14 }
+			}
+			15 = {
+				modifier = { factor = 0.45 combat_rating = 75 }
+				add_trait = severely_injured
+				character_event = { id = ateoe_lodge.334 days = 7 }
+			}
+		}
+		ai_chance = { factor = 85 }
+	}
+
+	option = { # Pay strait tribute and turn home
+		name = ateoe_lodge_331_b
+		change_society_currency = 200
+		prestige = -40
+		ai_chance = { factor = 15 }
+	}
+}
+
+# .332 Stop 3: Java Silat Grandmaster Duel
+character_event = {
+	id = ateoe_lodge.332
+	title = ateoe_lodge_332_t
+	desc = ateoe_lodge_332_d
+	picture = GFX_evt_ateoe_c4_tarekat_keris_emas
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Step into the Gelanggang circle
+		name = ateoe_lodge_332_a
+		random_list = {
+			55 = {
+				modifier = { factor = 1.5 combat_rating = 65 }
+				modifier = { factor = 1.5 combat_rating = 95 }
+				character_event = { id = ateoe_lodge.333 days = 7 }
+			}
+			25 = {
+				modifier = { factor = 1.2 trait = brave }
+				add_trait = wounded
+				character_event = { id = ateoe_lodge.333 days = 7 }
+			}
+			20 = {
+				modifier = { factor = 0.4 combat_rating = 85 }
+				add_trait = severely_injured
+				character_event = { id = ateoe_lodge.334 days = 7 }
+			}
+		}
+		ai_chance = { factor = 90 }
+	}
+
+	option = { # Honor the Grandmaster and depart
+		name = ateoe_lodge_332_b
+		prestige = 60
+		change_society_currency = 150
+		ai_chance = { factor = 10 }
+	}
+}
+
+# .333 Nusantara Legend Victory
+character_event = {
+	id = ateoe_lodge.333
+	title = ateoe_lodge_333_t
+	desc = ateoe_lodge_333_d
+	picture = GFX_evt_awu_11_maritime_southern_ships
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lodge_333_a
+		set_character_flag = ateoe_lodge_nusantara_legend_done
+		remove_character_modifier = ateoe_lodge_legend_cd
+		prestige = 500
+		if = { limit = { NOT = { trait = ateoe_lodge_nusantara_hero } } add_trait = ateoe_lodge_nusantara_hero }
+		if = { limit = { NOT = { has_artifact = ateoe_art_sacred_keris } } add_artifact = ateoe_art_sacred_keris }
+		if = {
+			limit = { has_dlc = "Holy Fury" NOT = { any_owned_bloodline = { has_bloodline_flag = ateoe_bl_lodge_nusantara_flag } } }
+			create_bloodline = { type = ateoe_bl_lodge_nusantara }
+		}
+	}
+}
+
+# .334 Nusantara Legend Setback
+character_event = {
+	id = ateoe_lodge.334
+	title = ateoe_lodge_334_t
+	desc = ateoe_lodge_334_d
+	picture = GFX_evt_awu_21_monsoon_ocean_storm
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lodge_334_a
+		prestige = -75
+		change_society_currency = 150
+	}
+}
+
+#################################################################
+# GUARD OF THE IRON PEAKS (Himalaya Lodge: .41, .42, .43-.434)
+#################################################################
+
+# .41 Fortify High-Pass - real mountain/hill fort, supply & enemy attrition province modifier
+character_event = {
+	id = ateoe_lodge.41
+	title = ateoe_lodge_41_t
+	desc = ateoe_lodge_41_d
+	picture = GFX_evt_awu_50_siege_kangra_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Fortify the Capital Citadel (5y + martial)
+		name = ateoe_lodge_41_a
+		capital_scope = {
+			add_province_modifier = { name = ateoe_lodge_high_pass_fort years = 5 }
+		}
+		prestige = 120
+		change_martial = 1
+		ai_chance = { factor = 45 }
+	}
+
+	option = { # Fortify a Mountain or Hill Pass (7y + prestige)
+		name = ateoe_lodge_41_b
+		if = {
+			limit = {
+				any_realm_province = {
+					OR = { terrain = mountain terrain = hills }
+				}
+			}
+			random_realm_province = {
+				limit = { OR = { terrain = mountain terrain = hills } }
+				add_province_modifier = { name = ateoe_lodge_high_pass_fort years = 7 }
+			}
+		}
+		else = {
+			capital_scope = {
+				add_province_modifier = { name = ateoe_lodge_high_pass_fort years = 6 }
+			}
+		}
+		prestige = 160
+		ai_chance = { factor = 55 }
+	}
+}
+
+# .42 Khampa/Gurkha Auxiliaries - summons defensive light_infantry/archers + mountain combat modifier
+character_event = {
+	id = ateoe_lodge.42
+	title = ateoe_lodge_42_t
+	desc = ateoe_lodge_42_d
+	picture = GFX_evt_awu_36_nature_cloudy_mountains
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Hire Khampa & Gurkha Auxiliaries (costs gold, bigger defensive force)
+		name = ateoe_lodge_42_a
+		trigger = { wealth = 40 }
+		wealth = -40
+		prestige = 130
+		add_character_modifier = { name = ateoe_lodge_mountain_lungs years = 6 }
+		add_character_modifier = { name = ateoe_lodge_khampa_aux years = 6 }
+		if = { limit = { NOT = { trait = ateoe_lodge_himalaya_hero } } add_trait = ateoe_lodge_himalaya_hero }
+		capital_scope = {
+			spawn_unit = {
+				province = THIS
+				home = THIS
+				owner = ROOT
+				troops = { light_infantry = { 750 750 } archers = { 350 350 } }
+				attrition = 0.25
+				maintenance_multiplier = 0.0
+				cannot_inherit = yes
+				earmark = awu_lodge_himalaya_host
+			}
+		}
+		if = {
+			limit = { war = yes }
+			capital_scope = {
+				spawn_unit = {
+					province = THIS
+					home = THIS
+					owner = ROOT
+					troops = { light_infantry = { 400 400 } archers = { 200 200 } }
+					attrition = 0.25
+					maintenance_multiplier = 0.0
+					cannot_inherit = yes
+					earmark = awu_lodge_himalaya_host
+				}
+			}
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	option = { # Rally Oath-Bound Highland Levies (free, smaller force + piety)
+		name = ateoe_lodge_42_b
+		prestige = 90
+		piety = 60
+		add_character_modifier = { name = ateoe_lodge_mountain_lungs years = 6 }
+		add_character_modifier = { name = ateoe_lodge_khampa_aux years = 6 }
+		if = { limit = { NOT = { trait = ateoe_lodge_himalaya_hero } } add_trait = ateoe_lodge_himalaya_hero }
+		capital_scope = {
+			spawn_unit = {
+				province = THIS
+				home = THIS
+				owner = ROOT
+				troops = { light_infantry = { 400 400 } archers = { 200 200 } }
+				attrition = 0.25
+				maintenance_multiplier = 0.0
+				cannot_inherit = yes
+				earmark = awu_lodge_himalaya_host
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+# .43 Iron Peaks Gauntlet - 3-stage survival/duel ascent (Stage 1: Avalanche & Thin Air)
+character_event = {
+	id = ateoe_lodge.43
+	title = ateoe_lodge_43_t
+	desc = ateoe_lodge_43_d
+	picture = GFX_evt_awu_37_nature_immortal_peaks
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Push through the blizzard pass
+		name = ateoe_lodge_43_a
+		random_list = {
+			70 = {
+				modifier = { factor = 1.4 health = 5 }
+				modifier = { factor = 1.3 trait = mountain_terrain_leader }
+				modifier = { factor = 1.2 trait = stubborn }
+				prestige = 80
+				character_event = { id = ateoe_lodge.431 days = 14 }
+			}
+			20 = {
+				add_trait = wounded
+				prestige = 40
+				character_event = { id = ateoe_lodge.431 days = 14 }
+			}
+			10 = {
+				modifier = { factor = 0.5 trait = strong }
+				modifier = { factor = 0.5 trait = robust }
+				add_trait = wounded
+				character_event = { id = ateoe_lodge.434 days = 7 }
+			}
+		}
+		ai_chance = { factor = 90 }
+	}
+
+	option = { # Descend before the ridge closes
+		name = ateoe_lodge_43_b
+		change_society_currency = 250
+		prestige = -60
+		ai_chance = { factor = 10 }
+	}
+}
+
+# .431 Stage 2: Gorge Ambush
+character_event = {
+	id = ateoe_lodge.431
+	title = ateoe_lodge_431_t
+	desc = ateoe_lodge_431_d
+	picture = GFX_evt_awu_43_monastery_nepal_pilgrimage
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Break the ambush with blade and kukri
+		name = ateoe_lodge_431_a
+		random_list = {
+			60 = {
+				modifier = { factor = 1.5 combat_rating = 50 }
+				modifier = { factor = 1.4 combat_rating = 80 }
+				prestige = 120
+				character_event = { id = ateoe_lodge.432 days = 14 }
+			}
+			25 = {
+				add_trait = wounded
+				prestige = 60
+				character_event = { id = ateoe_lodge.432 days = 14 }
+			}
+			15 = {
+				modifier = { factor = 0.45 combat_rating = 75 }
+				add_trait = severely_injured
+				character_event = { id = ateoe_lodge.434 days = 7 }
+			}
+		}
+		ai_chance = { factor = 85 }
+	}
+
+	option = { # Fall back down the gorge
+		name = ateoe_lodge_431_b
+		change_society_currency = 200
+		prestige = -40
+		ai_chance = { factor = 15 }
+	}
+}
+
+# .432 Stage 3: Duel atop the Glacier Pass vs Snow Lion Champion
+character_event = {
+	id = ateoe_lodge.432
+	title = ateoe_lodge_432_t
+	desc = ateoe_lodge_432_d
+	picture = GFX_evt_awu_50_siege_kangra_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Fight on the glacier edge
+		name = ateoe_lodge_432_a
+		random_list = {
+			55 = {
+				modifier = { factor = 1.5 combat_rating = 65 }
+				modifier = { factor = 1.5 combat_rating = 95 }
+				character_event = { id = ateoe_lodge.433 days = 7 }
+			}
+			25 = {
+				modifier = { factor = 1.2 trait = unyielding_leader }
+				add_trait = wounded
+				character_event = { id = ateoe_lodge.433 days = 7 }
+			}
+			20 = {
+				modifier = { factor = 0.4 combat_rating = 85 }
+				add_trait = severely_injured
+				character_event = { id = ateoe_lodge.434 days = 7 }
+			}
+		}
+		ai_chance = { factor = 90 }
+	}
+
+	option = { # Salute the peak and turn back
+		name = ateoe_lodge_432_b
+		prestige = 60
+		change_society_currency = 150
+		ai_chance = { factor = 10 }
+	}
+}
+
+# .433 Himalaya Legend Victory
+character_event = {
+	id = ateoe_lodge.433
+	title = ateoe_lodge_433_t
+	desc = ateoe_lodge_433_d
+	picture = GFX_evt_awu_37_nature_immortal_peaks
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lodge_433_a
+		set_character_flag = ateoe_lodge_himalaya_legend_done
+		remove_character_modifier = ateoe_lodge_legend_cd
+		prestige = 500
+		if = { limit = { NOT = { trait = ateoe_lodge_himalaya_hero } } add_trait = ateoe_lodge_himalaya_hero }
+		if = { limit = { NOT = { has_artifact = ateoe_art_silver_kukri } } add_artifact = ateoe_art_silver_kukri }
+		if = {
+			limit = { has_dlc = "Holy Fury" NOT = { any_owned_bloodline = { has_bloodline_flag = ateoe_bl_lodge_himalaya_flag } } }
+			create_bloodline = { type = ateoe_bl_lodge_himalaya }
+		}
+	}
+}
+
+# .434 Himalaya Legend Setback
+character_event = {
+	id = ateoe_lodge.434
+	title = ateoe_lodge_434_t
+	desc = ateoe_lodge_434_d
+	picture = GFX_evt_awu_36_nature_cloudy_mountains
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lodge_434_a
+		prestige = -75
+		change_society_currency = 150
+	}
+}
+
+#################################################################
+# REAL COMBAT-RATING-SCALED HONOR DUEL (.90 -> .91 / .92 / .93 / .94)
+#################################################################
+
+character_event = {
+	id = ateoe_lodge.90
+	title = ateoe_lodge_90_t
+	desc = ateoe_lodge_90_d
+	picture = {
+		trigger = { society_member_of = ateoe_lodge_steppe }
+		picture = GFX_evt_awu_19_steppe_korea_hunting
+	}
+	picture = {
+		trigger = { society_member_of = ateoe_lodge_eastasia }
+		picture = GFX_evt_awu_34_warrior_osaka_battle_screen
+	}
+	picture = {
+		trigger = { society_member_of = ateoe_lodge_nusantara }
+		picture = GFX_evt_ateoe_c4_tarekat_keris_emas
+	}
+	picture = {
+		trigger = { society_member_of = ateoe_lodge_himalaya }
+		picture = GFX_evt_awu_50_siege_kangra_fortress
+	}
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Fight all-out in the lodge ring
+		name = ateoe_lodge_90_a
+		random_list = {
+			25 = { # Decisive Win
+				modifier = { factor = 2.0 combat_rating_diff = { who = event_target:awu_duel_opponent value = 20 } }
+				modifier = { factor = 2.0 combat_rating_diff = { who = event_target:awu_duel_opponent value = 45 } }
+				modifier = { factor = 0.4 event_target:awu_duel_opponent = { combat_rating_diff = { who = ROOT value = 25 } } }
+				character_event = { id = ateoe_lodge.91 days = 1 }
+			}
+			30 = { # Close Win
+				modifier = { factor = 1.4 combat_rating_diff = { who = event_target:awu_duel_opponent value = 10 } }
+				character_event = { id = ateoe_lodge.92 days = 1 }
+			}
+			20 = { # Wounded Draw
+				character_event = { id = ateoe_lodge.93 days = 1 }
+			}
+			25 = { # Beaten
+				modifier = { factor = 2.0 event_target:awu_duel_opponent = { combat_rating_diff = { who = ROOT value = 20 } } }
+				modifier = { factor = 2.0 event_target:awu_duel_opponent = { combat_rating_diff = { who = ROOT value = 45 } } }
+				modifier = { factor = 0.4 combat_rating_diff = { who = event_target:awu_duel_opponent value = 25 } }
+				character_event = { id = ateoe_lodge.94 days = 1 }
+			}
+		}
+	}
+}
+
+# .91 Decisive Victory
+character_event = {
+	id = ateoe_lodge.91
+	title = ateoe_lodge_91_t
+	desc = ateoe_lodge_91_d
+	picture = GFX_evt_melee
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lodge_91_a
+		change_society_currency = 140
+		prestige = 120
+		random = { chance = 20 change_martial = 1 }
+		if = { limit = { NOT = { trait = brave } } random = { chance = 20 add_trait = brave } }
+		if = {
+			limit = { event_target:awu_duel_opponent = { is_alive = yes } }
+			event_target:awu_duel_opponent = {
+				opinion = { modifier = ateoe_op_lodge_duel_respect who = ROOT }
+				random = { chance = 25 add_trait = wounded }
+			}
+		}
+	}
+}
+
+# .92 Close Victory
+character_event = {
+	id = ateoe_lodge.92
+	title = ateoe_lodge_92_t
+	desc = ateoe_lodge_92_d
+	picture = GFX_evt_melee
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lodge_92_a
+		change_society_currency = 100
+		prestige = 80
+		random = {
+			chance = 35
+			if = {
+				limit = { trait = wounded }
+				add_trait = scarred
+			}
+			else = {
+				add_trait = wounded
+			}
+		}
+		if = {
+			limit = { event_target:awu_duel_opponent = { is_alive = yes } }
+			event_target:awu_duel_opponent = {
+				opinion = { modifier = ateoe_op_lodge_duel_respect who = ROOT }
+				random = { chance = 25 add_trait = wounded }
+			}
+		}
+	}
+}
+
+# .93 Wounded Draw
+character_event = {
+	id = ateoe_lodge.93
+	title = ateoe_lodge_93_t
+	desc = ateoe_lodge_93_d
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lodge_93_a
+		change_society_currency = 45
+		prestige = 30
+		random = { chance = 55 add_trait = wounded }
+		if = {
+			limit = { event_target:awu_duel_opponent = { is_alive = yes } }
+			event_target:awu_duel_opponent = {
+				opinion = { modifier = ateoe_op_lodge_duel_respect who = ROOT }
+				random = { chance = 45 add_trait = wounded }
+			}
+		}
+	}
+}
+
+# .94 Beaten in the Ring
+character_event = {
+	id = ateoe_lodge.94
+	title = ateoe_lodge_94_t
+	desc = ateoe_lodge_94_d
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_lodge_94_a
+		change_society_currency = 15
+		prestige = -40
+		random_list = {
+			60 = { add_trait = wounded }
+			25 = { add_trait = severely_injured }
+			15 = { if = { limit = { NOT = { trait = humble } } add_trait = humble } }
+		}
+	}
+}

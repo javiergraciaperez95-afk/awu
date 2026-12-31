@@ -1,0 +1,442 @@
+# A World Unmade (AWU) - Phase 2: Manila Galleon & Casa de Contratacion Transpacific Triangle
+# Couples American silver ports (5022 Acapulco, 5009 Colima, 5225 Panama, 5094 Piura, 5018 Veracruz)
+# with Manila (202), Guam (973), Quanzhou (1598), Hong Kong (1013), and offmap_china (Casa de Contratacion).
+
+namespace = awu_pac
+
+# ============================================================================
+# 200: O(1) Yearly Macro-Sync Watchdog (hosted on c_manila, 4-year cycle)
+# ============================================================================
+character_event = {
+	id = awu_pac.200
+	only_rulers = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_rulers = yes
+
+	trigger = {
+		has_landed_title = c_manila
+		OR = {
+			NOT = { has_global_flag = awu_pac_galleon_sync_cd }
+			had_global_flag = { flag = awu_pac_galleon_sync_cd days = 1460 }
+		}
+	}
+
+	immediate = {
+		# Count disrupted American silver ports (at war, diseased, or under siege)
+		202 = {
+			set_variable = { which = awu_silver_disrupted value = 0 }
+			if = {
+				limit = {
+					5022 = { OR = { has_disease = yes has_siege = yes owner = { war = yes } } }
+				}
+				change_variable = { which = awu_silver_disrupted value = 1 }
+			}
+			if = {
+				limit = {
+					5225 = { OR = { has_disease = yes has_siege = yes owner = { war = yes } } }
+				}
+				change_variable = { which = awu_silver_disrupted value = 1 }
+			}
+			if = {
+				limit = {
+					5018 = { OR = { has_disease = yes has_siege = yes owner = { war = yes } } }
+				}
+				change_variable = { which = awu_silver_disrupted value = 1 }
+			}
+			if = {
+				limit = {
+					5094 = { OR = { has_disease = yes has_siege = yes owner = { war = yes } } }
+				}
+				change_variable = { which = awu_silver_disrupted value = 1 }
+			}
+		}
+
+		# BRANCH 1: American Silver Crunch -> Asian Casa & Manila Slowdown
+		if = {
+			limit = {
+				202 = { check_variable = { which = awu_silver_disrupted value = 2 } }
+			}
+			clr_global_flag = awu_pac_galleon_sync_cd
+			set_global_flag = awu_pac_galleon_sync_cd
+			202 = {
+				remove_province_modifier = awu_galleon_silver_boom
+				add_province_modifier = { name = awu_silver_fleet_delayed years = 3 }
+			}
+			973 = {
+				remove_province_modifier = awu_galleon_silver_boom
+				add_province_modifier = { name = awu_silver_fleet_delayed years = 3 }
+			}
+			1598 = {
+				remove_province_modifier = awu_galleon_silver_boom
+				add_province_modifier = { name = awu_silver_fleet_delayed years = 3 }
+			}
+			1013 = {
+				remove_province_modifier = awu_galleon_silver_boom
+				add_province_modifier = { name = awu_silver_fleet_delayed years = 3 }
+			}
+			# Transmit silver crunch to Casa de Contratacion offmap status
+			if = {
+				limit = { has_dlc = "Jade Dragon" }
+				offmap_china = {
+					if = {
+						limit = { has_status = china_golden_age }
+						set_status = china_stable
+					}
+					else_if = {
+						limit = { has_status = china_stable }
+						random = {
+							chance = 35
+							set_status = china_unrest
+						}
+					}
+				}
+			}
+			any_playable_ruler = {
+				limit = {
+					ai = no
+					any_demesne_province = { port = yes }
+					capital_scope = {
+						OR = {
+							region = world_the_philippines
+							region = world_china
+							region = world_nusantara
+							region = world_mexico_caribbean
+							region = world_central_america
+							region = world_northern_andes
+						}
+					}
+				}
+				narrative_event = { id = awu_pac.205 days = 5 }
+			}
+		}
+
+		# BRANCH 2: Manila Under Siege/War OR Casa Closed -> American Silk & Spice Drought
+		else_if = {
+			limit = {
+				OR = {
+					202 = { OR = { has_siege = yes has_disease = yes owner = { war = yes } } }
+					offmap_china = {
+						OR = {
+							has_policy = china_isolationist
+							has_status = china_famine
+							has_status = china_civil_war
+						}
+					}
+				}
+			}
+			clr_global_flag = awu_pac_galleon_sync_cd
+			set_global_flag = awu_pac_galleon_sync_cd
+			5022 = {
+				remove_province_modifier = awu_galleon_silver_boom
+				add_province_modifier = { name = awu_manila_galleon_drought years = 3 }
+			}
+			5009 = {
+				remove_province_modifier = awu_galleon_silver_boom
+				add_province_modifier = { name = awu_manila_galleon_drought years = 3 }
+			}
+			5225 = {
+				remove_province_modifier = awu_galleon_silver_boom
+				add_province_modifier = { name = awu_manila_galleon_drought years = 3 }
+			}
+			5094 = {
+				remove_province_modifier = awu_galleon_silver_boom
+				add_province_modifier = { name = awu_manila_galleon_drought years = 3 }
+			}
+			any_playable_ruler = {
+				limit = {
+					ai = no
+					any_demesne_province = { port = yes }
+					capital_scope = {
+						OR = {
+							region = world_mexico_caribbean
+							region = world_central_america
+							region = world_northern_andes
+						}
+					}
+				}
+				character_event = { id = awu_pac.210 days = 6 }
+			}
+		}
+
+		# BRANCH 3: Silver-for-Silk Boom (Both Ends Peaceful & Casa Open)
+		else_if = {
+			limit = {
+				202 = { has_disease = no has_siege = no owner = { war = no } }
+				5022 = { has_disease = no has_siege = no owner = { war = no } }
+				5225 = { has_disease = no has_siege = no owner = { war = no } }
+				offmap_china = {
+					OR = {
+						has_policy = china_open
+						has_status = china_golden_age
+					}
+				}
+			}
+			clr_global_flag = awu_pac_galleon_sync_cd
+			set_global_flag = awu_pac_galleon_sync_cd
+			202 = {
+				remove_province_modifier = awu_silver_fleet_delayed
+				add_province_modifier = { name = awu_galleon_silver_boom years = 3 }
+			}
+			973 = {
+				remove_province_modifier = awu_silver_fleet_delayed
+				add_province_modifier = { name = awu_galleon_silver_boom years = 3 }
+			}
+			1598 = {
+				remove_province_modifier = awu_silver_fleet_delayed
+				add_province_modifier = { name = awu_galleon_silver_boom years = 3 }
+			}
+			1013 = {
+				remove_province_modifier = awu_silver_fleet_delayed
+				add_province_modifier = { name = awu_galleon_silver_boom years = 3 }
+			}
+			5022 = {
+				remove_province_modifier = awu_manila_galleon_drought
+				add_province_modifier = { name = awu_galleon_silver_boom years = 3 }
+			}
+			5009 = {
+				remove_province_modifier = awu_manila_galleon_drought
+				add_province_modifier = { name = awu_galleon_silver_boom years = 3 }
+			}
+			5225 = {
+				remove_province_modifier = awu_manila_galleon_drought
+				add_province_modifier = { name = awu_galleon_silver_boom years = 3 }
+			}
+			5094 = {
+				remove_province_modifier = awu_manila_galleon_drought
+				add_province_modifier = { name = awu_galleon_silver_boom years = 3 }
+			}
+			any_playable_ruler = {
+				limit = {
+					ai = no
+					any_realm_province = {
+						OR = {
+							province_id = 202
+							province_id = 973
+							province_id = 1598
+							province_id = 1013
+							province_id = 5022
+							province_id = 5009
+							province_id = 5225
+							province_id = 5094
+						}
+					}
+				}
+				character_event = { id = awu_pac.215 days = 5 }
+			}
+		}
+	}
+}
+
+# ============================================================================
+# 205: Narrative Notice - American Silver Fleet Delayed
+# ============================================================================
+narrative_event = {
+	id = awu_pac.205
+	title = EVTNAME_awu_pac_205
+	desc = EVTDESC_awu_pac_205
+	picture = GFX_evt_awu_59_casa_maritime_council
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_pac_205
+	}
+}
+
+# ============================================================================
+# 210: Dilemma - Manila Galleon Silk & Spice Drought (Pacific Americas)
+# ============================================================================
+character_event = {
+	id = awu_pac.210
+	title = EVTNAME_awu_pac_210
+	desc = EVTDESC_awu_pac_210
+	picture = GFX_evt_awu_12_maritime_port_merchants
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	# Option A: Underwrite coastal quay merchants
+	option = {
+		name = EVTOPTA_awu_pac_210
+		ai_chance = { factor = 45 }
+		trigger = { wealth = 75 }
+		wealth = -75
+		add_character_modifier = {
+			name = awu_galleon_drought_relief
+			years = 4
+		}
+		any_demesne_province = {
+			limit = { has_province_modifier = awu_manila_galleon_drought }
+			remove_province_modifier = awu_manila_galleon_drought
+		}
+	}
+
+	# Option B: Dispatch a direct silver brig to the Casa factor
+	option = {
+		name = EVTOPTB_awu_pac_210
+		ai_chance = { factor = 35 }
+		trigger = {
+			has_dlc = "Jade Dragon"
+			wealth = 50
+		}
+		wealth = -50
+		prestige = 30
+		add_offmap_currency = { offmap = offmap_china value = 60 }
+	}
+
+	# Option C: Redirect silver mule trains inland
+	option = {
+		name = EVTOPTC_awu_pac_210
+		ai_chance = { factor = 20 }
+		wealth = 45
+		prestige = -25
+	}
+}
+
+# ============================================================================
+# 215: Notice - Silver-for-Silk Boom on the Manila Galleon Route
+# ============================================================================
+character_event = {
+	id = awu_pac.215
+	title = EVTNAME_awu_pac_215
+	desc = EVTDESC_awu_pac_215
+	picture = GFX_evt_awu_12_maritime_port_merchants
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_pac_215
+		prestige = 25
+	}
+}
+
+# ============================================================================
+# 220-223: Proactive Transpacific Galleon Charter (Decision Chain)
+# ============================================================================
+character_event = {
+	id = awu_pac.220
+	title = EVTNAME_awu_pac_220
+	desc = EVTDESC_awu_pac_220
+	picture = GFX_evt_awu_11_maritime_southern_ships
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	# Option A: Hire extra crossbowmen & escort galleys
+	option = {
+		name = EVTOPTA_awu_pac_220
+		ai_chance = { factor = 55 }
+		trigger = { wealth = 50 }
+		wealth = -50
+		set_character_flag = awu_galleon_escorted
+		hidden_tooltip = {
+			random_list = {
+				70 = { character_event = { id = awu_pac.221 days = 65 random = 20 } }
+				15 = { character_event = { id = awu_pac.222 days = 65 random = 20 } }
+				15 = { character_event = { id = awu_pac.223 days = 65 random = 20 } }
+			}
+		}
+		custom_tooltip = { text = AWU_PAC_220_A_TT }
+	}
+
+	# Option B: Pack every hold with silver & silk, sail light
+	option = {
+		name = EVTOPTB_awu_pac_220
+		ai_chance = { factor = 45 }
+		clr_character_flag = awu_galleon_escorted
+		hidden_tooltip = {
+			random_list = {
+				45 = { character_event = { id = awu_pac.221 days = 65 random = 20 } }
+				30 = { character_event = { id = awu_pac.222 days = 65 random = 20 } }
+				25 = { character_event = { id = awu_pac.223 days = 65 random = 20 } }
+			}
+		}
+		custom_tooltip = { text = AWU_PAC_220_B_TT }
+	}
+}
+
+# 221: Triumphant Transpacific Crossing
+character_event = {
+	id = awu_pac.221
+	title = EVTNAME_awu_pac_221
+	desc = EVTDESC_awu_pac_221
+	picture = GFX_evt_awu_12_maritime_port_merchants
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = awu_galleon_escorted
+	}
+
+	option = {
+		name = EVTOPTA_awu_pac_221
+		wealth = 225
+		prestige = 65
+		economy_techpoints = 20
+		if = {
+			limit = { has_dlc = "Jade Dragon" }
+			add_offmap_currency = { offmap = offmap_china value = 65 }
+		}
+	}
+}
+
+# 222: Luzon & Marianas Corsairs Intercept the Galleon
+character_event = {
+	id = awu_pac.222
+	title = EVTNAME_awu_pac_222
+	desc = EVTDESC_awu_pac_222
+	picture = GFX_evt_awu_33_warrior_chronicle_clash
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_pac_222 # Repel boarders with arbalests and pikes
+		trigger = {
+			OR = {
+				has_character_flag = awu_galleon_escorted
+				martial = 12
+			}
+		}
+		clr_character_flag = awu_galleon_escorted
+		wealth = 170
+		prestige = 85
+		military_techpoints = 15
+		if = {
+			limit = { has_dlc = "Jade Dragon" }
+			add_offmap_currency = { offmap = offmap_china value = 45 }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_pac_222 # Pay the corsair ransom to save the hull
+		clr_character_flag = awu_galleon_escorted
+		wealth = 95
+		prestige = -20
+		if = {
+			limit = { has_dlc = "Jade Dragon" }
+			add_offmap_currency = { offmap = offmap_china value = 25 }
+		}
+	}
+}
+
+# 223: Pacific Typhoon & Jettisoned Cargo
+character_event = {
+	id = awu_pac.223
+	title = EVTNAME_awu_pac_223
+	desc = EVTDESC_awu_pac_223
+	picture = GFX_evt_awu_21_monsoon_ocean_storm
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = awu_galleon_escorted
+	}
+
+	option = {
+		name = EVTOPTA_awu_pac_223
+		wealth = 55
+		if = {
+			limit = { has_dlc = "Jade Dragon" }
+			add_offmap_currency = { offmap = offmap_china value = 20 }
+		}
+	}
+}

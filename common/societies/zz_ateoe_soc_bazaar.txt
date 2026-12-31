@@ -1,0 +1,194 @@
+# AWU - The Night Bazaar (map-wide society, prefix soc_bazaar). Powers/quests/events: zz_ateoe_soc_bazaar_* files.
+ateoe_night_bazaar = {
+	primary_attribute = intrigue
+	is_secret = yes
+	criminal = yes
+	opinion_to_pretenders = -40
+	opinion_to_perceived_members = -30
+	society_ranks_gfx = secret_ranks
+	opinion_to_other_members = +10
+	opinion_per_rank_above = +5
+	sound = secret_cults_interface
+	society_influence = yes
+	active = { OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" } }
+	indestructible = yes
+
+	can_join_society = {
+		hidden_trigger = {
+			NAND = {
+				ai = yes
+				is_society_rank_full = { society = ateoe_night_bazaar rank = 1 }
+			}
+			NOT = { has_character_flag = society_join_block }
+			NOT = { trait = incapable }
+		}
+		age = 16
+		prisoner = no
+		OR = {
+			intrigue = 10
+			trait = schemer
+			trait = deceitful
+			trait = greedy
+			trait = seducer
+			trait = seductress
+			trait = ambitious
+			trait = arbitrary
+			trait = cynical
+		}
+	}
+
+	show_society = {
+		age = 16
+		OR = {
+			society_member_of = ateoe_night_bazaar
+			intrigue = 8
+			trait = schemer
+			trait = deceitful
+			trait = greedy
+			trait = seducer
+			trait = seductress
+			trait = ambitious
+			trait = arbitrary
+			trait = cynical
+		}
+	}
+	potential = {
+		age = 16
+		OR = {
+			society_member_of = ateoe_night_bazaar
+			ai = no
+			is_playable = yes
+			is_ruler = yes
+		}
+	}
+
+	society_rank = {
+		level = 1
+		limit = 80
+		startup_limit = 25
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = ateoe_night_bazaar
+					FROM = { is_society_discovered = yes }
+				}
+			}
+			intrigue = 1
+		}
+		decisions = {
+			ateoe_bazaar_buy_secret
+			ateoe_bazaar_fence_goods
+			ateoe_soc_bazaar_read_chronicle
+		}
+	}
+
+	society_rank = {
+		level = 2
+		limit = 80
+		startup_limit = 12
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = ateoe_night_bazaar
+					FROM = { is_society_discovered = yes }
+				}
+			}
+			intrigue = 1
+			plot_power_modifier = 0.1
+		}
+		decisions = {
+			ateoe_bazaar_hire_knife
+			ateoe_bazaar_launder_coin
+		}
+	}
+
+	society_rank = {
+		level = 3
+		limit = 25
+		startup_limit = 5
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = ateoe_night_bazaar
+					FROM = { is_society_discovered = yes }
+				}
+			}
+			intrigue = 2
+			plot_power_modifier = 0.1
+			defensive_plot_power_modifier = 0.1
+		}
+		decisions = {
+			ateoe_bazaar_bribe_councillor
+			ateoe_bazaar_forge_claim
+		}
+	}
+
+	society_rank = {
+		level = 4
+		limit = 5
+		startup_limit = 1
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = ateoe_night_bazaar
+					FROM = { is_society_discovered = yes }
+				}
+			}
+			intrigue = 2
+			plot_power_modifier = 0.1
+			global_tax_modifier = 0.05
+		}
+		decisions = {
+			ateoe_bazaar_market_panic
+		}
+	}
+
+	plots = { }
+
+	monthly_currency_gain = {
+		name = currency_name_ateoe_night_bazaar
+		per_attribute = { name = intrigue value = 0.5 }
+		has_trait = { trait = schemer value = 4 }
+		has_trait = { trait = deceitful value = 2 }
+		has_trait = { trait = greedy value = 2 }
+		has_trait = { trait = ambitious value = 2 }
+		has_trait = { trait = seducer value = 2 }
+		has_trait = { trait = seductress value = 2 }
+		has_trait = { trait = cynical value = 1 }
+		has_trait = { trait = arbitrary value = 1 }
+		society_rank = { rank = 4 value = 10 }
+	}
+
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = { factor = 1.5 trait = schemer }
+		modifier = { factor = 1.5 trait = deceitful }
+		modifier = { factor = 1.5 trait = greedy }
+		modifier = { factor = 1.5 trait = ambitious }
+		modifier = { factor = 1.5 trait = seducer }
+		modifier = { factor = 1.5 trait = seductress }
+	}
+
+	startup_populate = {
+		trigger = {
+			ai = yes
+			age = 16
+			is_in_society = no
+			controls_religion = no
+			prisoner = no
+			OR = {
+				intrigue = 10
+				trait = schemer
+				trait = deceitful
+				trait = greedy
+				trait = seducer
+				trait = seductress
+				trait = ambitious
+				trait = arbitrary
+				trait = cynical
+			}
+		}
+	}
+}

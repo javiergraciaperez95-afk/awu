@@ -1,0 +1,120 @@
+###########################################
+#										 #
+# Government Events						 #
+#										 #
+# 										 #
+#										 #
+###########################################
+
+namespace = govt
+
+#Remove Ghazi Elective if you are no longer eligible for Ghazi or Diwan
+character_event = {
+	id = govt.1
+	hide_window = yes
+	only_rulers = yes
+	
+	trigger = {
+		NOT = { is_government_potential = ghazi_government }
+		NOT = { is_government_potential = diwan_government }
+		primary_title = {
+			has_law = succ_ghazi_elective
+		}
+	}
+	
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		primary_title = { add_law = { law = succ_gavelkind opinion_effect = no } }
+	}
+}
+
+#AI ONLY: Convert from GHAZI to Muslim Bureaucracy
+character_event = {
+	id = govt.2
+	hide_window = yes
+	only_rulers = yes
+	
+	ai = yes
+	trigger = {
+		ai = yes
+		higher_real_tier_than = DUKE
+		government = ghazi_government
+		is_government_potential = diwan_government
+		primary_title = {
+			NOR = {
+				has_law = muslim_government_slider_0
+				has_law = muslim_government_slider_1
+			}
+		}
+	}
+	
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		set_government_type = diwan_government
+	}
+}
+#AI ONLY: Convert from Muslim Bureaucracy to GHAZI
+character_event = {
+	id = govt.3
+	hide_window = yes
+	only_rulers = yes
+	
+	ai = yes
+	trigger = {
+		ai = yes
+		lower_tier_than = KING
+		government = diwan_government
+		is_government_potential = ghazi_government
+		NOT = { top_liege = { government = diwan_government } }
+		primary_title = {
+			NOR = {
+				has_law = muslim_government_slider_3
+				has_law = muslim_government_slider_4
+			}
+		}
+	}
+	
+	mean_time_to_happen = { days = 1 }
+
+	immediate = {
+		set_government_type = ghazi_government
+	}
+}
+#Setting Muslim Governments (AI)
+character_event = {
+	id = govt.4
+	hide_window = yes
+	only_rulers = yes
+	
+	mean_time_to_happen = {
+		months = 6
+	}
+	
+	ai = yes
+	trigger = {
+		ai = yes
+		OR = {
+			government = diwan_government
+			government = ghazi_government
+		}
+		primary_title = {
+			NOR = {
+				has_law = succ_ghazi_elective
+				has_law = succ_timurid_open
+			}
+		}
+	}
+	
+	immediate = {
+		if = {
+			limit = { government = diwan_government }
+			primary_title = { add_law = { law = succ_ghazi_elective opinion_effect = no } }
+		}
+		if = {
+			limit = { government = ghazi_government }
+			primary_title = { add_law = { law = succ_ghazi_elective opinion_effect = no } }
+		}
+	}
+}

@@ -1,0 +1,296 @@
+# A World Unmade (AWU) - Phase 3: Fifty Stars Transpacific Relay Network
+# Links the 5 Pacific/Aleutian holy sites (Wake 3931, Midway 3949, Johnston 3952, Adak 3897, Unalaska 3899)
+# with the 49 mainland fifty_stars counties in the Great Plains & Rockies.
+
+namespace = awu_pac
+
+# ============================================================================
+# 300: Yearly O(1) Watchdog on Midway (3949) - Mainland Support vs Isolation
+# ============================================================================
+character_event = {
+	id = awu_pac.300
+	only_rulers = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_rulers = yes
+
+	trigger = {
+		has_landed_title = c_awu_midway
+	}
+
+	immediate = {
+		# Count how many of the 10 core mainland fifty_stars anchor counties still keep the faith
+		3949 = {
+			set_variable = { which = awu_fs_mainland_count value = 0 }
+			if = { limit = { 5142 = { religion = fifty_stars } } change_variable = { which = awu_fs_mainland_count value = 1 } } # Denver
+			if = { limit = { 4862 = { religion = fifty_stars } } change_variable = { which = awu_fs_mainland_count value = 1 } } # Colorado Springs
+			if = { limit = { 4863 = { religion = fifty_stars } } change_variable = { which = awu_fs_mainland_count value = 1 } } # Pueblo
+			if = { limit = { 4798 = { religion = fifty_stars } } change_variable = { which = awu_fs_mainland_count value = 1 } } # Williston
+			if = { limit = { 4799 = { religion = fifty_stars } } change_variable = { which = awu_fs_mainland_count value = 1 } } # Minot
+			if = { limit = { 4800 = { religion = fifty_stars } } change_variable = { which = awu_fs_mainland_count value = 1 } } # Grand Forks
+			if = { limit = { 4814 = { religion = fifty_stars } } change_variable = { which = awu_fs_mainland_count value = 1 } } # Lincoln
+			if = { limit = { 4876 = { religion = fifty_stars } } change_variable = { which = awu_fs_mainland_count value = 1 } } # Wichita
+			if = { limit = { 4877 = { religion = fifty_stars } } change_variable = { which = awu_fs_mainland_count value = 1 } } # Topeka
+			if = { limit = { 5169 = { religion = fifty_stars } } change_variable = { which = awu_fs_mainland_count value = 1 } } # Kansas City Norte
+		}
+
+		# If fewer than 3 mainland anchor counties remain fifty_stars, the Pacific outposts suffer isolation
+		if = {
+			limit = {
+				3949 = {
+					NOT = { check_variable = { which = awu_fs_mainland_count value = 3 } }
+				}
+			}
+			3931 = {
+				if = {
+					limit = { owner = { religion = fifty_stars } NOT = { has_province_modifier = awu_isolated_beacon_garrison } }
+					add_province_modifier = { name = awu_isolated_beacon_garrison years = 3 }
+					owner = { if = { limit = { ai = no } character_event = { id = awu_pac.315 days = 3 } } }
+				}
+			}
+			3949 = {
+				if = {
+					limit = { owner = { religion = fifty_stars } NOT = { has_province_modifier = awu_isolated_beacon_garrison } }
+					add_province_modifier = { name = awu_isolated_beacon_garrison years = 3 }
+					owner = { if = { limit = { ai = no } character_event = { id = awu_pac.315 days = 3 } } }
+				}
+			}
+			3952 = {
+				if = {
+					limit = { owner = { religion = fifty_stars } NOT = { has_province_modifier = awu_isolated_beacon_garrison } }
+					add_province_modifier = { name = awu_isolated_beacon_garrison years = 3 }
+					owner = { if = { limit = { ai = no } character_event = { id = awu_pac.315 days = 3 } } }
+				}
+			}
+			3897 = {
+				if = {
+					limit = { owner = { religion = fifty_stars } NOT = { has_province_modifier = awu_isolated_beacon_garrison } }
+					add_province_modifier = { name = awu_isolated_beacon_garrison years = 3 }
+					owner = { if = { limit = { ai = no } character_event = { id = awu_pac.315 days = 3 } } }
+				}
+			}
+			3899 = {
+				if = {
+					limit = { owner = { religion = fifty_stars } NOT = { has_province_modifier = awu_isolated_beacon_garrison } }
+					add_province_modifier = { name = awu_isolated_beacon_garrison years = 3 }
+					owner = { if = { limit = { ai = no } character_event = { id = awu_pac.315 days = 3 } } }
+				}
+			}
+		}
+		else = {
+			3931 = { remove_province_modifier = awu_isolated_beacon_garrison }
+			3949 = { remove_province_modifier = awu_isolated_beacon_garrison }
+			3952 = { remove_province_modifier = awu_isolated_beacon_garrison }
+			3897 = { remove_province_modifier = awu_isolated_beacon_garrison }
+			3899 = { remove_province_modifier = awu_isolated_beacon_garrison }
+		}
+	}
+}
+
+# ============================================================================
+# 301: Instant on_new_holder_usurpation Alert when a Pacific Holy Site Falls
+# ROOT = new holder, FROM = usurped title, FROMFROM = old holder
+# ============================================================================
+character_event = {
+	id = awu_pac.301
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+	trigger = {
+		NOT = { religion = fifty_stars }
+		FROM = {
+			OR = {
+				title = c_awu_wake
+				title = c_awu_midway
+				title = c_awu_johnston
+				title = c_awu_adak
+				title = c_awu_unalaska
+			}
+		}
+		OR = {
+			NOT = { has_global_flag = awu_fiftystars_alert_cd }
+			had_global_flag = { flag = awu_fiftystars_alert_cd days = 1095 }
+		}
+	}
+
+	immediate = {
+		clr_global_flag = awu_fiftystars_alert_cd
+		set_global_flag = awu_fiftystars_alert_cd
+		save_event_target_as = awu_outpost_conqueror
+		FROM = {
+			save_event_target_as = awu_fallen_outpost
+		}
+		any_playable_ruler = {
+			limit = {
+				independent = yes
+				religion = fifty_stars
+				is_landed = yes
+				capital_scope = {
+					OR = {
+						region = world_americas_5888
+						region = world_western_north_america
+						region = world_plains_great_lakes
+						region = world_alberta_rockies
+					}
+				}
+			}
+			character_event = { id = awu_pac.305 days = 6 random = 5 }
+		}
+	}
+}
+
+# ============================================================================
+# 305: Heliograph Signal from the Pacific (Mainland Fifty Stars Alert)
+# ============================================================================
+character_event = {
+	id = awu_pac.305
+	title = EVTNAME_awu_pac_305
+	desc = EVTDESC_awu_pac_305
+	picture = GFX_evt_awu_57_conqueror_war_banner
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	# Option A: Dispatch relief sloops & crossbowmen to the surviving atolls
+	option = {
+		name = EVTOPTA_awu_pac_305
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 trait = zealous }
+		}
+		trigger = { wealth = 100 }
+		wealth = -100
+		piety = 120
+		prestige = 60
+		add_claim = event_target:awu_fallen_outpost
+		add_character_modifier = {
+			name = awu_pacific_relay_patron
+			years = 6
+		}
+		hidden_tooltip = {
+			any_playable_ruler = {
+				limit = {
+					religion = fifty_stars
+					OR = {
+						has_landed_title = c_awu_wake
+						has_landed_title = c_awu_midway
+						has_landed_title = c_awu_johnston
+						has_landed_title = c_awu_adak
+						has_landed_title = c_awu_unalaska
+					}
+				}
+				add_character_modifier = { name = awu_relay_resupplied years = 5 }
+				capital_scope = {
+					remove_province_modifier = awu_isolated_beacon_garrison
+					PREV = {
+						spawn_unit = {
+							province = PREV
+							home = PREV
+							owner = THIS
+							troops = {
+								light_infantry = { 300 300 }
+								archers = { 200 200 }
+							}
+							attrition = 0.5
+							maintenance_multiplier = 0.25
+							disband_on_peace = no
+						}
+					}
+				}
+			}
+		}
+		custom_tooltip = { text = AWU_PAC_305_A_TT }
+	}
+
+	# Option B: Muster the plains watch & reinforce home garrisons
+	option = {
+		name = EVTOPTB_awu_pac_305
+		ai_chance = { factor = 40 }
+		prestige = 35
+		add_character_modifier = {
+			name = awu_relay_resupplied
+			years = 4
+		}
+	}
+
+	# Option C: The Pacific stations must fend for themselves
+	option = {
+		name = EVTOPTC_awu_pac_305
+		ai_chance = { factor = 15 }
+		piety = -40
+	}
+}
+
+# ============================================================================
+# 310: Mainland Relay Relief (Triggered by awu_send_pacific_relay_relief)
+# ============================================================================
+character_event = {
+	id = awu_pac.310
+	title = EVTNAME_awu_pac_310
+	desc = EVTDESC_awu_pac_310
+	picture = GFX_evt_awu_51_siege_medieval_castle
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_pac_310
+		piety = 110
+		prestige = 60
+		add_character_modifier = {
+			name = awu_pacific_relay_patron
+			years = 6
+		}
+		hidden_tooltip = {
+			any_playable_ruler = {
+				limit = {
+					religion = fifty_stars
+					OR = {
+						has_landed_title = c_awu_wake
+						has_landed_title = c_awu_midway
+						has_landed_title = c_awu_johnston
+						has_landed_title = c_awu_adak
+						has_landed_title = c_awu_unalaska
+					}
+				}
+				wealth = 50
+				add_character_modifier = { name = awu_relay_resupplied years = 5 }
+				capital_scope = {
+					remove_province_modifier = awu_isolated_beacon_garrison
+					PREV = {
+						spawn_unit = {
+							province = PREV
+							home = PREV
+							owner = THIS
+							troops = {
+								light_infantry = { 300 300 }
+								archers = { 200 200 }
+							}
+							attrition = 0.5
+							maintenance_multiplier = 0.25
+							disband_on_peace = no
+						}
+					}
+				}
+			}
+		}
+		custom_tooltip = { text = AWU_PAC_310_A_TT }
+	}
+}
+
+# ============================================================================
+# 315: Isolated Atoll Garrison Notice (Mainland Relay Broken)
+# ============================================================================
+character_event = {
+	id = awu_pac.315
+	title = EVTNAME_awu_pac_315
+	desc = EVTDESC_awu_pac_315
+	picture = GFX_evt_awu_52_oceania_australis_coast
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_pac_315
+		prestige = 20
+	}
+}

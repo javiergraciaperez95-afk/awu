@@ -1,0 +1,177 @@
+# ATEOE: Clean-room event hooks (zero parent code copied)
+# Hooked via common/on_actions/zz_ateoe_world_setup_on_actions.txt
+
+namespace = ateoe_evhook
+
+# Hook 1: Remove legacy Nan Madol province modifier on province 976 (promoted to Great Work wonder_ateoe_nan_madol)
+character_event = {
+	id = ateoe_evhook.1
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		NOT = { has_global_flag = ateoe_evhook1_done }
+	}
+
+	immediate = {
+		set_global_flag = ateoe_evhook1_done
+		976 = {
+			if = {
+				limit = { has_province_modifier = landmark_nan_madol }
+				remove_province_modifier = landmark_nan_madol
+			}
+		}
+	}
+}
+
+# Hook 2: Sinic Bureaucracy & Confederation government maintenance (replaces eu_government_event.txt edits)
+character_event = {
+	id = ateoe_evhook.2
+	hide_window = yes
+	is_triggered_only = yes
+	only_rulers = yes
+
+	immediate = {
+		# Ensure confederation & malaysian confederacy maintain elective succession
+		if = {
+			limit = {
+				OR = {
+					government = confederation_government
+					government = malaysian_confederacy
+				}
+				primary_title = {
+					NOR = {
+						has_law = succ_confederation_elective
+						has_law = succ_giliran_rotational
+					}
+				}
+			}
+			primary_title = {
+				add_law = { law = succ_confederation_elective opinion_effect = no }
+			}
+		}
+		# Encourage feudal vassals of sinic_bureaucracy_government rulers to adopt sinic_bureaucracy_government
+		if = {
+			limit = { government = sinic_bureaucracy_government }
+			any_vassal = {
+				limit = {
+					government = feudal_government
+					is_government_potential = sinic_bureaucracy_government
+					NOT = { has_character_flag = refused_bureaucratic }
+					higher_tier_than = BARON
+					is_adult = yes
+					prisoner = no
+					has_regent = no
+					NOT = { is_incapable = yes }
+					opinion = { who = ROOT value = 25 }
+				}
+				set_government_type = sinic_bureaucracy_government
+			}
+		}
+	}
+}
+
+# Hook 3: Unified event-driven synchronization for religion_tolerance & culture_tolerance province modifiers
+character_event = {
+	id = ateoe_evhook.3
+	hide_window = yes
+	is_triggered_only = yes
+	only_independent = yes
+	only_playable = yes
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					is_tribal = yes
+					is_nomadic = yes
+				}
+			}
+			any_realm_province = {
+				remove_province_modifier = pacifist_province
+				remove_province_modifier = tolerant_province
+				remove_province_modifier = dogmatic_province
+				remove_province_modifier = inquisitional_province
+				remove_province_modifier = autonomous_province
+				remove_province_modifier = assimilationist_province
+			}
+		}
+		else = {
+			# Synchronize religion_tolerance modifiers
+			if = {
+				limit = { primary_title = { has_law = religion_tolerance_0 } }
+				any_realm_province = {
+					limit = { NOT = { has_province_modifier = pacifist_province } }
+					remove_province_modifier = tolerant_province
+					remove_province_modifier = dogmatic_province
+					remove_province_modifier = inquisitional_province
+					add_province_modifier = { name = pacifist_province duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { primary_title = { has_law = religion_tolerance_1 } }
+				any_realm_province = {
+					limit = { NOT = { has_province_modifier = tolerant_province } }
+					remove_province_modifier = pacifist_province
+					remove_province_modifier = dogmatic_province
+					remove_province_modifier = inquisitional_province
+					add_province_modifier = { name = tolerant_province duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { primary_title = { has_law = religion_tolerance_2 } }
+				any_realm_province = {
+					remove_province_modifier = pacifist_province
+					remove_province_modifier = tolerant_province
+					remove_province_modifier = dogmatic_province
+					remove_province_modifier = inquisitional_province
+				}
+			}
+			else_if = {
+				limit = { primary_title = { has_law = religion_tolerance_3 } }
+				any_realm_province = {
+					limit = { NOT = { has_province_modifier = dogmatic_province } }
+					remove_province_modifier = pacifist_province
+					remove_province_modifier = tolerant_province
+					remove_province_modifier = inquisitional_province
+					add_province_modifier = { name = dogmatic_province duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { primary_title = { has_law = religion_tolerance_4 } }
+				any_realm_province = {
+					limit = { NOT = { has_province_modifier = inquisitional_province } }
+					remove_province_modifier = pacifist_province
+					remove_province_modifier = tolerant_province
+					remove_province_modifier = dogmatic_province
+					add_province_modifier = { name = inquisitional_province duration = -1 }
+				}
+			}
+			# Synchronize culture_tolerance modifiers
+			if = {
+				limit = { primary_title = { has_law = culture_tolerance_0 } }
+				any_realm_province = {
+					limit = { NOT = { has_province_modifier = autonomous_province } }
+					remove_province_modifier = assimilationist_province
+					add_province_modifier = { name = autonomous_province duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { primary_title = { has_law = culture_tolerance_1 } }
+				any_realm_province = {
+					remove_province_modifier = autonomous_province
+					remove_province_modifier = assimilationist_province
+				}
+			}
+			else_if = {
+				limit = { primary_title = { has_law = culture_tolerance_2 } }
+				any_realm_province = {
+					limit = { NOT = { has_province_modifier = assimilationist_province } }
+					remove_province_modifier = autonomous_province
+					add_province_modifier = { name = assimilationist_province duration = -1 }
+				}
+			}
+		}
+	}
+}

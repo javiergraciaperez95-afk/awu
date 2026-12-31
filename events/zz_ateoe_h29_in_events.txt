@@ -1,0 +1,2056 @@
+# ============================================================================
+# A World Unmade- H29 Shard 'in' Events
+# Namespace: ateoe_h29_in
+# 41 events covering 3 religions (jain, warkari, koyapunem) and 17 cultures
+# ============================================================================
+
+namespace = ateoe_h29_in
+
+# ============================================================================
+# RELIGION 1: JAIN (Events 1 - 5)
+# ============================================================================
+
+# Event 1 (TP3): Opening the Jnanabhandara Palm-Leaf Vault
+character_event = {
+	id = ateoe_h29_in.1
+	title = EVTTITLE_ATEOE_H29_IN_1
+	desc = EVTDESC_ATEOE_H29_IN_1
+	picture = GFX_evt_awu_28_scholar_indian_manuscript
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_1
+		set_character_flag = h29_in_jain_pressed_claim
+		custom_tooltip = { text = ateoe_h29_in_evt_1_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.2 days = 40 random = 10 }
+		}
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 1.5 trait = ambitious }
+			modifier = { factor = 1.3 trait = greedy }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_1
+		set_character_flag = h29_in_jain_quiet_copy
+		piety = 20
+		custom_tooltip = { text = ateoe_h29_in_evt_1_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.3 days = 35 random = 10 }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 1.6 trait = content }
+			modifier = { factor = 1.5 trait = patient }
+		}
+	}
+}
+
+# Event 2 (TP4 Setback): Warlord Blocks Jain Salt Carts Over the 2562 Deed
+character_event = {
+	id = ateoe_h29_in.2
+	title = EVTTITLE_ATEOE_H29_IN_2
+	desc = EVTDESC_ATEOE_H29_IN_2
+	picture = GFX_evt_awu_40_caravan_leaving_oasis
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_2
+		set_character_flag = h29_in_jain_fasted
+		piety = 25
+		custom_tooltip = { text = ateoe_h29_in_evt_2_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.3 days = 40 random = 10 }
+		}
+		ai_chance = {
+			factor = 55
+			modifier = { factor = 1.8 trait = zealous }
+			modifier = { factor = 1.4 trait = patient }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_2
+		wealth = -35
+		piety = -70
+		set_character_flag = h29_in_jain_hired_swords
+		custom_tooltip = { text = ateoe_h29_in_evt_2_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.3 days = 35 random = 10 }
+		}
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 2.0 trait = wroth }
+			modifier = { factor = 1.8 trait = cynical }
+		}
+	}
+
+	option = {
+		name = EVTOPTC_ATEOE_H29_IN_2
+		prestige = -50
+		piety = 30
+		any_vassal = {
+			limit = { is_republic = yes }
+			opinion = { modifier = ateoe_h29_in_op_jain_yielded_ledger who = ROOT years = 8 }
+		}
+		clr_character_flag = h29_in_jain_pressed_claim
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 2.0 trait = craven }
+		}
+	}
+}
+
+# Event 3 (TP5 Climax): Outcome of the Jnanabhandara Audit
+character_event = {
+	id = ateoe_h29_in.3
+	title = EVTTITLE_ATEOE_H29_IN_3
+	desc = {
+		trigger = { has_character_flag = h29_in_jain_fasted }
+		text = EVTDESC_ATEOE_H29_IN_3_FAST
+	}
+	desc = {
+		trigger = { has_character_flag = h29_in_jain_hired_swords }
+		text = EVTDESC_ATEOE_H29_IN_3_SWORDS
+	}
+	desc = {
+		trigger = { has_character_flag = h29_in_jain_quiet_copy }
+		text = EVTDESC_ATEOE_H29_IN_3_QUIET
+	}
+	picture = GFX_evt_india_temple
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_3
+		trigger = { has_character_flag = h29_in_jain_fasted }
+		piety = 100
+		prestige = 60
+		add_character_modifier = { name = ateoe_h29_in_dm_jain_bhandara_patron years = 10 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_in_art_kalpasutra_pothi } }
+			add_artifact = ateoe_h29_in_art_kalpasutra_pothi
+		}
+		create_character = {
+			name = "Moolchand"
+			female = no
+			age = 46
+			culture = marwari
+			religion = jain
+			dynasty = none
+			random_traits = no
+			attributes = { diplomacy = 9 martial = 2 stewardship = 12 intrigue = 6 learning = 15 }
+			trait = scholarly_theologian
+			trait = scholar
+			trait = patient
+			trait = temperate
+		}
+		clr_character_flag = h29_in_jain_pressed_claim
+		clr_character_flag = h29_in_jain_fasted
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_3
+		trigger = { has_character_flag = h29_in_jain_hired_swords }
+		wealth = 115
+		piety = -50
+		add_character_modifier = { name = ateoe_h29_in_dm_jain_armed_escort years = 8 }
+		clr_character_flag = h29_in_jain_pressed_claim
+		clr_character_flag = h29_in_jain_hired_swords
+	}
+
+	option = {
+		name = EVTOPTC_ATEOE_H29_IN_3
+		trigger = { has_character_flag = h29_in_jain_quiet_copy }
+		piety = 55
+		add_character_modifier = { name = ateoe_h29_in_dm_jain_bhandara_patron years = 8 }
+		create_character = {
+			name = "Pushpa"
+			female = yes
+			age = 38
+			culture = marwari
+			religion = jain
+			dynasty = none
+			random_traits = no
+			attributes = { diplomacy = 8 martial = 1 stewardship = 11 intrigue = 5 learning = 14 }
+			trait = scholarly_theologian
+			trait = diligent
+			trait = humble
+		}
+		if = {
+			limit = {
+				learning = 12
+				NOT = { has_artifact = ateoe_h29_in_art_kalpasutra_pothi }
+			}
+			add_artifact = ateoe_h29_in_art_kalpasutra_pothi
+		}
+		clr_character_flag = h29_in_jain_quiet_copy
+	}
+}
+
+# Event 4: Marble Tirtha Sanctuary (Settlement Decision)
+character_event = {
+	id = ateoe_h29_in.4
+	title = EVTTITLE_ATEOE_H29_IN_4
+	desc = EVTDESC_ATEOE_H29_IN_4
+	picture = GFX_evt_awu_50_siege_kangra_fortress
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_4
+		piety = 50
+		event_target:h29_in_tirtha_prov = {
+			add_province_modifier = { name = ateoe_h29_in_pm_jain_tirtha years = 15 }
+		}
+		ai_chance = {
+			factor = 65
+			modifier = { factor = 1.5 trait = charitable }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_4
+		piety = -50
+		event_target:h29_in_tirtha_prov = {
+			add_province_modifier = { name = ateoe_h29_in_pm_jain_tirtha_fort years = 15 }
+		}
+		any_vassal = {
+			limit = { is_theocracy = yes religion = jain }
+			opinion = { modifier = ateoe_h29_in_op_jain_fortified_shrine who = ROOT years = 8 }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 1.8 trait = paranoid }
+		}
+	}
+}
+
+# Event 5: Michchhami Dukkadam Forgiveness Rite (Targetted Decision)
+character_event = {
+	id = ateoe_h29_in.5
+	title = EVTTITLE_ATEOE_H29_IN_5
+	desc = EVTDESC_ATEOE_H29_IN_5
+	picture = GFX_evt_courtiers_talking
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_5
+		random_list = {
+			70 = {
+				modifier = { factor = 1.5 event_target:h29_in_jain_peer = { trait = kind } }
+				modifier = { factor = 1.4 event_target:h29_in_jain_peer = { trait = humble } }
+				modifier = { factor = 0.5 event_target:h29_in_jain_peer = { trait = proud } }
+				modifier = { factor = 0.5 event_target:h29_in_jain_peer = { trait = cruel } }
+				piety = 60
+				if = {
+					limit = { event_target:h29_in_jain_peer = { is_alive = yes } }
+					event_target:h29_in_jain_peer = {
+						opinion = { modifier = ateoe_h29_in_op_michchhami_accepted who = ROOT years = 10 }
+						if = {
+							limit = { is_rival = ROOT }
+							remove_rival = ROOT
+						}
+					}
+				}
+				if = {
+					limit = { trait = wroth }
+					remove_trait = wroth
+				}
+				else_if = {
+					limit = { NOT = { trait = proud } NOT = { trait = humble } }
+					add_trait = humble
+				}
+			}
+			30 = {
+				modifier = { factor = 1.8 event_target:h29_in_jain_peer = { trait = proud } }
+				modifier = { factor = 1.8 event_target:h29_in_jain_peer = { trait = cruel } }
+				modifier = { factor = 1.5 event_target:h29_in_jain_peer = { trait = deceitful } }
+				piety = 85
+				prestige = -45
+				if = {
+					limit = { event_target:h29_in_jain_peer = { is_alive = yes } }
+					event_target:h29_in_jain_peer = {
+						opinion = { modifier = ateoe_h29_in_op_michchhami_spurned who = ROOT years = 8 }
+					}
+				}
+			}
+		}
+		ai_chance = { factor = 70 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_5
+		piety = 25
+		prestige = 25
+		if = {
+			limit = { event_target:h29_in_jain_peer = { is_alive = yes } }
+			event_target:h29_in_jain_peer = {
+				opinion = { modifier = ateoe_h29_in_op_michchhami_accepted who = ROOT years = 5 }
+			}
+		}
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2.0 trait = proud }
+		}
+	}
+}
+
+# ============================================================================
+# RELIGION 2: WARKARI (Events 10 - 14)
+# ============================================================================
+
+# Event 10 (TP3): Setting Out on the Pandharpur Wari
+character_event = {
+	id = ateoe_h29_in.10
+	title = EVTTITLE_ATEOE_H29_IN_10
+	desc = EVTDESC_ATEOE_H29_IN_10
+	picture = GFX_evt_dharmic_pilgrims
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_10
+		set_character_flag = h29_in_wari_barefoot
+		add_character_modifier = { name = ateoe_h29_in_dm_warkari_barefoot days = 120 }
+		piety = 25
+		custom_tooltip = { text = ateoe_h29_in_evt_10_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.11 days = 30 random = 8 }
+		}
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 1.6 trait = humble }
+			modifier = { factor = 1.5 trait = zealous }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_10
+		wealth = -45
+		set_character_flag = h29_in_wari_carts
+		custom_tooltip = { text = ateoe_h29_in_evt_10_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.11 days = 30 random = 8 }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 1.5 trait = proud }
+		}
+	}
+}
+
+# Event 11 (TP4 Setback): Chained Bridge on the Flooded Bhima River
+character_event = {
+	id = ateoe_h29_in.11
+	title = EVTTITLE_ATEOE_H29_IN_11
+	desc = EVTDESC_ATEOE_H29_IN_11
+	picture = GFX_evt_awu_22_monsoon_deluge_clouds
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_11
+		wealth = -35
+		set_character_flag = h29_in_wari_shared_pot
+		if = {
+			limit = { has_character_flag = h29_in_wari_barefoot }
+			random = { chance = 20 add_trait = ill }
+		}
+		else = {
+			random = { chance = 10 add_trait = ill }
+		}
+		custom_tooltip = { text = ateoe_h29_in_evt_11_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.12 days = 35 random = 8 }
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 1.6 trait = charitable }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_11
+		set_character_flag = h29_in_wari_satire
+		custom_tooltip = { text = ateoe_h29_in_evt_11_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.12 days = 35 random = 8 }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 1.8 diplomacy = 12 }
+			modifier = { factor = 1.6 trait = poet }
+		}
+	}
+
+	option = {
+		name = EVTOPTC_ATEOE_H29_IN_11
+		wealth = -25
+		piety = -80
+		if = {
+			limit = { has_character_modifier = ateoe_h29_in_dm_warkari_barefoot }
+			remove_character_modifier = ateoe_h29_in_dm_warkari_barefoot
+		}
+		add_character_modifier = { name = ateoe_h29_in_dm_warkari_broken_wari years = 6 }
+		clr_character_flag = h29_in_wari_barefoot
+		clr_character_flag = h29_in_wari_carts
+		ai_chance = {
+			factor = 15
+			modifier = { factor = 2.0 trait = greedy }
+			modifier = { factor = 2.0 trait = craven }
+		}
+	}
+}
+
+# Event 12 (TP5 Climax): Reaching the Chandrabhaga Steps of Pandharpur
+character_event = {
+	id = ateoe_h29_in.12
+	title = EVTTITLE_ATEOE_H29_IN_12
+	desc = {
+		trigger = { has_character_flag = h29_in_wari_shared_pot }
+		text = EVTDESC_ATEOE_H29_IN_12_POT
+	}
+	desc = {
+		trigger = { has_character_flag = h29_in_wari_satire }
+		text = EVTDESC_ATEOE_H29_IN_12_SATIRE
+	}
+	picture = GFX_evt_ateoe_stock_madan_ganges
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_12
+		trigger = { has_character_flag = h29_in_wari_shared_pot }
+		if = {
+			limit = { has_character_modifier = ateoe_h29_in_dm_warkari_barefoot }
+			remove_character_modifier = ateoe_h29_in_dm_warkari_barefoot
+		}
+		piety = 90
+		add_character_modifier = { name = ateoe_h29_in_dm_warkari_pilgrim years = 10 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_in_art_tukaram_abhanga } }
+			add_artifact = ateoe_h29_in_art_tukaram_abhanga
+		}
+		create_character = {
+			name = "Devidas"
+			female = no
+			age = 34
+			culture = vidarbhi
+			religion = warkari
+			dynasty = none
+			random_traits = no
+			attributes = { diplomacy = 13 martial = 3 stewardship = 8 intrigue = 5 learning = 13 }
+			trait = charismatic_negotiator
+			trait = poet
+			trait = humble
+			trait = kind
+		}
+		clr_character_flag = h29_in_wari_barefoot
+		clr_character_flag = h29_in_wari_carts
+		clr_character_flag = h29_in_wari_shared_pot
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_12
+		trigger = { has_character_flag = h29_in_wari_satire }
+		if = {
+			limit = { has_character_modifier = ateoe_h29_in_dm_warkari_barefoot }
+			remove_character_modifier = ateoe_h29_in_dm_warkari_barefoot
+		}
+		random_list = {
+			65 = {
+				modifier = { factor = 1.5 diplomacy = 12 }
+				modifier = { factor = 1.3 learning = 12 }
+				prestige = 95
+				piety = 70
+				add_character_modifier = { name = ateoe_h29_in_dm_warkari_pilgrim years = 10 }
+				if = {
+					limit = { NOT = { has_artifact = ateoe_h29_in_art_tukaram_abhanga } }
+					add_artifact = ateoe_h29_in_art_tukaram_abhanga
+				}
+			}
+			35 = {
+				prestige = -25
+				piety = 55
+				add_character_modifier = { name = ateoe_h29_in_dm_warkari_scarred_road years = 8 }
+			}
+		}
+		clr_character_flag = h29_in_wari_barefoot
+		clr_character_flag = h29_in_wari_carts
+		clr_character_flag = h29_in_wari_satire
+	}
+}
+
+# Event 13: Equal Pangat Feast for a Lowborn Courtier (Targetted Decision)
+character_event = {
+	id = ateoe_h29_in.13
+	title = EVTTITLE_ATEOE_H29_IN_13
+	desc = EVTDESC_ATEOE_H29_IN_13
+	picture = GFX_evt_feast_indo_aryan_group
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_13
+		piety = 65
+		if = {
+			limit = { event_target:h29_in_warkari_guest = { is_alive = yes } }
+			event_target:h29_in_warkari_guest = {
+				change_diplomacy = 2
+				change_stewardship = 2
+				opinion = { modifier = ateoe_h29_in_op_pangat_honored who = ROOT years = 12 }
+			}
+		}
+		any_vassal = {
+			limit = {
+				is_feudal = yes
+				OR = { trait = proud NOT = { religion = warkari } }
+			}
+			opinion = { modifier = ateoe_h29_in_op_pangat_snub who = ROOT years = 6 }
+		}
+		ai_chance = {
+			factor = 65
+			modifier = { factor = 1.6 trait = humble }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_13
+		piety = -25
+		prestige = 20
+		if = {
+			limit = { event_target:h29_in_warkari_guest = { is_alive = yes } }
+			event_target:h29_in_warkari_guest = {
+				change_diplomacy = 1
+				opinion = { modifier = ateoe_h29_in_op_pangat_slighted who = ROOT years = 6 }
+			}
+		}
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 1.8 trait = proud }
+		}
+	}
+}
+
+# Event 14: Palkhi Road Truce (Title Decision)
+character_event = {
+	id = ateoe_h29_in.14
+	title = EVTTITLE_ATEOE_H29_IN_14
+	desc = EVTDESC_ATEOE_H29_IN_14
+	picture = GFX_evt_india_rural_scene
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_14
+		piety = 45
+		event_target:h29_in_palkhi_prov = {
+			add_province_modifier = { name = ateoe_h29_in_pm_palkhi_corridor years = 12 }
+		}
+		ai_chance = { factor = 75 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_14
+		wealth = 20
+		piety = 10
+		event_target:h29_in_palkhi_prov = {
+			add_province_modifier = { name = ateoe_h29_in_pm_palkhi_corridor years = 6 }
+		}
+		ai_chance = { factor = 25 }
+	}
+}
+
+# ============================================================================
+# RELIGION 3: KOYAPUNEM (Events 20 - 24)
+# ============================================================================
+
+# Event 20 (TP3): The Ghotul Tally and the Silent Pardhan Fiddle
+character_event = {
+	id = ateoe_h29_in.20
+	title = EVTTITLE_ATEOE_H29_IN_20
+	desc = EVTDESC_ATEOE_H29_IN_20
+	picture = GFX_evt_mysterious_forest
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_20
+		set_character_flag = h29_in_koya_strict_law
+		piety = 25
+		custom_tooltip = { text = ateoe_h29_in_evt_20_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.21 days = 35 random = 8 }
+		}
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 1.5 trait = just }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_20
+		wealth = 35
+		piety = -20
+		set_character_flag = h29_in_koya_taxed_buyers
+		custom_tooltip = { text = ateoe_h29_in_evt_20_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.21 days = 35 random = 8 }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 1.6 trait = greedy }
+		}
+	}
+}
+
+# Event 21 (TP4 Setback): Torches at the Edge of the Penkara Clearing
+character_event = {
+	id = ateoe_h29_in.21
+	title = EVTTITLE_ATEOE_H29_IN_21
+	desc = EVTDESC_ATEOE_H29_IN_21
+	picture = GFX_evt_tribal_shrine
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_21
+		wealth = -30
+		set_character_flag = h29_in_koya_mediated
+		custom_tooltip = { text = ateoe_h29_in_evt_21_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.22 days = 35 random = 8 }
+		}
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 1.5 diplomacy = 10 }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_21
+		set_character_flag = h29_in_koya_forced
+		random = { chance = 25 add_trait = wounded }
+		custom_tooltip = { text = ateoe_h29_in_evt_21_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.22 days = 35 random = 8 }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 1.7 trait = brave }
+			modifier = { factor = 1.5 trait = wroth }
+		}
+	}
+}
+
+# Event 22 (TP5 Climax): Four-Night Recital of Kupar Lingo
+character_event = {
+	id = ateoe_h29_in.22
+	title = EVTTITLE_ATEOE_H29_IN_22
+	desc = {
+		trigger = { has_character_flag = h29_in_koya_mediated }
+		text = EVTDESC_ATEOE_H29_IN_22_MED
+	}
+	desc = {
+		trigger = { has_character_flag = h29_in_koya_forced }
+		text = EVTDESC_ATEOE_H29_IN_22_FORCE
+	}
+	picture = GFX_evt_awu_49_festival_indian_grove
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_22
+		trigger = { has_character_flag = h29_in_koya_mediated }
+		piety = 75
+		add_character_modifier = { name = ateoe_h29_in_dm_koyapunem_lingo_oath years = 10 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_in_art_pardhan_bana } }
+			add_artifact = ateoe_h29_in_art_pardhan_bana
+		}
+		create_character = {
+			name = "Sukhmati"
+			female = yes
+			age = 27
+			culture = gond
+			religion = ROOT
+			dynasty = none
+			random_traits = no
+			attributes = { diplomacy = 11 martial = 10 stewardship = 8 intrigue = 6 learning = 13 }
+			trait = scholarly_theologian
+			trait = just
+			trait = diligent
+		}
+		clr_character_flag = h29_in_koya_strict_law
+		clr_character_flag = h29_in_koya_taxed_buyers
+		clr_character_flag = h29_in_koya_mediated
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_22
+		trigger = { has_character_flag = h29_in_koya_forced }
+		prestige = 75
+		piety = -25
+		add_character_modifier = { name = ateoe_h29_in_dm_koyapunem_lingo_oath years = 8 }
+		create_character = {
+			name = "Komaram"
+			female = no
+			age = 31
+			culture = gond
+			religion = ROOT
+			dynasty = none
+			random_traits = no
+			attributes = { diplomacy = 6 martial = 15 stewardship = 7 intrigue = 8 learning = 7 }
+			trait = skilled_tactician
+			trait = brave
+			trait = rough_terrain_leader
+		}
+		clr_character_flag = h29_in_koya_strict_law
+		clr_character_flag = h29_in_koya_taxed_buyers
+		clr_character_flag = h29_in_koya_forced
+	}
+}
+
+# Event 23: Sacred Penkara Grove Demarcation (Title Decision)
+character_event = {
+	id = ateoe_h29_in.23
+	title = EVTTITLE_ATEOE_H29_IN_23
+	desc = EVTDESC_ATEOE_H29_IN_23
+	picture = GFX_evt_tribal_lands
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_23
+		piety = 50
+		event_target:h29_in_penkara_prov = {
+			add_province_modifier = { name = ateoe_h29_in_pm_penkara_grove years = 15 }
+		}
+		ai_chance = { factor = 55 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_23
+		event_target:h29_in_penkara_prov = {
+			add_province_modifier = { name = ateoe_h29_in_pm_penkara_grove years = 15 }
+		}
+		add_character_modifier = { name = ateoe_h29_in_dm_penkara_warden years = 10 }
+		if = {
+			limit = { war = yes }
+			event_target:h29_in_penkara_prov = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						earmark = h29_in_penkara_scouts
+						attrition = 0.5
+						maintenance_multiplier = 0.35
+						disband_on_peace = yes
+						troops = {
+							light_infantry = { 160 160 }
+							archers = { 90 90 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2.0 war = yes }
+		}
+	}
+}
+
+# Event 24: Persa Pen Clan Brotherhood (Targetted Decision)
+character_event = {
+	id = ateoe_h29_in.24
+	title = EVTTITLE_ATEOE_H29_IN_24
+	desc = EVTDESC_ATEOE_H29_IN_24
+	picture = GFX_evt_secret_ceremony
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_24
+		if = {
+			limit = {
+				event_target:h29_in_koya_kin = {
+					is_alive = yes
+					trait = zealous
+					NOT = { religion = ROOT }
+				}
+			}
+			prestige = 25
+			event_target:h29_in_koya_kin = {
+				opinion = { modifier = ateoe_h29_in_op_persa_pen_spilled who = ROOT years = 8 }
+			}
+		}
+		else_if = {
+			limit = { event_target:h29_in_koya_kin = { is_alive = yes } }
+			piety = 35
+			event_target:h29_in_koya_kin = {
+				change_martial = 1
+				opinion = { modifier = ateoe_h29_in_op_persa_pen_kin who = ROOT years = 10 }
+				reverse_opinion = { modifier = ateoe_h29_in_op_persa_pen_kin who = ROOT years = 10 }
+				if = {
+					limit = { NOT = { religion = ROOT } }
+					random = { chance = 40 religion = ROOT }
+				}
+			}
+		}
+		ai_chance = { factor = 70 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_24
+		prestige = 15
+		if = {
+			limit = { event_target:h29_in_koya_kin = { is_alive = yes } }
+			event_target:h29_in_koya_kin = {
+				opinion = { modifier = ateoe_h29_in_op_persa_pen_kin who = ROOT years = 6 }
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+}
+
+# ============================================================================
+# CULTURE 1: MARWARI - Hundi Deferred Credit Chain (Events 100 - 101)
+# ============================================================================
+
+# Event 100: Stamping the Red-Cloth Hundi Note
+character_event = {
+	id = ateoe_h29_in.100
+	title = EVTTITLE_ATEOE_H29_IN_100
+	desc = EVTDESC_ATEOE_H29_IN_100
+	picture = GFX_evt_merchant_caravan
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_100
+		wealth = 90
+		custom_tooltip = { text = ateoe_h29_in_evt_100_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.101 days = 180 }
+		}
+		ai_chance = { factor = 90 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_100
+		prestige = -10
+		clr_character_flag = h29_in_hundi_open
+		remove_character_modifier = ateoe_h29_in_cd_marwari_hundi
+		ai_chance = { factor = 10 }
+	}
+}
+
+# Event 101 (180 Days Later): The Hundi Note Falls Due
+character_event = {
+	id = ateoe_h29_in.101
+	title = EVTTITLE_ATEOE_H29_IN_101
+	desc = EVTDESC_ATEOE_H29_IN_101
+	picture = GFX_evt_market
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_101
+		trigger = { wealth = 110 }
+		wealth = -110
+		prestige = 80
+		clr_character_flag = h29_in_hundi_open
+		add_character_modifier = { name = ateoe_h29_in_dm_marwari_credit_gold years = 8 }
+		if = {
+			limit = { event_target:h29_in_hundi_creditor = { is_alive = yes } }
+			event_target:h29_in_hundi_creditor = {
+				opinion = { modifier = ateoe_h29_in_op_hundi_honored who = ROOT years = 10 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_in_art_bahi_khata } }
+			add_artifact = ateoe_h29_in_art_bahi_khata
+		}
+		ai_chance = { factor = 80 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_101
+		trigger = { wealth = 60 }
+		wealth = -60
+		prestige = -20
+		clr_character_flag = h29_in_hundi_open
+		add_character_modifier = { name = ateoe_h29_in_dm_marwari_credit_rolled years = 6 }
+		ai_chance = { factor = 50 }
+	}
+
+	option = {
+		name = EVTOPTC_ATEOE_H29_IN_101
+		prestige = -180
+		clr_character_flag = h29_in_hundi_open
+		add_character_modifier = { name = ateoe_h29_in_dm_marwari_default years = 10 }
+		if = {
+			limit = { event_target:h29_in_hundi_creditor = { is_alive = yes } }
+			event_target:h29_in_hundi_creditor = {
+				opinion = { modifier = ateoe_h29_in_op_hundi_default who = ROOT years = 12 }
+				if = {
+					limit = { NOT = { is_rival = ROOT } }
+					add_rival = ROOT
+				}
+			}
+		}
+		ai_chance = { factor = 10 }
+	}
+}
+
+# ============================================================================
+# CULTURE 2: BUNDELI - Chambal Beehad Outlaws Chain (Events 105 - 106)
+# ============================================================================
+
+# Event 105: Ravine Outlaws on the Gwalior-Orchha Road
+character_event = {
+	id = ateoe_h29_in.105
+	title = EVTTITLE_ATEOE_H29_IN_105
+	desc = EVTDESC_ATEOE_H29_IN_105
+	picture = GFX_evt_awu_04_imperial_rajput_procession
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_105
+		wealth = -35
+		set_character_flag = h29_in_bundeli_amnesty
+		custom_tooltip = { text = ateoe_h29_in_evt_105_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.106 days = 35 random = 7 }
+		}
+		ai_chance = {
+			factor = 55
+			modifier = { factor = 1.8 war = yes }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_105
+		set_character_flag = h29_in_bundeli_ambush
+		custom_tooltip = { text = ateoe_h29_in_evt_105_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.106 days = 35 random = 7 }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 1.6 trait = just }
+		}
+	}
+}
+
+# Event 106 (35 Days Later): Reckoning in the Beehad Gullies
+character_event = {
+	id = ateoe_h29_in.106
+	title = EVTTITLE_ATEOE_H29_IN_106
+	desc = {
+		trigger = { has_character_flag = h29_in_bundeli_amnesty }
+		text = EVTDESC_ATEOE_H29_IN_106_AMNESTY
+	}
+	desc = {
+		trigger = { has_character_flag = h29_in_bundeli_ambush }
+		text = EVTDESC_ATEOE_H29_IN_106_AMBUSH
+	}
+	picture = GFX_evt_battle_indo_aryan_group
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_106
+		trigger = { has_character_flag = h29_in_bundeli_amnesty }
+		add_character_modifier = { name = ateoe_h29_in_dm_bundeli_pardoned_baghi years = 6 }
+		create_character = {
+			name = "Jujhar"
+			female = no
+			age = 33
+			culture = bundeli
+			religion = ROOT
+			dynasty = none
+			random_traits = no
+			attributes = { diplomacy = 6 martial = 16 stewardship = 5 intrigue = 10 learning = 4 }
+			trait = skilled_tactician
+			trait = rough_terrain_leader
+			trait = brave
+			trait = trickster
+		}
+		random_list = {
+			70 = {
+				modifier = { factor = 1.4 diplomacy = 10 }
+				capital_scope = {
+					ROOT = {
+						spawn_unit = {
+							province = PREV
+							home = PREV
+							owner = ROOT
+							earmark = h29_in_chambal_riders
+							attrition = 0.8
+							maintenance_multiplier = 0.4
+							troops = {
+								light_cavalry = { 180 180 }
+								archers = { 120 120 }
+							}
+						}
+					}
+				}
+			}
+			30 = {
+				wealth = -30
+				capital_scope = {
+					ROOT = {
+						spawn_unit = {
+							province = PREV
+							home = PREV
+							owner = ROOT
+							earmark = h29_in_chambal_riders
+							attrition = 0.8
+							maintenance_multiplier = 0.4
+							troops = {
+								light_cavalry = { 120 120 }
+								archers = { 60 60 }
+							}
+						}
+					}
+				}
+			}
+		}
+		clr_character_flag = h29_in_bundeli_amnesty
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_106
+		trigger = { has_character_flag = h29_in_bundeli_ambush }
+		random_list = {
+			65 = {
+				modifier = { factor = 1.5 martial = 12 }
+				prestige = 65
+				capital_scope = {
+					add_province_modifier = { name = ateoe_h29_in_pm_bundeli_cleared_beehad years = 10 }
+				}
+			}
+			35 = {
+				random = { chance = 35 add_trait = wounded }
+				capital_scope = {
+					add_province_modifier = { name = ateoe_h29_in_pm_bundeli_raided_beehad years = 5 }
+				}
+			}
+		}
+		clr_character_flag = h29_in_bundeli_ambush
+	}
+}
+
+# ============================================================================
+# CULTURE 3: VIDARBHI - Berar Cotton Drought Chain (Events 110 - 111)
+# ============================================================================
+
+# Event 110: Cracked Black Soil and Mortgaged Bullocks
+character_event = {
+	id = ateoe_h29_in.110
+	title = EVTTITLE_ATEOE_H29_IN_110
+	desc = EVTDESC_ATEOE_H29_IN_110
+	picture = GFX_evt_india_rural_scene
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_110
+		wealth = -50
+		set_character_flag = h29_in_vidarbhi_relief
+		custom_tooltip = { text = ateoe_h29_in_evt_110_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.111 days = 45 random = 10 }
+		}
+		ai_chance = {
+			factor = 55
+			modifier = { factor = 1.5 trait = charitable }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_110
+		set_character_flag = h29_in_vidarbhi_toll
+		custom_tooltip = { text = ateoe_h29_in_evt_110_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.111 days = 45 random = 10 }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 1.6 trait = greedy }
+		}
+	}
+}
+
+# Event 111 (45 Days Later): Late Squall or Coastal Boycott
+character_event = {
+	id = ateoe_h29_in.111
+	title = EVTTITLE_ATEOE_H29_IN_111
+	desc = {
+		trigger = { has_character_flag = h29_in_vidarbhi_relief }
+		text = EVTDESC_ATEOE_H29_IN_111_RELIEF
+	}
+	desc = {
+		trigger = { has_character_flag = h29_in_vidarbhi_toll }
+		text = EVTDESC_ATEOE_H29_IN_111_TOLL
+	}
+	picture = GFX_evt_awu_22_monsoon_deluge_clouds
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_111
+		trigger = { has_character_flag = h29_in_vidarbhi_relief }
+		prestige = 60
+		wealth = -20
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_in_pm_vidarbhi_syndicate years = 10 }
+		}
+		clr_character_flag = h29_in_vidarbhi_relief
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_111
+		trigger = { has_character_flag = h29_in_vidarbhi_toll }
+		wealth = 85
+		add_character_modifier = { name = ateoe_h29_in_dm_vidarbhi_autonomy years = 8 }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_in_pm_vidarbhi_drought_unrest years = 4 }
+		}
+		clr_character_flag = h29_in_vidarbhi_toll
+	}
+
+	option = {
+		name = EVTOPTC_ATEOE_H29_IN_111
+		trigger = { has_character_flag = h29_in_vidarbhi_toll }
+		prestige = 40
+		add_character_modifier = { name = ateoe_h29_in_dm_vidarbhi_autonomy years = 6 }
+		clr_character_flag = h29_in_vidarbhi_toll
+	}
+}
+
+# ============================================================================
+# CULTURE 4: MALWI - Stone Baoli & Bagh Dye-Yard (Event 115)
+# ============================================================================
+
+character_event = {
+	id = ateoe_h29_in.115
+	title = EVTTITLE_ATEOE_H29_IN_115
+	desc = EVTDESC_ATEOE_H29_IN_115
+	picture = GFX_evt_castle_construction
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_115
+		wealth = -30
+		random_list = {
+			75 = {
+				prestige = 45
+				event_target:h29_in_malwi_prov = {
+					add_province_modifier = { name = ateoe_h29_in_pm_malwi_baoli years = 15 }
+				}
+			}
+			25 = {
+				event_target:h29_in_malwi_prov = {
+					add_province_modifier = { name = ateoe_h29_in_pm_malwi_bagh_dyes years = 12 }
+				}
+			}
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_115
+		wealth = 25
+		event_target:h29_in_malwi_prov = {
+			add_province_modifier = { name = ateoe_h29_in_pm_malwi_bagh_dyes years = 15 }
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+# ============================================================================
+# CULTURE 5: SERAIKI - Kashi-Kari & Rohi Mushaira Chain (Events 120 - 121)
+# ============================================================================
+
+# Event 120: The Sharp Couplet Under Blue Tiles
+character_event = {
+	id = ateoe_h29_in.120
+	title = EVTTITLE_ATEOE_H29_IN_120
+	desc = EVTDESC_ATEOE_H29_IN_120
+	picture = GFX_evt_awu_10_temple_islamic_dome
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_120
+		set_character_flag = h29_in_seraiki_praised_poet
+		custom_tooltip = { text = ateoe_h29_in_evt_120_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.121 days = 30 random = 7 }
+		}
+		ai_chance = {
+			factor = 55
+			modifier = { factor = 1.6 trait = poet }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_120
+		wealth = -25
+		set_character_flag = h29_in_seraiki_kilns
+		custom_tooltip = { text = ateoe_h29_in_evt_120_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.121 days = 30 random = 7 }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 1.5 stewardship = 10 }
+		}
+	}
+}
+
+# Event 121 (30 Days Later): Verses on the Chenab or Turquoise Kilns
+character_event = {
+	id = ateoe_h29_in.121
+	title = EVTTITLE_ATEOE_H29_IN_121
+	desc = {
+		trigger = { has_character_flag = h29_in_seraiki_praised_poet }
+		text = EVTDESC_ATEOE_H29_IN_121_POET
+	}
+	desc = {
+		trigger = { has_character_flag = h29_in_seraiki_kilns }
+		text = EVTDESC_ATEOE_H29_IN_121_KILNS
+	}
+	picture = GFX_evt_feast_arabic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_121
+		trigger = { has_character_flag = h29_in_seraiki_praised_poet }
+		add_character_modifier = { name = ateoe_h29_in_dm_seraiki_mushaira_patron years = 8 }
+		create_character = {
+			name = "Farid"
+			female = no
+			age = 29
+			culture = seraiki
+			religion = ROOT
+			dynasty = none
+			random_traits = no
+			attributes = { diplomacy = 15 martial = 3 stewardship = 6 intrigue = 9 learning = 11 }
+			trait = charismatic_negotiator
+			trait = poet
+			trait = gregarious
+		}
+		random_vassal = {
+			limit = { is_adult = yes }
+			opinion = { modifier = ateoe_h29_in_op_mushaira_mocked who = ROOT years = 6 }
+		}
+		clr_character_flag = h29_in_seraiki_praised_poet
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_121
+		trigger = { has_character_flag = h29_in_seraiki_kilns }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_in_pm_seraiki_kilns years = 10 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_in_art_multani_kashi_urn } }
+			add_artifact = ateoe_h29_in_art_multani_kashi_urn
+		}
+		clr_character_flag = h29_in_seraiki_kilns
+	}
+}
+
+# ============================================================================
+# CULTURE 6: HARYANVI - Khap Panchayat Arbitration (Event 125)
+# ============================================================================
+
+character_event = {
+	id = ateoe_h29_in.125
+	title = EVTTITLE_ATEOE_H29_IN_125
+	desc = EVTDESC_ATEOE_H29_IN_125
+	picture = GFX_evt_elder_council
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_125
+		wealth = 35
+		prestige = 40
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_in_pm_haryanvi_warabandi years = 8 }
+		}
+		if = {
+			limit = { event_target:h29_in_khap_vassal = { is_alive = yes } }
+			event_target:h29_in_khap_vassal = {
+				opinion = { modifier = ateoe_h29_in_op_khap_fined who = ROOT years = 8 }
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 1.6 trait = just }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_125
+		random_list = {
+			60 = {
+				modifier = { factor = 1.5 martial = 12 }
+				modifier = { factor = 1.4 combat_rating = 20 }
+				prestige = 60
+				add_character_modifier = { name = ateoe_h29_in_dm_haryanvi_akhara years = 8 }
+				if = {
+					limit = { event_target:h29_in_khap_vassal = { is_alive = yes } }
+					event_target:h29_in_khap_vassal = {
+						opinion = { modifier = ateoe_h29_in_op_khap_brotherhood who = ROOT years = 8 }
+					}
+				}
+			}
+			40 = {
+				prestige = -20
+				random = { chance = 35 add_trait = wounded }
+				if = {
+					limit = { event_target:h29_in_khap_vassal = { is_alive = yes } }
+					event_target:h29_in_khap_vassal = {
+						opinion = { modifier = ateoe_h29_in_op_khap_brotherhood who = ROOT years = 8 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 1.8 trait = brave }
+		}
+	}
+
+	option = {
+		name = EVTOPTC_ATEOE_H29_IN_125
+		add_character_modifier = { name = ateoe_h29_in_dm_haryanvi_clan_favor years = 6 }
+		if = {
+			limit = { event_target:h29_in_khap_vassal = { is_alive = yes } }
+			event_target:h29_in_khap_vassal = {
+				opinion = { modifier = ateoe_h29_in_op_khap_brotherhood who = ROOT years = 8 }
+			}
+		}
+		ai_chance = { factor = 25 }
+	}
+}
+
+# ============================================================================
+# CULTURE 7: POTHOHARI - Barani Veteran Biradari Muster (Event 130)
+# ============================================================================
+
+character_event = {
+	id = ateoe_h29_in.130
+	title = EVTTITLE_ATEOE_H29_IN_130
+	desc = EVTDESC_ATEOE_H29_IN_130
+	picture = GFX_evt_melee
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_130
+		wealth = -35
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_in_pm_pothohari_drained_ploughs years = 4 }
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					earmark = h29_in_pothohari_veterans
+					attrition = 0.8
+					maintenance_multiplier = 0.45
+					troops = {
+						heavy_infantry = { 200 200 }
+						archers = { 150 150 }
+					}
+				}
+			}
+		}
+		create_character = {
+			name = "Sikandar"
+			female = no
+			age = 42
+			culture = pothohari
+			religion = ROOT
+			dynasty = none
+			random_traits = no
+			attributes = { diplomacy = 7 martial = 15 stewardship = 8 intrigue = 5 learning = 6 }
+			trait = skilled_tactician
+			trait = organizer
+			trait = diligent
+			trait = brave
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 2.5 war = yes }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_130
+		wealth = -35
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_in_pm_pothohari_drill_yards years = 10 }
+		}
+		add_character_modifier = { name = ateoe_h29_in_dm_pothohari_veteran_bond years = 8 }
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 1.8 war = no }
+		}
+	}
+}
+
+# ============================================================================
+# CULTURE 8: BAGHELI - Rewa White Tiger Beat Chain (Events 135 - 136)
+# ============================================================================
+
+# Event 135: The Pale Tigress Above the Panna Escarpment
+character_event = {
+	id = ateoe_h29_in.135
+	title = EVTTITLE_ATEOE_H29_IN_135
+	desc = EVTDESC_ATEOE_H29_IN_135
+	picture = GFX_evt_awu_20_steppe_tiger_hunt
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_135
+		wealth = -30
+		set_character_flag = h29_in_bagheli_trap_alive
+		custom_tooltip = { text = ateoe_h29_in_evt_135_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.136 days = 25 random = 6 }
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 1.6 trait = ambitious }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_135
+		set_character_flag = h29_in_bagheli_hunt_kill
+		custom_tooltip = { text = ateoe_h29_in_evt_135_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.136 days = 25 random = 6 }
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 1.6 trait = brave }
+		}
+	}
+}
+
+# Event 136 (25 Days Later): Bamboo Stockade or Gorge Shot
+character_event = {
+	id = ateoe_h29_in.136
+	title = EVTTITLE_ATEOE_H29_IN_136
+	desc = {
+		trigger = { has_character_flag = h29_in_bagheli_trap_alive }
+		text = EVTDESC_ATEOE_H29_IN_136_TRAP
+	}
+	desc = {
+		trigger = { has_character_flag = h29_in_bagheli_hunt_kill }
+		text = EVTDESC_ATEOE_H29_IN_136_HUNT
+	}
+	picture = GFX_evt_awu_39_nature_tigers_leopard
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_136
+		trigger = { has_character_flag = h29_in_bagheli_trap_alive }
+		random_list = {
+			55 = {
+				modifier = { factor = 1.4 stewardship = 11 }
+				prestige = 110
+				wealth = 75
+				add_character_modifier = { name = ateoe_h29_in_dm_bagheli_white_tiger years = 10 }
+				capital_scope = {
+					add_province_modifier = { name = ateoe_h29_in_pm_bagheli_safe_pastures years = 8 }
+				}
+			}
+			45 = {
+				wealth = -25
+				random = { chance = 35 add_trait = wounded }
+				capital_scope = {
+					add_province_modifier = { name = ateoe_h29_in_pm_bagheli_tiger_fear years = 4 }
+				}
+			}
+		}
+		clr_character_flag = h29_in_bagheli_trap_alive
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_136
+		trigger = { has_character_flag = h29_in_bagheli_hunt_kill }
+		random_list = {
+			70 = {
+				modifier = { factor = 1.5 martial = 12 }
+				modifier = { factor = 1.5 trait = hunter }
+				prestige = 80
+				capital_scope = {
+					add_province_modifier = { name = ateoe_h29_in_pm_bagheli_safe_pastures years = 10 }
+				}
+				if = {
+					limit = { NOT = { has_artifact = ateoe_h29_in_art_rewa_tiger_pelt } }
+					add_artifact = ateoe_h29_in_art_rewa_tiger_pelt
+				}
+			}
+			30 = {
+				add_trait = wounded
+				prestige = 40
+				capital_scope = {
+					add_province_modifier = { name = ateoe_h29_in_pm_bagheli_safe_pastures years = 6 }
+				}
+			}
+		}
+		clr_character_flag = h29_in_bagheli_hunt_kill
+	}
+}
+
+# ============================================================================
+# CULTURE 9: DAKHNI - Bidriware & Ghazal Karkhana (Event 140)
+# ============================================================================
+
+character_event = {
+	id = ateoe_h29_in.140
+	title = EVTTITLE_ATEOE_H29_IN_140
+	desc = EVTDESC_ATEOE_H29_IN_140
+	picture = GFX_evt_awu_02_imperial_indian_pavilion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_140
+		event_target:h29_in_dakhni_prov = {
+			add_province_modifier = { name = ateoe_h29_in_pm_dakhni_bidri_guild years = 12 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_in_art_bidri_ewer } }
+			add_artifact = ateoe_h29_in_art_bidri_ewer
+		}
+		ai_chance = { factor = 55 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_140
+		event_target:h29_in_dakhni_prov = {
+			add_province_modifier = { name = ateoe_h29_in_pm_dakhni_poetic_court years = 12 }
+		}
+		add_character_modifier = { name = ateoe_h29_in_dm_dakhni_patron years = 8 }
+		create_character = {
+			name = "Quli"
+			female = no
+			age = 35
+			culture = dakhni
+			religion = ROOT
+			dynasty = none
+			random_traits = no
+			attributes = { diplomacy = 14 martial = 4 stewardship = 8 intrigue = 9 learning = 13 }
+			trait = grey_eminence
+			trait = poet
+			trait = patient
+		}
+		ai_chance = { factor = 45 }
+	}
+}
+
+# ============================================================================
+# CULTURE 10: HADOTI - Chambal Gorge Chhatri Watchpost (Event 145)
+# ============================================================================
+
+character_event = {
+	id = ateoe_h29_in.145
+	title = EVTTITLE_ATEOE_H29_IN_145
+	desc = EVTDESC_ATEOE_H29_IN_145
+	picture = GFX_evt_mountaintop_castle_hf
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_145
+		prestige = 45
+		event_target:h29_in_hadoti_prov = {
+			add_province_modifier = { name = ateoe_h29_in_pm_hadoti_chambal_watch years = 12 }
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_145
+		wealth = 70
+		event_target:h29_in_hadoti_prov = {
+			add_province_modifier = { name = ateoe_h29_in_pm_hadoti_toll_chain years = 10 }
+		}
+		add_character_modifier = { name = ateoe_h29_in_dm_hadoti_gorge_toll years = 8 }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 1.8 trait = greedy }
+		}
+	}
+}
+
+# ============================================================================
+# CULTURE 11: KHANDESHI - Tapi Valley Pass & Mart Chain (Events 150 - 151)
+# ============================================================================
+
+# Event 150: Washed-Out Bridge in the Baglan Defile
+character_event = {
+	id = ateoe_h29_in.150
+	title = EVTTITLE_ATEOE_H29_IN_150
+	desc = EVTDESC_ATEOE_H29_IN_150
+	picture = GFX_evt_merchant_caravan
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_150
+		wealth = -35
+		set_character_flag = h29_in_khandeshi_causeway
+		custom_tooltip = { text = ateoe_h29_in_evt_150_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.151 days = 30 random = 7 }
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_150
+		wealth = 45
+		set_character_flag = h29_in_khandeshi_auction
+		custom_tooltip = { text = ateoe_h29_in_evt_150_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.151 days = 30 random = 7 }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 1.6 trait = deceitful }
+		}
+	}
+}
+
+# Event 151 (30 Days Later): Stone Causeway or Pass Rumors
+character_event = {
+	id = ateoe_h29_in.151
+	title = EVTTITLE_ATEOE_H29_IN_151
+	desc = {
+		trigger = { has_character_flag = h29_in_khandeshi_causeway }
+		text = EVTDESC_ATEOE_H29_IN_151_CAUSEWAY
+	}
+	desc = {
+		trigger = { has_character_flag = h29_in_khandeshi_auction }
+		text = EVTDESC_ATEOE_H29_IN_151_AUCTION
+	}
+	picture = GFX_evt_awu_41_caravan_road_to_shu
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_151
+		trigger = { has_character_flag = h29_in_khandeshi_causeway }
+		prestige = 55
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_in_pm_khandeshi_tapi_mart years = 10 }
+		}
+		clr_character_flag = h29_in_khandeshi_causeway
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_151
+		trigger = { has_character_flag = h29_in_khandeshi_auction }
+		prestige = -30
+		add_character_modifier = { name = ateoe_h29_in_dm_khandeshi_pass_ears years = 8 }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_in_pm_khandeshi_bribe_jam years = 5 }
+		}
+		clr_character_flag = h29_in_khandeshi_auction
+	}
+}
+
+# ============================================================================
+# CULTURE 12: KONKANI - Khazan Tidal Sluices & Salt Cove (Event 155)
+# ============================================================================
+
+character_event = {
+	id = ateoe_h29_in.155
+	title = EVTTITLE_ATEOE_H29_IN_155
+	desc = EVTDESC_ATEOE_H29_IN_155
+	picture = GFX_evt_awu_12_maritime_port_merchants
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_155
+		prestige = 40
+		event_target:h29_in_konkani_prov = {
+			add_province_modifier = { name = ateoe_h29_in_pm_konkani_khazan years = 12 }
+		}
+		ai_chance = { factor = 55 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_155
+		wealth = 60
+		event_target:h29_in_konkani_prov = {
+			add_province_modifier = { name = ateoe_h29_in_pm_konkani_salt_cove years = 12 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_in_art_goa_tide_astrolabe } }
+			add_artifact = ateoe_h29_in_art_goa_tide_astrolabe
+		}
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 1.6 trait = greedy }
+		}
+	}
+}
+
+# ============================================================================
+# CULTURE 13: CHHATTISGARHI - Kata Bandh & Panthi Circle (Events 160 - 161)
+# ============================================================================
+
+# Event 160: Red Clay Bund or Iron Bloomery Sluice
+character_event = {
+	id = ateoe_h29_in.160
+	title = EVTTITLE_ATEOE_H29_IN_160
+	desc = EVTDESC_ATEOE_H29_IN_160
+	picture = GFX_evt_india_rural_scene
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_160
+		wealth = -30
+		set_character_flag = h29_in_cg_paddy_bund
+		custom_tooltip = { text = ateoe_h29_in_evt_160_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.161 days = 35 random = 7 }
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_160
+		wealth = -20
+		set_character_flag = h29_in_cg_iron_sluice
+		custom_tooltip = { text = ateoe_h29_in_evt_160_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.161 days = 35 random = 7 }
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+# Event 161 (35 Days Later): Mandar Drums or Slumped South Lip
+character_event = {
+	id = ateoe_h29_in.161
+	title = EVTTITLE_ATEOE_H29_IN_161
+	desc = {
+		trigger = { has_character_flag = h29_in_cg_paddy_bund }
+		text = EVTDESC_ATEOE_H29_IN_161_PADDY
+	}
+	desc = {
+		trigger = { has_character_flag = h29_in_cg_iron_sluice }
+		text = EVTDESC_ATEOE_H29_IN_161_IRON
+	}
+	picture = GFX_evt_awu_49_festival_indian_grove
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_161
+		trigger = { has_character_flag = h29_in_cg_paddy_bund }
+		prestige = 45
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_in_pm_cg_rice_bowl years = 10 }
+		}
+		add_character_modifier = { name = ateoe_h29_in_dm_cg_panthi_vigor years = 8 }
+		clr_character_flag = h29_in_cg_paddy_bund
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_161
+		trigger = { has_character_flag = h29_in_cg_iron_sluice }
+		wealth = -20
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_in_pm_cg_mahanadi_bloomery years = 10 }
+		}
+		add_character_modifier = { name = ateoe_h29_in_dm_cg_iron_forged years = 8 }
+		clr_character_flag = h29_in_cg_iron_sluice
+	}
+}
+
+# ============================================================================
+# CULTURE 14: HALBI - Bastar Dhokra & Wrought-Iron Chain (Events 165 - 166)
+# ============================================================================
+
+# Event 165: Shaved Grain Scoops at the Jagdalpur Haat
+character_event = {
+	id = ateoe_h29_in.165
+	title = EVTTITLE_ATEOE_H29_IN_165
+	desc = EVTDESC_ATEOE_H29_IN_165
+	picture = GFX_evt_market
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_165
+		set_character_flag = h29_in_halbi_standards
+		custom_tooltip = { text = ateoe_h29_in_evt_165_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.166 days = 35 random = 7 }
+		}
+		ai_chance = { factor = 55 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_165
+		set_character_flag = h29_in_halbi_iron_spears
+		custom_tooltip = { text = ateoe_h29_in_evt_165_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.166 days = 35 random = 7 }
+		}
+		ai_chance = { factor = 45 }
+	}
+}
+
+# Event 166 (35 Days Later): Brass Haat Bowls or Dark Bastar Spears
+character_event = {
+	id = ateoe_h29_in.166
+	title = EVTTITLE_ATEOE_H29_IN_166
+	desc = {
+		trigger = { has_character_flag = h29_in_halbi_standards }
+		text = EVTDESC_ATEOE_H29_IN_166_BRASS
+	}
+	desc = {
+		trigger = { has_character_flag = h29_in_halbi_iron_spears }
+		text = EVTDESC_ATEOE_H29_IN_166_IRON
+	}
+	picture = GFX_evt_tribal_lands
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_166
+		trigger = { has_character_flag = h29_in_halbi_standards }
+		prestige = 50
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_in_pm_halbi_dhokra_haat years = 10 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_in_art_bastar_dhokra_measure } }
+			add_artifact = ateoe_h29_in_art_bastar_dhokra_measure
+		}
+		clr_character_flag = h29_in_halbi_standards
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_166
+		trigger = { has_character_flag = h29_in_halbi_iron_spears }
+		add_character_modifier = { name = ateoe_h29_in_dm_halbi_bastar_iron years = 10 }
+		create_character = {
+			name = "Budhram"
+			female = no
+			age = 36
+			culture = halbi
+			religion = ROOT
+			dynasty = none
+			random_traits = no
+			attributes = { diplomacy = 6 martial = 14 stewardship = 10 intrigue = 5 learning = 6 }
+			trait = tough_soldier
+			trait = diligent
+			trait = brave
+		}
+		clr_character_flag = h29_in_halbi_iron_spears
+	}
+}
+
+# ============================================================================
+# CULTURE 15: MEWATI - Aravalli Passes Chain (Events 170 - 171)
+# ============================================================================
+
+# Event 170: Riders by the Bhapang Drum
+character_event = {
+	id = ateoe_h29_in.170
+	title = EVTTITLE_ATEOE_H29_IN_170
+	desc = EVTDESC_ATEOE_H29_IN_170
+	picture = GFX_evt_moonlit_mountains_hf
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_170
+		set_character_flag = h29_in_mewati_raid_pass
+		custom_tooltip = { text = ateoe_h29_in_evt_170_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.171 days = 30 random = 7 }
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 1.8 trait = brave }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_170
+		wealth = -35
+		set_character_flag = h29_in_mewati_defend_pass
+		custom_tooltip = { text = ateoe_h29_in_evt_170_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_h29_in.171 days = 30 random = 7 }
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 1.6 trait = patient }
+		}
+	}
+}
+
+# Event 171 (30 Days Later): Toll-Silver or Stone Breastworks
+character_event = {
+	id = ateoe_h29_in.171
+	title = EVTTITLE_ATEOE_H29_IN_171
+	desc = {
+		trigger = { has_character_flag = h29_in_mewati_raid_pass }
+		text = EVTDESC_ATEOE_H29_IN_171_RAID
+	}
+	desc = {
+		trigger = { has_character_flag = h29_in_mewati_defend_pass }
+		text = EVTDESC_ATEOE_H29_IN_171_DEFEND
+	}
+	picture = GFX_evt_battle_indo_aryan_group
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_171
+		trigger = { has_character_flag = h29_in_mewati_raid_pass }
+		wealth = 75
+		add_character_modifier = { name = ateoe_h29_in_dm_mewati_pass_raider years = 8 }
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					earmark = h29_in_mewati_riders
+					attrition = 0.8
+					maintenance_multiplier = 0.4
+					troops = {
+						light_cavalry = { 180 180 }
+						light_infantry = { 120 120 }
+					}
+				}
+			}
+		}
+		if = {
+			limit = { independent = no }
+			liege = {
+				opinion = { modifier = ateoe_h29_in_op_mewati_defiance who = ROOT years = 8 }
+			}
+		}
+		clr_character_flag = h29_in_mewati_raid_pass
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_171
+		trigger = { has_character_flag = h29_in_mewati_defend_pass }
+		prestige = 50
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_in_pm_mewati_defiles years = 12 }
+		}
+		clr_character_flag = h29_in_mewati_defend_pass
+	}
+}
+
+# ============================================================================
+# CULTURE 16: GOND - Gondwana Garh & Digna Chronicle Wall (Event 175)
+# ============================================================================
+
+character_event = {
+	id = ateoe_h29_in.175
+	title = EVTTITLE_ATEOE_H29_IN_175
+	desc = EVTDESC_ATEOE_H29_IN_175
+	picture = GFX_evt_awu_50_siege_kangra_fortress
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_175
+		prestige = 50
+		event_target:h29_in_gond_prov = {
+			add_province_modifier = { name = ateoe_h29_in_pm_gond_digna_garh years = 12 }
+		}
+		add_character_modifier = { name = ateoe_h29_in_dm_gond_garha_pride years = 8 }
+		ai_chance = { factor = 55 }
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_175
+		event_target:h29_in_gond_prov = {
+			add_province_modifier = { name = ateoe_h29_in_pm_gond_hill_bastion years = 12 }
+		}
+		create_character = {
+			name = "Durgavati"
+			female = yes
+			age = 28
+			culture = gond
+			religion = ROOT
+			dynasty = none
+			random_traits = no
+			attributes = { diplomacy = 9 martial = 15 stewardship = 8 intrigue = 6 learning = 7 }
+			trait = brilliant_strategist
+			trait = brave
+			trait = mountain_terrain_leader
+		}
+		ai_chance = { factor = 45 }
+	}
+}
+
+# ============================================================================
+# CULTURE 17: BHIL - Arrow Oath & Bhagoria Pact (Event 180)
+# ============================================================================
+
+character_event = {
+	id = ateoe_h29_in.180
+	title = EVTTITLE_ATEOE_H29_IN_180
+	desc = EVTDESC_ATEOE_H29_IN_180
+	picture = GFX_evt_hunting_scene
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IN_180
+		add_character_modifier = { name = ateoe_h29_in_dm_bhil_bow_pact years = 8 }
+		if = {
+			limit = { event_target:h29_in_bhil_ally = { is_alive = yes } }
+			event_target:h29_in_bhil_ally = {
+				opinion = { modifier = ateoe_h29_in_op_bhil_arrow_oath who = ROOT years = 10 }
+				reverse_opinion = { modifier = ateoe_h29_in_op_bhil_arrow_oath who = ROOT years = 10 }
+			}
+		}
+		if = {
+			limit = { war = yes }
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						earmark = h29_in_bhil_bowmen
+						attrition = 0.6
+						maintenance_multiplier = 0.35
+						disband_on_peace = yes
+						troops = {
+							archers = { 250 250 }
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_in_art_bhil_bamboo_bow } }
+			add_artifact = ateoe_h29_in_art_bhil_bamboo_bow
+		}
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 2.0 war = yes }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ATEOE_H29_IN_180
+		prestige = 35
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_in_pm_bhil_bhagoria_fair years = 8 }
+		}
+		if = {
+			limit = { event_target:h29_in_bhil_ally = { is_alive = yes } }
+			event_target:h29_in_bhil_ally = {
+				opinion = { modifier = ateoe_h29_in_op_bhil_dapa_settled who = ROOT years = 8 }
+				if = {
+					limit = { is_rival = ROOT }
+					remove_rival = ROOT
+				}
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+}

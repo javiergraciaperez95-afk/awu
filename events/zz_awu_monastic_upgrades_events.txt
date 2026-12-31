@@ -1,0 +1,623 @@
+# A World Unmade (AWU) - Bespoke Monastic & Sufi Order Events
+
+namespace = awu_mon
+
+# === BENEDICTINE: Restore Ruined Scriptorium ===
+character_event = {
+	id = awu_mon.100
+	desc = EVTDESC_awu_mon_100
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	# Restore the archives & estates
+	option = {
+		name = EVTOPTA_awu_mon_100
+		capital_scope = {
+			add_province_modifier = {
+				name = awu_scriptorium_restored
+				years = 10
+			}
+		}
+		culture_techpoints = 35
+		economy_techpoints = 25
+		piety = 50
+		random = {
+			chance = 25
+			if = {
+				limit = { NOT = { has_artifact = awu_art_restored_codex } }
+				add_artifact = awu_art_restored_codex
+			}
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	# Focus on illuminating sacred manuscripts (learning + piety + codex chance)
+	option = {
+		name = EVTOPTB_awu_mon_100
+		piety = 120
+		prestige = 40
+		change_learning = 1
+		random = {
+			chance = 45
+			if = {
+				limit = { NOT = { has_artifact = awu_art_restored_codex } }
+				add_artifact = awu_art_restored_codex
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+# === BENEDICTINE: Ecumenical Mediation ===
+character_event = {
+	id = awu_mon.110
+	desc = EVTDESC_awu_mon_110
+	picture = GFX_evt_monastery_monks
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	# Call for mutual charity & doctrinal truce
+	option = {
+		name = EVTOPTA_awu_mon_110
+		add_character_modifier = {
+			name = awu_ecumenical_compact
+			years = 6
+		}
+		piety = 100
+		religion_authority = {
+			modifier = paragon_of_virtue
+			years = 5
+		}
+		event_target:awu_mon_target = {
+			opinion = {
+				modifier = opinion_grateful
+				who = ROOT
+				years = 8
+			}
+			piety = 60
+		}
+		ai_chance = { factor = 65 }
+	}
+
+	# Frame the accord as an enduring diplomatic pact
+	option = {
+		name = EVTOPTB_awu_mon_110
+		prestige = 120
+		change_diplomacy = 1
+		event_target:awu_mon_target = {
+			opinion = {
+				modifier = opinion_grateful
+				who = ROOT
+				years = 10
+			}
+			prestige = 80
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+# === JESUIT: Pacific Mission ===
+character_event = {
+	id = awu_mon.200
+	desc = EVTDESC_awu_mon_200
+	picture = GFX_evt_book_carolingian_script
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	# Establish a mission station & trade house
+	option = {
+		name = EVTOPTA_awu_mon_200
+		if = {
+			limit = {
+				any_demesne_province = {
+					NOT = { has_province_modifier = awu_jesuit_mission_station }
+				}
+			}
+			random_demesne_province = {
+				limit = { NOT = { has_province_modifier = awu_jesuit_mission_station } }
+				preferred_limit = { port = yes }
+				add_province_modifier = {
+					name = awu_jesuit_mission_station
+					years = 10
+				}
+			}
+		}
+		else = {
+			capital_scope = {
+				add_province_modifier = {
+					name = awu_jesuit_mission_station
+					years = 10
+				}
+			}
+		}
+		culture_techpoints = 30
+		economy_techpoints = 30
+		ai_chance = { factor = 60 }
+	}
+
+	# Publish a polyglot catechism for coastal ports
+	option = {
+		name = EVTOPTB_awu_mon_200
+		piety = 90
+		change_diplomacy = 1
+		random = {
+			chance = 35
+			if = {
+				limit = { NOT = { has_artifact = awu_art_polyglot_catechism } }
+				add_artifact = awu_art_polyglot_catechism
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+# === JESUIT: Ratio Studiorum (Rank 4) ===
+character_event = {
+	id = awu_mon.210
+	desc = EVTDESC_awu_mon_210
+	picture = GFX_evt_gathering_of_minds
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	# Open a grand Collegium in the capital
+	option = {
+		name = EVTOPTA_awu_mon_210
+		add_character_modifier = {
+			name = awu_jesuit_collegium
+			years = 10
+		}
+		culture_techpoints = 60
+		economy_techpoints = 40
+		piety = 120
+		if = {
+			limit = { NOT = { has_artifact = awu_art_polyglot_catechism } }
+			add_artifact = awu_art_polyglot_catechism
+		}
+		ai_chance = { factor = 70 }
+	}
+
+	# Mentor an exemplary scholar from court
+	option = {
+		name = EVTOPTB_awu_mon_210
+		add_character_modifier = {
+			name = awu_jesuit_collegium
+			years = 10
+		}
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			religion = ROOT
+			culture = ROOT
+			age = 28
+			attributes = {
+				learning = 10
+				diplomacy = 6
+			}
+			trait = scholarly_theologian
+			trait = scholar
+		}
+		prestige = 100
+		ai_chance = { factor = 30 }
+	}
+}
+
+# === HINDU: Choose Sampradaya ===
+character_event = {
+	id = awu_mon.300
+	desc = EVTDESC_awu_mon_300
+	picture = GFX_evt_dharmic_pilgrims
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	# Advaita (scholarship & calm)
+	option = {
+		name = EVTOPTA_awu_mon_300
+		add_character_modifier = {
+			name = awu_sampradaya_advaita
+			duration = -1
+		}
+		piety = 50
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = scholar }
+		}
+	}
+
+	# Bhakti (devotion & vassal harmony)
+	option = {
+		name = EVTOPTB_awu_mon_300
+		add_character_modifier = {
+			name = awu_sampradaya_bhakti
+			duration = -1
+		}
+		piety = 80
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+
+	# Shakta (vigour & martial courage)
+	option = {
+		name = EVTOPTC_awu_mon_300
+		add_character_modifier = {
+			name = awu_sampradaya_shakta
+			duration = -1
+		}
+		prestige = 60
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 2 trait = brave }
+			modifier = { factor = 2 religion = shakta }
+		}
+	}
+
+	# Seva / Langar (communal charity & health)
+	option = {
+		name = EVTOPTD_awu_mon_300
+		add_character_modifier = {
+			name = awu_sampradaya_seva
+			duration = -1
+		}
+		piety = 60
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 2 trait = charitable }
+			modifier = { factor = 3 religion = sikh }
+		}
+	}
+}
+
+# === HINDU: Endow Matha ===
+character_event = {
+	id = awu_mon.310
+	desc = EVTDESC_awu_mon_310
+	picture = GFX_evt_indian_bureaucrat
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	# Endow a thriving learning matha
+	option = {
+		name = EVTOPTA_awu_mon_310
+		capital_scope = {
+			add_province_modifier = {
+				name = awu_endowed_matha
+				years = 12
+			}
+		}
+		piety = 120
+		prestige = 80
+		culture_techpoints = 35
+		random = {
+			chance = 35
+			if = {
+				limit = { NOT = { has_artifact = awu_art_palm_leaf_bhashya } }
+				add_artifact = awu_art_palm_leaf_bhashya
+			}
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+# === HINDU: Arbitrate Dharma Dispute ===
+character_event = {
+	id = awu_mon.320
+	desc = EVTDESC_awu_mon_320
+	picture = GFX_evt_buddhist_contemplation
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	# Issue a reconciling verdict
+	option = {
+		name = EVTOPTA_awu_mon_320
+		piety = 140
+		prestige = 120
+		event_target:awu_mon_target = {
+			opinion = {
+				modifier = opinion_grateful
+				who = ROOT
+				years = 10
+			}
+			piety = 80
+			if = {
+				limit = { capital_scope = { has_province_modifier = awu_endowed_matha } }
+				prestige = 50
+			}
+		}
+		if = {
+			limit = { NOT = { has_artifact = awu_art_palm_leaf_bhashya } }
+			random = {
+				chance = 30
+				add_artifact = awu_art_palm_leaf_bhashya
+			}
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+# === JEWISH: Shluchim Outpost ===
+character_event = {
+	id = awu_mon.400
+	desc = EVTDESC_awu_mon_400
+	picture = GFX_evt_charity
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	# Establish a welcoming Shaliach house
+	option = {
+		name = EVTOPTA_awu_mon_400
+		capital_scope = {
+			add_province_modifier = {
+				name = awu_shluchim_house
+				years = 10
+			}
+		}
+		piety = 90
+		economy_techpoints = 30
+		culture_techpoints = 20
+		ai_chance = { factor = 60 }
+	}
+
+	# Gather diaspora scholars and merchants
+	option = {
+		name = EVTOPTB_awu_mon_400
+		wealth = 40
+		prestige = 60
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			religion = ROOT
+			culture = ROOT
+			age = 30
+			attributes = {
+				stewardship = 9
+				learning = 8
+			}
+			trait = fortune_builder
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+# === JEWISH: Invite Rabbi (chabad_invite_rabbi) ===
+character_event = {
+	id = awu_mon.410
+	desc = EVTDESC_awu_mon_410
+	picture = GFX_evt_courtiers_talking
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_mon_410
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			religion = ROOT
+			culture = ROOT
+			female = no
+			age = 36
+			attributes = {
+				learning = 12
+				diplomacy = 7
+			}
+			trait = mastermind_theologian
+			trait = scholar
+			trait = diligent
+		}
+		new_character = {
+			opinion = {
+				modifier = opinion_grateful
+				who = ROOT
+				years = 15
+			}
+		}
+		piety = 60
+		ai_chance = { factor = 100 }
+	}
+}
+
+# === JEWISH: Shelter Crypto-Faithful ===
+character_event = {
+	id = awu_mon.420
+	desc = EVTDESC_awu_mon_420
+	picture = GFX_evt_recieve_letter
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	# Quietly protect and instruct the target
+	option = {
+		name = EVTOPTA_awu_mon_420
+		add_character_modifier = {
+			name = awu_crypto_sanctuary
+			years = 6
+		}
+		piety = 110
+		event_target:awu_mon_target = {
+			opinion = {
+				modifier = opinion_grateful
+				who = ROOT
+				years = 12
+			}
+			if = {
+				limit = { NOT = { trait = sympathy_judaism } }
+				add_trait = sympathy_judaism
+			}
+			change_learning = 1
+		}
+		ai_chance = { factor = 75 }
+	}
+
+	# Openly reconcile them into the community
+	option = {
+		name = EVTOPTB_awu_mon_420
+		piety = 150
+		prestige = 60
+		event_target:awu_mon_target = {
+			opinion = {
+				modifier = opinion_grateful
+				who = ROOT
+				years = 10
+			}
+			if = {
+				limit = {
+					ai = yes
+					is_ruler = no
+					NOT = { religion_group = jewish_group }
+				}
+				religion = ROOT
+			}
+		}
+		ai_chance = { factor = 25 }
+	}
+}
+
+# === JEWISH: Farbrengen (Rank 4) ===
+character_event = {
+	id = awu_mon.430
+	desc = EVTDESC_awu_mon_430
+	picture = GFX_evt_feast
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_mon_430
+		add_character_modifier = {
+			name = awu_farbrengen_joy
+			years = 8
+		}
+		piety = 160
+		prestige = 120
+		any_vassal = {
+			limit = { religion_group = jewish_group }
+			opinion = {
+				modifier = opinion_grateful
+				who = ROOT
+				years = 5
+			}
+		}
+		if = {
+			limit = { NOT = { has_artifact = awu_art_sefer_torah } }
+			add_artifact = awu_art_sefer_torah
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+# === SUFI: Choose Tariqa Lineage ===
+character_event = {
+	id = awu_mon.500
+	desc = EVTDESC_awu_mon_500
+	picture = GFX_evt_muslim_book
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_mon_500
+		add_trait = naqshbandi
+		piety = 60
+		ai_chance = { factor = 30 }
+	}
+	option = {
+		name = EVTOPTB_awu_mon_500
+		add_trait = qadiri
+		prestige = 60
+		ai_chance = { factor = 25 }
+	}
+	option = {
+		name = EVTOPTC_awu_mon_500
+		add_trait = bektashi
+		change_diplomacy = 1
+		ai_chance = { factor = 25 }
+	}
+	option = {
+		name = EVTOPTD_awu_mon_500
+		add_trait = khalveti
+		if = {
+			limit = { trait = greedy }
+			remove_trait = greedy
+		}
+		else = {
+			piety = 80
+		}
+		ai_chance = { factor = 20 }
+	}
+}
+
+# === SUFI: Found Khanqah ===
+character_event = {
+	id = awu_mon.510
+	desc = EVTDESC_awu_mon_510
+	picture = GFX_evt_muslim_market_mosque
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_mon_510
+		capital_scope = {
+			add_province_modifier = {
+				name = awu_sufi_khanqah
+				years = 12
+			}
+		}
+		piety = 120
+		culture_techpoints = 35
+		random = {
+			chance = 40
+			if = {
+				limit = { NOT = { has_artifact = awu_art_silsila_manuscript } }
+				add_artifact = awu_art_silsila_manuscript
+			}
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+
+# === SUFI: Sulh Mediation (Rank 4) ===
+character_event = {
+	id = awu_mon.520
+	desc = EVTDESC_awu_mon_520
+	picture = GFX_evt_muslim_talk
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_mon_520
+		add_character_modifier = {
+			name = awu_sufi_sulh_peace
+			years = 6
+		}
+		piety = 150
+		prestige = 120
+		event_target:awu_mon_target = {
+			opinion = {
+				modifier = opinion_grateful
+				who = ROOT
+				years = 10
+			}
+			piety = 80
+		}
+		if = {
+			limit = { NOT = { has_artifact = awu_art_silsila_manuscript } }
+			random = {
+				chance = 35
+				add_artifact = awu_art_silsila_manuscript
+			}
+		}
+		ai_chance = { factor = 100 }
+	}
+}

@@ -1,0 +1,1088 @@
+# ATEO Expanded - Epidemics & Public Health Overhaul v2
+# Core disease engine hooks:
+#   ateoe_epi.1       - O(1) on_province_infection ecological vector tagger (18 vectors) + local hospital/edict/climate modulation
+#   ateoe_epi.2-3     - Major Pandemic #2 (The Pale-Sail Grippe) global outbreak broadcast
+#   ateoe_epi.4-5     - Major Pandemic #3 (The Great Ganges Cholera) global outbreak broadcast
+#   ateoe_epi.6-8     - Multi-Wave Pandemic Wave II broadcasts (Tarbagan Pneumonic / Pale-Sail Autumn / Ganges Maritime)
+#   ateoe_epi.20-31   - Initial symptom onset (12 existing custom diseases) -> now summons Court Physician (RIP.11031)!
+#   ateoe_epi.500-504 - Initial symptom onset (5 new v2 custom diseases) -> summons Court Physician (RIP.11031)!
+#   ateoe_epi.35-46   - Disease manifestation (12 existing) -> summons Court Physician (RIP.11031 -> RIP.11035)!
+#   ateoe_epi.510-514 - Disease manifestation (5 new v2) -> summons Court Physician (RIP.11031 -> RIP.11035)!
+#   ateoe_epi.48-49   - Unified Recovery, Immunity & Survivor Scars for all 17 custom diseases
+#   ateoe_epi.610-615 - Pacific & Arctic Virgin-Soil Shock & Startup Initialization
+
+namespace = ateoe_epi
+
+# O(1) on_province_infection: tag outbreak province with ecological vector (18 vectors) & apply local ecological/hospital modulation
+province_event = {
+	id = ateoe_epi.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# 1. Ecological Vector Tagging for Patient Zero Investigation
+		if = {
+			limit = { ateoe_epi_has_any_vector_flag_trigger = no }
+			if = {
+				limit = { disease = bubonic_plague }
+				if = {
+					limit = { port = yes }
+					random_list = {
+						65 = { set_province_flag = ateoe_epi_vec_marmot_pelts }
+						35 = { set_province_flag = ateoe_epi_vec_foreign_ships }
+					}
+				}
+				else = { set_province_flag = ateoe_epi_vec_marmot_pelts }
+			}
+			else_if = {
+				limit = { OR = { disease = great_pacific_grippe disease = small_pox disease = syphilis } }
+				set_province_flag = ateoe_epi_vec_foreign_ships
+			}
+			else_if = {
+				limit = { OR = { disease = typhoid_fever disease = ganges_great_cholera } }
+				set_province_flag = ateoe_epi_vec_flooded_wells
+			}
+			else_if = {
+				limit = { disease = monsoon_malaria }
+				set_province_flag = ateoe_epi_vec_anopheles_swamp
+			}
+			else_if = {
+				limit = { disease = siberian_louse_typhus }
+				set_province_flag = ateoe_epi_vec_camp_lice
+			}
+			else_if = {
+				limit = { disease = nipah_bat_fever }
+				if = {
+					limit = { region = custom_eastern_india_full }
+					set_province_flag = ateoe_epi_vec_bat_palm_sap
+				}
+				else = { set_province_flag = ateoe_epi_vec_pig_bats }
+			}
+			else_if = {
+				limit = { disease = kyasanur_forest_fever }
+				set_province_flag = ateoe_epi_vec_monkey_ticks
+			}
+			else_if = {
+				limit = { OR = { disease = typhus disease = paddy_encephalitis } }
+				set_province_flag = ateoe_epi_vec_paddy_mosquitoes
+			}
+			else_if = {
+				limit = { disease = siberian_anthrax }
+				set_province_flag = ateoe_epi_vec_thawed_carcasses
+			}
+			else_if = {
+				limit = { disease = taiga_encephalitis }
+				set_province_flag = ateoe_epi_vec_taiga_ticks
+			}
+			else_if = {
+				limit = { disease = kala_azar }
+				set_province_flag = ateoe_epi_vec_sandfly_huts
+			}
+			else_if = {
+				limit = { disease = snail_fever }
+				set_province_flag = ateoe_epi_vec_river_snails
+			}
+			else_if = {
+				limit = { OR = { disease = scrub_typhus disease = tuberculosis } }
+				if = {
+					limit = { OR = { has_province_modifier = ateoe_ruins_site disease = scrub_typhus } }
+					set_province_flag = ateoe_epi_vec_ruin_scrub
+				}
+				else = { set_province_flag = ateoe_epi_vec_foreign_ships }
+			}
+			else_if = {
+				limit = { disease = autumn_harvest_fever }
+				set_province_flag = ateoe_epi_vec_field_mice
+			}
+			else_if = {
+				limit = { disease = kakke_beriberi }
+				set_province_flag = ateoe_epi_vec_polished_rice
+			}
+			else_if = {
+				limit = { disease = monsoon_melioidosis }
+				set_province_flag = ateoe_epi_vec_flooded_wells
+			}
+			else_if = {
+				limit = { disease = miana_caravanserai_fever }
+				set_province_flag = ateoe_epi_vec_caravanserai_ticks
+			}
+			else_if = {
+				limit = { disease = yaws_frambesia }
+				set_province_flag = ateoe_epi_vec_humid_contact
+			}
+			else = {
+				set_province_flag = ateoe_epi_vec_foreign_ships
+			}
+		}
+
+		# Track Atlantic pox active flag when syphilis breaks out
+		if = {
+			limit = { disease = syphilis NOT = { has_global_flag = ateoe_epi_atlantic_pox_active } }
+			set_global_flag = ateoe_epi_atlantic_pox_active
+		}
+
+		# 2. Local Hospital, Maritime Edict, School & Ecological Modulation (Capa B)
+		# Provincial Variolization Shield blocks Smallpox
+		if = {
+			limit = { disease = small_pox has_province_modifier = ateoe_epi_variolated_province }
+			reduce_disease = 0.85
+		}
+		# Hygeia Hospital Ship & Maritime Quarantine Edicts slash imported coastal outbreaks
+		if = {
+			limit = { port = yes hospital_has_building = ateoe_hosp_maritime_hygeia_1 }
+			reduce_disease = 0.35
+		}
+		if = {
+			limit = {
+				port = yes
+				owner = { has_character_modifier = ateoe_epi_quarantine_40_days }
+			}
+			reduce_disease = 0.25
+		}
+		if = {
+			limit = {
+				port = yes
+				owner = { has_character_modifier = ateoe_epi_sakoku_edict }
+			}
+			reduce_disease = 0.55
+		}
+		# Archipelago Perahu patrols automatically curb tropical endemic fevers
+		if = {
+			limit = {
+				hospital_has_building = ateoe_hosp_archipelago_perahu_1
+				OR = {
+					disease = yaws_frambesia
+					disease = monsoon_malaria
+					disease = monsoon_melioidosis
+					disease = kala_azar
+				}
+			}
+			reduce_disease = 0.30
+		}
+		# Sanitary Lime-Kiln incinerates anthrax carcasses
+		if = {
+			limit = {
+				disease = siberian_anthrax
+				hospital_has_building = ateoe_hosp_crematorium_1
+			}
+			reduce_disease = 0.20
+		}
+		# Taiga tick encephalitis dies off quickly when winter arrives
+		if = {
+			limit = {
+				disease = taiga_encephalitis
+				is_winter = yes
+			}
+			reduce_disease = 0.50
+		}
+		# Concrete canals suppress Snail Fever; Barley rations suppress Kakke; Pigsty zoning suppresses JE
+		if = {
+			limit = { disease = snail_fever has_province_modifier = ateoe_epi_concrete_canals }
+			reduce_disease = 0.55
+		}
+		if = {
+			limit = { disease = kakke_beriberi has_province_modifier = ateoe_epi_barley_rations }
+			reduce_disease = 0.65
+		}
+		if = {
+			limit = { disease = paddy_encephalitis has_province_modifier = ateoe_epi_pigsty_zoning }
+			reduce_disease = 0.45
+		}
+		# Pan-Asian Sanitary Compact coordinates cross-border Wave II reduction
+		if = {
+			limit = {
+				has_global_flag = ateoe_pan_asian_compact
+				has_province_modifier = ateoe_epi_border_treaty
+				OR = {
+					has_global_flag = ateoe_tarbagan_pneumonic_wave
+					has_global_flag = ateoe_grippe_autumn_wave
+					has_global_flag = ateoe_ganges_maritime_wave
+				}
+			}
+			reduce_disease = 0.30
+		}
+
+		# 3. Virgin-Soil Shock Check (Smallpox, Measles, or Pale-Sail Grippe hitting an unexposed Pacific/Arctic zone)
+		if = {
+			limit = {
+				has_game_rule = { name = ateoe_virgin_soil_pacific value = historical }
+				has_province_flag = ateoe_virgin_soil_zone
+				OR = {
+					disease = small_pox
+					disease = measles
+					disease = great_pacific_grippe
+				}
+			}
+			province_event = { id = ateoe_epi.610 }
+		}
+
+		# Mark province as having suffered a recent outbreak so Herd Memory can apply on recovery
+		set_province_flag = ateoe_epi_had_recent_outbreak
+	}
+}
+
+# Major Pandemic #2 (The Pale-Sail Grippe) global outbreak broadcast
+province_event = {
+	id = ateoe_epi.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		disease = great_pacific_grippe
+		NOT = { has_global_flag = ateoe_epi_grippe_broadcasted }
+	}
+
+	immediate = {
+		set_global_flag = ateoe_epi_grippe_broadcasted
+		set_global_flag = ateoe_epi_grippe_happened
+		set_global_flag = ateoe_grippe_wave1_started
+		save_event_target_as = grippe_origin_province
+		any_playable_ruler = {
+			limit = { ai = no }
+			narrative_event = { id = ateoe_epi.3 days = 5 }
+		}
+	}
+}
+
+narrative_event = {
+	id = ateoe_epi.3
+	title = ateoe_epi_3_title
+	desc = ateoe_epi_3_desc
+	picture = GFX_evt_ateoe_epi_flu_masks
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_epi_3_a
+	}
+}
+
+# Major Pandemic #3 (The Great Ganges Cholera) global outbreak broadcast
+province_event = {
+	id = ateoe_epi.4
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		disease = ganges_great_cholera
+		NOT = { has_global_flag = ateoe_epi_ganges_broadcasted }
+	}
+
+	immediate = {
+		set_global_flag = ateoe_epi_ganges_broadcasted
+		set_global_flag = ateoe_epi_ganges_happened
+		set_global_flag = ateoe_ganges_wave1_started
+		save_event_target_as = ganges_origin_province
+		any_playable_ruler = {
+			limit = { ai = no }
+			narrative_event = { id = ateoe_epi.5 days = 5 }
+		}
+	}
+}
+
+narrative_event = {
+	id = ateoe_epi.5
+	title = ateoe_epi_5_title
+	desc = ateoe_epi_5_desc
+	picture = GFX_evt_ateoe_epi_mangrove
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_epi_5_a
+	}
+}
+
+# Multi-Wave Broadcasts (Wave II transitions)
+narrative_event = { # 6: Tarbagan Winter Pneumonic Wave II
+	id = ateoe_epi.6
+	title = ateoe_epi_6_title
+	desc = ateoe_epi_6_desc
+	picture = GFX_evt_ateoe_epi_mask
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	option = { name = ateoe_epi_6_a }
+}
+
+narrative_event = { # 7: Pale-Sail Grippe Lethal Autumn Wave II
+	id = ateoe_epi.7
+	title = ateoe_epi_7_title
+	desc = ateoe_epi_7_desc
+	picture = GFX_evt_ateoe_epi_flu_masks
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	option = { name = ateoe_epi_7_a }
+}
+
+narrative_event = { # 8: Great Ganges Cholera Maritime Monsoon Wave II
+	id = ateoe_epi.8
+	title = ateoe_epi_8_title
+	desc = ateoe_epi_8_desc
+	picture = GFX_evt_ateoe_epi_stjohns
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	option = { name = ateoe_epi_8_a }
+}
+
+# --- 12 Existing Custom Disease Onset Events (ateoe_epi.20 - ateoe_epi.31) ---
+# BUG #4 FIXED: Every onset now dispatches RIP.11031 via ateoe_epi_summon_court_physician_effect!
+
+character_event = { # 20: The Pale-Sail Grippe onset
+	id = ateoe_epi.20
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		add_trait = fever
+		add_trait = cough
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.35 days = 18 random = 14 }
+	}
+}
+
+character_event = { # 21: Thaw Sickness (Siberian Anthrax) onset
+	id = ateoe_epi.21
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		add_trait = fever
+		add_trait = rash
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.36 days = 16 random = 14 }
+	}
+}
+
+character_event = { # 22: Taiga Paralysis onset
+	id = ateoe_epi.22
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		add_trait = headache
+		add_trait = fever
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.37 days = 20 random = 15 }
+	}
+}
+
+character_event = { # 23: Kala-Azar onset
+	id = ateoe_epi.23
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		add_trait = malaise
+		add_trait = fatigue
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.38 days = 25 random = 20 }
+	}
+}
+
+character_event = { # 24: Snail Fever (Katayama) onset
+	id = ateoe_epi.24
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		add_trait = abdominal_pain
+		add_trait = fever
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.39 days = 22 random = 18 }
+	}
+}
+
+character_event = { # 25: Tsutsugamushi (Scrub Typhus) onset
+	id = ateoe_epi.25
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		add_trait = fever
+		add_trait = rash
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.40 days = 18 random = 14 }
+	}
+}
+
+character_event = { # 26: Songo Fever (Autumn Harvest Hemorrhagic) onset
+	id = ateoe_epi.26
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		add_trait = vomiting
+		add_trait = fever
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.41 days = 15 random = 12 }
+	}
+}
+
+character_event = { # 27: Edo-Wazurai (Kakke / Beriberi) onset
+	id = ateoe_epi.27
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		add_trait = fatigue
+		add_trait = chest_pain
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.42 days = 22 random = 16 }
+	}
+}
+
+character_event = { # 28: Wet-Season Rot (Melioidosis) onset
+	id = ateoe_epi.28
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		add_trait = fever
+		add_trait = diarrhea
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.43 days = 18 random = 14 }
+	}
+}
+
+character_event = { # 29: Miana Caravanserai Fever onset
+	id = ateoe_epi.29
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		add_trait = fever
+		add_trait = headache
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.44 days = 18 random = 14 }
+	}
+}
+
+character_event = { # 30: Patek (Yaws) onset
+	id = ateoe_epi.30
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		add_trait = rash
+		add_trait = malaise
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.45 days = 25 random = 20 }
+	}
+}
+
+character_event = { # 31: Summer Paddy Fever (Japanese Encephalitis) onset
+	id = ateoe_epi.31
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		add_trait = headache
+		add_trait = cramps
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.46 days = 16 random = 12 }
+	}
+}
+
+# --- 5 NEW v2 Custom Disease Onset Events (ateoe_epi.500 - ateoe_epi.504) ---
+
+character_event = { # 500: Great Ganges Cholera onset
+	id = ateoe_epi.500
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		add_trait = diarrhea
+		add_trait = vomiting
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.510 days = 12 random = 10 }
+	}
+}
+
+character_event = { # 501: Monsoon Malaria (Terai Ague) onset
+	id = ateoe_epi.501
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		add_trait = fever
+		add_trait = fatigue
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.511 days = 18 random = 14 }
+	}
+}
+
+character_event = { # 502: Siberian White Camp Typhus onset
+	id = ateoe_epi.502
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		add_trait = fever
+		add_trait = rash
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.512 days = 16 random = 12 }
+	}
+}
+
+character_event = { # 503: Flying-Fox Fever (Nipah) onset
+	id = ateoe_epi.503
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		add_trait = headache
+		add_trait = fever
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.513 days = 14 random = 10 }
+	}
+}
+
+character_event = { # 504: Kyasanur Monkey-Forest Fever onset
+	id = ateoe_epi.504
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		add_trait = fever
+		add_trait = vomiting
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.514 days = 14 random = 12 }
+	}
+}
+
+# --- 12 Existing Custom Disease Manifestation Events (ateoe_epi.35 - ateoe_epi.46) ---
+# BUG #4 FIXED: Clears being_treated & summons Court Physician via RIP.11031 -> RIP.11035 treatment offer!
+
+character_event = { # 35: Pale-Sail Grippe manifests
+	id = ateoe_epi.35
+	desc = ateoe_epi_35_desc
+	picture = GFX_evt_ateoe_epi_flu_masks
+	is_triggered_only = yes
+	trigger = { is_alive = yes has_character_flag = got_pacific_grippe }
+	immediate = {
+		clr_character_flag = got_pacific_grippe
+		clr_character_flag = developing_illness
+		clr_character_flag = being_treated
+		remove_trait = fever
+		remove_trait = cough
+		add_trait = ateoe_has_pacific_grippe
+		# Wave II Young-Adult Cytokine Storm (ages 16-40 take extra health shock like 1918!)
+		if = {
+			limit = {
+				has_global_flag = ateoe_grippe_autumn_wave
+				age = 16
+				NOT = { age = 41 }
+			}
+			add_character_modifier = { name = ateoe_epi_cytokine_storm months = 5 }
+		}
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.48 days = 90 random = 60 }
+	}
+	option = { name = ateoe_epi_35_a }
+}
+
+character_event = { # 36: Thaw Sickness manifests
+	id = ateoe_epi.36
+	desc = ateoe_epi_36_desc
+	picture = GFX_evt_ateoe_epi_reindeer
+	is_triggered_only = yes
+	trigger = { is_alive = yes has_character_flag = got_siberian_anthrax }
+	immediate = {
+		clr_character_flag = got_siberian_anthrax
+		clr_character_flag = developing_illness
+		clr_character_flag = being_treated
+		remove_trait = fever
+		remove_trait = rash
+		add_trait = ateoe_has_siberian_anthrax
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.48 days = 80 random = 55 }
+	}
+	option = { name = ateoe_epi_36_a }
+}
+
+character_event = { # 37: Taiga Paralysis manifests
+	id = ateoe_epi.37
+	desc = ateoe_epi_37_desc
+	picture = GFX_evt_ateoe_epi_reindeer
+	is_triggered_only = yes
+	trigger = { is_alive = yes has_character_flag = got_taiga_encephalitis }
+	immediate = {
+		clr_character_flag = got_taiga_encephalitis
+		clr_character_flag = developing_illness
+		clr_character_flag = being_treated
+		remove_trait = headache
+		remove_trait = fever
+		add_trait = ateoe_has_taiga_encephalitis
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.48 days = 100 random = 60 }
+	}
+	option = { name = ateoe_epi_37_a }
+}
+
+character_event = { # 38: Kala-Azar manifests
+	id = ateoe_epi.38
+	desc = ateoe_epi_38_desc
+	picture = GFX_evt_ateoe_epi_mangrove
+	is_triggered_only = yes
+	trigger = { is_alive = yes has_character_flag = got_kala_azar }
+	immediate = {
+		clr_character_flag = got_kala_azar
+		clr_character_flag = developing_illness
+		clr_character_flag = being_treated
+		remove_trait = malaise
+		remove_trait = fatigue
+		add_trait = ateoe_has_kala_azar
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.48 days = 140 random = 90 }
+	}
+	option = { name = ateoe_epi_38_a }
+}
+
+character_event = { # 39: Snail Fever manifests
+	id = ateoe_epi.39
+	desc = ateoe_epi_39_desc
+	picture = GFX_evt_ateoe_epi_rice_paddies
+	is_triggered_only = yes
+	trigger = { is_alive = yes has_character_flag = got_snail_fever }
+	immediate = {
+		clr_character_flag = got_snail_fever
+		clr_character_flag = developing_illness
+		clr_character_flag = being_treated
+		remove_trait = abdominal_pain
+		remove_trait = fever
+		add_trait = ateoe_has_snail_fever
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.48 days = 150 random = 90 }
+	}
+	option = { name = ateoe_epi_39_a }
+}
+
+character_event = { # 40: Tsutsugamushi manifests
+	id = ateoe_epi.40
+	desc = ateoe_epi_40_desc
+	picture = GFX_evt_ateoe_epi_mangrove
+	is_triggered_only = yes
+	trigger = { is_alive = yes has_character_flag = got_scrub_typhus }
+	immediate = {
+		clr_character_flag = got_scrub_typhus
+		clr_character_flag = developing_illness
+		clr_character_flag = being_treated
+		remove_trait = fever
+		remove_trait = rash
+		add_trait = ateoe_has_scrub_typhus
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.48 days = 90 random = 60 }
+	}
+	option = { name = ateoe_epi_40_a }
+}
+
+character_event = { # 41: Songo Fever manifests
+	id = ateoe_epi.41
+	desc = ateoe_epi_41_desc
+	picture = GFX_evt_ateoe_epi_camp_fever
+	is_triggered_only = yes
+	trigger = { is_alive = yes has_character_flag = got_harvest_fever }
+	immediate = {
+		clr_character_flag = got_harvest_fever
+		clr_character_flag = developing_illness
+		clr_character_flag = being_treated
+		remove_trait = vomiting
+		remove_trait = fever
+		add_trait = ateoe_has_harvest_fever
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.48 days = 80 random = 50 }
+	}
+	option = { name = ateoe_epi_41_a }
+}
+
+character_event = { # 42: Edo-Wazurai (Kakke) manifests
+	id = ateoe_epi.42
+	desc = ateoe_epi_42_desc
+	picture = GFX_evt_ateoe_epi_tsukuba
+	is_triggered_only = yes
+	trigger = { is_alive = yes has_character_flag = got_kakke }
+	immediate = {
+		clr_character_flag = got_kakke
+		clr_character_flag = developing_illness
+		clr_character_flag = being_treated
+		remove_trait = fatigue
+		remove_trait = chest_pain
+		add_trait = ateoe_has_kakke
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.48 days = 120 random = 70 }
+	}
+	option = { name = ateoe_epi_42_a }
+}
+
+character_event = { # 43: Wet-Season Rot (Melioidosis) manifests
+	id = ateoe_epi.43
+	desc = ateoe_epi_43_desc
+	picture = GFX_evt_ateoe_epi_mangrove
+	is_triggered_only = yes
+	trigger = { is_alive = yes has_character_flag = got_melioidosis }
+	immediate = {
+		clr_character_flag = got_melioidosis
+		clr_character_flag = developing_illness
+		clr_character_flag = being_treated
+		remove_trait = fever
+		remove_trait = diarrhea
+		add_trait = ateoe_has_melioidosis
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.48 days = 95 random = 60 }
+	}
+	option = { name = ateoe_epi_43_a }
+}
+
+character_event = { # 44: Miana Fever manifests
+	id = ateoe_epi.44
+	desc = ateoe_epi_44_desc
+	picture = GFX_evt_ateoe_epi_siege_wall
+	is_triggered_only = yes
+	trigger = { is_alive = yes has_character_flag = got_miana_fever }
+	immediate = {
+		clr_character_flag = got_miana_fever
+		clr_character_flag = developing_illness
+		clr_character_flag = being_treated
+		remove_trait = fever
+		remove_trait = headache
+		add_trait = ateoe_has_miana_fever
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.48 days = 100 random = 60 }
+	}
+	option = { name = ateoe_epi_44_a }
+}
+
+character_event = { # 45: Patek (Yaws) manifests
+	id = ateoe_epi.45
+	desc = ateoe_epi_45_desc
+	picture = GFX_evt_ateoe_epi_mangrove
+	is_triggered_only = yes
+	trigger = { is_alive = yes has_character_flag = got_yaws }
+	immediate = {
+		clr_character_flag = got_yaws
+		clr_character_flag = developing_illness
+		clr_character_flag = being_treated
+		remove_trait = rash
+		remove_trait = malaise
+		add_trait = ateoe_has_yaws
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.48 days = 160 random = 90 }
+	}
+	option = { name = ateoe_epi_45_a }
+}
+
+character_event = { # 46: Summer Paddy Fever manifests
+	id = ateoe_epi.46
+	desc = ateoe_epi_46_desc
+	picture = GFX_evt_ateoe_epi_rice_paddies
+	is_triggered_only = yes
+	trigger = { is_alive = yes has_character_flag = got_paddy_encephalitis }
+	immediate = {
+		clr_character_flag = got_paddy_encephalitis
+		clr_character_flag = developing_illness
+		clr_character_flag = being_treated
+		remove_trait = headache
+		remove_trait = cramps
+		add_trait = ateoe_has_paddy_encephalitis
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.48 days = 90 random = 55 }
+	}
+	option = { name = ateoe_epi_46_a }
+}
+
+# --- 5 NEW v2 Custom Disease Manifestation Events (ateoe_epi.510 - ateoe_epi.514) ---
+
+character_event = { # 510: Great Ganges Cholera manifests
+	id = ateoe_epi.510
+	desc = ateoe_epi_510_desc
+	picture = GFX_evt_ateoe_epi_mangrove
+	is_triggered_only = yes
+	trigger = { is_alive = yes has_character_flag = got_ganges_cholera }
+	immediate = {
+		clr_character_flag = got_ganges_cholera
+		clr_character_flag = developing_illness
+		clr_character_flag = being_treated
+		remove_trait = diarrhea
+		remove_trait = vomiting
+		add_trait = ateoe_has_ganges_cholera
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.48 days = 75 random = 45 }
+	}
+	option = { name = ateoe_epi_510_a }
+}
+
+character_event = { # 511: Monsoon Malaria (Terai Ague) manifests
+	id = ateoe_epi.511
+	desc = ateoe_epi_511_desc
+	picture = GFX_evt_ateoe_epi_mangrove
+	is_triggered_only = yes
+	trigger = { is_alive = yes has_character_flag = got_monsoon_malaria }
+	immediate = {
+		clr_character_flag = got_monsoon_malaria
+		clr_character_flag = developing_illness
+		clr_character_flag = being_treated
+		remove_trait = fever
+		remove_trait = fatigue
+		add_trait = ateoe_has_monsoon_malaria
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.48 days = 110 random = 65 }
+	}
+	option = { name = ateoe_epi_511_a }
+}
+
+character_event = { # 512: Siberian White Camp Typhus manifests
+	id = ateoe_epi.512
+	desc = ateoe_epi_512_desc
+	picture = GFX_evt_ateoe_epi_camp_fever
+	is_triggered_only = yes
+	trigger = { is_alive = yes has_character_flag = got_siberian_typhus }
+	immediate = {
+		clr_character_flag = got_siberian_typhus
+		clr_character_flag = developing_illness
+		clr_character_flag = being_treated
+		remove_trait = fever
+		remove_trait = rash
+		add_trait = ateoe_has_siberian_typhus
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.48 days = 85 random = 55 }
+	}
+	option = { name = ateoe_epi_512_a }
+}
+
+character_event = { # 513: Flying-Fox Fever (Nipah) manifests
+	id = ateoe_epi.513
+	desc = ateoe_epi_513_desc
+	picture = GFX_evt_ateoe_epi_flyingfox
+	is_triggered_only = yes
+	trigger = { is_alive = yes has_character_flag = got_nipah }
+	immediate = {
+		clr_character_flag = got_nipah
+		clr_character_flag = developing_illness
+		clr_character_flag = being_treated
+		remove_trait = headache
+		remove_trait = fever
+		add_trait = ateoe_has_nipah
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.48 days = 70 random = 45 }
+	}
+	option = { name = ateoe_epi_513_a }
+}
+
+character_event = { # 514: Kyasanur Monkey-Forest Fever manifests
+	id = ateoe_epi.514
+	desc = ateoe_epi_514_desc
+	picture = GFX_evt_ateoe_epi_mangrove
+	is_triggered_only = yes
+	trigger = { is_alive = yes has_character_flag = got_kyasanur }
+	immediate = {
+		clr_character_flag = got_kyasanur
+		clr_character_flag = developing_illness
+		clr_character_flag = being_treated
+		remove_trait = fever
+		remove_trait = vomiting
+		add_trait = ateoe_has_kyasanur
+		ateoe_epi_summon_court_physician_effect = yes
+		character_event = { id = ateoe_epi.48 days = 80 random = 50 }
+	}
+	option = { name = ateoe_epi_514_a }
+}
+
+# --- Unified Recovery / Immunity / Survivor Scar Resolution for ALL 17 Custom Diseases ---
+character_event = {
+	id = ateoe_epi.48
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		ateoe_has_custom_epi_trait_trigger = yes
+	}
+
+	immediate = {
+		random_list = {
+			65 = { # Survives and recovers!
+				modifier = { factor = 1.5 has_character_modifier = successful_treatment_1 }
+				modifier = { factor = 2.0 has_character_modifier = successful_treatment_2 }
+				modifier = { factor = 2.5 has_character_modifier = successful_treatment_3 }
+				modifier = { factor = 1.6 has_character_modifier = mystic_treatment_decent }
+				modifier = { factor = 1.15 OR = { primary_title = { has_law = sanitary_law_1 } top_liege = { primary_title = { has_law = sanitary_law_1 } } } }
+				modifier = { factor = 1.25 location = { hospital_has_building = ateoe_hosp_unani_bimaristan_1 } OR = { trait = ateoe_has_harvest_fever trait = ateoe_has_kyasanur trait = ateoe_has_miana_fever } }
+				modifier = { factor = 1.3 health = 5 }
+				modifier = { factor = 1.4 has_artifact = ateoe_epi_manual }
+				modifier = { factor = 1.3 ateoe_epi_has_pharmacopoeia_trigger = yes }
+				modifier = { factor = 0.6 NOT = { health = 3 } }
+				modifier = { factor = 0.7 age = 55 }
+
+				# Assign specific immunity flags & visible immunity + disease-matched scar (halved if Ayurveda Arogyashala present!)
+				if = {
+					limit = { trait = ateoe_has_pacific_grippe }
+					set_character_flag = immune_pacific_grippe
+					add_character_modifier = { name = ateoe_epi_immune_grippe duration = -1 }
+					random_list = {
+						35 = { add_trait = ateoe_plague_hardened }
+						25 = {
+							modifier = { factor = 0.5 location = { hospital_has_building = ateoe_hosp_ayurveda_arogyashala_1 } }
+							add_trait = ateoe_rasping_lungs
+						}
+						40 = { }
+					}
+				}
+				else_if = {
+					limit = { trait = ateoe_has_ganges_cholera }
+					set_character_flag = immune_ganges_cholera
+					add_character_modifier = { name = ateoe_epi_immune_regional years = 12 }
+					random = { chance = 30 add_trait = ateoe_plague_hardened }
+				}
+				else_if = {
+					limit = { trait = ateoe_has_monsoon_malaria }
+					set_character_flag = immune_monsoon_malaria
+					add_character_modifier = { name = ateoe_epi_immune_regional years = 8 }
+					if = {
+						limit = { NOT = { location = { hospital_has_building = ateoe_hosp_ayurveda_arogyashala_1 } } }
+						random = { chance = 30 add_trait = ateoe_malarial_spleen }
+					}
+					else = {
+						random = { chance = 15 add_trait = ateoe_malarial_spleen }
+					}
+				}
+				else_if = {
+					limit = { OR = { trait = ateoe_has_taiga_encephalitis trait = ateoe_has_paddy_encephalitis trait = ateoe_has_nipah } }
+					if = { limit = { trait = ateoe_has_taiga_encephalitis } set_character_flag = immune_taiga_encephalitis }
+					else_if = { limit = { trait = ateoe_has_nipah } set_character_flag = immune_nipah }
+					else = { set_character_flag = immune_paddy_encephalitis }
+					add_character_modifier = { name = ateoe_epi_immune_regional years = 12 }
+					if = {
+						limit = { NOT = { location = { hospital_has_building = ateoe_hosp_ayurveda_arogyashala_1 } } }
+						random = { chance = 30 add_trait = ateoe_fever_tremor }
+					}
+					else = {
+						random = { chance = 15 add_trait = ateoe_fever_tremor }
+					}
+				}
+				else_if = {
+					limit = { OR = { trait = ateoe_has_siberian_anthrax trait = ateoe_has_siberian_typhus trait = ateoe_has_kyasanur } }
+					if = { limit = { trait = ateoe_has_siberian_anthrax } set_character_flag = immune_siberian_anthrax }
+					else_if = { limit = { trait = ateoe_has_siberian_typhus } set_character_flag = immune_siberian_typhus }
+					else = { set_character_flag = immune_kyasanur }
+					add_character_modifier = { name = ateoe_epi_immune_regional years = 14 }
+					random = { chance = 30 add_trait = ateoe_plague_hardened }
+				}
+				else = {
+					if = { limit = { trait = ateoe_has_kala_azar } set_character_flag = immune_kala_azar }
+					else_if = { limit = { trait = ateoe_has_snail_fever } set_character_flag = immune_snail_fever }
+					else_if = { limit = { trait = ateoe_has_scrub_typhus } set_character_flag = immune_scrub_typhus }
+					else_if = { limit = { trait = ateoe_has_harvest_fever } set_character_flag = immune_harvest_fever }
+					else_if = { limit = { trait = ateoe_has_kakke } set_character_flag = immune_kakke }
+					else_if = { limit = { trait = ateoe_has_melioidosis } set_character_flag = immune_melioidosis }
+					else_if = { limit = { trait = ateoe_has_miana_fever } set_character_flag = immune_miana_fever }
+					else_if = { limit = { trait = ateoe_has_yaws } set_character_flag = immune_yaws }
+					add_character_modifier = { name = ateoe_epi_immune_regional years = 10 }
+				}
+				remove_character_modifier = ateoe_epi_cytokine_storm
+				ateoe_epi_remove_all_custom_diseases_effect = yes
+				ateoe_epi_clear_all_got_flags_effect = yes
+				remove_treatment_modifiers_effect = yes
+				if = {
+					limit = { ai = no }
+					character_event = { id = ateoe_epi.49 }
+				}
+			}
+			35 = { # Lingers another cycle (natural health penalty handles mortality cleanly)
+				character_event = { id = ateoe_epi.48 days = 90 random = 60 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_epi.49
+	desc = ateoe_epi_49_desc
+	picture = GFX_evt_ateoe_epi_revival
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_epi_49_a
+		prestige = 25
+	}
+}
+
+# --- PACIFIC & ARCTIC VIRGIN-SOIL MECHANIC (ateoe_epi.610 - 615) ---
+
+province_event = { # 610: Virgin-Soil First-Contact Epidemic Shock!
+	id = ateoe_epi.610
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_province_flag = ateoe_virgin_soil_zone
+	}
+
+	immediate = {
+		# Countermeasure check: Rahui beach interdiction, Cumpston Island Lockout, or Sakoku Edict repels the first-contact shock!
+		if = {
+			limit = {
+				OR = {
+					has_province_modifier = ateoe_epi_rahui_beach
+					has_province_modifier = ateoe_epi_island_lockout
+					owner = { has_character_modifier = ateoe_epi_sakoku_edict }
+				}
+			}
+			reduce_disease = 0.70
+			save_event_target_as = ateoe_vs_prov
+			owner = {
+				if = { limit = { ai = no } character_event = { id = ateoe_epi.612 days = 2 } }
+			}
+		}
+		else = {
+			add_province_modifier = { name = ateoe_epi_virgin_soil_shock years = 3 }
+			save_event_target_as = ateoe_vs_prov
+			owner = {
+				if = { limit = { ai = no } character_event = { id = ateoe_epi.611 days = 2 } }
+			}
+		}
+	}
+}
+
+character_event = { # 611: Player notification of Virgin-Soil Shock
+	id = ateoe_epi.611
+	desc = ateoe_epi_611_desc
+	picture = GFX_evt_ateoe_epi_stjohns
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { name = ateoe_epi_611_a }
+}
+
+character_event = { # 612: Player notification of Successful Rahui / Cumpston Shield Repelling Virgin-Soil Shock!
+	id = ateoe_epi.612
+	desc = ateoe_epi_612_desc
+	picture = GFX_evt_ateoe_epi_dejima
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_epi_612_a
+		prestige = 120
+		ateoe_epi_add_reformer_point_effect = yes
+	}
+}
+
+character_event = { # 615: on_startup O(1) initialization of Virgin-Soil zones across Pacific, Papua, Top End, Ainu Hokkaido & Arctic
+	id = ateoe_epi.615
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		NOT = { has_global_flag = ateoe_virgin_soil_initialized }
+	}
+
+	immediate = {
+		set_global_flag = ateoe_virgin_soil_initialized
+		if = {
+			limit = { has_game_rule = { name = ateoe_virgin_soil_pacific value = historical } }
+			any_province = {
+				limit = {
+					OR = {
+						region = custom_pacific_micronesia
+						region = custom_papua_melanesia
+						region = custom_northern_australia
+						region = custom_arctic_siberia
+						region = custom_russian_far_east
+						AND = {
+							region = custom_hokkaido
+							OR = { culture = ainu culture_group = siberian }
+						}
+					}
+				}
+				set_province_flag = ateoe_virgin_soil_zone
+			}
+		}
+	}
+}

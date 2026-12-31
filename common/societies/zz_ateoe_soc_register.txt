@@ -1,0 +1,202 @@
+# AWU - Plan 07: The Indigo Register (ateoe_indigo_register)
+ateoe_indigo_register = {
+	primary_attribute = diplomacy
+	is_secret = yes
+	criminal = no
+	devil_worshipper = no
+	opinion_to_other_members = +12
+	opinion_per_rank_above = +5
+	opinion_to_pretenders = -20
+	opinion_to_perceived_members = -18
+	sound = monastic_orders_interface
+	society_ranks_gfx = secret_ranks
+	society_influence = yes
+	active = { OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" } }
+	indestructible = yes
+
+	can_join_society = {
+		hidden_trigger = {
+			NAND = {
+				ai = yes
+				is_society_rank_full = { society = ateoe_indigo_register rank = 1 }
+			}
+			NOT = { has_character_flag = society_join_block }
+			NOT = { trait = incapable }
+		}
+		age = 16
+		prisoner = no
+		NOT = { trait = celibate }
+		OR = {
+			diplomacy = 10
+			intrigue = 10
+			trait = familyperson
+			trait = seducer
+			trait = seductress
+			trait = socializer
+			trait = scholar
+			any_owned_bloodline = { always = yes }
+		}
+	}
+
+	show_society = {
+		age = 16
+		OR = {
+			society_member_of = ateoe_indigo_register
+			diplomacy = 8
+			trait = familyperson
+			trait = seducer
+			trait = seductress
+			trait = socializer
+			trait = deceitful
+			num_of_children >= 2
+		}
+	}
+	potential = {
+		age = 16
+		OR = {
+			society_member_of = ateoe_indigo_register
+			ai = no
+			is_playable = yes
+			is_ruler = yes
+		}
+	}
+
+	society_rank = {
+		level = 1
+		limit = 80
+		startup_limit = 25
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = ateoe_indigo_register
+					FROM = { is_society_discovered = yes }
+				}
+			}
+			diplomacy = 1
+			fertility = 0.05
+			dynasty_opinion = 3
+		}
+		decisions = {
+			ateoe_register_compile_zupu
+			ateoe_register_probe_parentage
+			ateoe_register_pedigree_audit
+			ateoe_soc_register_read_chronicle
+		}
+	}
+
+	society_rank = {
+		level = 2
+		limit = 80
+		startup_limit = 12
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = ateoe_indigo_register
+					FROM = { is_society_discovered = yes }
+				}
+			}
+			diplomacy = 1
+			intrigue = 1
+			fertility = 0.10
+			dynasty_opinion = 5
+		}
+		decisions = {
+			ateoe_register_broker_match
+			ateoe_register_birth_tonic
+		}
+	}
+
+	society_rank = {
+		level = 3
+		limit = 25
+		startup_limit = 5
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = ateoe_indigo_register
+					FROM = { is_society_discovered = yes }
+				}
+			}
+			diplomacy = 2
+			intrigue = 1
+			fertility = 0.15
+			dynasty_opinion = 8
+			sex_appeal_opinion = 5
+		}
+		decisions = {
+			ateoe_register_mukoyoshi_adoption
+			ateoe_register_break_marriage
+		}
+	}
+
+	society_rank = {
+		level = 4
+		limit = 5
+		startup_limit = 1
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = ateoe_indigo_register
+					FROM = { is_society_discovered = yes }
+				}
+			}
+			diplomacy = 3
+			intrigue = 2
+			fertility = 0.20
+			dynasty_opinion = 12
+			monthly_character_prestige = 0.35
+		}
+		decisions = {
+			ateoe_register_hundred_houses
+		}
+	}
+
+	plots = { }
+
+	monthly_currency_gain = {
+		name = currency_name_ateoe_indigo_register
+		per_attribute = { name = diplomacy value = 0.5 }
+		has_trait = { trait = familyperson value = 3 }
+		has_trait = { trait = seducer value = 3 }
+		has_trait = { trait = seductress value = 3 }
+		has_trait = { trait = socializer value = 3 }
+		has_trait = { trait = deceitful value = 2 }
+		has_trait = { trait = erudite value = 2 }
+		has_trait = { trait = gregarious value = 2 }
+		has_trait = { trait = schemer value = 2 }
+		has_trait = { trait = patient value = 1 }
+		has_trait = { trait = shrewd value = 1 }
+		society_rank = { rank = 4 value = 10 }
+	}
+
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = { factor = 1.6 trait = familyperson }
+		modifier = { factor = 1.4 trait = socializer }
+		modifier = { factor = 1.4 trait = erudite }
+	}
+
+	startup_populate = {
+		trigger = {
+			ai = yes
+			age = 16
+			is_in_society = no
+			controls_religion = no
+			prisoner = no
+			NOT = { trait = incapable }
+			NOT = { trait = celibate }
+			NOR = {
+				mercenary = yes
+				holy_order = yes
+			}
+			OR = {
+				diplomacy = 10
+				trait = familyperson
+				trait = socializer
+				any_owned_bloodline = { always = yes }
+			}
+		}
+	}
+}

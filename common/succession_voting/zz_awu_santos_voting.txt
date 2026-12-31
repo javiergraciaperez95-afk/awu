@@ -1,0 +1,207 @@
+# =============================================================================
+# Revuelta de los Santos - Dynastic Moral Elective Voting Rules
+# Candidates MUST belong to the current ruler's dynasty.
+# Electors strongly favor virtuous/pure candidates and reject vicious ones.
+# =============================================================================
+
+awu_santos_elective = {
+	elector_selection = {
+		days = -5
+		max_amount = 9
+
+		# Current ruler always votes
+		additive_modifier = {
+			value = 100
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		# Court Chaplain (Moral Overseer) has top priority
+		additive_modifier = {
+			value = 50
+			vassal_of = FROMFROM
+			religion = revuelta_de_santos
+			has_job_title = job_spiritual
+		}
+		# Virtuous Santista vassals (Exemplars of the Revolt)
+		additive_modifier = {
+			value = 35
+			vassal_of = FROMFROM
+			religion = revuelta_de_santos
+			has_character_modifier = awu_santos_pure_exemplar
+		}
+		# High-tier Santista vassals
+		additive_modifier = {
+			value = 25
+			vassal_of = FROMFROM
+			religion = revuelta_de_santos
+			higher_real_tier_than = COUNT
+		}
+		# Santista count/temple vassals as fallback
+		additive_modifier = {
+			value = 15
+			vassal_of = FROMFROM
+			religion = revuelta_de_santos
+		}
+		# Penalize vicious vassals from sitting on the moral electoral college
+		additive_modifier = {
+			value = -30
+			OR = {
+				has_character_modifier = awu_santos_sin_tier_2
+				has_character_modifier = awu_santos_sin_tier_3
+			}
+		}
+	}
+
+	elector_vote_strength = {
+		days = 1
+
+		additive_modifier = {
+			value = 1
+			localisation_key = tooltip_awu_santos_vote_ruler
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 1
+			localisation_key = tooltip_awu_santos_vote_exemplar
+			has_character_modifier = awu_santos_pure_exemplar
+		}
+		additive_modifier = {
+			value = 1
+			localisation_key = tooltip_awu_santos_vote_chaplain
+			has_job_title = job_spiritual
+		}
+	}
+
+	# Strict dynastic eligibility (same dynasty as current holder ONLY)
+	candidate_trigger = {
+		NOT = { character = FROM }
+		FROM = {
+			dynasty = ROOT
+			is_theocracy = no
+			is_republic = no
+			is_merchant_republic = no
+			NOR = {
+				trait = incapable
+				trait = eunuch
+				trait = monk
+				trait = nun
+			}
+		}
+	}
+
+	candidate_vote_score = {
+		days = 1
+
+		# Safeguard against disqualified edge cases
+		additive_modifier = {
+			value = -500
+			localisation_key = tooltip_awu_santos_cand_disqualified
+			FROM = {
+				OR = {
+					trait = incapable
+					trait = eunuch
+					trait = monk
+					trait = nun
+					is_theocracy = yes
+				}
+			}
+		}
+
+		# Non-Santista dynastic member strongly disfavored
+		additive_modifier = {
+			value = -100
+			localisation_key = tooltip_awu_santos_cand_wrong_faith
+			FROM = { NOT = { religion = revuelta_de_santos } }
+		}
+
+		# Moral Exemplar & Doctrinal Focus bonuses
+		additive_modifier = {
+			value = 60
+			localisation_key = tooltip_awu_santos_cand_exemplar
+			FROM = { has_character_modifier = awu_santos_pure_exemplar }
+		}
+		additive_modifier = {
+			value = 25
+			localisation_key = tooltip_awu_santos_cand_focus
+			FROM = {
+				OR = {
+					trait = ateoe_br_revuelta_de_santos_1
+					trait = ateoe_br_revuelta_de_santos_2
+					trait = ateoe_br_revuelta_de_santos_3
+				}
+			}
+		}
+
+		# Virtues (zealous is positive)
+		additive_modifier = { value = 20 localisation_key = tooltip_awu_santos_cand_virtue FROM = { trait = just } }
+		additive_modifier = { value = 20 localisation_key = tooltip_awu_santos_cand_virtue FROM = { trait = humble } }
+		additive_modifier = { value = 20 localisation_key = tooltip_awu_santos_cand_virtue FROM = { trait = charitable } }
+		additive_modifier = { value = 20 localisation_key = tooltip_awu_santos_cand_virtue FROM = { trait = diligent } }
+		additive_modifier = { value = 20 localisation_key = tooltip_awu_santos_cand_virtue FROM = { trait = kind } }
+		additive_modifier = { value = 20 localisation_key = tooltip_awu_santos_cand_virtue FROM = { trait = honest } }
+		additive_modifier = { value = 20 localisation_key = tooltip_awu_santos_cand_virtue FROM = { trait = patient } }
+		additive_modifier = { value = 20 localisation_key = tooltip_awu_santos_cand_virtue FROM = { trait = temperate } }
+		additive_modifier = { value = 20 localisation_key = tooltip_awu_santos_cand_virtue FROM = { trait = chaste } }
+		additive_modifier = { value = 20 localisation_key = tooltip_awu_santos_cand_virtue FROM = { trait = brave } }
+		additive_modifier = { value = 20 localisation_key = tooltip_awu_santos_cand_virtue FROM = { trait = zealous } }
+
+		# Brutal penalties for sin tier modifiers
+		additive_modifier = {
+			value = -60
+			localisation_key = tooltip_awu_santos_cand_sin_1
+			FROM = { has_character_modifier = awu_santos_sin_tier_1 }
+		}
+		additive_modifier = {
+			value = -120
+			localisation_key = tooltip_awu_santos_cand_sin_2
+			FROM = { has_character_modifier = awu_santos_sin_tier_2 }
+		}
+		additive_modifier = {
+			value = -200
+			localisation_key = tooltip_awu_santos_cand_sin_3
+			FROM = { has_character_modifier = awu_santos_sin_tier_3 }
+		}
+
+		# Individual moral vice penalties (so unlanded/young vicious heirs are also rejected)
+		additive_modifier = { value = -30 localisation_key = tooltip_awu_santos_cand_vice FROM = { trait = cruel } }
+		additive_modifier = { value = -30 localisation_key = tooltip_awu_santos_cand_vice FROM = { trait = greedy } }
+		additive_modifier = { value = -30 localisation_key = tooltip_awu_santos_cand_vice FROM = { trait = proud } }
+		additive_modifier = { value = -30 localisation_key = tooltip_awu_santos_cand_vice FROM = { trait = wroth } }
+		additive_modifier = { value = -30 localisation_key = tooltip_awu_santos_cand_vice FROM = { trait = lustful } }
+		additive_modifier = { value = -30 localisation_key = tooltip_awu_santos_cand_vice FROM = { trait = gluttonous } }
+		additive_modifier = { value = -30 localisation_key = tooltip_awu_santos_cand_vice FROM = { trait = slothful } }
+		additive_modifier = { value = -30 localisation_key = tooltip_awu_santos_cand_vice FROM = { trait = envious } }
+		additive_modifier = { value = -30 localisation_key = tooltip_awu_santos_cand_vice FROM = { trait = deceitful } }
+		additive_modifier = { value = -30 localisation_key = tooltip_awu_santos_cand_vice FROM = { trait = arbitrary } }
+		additive_modifier = { value = -30 localisation_key = tooltip_awu_santos_cand_vice FROM = { trait = craven } }
+		additive_modifier = { value = -30 localisation_key = tooltip_awu_santos_cand_vice FROM = { trait = drunkard } }
+		additive_modifier = { value = -30 localisation_key = tooltip_awu_santos_cand_vice FROM = { trait = hedonist } }
+		additive_modifier = { value = -35 localisation_key = tooltip_awu_santos_cand_vice FROM = { trait = impaler } }
+		additive_modifier = { value = -50 localisation_key = tooltip_awu_santos_cand_vice FROM = { trait = kinslayer } }
+
+		# Tie-breakers for clean dynastic heirs
+		additive_modifier = {
+			value = 15
+			localisation_key = tooltip_awu_santos_cand_adult
+			FROM = { is_adult = yes }
+		}
+		additive_modifier = {
+			value = 15
+			localisation_key = tooltip_awu_santos_cand_child
+			FROMFROM = { holder_scope = { is_parent_of = FROM } }
+		}
+		additive_modifier = {
+			value = 20
+			localisation_key = tooltip_awu_santos_cand_ruler_pick
+			FROM = { character = ROOT_FROMFROMFROM }
+			FROMFROM = {
+				holder_scope = {
+					NOR = {
+						has_character_modifier = awu_santos_sin_tier_2
+						has_character_modifier = awu_santos_sin_tier_3
+					}
+					reverse_opinion = { who = ROOT value = 25 }
+				}
+			}
+		}
+	}
+}

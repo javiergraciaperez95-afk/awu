@@ -1,0 +1,796 @@
+# A World Unmade (Year 3000) - Republic Governments
+# confucian_bureaucracy is defined exclusively in awu_casa_governments.txt.
+# Playability guarantee: all coastal ducal+ republics resolve to a playable merchant_republic = yes government
+# (pirate, kongsi, tributary_maritime, strait_emporium, or merchant_republic). Non-merchant republics
+# (guild_oligarchy, republic) strictly require count/baron tier, is_patrician = no, and is_feudal = no.
+
+republic_governments = {
+
+	pirate_government = {
+		preferred_holdings = { CITY }
+		allowed_holdings = { TRADE_POST CASTLE CITY FAMILY_PALACE FORT HOSPITAL }
+		allowed_holdings_culture = { TRIBAL }
+		accepts_liege_governments = {
+			ghazi_government
+			diwan_government
+			theocratic_feudal_government
+			chinese_imperial_government
+			barangay_thalassocracy_government
+			malaysian_confederacy
+			strait_emporium_government
+			tributary_maritime_government
+			kongsi_republic_government
+			bakuhan_government
+			ritsuryo_government
+			frontier_assembly_government
+			warlord_clique_government
+			order_government
+			theocracy_government
+		}
+		free_revoke_on_governments_religion = { tribal_government zomia_tusi_government }
+		frame_suffix = "_merchantrepublic"
+		title_prefix = "pirate_"
+		potential = {
+			NOT = { is_offmap_tag = offmap_china }
+			is_feudal = no
+			is_tribal = no
+			is_nomadic = no
+			is_theocracy = no
+			holy_order = no
+			mercenary = no
+			NOT = {
+				primary_title = {
+					has_title_flag = ateoe_strait_emporium
+				}
+			}
+			NOT = { primary_title = { has_title_flag = awu_tributary_maritime } }
+			OR = {
+				controls_religion = no
+				religion = wokou
+				religion_group = muslim
+				has_religion_feature = religion_temporal_head
+			}
+			OR = {
+				capital_scope = {
+					has_province_modifier = pirate_outpost
+				}
+				religion = wokou
+				primary_title = {
+					has_title_flag = ateoe_corsair_armada
+				}
+				liege = {
+					government = pirate_government
+				}
+			}
+			OR = {
+				AND = {
+					is_patrician = yes
+					OR = {
+						liege_before_war = {
+							NOT = { character = PREV }
+							is_merchant_republic = yes
+							NOT = {
+								liege_before_war = {
+									NOT = { character = PREV }
+									is_merchant_republic = yes
+								}
+							}
+						}
+						has_game_started = no
+					}
+				}
+				AND = {
+					OR = {
+						is_republic = yes
+						capital_holding = { holding_type = city }
+					}
+					OR = {
+						AND = {
+							has_game_started = yes
+							is_merchant_republic = yes
+						}
+						capital_scope = { port = yes }
+					}
+					higher_tier_than = COUNT
+					any_demesne_province = { always = yes }
+					NOT = {
+						liege_before_war = {
+							NOT = { character = PREV }
+							is_merchant_republic = yes
+						}
+					}
+				}
+			}
+		}
+		color = { 34 43 49 }
+		merchant_republic = yes
+		have_gender_laws = no
+		allows_matrilineal_marriage = yes
+		max_consorts = 4
+		barons_need_dynasty = yes
+		can_demand_religious_conversion = no
+		gets_religion_opinion_penalties = no
+		can_build_tribal = no
+		landed_inheritance = no
+		allow_looting = yes
+		ignore_in_vassal_limit_calculation = { tribal_government }
+		capital_move_delay = 600
+		court_size_modifier = 10
+		character_modifier = {
+			days_of_supply = 60
+			retinuesize_perc = 0.60
+			land_morale = 0.05
+			bloodline_effect_reaver = 1
+			trait_effect_capture_commanders = 1
+		}
+	}
+
+	kongsi_republic_government = {
+		preferred_holdings = { CITY }
+		allowed_holdings = { TRADE_POST CITY CASTLE FAMILY_PALACE FORT HOSPITAL }
+		allowed_holdings_culture = { TRIBAL }
+		accepts_liege_governments = {
+			sinic_bureaucracy_government
+			chinese_mandate_government
+			five_yuan_republic_government
+			civic_republic_government
+			communal_government
+			confederation_government
+			barangay_thalassocracy_government
+			malaysian_confederacy
+			mandala_government
+			ghazi_government
+			diwan_government
+			strait_emporium_government
+			tributary_maritime_government
+			merchant_republic_government
+			republic_government
+			corporate_zaibatsu_government
+			feudal_government
+			guild_oligarchy_government
+			industrial_syndicate_government
+			order_government
+			pirate_government
+			theocracy_government
+			vanguard_party_government
+		}
+		free_revoke_on_governments_religion = { tribal_government zomia_tusi_government }
+		frame_suffix = "_confucian"
+		title_prefix = "kongsi_"
+		potential = {
+			NOT = { is_offmap_tag = offmap_china }
+			is_feudal = no
+			is_tribal = no
+			is_nomadic = no
+			is_theocracy = no
+			holy_order = no
+			mercenary = no
+			OR = {
+				controls_religion = no
+				religion_group = muslim
+				religion = tenrikyo
+				religion = taoist
+				religion = unificationist
+				religion = vissarionite
+				religion = kohhran_thianghlim
+				religion = restorationist
+				has_religion_feature = religion_temporal_head
+			}
+			NOR = {
+				capital_scope = { has_province_modifier = pirate_outpost }
+				liege = { government = pirate_government }
+				religion = wokou
+			}
+			OR = {
+				AND = {
+					is_patrician = yes
+					OR = {
+						liege_before_war = {
+							NOT = { character = PREV }
+							is_merchant_republic = yes
+							NOT = {
+								liege_before_war = {
+									NOT = { character = PREV }
+									is_merchant_republic = yes
+								}
+							}
+						}
+						has_game_started = no
+					}
+				}
+				AND = {
+					OR = {
+						is_republic = yes
+						capital_holding = { holding_type = city }
+					}
+					OR = {
+						AND = {
+							has_game_started = yes
+							is_merchant_republic = yes
+						}
+						capital_scope = { port = yes }
+					}
+					higher_tier_than = COUNT
+					any_demesne_province = { always = yes }
+					NOT = {
+						liege_before_war = {
+							NOT = { character = PREV }
+							is_merchant_republic = yes
+						}
+					}
+				}
+			}
+			OR = {
+				primary_title = { has_title_flag = ateoe_kongsi_republic }
+				top_liege = { government = kongsi_republic_government }
+				is_oversea_chinese = yes
+			}
+		}
+		color = { 198 156 42 }
+		merchant_republic = yes
+		can_imprison_without_reason = no
+		can_revoke_without_reason = no
+		can_usurp_kingdoms_and_empires = no
+		have_gender_laws = no
+		allows_matrilineal_marriage = yes
+		uses_bride_price = yes
+		can_grant_kingdoms_and_empires_to_other_government = yes
+		gets_religion_opinion_penalties = no
+		gives_religion_opinion_penalties = no
+		can_demand_religious_conversion = no
+		marriage_ignore_religion = yes
+		can_build_tribal = no
+		landed_inheritance = no
+		ignore_in_vassal_limit_calculation = { tribal_government zomia_tusi_government }
+		capital_move_delay = 300
+		vassal_limit = 6
+		court_size_modifier = 12
+		character_modifier = {
+			stewardship = 1
+			town_opinion = 12
+			build_cost_modifier = -0.10
+			days_of_supply = 30
+		}
+	}
+
+	tributary_maritime_government = {
+		preferred_holdings = { CITY }
+		allowed_holdings = { TRADE_POST CITY CASTLE FAMILY_PALACE FORT HOSPITAL }
+		allowed_holdings_culture = { TRIBAL }
+		accepts_liege_governments = {
+			tributary_maritime_government
+			strait_emporium_government
+			kongsi_republic_government
+			merchant_republic_government
+			republic_government
+			guild_oligarchy_government
+			barangay_thalassocracy_government
+			malaysian_confederacy
+			mandala_government
+			sinic_bureaucracy_government
+			chinese_mandate_government
+			feudal_government
+			ghazi_government
+			diwan_government
+			corporate_zaibatsu_government
+			five_yuan_republic_government
+			civic_republic_government
+			communal_government
+			confederation_government
+			bakuhan_government
+			ritsuryo_government
+			indian_raj_government
+			sarkari_collectorate_government
+			frontier_assembly_government
+			bigman_wantok_government
+			pirate_government
+			theocracy_government
+			order_government
+		}
+		free_revoke_on_governments_religion = { tribal_government zomia_tusi_government }
+		frame_suffix = "_merchantrepublic"
+		title_prefix = "maritime_"
+		potential = {
+			NOT = { is_offmap_tag = offmap_china }
+			is_feudal = no
+			is_tribal = no
+			is_nomadic = no
+			is_theocracy = no
+			holy_order = no
+			mercenary = no
+			OR = {
+				controls_religion = no
+				religion_group = muslim
+				religion = vissarionite
+				religion = restorationist
+				has_religion_feature = religion_temporal_head
+			}
+			NOR = {
+				capital_scope = { has_province_modifier = pirate_outpost }
+				liege = { government = pirate_government }
+				religion = wokou
+				primary_title = { has_title_flag = ateoe_kongsi_republic }
+				is_oversea_chinese = yes
+			}
+			OR = {
+				AND = {
+					is_patrician = yes
+					OR = {
+						liege_before_war = {
+							NOT = { character = PREV }
+							is_merchant_republic = yes
+							NOT = {
+								liege_before_war = {
+									NOT = { character = PREV }
+									is_merchant_republic = yes
+								}
+							}
+						}
+						has_game_started = no
+					}
+				}
+				AND = {
+					OR = {
+						is_republic = yes
+						capital_holding = { holding_type = city }
+					}
+					OR = {
+						AND = {
+							has_game_started = yes
+							is_merchant_republic = yes
+						}
+						capital_scope = { port = yes }
+					}
+					higher_tier_than = COUNT
+					any_demesne_province = { always = yes }
+					NOT = {
+						liege_before_war = {
+							NOT = { character = PREV }
+							is_merchant_republic = yes
+						}
+					}
+				}
+			}
+			OR = {
+				primary_title = { has_title_flag = awu_tributary_maritime }
+				top_liege = { government = tributary_maritime_government }
+				culture_group = chamic
+				culture_group = formosan
+			}
+		}
+		color = { 0 139 139 }
+		merchant_republic = yes
+		can_imprison_without_reason = no
+		can_revoke_without_reason = no
+		can_usurp_kingdoms_and_empires = no
+		have_gender_laws = no
+		allows_matrilineal_marriage = yes
+		uses_bride_price = yes
+		can_grant_kingdoms_and_empires_to_other_government = yes
+		gets_religion_opinion_penalties = no
+		gives_religion_opinion_penalties = no
+		can_demand_religious_conversion = no
+		marriage_ignore_religion = yes
+		can_build_tribal = no
+		landed_inheritance = no
+		capital_move_delay = 500
+		vassal_limit = 5
+		court_size_modifier = 10
+		character_modifier = {
+			stewardship = 1
+			global_tax_modifier = 0.05
+			days_of_supply = 35
+		}
+	}
+
+	strait_emporium_government = {
+		preferred_holdings = { CITY }
+		allowed_holdings = { TRADE_POST CITY CASTLE FAMILY_PALACE FORT HOSPITAL }
+		allowed_holdings_culture = { TRIBAL }
+		accepts_liege_governments = {
+			republic_government
+			merchant_republic_government
+			tributary_maritime_government
+			barangay_thalassocracy_government
+			malaysian_confederacy
+			mandala_government
+			corporate_zaibatsu_government
+			kongsi_republic_government
+			five_yuan_republic_government
+			civic_republic_government
+			communal_government
+			sinic_bureaucracy_government
+			chinese_mandate_government
+			bakuhan_government
+			ritsuryo_government
+			cossack_voisko_government
+			railway_corridor_government
+			indian_raj_government
+			sarkari_collectorate_government
+			ghazi_government
+			diwan_government
+			frontier_assembly_government
+			feudal_government
+			bigman_wantok_government
+			confederation_government
+			guild_oligarchy_government
+			order_government
+			pirate_government
+			theocracy_government
+		}
+		free_revoke_on_governments_religion = { tribal_government zomia_tusi_government }
+		frame_suffix = "_merchantrepublic"
+		title_prefix = "emporium_"
+		potential = {
+			NOT = { is_offmap_tag = offmap_china }
+			is_feudal = no
+			is_tribal = no
+			is_nomadic = no
+			is_theocracy = no
+			holy_order = no
+			mercenary = no
+			OR = {
+				controls_religion = no
+				religion_group = muslim
+				religion = tenrikyo
+				religion = taoist
+				religion = unificationist
+				religion = vissarionite
+				religion = kohhran_thianghlim
+				religion = restorationist
+				has_religion_feature = religion_temporal_head
+			}
+			NOR = {
+				capital_scope = { has_province_modifier = pirate_outpost }
+				AND = {
+					liege = { government = pirate_government }
+					NOT = { primary_title = { has_title_flag = ateoe_strait_emporium } }
+				}
+				religion = wokou
+				primary_title = { has_title_flag = ateoe_kongsi_republic }
+				primary_title = { has_title_flag = awu_tributary_maritime }
+				is_oversea_chinese = yes
+			}
+			OR = {
+				AND = {
+					is_patrician = yes
+					OR = {
+						liege_before_war = {
+							NOT = { character = PREV }
+							is_merchant_republic = yes
+							NOT = {
+								liege_before_war = {
+									NOT = { character = PREV }
+									is_merchant_republic = yes
+								}
+							}
+						}
+						has_game_started = no
+					}
+				}
+				AND = {
+					OR = {
+						is_republic = yes
+						capital_holding = { holding_type = city }
+					}
+					OR = {
+						AND = {
+							has_game_started = yes
+							is_merchant_republic = yes
+						}
+						capital_scope = { port = yes }
+					}
+					higher_tier_than = COUNT
+					any_demesne_province = { always = yes }
+					NOT = {
+						liege_before_war = {
+							NOT = { character = PREV }
+							is_merchant_republic = yes
+						}
+					}
+				}
+			}
+			OR = {
+				is_nusantaran_sphere = yes
+				culture_group = han
+				culture_group = japonic
+				culture_group = korean
+				culture_group = viet
+				culture_group = southwest_tai
+				culture_group = dal_nevostochnyy
+				culture_group = indo_aryan_group
+				culture_group = dravidian_group
+				culture_group = iberian
+				primary_title = { has_title_flag = ateoe_strait_emporium }
+			}
+		}
+		color = { 24 148 196 }
+		merchant_republic = yes
+		can_imprison_without_reason = no
+		can_revoke_without_reason = no
+		can_usurp_kingdoms_and_empires = no
+		have_gender_laws = no
+		allows_matrilineal_marriage = yes
+		uses_bride_price = yes
+		can_grant_kingdoms_and_empires_to_other_government = yes
+		gets_religion_opinion_penalties = no
+		gives_religion_opinion_penalties = no
+		can_demand_religious_conversion = no
+		marriage_ignore_religion = yes
+		can_build_tribal = no
+		landed_inheritance = no
+		capital_move_delay = 400
+		vassal_limit = 5
+		court_size_modifier = 8
+		court_size_maintenance_cost_modifier = -0.05
+		character_modifier = {
+			stewardship = 1
+			global_tax_modifier = 0.08
+			town_opinion = 10
+			days_of_supply = 45
+		}
+	}
+
+	merchant_republic_government = {
+		preferred_holdings = { CITY }
+		allowed_holdings = { TRADE_POST CITY CASTLE FAMILY_PALACE FORT HOSPITAL }
+		allowed_holdings_culture = { TRIBAL }
+		accepts_liege_governments = {
+			republic_government
+			strait_emporium_government
+			tributary_maritime_government
+			guild_oligarchy_government
+			civic_republic_government
+			kongsi_republic_government
+			corporate_zaibatsu_government
+			five_yuan_republic_government
+			frontier_assembly_government
+			feudal_government
+			ghazi_government
+			diwan_government
+			sinic_bureaucracy_government
+			chinese_mandate_government
+			mandala_government
+			barangay_thalassocracy_government
+			indian_raj_government
+			sarkari_collectorate_government
+			bakuhan_government
+			ritsuryo_government
+			cossack_voisko_government
+			railway_corridor_government
+			bigman_wantok_government
+			communal_government
+			confederation_government
+			industrial_syndicate_government
+			vanguard_party_government
+			warlord_clique_government
+			theocratic_feudal_government
+			theocracy_government
+			order_government
+		}
+		free_revoke_on_governments_religion = { tribal_government zomia_tusi_government }
+		frame_suffix = "_merchantrepublic"
+		title_prefix = "city_"
+		potential = {
+			NOT = { is_offmap_tag = offmap_china }
+			is_feudal = no
+			is_tribal = no
+			is_nomadic = no
+			is_theocracy = no
+			holy_order = no
+			mercenary = no
+			OR = {
+				controls_religion = no
+				religion_group = muslim
+				religion = vissarionite
+				religion = restorationist
+				has_religion_feature = religion_temporal_head
+			}
+			OR = {
+				AND = {
+					is_patrician = yes
+					OR = {
+						liege_before_war = {
+							NOT = { character = PREV }
+							is_merchant_republic = yes
+							NOT = {
+								liege_before_war = {
+									NOT = { character = PREV }
+									is_merchant_republic = yes
+								}
+							}
+						}
+						has_game_started = no
+					}
+				}
+				AND = {
+					OR = {
+						is_republic = yes
+						capital_holding = { holding_type = city }
+					}
+					OR = {
+						AND = {
+							has_game_started = yes
+							is_merchant_republic = yes
+						}
+						capital_scope = { port = yes }
+					}
+					higher_tier_than = COUNT
+					any_demesne_province = { always = yes }
+					NOT = {
+						liege_before_war = {
+							NOT = { character = PREV }
+							is_merchant_republic = yes
+						}
+					}
+				}
+			}
+			NOR = {
+				capital_scope = { has_province_modifier = pirate_outpost }
+				liege = { government = pirate_government }
+				religion = wokou
+				is_government_potential = pirate_government
+				is_government_potential = kongsi_republic_government
+				is_government_potential = tributary_maritime_government
+				is_government_potential = strait_emporium_government
+			}
+		}
+		color = { 0 128 255 }
+		merchant_republic = yes
+		can_imprison_without_reason = no
+		can_revoke_without_reason = no
+		can_usurp_kingdoms_and_empires = no
+		can_demand_religious_conversion = no
+		have_gender_laws = no
+		can_grant_kingdoms_and_empires_to_other_government = yes
+		allows_matrilineal_marriage = no
+		uses_bride_price = yes
+		can_build_tribal = no
+		landed_inheritance = no
+		capital_move_delay = 600
+		court_size_modifier = 5
+		court_size_maintenance_cost_modifier = -0.05
+	}
+
+	guild_oligarchy_government = {
+		preferred_holdings = { CITY }
+		allowed_holdings = { CITY CASTLE TRADE_POST FORT HOSPITAL }
+		accepts_liege_governments = {
+			guild_oligarchy_government
+			merchant_republic_government
+			strait_emporium_government
+			tributary_maritime_government
+			kongsi_republic_government
+			republic_government
+			feudal_government
+			ghazi_government
+			diwan_government
+			sinic_bureaucracy_government
+			chinese_mandate_government
+			indian_raj_government
+			sarkari_collectorate_government
+			corporate_zaibatsu_government
+			five_yuan_republic_government
+			civic_republic_government
+			communal_government
+			industrial_syndicate_government
+			vanguard_party_government
+			warlord_clique_government
+			bakuhan_government
+			ritsuryo_government
+			mandala_government
+			theocracy_government
+			order_government
+		}
+		free_revoke_on_governments_religion = { tribal_government zomia_tusi_government }
+		frame_suffix = "_republic"
+		title_prefix = "city_"
+		potential = {
+			NOT = { is_offmap_tag = offmap_china }
+			is_republic = yes
+			is_patrician = no
+			is_feudal = no
+			is_tribal = no
+			is_nomadic = no
+			is_theocracy = no
+			NOT = { higher_tier_than = COUNT }
+			holy_order = no
+			mercenary = no
+			NAND = {
+				controls_religion = yes
+				NOT = { religion_group = muslim }
+			}
+			OR = {
+				culture_group = han
+				culture_group = indo_aryan_group
+				culture_group = dravidian_group
+				culture_group = iranian
+				culture_group = korean
+			}
+		}
+		color = { 72 118 145 }
+		can_imprison_without_reason = no
+		can_revoke_without_reason = no
+		can_build_tribal = no
+		capital_move_delay = 600
+		court_size_modifier = 6
+	}
+
+	republic_government = {
+		preferred_holdings = { CITY }
+		allowed_holdings = { CITY CASTLE FORT HOSPITAL }
+		allowed_holdings_culture = { TRIBAL }
+		accepts_liege_governments = {
+			merchant_republic_government
+			strait_emporium_government
+			tributary_maritime_government
+			guild_oligarchy_government
+			civic_republic_government
+			kongsi_republic_government
+			five_yuan_republic_government
+			communal_government
+			confederation_government
+			frontier_assembly_government
+			feudal_government
+			ghazi_government
+			diwan_government
+			theocratic_feudal_government
+			militant_sangha_government
+			cenobitic_government
+			sinic_bureaucracy_government
+			chinese_mandate_government
+			industrial_syndicate_government
+			vanguard_party_government
+			corporate_zaibatsu_government
+			warlord_clique_government
+			railway_corridor_government
+			sarkari_collectorate_government
+			indian_raj_government
+			mandala_government
+			barangay_thalassocracy_government
+			bigman_wantok_government
+			cossack_voisko_government
+			kurultai_ulus_government
+			bakuhan_government
+			ritsuryo_government
+			theocracy_government
+			order_government
+		}
+		free_revoke_on_governments_religion = { tribal_government zomia_tusi_government }
+		frame_suffix = "_republic"
+		title_prefix = "city_"
+		potential = {
+			NOT = { is_offmap_tag = offmap_china }
+			is_patrician = no
+			is_feudal = no
+			is_tribal = no
+			is_nomadic = no
+			is_theocracy = no
+			# AWU-fix: allow inland Duke+ republics instead of locking into nogovernment
+			OR = {
+				is_republic = yes
+				capital_holding = { holding_type = city }
+			}
+			NAND = {
+				controls_religion = yes
+				NOT = { religion_group = muslim }
+			}
+			holy_order = no
+			mercenary = no
+			NOR = {
+				is_government_potential = pirate_government
+				is_government_potential = kongsi_republic_government
+				is_government_potential = tributary_maritime_government
+				is_government_potential = strait_emporium_government
+				is_government_potential = merchant_republic_government
+				is_government_potential = guild_oligarchy_government
+			}
+		}
+		color = { 209 125 130 }
+		can_imprison_without_reason = no
+		can_revoke_without_reason = no
+		can_build_tribal = no
+		capital_move_delay = 600
+		court_size_modifier = 5
+	}
+}

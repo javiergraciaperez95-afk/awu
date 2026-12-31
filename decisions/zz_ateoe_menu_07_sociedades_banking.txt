@@ -1,0 +1,331 @@
+# A World Unmade (AWU) - Bankers Guild Decisions (zz_ateoe_menu_07_sociedades_banking.txt)
+# Removed ateoe_ui_show_sociedades gate; enabled AI; added Extend/Call Loan (R2) and Clearinghouse Decree (R4).
+
+society_decisions = {
+	banking_sell_shares = {
+		is_in_society = yes
+		ai_check_interval = 48
+
+		potential = {
+			society_member_of = banking_society
+			society_rank >= 1
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			society_currency >= 200
+			custom_tooltip = {
+				text = ateoe_banking_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_banking_cd_sell_shares } }
+			}
+		}
+
+		effect = {
+			remove_character_modifier = ateoe_banking_cd_sell_shares
+			add_character_modifier = { name = ateoe_banking_cd_sell_shares years = 3 hidden = yes }
+			custom_tooltip = { text = banking_sell_shares_tt }
+			hidden_tooltip = { character_event = { id = ateoe_banking.1 } }
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 0.35
+			modifier = {
+				factor = 0.2
+				wealth = 300
+			}
+			modifier = {
+				factor = 2
+				NOT = { wealth = 50 }
+			}
+		}
+	}
+
+	banking_subsidize_construction = {
+		is_in_society = yes
+		ai_check_interval = 48
+
+		potential = {
+			society_member_of = banking_society
+			society_rank >= 2
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			society_currency >= 250
+			custom_tooltip = {
+				text = ateoe_banking_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_banking_cd_subsidize_construction } }
+			}
+			is_landed = yes
+		}
+
+		effect = {
+			change_society_currency = -250
+			remove_character_modifier = ateoe_banking_cd_subsidize_construction
+			add_character_modifier = { name = ateoe_banking_cd_subsidize_construction years = 5 hidden = yes }
+			custom_tooltip = { text = banking_subsidize_construction_tt }
+			hidden_tooltip = { character_event = { id = ateoe_banking.2 } }
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 0.25
+			modifier = {
+				factor = 2
+				wealth = 200
+			}
+			modifier = {
+				factor = 0.3
+				NOT = { society_currency = 400 }
+			}
+		}
+	}
+
+	banking_invest_research = {
+		is_in_society = yes
+		ai_check_interval = 48
+
+		potential = {
+			society_member_of = banking_society
+			society_rank >= 3
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			society_currency >= 500
+			custom_tooltip = {
+				text = ateoe_banking_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_banking_cd_invest_research } }
+			}
+			is_landed = yes
+		}
+
+		effect = {
+			change_society_currency = -500
+			remove_character_modifier = ateoe_banking_cd_invest_research
+			add_character_modifier = { name = ateoe_banking_cd_invest_research years = 8 hidden = yes }
+			custom_tooltip = { text = banking_invest_research_tt }
+			hidden_tooltip = { character_event = { id = ateoe_banking.3 } }
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 0.2
+			modifier = {
+				factor = 0.3
+				NOT = { society_currency = 750 }
+			}
+		}
+	}
+
+	banking_increase_prosperity = {
+		is_in_society = yes
+		ai_check_interval = 48
+
+		potential = {
+			society_member_of = banking_society
+			society_rank >= 4
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			society_currency >= 1000
+			custom_tooltip = {
+				text = ateoe_banking_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_banking_cd_increase_prosperity } }
+			}
+			is_landed = yes
+			capital_scope = {
+				NOT = { has_province_modifier = prosperity_modifier_3 }
+				NOR = {
+					has_province_modifier = depopulated_1
+					has_province_modifier = depopulated_2
+					has_province_modifier = depopulated_3
+				}
+			}
+		}
+
+		effect = {
+			change_society_currency = -1000
+			remove_character_modifier = ateoe_banking_cd_increase_prosperity
+			add_character_modifier = { name = ateoe_banking_cd_increase_prosperity years = 10 hidden = yes }
+			custom_tooltip = { text = banking_increase_prosperity_tt }
+			hidden_tooltip = { character_event = { id = ateoe_banking.4 } }
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 0.25
+		}
+	}
+
+	# Rank 4: Clearinghouse Decree (global credit boom/crash + Syndic's Master Ledger artifact)
+	banking_clearinghouse_decree = {
+		only_playable = yes
+		is_high_prio = yes
+		ai_check_interval = 60
+
+		potential = {
+			society_member_of = banking_society
+			society_rank == 4
+			is_landed = yes
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			wealth = 150
+			society_currency >= 600
+			custom_tooltip = {
+				text = awu_banking_clearinghouse_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = awu_banking_clearinghouse_cd } }
+			}
+		}
+
+		effect = {
+			wealth = -150
+			change_society_currency = -600
+			add_character_modifier = { name = awu_banking_clearinghouse_cd years = 10 hidden = yes }
+			custom_tooltip = { text = banking_clearinghouse_decree_tt }
+			hidden_tooltip = { character_event = { id = ateoe_banking.15 } }
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 0.35
+			modifier = {
+				factor = 0.2
+				NOT = { wealth = 300 }
+			}
+		}
+	}
+}
+
+targeted_decisions = {
+	# Rank 2: Extend a 5-year Guild Loan with interest
+	banking_extend_loan = {
+		only_playable = yes
+		filter = all
+		ai_target_filter = realm
+		ai_check_interval = 48
+
+		from_potential = {
+			society_member_of = banking_society
+			society_rank >= 2
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+
+		potential = {
+			NOT = { character = FROM }
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			is_within_diplo_range = FROM
+			NOT = { has_opinion_modifier = { who = FROM modifier = opinion_awu_banking_creditor } }
+			NOT = { has_character_flag = awu_banking_active_debtor }
+		}
+
+		allow = {
+			FROM = {
+				wealth = 100
+				custom_tooltip = {
+					text = awu_banking_extend_loan_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = awu_banking_extend_loan_cd } }
+				}
+			}
+		}
+
+		effect = {
+			FROM = {
+				add_character_modifier = { name = awu_banking_extend_loan_cd years = 2 hidden = yes }
+				save_event_target_as = awu_loan_lender
+			}
+			save_event_target_as = awu_loan_borrower
+			custom_tooltip = { text = banking_extend_loan_tt }
+			hidden_tooltip = {
+				FROM = { character_event = { id = ateoe_banking.10 } }
+			}
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 0.1
+			modifier = {
+				factor = 0
+				FROM = { NOT = { wealth = 250 } }
+			}
+			modifier = {
+				factor = 2
+				FROM = { trait = greedy }
+			}
+		}
+	}
+
+	# Rank 2: Call in an outstanding Guild Loan
+	banking_call_loan = {
+		only_playable = yes
+		filter = all
+		ai_target_filter = realm
+		ai_check_interval = 48
+
+		from_potential = {
+			society_member_of = banking_society
+			society_rank >= 2
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+
+		potential = {
+			NOT = { character = FROM }
+			has_character_flag = awu_banking_active_debtor
+			has_opinion_modifier = { who = FROM modifier = opinion_awu_banking_creditor }
+		}
+
+		allow = {
+			custom_tooltip = {
+				text = awu_banking_call_loan_allow_tt
+				hidden_trigger = {
+					OR = {
+						NOT = { has_character_modifier = awu_banking_lender_active }
+						had_character_flag = { flag = awu_banking_active_debtor days = 1825 }
+						FROM = { ai = no }
+					}
+				}
+			}
+		}
+
+		effect = {
+			FROM = { save_event_target_as = awu_loan_lender }
+			save_event_target_as = awu_loan_borrower
+			custom_tooltip = { text = banking_call_loan_tt }
+			hidden_tooltip = {
+				FROM = { character_event = { id = ateoe_banking.12 } }
+			}
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = {
+			factor = 0.35
+			modifier = {
+				factor = 3
+				had_character_flag = { flag = awu_banking_active_debtor days = 1825 }
+			}
+		}
+	}
+}

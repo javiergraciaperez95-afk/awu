@@ -1,0 +1,166 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_extracted_decisions.txt)
+
+decisions = {
+	ateoe_tujia_reunify_tianxia = {
+		only_independent = yes
+		is_high_prio = yes
+		ai_check_interval = 36
+
+		potential = {
+			is_alternate_start = no
+			NOT = { has_global_flag = tianxia_restored }
+			independent = yes
+			culture = tujia
+			higher_tier_than = DUKE
+			NOT = { has_landed_title = e_awu_yong }
+		}
+		allow = {
+			war = no
+			is_adult = yes
+			prisoner = no
+			NOT = { is_incapable = yes }
+			prestige = 2000
+			realm_size = 120
+			completely_controls = c_beijing
+			completely_controls = c_xuanwu
+		}
+		effect = {
+			set_global_flag = tianxia_restored
+			prestige = 1000
+			e_awu_yong = {
+				grant_title = ROOT
+			}
+			primary_title = {
+				e_awu_yong = {
+					copy_title_laws = PREV
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	ateoe_phuan_form_lan_xang_empire = {
+		only_independent = yes
+		is_high_prio = yes
+		ai_check_interval = 36
+
+		potential = {
+			is_alternate_start = no
+			NOT = { has_global_flag = lan_xang_empire_restored }
+			independent = yes
+			culture = phuan
+			has_landed_title = k_kam_lan_xang
+		}
+		allow = {
+			war = no
+			is_adult = yes
+			prisoner = no
+			NOT = { is_incapable = yes }
+			prestige = 1500
+			wealth = 500
+			realm_size = 60
+		}
+		effect = {
+			set_global_flag = lan_xang_empire_restored
+			wealth = -500
+			prestige = 750
+			e_awu_mekong_kambuja = {
+				grant_title = ROOT
+				copy_title_laws = k_kam_lan_xang
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	ateoe_bahnar_form_sedang = {
+		only_independent = yes
+		is_high_prio = yes
+		ai_check_interval = 36
+
+		potential = {
+			is_alternate_start = no
+			NOT = { has_global_flag = sedang_formed }
+			independent = yes
+			culture = bahnar
+			OR = {
+				has_landed_title = d_ann_dhak_lak
+				has_landed_title = d_ann_gia_lai
+			}
+		}
+		allow = {
+			war = no
+			is_adult = yes
+			prisoner = no
+			NOT = { is_incapable = yes }
+			primary_title = { lower_tier_than = KING }
+			prestige = 750
+			wealth = 250
+		}
+		effect = {
+			set_global_flag = sedang_formed
+			wealth = -250
+			prestige = 500
+			primary_title = {
+				create_title = {
+					tier = KING
+					landless = no
+					temporary = no
+					custom_created = yes
+					culture = ROOT
+					holder = ROOT
+					base_title = THIS
+					copy_title_laws = yes
+					name = "k_sedang"
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	ateoe_phuan_claim_lan_xang = {
+		only_independent = yes
+		is_high_prio = yes
+		ai_check_interval = 36
+
+		potential = {
+			is_alternate_start = no
+			independent = yes
+			OR = {
+				culture = phuan
+				AND = {
+					culture = laotian
+					has_landed_title = d_kam_xiangkhouang
+				}
+			}
+			OR = {
+				has_landed_title = d_kam_luang_prabang
+				has_landed_title = d_kam_vientiane
+				has_landed_title = d_kam_champasak
+				has_landed_title = d_kam_xiangkhouang
+			}
+			NOT = { has_landed_title = k_kam_lan_xang }
+			NOT = { has_character_flag = lan_xang_claimant }
+		}
+		allow = {
+			war = no
+			is_adult = yes
+			prisoner = no
+			NOT = { is_incapable = yes }
+			prestige = 500
+		}
+		effect = {
+			set_character_flag = lan_xang_claimant
+			add_claim = k_kam_lan_xang
+			prestige = 250
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

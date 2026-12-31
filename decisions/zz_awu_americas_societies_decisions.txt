@@ -1,0 +1,850 @@
+# A World Unmade (AWU) - Americas Societies Decisions (21 Powers: 18 Society + 3 Targeted)
+# 1. awu_pilotos_canal_caribe (Hermandad de los Pilotos del Canal y el Caribe)
+# 2. awu_circulo_luz_clara (Circulo Penitente de la Luz Clara)
+# 3. awu_vigias_cordillera (Vigias de la Cordillera y el Sol)
+
+society_decisions = {
+	###########################################################################
+	# 1. HERMANDAD DE LOS PILOTOS DEL CANAL Y EL CARIBE
+	###########################################################################
+	awu_amsoc_pilotos_chart_currents = {
+		is_in_society = yes
+		ai_check_interval = 48
+
+		potential = {
+			society_member_of = awu_pilotos_canal_caribe
+			society_rank >= 1
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 75
+			custom_tooltip = {
+				text = awu_amsoc_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_pilotos_chart_cd } }
+			}
+		}
+
+		effect = {
+			change_society_currency = -75
+			add_character_modifier = { name = awu_amsoc_pilotos_chart_cd years = 5 hidden = yes }
+			custom_tooltip = { text = awu_amsoc_pilotos_chart_currents_tt }
+			hidden_tooltip = {
+				character_event = { id = awu_amsoc.110 }
+				if = {
+					limit = { has_quest = quest_awu_pilotos_currents }
+					character_event = { id = awu_amsoc.121 days = 3 }
+				}
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.25 }
+	}
+
+	awu_amsoc_pilotos_read_logbook = {
+		ai = no
+		ai_check_interval = 120
+
+		potential = {
+			ai = no
+			society_member_of = awu_pilotos_canal_caribe
+			society_rank >= 1
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			custom_tooltip = {
+				text = awu_amsoc_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_pilotos_logbook_cd } }
+			}
+		}
+
+		effect = {
+			add_character_modifier = { name = awu_amsoc_pilotos_logbook_cd years = 5 hidden = yes }
+			custom_tooltip = { text = awu_amsoc_pilotos_read_logbook_tt }
+			hidden_tooltip = {
+				character_event = { id = awu_amsoc.140 }
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+	}
+
+	awu_amsoc_pilotos_hire_navigator = {
+		is_in_society = yes
+		ai_check_interval = 60
+
+		potential = {
+			society_member_of = awu_pilotos_canal_caribe
+			society_rank >= 2
+			is_landed = yes
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 110
+			wealth = 35
+			custom_tooltip = {
+				text = awu_amsoc_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_pilotos_navigator_cd } }
+			}
+		}
+
+		effect = {
+			change_society_currency = -110
+			wealth = -35
+			add_character_modifier = { name = awu_amsoc_pilotos_navigator_cd years = 5 hidden = yes }
+			custom_tooltip = { text = awu_amsoc_pilotos_hire_navigator_tt }
+			hidden_tooltip = {
+				character_event = { id = awu_amsoc.111 }
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.12 }
+	}
+
+	awu_amsoc_pilotos_host_port_fair = {
+		is_in_society = yes
+		ai_check_interval = 60
+
+		potential = {
+			society_member_of = awu_pilotos_canal_caribe
+			society_rank >= 2
+			is_landed = yes
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			war = no
+			society_currency >= 140
+			wealth = 50
+			any_demesne_province = { is_coastal = yes }
+			custom_tooltip = {
+				text = awu_amsoc_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_pilotos_fair_cd } }
+			}
+		}
+
+		effect = {
+			change_society_currency = -140
+			wealth = -50
+			add_character_modifier = { name = awu_amsoc_pilotos_fair_cd years = 6 hidden = yes }
+			custom_tooltip = { text = awu_amsoc_pilotos_host_port_fair_tt }
+			hidden_tooltip = {
+				character_event = { id = awu_amsoc.112 }
+				if = {
+					limit = { has_quest = quest_awu_pilotos_port_fair }
+					character_event = { id = awu_amsoc.122 days = 3 }
+				}
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+	}
+
+	awu_amsoc_pilotos_fortify_harbor = {
+		is_in_society = yes
+		ai_check_interval = 60
+
+		potential = {
+			society_member_of = awu_pilotos_canal_caribe
+			society_rank >= 3
+			is_landed = yes
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 220
+			wealth = 80
+			any_demesne_province = { is_coastal = yes }
+			custom_tooltip = {
+				text = awu_amsoc_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_pilotos_fortify_cd } }
+			}
+		}
+
+		effect = {
+			change_society_currency = -220
+			wealth = -80
+			add_character_modifier = { name = awu_amsoc_pilotos_fortify_cd years = 7 hidden = yes }
+			custom_tooltip = { text = awu_amsoc_pilotos_fortify_harbor_tt }
+			hidden_tooltip = {
+				character_event = { id = awu_amsoc.114 }
+				if = {
+					limit = { has_quest = quest_awu_pilotos_coastal_works }
+					character_event = { id = awu_amsoc.123 days = 3 }
+				}
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.12 }
+	}
+
+	awu_amsoc_pilotos_grand_convoy = {
+		is_in_society = yes
+		ai_check_interval = 60
+
+		potential = {
+			society_member_of = awu_pilotos_canal_caribe
+			society_rank >= 4
+			is_landed = yes
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 550
+			custom_tooltip = {
+				text = awu_amsoc_grand_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_pilotos_convoy_cd } }
+			}
+		}
+
+		effect = {
+			change_society_currency = -550
+			add_character_modifier = { name = awu_amsoc_pilotos_convoy_cd years = 10 hidden = yes }
+			custom_tooltip = { text = awu_amsoc_pilotos_grand_convoy_tt }
+			hidden_tooltip = {
+				character_event = { id = awu_amsoc.115 }
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+	}
+
+	###########################################################################
+	# 2. CIRCULO PENITENTE DE LA LUZ CLARA
+	###########################################################################
+	awu_amsoc_luz_inner_forging = {
+		is_in_society = yes
+		ai_check_interval = 48
+
+		potential = {
+			society_member_of = awu_circulo_luz_clara
+			society_rank >= 1
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 90
+			custom_tooltip = {
+				text = awu_amsoc_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_luz_forging_cd } }
+			}
+		}
+
+		effect = {
+			change_society_currency = -90
+			add_character_modifier = { name = awu_amsoc_luz_forging_cd years = 5 hidden = yes }
+			custom_tooltip = { text = awu_amsoc_luz_inner_forging_tt }
+			hidden_tooltip = {
+				character_event = { id = awu_amsoc.210 }
+				if = {
+					limit = { has_quest = quest_awu_luz_inner_forging }
+					character_event = { id = awu_amsoc.220 days = 3 }
+				}
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.25 }
+	}
+
+	awu_amsoc_luz_read_liturgy = {
+		ai = no
+		ai_check_interval = 120
+
+		potential = {
+			ai = no
+			society_member_of = awu_circulo_luz_clara
+			society_rank >= 1
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			custom_tooltip = {
+				text = awu_amsoc_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_luz_liturgy_cd } }
+			}
+		}
+
+		effect = {
+			add_character_modifier = { name = awu_amsoc_luz_liturgy_cd years = 5 hidden = yes }
+			custom_tooltip = { text = awu_amsoc_luz_read_liturgy_tt }
+			hidden_tooltip = {
+				character_event = { id = awu_amsoc.240 }
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+	}
+
+	awu_amsoc_luz_dawn_procession = {
+		is_in_society = yes
+		ai_check_interval = 60
+
+		potential = {
+			society_member_of = awu_circulo_luz_clara
+			society_rank >= 2
+			is_landed = yes
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 130
+			wealth = 30
+			custom_tooltip = {
+				text = awu_amsoc_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_luz_procession_cd } }
+			}
+		}
+
+		effect = {
+			change_society_currency = -130
+			wealth = -30
+			add_character_modifier = { name = awu_amsoc_luz_procession_cd years = 5 hidden = yes }
+			custom_tooltip = { text = awu_amsoc_luz_dawn_procession_tt }
+			hidden_tooltip = {
+				character_event = { id = awu_amsoc.211 }
+				if = {
+					limit = { has_quest = quest_awu_luz_procession }
+					character_event = { id = awu_amsoc.221 days = 3 }
+				}
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.20 }
+	}
+
+	awu_amsoc_luz_inspire_levies = {
+		is_in_society = yes
+		ai_check_interval = 48
+
+		potential = {
+			society_member_of = awu_circulo_luz_clara
+			society_rank >= 3
+			is_landed = yes
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 200
+			piety = 50
+			custom_tooltip = {
+				text = awu_amsoc_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_luz_levies_cd } }
+			}
+		}
+
+		effect = {
+			change_society_currency = -200
+			piety = -50
+			add_character_modifier = { name = awu_amsoc_luz_levies_cd years = 6 hidden = yes }
+			custom_tooltip = { text = awu_amsoc_luz_inspire_levies_tt }
+			hidden_tooltip = {
+				character_event = { id = awu_amsoc.213 }
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.10
+			modifier = { factor = 3.0 war = yes }
+		}
+	}
+
+	awu_amsoc_luz_sanctify_parish = {
+		is_in_society = yes
+		ai_check_interval = 60
+
+		potential = {
+			society_member_of = awu_circulo_luz_clara
+			society_rank >= 3
+			is_landed = yes
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 240
+			piety = 60
+			custom_tooltip = {
+				text = awu_amsoc_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_luz_sanctify_cd } }
+			}
+		}
+
+		effect = {
+			change_society_currency = -240
+			piety = -60
+			add_character_modifier = { name = awu_amsoc_luz_sanctify_cd years = 7 hidden = yes }
+			custom_tooltip = { text = awu_amsoc_luz_sanctify_parish_tt }
+			hidden_tooltip = {
+				character_event = { id = awu_amsoc.214 }
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+	}
+
+	awu_amsoc_luz_grand_awakening = {
+		is_in_society = yes
+		ai_check_interval = 60
+
+		potential = {
+			society_member_of = awu_circulo_luz_clara
+			society_rank >= 4
+			is_landed = yes
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 550
+			custom_tooltip = {
+				text = awu_amsoc_grand_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_luz_awakening_cd } }
+			}
+		}
+
+		effect = {
+			change_society_currency = -550
+			add_character_modifier = { name = awu_amsoc_luz_awakening_cd years = 10 hidden = yes }
+			custom_tooltip = { text = awu_amsoc_luz_grand_awakening_tt }
+			hidden_tooltip = {
+				character_event = { id = awu_amsoc.215 }
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+	}
+
+	###########################################################################
+	# 3. VIGIAS DE LA CORDILLERA Y EL SOL
+	###########################################################################
+	awu_amsoc_vigias_salvage_texts = {
+		is_in_society = yes
+		ai_check_interval = 48
+
+		potential = {
+			society_member_of = awu_vigias_cordillera
+			society_rank >= 1
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 85
+			custom_tooltip = {
+				text = awu_amsoc_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_vigias_salvage_cd } }
+			}
+		}
+
+		effect = {
+			change_society_currency = -85
+			add_character_modifier = { name = awu_amsoc_vigias_salvage_cd years = 5 hidden = yes }
+			custom_tooltip = { text = awu_amsoc_vigias_salvage_texts_tt }
+			hidden_tooltip = {
+				character_event = { id = awu_amsoc.310 }
+				if = {
+					limit = { has_quest = quest_awu_vigias_salvage }
+					character_event = { id = awu_amsoc.320 days = 3 }
+				}
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.25 }
+	}
+
+	awu_amsoc_vigias_read_codex = {
+		ai = no
+		ai_check_interval = 120
+
+		potential = {
+			ai = no
+			society_member_of = awu_vigias_cordillera
+			society_rank >= 1
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			custom_tooltip = {
+				text = awu_amsoc_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_vigias_codex_cd } }
+			}
+		}
+
+		effect = {
+			add_character_modifier = { name = awu_amsoc_vigias_codex_cd years = 5 hidden = yes }
+			custom_tooltip = { text = awu_amsoc_vigias_read_codex_tt }
+			hidden_tooltip = {
+				character_event = { id = awu_amsoc.340 }
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+	}
+
+	awu_amsoc_vigias_star_divination = {
+		is_in_society = yes
+		ai_check_interval = 60
+
+		potential = {
+			society_member_of = awu_vigias_cordillera
+			society_rank >= 2
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 120
+			custom_tooltip = {
+				text = awu_amsoc_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_vigias_stars_cd } }
+			}
+		}
+
+		effect = {
+			change_society_currency = -120
+			add_character_modifier = { name = awu_amsoc_vigias_stars_cd years = 5 hidden = yes }
+			custom_tooltip = { text = awu_amsoc_vigias_star_divination_tt }
+			hidden_tooltip = {
+				character_event = { id = awu_amsoc.311 }
+				if = {
+					limit = { has_quest = quest_awu_vigias_stars }
+					character_event = { id = awu_amsoc.321 days = 3 }
+				}
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.20 }
+	}
+
+	awu_amsoc_vigias_pass_engineering = {
+		is_in_society = yes
+		ai_check_interval = 60
+
+		potential = {
+			society_member_of = awu_vigias_cordillera
+			society_rank >= 3
+			is_landed = yes
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 210
+			wealth = 75
+			custom_tooltip = {
+				text = awu_amsoc_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_vigias_pass_cd } }
+			}
+		}
+
+		effect = {
+			change_society_currency = -210
+			wealth = -75
+			add_character_modifier = { name = awu_amsoc_vigias_pass_cd years = 7 hidden = yes }
+			custom_tooltip = { text = awu_amsoc_vigias_pass_engineering_tt }
+			hidden_tooltip = {
+				character_event = { id = awu_amsoc.313 }
+				if = {
+					limit = { has_quest = quest_awu_vigias_passes }
+					character_event = { id = awu_amsoc.322 days = 3 }
+				}
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+	}
+
+	awu_amsoc_vigias_summon_archivist = {
+		is_in_society = yes
+		ai_check_interval = 60
+
+		potential = {
+			society_member_of = awu_vigias_cordillera
+			society_rank >= 3
+			is_landed = yes
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 160
+			wealth = 40
+			custom_tooltip = {
+				text = awu_amsoc_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_vigias_archivist_cd } }
+			}
+		}
+
+		effect = {
+			change_society_currency = -160
+			wealth = -40
+			add_character_modifier = { name = awu_amsoc_vigias_archivist_cd years = 6 hidden = yes }
+			custom_tooltip = { text = awu_amsoc_vigias_summon_archivist_tt }
+			hidden_tooltip = {
+				character_event = { id = awu_amsoc.314 }
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.12 }
+	}
+
+	awu_amsoc_vigias_solar_conclave = {
+		is_in_society = yes
+		ai_check_interval = 60
+
+		potential = {
+			society_member_of = awu_vigias_cordillera
+			society_rank >= 4
+			is_landed = yes
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 550
+			custom_tooltip = {
+				text = awu_amsoc_grand_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_vigias_conclave_cd } }
+			}
+		}
+
+		effect = {
+			change_society_currency = -550
+			add_character_modifier = { name = awu_amsoc_vigias_conclave_cd years = 10 hidden = yes }
+			custom_tooltip = { text = awu_amsoc_vigias_solar_conclave_tt }
+			hidden_tooltip = {
+				character_event = { id = awu_amsoc.315 }
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+	}
+}
+
+targeted_decisions = {
+	# Pilotos Rank 2 Targeted Power: Seal Maritime Transit Accord
+	awu_amsoc_pilotos_transit_pact = {
+		is_in_society = yes
+		filter = independent_rulers
+		ai_target_filter = independent_rulers
+		ai_check_interval = 60
+
+		from_potential = {
+			society_member_of = awu_pilotos_canal_caribe
+			society_rank >= 2
+			prisoner = no
+			is_adult = yes
+		}
+
+		potential = {
+			NOT = { character = FROM }
+			is_landed = yes
+			capital_scope = { is_coastal = yes }
+			is_within_diplo_range = FROM
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { war_with = FROM }
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 90
+				custom_tooltip = {
+					text = awu_amsoc_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_pilotos_pact_cd } }
+				}
+			}
+		}
+
+		effect = {
+			save_event_target_as = awu_pilotos_pact_target
+			FROM = {
+				change_society_currency = -90
+				add_character_modifier = { name = awu_amsoc_pilotos_pact_cd years = 4 hidden = yes }
+				custom_tooltip = { text = awu_amsoc_pilotos_transit_pact_tt }
+				hidden_tooltip = {
+					character_event = { id = awu_amsoc.113 }
+				}
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.08 }
+	}
+
+	# Luz Clara Rank 2 Targeted Power: Public Moral Reckoning
+	awu_amsoc_luz_moral_reckoning = {
+		is_in_society = yes
+		filter = realm
+		ai_target_filter = realm
+		ai_check_interval = 48
+
+		from_potential = {
+			society_member_of = awu_circulo_luz_clara
+			society_rank >= 2
+			prisoner = no
+			is_adult = yes
+		}
+
+		potential = {
+			NOT = { character = FROM }
+			same_realm = FROM
+			is_adult = yes
+			NOT = { trait = incapable }
+			OR = {
+				NOT = { religion = FROM }
+				trait = gluttonous
+				trait = greedy
+				trait = slothful
+				trait = lustful
+				trait = wroth
+				trait = envious
+				trait = proud
+				trait = drunkard
+				trait = deceitful
+				trait = arbitrary
+				trait = cruel
+				trait = hedonist
+			}
+		}
+
+		allow = {
+			prisoner = no
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 120
+				custom_tooltip = {
+					text = awu_amsoc_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_luz_reckoning_cd } }
+				}
+			}
+		}
+
+		effect = {
+			save_event_target_as = awu_luz_reckoning_target
+			FROM = {
+				change_society_currency = -120
+				add_character_modifier = { name = awu_amsoc_luz_reckoning_cd years = 4 hidden = yes }
+				custom_tooltip = { text = awu_amsoc_luz_moral_reckoning_tt }
+				hidden_tooltip = {
+					character_event = { id = awu_amsoc.212 }
+					if = {
+						limit = { has_quest = quest_awu_luz_reckoning }
+						character_event = { id = awu_amsoc.223 days = 3 }
+					}
+				}
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.12
+			modifier = { factor = 2.0 FROM = { trait = zealous } }
+		}
+	}
+
+	# Vigias Rank 2 Targeted Power: Tutor Heir at the Summit Observatory
+	awu_amsoc_vigias_educate_heir = {
+		is_in_society = yes
+		filter = realm
+		ai_target_filter = dynasty
+		ai_check_interval = 60
+
+		from_potential = {
+			society_member_of = awu_vigias_cordillera
+			society_rank >= 2
+			prisoner = no
+			is_adult = yes
+		}
+
+		potential = {
+			NOT = { character = FROM }
+			same_realm = FROM
+			age = 6
+			NOT = { age = 26 }
+			NOT = { trait = incapable }
+			NOT = { has_character_modifier = awu_amsoc_vigias_summit_pupil }
+			OR = {
+				is_child_of = FROM
+				is_primary_heir = FROM
+				dynasty = FROM
+			}
+		}
+
+		allow = {
+			prisoner = no
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 130
+				custom_tooltip = {
+					text = awu_amsoc_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = awu_amsoc_vigias_heir_cd } }
+				}
+			}
+		}
+
+		effect = {
+			save_event_target_as = awu_vigias_pupil_target
+			FROM = {
+				change_society_currency = -130
+				add_character_modifier = { name = awu_amsoc_vigias_heir_cd years = 5 hidden = yes }
+				custom_tooltip = { text = awu_amsoc_vigias_educate_heir_tt }
+				hidden_tooltip = {
+					character_event = { id = awu_amsoc.312 }
+				}
+			}
+		}
+
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.15 }
+	}
+}

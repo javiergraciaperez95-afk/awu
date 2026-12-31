@@ -1,0 +1,1139 @@
+# A World Unmade - South America, Isolated Amazonia & Brazil Regional Flavor Events
+# Namespace: awu_asf
+# Strictly ZERO MTTH: every event is is_triggered_only = yes with strict C++ pre-triggers.
+# Chain 1: Las Torres de Fuego de Kourou (101-104)
+# Chain 2: El Duelo de Angostura y Villa del Rosario (201-203)
+# Chain 3: Los Pueblos sin Contacto del Amazonas (301-304)
+# Chain 4: El Profeta del Sertao y el Rey Encoberto (401-403)
+# Chain 5: La Guerra dos Mascates: Recife, Olinda y Kahal Zur Israel (501-503)
+# Chain 6: La Ruta del Paralelo 14: de Brasilia a Cusco (601-603)
+
+namespace = awu_asf
+
+##################################################
+### CHAIN 1: LAS TORRES DE FUEGO DE KOUROU (101-104)
+##################################################
+
+# 101 - La Aguja del Estuario (Starter)
+character_event = {
+	id = awu_asf.101
+	title = EVTTITLE_awu_asf_101
+	desc = EVTDESC_awu_asf_101
+	picture = GFX_evt_awu_asf_kourou
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		capital_scope = {
+			OR = {
+				region = awu_region_atl_guianas
+				province_id = 6125 # Gran Sabana
+				province_id = 6184 # Ciudad Guayana
+				province_id = 6196 # Ciudad Bolivar
+				province_id = 6229 # Tucupita
+				province_id = 6239 # Tumeremo
+				province_id = 6250 # La Paragua
+			}
+		}
+		OR = {
+			NOT = { has_character_flag = awu_asf_chain1_cd }
+			had_character_flag = { flag = awu_asf_chain1_cd days = 4380 }
+		}
+	}
+
+	immediate = {
+		clr_character_flag = awu_asf_chain1_cd
+		set_character_flag = awu_asf_chain1_cd
+	}
+
+	option = {
+		name = EVTOPTA_awu_asf_101
+		wealth = -55
+		prestige = 30
+		set_character_flag = awu_asf_kourou_salvage
+		character_event = { id = awu_asf.102 days = 90 random = 30 }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0.25
+				NOT = { wealth = 70 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_101
+		wealth = -25
+		piety = 35
+		set_character_flag = awu_asf_kourou_study
+		character_event = { id = awu_asf.102 days = 105 random = 30 }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_101
+		wealth = 40
+		add_character_modifier = {
+			name = awu_asf_apogee_quarantine
+			duration = 1460
+		}
+		character_event = { id = awu_asf.103 days = 120 random = 30 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# 102 - Bovedas de la Flecha Celeste
+character_event = {
+	id = awu_asf.102
+	title = EVTTITLE_awu_asf_102
+	desc = EVTDESC_awu_asf_102
+	picture = GFX_evt_awu_asf_kourou
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	option = {
+		name = EVTOPTA_awu_asf_102
+		wealth = 95
+		piety = -20
+		prestige = 25
+		set_character_flag = awu_asf_kourou_copper
+		character_event = { id = awu_asf.103 days = 90 random = 30 }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_102
+		piety = 50
+		prestige = 15
+		set_character_flag = awu_asf_kourou_shrine
+		character_event = { id = awu_asf.103 days = 90 random = 30 }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_102
+		wealth = -20
+		prestige = 40
+		if = {
+			limit = { NOT = { trait = diligent } NOT = { trait = slothful } }
+			random = { chance = 30 add_trait = diligent }
+		}
+		character_event = { id = awu_asf.103 days = 80 random = 25 }
+		ai_chance = { factor = 30 }
+	}
+}
+
+# 103 - El Eco del Tepuy
+character_event = {
+	id = awu_asf.103
+	title = EVTTITLE_awu_asf_103
+	desc = EVTDESC_awu_asf_103
+	picture = GFX_evt_awu_asf_roraima
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	option = {
+		name = EVTOPTA_awu_asf_103
+		prestige = 30
+		piety = 25
+		add_character_modifier = {
+			name = awu_asf_tepuy_compact
+			duration = 1825
+		}
+		character_event = { id = awu_asf.104 days = 100 random = 30 }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_103
+		wealth = -45
+		prestige = 35
+		add_character_modifier = {
+			name = awu_asf_polder_wardens
+			duration = 1825
+		}
+		character_event = { id = awu_asf.104 days = 100 random = 30 }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 0.25
+				NOT = { wealth = 60 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_103
+		wealth = 50
+		prestige = -25
+		character_event = { id = awu_asf.104 days = 100 random = 30 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# 104 - La Vigilia del Apogeo (Finale)
+character_event = {
+	id = awu_asf.104
+	title = EVTTITLE_awu_asf_104
+	desc = EVTDESC_awu_asf_104
+	picture = GFX_evt_awu_asf_roraima
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	immediate = {
+		clr_character_flag = awu_asf_kourou_salvage
+		clr_character_flag = awu_asf_kourou_study
+		clr_character_flag = awu_asf_kourou_copper
+		clr_character_flag = awu_asf_kourou_shrine
+	}
+
+	option = {
+		name = EVTOPTA_awu_asf_104
+		piety = 60
+		prestige = 30
+		if = {
+			limit = { has_character_modifier = awu_asf_apogee_quarantine }
+			remove_character_modifier = awu_asf_apogee_quarantine
+		}
+		add_character_modifier = {
+			name = awu_asf_kourou_pilgrimage
+			duration = 2555
+		}
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_104
+		prestige = 65
+		wealth = 30
+		add_character_modifier = {
+			name = awu_asf_kourou_steel
+			duration = 2555
+		}
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_104
+		wealth = 45
+		prestige = 25
+		if = {
+			limit = { NOT = { has_character_modifier = awu_asf_polder_wardens } }
+			add_character_modifier = {
+				name = awu_asf_polder_wardens
+				duration = 2190
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+}
+
+##################################################
+### CHAIN 2: EL DUELO DE ANGOSTURA Y VILLA DEL ROSARIO (201-203)
+##################################################
+
+# 201 - Las Cartas de la Quinta y el Cabildo (Starter)
+character_event = {
+	id = awu_asf.201
+	title = EVTTITLE_awu_asf_201
+	desc = EVTDESC_awu_asf_201
+	picture = GFX_evt_awu_asf_orinoco
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		capital_scope = {
+			region = awu_region_atl_caribe_sur
+		}
+		OR = {
+			NOT = { has_character_flag = awu_asf_chain2_cd }
+			had_character_flag = { flag = awu_asf_chain2_cd days = 4380 }
+		}
+	}
+
+	immediate = {
+		clr_character_flag = awu_asf_chain2_cd
+		set_character_flag = awu_asf_chain2_cd
+	}
+
+	option = {
+		name = EVTOPTA_awu_asf_201
+		prestige = 40
+		piety = 15
+		set_character_flag = awu_asf_chose_angostura
+		character_event = { id = awu_asf.202 days = 95 random = 30 }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2.0
+				religion = senda_bolivariana
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_201
+		wealth = 35
+		piety = 20
+		set_character_flag = awu_asf_chose_rosario
+		character_event = { id = awu_asf.202 days = 95 random = 30 }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 2.0
+				religion = ley_de_santander
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_201
+		wealth = -30
+		prestige = 25
+		piety = 25
+		set_character_flag = awu_asf_chose_arbitration
+		character_event = { id = awu_asf.202 days = 95 random = 30 }
+		ai_chance = {
+			factor = 30
+			modifier = {
+				factor = 0.3
+				NOT = { wealth = 50 }
+			}
+		}
+	}
+}
+
+# 202 - Aduanas de Bocachica y del Lago
+character_event = {
+	id = awu_asf.202
+	title = EVTTITLE_awu_asf_202
+	desc = EVTDESC_awu_asf_202
+	picture = GFX_evt_awu_asf_cartagena
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	option = {
+		name = EVTOPTA_awu_asf_202
+		wealth = 75
+		prestige = 20
+		character_event = { id = awu_asf.203 days = 95 random = 30 }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_202
+		wealth = -25
+		prestige = 30
+		capital_scope = {
+			add_province_modifier = {
+				name = awu_asf_catatumbo_pilots
+				duration = 1825
+			}
+		}
+		character_event = { id = awu_asf.203 days = 95 random = 30 }
+		ai_chance = {
+			factor = 35
+			modifier = {
+				factor = 0.3
+				NOT = { wealth = 45 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_202
+		prestige = 25
+		piety = 20
+		if = {
+			limit = { NOT = { trait = just } NOT = { trait = arbitrary } }
+			random = { chance = 30 add_trait = just }
+		}
+		character_event = { id = awu_asf.203 days = 95 random = 30 }
+		ai_chance = { factor = 30 }
+	}
+}
+
+# 203 - La Sentencia del Estrecho (Finale)
+character_event = {
+	id = awu_asf.203
+	title = EVTTITLE_awu_asf_203
+	desc = EVTDESC_awu_asf_203
+	picture = GFX_evt_awu_asf_cartagena
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	immediate = {
+		clr_character_flag = awu_asf_chose_angostura
+		clr_character_flag = awu_asf_chose_rosario
+		clr_character_flag = awu_asf_chose_arbitration
+	}
+
+	option = {
+		name = EVTOPTA_awu_asf_203
+		prestige = 60
+		add_character_modifier = {
+			name = awu_asf_angostura_edict
+			duration = 2555
+		}
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_203
+		wealth = 40
+		piety = 30
+		add_character_modifier = {
+			name = awu_asf_rosario_charter
+			duration = 2555
+		}
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_203
+		wealth = 120
+		prestige = -20
+		add_character_modifier = {
+			name = awu_asf_corridor_friction
+			duration = 1460
+		}
+		ai_chance = { factor = 25 }
+	}
+}
+
+##################################################
+### CHAIN 3: LOS PUEBLOS SIN CONTACTO DEL AMAZONAS (301-304)
+##################################################
+
+# 301 - Humo en el Interfluvio (Starter)
+character_event = {
+	id = awu_asf.301
+	title = EVTTITLE_awu_asf_301
+	desc = EVTDESC_awu_asf_301
+	picture = GFX_evt_awu_asf_amazon_canopy
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		capital_scope = {
+			region = awu_region_atl_amazonia
+		}
+		OR = {
+			NOT = { has_character_flag = awu_asf_chain3_cd }
+			had_character_flag = { flag = awu_asf_chain3_cd days = 4380 }
+		}
+	}
+
+	immediate = {
+		clr_character_flag = awu_asf_chain3_cd
+		set_character_flag = awu_asf_chain3_cd
+	}
+
+	option = {
+		name = EVTOPTA_awu_asf_301
+		wealth = -25
+		piety = 25
+		character_event = { id = awu_asf.302 days = 80 random = 25 }
+		ai_chance = { factor = 45 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_301
+		prestige = 20
+		piety = 15
+		character_event = { id = awu_asf.302 days = 95 random = 25 }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_301
+		prestige = 30
+		piety = -20
+		character_event = { id = awu_asf.303 days = 75 random = 25 }
+		ai_chance = {
+			factor = 20
+			modifier = {
+				factor = 2.0
+				trait = ambitious
+			}
+			modifier = {
+				factor = 0.2
+				trait = kind
+			}
+		}
+	}
+}
+
+# 302 - El Intercambio de la Alba (Peaceful Branch)
+character_event = {
+	id = awu_asf.302
+	title = EVTTITLE_awu_asf_302
+	desc = EVTDESC_awu_asf_302
+	picture = GFX_evt_awu_asf_rio_negro
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	option = {
+		name = EVTOPTA_awu_asf_302
+		piety = 40
+		prestige = 25
+		add_character_modifier = {
+			name = awu_asf_interfluve_truce
+			duration = 2555
+		}
+		character_event = { id = awu_asf.304 days = 100 random = 30 }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_302
+		wealth = -20
+		add_character_modifier = {
+			name = awu_asf_forest_pharmacopoeia
+			duration = 2190
+		}
+		character_event = { id = awu_asf.304 days = 100 random = 30 }
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_302
+		wealth = -30
+		prestige = 20
+		capital_scope = {
+			add_province_modifier = {
+				name = awu_asf_terra_preta_lore
+				duration = 2555
+			}
+		}
+		character_event = { id = awu_asf.304 days = 100 random = 30 }
+		ai_chance = { factor = 30 }
+	}
+}
+
+# 303 - Flechas Pintadas en el Rapido (Confrontation Branch)
+character_event = {
+	id = awu_asf.303
+	title = EVTTITLE_awu_asf_303
+	desc = EVTDESC_awu_asf_303
+	picture = GFX_evt_awu_asf_amazon_canopy
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	option = {
+		name = EVTOPTA_awu_asf_303
+		prestige = -20
+		piety = 35
+		add_character_modifier = {
+			name = awu_asf_interfluve_truce
+			duration = 1825
+		}
+		character_event = { id = awu_asf.304 days = 100 random = 30 }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_303
+		wealth = -35
+		prestige = 25
+		character_event = { id = awu_asf.304 days = 95 random = 25 }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_303
+		wealth = 55
+		prestige = 35
+		piety = -35
+		add_character_modifier = {
+			name = awu_asf_cachoeira_ambush
+			duration = 1460
+		}
+		character_event = { id = awu_asf.304 days = 95 random = 25 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# 304 - La Asamblea de las Aguas (Finale)
+character_event = {
+	id = awu_asf.304
+	title = EVTTITLE_awu_asf_304
+	desc = EVTDESC_awu_asf_304
+	picture = GFX_evt_awu_asf_rio_negro
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	option = {
+		name = EVTOPTA_awu_asf_304
+		piety = 65
+		prestige = 30
+		if = {
+			limit = { has_character_modifier = awu_asf_cachoeira_ambush }
+			remove_character_modifier = awu_asf_cachoeira_ambush
+		}
+		if = {
+			limit = { NOT = { has_character_modifier = awu_asf_interfluve_truce } }
+			add_character_modifier = {
+				name = awu_asf_interfluve_truce
+				duration = 2555
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_304
+		wealth = 65
+		prestige = 30
+		if = {
+			limit = { NOT = { trait = gregarious } NOT = { trait = shy } }
+			random = { chance = 30 add_trait = gregarious }
+		}
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_304
+		prestige = 55
+		add_character_modifier = {
+			name = awu_asf_varzea_hegemony
+			duration = 2190
+		}
+		ai_chance = { factor = 25 }
+	}
+}
+
+##################################################
+### CHAIN 4: EL PROFETA DEL SERTAO Y EL REY ENCOBERTO (401-403)
+##################################################
+
+# 401 - La Seca Grande y el Vaqueiro de Cuero (Starter)
+character_event = {
+	id = awu_asf.401
+	title = EVTTITLE_awu_asf_401
+	desc = EVTDESC_awu_asf_401
+	picture = GFX_evt_awu_asf_chapada
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		capital_scope = {
+			region = awu_region_atl_brazil_ne
+		}
+		OR = {
+			NOT = { has_character_flag = awu_asf_chain4_cd }
+			had_character_flag = { flag = awu_asf_chain4_cd days = 4380 }
+		}
+	}
+
+	immediate = {
+		clr_character_flag = awu_asf_chain4_cd
+		set_character_flag = awu_asf_chain4_cd
+	}
+
+	option = {
+		name = EVTOPTA_awu_asf_401
+		wealth = -50
+		prestige = 30
+		capital_scope = {
+			add_province_modifier = {
+				name = awu_asf_sertao_cisterns
+				duration = 2190
+			}
+		}
+		character_event = { id = awu_asf.402 days = 95 random = 30 }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0.25
+				NOT = { wealth = 65 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_401
+		wealth = -20
+		piety = 45
+		character_event = { id = awu_asf.402 days = 95 random = 30 }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_401
+		wealth = 35
+		piety = -30
+		character_event = { id = awu_asf.402 days = 90 random = 25 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# 402 - El Toro Negro de los Lencois
+character_event = {
+	id = awu_asf.402
+	title = EVTTITLE_awu_asf_402
+	desc = EVTDESC_awu_asf_402
+	picture = GFX_evt_awu_asf_lencois
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	option = {
+		name = EVTOPTA_awu_asf_402
+		piety = 45
+		prestige = 25
+		if = {
+			limit = { NOT = { trait = zealous } NOT = { trait = cynical } }
+			random = { chance = 25 add_trait = zealous }
+		}
+		character_event = { id = awu_asf.403 days = 95 random = 30 }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_402
+		prestige = 30
+		piety = -20
+		wealth = 25
+		character_event = { id = awu_asf.403 days = 95 random = 30 }
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_402
+		wealth = -20
+		prestige = 20
+		piety = 25
+		character_event = { id = awu_asf.403 days = 95 random = 30 }
+		ai_chance = { factor = 35 }
+	}
+}
+
+# 403 - El Milagro del Velho Chico (Finale)
+character_event = {
+	id = awu_asf.403
+	title = EVTTITLE_awu_asf_403
+	desc = EVTDESC_awu_asf_403
+	picture = GFX_evt_awu_asf_lencois
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	option = {
+		name = EVTOPTA_awu_asf_403
+		wealth = -30
+		piety = 50
+		prestige = 40
+		capital_scope = {
+			if = {
+				limit = { NOT = { has_province_modifier = awu_asf_sertao_cisterns } }
+				add_province_modifier = {
+					name = awu_asf_sertao_cisterns
+					duration = 2555
+				}
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_403
+		piety = 60
+		add_character_modifier = {
+			name = awu_asf_encoberto_fervor
+			duration = 2190
+		}
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_403
+		wealth = 105
+		prestige = -20
+		add_character_modifier = {
+			name = awu_asf_drought_resentment
+			duration = 1460
+		}
+		ai_chance = { factor = 25 }
+	}
+}
+
+##################################################
+### CHAIN 5: LA GUERRA DOS MASCATES: RECIFE, OLINDA Y KAHAL ZUR ISRAEL (501-503)
+##################################################
+
+# 501 - El Peaje de los Arrecifes (Starter)
+character_event = {
+	id = awu_asf.501
+	title = EVTTITLE_awu_asf_501
+	desc = EVTDESC_awu_asf_501
+	picture = GFX_evt_awu_asf_recife
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		capital_scope = {
+			region = awu_region_atl_brazil_ne
+		}
+		OR = {
+			NOT = { has_character_flag = awu_asf_chain5_cd }
+			had_character_flag = { flag = awu_asf_chain5_cd days = 4380 }
+		}
+	}
+
+	immediate = {
+		clr_character_flag = awu_asf_chain5_cd
+		set_character_flag = awu_asf_chain5_cd
+	}
+
+	option = {
+		name = EVTOPTA_awu_asf_501
+		wealth = 65
+		prestige = 20
+		character_event = { id = awu_asf.502 days = 95 random = 30 }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_501
+		prestige = 45
+		wealth = -20
+		character_event = { id = awu_asf.502 days = 95 random = 30 }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_501
+		wealth = 35
+		piety = 25
+		prestige = 20
+		character_event = { id = awu_asf.502 days = 95 random = 30 }
+		ai_chance = { factor = 30 }
+	}
+}
+
+# 502 - Velas de Saveiro y Tambores del Pelourinho
+character_event = {
+	id = awu_asf.502
+	title = EVTTITLE_awu_asf_502
+	desc = EVTDESC_awu_asf_502
+	picture = GFX_evt_awu_asf_salvador
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	option = {
+		name = EVTOPTA_awu_asf_502
+		wealth = -40
+		prestige = 35
+		capital_scope = {
+			add_province_modifier = {
+				name = awu_asf_saveiro_league
+				duration = 2190
+			}
+		}
+		character_event = { id = awu_asf.503 days = 95 random = 30 }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0.25
+				NOT = { wealth = 55 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_502
+		wealth = 55
+		prestige = 20
+		character_event = { id = awu_asf.503 days = 95 random = 30 }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_502
+		piety = 35
+		prestige = 20
+		character_event = { id = awu_asf.503 days = 95 random = 30 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# 503 - El Libro de Arena y Azucar (Finale)
+character_event = {
+	id = awu_asf.503
+	title = EVTTITLE_awu_asf_503
+	desc = EVTDESC_awu_asf_503
+	picture = GFX_evt_awu_asf_recife
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	option = {
+		name = EVTOPTA_awu_asf_503
+		wealth = 45
+		prestige = 35
+		add_character_modifier = {
+			name = awu_asf_mascate_charter
+			duration = 2555
+		}
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_503
+		prestige = 55
+		add_character_modifier = {
+			name = awu_asf_olinda_primacy
+			duration = 2555
+		}
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_503
+		wealth = 95
+		add_character_modifier = {
+			name = awu_asf_privateer_levies
+			duration = 2190
+		}
+		ai_chance = { factor = 25 }
+	}
+}
+
+##################################################
+### CHAIN 6: LA RUTA DEL PARALELO 14: DE BRASILIA A CUSCO (601-603)
+##################################################
+
+# 601 - Los Peregrinos del Cristal (Starter)
+character_event = {
+	id = awu_asf.601
+	title = EVTTITLE_awu_asf_601
+	desc = EVTDESC_awu_asf_601
+	picture = GFX_evt_awu_asf_brasilia
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		capital_scope = {
+			OR = {
+				region = awu_region_atl_andes
+				region = awu_region_atl_brazil_ne
+			}
+		}
+		OR = {
+			NOT = { has_character_flag = awu_asf_chain6_cd }
+			had_character_flag = { flag = awu_asf_chain6_cd days = 4380 }
+		}
+	}
+
+	immediate = {
+		clr_character_flag = awu_asf_chain6_cd
+		set_character_flag = awu_asf_chain6_cd
+	}
+
+	option = {
+		name = EVTOPTA_awu_asf_601
+		wealth = -45
+		prestige = 30
+		character_event = { id = awu_asf.602 days = 95 random = 30 }
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 0.25
+				NOT = { wealth = 60 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_601
+		piety = 35
+		if = {
+			limit = { NOT = { trait = scholar } NOT = { trait = erudite } }
+			random = { chance = 25 add_trait = erudite }
+		}
+		character_event = { id = awu_asf.602 days = 95 random = 30 }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_601
+		wealth = 55
+		piety = -15
+		character_event = { id = awu_asf.602 days = 90 random = 25 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# 602 - Orquestas de la Chiquitania
+character_event = {
+	id = awu_asf.602
+	title = EVTTITLE_awu_asf_602
+	desc = EVTDESC_awu_asf_602
+	picture = GFX_evt_awu_asf_cusco
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	option = {
+		name = EVTOPTA_awu_asf_602
+		wealth = -25
+		piety = 30
+		prestige = 25
+		character_event = { id = awu_asf.603 days = 95 random = 30 }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_602
+		wealth = 45
+		piety = -15
+		prestige = 20
+		character_event = { id = awu_asf.603 days = 95 random = 30 }
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_602
+		prestige = 15
+		character_event = { id = awu_asf.603 days = 80 random = 25 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# 603 - La Piedra del Paralelo (Finale)
+character_event = {
+	id = awu_asf.603
+	title = EVTTITLE_awu_asf_603
+	desc = EVTDESC_awu_asf_603
+	picture = GFX_evt_awu_asf_cusco
+
+	is_triggered_only = yes
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	min_age = 16
+
+	option = {
+		name = EVTOPTA_awu_asf_603
+		wealth = 40
+		prestige = 40
+		add_character_modifier = {
+			name = awu_asf_parallel_14_trade
+			duration = 2555
+		}
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = EVTOPTB_awu_asf_603
+		piety = 60
+		prestige = 25
+		add_character_modifier = {
+			name = awu_asf_parallel_14_mystic
+			duration = 2555
+		}
+		ai_chance = { factor = 35 }
+	}
+
+	option = {
+		name = EVTOPTC_awu_asf_603
+		wealth = 100
+		prestige = -15
+		add_character_modifier = {
+			name = awu_asf_crystal_monopoly
+			duration = 2190
+		}
+		ai_chance = { factor = 25 }
+	}
+}

@@ -1,0 +1,359 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_soc_tide_decisions.txt)
+
+society_decisions = {
+	ateoe_soc_tide_read_chronicle = {
+		ai = no
+		ai_check_interval = 120
+		potential = {
+			ai = no
+			society_member_of = ateoe_tide_compact
+			society_rank >= 1
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			custom_tooltip = {
+				text = ateoe_soc_tide_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_soc_tide_chronicle_cd } }
+			}
+		}
+		effect = {
+			custom_tooltip = { text = ateoe_soc_tide_read_chronicle_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_soc_tide_chronicle_cd years = 5 hidden = yes }
+				character_event = { id = ateoe_soc_tide.40 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0 }
+	}
+
+	ateoe_tide_smuggle_cargo = {
+		is_in_society = yes
+		ai_check_interval = 48
+
+		potential = {
+			society_member_of = ateoe_tide_compact
+			society_rank >= 1
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			society_currency >= 80
+			custom_tooltip = {
+				text = ateoe_soc_tide_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_soc_tide_smuggle_cargo_cd } }
+			}
+		}
+
+		effect = {
+			change_society_currency = -80
+			remove_character_modifier = ateoe_soc_tide_smuggle_cargo_cd
+			add_character_modifier = { name = ateoe_soc_tide_smuggle_cargo_cd years = 5 hidden = yes }
+			custom_tooltip = { text = ateoe_tide_smuggle_cargo_tt }
+			hidden_tooltip = {
+				character_event = { id = ateoe_soc_tide.10 }
+				if = {
+					limit = { has_quest = quest_ateoe_tide_blockade }
+					character_event = { id = ateoe_soc_tide.21 }
+				}
+			}
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = { factor = 0.10 }
+	}
+
+	ateoe_tide_hire_hullmates = {
+		is_in_society = yes
+		ai_check_interval = 48
+
+		potential = {
+			society_member_of = ateoe_tide_compact
+			society_rank >= 1
+			is_landed = yes
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			society_currency >= 120
+			custom_tooltip = {
+				text = ateoe_soc_tide_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_soc_tide_hire_hullmates_cd } }
+			}
+			war = yes
+			wealth = 100
+			is_landed = yes
+			capital_scope = {
+				is_coastal = yes
+				is_occupied = no
+			}
+		}
+
+		effect = {
+			change_society_currency = -120
+			remove_character_modifier = ateoe_soc_tide_hire_hullmates_cd
+			add_character_modifier = { name = ateoe_soc_tide_hire_hullmates_cd years = 5 hidden = yes }
+			custom_tooltip = { text = ateoe_tide_hire_hullmates_tt }
+			wealth = -100
+
+				hidden_tooltip = {
+					spawn_unit = {
+						province = capital_scope
+						home = capital_scope
+						owner = ROOT
+						troops = {
+							light_infantry = { 600 600 }
+							archers = { 250 250 }
+							galleys = { 40 40 }
+						}
+						earmark = ateoe_soc_tide_hullmates
+						attrition = 1
+						disband_on_peace = yes
+						maintenance_multiplier = 0
+						reinforces = no
+					}
+				}
+			hidden_tooltip = {
+				character_event = { id = ateoe_soc_tide.11 }
+			}
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = { factor = 0.08 }
+	}
+
+	ateoe_tide_letter_of_marque = {
+		is_in_society = yes
+		ai_check_interval = 48
+
+		potential = {
+			society_member_of = ateoe_tide_compact
+			society_rank >= 2
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			society_currency >= 150
+			custom_tooltip = {
+				text = ateoe_soc_tide_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_soc_tide_letter_of_marque_cd } }
+			}
+		}
+
+		effect = {
+			change_society_currency = -150
+			remove_character_modifier = ateoe_soc_tide_letter_of_marque_cd
+			add_character_modifier = { name = ateoe_soc_tide_letter_of_marque_cd years = 5 hidden = yes }
+			custom_tooltip = { text = ateoe_tide_letter_of_marque_tt }
+			hidden_tooltip = {
+				character_event = { id = ateoe_soc_tide.12 }
+				if = {
+					limit = { has_quest = quest_ateoe_tide_marque }
+					character_event = { id = ateoe_soc_tide.22 }
+				}
+			}
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = { factor = 0.06 }
+	}
+
+	ateoe_tide_tide_toll = {
+		is_in_society = yes
+		ai_check_interval = 48
+
+		potential = {
+			society_member_of = ateoe_tide_compact
+			society_rank >= 2
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			society_currency >= 100
+			custom_tooltip = {
+				text = ateoe_soc_tide_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_soc_tide_tide_toll_cd } }
+			}
+			wealth = 50
+		}
+
+		effect = {
+			change_society_currency = -100
+			remove_character_modifier = ateoe_soc_tide_tide_toll_cd
+			add_character_modifier = { name = ateoe_soc_tide_tide_toll_cd years = 5 hidden = yes }
+			custom_tooltip = { text = ateoe_tide_tide_toll_tt }
+			hidden_tooltip = {
+				character_event = { id = ateoe_soc_tide.13 }
+				if = {
+					limit = { has_quest = quest_ateoe_tide_drowned }
+					character_event = { id = ateoe_soc_tide.23 }
+				}
+			}
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = { factor = 0.08 }
+	}
+
+	ateoe_tide_grand_convoy = {
+		is_in_society = yes
+		ai_check_interval = 48
+
+		potential = {
+			society_member_of = ateoe_tide_compact
+			society_rank >= 3
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			society_currency >= 250
+			custom_tooltip = {
+				text = ateoe_soc_tide_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_soc_tide_grand_convoy_cd } }
+			}
+		}
+
+		effect = {
+			change_society_currency = -250
+			remove_character_modifier = ateoe_soc_tide_grand_convoy_cd
+			add_character_modifier = { name = ateoe_soc_tide_grand_convoy_cd years = 8 hidden = yes }
+			custom_tooltip = { text = ateoe_tide_grand_convoy_tt }
+			hidden_tooltip = {
+				character_event = { id = ateoe_soc_tide.14 }
+				if = {
+					limit = { has_quest = quest_ateoe_tide_convoy }
+					character_event = { id = ateoe_soc_tide.25 }
+				}
+			}
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = { factor = 0.06 }
+	}
+
+	ateoe_tide_raise_black_flag = {
+		is_in_society = yes
+		ai_check_interval = 48
+
+		potential = {
+			society_member_of = ateoe_tide_compact
+			society_rank >= 3
+		}
+
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			society_currency >= 250
+			custom_tooltip = {
+				text = ateoe_soc_tide_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_soc_tide_raise_black_flag_cd } }
+			}
+		}
+
+		effect = {
+			change_society_currency = -250
+			remove_character_modifier = ateoe_soc_tide_raise_black_flag_cd
+			add_character_modifier = { name = ateoe_soc_tide_raise_black_flag_cd years = 8 hidden = yes }
+			custom_tooltip = { text = ateoe_tide_raise_black_flag_tt }
+			hidden_tooltip = {
+				character_event = { id = ateoe_soc_tide.15 }
+			}
+		}
+
+		revoke_allowed = { always = no }
+
+		ai_will_do = { factor = 0.05 }
+	}
+
+	ateoe_tide_season_of_sails = {
+		is_in_society = yes
+		ai_check_interval = 48
+
+		potential = {
+			society_member_of = ateoe_tide_compact
+			society_rank >= 4
+		}
+
+			allow = {
+				prisoner = no
+				NOT = { trait = incapable }
+				society_currency >= 650
+				custom_tooltip = {
+					text = ateoe_soc_tide_season_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = ateoe_soc_tide_sails_cd } }
+				}
+			}
+
+			effect = {
+				change_society_currency = -650
+				add_character_modifier = { name = ateoe_soc_tide_sails_cd years = 10 hidden = yes }
+				custom_tooltip = { text = ateoe_tide_season_of_sails_tt }
+				hidden_tooltip = { character_event = { id = ateoe_soc_tide.16 } }
+			}
+
+			revoke_allowed = { always = no }
+
+			ai_will_do = { factor = 0.05 }
+		}
+}
+
+targeted_decisions = {
+	ateoe_tide_harbor_deal = {
+		is_in_society = yes
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 60
+
+		from_potential = {
+			society_member_of = ateoe_tide_compact
+			society_rank >= 2
+			prisoner = no
+			is_adult = yes
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_landed = yes
+			capital_scope = { is_coastal = yes }
+			is_within_diplo_range = FROM
+		}
+		allow = {
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 80
+				custom_tooltip = {
+					text = ateoe_soc_tide_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = ateoe_soc_tide_harbor_deal_cd } }
+				}
+			}
+		}
+		effect = {
+			save_event_target_as = tide_harbor_target
+			FROM = {
+				change_society_currency = -80
+				custom_tooltip = { text = ateoe_tide_harbor_deal_tt }
+				hidden_effect = {
+					add_character_modifier = { name = ateoe_soc_tide_harbor_deal_cd years = 3 hidden = yes }
+					character_event = { id = ateoe_soc_tide.17 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.06
+			modifier = { factor = 1.5 FROM = { trait = greedy } }
+			modifier = { factor = 1.5 FROM = { trait = administrator } }
+		}
+	}
+}

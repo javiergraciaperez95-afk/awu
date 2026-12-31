@@ -1,0 +1,194 @@
+# ============================================================================
+# A World Unmade - Constitutional Impeachment Faction
+# Active in realms with formal accountability laws (Five-Yuan, Frontier
+# Assembly, Vanguard Politburo, Cossack Krug, Nusantara Residencia).
+# ============================================================================
+
+faction_ateoe_impeach_ruler = {
+	type = liege_titles
+
+	warning_level = 0.7
+	cancel_on_leader_death = yes
+
+	# Plotter scope (ROOT = vassal forming faction)
+	potential = {
+		has_dlc = "Zeus"
+		prisoner = no
+		is_ruler = yes
+		independent = no
+		is_landed = yes
+		is_adult = yes
+		NOT = { trait = incapable }
+		primary_title = { holy_order = no }
+		OR = {
+			is_voter = yes
+			is_powerful_vassal = yes
+		}
+		liege = {
+			ateoe_has_impeachment_mechanism = yes
+			primary_title = { is_vice_royalty = no }
+			NOT = { any_demesne_title = { temporary = yes } }
+		}
+		OR = {
+			has_opinion_modifier = { who = liege modifier = opinion_tyrant }
+			has_opinion_modifier = { who = liege modifier = opinion_ateoe_veto_bypassed }
+			liege = { has_character_modifier = ateoe_council_crisis_mod }
+		}
+		NOT = { has_character_modifier = ateoe_impeach_ultimatum_cd }
+	}
+
+	# Target scope (ROOT = liege title, FROM = plotter)
+	allow = {
+		is_primary_holder_title = yes
+		holder_scope = {
+			ateoe_has_impeachment_mechanism = yes
+			NOT = {
+				any_war = {
+					using_cb = overthrow_ruler
+					defender = { character = PREVPREV }
+				}
+			}
+			NOT = {
+				reverse_has_opinion_modifier = {
+					who = FROM
+					modifier = opinion_coerced_into_leaving_faction
+				}
+			}
+		}
+	}
+
+	# Faction member scope (ROOT = joiner, FROM = target title)
+	allow_join = {
+		ROOT = {
+			has_dlc = "Zeus"
+			is_ruler = yes
+			independent = no
+			is_landed = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			NOT = { has_character_modifier = ateoe_impeach_ultimatum_cd }
+		}
+	}
+
+	# AI creation weight (ROOT = target title, FROM = plotter)
+	chance = {
+		factor = 1
+
+		modifier = {
+			factor = 0
+			FROM = {
+				OR = {
+					prisoner = yes
+					has_character_modifier = in_seclusion
+					trait = content
+				}
+			}
+		}
+		modifier = {
+			factor = 0
+			holder_scope = {
+				OR = {
+					any_spouse = { character = FROM }
+					is_friend = FROM
+					is_lover = FROM
+				}
+			}
+		}
+		modifier = {
+			factor = 0
+			FROM = { opinion = { who = LIEGE value = 30 } }
+		}
+		modifier = {
+			factor = 0.25
+			FROM = { opinion = { who = LIEGE value = 5 } }
+		}
+		modifier = {
+			factor = 2.0
+			FROM = { NOT = { opinion = { who = LIEGE value = -25 } } }
+		}
+		modifier = {
+			factor = 2.0
+			FROM = {
+				OR = {
+					has_position = malcontent
+					ateoe_is_censor_trigger = yes
+					ateoe_is_fono_speaker_trigger = yes
+					ateoe_is_commissar_trigger = yes
+				}
+			}
+		}
+		modifier = {
+			factor = 1.5
+			FROM = { OR = { trait = just trait = ambitious } }
+		}
+		modifier = {
+			factor = 1.5
+			holder_scope = { has_character_modifier = ateoe_council_crisis_mod }
+		}
+	}
+
+	# AI membership weight (ROOT = prospective joiner, FROM = faction leader, FROMFROM = target title)
+	membership = {
+		factor = 1
+
+		modifier = {
+			factor = 0
+			OR = {
+				prisoner = yes
+				has_character_modifier = in_seclusion
+				trait = content
+				has_position = loyalist
+			}
+		}
+		modifier = {
+			factor = 0
+			FROMFROM = {
+				holder_scope = {
+					OR = {
+						any_spouse = { character = ROOT }
+						is_friend = ROOT
+						is_lover = ROOT
+					}
+				}
+			}
+		}
+		modifier = {
+			factor = 0
+			opinion = { who = LIEGE value = 35 }
+		}
+		modifier = {
+			factor = 0.2
+			opinion = { who = LIEGE value = 10 }
+		}
+		modifier = {
+			factor = 2.0
+			NOT = { opinion = { who = LIEGE value = -20 } }
+		}
+		modifier = {
+			factor = 2.0
+			OR = {
+				has_opinion_modifier = { who = LIEGE modifier = opinion_ateoe_veto_bypassed }
+				has_opinion_modifier = { who = LIEGE modifier = opinion_tyrant }
+			}
+		}
+		modifier = {
+			factor = 1.5
+			trait = just
+		}
+	}
+
+	success = {
+		always = no # Resolved via ultimatum decision & overthrow_ruler CB
+	}
+
+	abort = {
+		always = no
+	}
+
+	abort_effect = {
+	}
+
+	effect = {
+	}
+}

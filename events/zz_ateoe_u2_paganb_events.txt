@@ -1,0 +1,935 @@
+# A World Unmade- Update 2 Pagan Part B Events
+# Namespace: ateoe_u2_pgb (IDs 1..999)
+# Faiths:
+#   101-105: jinren_shenjiao (Changbai crater / Shandong timber villages - strict blade isolation)
+#   201-204: baki (Cordillera rice terraces)
+#   301-304: dongba / dongba_reformed (Jade Dragon Snow Mountain / Lijiang)
+#   401-404: lulik (Timor limestone ridges)
+#   501-503: marapu / marapu_reformed (Sumba island)
+#   601-603: saiyasat / saiyasat_reformed (Samnak Saiyasat lodges)
+#   701-703: sarna / sarna_reformed (Chota Nagpur Sal groves)
+
+namespace = ateoe_u2_pgb
+
+# =========================================================================
+# 1. JINREN SHENJIAO (101 - 105)
+# =========================================================================
+
+# 101: Wired to ateoe_c4_dec_jinren_millet_offering
+character_event = {
+	id = ateoe_u2_pgb.101
+	title = EVTTITLE_ATEOE_U2_PGB_101
+	desc = EVTDESC_ATEOE_U2_PGB_101
+	picture = GFX_evt_ateoe_c4_jinren_shenjiao
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_101
+		ai_chance = { factor = 45 }
+		wealth = -20
+		piety = 75
+		capital_scope = { add_province_modifier = { name = c4_pm_bixia_hearth years = 8 } }
+		add_character_modifier = { name = c4_dm_bixia_favor years = 7 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_101
+		ai_chance = { factor = 35 }
+		piety = 35
+		capital_scope = { add_province_modifier = { name = c4_pm_bixia_hearth years = 6 } }
+		add_character_modifier = { name = ateoe_u2_pgb_mod_jinren_shared_millet years = 6 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_101
+		ai_chance = { factor = 20 }
+		piety = 50
+		prestige = -25
+		add_character_modifier = { name = c4_dm_bixia_favor years = 7 }
+		capital_scope = { add_province_modifier = { name = ateoe_u2_pgb_mod_jinren_cold_gate years = 5 } }
+	}
+}
+
+# 102: Wired to ateoe_c4_dec_jinren_snow_pass_watch
+character_event = {
+	id = ateoe_u2_pgb.102
+	title = EVTTITLE_ATEOE_U2_PGB_102
+	desc = EVTDESC_ATEOE_U2_PGB_102
+	picture = GFX_evt_ateoe_c4_jinren_shenjiao
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_102
+		ai_chance = { factor = 45 }
+		wealth = -25
+		piety = 30
+		capital_scope = { add_province_modifier = { name = c4_pm_snow_pass_ward years = 9 } }
+		add_character_modifier = { name = c4_dm_snow_pass_vigil years = 6 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_102
+		ai_chance = { factor = 35 }
+		piety = -30
+		military_techpoints = 20
+		capital_scope = { add_province_modifier = { name = c4_pm_snow_pass_ward years = 9 } }
+		add_character_modifier = { name = ateoe_u2_pgb_mod_jinren_iron_trail years = 6 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_102
+		ai_chance = { factor = 20 }
+		wealth = 20
+		prestige = -20
+		add_character_modifier = { name = c4_dm_snow_pass_vigil years = 6 }
+	}
+}
+
+# 103: Wired to TD ateoe_c4_td_jinren_medium_cure (ROOT = ruler, event_target:ateoe_u2_pgb_target = sick courtier)
+character_event = {
+	id = ateoe_u2_pgb.103
+	title = EVTTITLE_ATEOE_U2_PGB_103
+	desc = EVTDESC_ATEOE_U2_PGB_103
+	picture = GFX_evt_ateoe_c4_jinren_shenjiao
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_103
+		ai_chance = { factor = 45 }
+		wealth = -20
+		piety = 45
+		event_target:ateoe_u2_pgb_target = {
+			if = { limit = { trait = stressed } remove_trait = stressed }
+			if = { limit = { trait = depressed } random = { chance = 75 remove_trait = depressed } }
+			if = { limit = { trait = ill } random = { chance = 75 remove_trait = ill } }
+			add_character_modifier = { name = c4_dm_immortal_snake years = 5 }
+			prestige = 20
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_103
+		ai_chance = { factor = 35 }
+		piety = 20
+		event_target:ateoe_u2_pgb_target = {
+			if = { limit = { trait = stressed } remove_trait = stressed }
+			if = { limit = { trait = depressed } random = { chance = 55 remove_trait = depressed } }
+			if = { limit = { trait = ill } random = { chance = 55 remove_trait = ill } }
+			add_character_modifier = { name = c4_dm_immortal_snake years = 5 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_103
+		ai_chance = { factor = 20 }
+		piety = -20
+		add_character_modifier = { name = ateoe_u2_pgb_mod_jinren_fox_counsel years = 5 }
+		event_target:ateoe_u2_pgb_target = {
+			if = { limit = { trait = stressed } random = { chance = 35 remove_trait = stressed } }
+			if = { limit = { trait = depressed } random = { chance = 35 remove_trait = depressed } }
+			if = { limit = { trait = ill } random = { chance = 35 remove_trait = ill } }
+			prestige = -15
+		}
+	}
+}
+
+# 104: NEW M02 ateoe_u2_pgb_jinren_kang_hearth
+character_event = {
+	id = ateoe_u2_pgb.104
+	title = EVTTITLE_ATEOE_U2_PGB_104
+	desc = EVTDESC_ATEOE_U2_PGB_104
+	picture = GFX_evt_ateoe_c4_jinren_shenjiao
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_104
+		ai_chance = { factor = 45 }
+		wealth = -25
+		piety = 65
+		add_character_modifier = { name = ateoe_u2_pgb_mod_jinren_open_kang years = 6 }
+		if = { limit = { trait = greedy } remove_trait = greedy }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_104
+		ai_chance = { factor = 35 }
+		piety = 20
+		prestige = 25
+		add_character_modifier = { name = ateoe_u2_pgb_mod_jinren_trapper_news years = 6 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_104
+		ai_chance = { factor = 20 }
+		wealth = 15
+		piety = -35
+		capital_scope = { add_province_modifier = { name = ateoe_u2_pgb_mod_jinren_cold_gate years = 5 } }
+	}
+}
+
+# 105: NEW M02 ateoe_u2_pgb_jinren_pine_tablets
+character_event = {
+	id = ateoe_u2_pgb.105
+	title = EVTTITLE_ATEOE_U2_PGB_105
+	desc = EVTDESC_ATEOE_U2_PGB_105
+	picture = GFX_evt_ateoe_c4_jinren_shenjiao
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_105
+		ai_chance = { factor = 45 }
+		wealth = -30
+		piety = 70
+		add_character_modifier = { name = ateoe_u2_pgb_mod_jinren_huang_shrine years = 7 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_105
+		ai_chance = { factor = 35 }
+		piety = 25
+		prestige = 55
+		capital_scope = { add_province_modifier = { name = ateoe_u2_pgb_mod_jinren_pine_hall years = 7 } }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_105
+		ai_chance = { factor = 20 }
+		wealth = 45
+		piety = -40
+		prestige = -15
+	}
+}
+
+# =========================================================================
+# 2. BAKI (201 - 204)
+# =========================================================================
+
+# 201: Wired to ateoe_c4_dec_baki_canao_feast
+character_event = {
+	id = ateoe_u2_pgb.201
+	title = EVTTITLE_ATEOE_U2_PGB_201
+	desc = EVTDESC_ATEOE_U2_PGB_201
+	picture = GFX_evt_ateoe_c4_baki
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_201
+		ai_chance = { factor = 45 }
+		wealth = -30
+		prestige = 160
+		piety = 75
+		capital_scope = { add_province_modifier = { name = c4_pm_payew_blessing years = 8 } }
+		if = { limit = { trait = stressed } remove_trait = stressed }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_201
+		ai_chance = { factor = 35 }
+		prestige = 110
+		piety = 55
+		capital_scope = { add_province_modifier = { name = c4_pm_payew_blessing years = 7 } }
+		add_character_modifier = { name = ateoe_u2_pgb_mod_baki_gangsa_honor years = 6 }
+		if = { limit = { trait = stressed } remove_trait = stressed }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_201
+		ai_chance = { factor = 20 }
+		prestige = 50
+		piety = -25
+		add_character_modifier = { name = ateoe_u2_pgb_mod_baki_ridge_levy years = 6 }
+	}
+}
+
+# 202: Wired to TD ateoe_c4_td_baki_liver_omen (ROOT = ruler, event_target:ateoe_u2_pgb_target = target)
+character_event = {
+	id = ateoe_u2_pgb.202
+	title = EVTTITLE_ATEOE_U2_PGB_202
+	desc = EVTDESC_ATEOE_U2_PGB_202
+	picture = GFX_evt_ateoe_c4_baki
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_202
+		ai_chance = { factor = 40 }
+		wealth = -20
+		piety = 35
+		event_target:ateoe_u2_pgb_target = {
+			clr_character_flag = ateoe_u2_pgb_baki_omen_busy
+			opinion = { modifier = c4_op_mumbaki_blessed who = ROOT years = 6 }
+			prestige = 50
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_202
+		ai_chance = { factor = 40 }
+		event_target:ateoe_u2_pgb_target = {
+			clr_character_flag = ateoe_u2_pgb_baki_omen_busy
+			random_list = {
+				65 = {
+					opinion = { modifier = c4_op_mumbaki_blessed who = ROOT years = 6 }
+					prestige = 40
+				}
+				35 = {
+					opinion = { modifier = c4_op_mumbaki_warned who = ROOT years = 4 }
+					piety = -15
+				}
+			}
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_202
+		ai_chance = { factor = 20 }
+		wealth = 25
+		prestige = 30
+		event_target:ateoe_u2_pgb_target = {
+			clr_character_flag = ateoe_u2_pgb_baki_omen_busy
+			opinion = { modifier = c4_op_mumbaki_warned who = ROOT years = 4 }
+			piety = -20
+		}
+	}
+}
+
+# 203: NEW M02 ateoe_u2_pgb_baki_hagabi_bench
+character_event = {
+	id = ateoe_u2_pgb.203
+	title = EVTTITLE_ATEOE_U2_PGB_203
+	desc = EVTDESC_ATEOE_U2_PGB_203
+	picture = GFX_evt_ateoe_c4_baki
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_203
+		ai_chance = { factor = 45 }
+		wealth = -35
+		prestige = 140
+		piety = 40
+		add_character_modifier = { name = ateoe_u2_pgb_mod_baki_hagabi_seat years = 8 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_203
+		ai_chance = { factor = 35 }
+		prestige = 95
+		add_character_modifier = { name = ateoe_u2_pgb_mod_baki_terrace_kin years = 6 }
+		random = { chance = 20 add_trait = wounded }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_203
+		ai_chance = { factor = 20 }
+		wealth = -15
+		prestige = -35
+		piety = -20
+		capital_scope = { add_province_modifier = { name = ateoe_u2_pgb_mod_baki_terrace_work years = 6 } }
+	}
+}
+
+# 204: NEW M02 ateoe_u2_pgb_baki_cliff_ancestors
+character_event = {
+	id = ateoe_u2_pgb.204
+	title = EVTTITLE_ATEOE_U2_PGB_204
+	desc = EVTDESC_ATEOE_U2_PGB_204
+	picture = GFX_evt_ateoe_c4_baki
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_204
+		ai_chance = { factor = 45 }
+		wealth = -25
+		piety = 80
+		capital_scope = { add_province_modifier = { name = ateoe_u2_pgb_mod_baki_cliff_watch years = 7 } }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_204
+		ai_chance = { factor = 35 }
+		wealth = -15
+		piety = 30
+		add_character_modifier = { name = ateoe_u2_pgb_mod_baki_salt_gorge years = 6 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_204
+		ai_chance = { factor = 20 }
+		wealth = 40
+		piety = -45
+		prestige = -20
+	}
+}
+
+# =========================================================================
+# 3. DONGBA / DONGBA_REFORMED (301 - 304)
+# =========================================================================
+
+# 301: Wired to ateoe_c4_dec_dongba_zhi_lu_jing
+character_event = {
+	id = ateoe_u2_pgb.301
+	title = EVTTITLE_ATEOE_U2_PGB_301
+	desc = EVTDESC_ATEOE_U2_PGB_301
+	picture = GFX_evt_ateoe_c4_dongba
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_301
+		ai_chance = { factor = 45 }
+		wealth = -20
+		prestige = 65
+		piety = 55
+		add_character_modifier = { name = c4_dm_ancestral_road years = 7 }
+		if = { limit = { trait = depressed } remove_trait = depressed }
+		if = { limit = { trait = stressed } remove_trait = stressed }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_301
+		ai_chance = { factor = 35 }
+		prestige = 60
+		culture_techpoints = 20
+		add_character_modifier = { name = c4_dm_ancestral_road years = 6 }
+		if = { limit = { trait = stressed } remove_trait = stressed }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_301
+		ai_chance = { factor = 20 }
+		wealth = 20
+		piety = -30
+		prestige = -15
+		add_character_modifier = { name = ateoe_u2_pgb_mod_dongba_frugal_hearth years = 5 }
+	}
+}
+
+# 302: Wired to TD ateoe_c4_td_dongba_read_fate (ROOT = ruler, event_target:ateoe_u2_pgb_target = child/heir)
+character_event = {
+	id = ateoe_u2_pgb.302
+	title = EVTTITLE_ATEOE_U2_PGB_302
+	desc = EVTDESC_ATEOE_U2_PGB_302
+	picture = GFX_evt_ateoe_c4_dongba
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_302
+		ai_chance = { factor = 45 }
+		wealth = -20
+		piety = 40
+		culture_techpoints = 20
+		event_target:ateoe_u2_pgb_target = {
+			clr_character_flag = ateoe_u2_pgb_dongba_fate_busy
+			add_character_modifier = { name = c4_dm_td_dongba_fate years = 10 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_302
+		ai_chance = { factor = 35 }
+		culture_techpoints = 15
+		event_target:ateoe_u2_pgb_target = {
+			clr_character_flag = ateoe_u2_pgb_dongba_fate_busy
+			add_character_modifier = { name = c4_dm_td_dongba_fate years = 10 }
+			add_character_modifier = { name = ateoe_u2_pgb_mod_dongba_sanduo_mark years = 6 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_302
+		ai_chance = { factor = 20 }
+		wealth = 25
+		piety = -30
+		event_target:ateoe_u2_pgb_target = {
+			clr_character_flag = ateoe_u2_pgb_dongba_fate_busy
+			add_character_modifier = { name = ateoe_u2_pgb_mod_dongba_shu_shadow years = 5 }
+		}
+	}
+}
+
+# 303: NEW M02 ateoe_u2_pgb_dongba_sanduo_vigil
+character_event = {
+	id = ateoe_u2_pgb.303
+	title = EVTTITLE_ATEOE_U2_PGB_303
+	desc = EVTDESC_ATEOE_U2_PGB_303
+	picture = GFX_evt_ateoe_c4_dongba
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_303
+		ai_chance = { factor = 45 }
+		wealth = -25
+		prestige = 75
+		piety = 35
+		add_character_modifier = { name = ateoe_u2_pgb_mod_dongba_sanduo_banner years = 7 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_303
+		ai_chance = { factor = 35 }
+		piety = 45
+		capital_scope = { add_province_modifier = { name = ateoe_u2_pgb_mod_dongba_snow_pasture years = 7 } }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_303
+		ai_chance = { factor = 20 }
+		wealth = 55
+		piety = -35
+		prestige = -15
+	}
+}
+
+# 304: NEW M02 ateoe_u2_pgb_dongba_baishuitai_rite
+character_event = {
+	id = ateoe_u2_pgb.304
+	title = EVTTITLE_ATEOE_U2_PGB_304
+	desc = EVTDESC_ATEOE_U2_PGB_304
+	picture = GFX_evt_ateoe_c4_dongba
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_304
+		ai_chance = { factor = 45 }
+		wealth = -25
+		culture_techpoints = 35
+		piety = 45
+		add_character_modifier = { name = ateoe_u2_pgb_mod_dongba_baishuitai_kin years = 7 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_304
+		ai_chance = { factor = 35 }
+		piety = 70
+		prestige = 40
+		add_character_modifier = { name = ateoe_u2_pgb_mod_dongba_scroll_orthodoxy years = 7 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_304
+		ai_chance = { factor = 20 }
+		wealth = 50
+		piety = -40
+		prestige = -20
+	}
+}
+
+# =========================================================================
+# 4. LULIK (401 - 404)
+# =========================================================================
+
+# 401: Wired to ateoe_c4_dec_lulik_uma_lulik
+character_event = {
+	id = ateoe_u2_pgb.401
+	title = EVTTITLE_ATEOE_U2_PGB_401
+	desc = EVTDESC_ATEOE_U2_PGB_401
+	picture = GFX_evt_ateoe_c4_lulik
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_401
+		ai_chance = { factor = 45 }
+		wealth = -30
+		piety = 70
+		capital_scope = { add_province_modifier = { name = c4_pm_uma_lulik years = 12 } }
+		add_character_modifier = { name = c4_dm_uma_lulik_prestige years = 8 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_401
+		ai_chance = { factor = 35 }
+		piety = 55
+		capital_scope = { add_province_modifier = { name = c4_pm_uma_lulik years = 12 } }
+		add_character_modifier = { name = ateoe_u2_pgb_mod_lulik_cool_relics years = 7 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_401
+		ai_chance = { factor = 20 }
+		prestige = 95
+		piety = -40
+		capital_scope = { add_province_modifier = { name = c4_pm_uma_lulik years = 8 } }
+		add_character_modifier = { name = c4_dm_uma_lulik_prestige years = 8 }
+	}
+}
+
+# 402: Wired to TD ateoe_c4_td_lulik_lia_nain_settle (ROOT = ruler, event_target:ateoe_u2_pgb_target = vassal)
+character_event = {
+	id = ateoe_u2_pgb.402
+	title = EVTTITLE_ATEOE_U2_PGB_402
+	desc = EVTDESC_ATEOE_U2_PGB_402
+	picture = GFX_evt_ateoe_c4_lulik
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_402
+		ai_chance = { factor = 45 }
+		wealth = -25
+		piety = 40
+		event_target:ateoe_u2_pgb_target = {
+			clr_character_flag = ateoe_u2_pgb_lulik_settle_busy
+			opinion = { modifier = c4_op_lia_nain_settled who = ROOT years = 8 }
+			if = { limit = { is_rival = ROOT } remove_rival = ROOT }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_402
+		ai_chance = { factor = 35 }
+		prestige = -20
+		piety = 30
+		event_target:ateoe_u2_pgb_target = {
+			clr_character_flag = ateoe_u2_pgb_lulik_settle_busy
+			opinion = { modifier = c4_op_lia_nain_settled who = ROOT years = 8 }
+			if = { limit = { is_rival = ROOT } remove_rival = ROOT }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_402
+		ai_chance = { factor = 20 }
+		prestige = 55
+		piety = -25
+		add_character_modifier = { name = ateoe_u2_pgb_mod_lulik_stern_word years = 5 }
+		event_target:ateoe_u2_pgb_target = {
+			clr_character_flag = ateoe_u2_pgb_lulik_settle_busy
+			clr_character_flag = ateoe_u2_pgb_lulik_refused
+			set_character_flag = ateoe_u2_pgb_lulik_refused
+			prestige = -25
+		}
+	}
+}
+
+# 403: NEW M02 ateoe_u2_pgb_lulik_lafaek_covenant
+character_event = {
+	id = ateoe_u2_pgb.403
+	title = EVTTITLE_ATEOE_U2_PGB_403
+	desc = EVTDESC_ATEOE_U2_PGB_403
+	picture = GFX_evt_ateoe_c4_lulik
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_403
+		ai_chance = { factor = 45 }
+		wealth = -30
+		piety = 75
+		capital_scope = { add_province_modifier = { name = ateoe_u2_pgb_mod_lulik_lafaek_peace years = 8 } }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_403
+		ai_chance = { factor = 35 }
+		piety = 35
+		prestige = 40
+		add_character_modifier = { name = ateoe_u2_pgb_mod_lulik_tide_boundary years = 6 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_403
+		ai_chance = { factor = 20 }
+		prestige = 65
+		wealth = 20
+		piety = -55
+		capital_scope = { add_province_modifier = { name = ateoe_u2_pgb_mod_lulik_nain_wrath years = 5 } }
+	}
+}
+
+# 404: NEW M02 ateoe_u2_pgb_lulik_meo_oath
+character_event = {
+	id = ateoe_u2_pgb.404
+	title = EVTTITLE_ATEOE_U2_PGB_404
+	desc = EVTDESC_ATEOE_U2_PGB_404
+	picture = GFX_evt_ateoe_c4_lulik
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_404
+		ai_chance = { factor = 45 }
+		wealth = -30
+		piety = 45
+		add_character_modifier = { name = ateoe_u2_pgb_mod_lulik_meo_guard years = 7 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_404
+		ai_chance = { factor = 30 }
+		wealth = 45
+		prestige = 50
+		piety = -35
+		add_character_modifier = { name = ateoe_u2_pgb_mod_lulik_meo_raiders years = 6 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_404
+		ai_chance = { factor = 25 }
+		prestige = 25
+		capital_scope = { add_province_modifier = { name = ateoe_u2_pgb_mod_lulik_ridge_watch years = 7 } }
+	}
+}
+
+# =========================================================================
+# 5. MARAPU / MARAPU_REFORMED (501 - 503)
+# =========================================================================
+
+# 501: Wired to ateoe_c4_dec_marapu_wulla_poddu
+character_event = {
+	id = ateoe_u2_pgb.501
+	title = EVTTITLE_ATEOE_U2_PGB_501
+	desc = EVTDESC_ATEOE_U2_PGB_501
+	picture = GFX_evt_ateoe_c4_marapu
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_501
+		ai_chance = { factor = 45 }
+		piety = 70
+		capital_scope = { add_province_modifier = { name = c4_pm_wulla_poddu_calm years = 7 } }
+		add_character_modifier = { name = c4_dm_wulla_poddu_piety years = 6 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_501
+		ai_chance = { factor = 35 }
+		piety = 35
+		prestige = 30
+		capital_scope = { add_province_modifier = { name = c4_pm_wulla_poddu_calm years = 6 } }
+		add_character_modifier = { name = ateoe_u2_pgb_mod_marapu_measured_hush years = 6 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_501
+		ai_chance = { factor = 20 }
+		wealth = 65
+		piety = -50
+		prestige = -20
+	}
+}
+
+# 502: NEW M02 ateoe_u2_pgb_marapu_hinggi_shroud
+character_event = {
+	id = ateoe_u2_pgb.502
+	title = EVTTITLE_ATEOE_U2_PGB_502
+	desc = EVTDESC_ATEOE_U2_PGB_502
+	picture = GFX_evt_ateoe_c4_marapu
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_502
+		ai_chance = { factor = 45 }
+		wealth = -45
+		prestige = 120
+		piety = 50
+		add_character_modifier = { name = ateoe_u2_pgb_mod_marapu_hinggi_splendor years = 7 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_502
+		ai_chance = { factor = 35 }
+		wealth = -20
+		prestige = 55
+		add_character_modifier = { name = ateoe_u2_pgb_mod_marapu_kabisu_cloth years = 7 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_502
+		ai_chance = { factor = 20 }
+		wealth = 50
+		prestige = -35
+		piety = -30
+	}
+}
+
+# 503: NEW M02 ateoe_u2_pgb_marapu_nyale_tide
+character_event = {
+	id = ateoe_u2_pgb.503
+	title = EVTTITLE_ATEOE_U2_PGB_503
+	desc = EVTDESC_ATEOE_U2_PGB_503
+	picture = GFX_evt_ateoe_c4_marapu
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_503
+		ai_chance = { factor = 45 }
+		wealth = -30
+		piety = 60
+		capital_scope = { add_province_modifier = { name = ateoe_u2_pgb_mod_marapu_guarded_corn years = 7 } }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_503
+		ai_chance = { factor = 35 }
+		prestige = 75
+		piety = -15
+		add_character_modifier = { name = ateoe_u2_pgb_mod_marapu_fierce_riders years = 7 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_503
+		ai_chance = { factor = 20 }
+		wealth = -40
+		economy_techpoints = 15
+		add_character_modifier = { name = ateoe_u2_pgb_mod_marapu_sago_stores years = 6 }
+	}
+}
+
+# =========================================================================
+# 6. SAIYASAT / SAIYASAT_REFORMED (601 - 603)
+# =========================================================================
+
+# 601: Wired to ateoe_th_dec_hun_phayon
+character_event = {
+	id = ateoe_u2_pgb.601
+	title = EVTTITLE_ATEOE_U2_PGB_601
+	desc = EVTDESC_ATEOE_U2_PGB_601
+	picture = GFX_evt_pagan_artifacts
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_601
+		ai_chance = { factor = 45 }
+		clr_character_flag = ateoe_u2_pgb_hun_phayon_busy
+		if = { limit = { NOT = { has_artifact = ateoe_art_hun_phayon } } add_artifact = ateoe_art_hun_phayon }
+		add_character_modifier = { name = ateoe_u2_pgb_mod_saiyasat_red_watch years = 8 }
+		piety = 30
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_601
+		ai_chance = { factor = 35 }
+		clr_character_flag = ateoe_u2_pgb_hun_phayon_busy
+		if = { limit = { NOT = { has_artifact = ateoe_art_hun_phayon } } add_artifact = ateoe_art_hun_phayon }
+		add_character_modifier = { name = ateoe_u2_pgb_mod_saiyasat_iron_effigy years = 8 }
+		prestige = 40
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_601
+		ai_chance = { factor = 20 }
+		clr_character_flag = ateoe_u2_pgb_hun_phayon_busy
+		if = { limit = { NOT = { has_artifact = ateoe_art_hun_phayon } } add_artifact = ateoe_art_hun_phayon }
+		wealth = 45
+		piety = -35
+		add_character_modifier = { name = ateoe_u2_pgb_mod_saiyasat_whispered_lodge years = 6 }
+	}
+}
+
+# 602: NEW M02 ateoe_u2_pgb_saiyasat_phi_ta_khon
+character_event = {
+	id = ateoe_u2_pgb.602
+	title = EVTTITLE_ATEOE_U2_PGB_602
+	desc = EVTDESC_ATEOE_U2_PGB_602
+	picture = GFX_evt_ateoe_c2_lantern_night
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_602
+		ai_chance = { factor = 45 }
+		wealth = -25
+		prestige = 75
+		piety = 45
+		capital_scope = { add_province_modifier = { name = ateoe_u2_pgb_mod_saiyasat_phi_ta_khon_rain years = 7 } }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_602
+		ai_chance = { factor = 35 }
+		piety = 35
+		add_character_modifier = { name = ateoe_u2_pgb_mod_saiyasat_mask_scouts years = 7 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_602
+		ai_chance = { factor = 20 }
+		wealth = 50
+		piety = -40
+		capital_scope = { add_province_modifier = { name = ateoe_u2_pgb_mod_saiyasat_soured_festival years = 5 } }
+	}
+}
+
+# 603: NEW M02 ateoe_u2_pgb_saiyasat_wai_khru
+character_event = {
+	id = ateoe_u2_pgb.603
+	title = EVTTITLE_ATEOE_U2_PGB_603
+	desc = EVTDESC_ATEOE_U2_PGB_603
+	picture = GFX_evt_magic_ritual
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_603
+		ai_chance = { factor = 45 }
+		wealth = -30
+		piety = 60
+		if = { limit = { trait = ateoe_th_khong_sueam } remove_trait = ateoe_th_khong_sueam }
+		add_character_modifier = { name = ateoe_u2_pgb_mod_saiyasat_takrut_guard years = 7 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_603
+		ai_chance = { factor = 35 }
+		prestige = 65
+		military_techpoints = 15
+		add_character_modifier = { name = ateoe_u2_pgb_mod_saiyasat_pu_pakam_rope years = 7 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_603
+		ai_chance = { factor = 20 }
+		wealth = 35
+		prestige = 25
+		piety = -25
+		add_character_modifier = { name = ateoe_u2_pgb_mod_saiyasat_strict_taboo years = 6 }
+	}
+}
+
+# =========================================================================
+# 7. SARNA / SARNA_REFORMED (701 - 703)
+# =========================================================================
+
+# 701: NEW M02 ateoe_u2_pgb_sarna_sarhul_blossoms
+character_event = {
+	id = ateoe_u2_pgb.701
+	title = EVTTITLE_ATEOE_U2_PGB_701
+	desc = EVTDESC_ATEOE_U2_PGB_701
+	picture = GFX_evt_mysterious_forest
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_701
+		ai_chance = { factor = 45 }
+		wealth = -30
+		piety = 70
+		capital_scope = { add_province_modifier = { name = ateoe_u2_pgb_mod_sarna_sarhul_rain years = 7 } }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_701
+		ai_chance = { factor = 35 }
+		wealth = -20
+		economy_techpoints = 20
+		capital_scope = { add_province_modifier = { name = ateoe_u2_pgb_mod_sarna_red_bunds years = 7 } }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_701
+		ai_chance = { factor = 20 }
+		wealth = 45
+		piety = -40
+		prestige = -15
+	}
+}
+
+# 702: NEW M02 ateoe_u2_pgb_sarna_karam_vigil
+character_event = {
+	id = ateoe_u2_pgb.702
+	title = EVTTITLE_ATEOE_U2_PGB_702
+	desc = EVTDESC_ATEOE_U2_PGB_702
+	picture = GFX_evt_tribal_shrine
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_702
+		ai_chance = { factor = 45 }
+		wealth = -20
+		prestige = 80
+		piety = 45
+		add_character_modifier = { name = ateoe_u2_pgb_mod_sarna_karam_kinship years = 7 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_702
+		ai_chance = { factor = 35 }
+		piety = 75
+		prestige = -10
+		add_character_modifier = { name = ateoe_u2_pgb_mod_sarna_pure_akhra years = 7 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_702
+		ai_chance = { factor = 20 }
+		wealth = 45
+		piety = -30
+		economy_techpoints = 10
+	}
+}
+
+# 703: NEW M02 ateoe_u2_pgb_sarna_diku_boundary
+character_event = {
+	id = ateoe_u2_pgb.703
+	title = EVTTITLE_ATEOE_U2_PGB_703
+	desc = EVTDESC_ATEOE_U2_PGB_703
+	picture = GFX_evt_tribal_lands
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_PGB_703
+		ai_chance = { factor = 45 }
+		prestige = 75
+		piety = 70
+		capital_scope = { add_province_modifier = { name = ateoe_u2_pgb_mod_sarna_jal_jangal years = 8 } }
+		add_character_modifier = { name = ateoe_u2_pgb_mod_sarna_grove_warden years = 7 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_PGB_703
+		ai_chance = { factor = 35 }
+		wealth = 35
+		military_techpoints = 15
+		piety = -15
+		add_character_modifier = { name = ateoe_u2_pgb_mod_sarna_seam_toll years = 6 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_PGB_703
+		ai_chance = { factor = 20 }
+		wealth = 85
+		piety = -65
+		prestige = -25
+		capital_scope = { add_province_modifier = { name = ateoe_u2_pgb_mod_sarna_scarred_ridge years = 6 } }
+	}
+}

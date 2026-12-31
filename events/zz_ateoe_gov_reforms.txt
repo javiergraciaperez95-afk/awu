@@ -1,0 +1,220 @@
+# ============================================================================
+# A World Unmade-- Dynamic Constitutional Reform Hub
+# Strictly anchors primary_title flags BEFORE calling set_government_type so
+# ValidateGovernment() never snaps back and heirs inherit cleanly!
+# ============================================================================
+namespace = ateoe_gov
+
+# ateoe_gov.500: Constitutional Reform Hub (Router by Regional Sphere)
+character_event = {
+	id = ateoe_gov.500
+	desc = EVTDESC_ateoe_gov_500
+	picture = GFX_evt_ateoe_gov_tongzhi_edict
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	# --- Sinic Sphere Reforms ---
+	option = { # Adopt Five-Yuan Constitutional Republic
+		name = EVTOPTA_ateoe_gov_500
+		trigger = {
+			OR = {
+				government = chinese_mandate_government
+				government = sinic_bureaucracy_government
+				government = industrial_syndicate_government
+				government = vanguard_party_government
+				government = feudal_government
+			}
+			NOT = { government = five_yuan_republic_government }
+			OR = {
+				culture_group = han
+				culture_group = viet
+				culture_group = korean
+				is_bureaucratic_religion = yes
+				religion = lixian
+			}
+		}
+		wealth = -150
+		prestige = -400
+		primary_title = {
+			ateoe_clear_all_gov_title_flags_effect = yes
+			set_title_flag = ateoe_five_yuan_republic
+		}
+		set_government_type = five_yuan_republic_government
+		add_character_modifier = { name = ateoe_reform_turmoil duration = 1825 }
+		any_vassal = { opinion = { modifier = opinion_ateoe_constitutional_reform who = ROOT } }
+	}
+
+	option = { # Reorganize into an Industrial Syndicate
+		name = EVTOPTB_ateoe_gov_500
+		trigger = {
+			OR = {
+				government = chinese_mandate_government
+				government = sinic_bureaucracy_government
+				government = five_yuan_republic_government
+				government = vanguard_party_government
+				government = feudal_government
+			}
+			NOT = { government = industrial_syndicate_government }
+			OR = {
+				culture_group = han
+				culture_group = viet
+				culture_group = korean
+				culture_group = dal_nevostochnyy
+				is_bureaucratic_religion = yes
+			}
+		}
+		wealth = -150
+		prestige = -400
+		primary_title = {
+			ateoe_clear_all_gov_title_flags_effect = yes
+			set_title_flag = ateoe_industrial_syndicate
+		}
+		set_government_type = industrial_syndicate_government
+		add_character_modifier = { name = ateoe_reform_turmoil duration = 1825 }
+		any_vassal = { opinion = { modifier = opinion_ateoe_constitutional_reform who = ROOT } }
+	}
+
+	option = { # Establish a Vanguard Party-State
+		name = EVTOPTC_ateoe_gov_500
+		trigger = {
+			OR = {
+				government = chinese_mandate_government
+				government = sinic_bureaucracy_government
+				government = five_yuan_republic_government
+				government = industrial_syndicate_government
+				government = cossack_voisko_government
+				government = feudal_government
+			}
+			NOT = { government = vanguard_party_government }
+			OR = {
+				culture_group = han
+				culture_group = korean
+				culture_group = viet
+				culture_group = dal_nevostochnyy
+				religion = remembrancer
+				is_bureaucratic_religion = yes
+			}
+		}
+		wealth = -150
+		prestige = -400
+		primary_title = {
+			ateoe_clear_all_gov_title_flags_effect = yes
+			set_title_flag = ateoe_vanguard_state
+		}
+		set_government_type = vanguard_party_government
+		add_character_modifier = { name = ateoe_reform_turmoil duration = 1825 }
+		any_vassal = { opinion = { modifier = opinion_ateoe_constitutional_reform who = ROOT } }
+	}
+
+	option = { # Restore Classical Sinic Bureaucracy
+		name = EVTOPTD_ateoe_gov_500
+		trigger = {
+			OR = {
+				government = five_yuan_republic_government
+				government = industrial_syndicate_government
+				government = vanguard_party_government
+			}
+		}
+		wealth = -150
+		prestige = -400
+		primary_title = {
+			ateoe_clear_all_gov_title_flags_effect = yes
+			set_title_flag = ateoe_sinic_restored
+		}
+		set_government_type = sinic_bureaucracy_government
+		add_character_modifier = { name = ateoe_reform_turmoil duration = 1825 }
+		any_vassal = { opinion = { modifier = opinion_ateoe_constitutional_reform who = ROOT } }
+	}
+
+	# --- Indian Sphere Reforms (Paramount Raj <-> Sarkari Collectorate) ---
+	option = { # Reform into a Sarkari Bureaucratic Collectorate
+		name = EVTOPTE_ateoe_gov_500
+		trigger = {
+			government = indian_raj_government
+		}
+		wealth = -150
+		prestige = -400
+		primary_title = {
+			ateoe_clear_all_gov_title_flags_effect = yes
+			set_title_flag = ateoe_sarkari_collectorate
+			if = {
+				limit = {
+					NOR = {
+						has_law = sarkari_revenue_law_0
+						has_law = sarkari_revenue_law_1
+						has_law = sarkari_revenue_law_2
+						has_law = sarkari_revenue_law_3
+					}
+				}
+				add_law = { law = sarkari_revenue_law_1 opinion_effect = no }
+			}
+		}
+		set_government_type = sarkari_collectorate_government
+		add_character_modifier = { name = ateoe_reform_turmoil duration = 1825 }
+		any_vassal = { opinion = { modifier = opinion_ateoe_constitutional_reform who = ROOT } }
+	}
+
+	option = { # Crown a Paramount Maharaja Raj
+		name = EVTOPTF_ateoe_gov_500
+		trigger = {
+			government = sarkari_collectorate_government
+		}
+		wealth = -150
+		prestige = -400
+		primary_title = {
+			ateoe_clear_all_gov_title_flags_effect = yes
+			set_title_flag = ateoe_raj_realm
+		}
+		set_government_type = indian_raj_government
+		add_character_modifier = { name = ateoe_reform_turmoil duration = 1825 }
+		any_vassal = { opinion = { modifier = opinion_ateoe_constitutional_reform who = ROOT } }
+	}
+
+	# --- Japanese Sphere Direct Reform (Bakuhan <-> Ritsuryo) ---
+	option = { # Proclaim the Ritsuryo Imperial Court Restoration
+		name = EVTOPTG_ateoe_gov_500
+		trigger = {
+			government = bakuhan_government
+		}
+		wealth = -150
+		prestige = -400
+		primary_title = {
+			ateoe_clear_all_gov_title_flags_effect = yes
+			set_title_flag = ateoe_ritsuryo_court
+			add_law = { law = yamato_dual_power_law_0 opinion_effect = no }
+		}
+		set_government_type = ritsuryo_government
+		add_character_modifier = { name = ateoe_reform_turmoil duration = 1825 }
+		any_vassal = { opinion = { modifier = opinion_ateoe_constitutional_reform who = ROOT } }
+	}
+
+	option = { # Restore the Warrior Bakuhan Shogunate
+		name = EVTOPTH_ateoe_gov_500
+		trigger = {
+			government = ritsuryo_government
+		}
+		wealth = -150
+		prestige = -400
+		any_demesne_title = {
+			clr_title_flag = ateoe_ritsuryo_court
+		}
+		any_realm_lord = {
+			any_demesne_title = {
+				clr_title_flag = ateoe_ritsuryo_court
+			}
+		}
+		primary_title = {
+			ateoe_clear_all_gov_title_flags_effect = yes
+			set_title_flag = ateoe_bakuhan_realm
+			add_law = { law = yamato_dual_power_law_3 opinion_effect = no }
+		}
+		set_government_type = bakuhan_government
+		add_character_modifier = { name = ateoe_reform_turmoil duration = 1825 }
+		any_vassal = { opinion = { modifier = opinion_ateoe_constitutional_reform who = ROOT } }
+	}
+
+	option = { # Preserve the current constitutional order
+		name = EVTOPTI_ateoe_gov_500
+		ai_chance = { factor = 100 }
+	}
+}

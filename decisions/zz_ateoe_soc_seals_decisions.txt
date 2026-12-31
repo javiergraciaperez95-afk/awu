@@ -1,0 +1,367 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_soc_seals_decisions.txt)
+
+society_decisions = {
+	ateoe_seals_secret_congress = {
+		is_in_society = yes
+		ai_check_interval = 120
+		potential = {
+			society_member_of = ateoe_parlor_seals
+			society_rank == 4
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_seals_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_seals_cd_congress } }
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			society_currency >= 600
+		}
+		effect = {
+			change_society_currency = -600
+			custom_tooltip = { text = ateoe_seals_secret_congress_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_seals_cd_congress years = 8 hidden = yes }
+				character_event = { id = ateoe_soc_seals.70 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.05 }
+	}
+
+	ateoe_soc_seals_read_chronicle = {
+		is_in_society = yes
+		ai_check_interval = 120
+		potential = {
+			society_member_of = ateoe_parlor_seals
+			society_rank >= 1
+		}
+		allow = {
+			custom_tooltip = {
+				text = ateoe_seals_cd_tt
+				hidden_trigger = { NOT = { has_character_modifier = ateoe_seals_cd_chronicle } }
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+		}
+		effect = {
+			custom_tooltip = { text = ateoe_soc_seals_read_chronicle_tt }
+			hidden_effect = {
+				add_character_modifier = { name = ateoe_seals_cd_chronicle years = 5 hidden = yes }
+				character_event = { id = ateoe_soc_seals.300 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.02 }
+	}
+}
+
+targeted_decisions = {
+	ateoe_seals_salon_whisper = {
+		is_in_society = yes
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 60
+		from_potential = {
+			society_member_of = ateoe_parlor_seals
+			society_rank = { society = ateoe_parlor_seals rank >= 1 }
+			prisoner = no
+			is_adult = yes
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			is_within_diplo_range = FROM
+		}
+		allow = {
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 75
+				custom_tooltip = {
+					text = ateoe_seals_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = ateoe_seals_cd_whisper } }
+				}
+			}
+		}
+		effect = {
+			save_event_target_as = seals_whisper_target
+			FROM = {
+				change_society_currency = -75
+				custom_tooltip = { text = ateoe_seals_salon_whisper_tt }
+				hidden_effect = {
+					add_character_modifier = { name = ateoe_seals_cd_whisper years = 4 hidden = yes }
+					character_event = { id = ateoe_soc_seals.10 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.08 }
+	}
+
+	ateoe_seals_smooth_tensions = {
+		is_in_society = yes
+		filter = all
+		ai_target_filter = vassals
+		ai_check_interval = 60
+		from_potential = {
+			society_member_of = ateoe_parlor_seals
+			society_rank = { society = ateoe_parlor_seals rank >= 1 }
+			prisoner = no
+			is_adult = yes
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_adult = yes
+			prisoner = no
+			is_within_diplo_range = FROM
+		}
+		allow = {
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 60
+				custom_tooltip = {
+					text = ateoe_seals_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = ateoe_seals_cd_smooth } }
+				}
+			}
+		}
+		effect = {
+			save_event_target_as = seals_smooth_target
+			FROM = {
+				change_society_currency = -60
+				custom_tooltip = { text = ateoe_seals_smooth_tensions_tt }
+				hidden_effect = {
+					add_character_modifier = { name = ateoe_seals_cd_smooth years = 3 hidden = yes }
+					character_event = { id = ateoe_soc_seals.20 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.10 }
+	}
+
+	ateoe_seals_secret_pact = {
+		only_playable = yes
+		is_in_society = yes
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 84
+		from_potential = {
+			society_member_of = ateoe_parlor_seals
+			society_rank = { society = ateoe_parlor_seals rank >= 2 }
+			prisoner = no
+			is_adult = yes
+			is_playable = yes
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { war_with = FROM }
+			is_within_diplo_range = FROM
+		}
+		allow = {
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 160
+				custom_tooltip = {
+					text = ateoe_seals_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = ateoe_seals_cd_pact } }
+				}
+			}
+		}
+		effect = {
+			save_event_target_as = seals_pact_target
+			FROM = {
+				change_society_currency = -160
+				custom_tooltip = { text = ateoe_seals_secret_pact_tt }
+				hidden_effect = {
+					add_character_modifier = { name = ateoe_seals_cd_pact years = 6 hidden = yes }
+					character_event = { id = ateoe_soc_seals.30 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.06 }
+	}
+
+	ateoe_seals_plant_attache = {
+		is_in_society = yes
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 84
+		from_potential = {
+			society_member_of = ateoe_parlor_seals
+			society_rank = { society = ateoe_parlor_seals rank >= 2 }
+			prisoner = no
+			is_adult = yes
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			is_within_diplo_range = FROM
+		}
+		allow = {
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 150
+				custom_tooltip = {
+					text = ateoe_seals_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = ateoe_seals_cd_attache } }
+				}
+			}
+		}
+		effect = {
+			save_event_target_as = seals_attache_target
+			FROM = {
+				change_society_currency = -150
+				custom_tooltip = { text = ateoe_seals_plant_attache_tt }
+				hidden_effect = {
+					add_character_modifier = { name = ateoe_seals_cd_attache years = 6 hidden = yes }
+					character_event = { id = ateoe_soc_seals.40 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.06 }
+	}
+
+	ateoe_seals_mediate_war = {
+		is_in_society = yes
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 96
+		from_potential = {
+			society_member_of = ateoe_parlor_seals
+			society_rank = { society = ateoe_parlor_seals rank >= 3 }
+			prisoner = no
+			is_adult = yes
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_playable = yes
+			war = yes
+			is_within_diplo_range = FROM
+		}
+		allow = {
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 300
+				custom_tooltip = {
+					text = ateoe_seals_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = ateoe_seals_cd_mediate } }
+				}
+			}
+		}
+		effect = {
+			save_event_target_as = seals_war_target
+			FROM = {
+				change_society_currency = -300
+				custom_tooltip = { text = ateoe_seals_mediate_war_tt }
+				hidden_effect = {
+					add_character_modifier = { name = ateoe_seals_cd_mediate years = 7 hidden = yes }
+					character_event = { id = ateoe_soc_seals.50 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.04 }
+	}
+
+	ateoe_seals_fabricate_accord = {
+		is_in_society = yes
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 96
+		from_potential = {
+			society_member_of = ateoe_parlor_seals
+			society_rank = { society = ateoe_parlor_seals rank >= 3 }
+			prisoner = no
+			is_adult = yes
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			is_within_diplo_range = FROM
+		}
+		allow = {
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 320
+				wealth >= 50
+				custom_tooltip = {
+					text = ateoe_seals_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = ateoe_seals_cd_accord } }
+				}
+			}
+		}
+		effect = {
+			save_event_target_as = seals_accord_target
+			FROM = {
+				change_society_currency = -320
+				wealth = -50
+				custom_tooltip = { text = ateoe_seals_fabricate_accord_tt }
+				hidden_effect = {
+					add_character_modifier = { name = ateoe_seals_cd_accord years = 8 hidden = yes }
+					character_event = { id = ateoe_soc_seals.60 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.04 }
+	}
+
+	ateoe_seals_broker_truce = {
+		is_in_society = yes
+		filter = all
+		ai_target_filter = independent_rulers
+		ai_check_interval = 96
+		from_potential = {
+			society_member_of = ateoe_parlor_seals
+			society_rank = { society = ateoe_parlor_seals rank >= 3 }
+			prisoner = no
+			is_adult = yes
+		}
+		potential = {
+			NOT = { character = FROM }
+			is_playable = yes
+			war = yes
+			NOT = { war_with = FROM }
+			is_within_diplo_range = FROM
+		}
+		allow = {
+			FROM = {
+				NOT = { trait = incapable }
+				society_currency >= 240
+				wealth >= 40
+				custom_tooltip = {
+					text = ateoe_seals_cd_tt
+					hidden_trigger = { NOT = { has_character_modifier = ateoe_seals_cd_truce } }
+				}
+			}
+		}
+		effect = {
+			save_event_target_as = seals_truce_target
+			FROM = {
+				change_society_currency = -240
+				wealth = -40
+				custom_tooltip = { text = ateoe_seals_broker_truce_tt }
+				hidden_effect = {
+					add_character_modifier = { name = ateoe_seals_cd_truce years = 6 hidden = yes }
+					character_event = { id = ateoe_soc_seals.80 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = { factor = 0.04 }
+	}
+}

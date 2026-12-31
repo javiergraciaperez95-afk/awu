@@ -1,0 +1,6536 @@
+# ATEO Expanded - unique faith mechanics, Abrahamic and Zoroastrian group (zz_ateoe_uniq_abr_*).
+# Namespace ateoe_uniq_abr. 10-13 renewalist, 20-21 salafi, 30-34 hui, 40-42 nusantara, 50-53 kebatinan,
+# 60-62 shiite, 70-71 bani, 80-81 kan_imam_san, 90-91 jewish, 100-102 zoroastrian, 110-113 mazdaki.
+
+namespace = ateoe_uniq_abr
+
+character_event = {
+	id = ateoe_uniq_abr.10
+	desc = ateoe_uniq_abr_10_desc
+	picture = GFX_evt_scientist
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_10_a
+		set_character_flag = ateoe_uniq_abr_ren_open
+		add_character_modifier = { name = ateoe_uniq_abr_ren_open duration = -1 }
+		piety = 20
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.11 days = 730 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_10_b
+		set_character_flag = ateoe_uniq_abr_ren_closed
+		add_character_modifier = { name = ateoe_uniq_abr_ren_closed duration = -1 }
+		piety = 40
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.12 days = 730 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.11
+	desc = ateoe_uniq_abr_11_desc
+	picture = GFX_evt_muslim_talk_table
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = ateoe_uniq_abr_ren_open
+	}
+	option = {
+		name = ateoe_uniq_abr_11_a
+		random_list = {
+			60 = {
+				modifier = { factor = 1.35 stewardship = 13 }
+				modifier = { factor = 1.2 trait = diligent }
+				prestige = 60
+			change_learning = 1
+			}
+			40 = { piety = -30
+			prestige = -20 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_11_b
+		scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		prestige = 15
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.12
+	desc = ateoe_uniq_abr_12_desc
+	picture = GFX_evt_burning_house_arabic
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = ateoe_uniq_abr_ren_closed
+	}
+	option = {
+		name = ateoe_uniq_abr_12_a
+		piety = 40
+		change_learning = -1
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_12_b
+		prestige = 30
+		piety = -20
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.13
+	desc = ateoe_uniq_abr_13_desc
+	picture = GFX_evt_council_arabic
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_13_a
+		clr_character_flag = ateoe_uniq_abr_ren_open
+		clr_character_flag = ateoe_uniq_abr_ren_closed
+		remove_character_modifier = ateoe_uniq_abr_ren_open
+		remove_character_modifier = ateoe_uniq_abr_ren_closed
+		piety = 20
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.20
+	desc = ateoe_uniq_abr_20_desc
+	picture = GFX_evt_muslim_market_mosque
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_20_a
+		random_courtier = {
+			limit = { is_adult = yes prisoner = no religion = ROOT }
+			set_character_flag = ateoe_uniq_abr_muhtasib
+			piety = 30
+		}
+		add_character_modifier = { name = ateoe_uniq_abr_hisbah years = 10 }
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.21 days = 365 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_20_b
+		random_courtier = {
+			limit = { is_adult = yes prisoner = no religion = ROOT }
+			set_character_flag = ateoe_uniq_abr_muhtasib
+		}
+		add_character_modifier = { name = ateoe_uniq_abr_hisbah_soft years = 10 }
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.21 days = 365 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.21
+	desc = ateoe_uniq_abr_21_desc
+	picture = GFX_evt_judged_by_ruler
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_21_a
+		piety = 50
+		add_character_modifier = { name = ateoe_uniq_abr_sal_zeal years = 4 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_21_b
+		prestige = 25
+		piety = -20
+		remove_character_modifier = ateoe_uniq_abr_hisbah
+		remove_character_modifier = ateoe_uniq_abr_hisbah_soft
+		random_courtier = {
+			limit = { has_character_flag = ateoe_uniq_abr_muhtasib }
+			clr_character_flag = ateoe_uniq_abr_muhtasib
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.30
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_character_flag = ateoe_uniq_abr_hui_t2 }
+			character_event = { id = ateoe_uniq_abr.33 }
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_uniq_abr_hui_t1 }
+			character_event = { id = ateoe_uniq_abr.32 }
+		}
+		else = {
+			character_event = { id = ateoe_uniq_abr.31 }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.31
+	desc = ateoe_uniq_abr_31_desc
+	picture = GFX_evt_charity
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_31_a
+		set_character_flag = ateoe_uniq_abr_hui_t1
+		remove_character_modifier = ateoe_uniq_abr_hui_t1
+		add_character_modifier = { name = ateoe_uniq_abr_hui_t1 years = 15 }
+		piety = 20
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_31_b
+		set_character_flag = ateoe_uniq_abr_hui_t1
+		remove_character_modifier = ateoe_uniq_abr_hui_t1
+		add_character_modifier = { name = ateoe_uniq_abr_hui_t1 years = 15 }
+		prestige = 20
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.32
+	desc = ateoe_uniq_abr_32_desc
+	picture = GFX_evt_muslim_book
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_32_a
+		clr_character_flag = ateoe_uniq_abr_hui_t1
+		set_character_flag = ateoe_uniq_abr_hui_t2
+		remove_character_modifier = ateoe_uniq_abr_hui_t2
+		add_character_modifier = { name = ateoe_uniq_abr_hui_t2 years = 15 }
+		remove_character_modifier = ateoe_uniq_abr_hui_t1
+		piety = 30
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_32_b
+		clr_character_flag = ateoe_uniq_abr_hui_t1
+		set_character_flag = ateoe_uniq_abr_hui_t2
+		add_character_modifier = { name = ateoe_uniq_abr_hui_t2 years = 15 }
+		remove_character_modifier = ateoe_uniq_abr_hui_t1
+		change_learning = 1
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.33
+	desc = ateoe_uniq_abr_33_desc
+	picture = GFX_evt_chinese_thinkers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_33_a
+		clr_character_flag = ateoe_uniq_abr_hui_t2
+		set_character_flag = ateoe_uniq_abr_hui_t3
+		remove_character_modifier = ateoe_uniq_abr_hui_t2
+		add_character_modifier = { name = ateoe_uniq_abr_hui_t3 years = 15 }
+		prestige = 100
+		piety = 50
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.34 days = 5475 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_33_b
+		clr_character_flag = ateoe_uniq_abr_hui_t2
+		set_character_flag = ateoe_uniq_abr_hui_t3
+		remove_character_modifier = ateoe_uniq_abr_hui_t2
+		add_character_modifier = { name = ateoe_uniq_abr_hui_t3_quiet years = 15 }
+		piety = 80
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.34 days = 5475 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.34
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		clr_character_flag = ateoe_uniq_abr_hui_t3
+		clr_character_flag = ateoe_uniq_abr_hui_t2
+		clr_character_flag = ateoe_uniq_abr_hui_t1
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.40
+	desc = ateoe_uniq_abr_40_desc
+	picture = GFX_evt_monk_muslim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_40_a
+		set_character_flag = ateoe_uniq_abr_tarekat
+		add_character_modifier = { name = ateoe_uniq_abr_tarekat_qadiri duration = -1 }
+		piety = 30
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.41 days = 1825 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_40_b
+		set_character_flag = ateoe_uniq_abr_tarekat
+		add_character_modifier = { name = ateoe_uniq_abr_tarekat_naqsy duration = -1 }
+		piety = 30
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.41 days = 1825 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_40_c
+		set_character_flag = ateoe_uniq_abr_tarekat
+		add_character_modifier = { name = ateoe_uniq_abr_tarekat_syatt duration = -1 }
+		piety = 30
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.41 days = 1825 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.41
+	desc = ateoe_uniq_abr_41_desc
+	picture = GFX_evt_muslim_talk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = ateoe_uniq_abr_tarekat
+	}
+	option = {
+		name = ateoe_uniq_abr_41_a
+		random_list = {
+			60 = {
+				modifier = { factor = 1.35 stewardship = 13 }
+				modifier = { factor = 1.2 trait = diligent }
+				prestige = 60
+			piety = 20
+			}
+			40 = { prestige = -30 }
+		}
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.42 days = 5475 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_41_b
+		piety = 40
+		change_learning = 1
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.42 days = 5475 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.42
+	desc = ateoe_uniq_abr_42_desc
+	picture = GFX_evt_secluded_in_prayer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = ateoe_uniq_abr_tarekat
+	}
+	option = {
+		name = ateoe_uniq_abr_42_a
+		piety = 60
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_42_b
+		clr_character_flag = ateoe_uniq_abr_tarekat
+		remove_character_modifier = ateoe_uniq_abr_tarekat_qadiri
+		remove_character_modifier = ateoe_uniq_abr_tarekat_naqsy
+		remove_character_modifier = ateoe_uniq_abr_tarekat_syatt
+		prestige = 20
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.50
+	desc = ateoe_uniq_abr_50_desc
+	picture = GFX_evt_depopulated_town
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_50_a
+		hidden_tooltip = {
+			random_list = {
+				40 = { character_event = { id = ateoe_uniq_abr.51 days = 2 } }
+				35 = { character_event = { id = ateoe_uniq_abr.52 days = 2 } }
+				25 = { character_event = { id = ateoe_uniq_abr.53 days = 2 } }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_50_b
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_site }
+			add_province_modifier = { name = ateoe_uniq_abr_keb_sacred_ruin years = 15 }
+		}
+		piety = 40
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.51
+	desc = ateoe_uniq_abr_51_desc
+	picture = GFX_evt_meditating_in_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_51_a
+		add_character_modifier = { name = ateoe_uniq_abr_keb_wahyu years = 10 }
+		piety = 40
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_51_b
+		add_character_modifier = { name = ateoe_uniq_abr_keb_wahyu_open years = 10 }
+		prestige = 80
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.52
+	desc = ateoe_uniq_abr_52_desc
+	picture = GFX_evt_whispers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_52_a
+		scaled_wealth = { value = -0.1 min = -8 max = -50 }
+		piety = 30
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_ruins_site }
+			add_province_modifier = { name = ateoe_uniq_abr_keb_sacred_ruin years = 15 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_52_b
+		prestige = 20
+		piety = -30
+		add_character_modifier = { name = ateoe_uniq_abr_keb_spirit_anger years = 5 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.53
+	desc = ateoe_uniq_abr_53_desc
+	picture = GFX_evt_secluded_in_prayer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_53_a
+		piety = 20
+		scaled_wealth = { value = -0.05 min = -4 max = -25 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.60
+	desc = ateoe_uniq_abr_60_desc
+	picture = GFX_evt_secret_ceremony
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_60_a
+		set_character_flag = ateoe_uniq_abr_taqiyya
+		add_character_modifier = { name = ateoe_uniq_abr_shi_taqiyya duration = -1 }
+		piety = -20
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.61 days = 1000 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_60_b
+		piety = 30
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.61
+	desc = ateoe_uniq_abr_61_desc
+	picture = GFX_evt_dark_prayer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = ateoe_uniq_abr_taqiyya
+	}
+	option = {
+		name = ateoe_uniq_abr_61_a
+		random_list = {
+			75 = {
+				modifier = { factor = 1.35 learning = 12 }
+				modifier = { factor = 1.2 trait = zealous }
+				piety = 60
+			}
+			25 = { piety = 20
+			prestige = -50 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_61_b
+		clr_character_flag = ateoe_uniq_abr_taqiyya
+		remove_character_modifier = ateoe_uniq_abr_shi_taqiyya
+		add_character_modifier = { name = ateoe_uniq_abr_shi_open years = 6 }
+		piety = 80
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_61_c
+		piety = -30
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.62
+	desc = ateoe_uniq_abr_62_desc
+	picture = GFX_evt_cathedral_muslim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_62_a
+		clr_character_flag = ateoe_uniq_abr_taqiyya
+		remove_character_modifier = ateoe_uniq_abr_shi_taqiyya
+		add_character_modifier = { name = ateoe_uniq_abr_shi_open years = 6 }
+		piety = 70
+		prestige = 40
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.70
+	desc = ateoe_uniq_abr_70_desc
+	picture = GFX_evt_china_famine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_70_a
+		random_realm_province = {
+			limit = {
+				OR = {
+					has_province_modifier = ateoe_ds_flood
+					has_province_modifier = ateoe_ds_drought
+					has_province_modifier = ateoe_ds_locust
+					has_province_modifier = ateoe_ds_typhoon
+					has_province_modifier = ateoe_ds_tsunami
+					has_province_modifier = ateoe_ds_quake
+					has_province_modifier = ateoe_ds_miasma
+					has_province_modifier = ateoe_ds_acidrain
+				}
+			}
+			save_event_target_as = ateoe_uniq_abr_ban_prov
+			if = { limit = { has_province_modifier = ateoe_ds_flood } remove_province_modifier = ateoe_ds_flood }
+			if = { limit = { has_province_modifier = ateoe_ds_drought } remove_province_modifier = ateoe_ds_drought }
+			if = { limit = { has_province_modifier = ateoe_ds_locust } remove_province_modifier = ateoe_ds_locust }
+			if = { limit = { has_province_modifier = ateoe_ds_typhoon } remove_province_modifier = ateoe_ds_typhoon }
+			if = { limit = { has_province_modifier = ateoe_ds_tsunami } remove_province_modifier = ateoe_ds_tsunami }
+			if = { limit = { has_province_modifier = ateoe_ds_quake } remove_province_modifier = ateoe_ds_quake }
+			if = { limit = { has_province_modifier = ateoe_ds_miasma } remove_province_modifier = ateoe_ds_miasma }
+			if = { limit = { has_province_modifier = ateoe_ds_acidrain } remove_province_modifier = ateoe_ds_acidrain }
+			add_province_modifier = { name = ateoe_uniq_abr_ban_peace years = 10 }
+		}
+		add_character_modifier = { name = ateoe_uniq_abr_ban_table years = 8 }
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.71 days = 10 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_70_b
+		piety = 40
+		prestige = 15
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.71
+	desc = ateoe_uniq_abr_71_desc
+	picture = GFX_evt_feast_arabic
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_modifier = ateoe_uniq_abr_ban_table
+	}
+	option = {
+		name = ateoe_uniq_abr_71_a
+		prestige = 40
+		piety = 30
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_71_b
+		piety = 40
+		prestige = -20
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.80
+	desc = ateoe_uniq_abr_80_desc
+	picture = GFX_evt_courtiers_talking
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_80_a
+		random_courtier = {
+			limit = { is_adult = yes prisoner = no religion = ROOT }
+			set_character_flag = ateoe_uniq_abr_oknha
+			piety = 20
+		}
+		add_character_modifier = { name = ateoe_uniq_abr_kan_oknha years = 10 }
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.81 days = 540 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_80_b
+		random_courtier = {
+			limit = { is_adult = yes prisoner = no religion = ROOT }
+			set_character_flag = ateoe_uniq_abr_oknha
+		}
+		add_character_modifier = { name = ateoe_uniq_abr_kan_oknha_young years = 10 }
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.81 days = 540 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.81
+	desc = ateoe_uniq_abr_81_desc
+	picture = GFX_evt_teaching_moment
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		OR = { has_character_modifier = ateoe_uniq_abr_kan_oknha has_character_modifier = ateoe_uniq_abr_kan_oknha_young }
+	}
+	option = {
+		name = ateoe_uniq_abr_81_a
+		prestige = 40
+		piety = 20
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_81_b
+		piety = 50
+		prestige = 20
+		change_learning = 1
+		clr_character_flag = ateoe_uniq_abr_oknha_pending
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_81_c
+		piety = -40
+		prestige = -20
+		remove_character_modifier = ateoe_uniq_abr_kan_oknha
+		remove_character_modifier = ateoe_uniq_abr_kan_oknha_young
+		random_courtier = {
+			limit = { has_character_flag = ateoe_uniq_abr_oknha }
+			clr_character_flag = ateoe_uniq_abr_oknha
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.90
+	desc = ateoe_uniq_abr_90_desc
+	picture = GFX_evt_synagogue
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_90_a
+		set_character_flag = ateoe_uniq_abr_shmita
+		add_character_modifier = { name = ateoe_uniq_abr_jew_shmita years = 1 }
+		piety = 40
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.91 days = 365 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_90_b
+		set_character_flag = ateoe_uniq_abr_shmita
+		add_character_modifier = { name = ateoe_uniq_abr_jew_shmita_light years = 1 }
+		piety = 20
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.91 days = 365 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_90_c
+		piety = -20
+		prestige = -10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.91
+	desc = ateoe_uniq_abr_91_desc
+	picture = GFX_evt_jewish_market
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = ateoe_uniq_abr_shmita
+	}
+	option = {
+		name = ateoe_uniq_abr_91_a
+		scaled_wealth = { value = -0.15 min = -12 max = -80 }
+		piety = 60
+		add_character_modifier = { name = ateoe_uniq_abr_jew_release years = 5 }
+		clr_character_flag = ateoe_uniq_abr_shmita
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_91_b
+		scaled_wealth = { value = 0.15 min = 12 max = 80 }
+		piety = 10
+		clr_character_flag = ateoe_uniq_abr_shmita
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.100
+	desc = ateoe_uniq_abr_100_desc
+	picture = GFX_evt_firey_silhouette_hf
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_100_a
+		set_character_flag = ateoe_uniq_abr_flame
+		add_character_modifier = { name = ateoe_uniq_abr_zor_flame duration = -1 }
+		piety = 40
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.101 days = 1100 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_100_b
+		set_character_flag = ateoe_uniq_abr_flame
+		add_character_modifier = { name = ateoe_uniq_abr_zor_flame_road duration = -1 }
+		piety = 20
+		prestige = 30
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.101 days = 1100 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.101
+	desc = ateoe_uniq_abr_101_desc
+	picture = GFX_evt_campfire_hf
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = ateoe_uniq_abr_flame
+	}
+	option = {
+		name = ateoe_uniq_abr_101_a
+		piety = 60
+		prestige = 30
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.102 days = 1800 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_101_b
+		scaled_wealth = { value = -0.1 min = -8 max = -50 }
+		piety = 30
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.102 days = 1800 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_101_c
+		trigger = {
+			has_global_flag = ateoe_conq_active
+		}
+		piety = 50
+		add_character_modifier = { name = ateoe_uniq_abr_zor_battle_fire years = 3 }
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.102 days = 1800 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_101_d
+		clr_character_flag = ateoe_uniq_abr_flame
+		remove_character_modifier = ateoe_uniq_abr_zor_flame
+		remove_character_modifier = ateoe_uniq_abr_zor_flame_road
+		piety = -50
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.102
+	desc = ateoe_uniq_abr_102_desc
+	picture = GFX_evt_sun_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		OR = { has_character_modifier = ateoe_uniq_abr_zor_flame has_character_modifier = ateoe_uniq_abr_zor_flame_road }
+	}
+	option = {
+		name = ateoe_uniq_abr_102_a
+		clr_character_flag = ateoe_uniq_abr_flame
+		remove_character_modifier = ateoe_uniq_abr_zor_flame
+		remove_character_modifier = ateoe_uniq_abr_zor_flame_road
+		add_character_modifier = { name = ateoe_uniq_abr_zor_flame_great duration = -1 }
+		piety = 100
+		prestige = 100
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_102_b
+		piety = 50
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.110
+	desc = ateoe_uniq_abr_110_desc
+	picture = GFX_evt_peasants
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_110_a
+		set_character_flag = ateoe_uniq_abr_granary
+		add_character_modifier = { name = ateoe_uniq_abr_maz_granary duration = -1 }
+		piety = 30
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.111 days = 1000 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_110_b
+		set_character_flag = ateoe_uniq_abr_granary
+		add_character_modifier = { name = ateoe_uniq_abr_maz_commune duration = -1 }
+		piety = 50
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.111 days = 1000 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.111
+	desc = ateoe_uniq_abr_111_desc
+	picture = GFX_evt_noble_haughty_talking_to_peasants
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = ateoe_uniq_abr_granary
+	}
+	option = {
+		name = ateoe_uniq_abr_111_a
+		prestige = 40
+		piety = 40
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.112 days = 730 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_111_b
+		scaled_wealth = { value = 0.15 min = 12 max = 80 }
+		piety = -30
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.112
+	desc = ateoe_uniq_abr_112_desc
+	picture = GFX_evt_council_quarrelling
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = ateoe_uniq_abr_granary
+	}
+	option = {
+		name = ateoe_uniq_abr_112_a
+		piety = 60
+		prestige = 20
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_uniq_abr_112_b
+		clr_character_flag = ateoe_uniq_abr_granary
+		remove_character_modifier = ateoe_uniq_abr_maz_granary
+		remove_character_modifier = ateoe_uniq_abr_maz_commune
+		piety = -30
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.113
+	desc = ateoe_uniq_abr_113_desc
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_uniq_abr_113_a
+		clr_character_flag = ateoe_uniq_abr_granary
+		remove_character_modifier = ateoe_uniq_abr_maz_granary
+		remove_character_modifier = ateoe_uniq_abr_maz_commune
+		piety = 20
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ATEO Expanded - Renewalist depth pack (ren2).
+
+character_event = {
+	id = ateoe_uniq_abr.251
+	title = ateoe_ren2_251_t
+	desc = ateoe_ren2_251_desc
+	picture = GFX_evt_state_diplomacy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = ateoe_ren2_audit_done
+	}
+	option = {
+		name = ateoe_ren2_251_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.252 days = 90 } }
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.252
+	title = ateoe_ren2_252_t
+	desc = ateoe_ren2_252_desc
+	picture = GFX_evt_tribal_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = ateoe_ren2_audit_done
+	}
+	immediate = {
+		random_list = {
+			25 = {
+				modifier = { factor = 1.35 diplomacy = 12 }
+				modifier = { factor = 1.2 trait = charitable }
+				set_character_flag = ateoe_ren2_shire_risk
+			}
+			75 = { clr_character_flag = ateoe_ren2_shire_risk }
+		}
+	}
+	option = {
+		name = ateoe_ren2_252_a
+		piety = 15
+		prestige = 5
+		if = {
+			limit = { has_character_flag = ateoe_ren2_shire_risk }
+			prestige = -15
+				}
+				clr_character_flag = ateoe_ren2_shire_risk
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ren2_252_b
+		piety = 5
+		prestige = 5
+		clr_character_flag = ateoe_ren2_shire_risk
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.261
+	title = ateoe_ren2_261_t
+	desc = ateoe_ren2_261_desc
+	picture = GFX_evt_ateoe_fuy3_college
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = renewalist
+	}
+	option = {
+		name = ateoe_ren2_261_a
+		prestige = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.262 days = 180 } }
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.262
+	title = ateoe_ren2_262_t
+	desc = ateoe_ren2_262_desc
+	picture = GFX_evt_teaching_moment
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = renewalist
+	}
+	immediate = {
+		piety = 10
+		add_character_modifier = { name = ateoe_ren2_the_mosque_school years = 10 }
+		random_demesne_province = { add_province_modifier = { name = ateoe_ren2_the_courtyard_school years = 10 } }
+		random_courtier = {
+			limit = { NOT = { trait = scholar } }
+			add_trait = scholar
+		}
+	}
+	option = {
+		name = ateoe_ren2_262_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.271
+	title = ateoe_ren2_271_t
+	desc = ateoe_ren2_271_desc
+	picture = GFX_evt_council_quarrelling
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = renewalist
+	}
+	option = {
+		name = ateoe_ren2_271_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.272 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.272
+	title = ateoe_ren2_272_t
+	desc = ateoe_ren2_272_desc
+	picture = GFX_evt_ateoe_fuy3_hall
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = renewalist
+	}
+	immediate = {
+		random_list = {
+			60 = {
+				modifier = { factor = 1.35 learning = 13 }
+				modifier = { factor = 1.2 trait = scholar }
+				set_character_flag = ateoe_ren2_debate_won
+			}
+			40 = { clr_character_flag = ateoe_ren2_debate_won }
+		}
+	}
+	option = {
+		name = ateoe_ren2_272_a
+		if = {
+			limit = { has_character_flag = ateoe_ren2_debate_won }
+			prestige = 10
+				add_character_modifier = { name = ateoe_ren2_the_won_debate years = 5 }
+				}
+				else = {
+				piety = 5
+				}
+				clr_character_flag = ateoe_ren2_debate_won
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.281
+	title = ateoe_ren2_281_t
+	desc = ateoe_ren2_281_desc
+	picture = GFX_evt_ateoe_rst2_table
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = renewalist
+	}
+	option = {
+		name = ateoe_ren2_281_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.282 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.282
+	title = ateoe_ren2_282_t
+	desc = ateoe_ren2_282_desc
+	picture = GFX_evt_whispers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = renewalist
+	}
+	option = {
+		name = ateoe_ren2_282_a
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_ren2_282_b
+		piety = 10
+		prestige = -5
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.291
+	title = ateoe_ren2_291_t
+	desc = ateoe_ren2_291_desc
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = ateoe_ren2_renewer_run
+	}
+	option = {
+		name = ateoe_ren2_291_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.292 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.292
+	title = ateoe_ren2_292_t
+	desc = ateoe_ren2_292_desc
+	picture = GFX_evt_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = ateoe_ren2_renewer_run
+	}
+	immediate = {
+		clr_character_flag = ateoe_ren2_renewer_run
+		set_dynasty_flag = ateoe_ren2_renewer_dyn
+	}
+	option = {
+		name = ateoe_ren2_292_a
+		prestige = 10
+		piety = 10
+		add_character_modifier = { name = ateoe_ren2_the_promoted_candidate years = 10 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ren2_292_b
+		piety = 10
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.301
+	title = ateoe_ren2_301_t
+	desc = ateoe_ren2_301_desc
+	picture = GFX_evt_stone_church
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = ateoe_ren2_mosque_run
+	}
+	option = {
+		name = ateoe_ren2_301_a
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.302 days = 365 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.302
+	title = ateoe_ren2_302_t
+	desc = ateoe_ren2_302_desc
+	picture = GFX_evt_ateoe_cath3_dawnmass
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = ateoe_ren2_mosque_run
+	}
+	immediate = {
+		clr_character_flag = ateoe_ren2_mosque_run
+		set_dynasty_flag = ateoe_ren2_mosque_dyn
+		prestige = 15
+		piety = 10
+		random_demesne_province = { add_province_modifier = { name = ateoe_ren2_the_white_mosque years = 10 } }
+		random_demesne_province = {
+			random_list = {
+				20 = {
+					modifier = { factor = 1.35 martial = 13 }
+					modifier = { factor = 1.2 trait = brave }
+					religion = renewalist
+				}
+				80 = { }
+			}
+		}
+	}
+	option = {
+		name = ateoe_ren2_302_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.311
+	title = ateoe_ren2_311_t
+	desc = ateoe_ren2_311_desc
+	picture = GFX_evt_tribal_lands
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = renewalist
+	}
+	option = {
+		name = ateoe_ren2_311_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.312 days = 120 } }
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.312
+	title = ateoe_ren2_312_t
+	desc = ateoe_ren2_312_desc
+	picture = GFX_evt_ateoe_cath3_convent
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = renewalist
+	}
+	immediate = {
+		piety = 10
+		prestige = 5
+		random_demesne_province = {
+			random_list = {
+				15 = {
+					modifier = { factor = 1.35 martial = 13 }
+					modifier = { factor = 1.2 trait = brave }
+					religion = renewalist
+				}
+				85 = { }
+			}
+		}
+	}
+	option = {
+		name = ateoe_ren2_312_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.321
+	title = ateoe_ren2_321_t
+	desc = ateoe_ren2_321_desc
+	picture = GFX_evt_ritual_scroll
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = renewalist
+	}
+	option = {
+		name = ateoe_ren2_321_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.322 days = 60 } }
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.322
+	title = ateoe_ren2_322_t
+	desc = ateoe_ren2_322_desc
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = renewalist
+	}
+	immediate = {
+		prestige = 10
+		piety = 10
+		add_character_modifier = { name = ateoe_ren2_the_balanced_ruling years = 10 }
+		any_vassal = {
+			limit = { religion = renewalist }
+			opinion = { who = ROOT modifier = ateoe_ren2_op_the_balanced_ruling }
+		}
+	}
+	option = {
+		name = ateoe_ren2_322_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.331
+	title = ateoe_ren2_331_t
+	desc = ateoe_ren2_331_desc
+	picture = GFX_evt_ateoe_fuy3_supper
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = renewalist
+	}
+	option = {
+		name = ateoe_ren2_331_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.332 days = 7 } }
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.332
+	title = ateoe_ren2_332_t
+	desc = ateoe_ren2_332_desc
+	picture = GFX_evt_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = renewalist
+	}
+	immediate = {
+		piety = 10
+		any_vassal = {
+			limit = { religion = renewalist }
+			opinion = { who = ROOT modifier = ateoe_ren2_op_the_heavy_leftover }
+		}
+	}
+	option = {
+		name = ateoe_ren2_332_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.341
+	title = ateoe_ren2_341_t
+	desc = ateoe_ren2_341_desc
+	picture = GFX_evt_ateoe_yhw2_pages
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = ateoe_ren2_press_run
+	}
+	option = {
+		name = ateoe_ren2_341_a
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.342 days = 90 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.342
+	title = ateoe_ren2_342_t
+	desc = ateoe_ren2_342_desc
+	picture = GFX_evt_council_quarrelling
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_character_flag = ateoe_ren2_press_run
+	}
+	immediate = {
+		clr_character_flag = ateoe_ren2_press_run
+		set_dynasty_flag = ateoe_ren2_press_dyn
+		random_list = {
+			25 = {
+				modifier = { factor = 1.35 martial = 13 }
+				modifier = { factor = 1.2 trait = brave }
+				set_character_flag = ateoe_ren2_pamphlet_offended
+			}
+			75 = { clr_character_flag = ateoe_ren2_pamphlet_offended }
+		}
+	}
+	option = {
+		name = ateoe_ren2_342_a
+		if = {
+			limit = { has_character_flag = ateoe_ren2_pamphlet_offended }
+			prestige = -10
+						any_courtier = { opinion = { who = ROOT modifier = ateoe_ren2_op_the_cheap_pamphlets } }
+				}
+				else = {
+				prestige = 10
+				piety = 5
+					add_character_modifier = { name = ateoe_ren2_the_printed_tajdid years = 10 }
+							random_demesne_province = {
+								random_list = {
+									15 = {
+										modifier = { factor = 1.35 martial = 13 }
+										modifier = { factor = 1.2 trait = brave }
+										religion = renewalist
+									}
+									85 = { }
+								}
+							}
+					}
+				clr_character_flag = ateoe_ren2_pamphlet_offended
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ATEO Expanded - Salafi depth pack (sal2).
+
+character_event = {
+	id = ateoe_uniq_abr.351
+	title = ateoe_sal2_351_t
+	desc = ateoe_sal2_351_desc
+	picture = GFX_evt_ateoe_yhw2_pages
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	option = {
+		name = ateoe_sal2_351_a
+		piety = 15
+		prestige = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.352 days = 5 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_sal2_351_b
+		piety = 5
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.352
+	title = ateoe_sal2_352_t
+	desc = ateoe_sal2_352_desc
+	picture = GFX_evt_council_quarrelling
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	option = {
+		name = ateoe_sal2_352_a
+		prestige = 5
+		any_vassal = {
+				limit = { religion = wali_songo }
+				opinion = { who = ROOT modifier = ateoe_sal2_op_burned_orders }
+			}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_sal2_352_b
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.361
+	title = ateoe_sal2_361_t
+	desc = ateoe_sal2_361_desc
+	picture = GFX_evt_accused
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	option = {
+		name = ateoe_sal2_361_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.362 days = 5 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_sal2_361_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.362
+	title = ateoe_sal2_362_t
+	desc = ateoe_sal2_362_desc
+	picture = GFX_evt_muslim_book
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	option = {
+		name = ateoe_sal2_362_a
+		add_character_modifier = { name = ateoe_sal2_the_written_sentence years = 5 }
+		prestige = 5
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_sal2_362_b
+		piety = 5
+		any_courtier = {
+				limit = { trait = kind }
+				opinion = { who = ROOT modifier = ateoe_sal2_op_gentle_correction }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.371
+	title = ateoe_sal2_371_t
+	desc = ateoe_sal2_371_desc
+	picture = GFX_evt_ateoe_cath2_caravan
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	immediate = {
+		random_list = {
+			2 = {
+				modifier = { factor = 1.35 learning = 12 }
+				modifier = { factor = 1.2 trait = zealous }
+				set_character_flag = ateoe_sal2_hajj_arrived
+			}
+			98 = { set_character_flag = ateoe_sal2_hajj_lost }
+			}
+	}
+	option = {
+		name = ateoe_sal2_371_a
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.372 days = 30 } }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_sal2_371_b
+		piety = -10
+		prestige = -5
+		clr_character_flag = ateoe_sal2_hajj_arrived
+		clr_character_flag = ateoe_sal2_hajj_lost
+		clr_character_flag = ateoe_sal2_hajj_run
+		set_dynasty_flag = ateoe_sal2_hajj_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.372
+	title = ateoe_sal2_372_t
+	desc = ateoe_sal2_372_desc
+	picture = GFX_evt_ateoe_cath3_storm
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	option = {
+		name = ateoe_sal2_372_a
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.373 days = 30 } }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_sal2_372_b
+		piety = 10
+		prestige = -5
+		clr_character_flag = ateoe_sal2_hajj_arrived
+		clr_character_flag = ateoe_sal2_hajj_lost
+		clr_character_flag = ateoe_sal2_hajj_run
+		set_dynasty_flag = ateoe_sal2_hajj_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.373
+	title = ateoe_sal2_373_t
+	desc = ateoe_sal2_373_desc
+	picture = GFX_evt_ateoe_ort2_gate
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	immediate = {
+		clr_character_flag = ateoe_sal2_hajj_run
+		set_dynasty_flag = ateoe_sal2_hajj_dyn
+	}
+	option = {
+		name = ateoe_sal2_373_a
+		trigger = { has_character_flag = ateoe_sal2_hajj_arrived }
+		create_bloodline = { type = ateoe_bl_the_land_hajj }
+		add_character_modifier = { name = ateoe_sal2_the_returned_water years = 10 }
+		prestige = 40
+		piety = 25
+		clr_character_flag = ateoe_sal2_hajj_arrived
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_sal2_373_b
+		trigger = { has_character_flag = ateoe_sal2_hajj_lost }
+		add_character_modifier = { name = ateoe_sal2_the_caravan_book years = 5 }
+		piety = 15
+		prestige = 5
+		clr_character_flag = ateoe_sal2_hajj_lost
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.381
+	title = ateoe_sal2_381_t
+	desc = ateoe_sal2_381_desc
+	picture = GFX_evt_ateoe_jby3_forge
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	option = {
+		name = ateoe_sal2_381_a
+		piety = 5
+		prestige = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.382 days = 10 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_sal2_381_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.382
+	title = ateoe_sal2_382_t
+	desc = ateoe_sal2_382_desc
+	picture = GFX_evt_ateoe_fuy3_supper
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	immediate = {
+		piety = 5
+		add_character_modifier = { name = ateoe_sal2_the_household_carpets years = 5 }
+	}
+	option = {
+		name = ateoe_sal2_382_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.391
+	title = ateoe_sal2_391_t
+	desc = ateoe_sal2_391_desc
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	option = {
+		name = ateoe_sal2_391_a
+		wealth = -50
+		piety = 15
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.392 days = 10 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_sal2_391_b
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.392
+	title = ateoe_sal2_392_t
+	desc = ateoe_sal2_392_desc
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_sal2_the_austere_court years = 5 }
+	}
+	option = {
+		name = ateoe_sal2_392_a
+		prestige = 5
+		any_vassal = {
+				limit = { religion = salafi }
+				opinion = { who = ROOT modifier = ateoe_sal2_op_the_austere_example }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.401
+	title = ateoe_sal2_401_t
+	desc = ateoe_sal2_401_desc
+	picture = GFX_evt_tribal_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	option = {
+		name = ateoe_sal2_401_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.402 days = 10 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_sal2_401_b
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.402
+	title = ateoe_sal2_402_t
+	desc = ateoe_sal2_402_desc
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	immediate = {
+		random_list = {
+			80 = {
+				modifier = { factor = 1.35 learning = 12 }
+				modifier = { factor = 1.2 trait = zealous }
+				set_character_flag = ateoe_sal2_shrines_quiet
+			}
+			20 = { clr_character_flag = ateoe_sal2_shrines_quiet }
+			}
+	}
+	option = {
+		name = ateoe_sal2_402_a
+		if = {
+				limit = { has_character_flag = ateoe_sal2_shrines_quiet }
+				piety = 10
+				prestige = 5
+				}
+				else = {
+				any_vassal = {
+					limit = { religion = wali_songo }
+					opinion = { who = ROOT modifier = ateoe_sal2_op_sealed_tomb }
+				}
+				prestige = -5
+				}
+				clr_character_flag = ateoe_sal2_shrines_quiet
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.411
+	title = ateoe_sal2_411_t
+	desc = ateoe_sal2_411_desc
+	picture = GFX_evt_secluded_in_prayer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	option = {
+		name = ateoe_sal2_411_a
+		piety = 10
+		prestige = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.412 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_sal2_411_b
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.412
+	title = ateoe_sal2_412_t
+	desc = ateoe_sal2_412_desc
+	picture = GFX_evt_muslim_child_book
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	immediate = {
+		prestige = 10
+		piety = 10
+		add_character_modifier = { name = ateoe_sal2_the_full_circle years = 5 }
+	}
+	option = {
+		name = ateoe_sal2_412_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.421
+	title = ateoe_sal2_421_t
+	desc = ateoe_sal2_421_desc
+	picture = GFX_evt_ateoe_jby3_steppe
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	option = {
+		name = ateoe_sal2_421_a
+		piety = 5
+		prestige = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.422 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_sal2_421_b
+		piety = 5
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.422
+	title = ateoe_sal2_422_t
+	desc = ateoe_sal2_422_desc
+	picture = GFX_evt_ateoe_cath3_convent
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	immediate = {
+		random_list = {
+			40 = { set_character_flag = ateoe_sal2_preach_converted }
+			35 = { clr_character_flag = ateoe_sal2_preach_converted }
+			25 = { set_character_flag = ateoe_sal2_preach_rough }
+			}
+	}
+	option = {
+		name = ateoe_sal2_422_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_sal2_preach_rough }
+		}
+		if = {
+				limit = { has_character_flag = ateoe_sal2_preach_converted }
+				random_demesne_province = {
+					limit = { NOT = { religion = salafi } }
+					religion = salafi
+				}
+				prestige = 10
+				}
+				else = {
+				piety = 5
+				}
+				clr_character_flag = ateoe_sal2_preach_converted
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_sal2_422_b
+		trigger = { has_character_flag = ateoe_sal2_preach_rough }
+		piety = 10
+		prestige = 5
+		add_character_modifier = { name = ateoe_sal2_the_living_martyr years = 5 }
+		clr_character_flag = ateoe_sal2_preach_rough
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.431
+	title = ateoe_sal2_431_t
+	desc = ateoe_sal2_431_desc
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	option = {
+		name = ateoe_sal2_431_a
+		capital_scope = { add_province_modifier = { name = ateoe_sal2_the_books_tribunal years = 10 } }
+		prestige = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.432 days = 10 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_sal2_431_b
+		piety = 5
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.432
+	title = ateoe_sal2_432_t
+	desc = ateoe_sal2_432_desc
+	picture = GFX_evt_muslim_talk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	immediate = {
+		prestige = 10
+		any_vassal = {
+				limit = { religion = salafi }
+				opinion = { who = ROOT modifier = ateoe_sal2_op_lettered_ruling }
+			}
+	}
+	option = {
+		name = ateoe_sal2_432_a
+		piety = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.441
+	title = ateoe_sal2_441_t
+	desc = ateoe_sal2_441_desc
+	picture = GFX_evt_whispers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	option = {
+		name = ateoe_sal2_441_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.442 days = 10 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_sal2_441_b
+		piety = 5
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.442
+	title = ateoe_sal2_442_t
+	desc = ateoe_sal2_442_desc
+	picture = GFX_evt_muslim_market_mosque
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = salafi
+	}
+	immediate = {
+		prestige = 10
+		piety = 10
+		capital_scope = { add_province_modifier = { name = ateoe_sal2_the_clean_customs years = 10 } }
+	}
+	option = {
+		name = ateoe_sal2_442_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ATEO Expanded - Hui depth pack (hui2).
+
+character_event = {
+	id = ateoe_uniq_abr.451
+	title = ateoe_hui2_451_t
+	desc = ateoe_hui2_451_desc
+	picture = GFX_evt_ateoe_yhw2_pages
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	option = {
+		name = ateoe_hui2_451_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.452 days = 90 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_hui2_451_b
+		prestige = -5
+		clr_character_flag = ateoe_hui2_treatise_run
+		set_dynasty_flag = ateoe_hui2_treatise_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.452
+	title = ateoe_hui2_452_t
+	desc = ateoe_hui2_452_desc
+	picture = GFX_evt_ritual_scroll
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	immediate = {
+		piety = 15
+		add_character_modifier = { name = ateoe_hui2_the_harmonizing_treatise years = 10 }
+		clr_character_flag = ateoe_hui2_treatise_run
+		set_dynasty_flag = ateoe_hui2_treatise_dyn
+	}
+	option = {
+		name = ateoe_hui2_452_a
+		prestige = 10
+		any_vassal = {
+				limit = { religion = ruist }
+				opinion = { who = ROOT modifier = ateoe_hui2_op_the_two_sages }
+			}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_hui2_452_b
+		piety = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.461
+	title = ateoe_hui2_461_t
+	desc = ateoe_hui2_461_desc
+	picture = GFX_evt_chinese_thinkers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	option = {
+		name = ateoe_hui2_461_a
+		prestige = 10
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.462 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_hui2_461_b
+		piety = 5
+		clr_character_flag = ateoe_hui2_lineage_run
+		set_dynasty_flag = ateoe_hui2_lineage_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.462
+	title = ateoe_hui2_462_t
+	desc = ateoe_hui2_462_desc
+	picture = GFX_evt_ateoe_jby2_ancestor
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	immediate = {
+		piety = 10
+		clr_character_flag = ateoe_hui2_lineage_run
+		set_dynasty_flag = ateoe_hui2_lineage_dyn
+	}
+	option = {
+		name = ateoe_hui2_462_a
+		random_dynasty_member = {
+				limit = { is_adult = yes NOT = { trait = incapable } }
+				add_character_modifier = { name = ateoe_hui2_the_keeper_of_the_names years = 10 }
+			}
+		prestige = 5
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_hui2_462_b
+		wealth = -25
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.471
+	title = ateoe_hui2_471_t
+	desc = ateoe_hui2_471_desc
+	picture = GFX_evt_ateoe_jby3_forge
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	option = {
+		name = ateoe_hui2_471_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.472 days = 120 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_hui2_471_b
+		prestige = -5
+		clr_character_flag = ateoe_hui2_pagoda_run
+		set_dynasty_flag = ateoe_hui2_pagoda_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.472
+	title = ateoe_hui2_472_t
+	desc = ateoe_hui2_472_desc
+	picture = GFX_evt_stone_church
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	immediate = {
+		piety = 10
+		random_demesne_province = { limit = { religion = hui } add_province_modifier = { name = ateoe_hui2_the_mosque_pagoda years = 10 } }
+		random_list = {
+			20 = {
+				modifier = { factor = 1.35 learning = 12 }
+				modifier = { factor = 1.2 trait = zealous }
+				set_character_flag = ateoe_hui2_pagoda_converted
+			}
+			80 = { clr_character_flag = ateoe_hui2_pagoda_converted }
+			}
+		clr_character_flag = ateoe_hui2_pagoda_run
+		set_dynasty_flag = ateoe_hui2_pagoda_dyn
+	}
+	option = {
+		name = ateoe_hui2_472_a
+		if = {
+				limit = { has_character_flag = ateoe_hui2_pagoda_converted }
+				random_demesne_province = {
+					limit = { NOT = { religion = hui } }
+					religion = hui
+				}
+				prestige = 10
+				}
+				else = {
+				piety = 5
+				}
+				any_vassal = {
+				limit = { religion = hui }
+				opinion = { who = ROOT modifier = ateoe_hui2_op_the_two_styles }
+				}
+				clr_character_flag = ateoe_hui2_pagoda_converted
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.481
+	title = ateoe_hui2_481_t
+	desc = ateoe_hui2_481_desc
+	picture = GFX_evt_ateoe_rst2_table
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	option = {
+		name = ateoe_hui2_481_a
+		wealth = 25
+		add_character_modifier = { name = ateoe_hui2_the_sealed_rule years = 5 }
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.482 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_hui2_481_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.482
+	title = ateoe_hui2_482_t
+	desc = ateoe_hui2_482_desc
+	picture = GFX_evt_muslim_market_mosque
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	immediate = {
+		random_list = {
+			30 = {
+				modifier = { factor = 1.35 learning = 12 }
+				modifier = { factor = 1.2 trait = zealous }
+				set_character_flag = ateoe_hui2_butcher_sloppy
+			}
+			70 = { clr_character_flag = ateoe_hui2_butcher_sloppy }
+			}
+	}
+	option = {
+		name = ateoe_hui2_482_a
+		if = {
+				limit = { has_character_flag = ateoe_hui2_butcher_sloppy }
+				wealth = 25
+				prestige = 5
+				}
+				else = {
+				piety = 10
+				}
+				clr_character_flag = ateoe_hui2_butcher_sloppy
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.491
+	title = ateoe_hui2_491_t
+	desc = ateoe_hui2_491_desc
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	option = {
+		name = ateoe_hui2_491_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.492 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_hui2_491_b
+		piety = 5
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.492
+	title = ateoe_hui2_492_t
+	desc = ateoe_hui2_492_desc
+	picture = GFX_evt_ateoe_jby2_grain
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	immediate = {
+		piety = 10
+		capital_scope = { add_province_modifier = { name = ateoe_hui2_the_reaped_fast years = 5 } }
+	}
+	option = {
+		name = ateoe_hui2_492_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.501
+	title = ateoe_hui2_501_t
+	desc = ateoe_hui2_501_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	option = {
+		name = ateoe_hui2_501_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.502 days = 45 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_hui2_501_b
+		wealth = -50
+		piety = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.502
+	title = ateoe_hui2_502_t
+	desc = ateoe_hui2_502_desc
+	picture = GFX_evt_ateoe_cath3_procession
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	immediate = {
+		piety = 15
+		add_character_modifier = { name = ateoe_hui2_the_provident_guest years = 5 }
+	}
+	option = {
+		name = ateoe_hui2_502_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.511
+	title = ateoe_hui2_511_t
+	desc = ateoe_hui2_511_desc
+	picture = GFX_evt_teaching_moment
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	option = {
+		name = ateoe_hui2_511_a
+		prestige = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.512 days = 180 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_hui2_511_b
+		piety = 5
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.512
+	title = ateoe_hui2_512_t
+	desc = ateoe_hui2_512_desc
+	picture = GFX_evt_muslim_child_book
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	immediate = {
+		prestige = 10
+		add_character_modifier = { name = ateoe_hui2_the_double_examination years = 10 }
+		random_courtier = {
+				limit = { NOT = { trait = scholar } }
+				add_trait = scholar
+			}
+	}
+	option = {
+		name = ateoe_hui2_512_a
+		piety = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.521
+	title = ateoe_hui2_521_t
+	desc = ateoe_hui2_521_desc
+	picture = GFX_evt_ateoe_fuy3_supper
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	option = {
+		name = ateoe_hui2_521_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.522 days = 20 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_hui2_521_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.522
+	title = ateoe_hui2_522_t
+	desc = ateoe_hui2_522_desc
+	picture = GFX_evt_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	option = {
+		name = ateoe_hui2_522_a
+		piety = 5
+		any_vassal = {
+				limit = { religion = ruist }
+				opinion = { who = ROOT modifier = ateoe_hui2_op_the_shared_bowls }
+			}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_hui2_522_b
+		piety = 10
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.531
+	title = ateoe_hui2_531_t
+	desc = ateoe_hui2_531_desc
+	picture = GFX_evt_secluded_in_prayer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	option = {
+		name = ateoe_hui2_531_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.532 days = 60 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_hui2_531_b
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.532
+	title = ateoe_hui2_532_t
+	desc = ateoe_hui2_532_desc
+	picture = GFX_evt_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	immediate = {
+		piety = 10
+		add_character_modifier = { name = ateoe_hui2_the_lessons_compiled years = 10 }
+	}
+	option = {
+		name = ateoe_hui2_532_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.541
+	title = ateoe_hui2_541_t
+	desc = ateoe_hui2_541_desc
+	picture = GFX_evt_state_diplomacy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	option = {
+		name = ateoe_hui2_541_a
+		prestige = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.542 days = 10 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_hui2_541_b
+		piety = 5
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.542
+	title = ateoe_hui2_542_t
+	desc = ateoe_hui2_542_desc
+	picture = GFX_evt_ateoe_fuy3_letter
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = hui
+	}
+	immediate = {
+		prestige = 10
+		any_vassal = {
+				limit = { religion = ruist }
+				opinion = { who = ROOT modifier = ateoe_hui2_op_the_pact_of_the_bells }
+			}
+	}
+	option = {
+		name = ateoe_hui2_542_a
+		piety = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ATEO Expanded - Nusantara depth pack (nus2).
+
+character_event = {
+	id = ateoe_uniq_abr.551
+	title = ateoe_nus2_551_t
+	desc = ateoe_nus2_551_desc
+	picture = GFX_evt_tribal_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	option = {
+		name = ateoe_nus2_551_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.552 days = 30 } }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_nus2_551_b
+		prestige = -5
+		clr_character_flag = ateoe_nus2_saints_run
+		set_dynasty_flag = ateoe_nus2_saints_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.552
+	title = ateoe_nus2_552_t
+	desc = ateoe_nus2_552_desc
+	picture = GFX_evt_ateoe_cath3_ruins
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	option = {
+		name = ateoe_nus2_552_a
+		piety = 10
+		prestige = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.553 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_nus2_552_b
+		prestige = -5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.553 days = 30 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.553
+	title = ateoe_nus2_553_t
+	desc = ateoe_nus2_553_desc
+	picture = GFX_evt_ritual_scroll
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	immediate = {
+		piety = 15
+		clr_character_flag = ateoe_nus2_saints_run
+		set_dynasty_flag = ateoe_nus2_saints_dyn
+	}
+	option = {
+		name = ateoe_nus2_553_a
+		create_bloodline = { type = ateoe_bl_the_nine_pilgrims }
+		prestige = 20
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.561
+	title = ateoe_nus2_561_t
+	desc = ateoe_nus2_561_desc
+	picture = GFX_evt_ateoe_jby3_forge
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	option = {
+		name = ateoe_nus2_561_a
+		prestige = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.562 days = 120 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_nus2_561_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.562
+	title = ateoe_nus2_562_t
+	desc = ateoe_nus2_562_desc
+	picture = GFX_evt_teaching_moment
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	immediate = {
+		piety = 10
+		add_character_modifier = { name = ateoe_nus2_the_pesantren years = 10 }
+		random_demesne_province = { limit = { religion = wali_songo } add_province_modifier = { name = ateoe_nus2_the_teaching_village years = 10 } }
+	}
+	option = {
+		name = ateoe_nus2_562_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.571
+	title = ateoe_nus2_571_t
+	desc = ateoe_nus2_571_desc
+	picture = GFX_evt_ateoe_cath3_procession
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	option = {
+		name = ateoe_nus2_571_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.572 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_nus2_571_b
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.572
+	title = ateoe_nus2_572_t
+	desc = ateoe_nus2_572_desc
+	picture = GFX_evt_council_quarrelling
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	option = {
+		name = ateoe_nus2_572_a
+		piety = 5
+		prestige = 5
+		any_vassal = {
+				limit = { religion = wali_songo }
+				opinion = { who = ROOT modifier = ateoe_nus2_op_defender_of_the_custom }
+			}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_nus2_572_b
+		piety = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.581
+	title = ateoe_nus2_581_t
+	desc = ateoe_nus2_581_desc
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	option = {
+		name = ateoe_nus2_581_a
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.582 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_nus2_581_b
+		prestige = -5
+		clr_character_flag = ateoe_nus2_canon_run
+		set_dynasty_flag = ateoe_nus2_canon_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.582
+	title = ateoe_nus2_582_t
+	desc = ateoe_nus2_582_desc
+	picture = GFX_evt_ateoe_yhw2_pages
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	immediate = {
+		piety = 10
+		add_character_modifier = { name = ateoe_nus2_the_yellow_canon years = 10 }
+		clr_character_flag = ateoe_nus2_canon_run
+		set_dynasty_flag = ateoe_nus2_canon_dyn
+	}
+	option = {
+		name = ateoe_nus2_582_a
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.591
+	title = ateoe_nus2_591_t
+	desc = ateoe_nus2_591_desc
+	picture = GFX_evt_ateoe_jby2_grain
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	option = {
+		name = ateoe_nus2_591_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.592 days = 10 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_nus2_591_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.592
+	title = ateoe_nus2_592_t
+	desc = ateoe_nus2_592_desc
+	picture = GFX_evt_ateoe_fuy3_supper
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	immediate = {
+		piety = 5
+		capital_scope = { add_province_modifier = { name = ateoe_nus2_the_shared_table years = 3 } }
+	}
+	option = {
+		name = ateoe_nus2_592_a
+		prestige = 5
+		any_vassal = {
+				limit = { religion = wali_songo }
+				opinion = { who = ROOT modifier = ateoe_nus2_op_the_shared_table }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.601
+	title = ateoe_nus2_601_t
+	desc = ateoe_nus2_601_desc
+	picture = GFX_evt_ateoe_rst2_table
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	option = {
+		name = ateoe_nus2_601_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.602 days = 60 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_nus2_601_b
+		prestige = -5
+		clr_character_flag = ateoe_nus2_waqf_run
+		set_dynasty_flag = ateoe_nus2_waqf_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.602
+	title = ateoe_nus2_602_t
+	desc = ateoe_nus2_602_desc
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	immediate = {
+		piety = 15
+		prestige = 10
+		add_character_modifier = { name = ateoe_nus2_the_family_waqf years = 10 }
+		clr_character_flag = ateoe_nus2_waqf_run
+		set_dynasty_flag = ateoe_nus2_waqf_dyn
+	}
+	option = {
+		name = ateoe_nus2_602_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.611
+	title = ateoe_nus2_611_t
+	desc = ateoe_nus2_611_desc
+	picture = GFX_evt_muslim_talk_table
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	option = {
+		name = ateoe_nus2_611_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.612 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_nus2_611_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.612
+	title = ateoe_nus2_612_t
+	desc = ateoe_nus2_612_desc
+	picture = GFX_evt_state_diplomacy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	immediate = {
+		prestige = 5
+		add_character_modifier = { name = ateoe_nus2_the_circle_of_mats years = 5 }
+	}
+	option = {
+		name = ateoe_nus2_612_a
+		piety = 5
+		prestige = 5
+		any_vassal = {
+				limit = { religion = wali_songo }
+				opinion = { who = ROOT modifier = ateoe_nus2_op_the_signed_finding }
+			}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_nus2_612_b
+		prestige = -10
+		any_vassal = {
+				limit = { religion = wali_songo }
+				opinion = { who = ROOT modifier = ateoe_nus2_op_overruled_the_mats }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.621
+	title = ateoe_nus2_621_t
+	desc = ateoe_nus2_621_desc
+	picture = GFX_evt_stone_church
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	option = {
+		name = ateoe_nus2_621_a
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.622 days = 90 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_nus2_621_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.622
+	title = ateoe_nus2_622_t
+	desc = ateoe_nus2_622_desc
+	picture = GFX_evt_muslim_market_mosque
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	immediate = {
+		piety = 10
+		prestige = 5
+		random_demesne_province = { limit = { religion = wali_songo } add_province_modifier = { name = ateoe_nus2_the_mended_mosque years = 10 } }
+	}
+	option = {
+		name = ateoe_nus2_622_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.631
+	title = ateoe_nus2_631_t
+	desc = ateoe_nus2_631_desc
+	picture = GFX_evt_muslim_child_book
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	option = {
+		name = ateoe_nus2_631_a
+		prestige = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.632 days = 180 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_nus2_631_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.632
+	title = ateoe_nus2_632_t
+	desc = ateoe_nus2_632_desc
+	picture = GFX_evt_secluded_in_prayer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	immediate = {
+		prestige = 10
+		add_character_modifier = { name = ateoe_nus2_the_inked_veils years = 10 }
+	}
+	option = {
+		name = ateoe_nus2_632_a
+		piety = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.641
+	title = ateoe_nus2_641_t
+	desc = ateoe_nus2_641_desc
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	option = {
+		name = ateoe_nus2_641_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.642 days = 10 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_nus2_641_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.642
+	title = ateoe_nus2_642_t
+	desc = ateoe_nus2_642_desc
+	picture = GFX_evt_ateoe_fuy3_letter
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = wali_songo
+	}
+	immediate = {
+		piety = 10
+		prestige = 10
+		add_character_modifier = { name = ateoe_nus2_the_documented_dispute years = 10 }
+	}
+	option = {
+		name = ateoe_nus2_642_a
+		any_vassal = {
+				limit = { religion = wali_songo }
+				opinion = { who = ROOT modifier = ateoe_nus2_op_the_answered_letter }
+			}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_nus2_642_b
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ATEO Expanded - Kebatinan depth pack (keb2).
+
+character_event = {
+	id = ateoe_uniq_abr.651
+	title = ateoe_keb2_651_t
+	desc = ateoe_keb2_651_desc
+	picture = GFX_evt_ateoe_fuy3_supper
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	option = {
+		name = ateoe_keb2_651_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.652 days = 23 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_keb2_651_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.652
+	title = ateoe_keb2_652_t
+	desc = ateoe_keb2_652_desc
+	picture = GFX_evt_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	option = {
+		name = ateoe_keb2_652_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.653 days = 17 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_keb2_652_b
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.653 days = 17 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.653
+	title = ateoe_keb2_653_t
+	desc = ateoe_keb2_653_desc
+	picture = GFX_evt_buddhist_contemplation
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	immediate = {
+		random_list = {
+			55 = { set_character_flag = ateoe_keb2_fast_clear }
+			30 = { set_character_flag = ateoe_keb2_fast_waned }
+			15 = { set_character_flag = ateoe_keb2_fast_nothing }
+			}
+	}
+	option = {
+		name = ateoe_keb2_653_a
+		trigger = { has_character_flag = ateoe_keb2_fast_clear }
+		piety = 10
+		prestige = 5
+		add_character_modifier = { name = ateoe_keb2_the_clear_voice years = 10 }
+		clr_character_flag = ateoe_keb2_fast_clear
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_keb2_653_b
+		trigger = { has_character_flag = ateoe_keb2_fast_waned }
+		piety = 10
+		add_character_modifier = { name = ateoe_keb2_the_waned_body years = 5 }
+		clr_character_flag = ateoe_keb2_fast_waned
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_keb2_653_c
+		trigger = { has_character_flag = ateoe_keb2_fast_nothing }
+		piety = 5
+		clr_character_flag = ateoe_keb2_fast_nothing
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.661
+	title = ateoe_keb2_661_t
+	desc = ateoe_keb2_661_desc
+	picture = GFX_evt_ateoe_rzl2_mist
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	option = {
+		name = ateoe_keb2_661_a
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.662 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_keb2_661_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.662
+	title = ateoe_keb2_662_t
+	desc = ateoe_keb2_662_desc
+	picture = GFX_evt_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	immediate = {
+		piety = 5
+		add_character_modifier = { name = ateoe_keb2_the_bitter_cup years = 5 }
+	}
+	option = {
+		name = ateoe_keb2_662_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.671
+	title = ateoe_keb2_671_t
+	desc = ateoe_keb2_671_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	option = {
+		name = ateoe_keb2_671_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.672 days = 7 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_keb2_671_b
+		prestige = -5
+		clr_character_flag = ateoe_keb2_green_run
+		set_dynasty_flag = ateoe_keb2_green_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.672
+	title = ateoe_keb2_672_t
+	desc = ateoe_keb2_672_desc
+	picture = GFX_evt_monsoon
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	immediate = {
+		piety = 10
+		random_list = {
+			50 = { set_character_flag = ateoe_keb2_green_favor }
+			30 = { set_character_flag = ateoe_keb2_green_silence }
+			20 = { set_character_flag = ateoe_keb2_green_call }
+			}
+		clr_character_flag = ateoe_keb2_green_run
+		set_dynasty_flag = ateoe_keb2_green_dyn
+	}
+	option = {
+		name = ateoe_keb2_672_a
+		trigger = { has_character_flag = ateoe_keb2_green_favor }
+		prestige = 10
+		add_character_modifier = { name = ateoe_keb2_the_favor_of_the_green years = 10 }
+		clr_character_flag = ateoe_keb2_green_favor
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_keb2_672_b
+		trigger = { has_character_flag = ateoe_keb2_green_silence }
+		piety = 5
+		clr_character_flag = ateoe_keb2_green_silence
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_keb2_672_c
+		trigger = { has_character_flag = ateoe_keb2_green_call }
+		prestige = 5
+		random_dynasty_member = {
+				limit = { is_adult = yes NOT = { trait = incapable } }
+				add_character_modifier = { name = ateoe_keb2_the_call_of_the_green years = 10 }
+			}
+		clr_character_flag = ateoe_keb2_green_call
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.681
+	title = ateoe_keb2_681_t
+	desc = ateoe_keb2_681_desc
+	picture = GFX_evt_chinese_thinkers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	option = {
+		name = ateoe_keb2_681_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.682 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_keb2_681_b
+		prestige = -5
+		clr_character_flag = ateoe_keb2_ilmu_run
+		set_dynasty_flag = ateoe_keb2_ilmu_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.682
+	title = ateoe_keb2_682_t
+	desc = ateoe_keb2_682_desc
+	picture = GFX_evt_whispers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	immediate = {
+		piety = 10
+		clr_character_flag = ateoe_keb2_ilmu_run
+		set_dynasty_flag = ateoe_keb2_ilmu_dyn
+	}
+	option = {
+		name = ateoe_keb2_682_a
+		random_dynasty_member = {
+				limit = { is_adult = yes NOT = { trait = incapable } }
+				add_character_modifier = { name = ateoe_keb2_the_kept_ilmu years = 10 }
+			}
+		prestige = 5
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_keb2_682_b
+		add_character_modifier = { name = ateoe_keb2_the_written_ilmu years = 10 }
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.691
+	title = ateoe_keb2_691_t
+	desc = ateoe_keb2_691_desc
+	picture = GFX_evt_muslim_play
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	option = {
+		name = ateoe_keb2_691_a
+		prestige = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.692 days = 20 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_keb2_691_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.692
+	title = ateoe_keb2_692_t
+	desc = ateoe_keb2_692_desc
+	picture = GFX_evt_dark_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	immediate = {
+		prestige = 5
+		random_child = {
+				limit = { is_adult = no }
+				add_character_modifier = { name = ateoe_keb2_the_shadow_lessons years = 5 }
+			}
+	}
+	option = {
+		name = ateoe_keb2_692_a
+		piety = 5
+		any_vassal = {
+				limit = { religion = kebatinan }
+				opinion = { who = ROOT modifier = ateoe_keb2_op_the_nights_of_shadows }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.701
+	title = ateoe_keb2_701_t
+	desc = ateoe_keb2_701_desc
+	picture = GFX_evt_tribal_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	option = {
+		name = ateoe_keb2_701_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.702 days = 1 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_keb2_701_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.702
+	title = ateoe_keb2_702_t
+	desc = ateoe_keb2_702_desc
+	picture = GFX_evt_ateoe_jby2_demon
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	immediate = {
+		random_list = {
+			15 = {
+				modifier = { factor = 1.35 learning = 12 }
+				modifier = { factor = 1.2 trait = zealous }
+				set_character_flag = ateoe_keb2_vigil_other
+			}
+			85 = { clr_character_flag = ateoe_keb2_vigil_other }
+			}
+	}
+	option = {
+		name = ateoe_keb2_702_a
+		trigger = { has_character_flag = ateoe_keb2_vigil_other }
+		piety = 10
+		add_character_modifier = { name = ateoe_keb2_the_midnight_mat years = 5 }
+		clr_character_flag = ateoe_keb2_vigil_other
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_keb2_702_b
+		trigger = {
+			NOT = { has_character_flag = ateoe_keb2_vigil_other }
+		}
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.711
+	title = ateoe_keb2_711_t
+	desc = ateoe_keb2_711_desc
+	picture = GFX_evt_ateoe_fuyi_river
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	option = {
+		name = ateoe_keb2_711_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.712 days = 21 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_keb2_711_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.712
+	title = ateoe_keb2_712_t
+	desc = ateoe_keb2_712_desc
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	immediate = {
+		piety = 10
+		add_character_modifier = { name = ateoe_keb2_the_seven_springs years = 5 }
+	}
+	option = {
+		name = ateoe_keb2_712_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.721
+	title = ateoe_keb2_721_t
+	desc = ateoe_keb2_721_desc
+	picture = GFX_evt_ateoe_jby3_sphere
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	option = {
+		name = ateoe_keb2_721_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.722 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_keb2_721_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.722
+	title = ateoe_keb2_722_t
+	desc = ateoe_keb2_722_desc
+	picture = GFX_evt_accused
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	immediate = {
+		random_list = {
+			50 = {
+				modifier = { factor = 1.35 intrigue = 13 }
+				modifier = { factor = 1.2 trait = shrewd }
+				set_character_flag = ateoe_keb2_circle_charlatan
+			}
+			50 = { clr_character_flag = ateoe_keb2_circle_charlatan }
+			}
+	}
+	option = {
+		name = ateoe_keb2_722_a
+		trigger = { has_character_flag = ateoe_keb2_circle_charlatan }
+		prestige = 5
+		add_character_modifier = { name = ateoe_keb2_the_kept_discretion years = 5 }
+		clr_character_flag = ateoe_keb2_circle_charlatan
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_keb2_722_b
+		trigger = {
+			NOT = { has_character_flag = ateoe_keb2_circle_charlatan }
+		}
+		piety = 10
+		clr_character_flag = ateoe_keb2_circle_charlatan
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.731
+	title = ateoe_keb2_731_t
+	desc = ateoe_keb2_731_desc
+	picture = GFX_evt_ateoe_jby3_flowers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	option = {
+		name = ateoe_keb2_731_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.732 days = 40 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_keb2_731_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.732
+	title = ateoe_keb2_732_t
+	desc = ateoe_keb2_732_desc
+	picture = GFX_evt_ateoe_fuy3_hall
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	immediate = {
+		piety = 10
+		spouse = { opinion = { who = ROOT modifier = ateoe_keb2_op_the_shared_breath } }
+	}
+	option = {
+		name = ateoe_keb2_732_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.741
+	title = ateoe_keb2_741_t
+	desc = ateoe_keb2_741_desc
+	picture = GFX_evt_secluded_in_prayer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	option = {
+		name = ateoe_keb2_741_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.742 days = 90 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_keb2_741_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.742
+	title = ateoe_keb2_742_t
+	desc = ateoe_keb2_742_desc
+	picture = GFX_evt_buddha_teaching
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kebatinan
+	}
+	immediate = {
+		random_list = {
+			45 = { set_character_flag = ateoe_keb2_back_humble }
+			35 = { set_character_flag = ateoe_keb2_back_balance }
+			20 = { set_character_flag = ateoe_keb2_back_worse }
+			}
+	}
+	option = {
+		name = ateoe_keb2_742_a
+		trigger = { has_character_flag = ateoe_keb2_back_humble }
+		prestige = 10
+		piety = 10
+		if = {
+				limit = { trait = greedy }
+				remove_trait = greedy
+				}
+				if = {
+				limit = { trait = proud }
+				remove_trait = proud
+				}
+				add_trait = humble
+				clr_character_flag = ateoe_keb2_back_humble
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_keb2_742_b
+		trigger = { has_character_flag = ateoe_keb2_back_balance }
+		prestige = 5
+		piety = 5
+		add_character_modifier = { name = ateoe_keb2_the_balanced_self years = 10 }
+		clr_character_flag = ateoe_keb2_back_balance
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_keb2_742_c
+		trigger = { has_character_flag = ateoe_keb2_back_worse }
+		piety = 10
+		add_character_modifier = { name = ateoe_keb2_the_unquiet_self years = 5 }
+		clr_character_flag = ateoe_keb2_back_worse
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ATEO Expanded - Shiite depth pack (shi2).
+
+character_event = {
+	id = ateoe_uniq_abr.751
+	title = ateoe_shi2_751_t
+	desc = ateoe_shi2_751_desc
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	option = {
+		name = ateoe_shi2_751_a
+		wealth = -100
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.752 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_shi2_751_b
+		piety = -5
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.752
+	title = ateoe_shi2_752_t
+	desc = ateoe_shi2_752_desc
+	picture = GFX_evt_ateoe_cath2_quay
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	immediate = {
+		piety = 10
+		add_character_modifier = { name = ateoe_shi2_the_fifth_of_the_gains years = 5 }
+		any_vassal = {
+				limit = { religion = shiite }
+				opinion = { who = ROOT modifier = ateoe_shi2_op_the_counted_fifth }
+			}
+	}
+	option = {
+		name = ateoe_shi2_752_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.761
+	title = ateoe_shi2_761_t
+	desc = ateoe_shi2_761_desc
+	picture = GFX_evt_tribal_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	option = {
+		name = ateoe_shi2_761_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.762 days = 90 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_shi2_761_b
+		prestige = -5
+		clr_character_flag = ateoe_shi2_tomb_run
+		set_dynasty_flag = ateoe_shi2_tomb_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.762
+	title = ateoe_shi2_762_t
+	desc = ateoe_shi2_762_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	immediate = {
+		wealth = 100
+		piety = 10
+		random_demesne_province = { limit = { religion = shiite } add_province_modifier = { name = ateoe_shi2_the_kept_shrine years = 10 } }
+		clr_character_flag = ateoe_shi2_tomb_run
+		set_dynasty_flag = ateoe_shi2_tomb_dyn
+	}
+	option = {
+		name = ateoe_shi2_762_a
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.771
+	title = ateoe_shi2_771_t
+	desc = ateoe_shi2_771_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	option = {
+		name = ateoe_shi2_771_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.772 days = 60 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_shi2_771_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.772
+	title = ateoe_shi2_772_t
+	desc = ateoe_shi2_772_desc
+	picture = GFX_evt_teaching_moment
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	immediate = {
+		piety = 5
+		random_list = {
+			40 = {
+				modifier = { factor = 1.35 intrigue = 13 }
+				modifier = { factor = 1.2 trait = shrewd }
+				set_character_flag = ateoe_shi2_valleys_converted
+			}
+			60 = { clr_character_flag = ateoe_shi2_valleys_converted }
+			}
+	}
+	option = {
+		name = ateoe_shi2_772_a
+		trigger = { has_character_flag = ateoe_shi2_valleys_converted }
+		random_demesne_province = {
+				limit = { NOT = { religion = shiite } }
+				religion = shiite
+			}
+		prestige = 10
+		clr_character_flag = ateoe_shi2_valleys_converted
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_shi2_772_b
+		trigger = {
+			NOT = { has_character_flag = ateoe_shi2_valleys_converted }
+		}
+		piety = 10
+		clr_character_flag = ateoe_shi2_valleys_converted
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.781
+	title = ateoe_shi2_781_t
+	desc = ateoe_shi2_781_desc
+	picture = GFX_evt_tribal_lands
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	option = {
+		name = ateoe_shi2_781_a
+		prestige = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.782 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_shi2_781_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.782
+	title = ateoe_shi2_782_t
+	desc = ateoe_shi2_782_desc
+	picture = GFX_evt_war_planning
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	immediate = {
+		prestige = 5
+		add_character_modifier = { name = ateoe_shi2_the_guard_of_the_standard years = 5 }
+	}
+	option = {
+		name = ateoe_shi2_782_a
+		piety = 5
+		any_vassal = {
+				limit = { religion = shiite }
+				opinion = { who = ROOT modifier = ateoe_shi2_op_the_banner_at_the_gate }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.791
+	title = ateoe_shi2_791_t
+	desc = ateoe_shi2_791_desc
+	picture = GFX_evt_ateoe_rzl2_mist
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	option = {
+		name = ateoe_shi2_791_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.792 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_shi2_791_b
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.792
+	title = ateoe_shi2_792_t
+	desc = ateoe_shi2_792_desc
+	picture = GFX_evt_secluded_in_prayer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	immediate = {
+		random_list = {
+			20 = {
+				modifier = { factor = 1.35 intrigue = 13 }
+				modifier = { factor = 1.2 trait = shrewd }
+				set_character_flag = ateoe_shi2_sign_clear
+			}
+			80 = { set_character_flag = ateoe_shi2_sign_wait }
+			}
+	}
+	option = {
+		name = ateoe_shi2_792_a
+		trigger = { has_character_flag = ateoe_shi2_sign_clear }
+		prestige = 10
+		add_character_modifier = { name = ateoe_shi2_the_clear_sign years = 10 }
+		clr_character_flag = ateoe_shi2_sign_clear
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_shi2_792_b
+		trigger = { has_character_flag = ateoe_shi2_sign_wait }
+		piety = 15
+		clr_character_flag = ateoe_shi2_sign_wait
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.801
+	title = ateoe_shi2_801_t
+	desc = ateoe_shi2_801_desc
+	picture = GFX_evt_ritual_scroll
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	option = {
+		name = ateoe_shi2_801_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.802 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_shi2_801_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.802
+	title = ateoe_shi2_802_t
+	desc = ateoe_shi2_802_desc
+	picture = GFX_evt_ateoe_jby3_flowers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	immediate = {
+		prestige = 5
+		add_character_modifier = { name = ateoe_shi2_the_pattern_wedding years = 10 }
+		spouse = { opinion = { who = ROOT modifier = ateoe_shi2_op_the_read_contract } }
+	}
+	option = {
+		name = ateoe_shi2_802_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.811
+	title = ateoe_shi2_811_t
+	desc = ateoe_shi2_811_desc
+	picture = GFX_evt_ateoe_cath2_coinchest
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	option = {
+		name = ateoe_shi2_811_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.812 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_shi2_811_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.812
+	title = ateoe_shi2_812_t
+	desc = ateoe_shi2_812_desc
+	picture = GFX_evt_ateoe_fuy3_deaconess
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	immediate = {
+		piety = 10
+		prestige = 5
+		add_character_modifier = { name = ateoe_shi2_the_wednesday_chest years = 5 }
+	}
+	option = {
+		name = ateoe_shi2_812_a
+		any_vassal = {
+				limit = { religion = shiite }
+				opinion = { who = ROOT modifier = ateoe_shi2_op_the_wednesday_chest }
+			}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_shi2_812_b
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.821
+	title = ateoe_shi2_821_t
+	desc = ateoe_shi2_821_desc
+	picture = GFX_evt_council_quarrelling
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	option = {
+		name = ateoe_shi2_821_a
+		prestige = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.822 days = 120 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_shi2_821_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.822
+	title = ateoe_shi2_822_t
+	desc = ateoe_shi2_822_desc
+	picture = GFX_evt_muslim_book
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	immediate = {
+		prestige = 5
+		add_character_modifier = { name = ateoe_shi2_the_lesser_seminary years = 10 }
+		random_courtier = {
+				limit = { NOT = { trait = theologian } }
+				add_trait = theologian
+			}
+	}
+	option = {
+		name = ateoe_shi2_822_a
+		piety = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.831
+	title = ateoe_shi2_831_t
+	desc = ateoe_shi2_831_desc
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	option = {
+		name = ateoe_shi2_831_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.832 days = 21 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_shi2_831_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.832
+	title = ateoe_shi2_832_t
+	desc = ateoe_shi2_832_desc
+	picture = GFX_evt_ateoe_cath3_procession
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	immediate = {
+		piety = 15
+		prestige = 5
+		add_character_modifier = { name = ateoe_shi2_the_substitute_route years = 5 }
+	}
+	option = {
+		name = ateoe_shi2_832_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.841
+	title = ateoe_shi2_841_t
+	desc = ateoe_shi2_841_desc
+	picture = GFX_evt_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	option = {
+		name = ateoe_shi2_841_a
+		prestige = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.842 days = 10 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_shi2_841_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.842
+	title = ateoe_shi2_842_t
+	desc = ateoe_shi2_842_desc
+	picture = GFX_evt_ateoe_fuy3_letter
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = shiite
+	}
+	immediate = {
+		prestige = 10
+		add_character_modifier = { name = ateoe_shi2_the_sealed_concord years = 10 }
+		any_vassal = {
+				limit = { religion = shiite }
+				opinion = { who = ROOT modifier = ateoe_shi2_op_the_sealed_concord }
+			}
+	}
+	option = {
+		name = ateoe_shi2_842_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ATEO Expanded - Bani depth pack (ban2).
+
+character_event = {
+	id = ateoe_uniq_abr.851
+	title = ateoe_ban2_851_t
+	desc = ateoe_ban2_851_desc
+	picture = GFX_evt_tribal_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	option = {
+		name = ateoe_ban2_851_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.852 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ban2_851_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.852
+	title = ateoe_ban2_852_t
+	desc = ateoe_ban2_852_desc
+	picture = GFX_evt_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	immediate = {
+		piety = 10
+		add_character_modifier = { name = ateoe_ban2_the_month_of_tombs years = 5 }
+		random_dynasty_member = { opinion = { who = ROOT modifier = ateoe_ban2_op_the_honored_elders } }
+	}
+	option = {
+		name = ateoe_ban2_852_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.861
+	title = ateoe_ban2_861_t
+	desc = ateoe_ban2_861_desc
+	picture = GFX_evt_ateoe_jby2_ancestor
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	option = {
+		name = ateoe_ban2_861_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.862 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ban2_861_b
+		prestige = -5
+		clr_character_flag = ateoe_ban2_lineage_run
+		set_dynasty_flag = ateoe_ban2_lineage_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.862
+	title = ateoe_ban2_862_t
+	desc = ateoe_ban2_862_desc
+	picture = GFX_evt_ateoe_fuy3_deaconess
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	immediate = {
+		piety = 10
+		clr_character_flag = ateoe_ban2_lineage_run
+		set_dynasty_flag = ateoe_ban2_lineage_dyn
+	}
+	option = {
+		name = ateoe_ban2_862_a
+		random_dynasty_member = {
+				limit = { is_adult = yes NOT = { trait = incapable } }
+				add_character_modifier = { name = ateoe_ban2_the_sisters_son years = 10 }
+			}
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.871
+	title = ateoe_ban2_871_t
+	desc = ateoe_ban2_871_desc
+	picture = GFX_evt_ateoe_yhw2_pages
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	option = {
+		name = ateoe_ban2_871_a
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.872 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ban2_871_b
+		prestige = -5
+		clr_character_flag = ateoe_ban2_codex_run
+		set_dynasty_flag = ateoe_ban2_codex_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.872
+	title = ateoe_ban2_872_t
+	desc = ateoe_ban2_872_desc
+	picture = GFX_evt_ritual_scroll
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	immediate = {
+		piety = 10
+		add_character_modifier = { name = ateoe_ban2_the_house_codex years = 10 }
+		clr_character_flag = ateoe_ban2_codex_run
+		set_dynasty_flag = ateoe_ban2_codex_dyn
+	}
+	option = {
+		name = ateoe_ban2_872_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.881
+	title = ateoe_ban2_881_t
+	desc = ateoe_ban2_881_desc
+	picture = GFX_evt_ateoe_cath3_ruins
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	option = {
+		name = ateoe_ban2_881_a
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.882 days = 90 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ban2_881_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.882
+	title = ateoe_ban2_882_t
+	desc = ateoe_ban2_882_desc
+	picture = GFX_evt_tribal_lands
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	immediate = {
+		prestige = 15
+		random_demesne_province = { limit = { religion = bani } add_province_modifier = { name = ateoe_ban2_the_cleared_tower years = 10 } }
+	}
+	option = {
+		name = ateoe_ban2_882_a
+		piety = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.891
+	title = ateoe_ban2_891_t
+	desc = ateoe_ban2_891_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	option = {
+		name = ateoe_ban2_891_a
+		prestige = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.892 days = 10 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ban2_891_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.892
+	title = ateoe_ban2_892_t
+	desc = ateoe_ban2_892_desc
+	picture = GFX_evt_ateoe_fuy3_letter
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	immediate = {
+		prestige = 5
+		add_character_modifier = { name = ateoe_ban2_the_three_bridges years = 10 }
+		any_vassal = {
+				limit = { religion = bani }
+				opinion = { who = ROOT modifier = ateoe_ban2_op_the_three_bridges }
+			}
+		any_vassal = {
+				limit = { NOT = { religion = bani } }
+				opinion = { who = ROOT modifier = ateoe_ban2_op_the_neighbors_accord }
+			}
+	}
+	option = {
+		name = ateoe_ban2_892_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.901
+	title = ateoe_ban2_901_t
+	desc = ateoe_ban2_901_desc
+	picture = GFX_evt_ateoe_cath3_dawnmass
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	option = {
+		name = ateoe_ban2_901_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.902 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ban2_901_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.902
+	title = ateoe_ban2_902_t
+	desc = ateoe_ban2_902_desc
+	picture = GFX_evt_ateoe_c2_beast_reptile
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	immediate = {
+		piety = 10
+		random_demesne_province = { add_province_modifier = { name = ateoe_ban2_the_blessed_nets years = 1 } }
+	}
+	option = {
+		name = ateoe_ban2_902_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.911
+	title = ateoe_ban2_911_t
+	desc = ateoe_ban2_911_desc
+	picture = GFX_evt_stone_church
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	option = {
+		name = ateoe_ban2_911_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.912 days = 60 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ban2_911_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.912
+	title = ateoe_ban2_912_t
+	desc = ateoe_ban2_912_desc
+	picture = GFX_evt_ateoe_fuy3_supper
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	immediate = {
+		prestige = 10
+		add_character_modifier = { name = ateoe_ban2_the_ancestors_house years = 10 }
+	}
+	option = {
+		name = ateoe_ban2_912_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.921
+	title = ateoe_ban2_921_t
+	desc = ateoe_ban2_921_desc
+	picture = GFX_evt_teaching_moment
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	option = {
+		name = ateoe_ban2_921_a
+		prestige = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.922 days = 180 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ban2_921_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.922
+	title = ateoe_ban2_922_t
+	desc = ateoe_ban2_922_desc
+	picture = GFX_evt_muslim_child_book
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	immediate = {
+		prestige = 5
+		random_child = {
+				limit = { is_adult = no }
+				add_character_modifier = { name = ateoe_ban2_the_palm_lessons years = 5 }
+			}
+	}
+	option = {
+		name = ateoe_ban2_922_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.931
+	title = ateoe_ban2_931_t
+	desc = ateoe_ban2_931_desc
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	option = {
+		name = ateoe_ban2_931_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.932 days = 10 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ban2_931_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.932
+	title = ateoe_ban2_932_t
+	desc = ateoe_ban2_932_desc
+	picture = GFX_evt_council_quarrelling
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	immediate = {
+		piety = 10
+		prestige = 10
+		add_character_modifier = { name = ateoe_ban2_the_eleven_differences years = 10 }
+	}
+	option = {
+		name = ateoe_ban2_932_a
+		any_vassal = {
+				limit = { religion = bani }
+				opinion = { who = ROOT modifier = ateoe_ban2_op_the_counted_differences }
+			}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ban2_932_b
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.941
+	title = ateoe_ban2_941_t
+	desc = ateoe_ban2_941_desc
+	picture = GFX_evt_ateoe_cath2_caravan
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	option = {
+		name = ateoe_ban2_941_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.942 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_ban2_941_b
+		prestige = -5
+		clr_character_flag = ateoe_ban2_caravan_run
+		set_dynasty_flag = ateoe_ban2_caravan_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.942
+	title = ateoe_ban2_942_t
+	desc = ateoe_ban2_942_desc
+	picture = GFX_evt_ateoe_cath3_storm
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	immediate = {
+		random_list = {
+			30 = {
+				modifier = { factor = 1.35 stewardship = 13 }
+				modifier = { factor = 1.2 trait = diligent }
+				set_character_flag = ateoe_ban2_caravan_arrived
+			}
+			70 = { set_character_flag = ateoe_ban2_caravan_lost }
+			}
+	}
+	option = {
+		name = ateoe_ban2_942_a
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.943 days = 30 } }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_ban2_942_b
+		piety = 5
+		prestige = -5
+		clr_character_flag = ateoe_ban2_caravan_arrived
+		clr_character_flag = ateoe_ban2_caravan_lost
+		clr_character_flag = ateoe_ban2_caravan_run
+		set_dynasty_flag = ateoe_ban2_caravan_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.943
+	title = ateoe_ban2_943_t
+	desc = ateoe_ban2_943_desc
+	picture = GFX_evt_chinese_travelers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = bani
+	}
+	immediate = {
+		piety = 10
+		clr_character_flag = ateoe_ban2_caravan_run
+		set_dynasty_flag = ateoe_ban2_caravan_dyn
+	}
+	option = {
+		name = ateoe_ban2_943_a
+		trigger = { has_character_flag = ateoe_ban2_caravan_arrived }
+		prestige = 15
+		add_character_modifier = { name = ateoe_ban2_the_answered_list years = 10 }
+		random_courtier = {
+				limit = { NOT = { trait = scholar } }
+				add_trait = scholar
+			}
+		clr_character_flag = ateoe_ban2_caravan_arrived
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_ban2_943_b
+		trigger = { has_character_flag = ateoe_ban2_caravan_lost }
+		piety = 10
+		prestige = 5
+		add_character_modifier = { name = ateoe_ban2_the_story_of_the_strait years = 5 }
+		clr_character_flag = ateoe_ban2_caravan_lost
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ATEO Expanded - Kan Imam San depth pack (kan2).
+
+character_event = {
+	id = ateoe_uniq_abr.951
+	title = ateoe_kan2_951_t
+	desc = ateoe_kan2_951_desc
+	picture = GFX_evt_secluded_in_prayer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	option = {
+		name = ateoe_kan2_951_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.952 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_kan2_951_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.952
+	title = ateoe_kan2_952_t
+	desc = ateoe_kan2_952_desc
+	picture = GFX_evt_muslim_book
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	immediate = {
+		piety = 10
+		add_character_modifier = { name = ateoe_kan2_the_weekly_circle years = 5 }
+	}
+	option = {
+		name = ateoe_kan2_952_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.961
+	title = ateoe_kan2_961_t
+	desc = ateoe_kan2_961_desc
+	picture = GFX_evt_muslim_talk_table
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	option = {
+		name = ateoe_kan2_961_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.962 days = 7 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_kan2_961_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.962
+	title = ateoe_kan2_962_t
+	desc = ateoe_kan2_962_desc
+	picture = GFX_evt_ritual_scroll
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	immediate = {
+		prestige = 5
+		add_character_modifier = { name = ateoe_kan2_the_riverbank_assizes years = 5 }
+	}
+	option = {
+		name = ateoe_kan2_962_a
+		any_vassal = {
+				limit = { religion = kan_imam_san }
+				opinion = { who = ROOT modifier = ateoe_kan2_op_the_weighed_verdict }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.971
+	title = ateoe_kan2_971_t
+	desc = ateoe_kan2_971_desc
+	picture = GFX_evt_ateoe_fuyi_river
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	option = {
+		name = ateoe_kan2_971_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.972 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_kan2_971_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.972
+	title = ateoe_kan2_972_t
+	desc = ateoe_kan2_972_desc
+	picture = GFX_evt_ateoe_jby3_forge
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	immediate = {
+		piety = 15
+		prestige = 5
+		add_character_modifier = { name = ateoe_kan2_the_proven_port years = 5 }
+	}
+	option = {
+		name = ateoe_kan2_972_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.981
+	title = ateoe_kan2_981_t
+	desc = ateoe_kan2_981_desc
+	picture = GFX_evt_muslim_play
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	option = {
+		name = ateoe_kan2_981_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.982 days = 3 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_kan2_981_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.982
+	title = ateoe_kan2_982_t
+	desc = ateoe_kan2_982_desc
+	picture = GFX_evt_teaching_moment
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	immediate = {
+		prestige = 5
+		random_child = {
+				limit = { is_adult = no }
+				add_character_modifier = { name = ateoe_kan2_the_sea_lessons years = 5 }
+			}
+	}
+	option = {
+		name = ateoe_kan2_982_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.991
+	title = ateoe_kan2_991_t
+	desc = ateoe_kan2_991_desc
+	picture = GFX_evt_ateoe_rst2_table
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	option = {
+		name = ateoe_kan2_991_a
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.992 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_kan2_991_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.992
+	title = ateoe_kan2_992_t
+	desc = ateoe_kan2_992_desc
+	picture = GFX_evt_ateoe_cath2_quay
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	immediate = {
+		wealth = 50
+		piety = 5
+		random_demesne_province = { add_province_modifier = { name = ateoe_kan2_the_potters_quarter years = 2 } }
+	}
+	option = {
+		name = ateoe_kan2_992_a
+		prestige = 5
+		any_vassal = {
+				limit = { religion = kan_imam_san }
+				opinion = { who = ROOT modifier = ateoe_kan2_op_the_boat_of_vessels }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1001
+	title = ateoe_kan2_1001_t
+	desc = ateoe_kan2_1001_desc
+	picture = GFX_evt_council_quarrelling
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	option = {
+		name = ateoe_kan2_1001_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1002 days = 7 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_kan2_1001_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1002
+	title = ateoe_kan2_1002_t
+	desc = ateoe_kan2_1002_desc
+	picture = GFX_evt_ateoe_ort2_gate
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	option = {
+		name = ateoe_kan2_1002_a
+		prestige = 5
+		piety = 5
+		add_character_modifier = { name = ateoe_kan2_the_settled_custom years = 10 }
+		any_vassal = {
+				limit = { religion = kan_imam_san }
+				opinion = { who = ROOT modifier = ateoe_kan2_op_the_weighed_verdict }
+			}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_kan2_1002_b
+		piety = 10
+		add_character_modifier = { name = ateoe_kan2_the_strict_turn years = 10 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1011
+	title = ateoe_kan2_1011_t
+	desc = ateoe_kan2_1011_desc
+	picture = GFX_evt_chinese_thinkers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	option = {
+		name = ateoe_kan2_1011_a
+		prestige = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1012 days = 180 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_kan2_1011_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1012
+	title = ateoe_kan2_1012_t
+	desc = ateoe_kan2_1012_desc
+	picture = GFX_evt_buddha_teaching
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	immediate = {
+		prestige = 10
+		piety = 10
+		add_character_modifier = { name = ateoe_kan2_the_hundred_hours years = 10 }
+	}
+	option = {
+		name = ateoe_kan2_1012_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1021
+	title = ateoe_kan2_1021_t
+	desc = ateoe_kan2_1021_desc
+	picture = GFX_evt_ateoe_jby3_commune
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	option = {
+		name = ateoe_kan2_1021_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1022 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_kan2_1021_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1022
+	title = ateoe_kan2_1022_t
+	desc = ateoe_kan2_1022_desc
+	picture = GFX_evt_ateoe_fuy3_deaconess
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	immediate = {
+		piety = 10
+		prestige = 5
+		add_character_modifier = { name = ateoe_kan2_the_riverside_hospice years = 10 }
+	}
+	option = {
+		name = ateoe_kan2_1022_a
+		any_vassal = {
+				limit = { religion = kan_imam_san }
+				opinion = { who = ROOT modifier = ateoe_kan2_op_the_riverside_measure }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1031
+	title = ateoe_kan2_1031_t
+	desc = ateoe_kan2_1031_desc
+	picture = GFX_evt_ateoe_yhw2_pages
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	option = {
+		name = ateoe_kan2_1031_a
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1032 days = 21 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_kan2_1031_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1032
+	title = ateoe_kan2_1032_t
+	desc = ateoe_kan2_1032_desc
+	picture = GFX_evt_chinese_travelers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	immediate = {
+		piety = 10
+		prestige = 10
+		add_character_modifier = { name = ateoe_kan2_the_river_notebook years = 10 }
+	}
+	option = {
+		name = ateoe_kan2_1032_a
+		any_vassal = {
+				limit = { religion = kan_imam_san }
+				opinion = { who = ROOT modifier = ateoe_kan2_op_the_counted_roll }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1041
+	title = ateoe_kan2_1041_t
+	desc = ateoe_kan2_1041_desc
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	option = {
+		name = ateoe_kan2_1041_a
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1042 days = 120 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_kan2_1041_b
+		prestige = -5
+		clr_character_flag = ateoe_kan2_floating_run
+		set_dynasty_flag = ateoe_kan2_floating_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1042
+	title = ateoe_kan2_1042_t
+	desc = ateoe_kan2_1042_desc
+	picture = GFX_evt_ateoe_cath3_procession
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = kan_imam_san
+	}
+	immediate = {
+		prestige = 15
+		wealth = 100
+		piety = 10
+		random_demesne_province = { limit = { religion = kan_imam_san } add_province_modifier = { name = ateoe_kan2_the_floating_house years = 10 } }
+		clr_character_flag = ateoe_kan2_floating_run
+		set_dynasty_flag = ateoe_kan2_floating_dyn
+	}
+	option = {
+		name = ateoe_kan2_1042_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ATEO Expanded - Jewish depth pack (jew2).
+
+character_event = {
+	id = ateoe_uniq_abr.1051
+	title = ateoe_jew2_1051_t
+	desc = ateoe_jew2_1051_desc
+	picture = GFX_evt_stone_church
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	option = {
+		name = ateoe_jew2_1051_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1052 days = 60 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_jew2_1051_b
+		prestige = -5
+		clr_character_flag = ateoe_jew2_menorah_run
+		set_dynasty_flag = ateoe_jew2_menorah_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1052
+	title = ateoe_jew2_1052_t
+	desc = ateoe_jew2_1052_desc
+	picture = GFX_evt_ateoe_cath3_dawnmass
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	immediate = {
+		piety = 15
+		prestige = 5
+		add_character_modifier = { name = ateoe_jew2_the_stone_menorah years = 10 }
+		clr_character_flag = ateoe_jew2_menorah_run
+		set_dynasty_flag = ateoe_jew2_menorah_dyn
+	}
+	option = {
+		name = ateoe_jew2_1052_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1061
+	title = ateoe_jew2_1061_t
+	desc = ateoe_jew2_1061_desc
+	picture = GFX_evt_ritual_scroll
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	option = {
+		name = ateoe_jew2_1061_a
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1062 days = 90 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_jew2_1061_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1062
+	title = ateoe_jew2_1062_t
+	desc = ateoe_jew2_1062_desc
+	picture = GFX_evt_ateoe_yhw2_pages
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	immediate = {
+		piety = 10
+		add_character_modifier = { name = ateoe_jew2_the_kept_scroll years = 10 }
+	}
+	option = {
+		name = ateoe_jew2_1062_a
+		prestige = 5
+		any_vassal = {
+				limit = { religion = jewish }
+				opinion = { who = ROOT modifier = ateoe_jew2_op_the_perfect_letter }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1071
+	title = ateoe_jew2_1071_t
+	desc = ateoe_jew2_1071_desc
+	picture = GFX_evt_ateoe_cath2_coinchest
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	option = {
+		name = ateoe_jew2_1071_a
+		wealth = -100
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1072 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_jew2_1071_b
+		piety = -5
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1072
+	title = ateoe_jew2_1072_t
+	desc = ateoe_jew2_1072_desc
+	picture = GFX_evt_ateoe_fuy3_letter
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	immediate = {
+		piety = 10
+		add_character_modifier = { name = ateoe_jew2_the_sent_shekel years = 5 }
+	}
+	option = {
+		name = ateoe_jew2_1072_a
+		any_vassal = {
+				limit = { religion = jewish }
+				opinion = { who = ROOT modifier = ateoe_jew2_op_the_paid_tribute }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1081
+	title = ateoe_jew2_1081_t
+	desc = ateoe_jew2_1081_desc
+	picture = GFX_evt_tribal_lands
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	option = {
+		name = ateoe_jew2_1081_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1082 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_jew2_1081_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1082
+	title = ateoe_jew2_1082_t
+	desc = ateoe_jew2_1082_desc
+	picture = GFX_evt_ateoe_fuy3_supper
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	immediate = {
+		piety = 10
+		capital_scope = { add_province_modifier = { name = ateoe_jew2_the_eruv_quarter years = 5 } }
+	}
+	option = {
+		name = ateoe_jew2_1082_a
+		any_vassal = {
+				limit = { religion = jewish }
+				opinion = { who = ROOT modifier = ateoe_jew2_op_the_open_sabbath }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1091
+	title = ateoe_jew2_1091_t
+	desc = ateoe_jew2_1091_desc
+	picture = GFX_evt_ateoe_rzl2_mist
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	option = {
+		name = ateoe_jew2_1091_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1092 days = 7 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_jew2_1091_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1092
+	title = ateoe_jew2_1092_t
+	desc = ateoe_jew2_1092_desc
+	picture = GFX_evt_chinese_thinkers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	immediate = {
+		prestige = 10
+		add_character_modifier = { name = ateoe_jew2_the_intercalated_year years = 10 }
+	}
+	option = {
+		name = ateoe_jew2_1092_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1101
+	title = ateoe_jew2_1101_t
+	desc = ateoe_jew2_1101_desc
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	option = {
+		name = ateoe_jew2_1101_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1102 days = 7 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_jew2_1101_b
+		piety = 5
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1102
+	title = ateoe_jew2_1102_t
+	desc = ateoe_jew2_1102_desc
+	picture = GFX_evt_ateoe_fuy3_deaconess
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	immediate = {
+		piety = 10
+		prestige = 5
+		add_character_modifier = { name = ateoe_jew2_the_written_get years = 5 }
+	}
+	option = {
+		name = ateoe_jew2_1102_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1111
+	title = ateoe_jew2_1111_t
+	desc = ateoe_jew2_1111_desc
+	picture = GFX_evt_ateoe_rst2_table
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	option = {
+		name = ateoe_jew2_1111_a
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1112 days = 60 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_jew2_1111_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1112
+	title = ateoe_jew2_1112_t
+	desc = ateoe_jew2_1112_desc
+	picture = GFX_evt_muslim_book
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	immediate = {
+		piety = 10
+		prestige = 5
+		random_demesne_province = { limit = { religion = jewish } add_province_modifier = { name = ateoe_jew2_the_read_province years = 10 } }
+	}
+	option = {
+		name = ateoe_jew2_1112_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1121
+	title = ateoe_jew2_1121_t
+	desc = ateoe_jew2_1121_desc
+	picture = GFX_evt_muslim_market_mosque
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	option = {
+		name = ateoe_jew2_1121_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1122 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_jew2_1121_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1122
+	title = ateoe_jew2_1122_t
+	desc = ateoe_jew2_1122_desc
+	picture = GFX_evt_ateoe_cath2_quay
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	immediate = {
+		piety = 5
+		add_character_modifier = { name = ateoe_jew2_the_sealed_meat years = 5 }
+	}
+	option = {
+		name = ateoe_jew2_1122_a
+		wealth = 25
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1131
+	title = ateoe_jew2_1131_t
+	desc = ateoe_jew2_1131_desc
+	picture = GFX_evt_ateoe_ort2_gate
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	option = {
+		name = ateoe_jew2_1131_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1132 days = 7 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_jew2_1131_b
+		piety = -5
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1132
+	title = ateoe_jew2_1132_t
+	desc = ateoe_jew2_1132_desc
+	picture = GFX_evt_buddha_teaching
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	immediate = {
+		piety = 10
+		prestige = 5
+		random_courtier = {
+				limit = { NOT = { religion = jewish } is_adult = yes }
+				religion = jewish
+			}
+	}
+	option = {
+		name = ateoe_jew2_1132_a
+		any_vassal = {
+				limit = { religion = jewish }
+				opinion = { who = ROOT modifier = ateoe_jew2_op_the_open_door }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1141
+	title = ateoe_jew2_1141_t
+	desc = ateoe_jew2_1141_desc
+	picture = GFX_evt_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	option = {
+		name = ateoe_jew2_1141_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1142 days = 5 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_jew2_1141_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1142
+	title = ateoe_jew2_1142_t
+	desc = ateoe_jew2_1142_desc
+	picture = GFX_evt_ateoe_jby3_flowers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = jewish
+	}
+	immediate = {
+		piety = 10
+		add_character_modifier = { name = ateoe_jew2_the_open_door years = 5 }
+	}
+	option = {
+		name = ateoe_jew2_1142_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ATEO Expanded - Zoroastrian depth pack (zor2).
+
+character_event = {
+	id = ateoe_uniq_abr.1151
+	title = ateoe_zor2_1151_t
+	desc = ateoe_zor2_1151_desc
+	picture = GFX_evt_ateoe_fuyi_river
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	option = {
+		name = ateoe_zor2_1151_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1152 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_zor2_1151_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1152
+	title = ateoe_zor2_1152_t
+	desc = ateoe_zor2_1152_desc
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	immediate = {
+		piety = 10
+		prestige = 5
+		add_character_modifier = { name = ateoe_zor2_the_clean_water years = 5 }
+		capital_scope = { add_province_modifier = { name = ateoe_zor2_the_sweet_waters years = 10 } }
+	}
+	option = {
+		name = ateoe_zor2_1152_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1161
+	title = ateoe_zor2_1161_t
+	desc = ateoe_zor2_1161_desc
+	picture = GFX_evt_ateoe_jby3_flowers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	option = {
+		name = ateoe_zor2_1161_a
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1162 days = 120 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_zor2_1161_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1162
+	title = ateoe_zor2_1162_t
+	desc = ateoe_zor2_1162_desc
+	picture = GFX_evt_tribal_lands
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	immediate = {
+		prestige = 10
+		piety = 10
+		random_demesne_province = { add_province_modifier = { name = ateoe_zor2_the_walled_garden years = 10 } }
+	}
+	option = {
+		name = ateoe_zor2_1162_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1171
+	title = ateoe_zor2_1171_t
+	desc = ateoe_zor2_1171_desc
+	picture = GFX_evt_ateoe_rst2_table
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	option = {
+		name = ateoe_zor2_1171_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1172 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_zor2_1171_b
+		prestige = -5
+		clr_character_flag = ateoe_zor2_veils_run
+		set_dynasty_flag = ateoe_zor2_veils_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1172
+	title = ateoe_zor2_1172_t
+	desc = ateoe_zor2_1172_desc
+	picture = GFX_evt_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	immediate = {
+		piety = 10
+		add_character_modifier = { name = ateoe_zor2_the_covered_breath years = 10 }
+		clr_character_flag = ateoe_zor2_veils_run
+		set_dynasty_flag = ateoe_zor2_veils_dyn
+	}
+	option = {
+		name = ateoe_zor2_1172_a
+		any_vassal = {
+				limit = { religion = zoroastrian }
+				opinion = { who = ROOT modifier = ateoe_zor2_op_the_pure_breath }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1181
+	title = ateoe_zor2_1181_t
+	desc = ateoe_zor2_1181_desc
+	picture = GFX_evt_stone_church
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	option = {
+		name = ateoe_zor2_1181_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1182 days = 90 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_zor2_1181_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1182
+	title = ateoe_zor2_1182_t
+	desc = ateoe_zor2_1182_desc
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	immediate = {
+		piety = 10
+		add_character_modifier = { name = ateoe_zor2_the_kept_towers years = 10 }
+		random_demesne_province = { limit = { religion = zoroastrian } add_province_modifier = { name = ateoe_zor2_the_clean_earth years = 10 } }
+		any_vassal = {
+				limit = { NOT = { religion = zoroastrian } }
+				opinion = { who = ROOT modifier = ateoe_zor2_op_the_horrified_strangers }
+			}
+	}
+	option = {
+		name = ateoe_zor2_1182_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1191
+	title = ateoe_zor2_1191_t
+	desc = ateoe_zor2_1191_desc
+	picture = GFX_evt_secluded_in_prayer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	option = {
+		name = ateoe_zor2_1191_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1192 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_zor2_1191_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1192
+	title = ateoe_zor2_1192_t
+	desc = ateoe_zor2_1192_desc
+	picture = GFX_evt_chinese_thinkers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	immediate = {
+		piety = 10
+		prestige = 5
+		add_character_modifier = { name = ateoe_zor2_the_old_tongue years = 10 }
+	}
+	option = {
+		name = ateoe_zor2_1192_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1201
+	title = ateoe_zor2_1201_t
+	desc = ateoe_zor2_1201_desc
+	picture = GFX_evt_ateoe_fuy3_supper
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	option = {
+		name = ateoe_zor2_1201_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1202 days = 5 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_zor2_1201_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1202
+	title = ateoe_zor2_1202_t
+	desc = ateoe_zor2_1202_desc
+	picture = GFX_evt_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	immediate = {
+		piety = 10
+		prestige = 5
+		capital_scope = { add_province_modifier = { name = ateoe_zor2_the_new_day years = 3 } }
+	}
+	option = {
+		name = ateoe_zor2_1202_a
+		any_vassal = {
+				limit = { religion = zoroastrian }
+				opinion = { who = ROOT modifier = ateoe_zor2_op_the_generous_year }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1211
+	title = ateoe_zor2_1211_t
+	desc = ateoe_zor2_1211_desc
+	picture = GFX_evt_state_diplomacy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	option = {
+		name = ateoe_zor2_1211_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1212 days = 7 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_zor2_1211_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1212
+	title = ateoe_zor2_1212_t
+	desc = ateoe_zor2_1212_desc
+	picture = GFX_evt_accused
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	immediate = {
+		prestige = 10
+		add_character_modifier = { name = ateoe_zor2_the_sworn_word years = 10 }
+	}
+	option = {
+		name = ateoe_zor2_1212_a
+		piety = 5
+		any_vassal = {
+				limit = { religion = zoroastrian }
+				opinion = { who = ROOT modifier = ateoe_zor2_op_the_sworn_word }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1221
+	title = ateoe_zor2_1221_t
+	desc = ateoe_zor2_1221_desc
+	picture = GFX_evt_ateoe_fuy3_hall
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	option = {
+		name = ateoe_zor2_1221_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1222 days = 7 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_zor2_1221_b
+		prestige = -5
+		clr_character_flag = ateoe_zor2_pattern_run
+		set_dynasty_flag = ateoe_zor2_pattern_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1222
+	title = ateoe_zor2_1222_t
+	desc = ateoe_zor2_1222_desc
+	picture = GFX_evt_whispers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	immediate = {
+		prestige = 10
+		piety = 15
+		add_character_modifier = { name = ateoe_zor2_the_kings_pattern years = 10 }
+		any_vassal = {
+				limit = { NOT = { religion = zoroastrian } }
+				opinion = { who = ROOT modifier = ateoe_zor2_op_the_scandalous_pattern }
+			}
+		clr_character_flag = ateoe_zor2_pattern_run
+		set_dynasty_flag = ateoe_zor2_pattern_dyn
+	}
+	option = {
+		name = ateoe_zor2_1222_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1231
+	title = ateoe_zor2_1231_t
+	desc = ateoe_zor2_1231_desc
+	picture = GFX_evt_ateoe_rzl2_mist
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	option = {
+		name = ateoe_zor2_1231_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1232 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_zor2_1231_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1232
+	title = ateoe_zor2_1232_t
+	desc = ateoe_zor2_1232_desc
+	picture = GFX_evt_treasure_chamber
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	immediate = {
+		piety = 15
+		add_character_modifier = { name = ateoe_zor2_the_prepared_years years = 10 }
+	}
+	option = {
+		name = ateoe_zor2_1232_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1241
+	title = ateoe_zor2_1241_t
+	desc = ateoe_zor2_1241_desc
+	picture = GFX_evt_ritual_scroll
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	option = {
+		name = ateoe_zor2_1241_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1242 days = 3 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_zor2_1241_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1242
+	title = ateoe_zor2_1242_t
+	desc = ateoe_zor2_1242_desc
+	picture = GFX_evt_bishop
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = zoroastrian
+	}
+	immediate = {
+		piety = 5
+		add_character_modifier = { name = ateoe_zor2_the_haoma_cup years = 5 }
+	}
+	option = {
+		name = ateoe_zor2_1242_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ATEO Expanded - Mazdaki depth pack (maz2).
+
+character_event = {
+	id = ateoe_uniq_abr.1251
+	title = ateoe_maz2_1251_t
+	desc = ateoe_maz2_1251_desc
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	option = {
+		name = ateoe_maz2_1251_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1252 days = 10 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_maz2_1251_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1252
+	title = ateoe_maz2_1252_t
+	desc = ateoe_maz2_1252_desc
+	picture = GFX_evt_tribal_lands
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	immediate = {
+		piety = 10
+		add_character_modifier = { name = ateoe_maz2_the_bench_of_equals years = 5 }
+		any_vassal = {
+				limit = { religion = mazdaki }
+				opinion = { who = ROOT modifier = ateoe_maz2_op_the_equal_bench }
+			}
+		any_vassal = {
+				limit = { trait = proud }
+				opinion = { who = ROOT modifier = ateoe_maz2_op_the_queued_noble }
+			}
+	}
+	option = {
+		name = ateoe_maz2_1252_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1261
+	title = ateoe_maz2_1261_t
+	desc = ateoe_maz2_1261_desc
+	picture = GFX_evt_ateoe_fuy3_hall
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	option = {
+		name = ateoe_maz2_1261_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1262 days = 7 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_maz2_1261_b
+		piety = 5
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1262
+	title = ateoe_maz2_1262_t
+	desc = ateoe_maz2_1262_desc
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	immediate = {
+		piety = 10
+		add_character_modifier = { name = ateoe_maz2_the_proclaimed_openness years = 10 }
+		any_vassal = {
+				limit = { NOT = { religion = mazdaki } }
+				opinion = { who = ROOT modifier = ateoe_maz2_op_the_decreed_openness }
+			}
+	}
+	option = {
+		name = ateoe_maz2_1262_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1271
+	title = ateoe_maz2_1271_t
+	desc = ateoe_maz2_1271_desc
+	picture = GFX_evt_ateoe_jby2_grain
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	option = {
+		name = ateoe_maz2_1271_a
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1272 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_maz2_1271_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1272
+	title = ateoe_maz2_1272_t
+	desc = ateoe_maz2_1272_desc
+	picture = GFX_evt_ateoe_fuy3_supper
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	immediate = {
+		piety = 10
+		prestige = 5
+		add_character_modifier = { name = ateoe_maz2_the_milling_share years = 5 }
+		capital_scope = { add_province_modifier = { name = ateoe_maz2_the_fed_capital years = 3 } }
+	}
+	option = {
+		name = ateoe_maz2_1272_a
+		any_vassal = {
+				limit = { religion = mazdaki }
+				opinion = { who = ROOT modifier = ateoe_maz2_op_the_milled_share }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1281
+	title = ateoe_maz2_1281_t
+	desc = ateoe_maz2_1281_desc
+	picture = GFX_evt_ateoe_rzl2_mist
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	option = {
+		name = ateoe_maz2_1281_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1282 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_maz2_1281_b
+		piety = -5
+		clr_character_flag = ateoe_maz2_convergence_run
+		set_dynasty_flag = ateoe_maz2_convergence_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1282
+	title = ateoe_maz2_1282_t
+	desc = ateoe_maz2_1282_desc
+	picture = GFX_evt_buddhist_contemplation
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	immediate = {
+		piety = 15
+		prestige = 5
+		add_character_modifier = { name = ateoe_maz2_the_waiting_kingdom years = 10 }
+		clr_character_flag = ateoe_maz2_convergence_run
+		set_dynasty_flag = ateoe_maz2_convergence_dyn
+	}
+	option = {
+		name = ateoe_maz2_1282_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1291
+	title = ateoe_maz2_1291_t
+	desc = ateoe_maz2_1291_desc
+	picture = GFX_evt_secluded_in_prayer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	option = {
+		name = ateoe_maz2_1291_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1292 days = 7 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_maz2_1291_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1292
+	title = ateoe_maz2_1292_t
+	desc = ateoe_maz2_1292_desc
+	picture = GFX_evt_muslim_talk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	immediate = {
+		piety = 5
+		add_character_modifier = { name = ateoe_maz2_the_three_cares years = 5 }
+	}
+	option = {
+		name = ateoe_maz2_1292_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1301
+	title = ateoe_maz2_1301_t
+	desc = ateoe_maz2_1301_desc
+	picture = GFX_evt_ateoe_jby3_commune
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	option = {
+		name = ateoe_maz2_1301_a
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1302 days = 90 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_maz2_1301_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1302
+	title = ateoe_maz2_1302_t
+	desc = ateoe_maz2_1302_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	immediate = {
+		piety = 10
+		prestige = 5
+		add_character_modifier = { name = ateoe_maz2_the_open_wayhouse years = 10 }
+		random_demesne_province = { add_province_modifier = { name = ateoe_maz2_the_wayhouse_road years = 10 } }
+	}
+	option = {
+		name = ateoe_maz2_1302_a
+		any_vassal = {
+				limit = { religion = mazdaki }
+				opinion = { who = ROOT modifier = ateoe_maz2_op_the_open_road }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1311
+	title = ateoe_maz2_1311_t
+	desc = ateoe_maz2_1311_desc
+	picture = GFX_evt_ateoe_cath2_coinchest
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	option = {
+		name = ateoe_maz2_1311_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1312 days = 7 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_maz2_1311_b
+		piety = 5
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1312
+	title = ateoe_maz2_1312_t
+	desc = ateoe_maz2_1312_desc
+	picture = GFX_evt_whispers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	immediate = {
+		wealth = 100
+		capital_scope = { add_province_modifier = { name = ateoe_maz2_the_untithed_capital years = 5 } }
+		any_vassal = {
+				limit = { religion = zoroastrian }
+				opinion = { who = ROOT modifier = ateoe_maz2_op_the_untithed_temples }
+			}
+	}
+	option = {
+		name = ateoe_maz2_1312_a
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1321
+	title = ateoe_maz2_1321_t
+	desc = ateoe_maz2_1321_desc
+	picture = GFX_evt_ateoe_jby3_flowers
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	option = {
+		name = ateoe_maz2_1321_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1322 days = 10 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_maz2_1321_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1322
+	title = ateoe_maz2_1322_t
+	desc = ateoe_maz2_1322_desc
+	picture = GFX_evt_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	immediate = {
+		prestige = 5
+		wealth = -25
+		add_character_modifier = { name = ateoe_maz2_the_assembly_weddings years = 10 }
+	}
+	option = {
+		name = ateoe_maz2_1322_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1331
+	title = ateoe_maz2_1331_t
+	desc = ateoe_maz2_1331_desc
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	option = {
+		name = ateoe_maz2_1331_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1332 days = 10 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_maz2_1331_b
+		piety = -5
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1332
+	title = ateoe_maz2_1332_t
+	desc = ateoe_maz2_1332_desc
+	picture = GFX_evt_buddha_teaching
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	immediate = {
+		piety = 10
+		prestige = 5
+		add_character_modifier = { name = ateoe_maz2_the_received_exiles years = 10 }
+		random_courtier = {
+				limit = { NOT = { trait = scholar } }
+				add_trait = scholar
+			}
+	}
+	option = {
+		name = ateoe_maz2_1332_a
+		any_vassal = {
+				limit = { religion = mazdaki }
+				opinion = { who = ROOT modifier = ateoe_maz2_op_the_received_exiles }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1341
+	title = ateoe_maz2_1341_t
+	desc = ateoe_maz2_1341_desc
+	picture = GFX_evt_ritual_scroll
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	option = {
+		name = ateoe_maz2_1341_a
+		piety = 5
+		hidden_tooltip = { character_event = { id = ateoe_uniq_abr.1342 days = 7 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_maz2_1341_b
+		piety = 5
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_uniq_abr.1342
+	title = ateoe_maz2_1342_t
+	desc = ateoe_maz2_1342_desc
+	picture = GFX_evt_state_diplomacy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = mazdaki
+	}
+	immediate = {
+		piety = 10
+		add_character_modifier = { name = ateoe_maz2_the_prepared_answer years = 10 }
+	}
+	option = {
+		name = ateoe_maz2_1342_a
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}

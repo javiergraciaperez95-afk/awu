@@ -1,0 +1,165 @@
+# A World Unmade (Year 3000) - Proactive Casa de Contratacion maritime negotiation, trade fairs & parley decisions
+# Events: events/awu_casa_events.txt
+
+offmap_decisions = {
+
+	ateoe_casa_negotiate_cartaz = {
+		only_playable = yes
+		button_name = offmap_boons
+		ai_check_interval = 120
+
+		potential = {
+			is_offmap_tag = offmap_china
+		}
+		from_potential = {
+			has_dlc = "Jade Dragon"
+			is_landed = yes
+			age = 16
+			higher_real_tier_than = BARON
+			NOT = { has_character_modifier = ateoe_casa_cartaz_truce }
+			any_demesne_province = { is_coastal = yes }
+		}
+		allow = {
+			FROM = {
+				show_scope_change = no
+				prisoner = no
+				NOT = { trait = incapable }
+				is_inaccessible_trigger = no
+				OR = {
+					scaled_wealth = { value = 0.20 min = 30 max = 120 }
+					has_offmap_currency = { offmap = offmap_china value = 50 }
+				}
+			}
+			offmap_china = {
+				NOT = { has_policy = china_isolationist }
+				NOT = { has_status = china_famine }
+			}
+		}
+		effect = {
+			FROM = {
+				show_scope_change = no
+				custom_tooltip = { text = ateoe_casa_negotiate_cartaz_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_casa.10 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.15
+			modifier = { factor = 2 FROM = { has_character_modifier = ateoe_casa_hostile_waters } }
+			modifier = { factor = 0 FROM = { NOT = { wealth = 120 } } }
+		}
+	}
+
+	ateoe_casa_host_fair = {
+		only_playable = yes
+		button_name = offmap_gifts
+		ai_check_interval = 120
+
+		potential = {
+			is_offmap_tag = offmap_china
+		}
+		from_potential = {
+			has_dlc = "Jade Dragon"
+			is_landed = yes
+			age = 16
+			higher_real_tier_than = BARON
+			any_demesne_province = { is_coastal = yes }
+		}
+		allow = {
+			FROM = {
+				show_scope_change = no
+				prisoner = no
+				NOT = { trait = incapable }
+				is_inaccessible_trigger = no
+				war = no
+				NOT = { has_character_modifier = ateoe_casa_hostile_waters }
+				NOT = { has_character_modifier = ateoe_casa_fair_cd }
+				wealth = 40
+			}
+			offmap_china = {
+				NOT = { has_policy = china_isolationist }
+				NOT = { has_status = china_famine }
+			}
+		}
+		effect = {
+			FROM = {
+				show_scope_change = no
+				wealth = -40
+				add_character_modifier = { name = ateoe_casa_fair_cd years = 5 hidden = yes }
+				custom_tooltip = { text = ateoe_casa_host_fair_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_casa.15 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.1
+			modifier = { factor = 0 FROM = { NOT = { wealth = 160 } } }
+		}
+	}
+
+	ateoe_casa_maritime_parley = {
+		only_playable = yes
+		button_name = offmap_gifts
+		ai_check_interval = 180
+
+		potential = {
+			is_offmap_tag = offmap_china
+			FROM = {
+				OR = {
+					has_character_modifier = ateoe_casa_hostile_waters
+					has_character_modifier = ateoe_court_casa_displeased
+					AND = {
+						has_offmap_currency = { offmap = offmap_china value = 150 }
+						any_independent_ruler = {
+							is_within_diplo_range = FROM
+							NOT = { character = FROM }
+							OR = {
+								war_with = FROM
+								is_rival = FROM
+							}
+							any_realm_province = { is_coastal = yes }
+						}
+					}
+				}
+			}
+		}
+		from_potential = {
+			has_dlc = "Jade Dragon"
+			is_landed = yes
+			age = 16
+			higher_real_tier_than = BARON
+			any_demesne_province = { is_coastal = yes }
+		}
+		allow = {
+			FROM = {
+				show_scope_change = no
+				prisoner = no
+				NOT = { trait = incapable }
+				is_inaccessible_trigger = no
+				NOT = { has_character_modifier = ateoe_casa_parley_cd }
+			}
+			offmap_china = {
+				NOT = { has_policy = china_isolationist }
+				NOT = { has_status = china_famine }
+			}
+		}
+		effect = {
+			FROM = {
+				show_scope_change = no
+				custom_tooltip = { text = ateoe_casa_maritime_parley_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_casa.20 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.08
+			modifier = { factor = 2 FROM = { has_character_modifier = ateoe_casa_hostile_waters } }
+		}
+	}
+}

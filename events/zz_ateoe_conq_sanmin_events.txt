@@ -1,0 +1,959 @@
+# A World Unmade - Great Conquerors: The Northern Expedition (type lixian).
+# A ruined Taiwanese landowner loses house, voice, and family to warlords and famine, lifts Fo Zaizhi's seal
+# from frozen mud, conquers China to save the living, and dies by a cold furrow knowing nothing changes.
+# 16 narrative chapters: .1-.5 Act I (.31-.35, ~2.2y), .6 Crowning (.36, Empire + jade tablet + 3rd general),
+# .7-.12 Act II (.37-.42), .13-.15 Act III (.43-.45), .16 hidden collapse -> .90 The Rotura (.92 cleanup).
+
+namespace = ateoe_conq_sanmin
+
+# Stage 1 (Act I): The House Lost at Dice.
+character_event = {
+	id = ateoe_conq_sanmin.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_1 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_sanmin
+		ateoe_conq_mark_stg_1_effect = yes
+		clr_global_flag = ateoe_conq_sanmin_rotura
+		clr_global_flag = ateoe_conq_sanmin_gens
+		set_character_flag = ateoe_conq_sanmin
+		set_global_flag = ateoe_conq_spawned_sanmin
+		set_global_flag = ateoe_conq_seen_sanmin
+		ateoe_conq_shield_effect = yes
+		if = {
+			limit = { NOT = { religion = lixian } }
+			religion = lixian
+		}
+		save_global_event_target_as = ateoe_conq_sanmin_hero
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_sanmin } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_sanmin }
+				save_global_event_target_as = ateoe_conq_sanmin_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_sanmin_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_sanmin.31 }
+			}
+		}
+		character_event = { id = ateoe_conq_sanmin.2 days = 135 random = 30 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_sanmin.31
+	title = ATEOE_CONQ_SANMIN_31_T
+	desc = ATEOE_CONQ_SANMIN_31_D
+	picture = GFX_evt_ateoe_conq_sanmin_dice_house
+	portrait = event_target:ateoe_conq_sanmin_hero
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ATEOE_CONQ_SANMIN_31_O
+	}
+}
+
+# Stage 2 (Act I): The Shadow-Puppet Box (Omen 1).
+character_event = {
+	id = ateoe_conq_sanmin.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_sanmin
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_2 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_2_effect = yes
+		set_character_flag = ateoe_conq_omen_1
+		ateoe_conq_omen_effect = yes
+		save_global_event_target_as = ateoe_conq_sanmin_hero
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_sanmin } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_sanmin }
+				save_global_event_target_as = ateoe_conq_sanmin_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_sanmin_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_sanmin.32 }
+			}
+		}
+		character_event = { id = ateoe_conq_sanmin.3 days = 145 random = 35 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_sanmin.32
+	title = ATEOE_CONQ_SANMIN_32_T
+	desc = ATEOE_CONQ_SANMIN_32_D
+	picture = GFX_evt_ateoe_conq_sanmin_puppet_box
+	portrait = event_target:ateoe_conq_sanmin_hero
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ATEOE_CONQ_SANMIN_32_O
+	}
+}
+
+# Stage 3 (Act I): Pressed Into the Gun-Line.
+character_event = {
+	id = ateoe_conq_sanmin.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_sanmin
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_3 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_3_effect = yes
+		save_global_event_target_as = ateoe_conq_sanmin_hero
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_sanmin } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_sanmin }
+				save_global_event_target_as = ateoe_conq_sanmin_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_sanmin_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_sanmin.33 }
+			}
+		}
+		character_event = { id = ateoe_conq_sanmin.4 days = 155 random = 35 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_sanmin.33
+	title = ATEOE_CONQ_SANMIN_33_T
+	desc = ATEOE_CONQ_SANMIN_33_D
+	picture = GFX_evt_ateoe_conq_sanmin_gun_line
+	portrait = event_target:ateoe_conq_sanmin_hero
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ATEOE_CONQ_SANMIN_33_O
+	}
+}
+
+# Stage 4 (Act I): The Long Walk Home (Omen 2, spawns two scarred war-comrades).
+character_event = {
+	id = ateoe_conq_sanmin.4
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_sanmin
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_4 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_4_effect = yes
+		clr_character_flag = ateoe_conq_omen_1
+		set_character_flag = ateoe_conq_omen_2
+		ateoe_conq_omen_effect = yes
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = no
+			age = 38
+			culture = ROOT
+			religion = lixian
+			employer = ROOT
+			attributes = { martial = 11 diplomacy = 6 stewardship = 6 intrigue = 5 learning = 5 }
+		}
+		new_character = {
+			add_trait = brilliant_strategist
+			add_trait = scarred
+			add_trait = brave
+			add_trait = wroth
+			save_global_event_target_as = ateoe_conq_sanmin_gen_ext
+			add_character_modifier = { name = ateoe_conq_sanmin_gen_ext years = 30 }
+			set_character_flag = ateoe_conq_lt_sanmin
+			ateoe_conq_lieutenant_effect = yes
+		}
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = no
+			age = 36
+			culture = ROOT
+			religion = lixian
+			employer = ROOT
+			attributes = { martial = 10 diplomacy = 6 stewardship = 7 intrigue = 7 learning = 8 }
+		}
+		new_character = {
+			add_trait = brilliant_strategist
+			add_trait = scarred
+			add_trait = patient
+			add_trait = zealous
+			save_global_event_target_as = ateoe_conq_sanmin_gen_int
+			add_character_modifier = { name = ateoe_conq_sanmin_gen_int years = 30 }
+			set_character_flag = ateoe_conq_lt_sanmin
+			ateoe_conq_lieutenant_effect = yes
+		}
+		save_global_event_target_as = ateoe_conq_sanmin_hero
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_sanmin } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_sanmin }
+				save_global_event_target_as = ateoe_conq_sanmin_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_sanmin_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_sanmin.34 }
+			}
+		}
+		character_event = { id = ateoe_conq_sanmin.5 days = 160 random = 40 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_sanmin.34
+	title = ATEOE_CONQ_SANMIN_34_T
+	desc = ATEOE_CONQ_SANMIN_34_D
+	picture = GFX_evt_ateoe_conq_sanmin_refugee_road
+	portrait = event_target:ateoe_conq_sanmin_hero
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ATEOE_CONQ_SANMIN_34_O
+	}
+}
+
+# Stage 5 (Act I): Nothing Left to Lose (Omen 3).
+character_event = {
+	id = ateoe_conq_sanmin.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_sanmin
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_5 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_5_effect = yes
+		clr_character_flag = ateoe_conq_omen_2
+		set_character_flag = ateoe_conq_omen_3
+		ateoe_conq_omen_effect = yes
+		save_global_event_target_as = ateoe_conq_sanmin_hero
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_sanmin } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_sanmin }
+				save_global_event_target_as = ateoe_conq_sanmin_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_sanmin_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_sanmin.35 }
+			}
+		}
+		character_event = { id = ateoe_conq_sanmin.6 days = 165 random = 40 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_sanmin.35
+	title = ATEOE_CONQ_SANMIN_35_T
+	desc = ATEOE_CONQ_SANMIN_35_D
+	picture = GFX_evt_ateoe_conq_sanmin_winter_graves
+	portrait = event_target:ateoe_conq_sanmin_hero
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ATEOE_CONQ_SANMIN_35_O
+	}
+}
+
+# Stage 6 (CROWNING): The League of the Living (Empire + Jade Tablet + 3rd General Amei).
+character_event = {
+	id = ateoe_conq_sanmin.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_sanmin
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_6 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_6_effect = yes
+		if = {
+			limit = { independent = no }
+			set_defacto_liege = THIS
+		}
+		set_character_flag = ateoe_conq_name_sanmin_chn
+		ateoe_conq_crown_effect = yes
+		if = {
+			limit = { NOT = { has_global_flag = ateoe_conq_sanmin_bl_done } }
+			set_global_flag = ateoe_conq_sanmin_bl_done
+			create_bloodline = { type = ateoe_conq_sanmin_bl }
+		}
+		add_artifact = ateoe_jade_tablet_of_fo_zaizhi
+		add_character_modifier = { name = ateoe_conq_sanmin_herald years = 25 }
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = yes
+			age = 34
+			culture = ROOT
+			religion = lixian
+			employer = ROOT
+			attributes = { martial = 10 diplomacy = 9 stewardship = 7 intrigue = 6 learning = 6 }
+		}
+		new_character = {
+			add_trait = brilliant_strategist
+			add_trait = just
+			add_trait = ambitious
+			save_global_event_target_as = ateoe_conq_sanmin_gen_fra
+			add_character_modifier = { name = ateoe_conq_sanmin_gen_fra years = 30 }
+			set_character_flag = ateoe_conq_lt_sanmin
+			ateoe_conq_lieutenant_effect = yes
+		}
+		set_global_flag = ateoe_conq_sanmin_gens
+		any_independent_ruler = {
+			limit = {
+				religion = lixian
+				NOT = { ateoe_conq_story_char_live = yes }
+			}
+			add_character_modifier = { name = ateoe_conq_sanmin_fervor years = 15 }
+		}
+		save_global_event_target_as = ateoe_conq_sanmin_hero
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_sanmin } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_sanmin }
+				save_global_event_target_as = ateoe_conq_sanmin_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_sanmin_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_sanmin.36 }
+			}
+		}
+		character_event = { id = ateoe_conq_sanmin.7 days = 950 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_sanmin.36
+	title = ATEOE_CONQ_SANMIN_36_T
+	desc = ATEOE_CONQ_SANMIN_36_D
+	picture = GFX_evt_ateoe_conq_sanmin_teacher_town
+	portrait = event_target:ateoe_conq_sanmin_hero
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ATEOE_CONQ_SANMIN_36_O
+	}
+}
+
+# Stage 7 (Act II): Crossing the Black Ditch.
+character_event = {
+	id = ateoe_conq_sanmin.7
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_sanmin
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_7 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_7_effect = yes
+		capital_scope = { save_event_target_as = ateoe_conq_sanmin_cap }
+		spawn_unit = {
+			province = event_target:ateoe_conq_sanmin_cap
+			home = event_target:ateoe_conq_sanmin_cap
+			owner = THIS
+			troops = {
+				light_infantry = { 2500 2500 }
+				archers = { 500 500 }
+			}
+			earmark = ateoe_conq_troops
+			attrition = 0
+			cannot_inherit = yes
+			disband_on_peace = no
+			maintenance_multiplier = 0
+		}
+		any_independent_ruler = {
+			limit = {
+				culture_group = han
+				NOT = { ateoe_conq_story_char_live = yes }
+				capital_scope = {
+					OR = {
+						empire = { title = e_awu_jiangnan }
+						empire = { title = e_awu_lingnan }
+					}
+				}
+			}
+			add_character_modifier = { name = ateoe_conq_sanmin_boats years = 12 }
+		}
+		save_global_event_target_as = ateoe_conq_sanmin_hero
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_sanmin } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_sanmin }
+				save_global_event_target_as = ateoe_conq_sanmin_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_sanmin_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_sanmin.37 }
+			}
+		}
+		character_event = { id = ateoe_conq_sanmin.8 days = 980 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_sanmin.37
+	title = ATEOE_CONQ_SANMIN_37_T
+	desc = ATEOE_CONQ_SANMIN_37_D
+	picture = GFX_evt_ateoe_conq_sanmin_black_ditch
+	portrait = event_target:ateoe_conq_sanmin_hero
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ATEOE_CONQ_SANMIN_37_O
+	}
+}
+
+# Stage 8 (Act II): The Iron Pot Decree.
+character_event = {
+	id = ateoe_conq_sanmin.8
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_sanmin
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_8 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_8_effect = yes
+		save_global_event_target_as = ateoe_conq_sanmin_hero
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_sanmin } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_sanmin }
+				save_global_event_target_as = ateoe_conq_sanmin_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_sanmin_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_sanmin.38 }
+			}
+		}
+		character_event = { id = ateoe_conq_sanmin.9 days = 1020 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_sanmin.38
+	title = ATEOE_CONQ_SANMIN_38_T
+	desc = ATEOE_CONQ_SANMIN_38_D
+	picture = GFX_evt_ateoe_conq_sanmin_iron_pot
+	portrait = event_target:ateoe_conq_sanmin_hero
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ATEOE_CONQ_SANMIN_38_O
+	}
+}
+
+# Stage 9 (Act II): Shadow-Play Before the River.
+character_event = {
+	id = ateoe_conq_sanmin.9
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_sanmin
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_9 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_9_effect = yes
+		save_global_event_target_as = ateoe_conq_sanmin_hero
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_sanmin } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_sanmin }
+				save_global_event_target_as = ateoe_conq_sanmin_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_sanmin_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_sanmin.39 }
+			}
+		}
+		character_event = { id = ateoe_conq_sanmin.10 days = 1050 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_sanmin.39
+	title = ATEOE_CONQ_SANMIN_39_T
+	desc = ATEOE_CONQ_SANMIN_39_D
+	picture = GFX_evt_ateoe_conq_sanmin_shadow_river
+	portrait = event_target:ateoe_conq_sanmin_hero
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ATEOE_CONQ_SANMIN_39_O
+	}
+}
+
+# Stage 10 (Act II): The Northern Expedition.
+character_event = {
+	id = ateoe_conq_sanmin.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_sanmin
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_10 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_10_effect = yes
+		save_global_event_target_as = ateoe_conq_sanmin_hero
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_sanmin } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_sanmin }
+				save_global_event_target_as = ateoe_conq_sanmin_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_sanmin_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_sanmin.40 }
+			}
+		}
+		character_event = { id = ateoe_conq_sanmin.11 days = 1050 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_sanmin.40
+	title = ATEOE_CONQ_SANMIN_40_T
+	desc = ATEOE_CONQ_SANMIN_40_D
+	picture = GFX_evt_ateoe_conq_sanmin_mountain_march
+	portrait = event_target:ateoe_conq_sanmin_hero
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ATEOE_CONQ_SANMIN_40_O
+	}
+}
+
+# Stage 11 (Act II): The Blind Ox of the Camp.
+character_event = {
+	id = ateoe_conq_sanmin.11
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_sanmin
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_11 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_11_effect = yes
+		save_global_event_target_as = ateoe_conq_sanmin_hero
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_sanmin } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_sanmin }
+				save_global_event_target_as = ateoe_conq_sanmin_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_sanmin_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_sanmin.41 }
+			}
+		}
+		character_event = { id = ateoe_conq_sanmin.12 days = 1050 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_sanmin.41
+	title = ATEOE_CONQ_SANMIN_41_T
+	desc = ATEOE_CONQ_SANMIN_41_D
+	picture = GFX_evt_ateoe_conq_sanmin_blind_ox
+	portrait = event_target:ateoe_conq_sanmin_hero
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ATEOE_CONQ_SANMIN_41_O
+	}
+}
+
+# Stage 12 (Act II): Banner on the Broken Gate.
+character_event = {
+	id = ateoe_conq_sanmin.12
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_sanmin
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_12 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_12_effect = yes
+		save_global_event_target_as = ateoe_conq_sanmin_hero
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_sanmin } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_sanmin }
+				save_global_event_target_as = ateoe_conq_sanmin_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_sanmin_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_sanmin.42 }
+			}
+		}
+		character_event = { id = ateoe_conq_sanmin.13 days = 1020 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_sanmin.42
+	title = ATEOE_CONQ_SANMIN_42_T
+	desc = ATEOE_CONQ_SANMIN_42_D
+	picture = GFX_evt_ateoe_conq_sanmin_broken_gate
+	portrait = event_target:ateoe_conq_sanmin_hero
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ATEOE_CONQ_SANMIN_42_O
+	}
+}
+
+# Stage 13 (Act III): Generals Who Wanted Palaces.
+character_event = {
+	id = ateoe_conq_sanmin.13
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_sanmin
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_13 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_13_effect = yes
+		save_global_event_target_as = ateoe_conq_sanmin_hero
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_sanmin } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_sanmin }
+				save_global_event_target_as = ateoe_conq_sanmin_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_sanmin_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_sanmin.43 }
+			}
+		}
+		character_event = { id = ateoe_conq_sanmin.14 days = 980 random = 140 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_sanmin.43
+	title = ATEOE_CONQ_SANMIN_43_T
+	desc = ATEOE_CONQ_SANMIN_43_D
+	picture = GFX_evt_ateoe_conq_sanmin_great_council
+	portrait = event_target:ateoe_conq_sanmin_hero
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ATEOE_CONQ_SANMIN_43_O
+	}
+}
+
+# Stage 14 (Act III): The Last Leather Puppet.
+character_event = {
+	id = ateoe_conq_sanmin.14
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_sanmin
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_14 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_14_effect = yes
+		save_global_event_target_as = ateoe_conq_sanmin_hero
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_sanmin } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_sanmin }
+				save_global_event_target_as = ateoe_conq_sanmin_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_sanmin_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_sanmin.44 }
+			}
+		}
+		character_event = { id = ateoe_conq_sanmin.15 days = 950 random = 120 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_sanmin.44
+	title = ATEOE_CONQ_SANMIN_44_T
+	desc = ATEOE_CONQ_SANMIN_44_D
+	picture = GFX_evt_ateoe_conq_sanmin_last_puppet
+	portrait = event_target:ateoe_conq_sanmin_hero
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ATEOE_CONQ_SANMIN_44_O
+	}
+}
+
+# Stage 15 (Act III): All This, For What?
+character_event = {
+	id = ateoe_conq_sanmin.15
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_sanmin
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_15 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_15_effect = yes
+		save_global_event_target_as = ateoe_conq_sanmin_hero
+		if = {
+			limit = { any_province = { has_province_flag = ateoe_conq_home_sanmin } }
+			random_province = {
+				limit = { has_province_flag = ateoe_conq_home_sanmin }
+				save_global_event_target_as = ateoe_conq_sanmin_home
+			}
+		}
+		else = {
+			capital_scope = { save_global_event_target_as = ateoe_conq_sanmin_home }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_sanmin.45 }
+			}
+		}
+		character_event = { id = ateoe_conq_sanmin.16 days = 300 random = 90 }
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_sanmin.45
+	title = ATEOE_CONQ_SANMIN_45_T
+	desc = ATEOE_CONQ_SANMIN_45_D
+	picture = GFX_evt_ateoe_conq_sanmin_winter_furrow
+	portrait = event_target:ateoe_conq_sanmin_hero
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ATEOE_CONQ_SANMIN_45_O
+	}
+}
+
+# Stage 16 (Hidden Finale): Quiet death beside the frozen furrow. The Rotura follows at once.
+character_event = {
+	id = ateoe_conq_sanmin.16
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_sanmin
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_16 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_16_effect = yes
+		save_event_target_as = ateoe_conq_fallen
+		save_global_event_target_as = ateoe_conq_sanmin_hero
+		save_event_target_as = ateoe_conq_fallen
+		ateoe_conq_collapse_effect = yes
+		death = { death_reason = death_natural }
+	}
+}
+
+# Chapter 16 - THE ROTURA: ROOT = player, event_target:ateoe_conq_fallen = the Scourge.
+narrative_event = {
+	id = ateoe_conq_sanmin.90
+	title = ATEOE_CONQ_SANMIN_90_T
+	desc = {
+		trigger = { has_global_flag = ateoe_conq_sanmin_gens }
+		text = ATEOE_CONQ_SANMIN_90_DA
+	}
+	desc = {
+		trigger = { NOT = { has_global_flag = ateoe_conq_sanmin_gens } }
+		text = ATEOE_CONQ_SANMIN_90_DB
+	}
+	picture = GFX_evt_ateoe_conq_sanmin_memorial_stele
+	portrait = event_target:ateoe_conq_sanmin_hero
+	border = GFX_event_narrative_frame_religion
+	ai = no
+	is_triggered_only = yes
+
+	option = {
+		name = ATEOE_CONQ_SANMIN_90_O
+	}
+}
+
+# Clears the Rotura bookkeeping flags (fired from the Rotura narrative).
+character_event = {
+	id = ateoe_conq_sanmin.92
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		clr_global_flag = ateoe_conq_sanmin_rotura
+		clr_global_flag = ateoe_conq_sanmin_gens
+	}
+}

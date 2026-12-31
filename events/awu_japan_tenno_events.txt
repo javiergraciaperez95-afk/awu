@@ -1,0 +1,1142 @@
+# A World Unmade - Japan Archipelago of the Tsunami, Tenno in Tokyo & Shinto Crusades
+# 100% Event-Driven via on_actions & CBs (ZERO new decisions, ZERO Korea connection).
+
+namespace = awu_nihon
+
+# ============================================================================
+# FRONT 1A: SACRED TABOO - SHINTO RULERS CANNOT ATTACK THE EMPEROR (e_tenno)
+# on_war_started: ROOT = Defender, FROM = Attacker
+# ============================================================================
+character_event = {
+	id = awu_nihon.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = e_tenno
+			top_liege = { has_landed_title = e_tenno }
+		}
+		FROM = {
+			religion = shinto
+		}
+	}
+
+	immediate = {
+		save_event_target_as = awu_tenno_target
+		FROM = { save_event_target_as = awu_sacrilege_attacker }
+		any_war = {
+			limit = {
+				attacker = { character = FROM }
+				defender = { character = ROOT }
+			}
+			end_war = invalid
+		}
+		FROM = {
+			piety = -500
+			prestige = -500
+			add_character_modifier = {
+				name = awu_tenno_sacrilege
+				years = 15
+			}
+			if = {
+				limit = { NOT = { trait = excommunicated } }
+				add_trait = excommunicated
+			}
+			any_independent_ruler = {
+				limit = {
+					religion = shinto
+					NOT = { character = FROM }
+					capital_scope = { empire = { title = e_awu_nihon } }
+				}
+				opinion = {
+					modifier = opinion_awu_tenno_sacrilege
+					who = FROM
+				}
+			}
+			character_event = { id = awu_nihon.11 }
+		}
+	}
+}
+
+character_event = {
+	id = awu_nihon.11
+	title = EVTNAME_awu_nihon_11
+	desc = EVTDESC_awu_nihon_11
+	picture = GFX_evt_ateoe_gov_meiji_const
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_nihon_11
+	}
+}
+
+# ============================================================================
+# FRONT 1B: KANTO SHIELD - ALERT KANTO WHEN AN INFIDEL ATTACKS TOKYO
+# on_war_started: ROOT = Defender (e_tenno), FROM = Infidel Attacker
+# ============================================================================
+character_event = {
+	id = awu_nihon.15
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = e_tenno
+		FROM = {
+			NOT = { religion = shinto }
+		}
+		k_nihon_kanto = {
+			has_holder = yes
+			holder_scope = {
+				independent = yes
+				religion = shinto
+				NOT = { character = ROOT }
+				NOT = { character = FROM }
+				NOT = { war_with = ROOT }
+				NOT = { is_allied_with = FROM }
+			}
+		}
+	}
+
+	immediate = {
+		save_event_target_as = awu_tenno_def
+		FROM = { save_event_target_as = awu_tokyo_aggressor }
+		k_nihon_kanto = {
+			holder_scope = {
+				character_event = { id = awu_nihon.16 days = 2 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = awu_nihon.16
+	title = EVTNAME_awu_nihon_16
+	desc = EVTDESC_awu_nihon_16
+	picture = GFX_evt_ateoe_gov_daimyo_parade
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_nihon_16
+		ai_chance = {
+			factor = 80
+			modifier = { factor = 2.0 trait = zealous }
+			modifier = { factor = 0.2 trait = craven }
+		}
+		piety = 150
+		prestige = 100
+		join_defender_wars = event_target:awu_tenno_def
+	}
+
+	option = {
+		name = EVTOPTB_awu_nihon_16
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 2.5 trait = cynical }
+		}
+		piety = -150
+	}
+}
+
+# ============================================================================
+# FRONT 1C: FALL OF TOKYO -> ERA OF THE SHINTO CRUSADES UNLOCKED!
+# Triggered by on_new_holder / on_new_holder_usurpation / yearly fallback
+# ============================================================================
+character_event = {
+	id = awu_nihon.199
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_global_flag = awu_shinto_crusades_unlocked }
+		FROM = {
+			OR = {
+				title = c_tokyo
+				title = d_nihon_tokyo
+			}
+		}
+		c_tokyo = {
+			holder_scope = {
+				top_liege = {
+					NOT = { religion = shinto }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		character_event = { id = awu_nihon.200 }
+	}
+}
+
+# Yearly fallback check in case Tokyo fell via indirect inheritance or conversion
+character_event = {
+	id = awu_nihon.198
+	only_rulers = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		has_landed_title = e_tenno
+		NOT = { has_global_flag = awu_shinto_crusades_unlocked }
+		c_tokyo = {
+			holder_scope = {
+				top_liege = {
+					NOT = { religion = shinto }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		character_event = { id = awu_nihon.200 }
+	}
+}
+
+character_event = {
+	id = awu_nihon.200
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_global_flag = awu_shinto_crusades_unlocked }
+	}
+
+	immediate = {
+		set_global_flag = awu_shinto_crusades_unlocked
+		c_tokyo = {
+			holder_scope = {
+				top_liege = {
+					save_global_event_target_as = awu_tokyo_usurper
+				}
+			}
+		}
+
+		# World narrative alert for all players in Japan & East Asia
+		any_player = {
+			narrative_event = { id = awu_nihon.201 days = 2 }
+		}
+
+		# Ensure e_tenno triggers the First Organized Chrysanthemum Crusade in 25 days
+		if = {
+			limit = { e_tenno = { has_holder = yes } }
+			e_tenno = {
+				holder_scope = {
+					character_event = { id = awu_nihon.210 days = 25 }
+				}
+			}
+		}
+	}
+}
+
+narrative_event = {
+	id = awu_nihon.201
+	title = EVTNAME_awu_nihon_201
+	desc = EVTDESC_awu_nihon_201
+	picture = GFX_evt_ateoe_conq_scourge_battle
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_nihon_201
+		trigger = { religion = shinto }
+	}
+	option = {
+		name = EVTOPTB_awu_nihon_201
+		trigger = { NOT = { religion = shinto } }
+	}
+}
+
+# ============================================================================
+# FRONT 1D: FIRST ORGANIZED CHRYSANTHEMUM CRUSADE FOR TOKYO (.210 -> .211)
+# ============================================================================
+character_event = {
+	id = awu_nihon.210
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = e_tenno
+		has_global_flag = awu_shinto_crusades_unlocked
+		NOT = { has_global_flag = awu_first_shinto_crusade_launched }
+		c_tokyo = {
+			holder_scope = {
+				top_liege = {
+					NOT = { religion = shinto }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		set_global_flag = awu_first_shinto_crusade_launched
+		set_global_flag = awu_shinto_crusade_rally_cd
+		save_event_target_as = awu_crusade_tenno
+		c_tokyo = {
+			holder_scope = {
+				top_liege = {
+					save_event_target_as = awu_crusade_enemy
+				}
+			}
+		}
+
+		# Pick a rallying province in Kanto or nearest Shinto realm for the Sacred Guard
+		if = {
+			limit = { k_nihon_kanto = { has_holder = yes holder_scope = { religion = shinto } } }
+			k_nihon_kanto = { holder_scope = { capital_scope = { save_event_target_as = awu_crusade_rally_prov } } }
+		}
+		else = {
+			53 = { save_event_target_as = awu_crusade_rally_prov }
+		}
+
+		# Spawn the Imperial Chrysanthemum Sacred Guard (disbands on peace)
+		spawn_unit = {
+			province = event_target:awu_crusade_rally_prov
+			home = event_target:awu_crusade_rally_prov
+			owner = ROOT
+			earmark = awu_shinto_sacred_guard
+			troops = {
+				heavy_infantry = { 1600 1600 }
+				archers = { 1000 1000 }
+				light_cavalry = { 600 600 }
+				pikemen = { 500 500 }
+			}
+			attrition = 0.5
+			maintenance_multiplier = 0
+			disband_on_peace = yes
+			cannot_inherit = yes
+		}
+
+		# Launch the First Organized Chrysanthemum Crusade for d_nihon_tokyo
+		if = {
+			limit = { NOT = { war_with = event_target:awu_crusade_enemy } }
+			war = {
+				target = event_target:awu_crusade_enemy
+				casus_belli = awu_shinto_chrysanthemum_crusade
+				thirdparty_title = d_nihon_tokyo
+			}
+		}
+
+		# Call ALL independent Shinto rulers in Japan to join organized together!
+		any_independent_ruler = {
+			limit = {
+				religion = shinto
+				NOT = { character = ROOT }
+				NOT = { character = event_target:awu_crusade_enemy }
+				capital_scope = { empire = { title = e_awu_nihon } }
+			}
+			character_event = { id = awu_nihon.211 days = 3 }
+		}
+
+		character_event = { id = awu_nihon.221 days = 45 }
+	}
+}
+
+# Call-to-Arms for EVERY independent Shinto ruler in Japan (used by both First & future Crusades!)
+character_event = {
+	id = awu_nihon.211
+	title = EVTNAME_awu_nihon_211
+	desc = EVTDESC_awu_nihon_211
+	picture = GFX_evt_ateoe_gov_daimyo_parade
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	# Option A: March together under the Chrysanthemum Banner!
+	option = {
+		name = EVTOPTA_awu_nihon_211
+		ai_chance = {
+			factor = 85
+			modifier = { factor = 2.0 trait = zealous }
+			modifier = { factor = 1.5 trait = brave }
+			modifier = { factor = 0.3 trait = craven }
+		}
+		piety = 200
+		prestige = 150
+		add_character_modifier = {
+			name = awu_chrysanthemum_crusader
+			years = 10
+		}
+		join_attacker_wars = event_target:awu_crusade_tenno
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			earmark = awu_shinto_crusade_volunteers
+			troops = {
+				heavy_infantry = { 900 900 }
+				archers = { 550 550 }
+				light_cavalry = { 350 350 }
+			}
+			attrition = 0.5
+			maintenance_multiplier = 0
+			disband_on_peace = yes
+			cannot_inherit = yes
+		}
+		# Forge Shinto Crusade Brotherhood truce among fellow Shinto kings!
+		any_independent_ruler = {
+			limit = {
+				religion = shinto
+				NOT = { character = ROOT }
+				capital_scope = { empire = { title = e_awu_nihon } }
+			}
+			opinion = {
+				modifier = opinion_awu_crusade_brotherhood
+				who = ROOT
+				origin_description = opinion_awu_crusade_brotherhood
+			}
+		}
+	}
+
+	# Option B: Send silver and shrine prayers instead of marching
+	option = {
+		name = EVTOPTB_awu_nihon_211
+		ai_chance = {
+			factor = 15
+			modifier = { factor = 2.5 trait = cynical }
+			modifier = { factor = 0.2 NOT = { wealth = 120 } }
+		}
+		wealth = -120
+		piety = 80
+		event_target:awu_crusade_tenno = { wealth = 120 }
+	}
+}
+
+# ============================================================================
+# FRONT 1E: FUTURE NATIVE SHINTO CRUSADE COORDINATION (.220)
+# on_war_started: ROOT = Defender, FROM = Attacker (e_tenno)
+# ============================================================================
+character_event = {
+	id = awu_nihon.220
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = awu_shinto_crusades_unlocked
+		NOT = { has_global_flag = awu_shinto_crusade_rally_cd }
+		FROM = {
+			religion = shinto
+			has_landed_title = e_tenno
+		}
+		any_war = {
+			attacker = { character = FROM }
+			defender = { character = ROOT }
+			OR = {
+				using_cb = crusade
+				using_cb = awu_shinto_chrysanthemum_crusade
+			}
+		}
+	}
+
+	immediate = {
+		set_global_flag = awu_shinto_crusade_rally_cd
+		FROM = { save_event_target_as = awu_crusade_tenno }
+		save_event_target_as = awu_crusade_enemy
+		any_independent_ruler = {
+			limit = {
+				religion = shinto
+				NOT = { character = FROM }
+				NOT = { character = ROOT }
+				capital_scope = { empire = { title = e_awu_nihon } }
+			}
+			character_event = { id = awu_nihon.211 days = 4 }
+		}
+		FROM = { character_event = { id = awu_nihon.221 days = 60 } }
+	}
+}
+
+character_event = {
+	id = awu_nihon.221
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		clr_global_flag = awu_shinto_crusade_rally_cd
+	}
+}
+
+# ============================================================================
+# FRONT 1F: RESTORATION OF TOKYO TO THE TENNO (.250)
+# on_new_holder / on_new_holder_usurpation: ROOT = Shinto liberator, FROM = c_tokyo
+# ============================================================================
+character_event = {
+	id = awu_nihon.250
+	title = EVTNAME_awu_nihon_250
+	desc = EVTDESC_awu_nihon_250
+	picture = GFX_evt_ateoe_gov_meiji_const
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	has_global_flag = awu_shinto_crusades_unlocked
+	religion = shinto
+	trigger = {
+		has_global_flag = awu_shinto_crusades_unlocked
+		religion = shinto
+		NOT = { has_landed_title = e_tenno }
+		FROM = { title = c_tokyo }
+		e_tenno = {
+			has_holder = yes
+			holder_scope = {
+				NOT = { has_landed_title = c_tokyo }
+			}
+		}
+	}
+
+	# Option A: Return Sacred Tokyo to the Emperor!
+	option = {
+		name = EVTOPTA_awu_nihon_250
+		ai_chance = {
+			factor = 85
+			modifier = { factor = 2.0 trait = zealous }
+		}
+		prestige = 600
+		piety = 450
+		add_character_modifier = {
+			name = awu_restorer_of_the_chrysanthemum
+			years = 25
+		}
+		e_tenno = {
+			holder_scope = {
+				c_tokyo = { grant_title = PREV }
+				if = {
+					limit = { ROOT = { has_landed_title = d_nihon_tokyo } }
+					d_nihon_tokyo = { grant_title = PREV }
+				}
+				set_defacto_liege = THIS
+			}
+		}
+	}
+
+	# Option B: Keep Tokyo under our own blade
+	option = {
+		name = EVTOPTB_awu_nihon_250
+		ai_chance = {
+			factor = 15
+			modifier = { factor = 2.5 trait = ambitious }
+		}
+		piety = -300
+		prestige = 100
+	}
+}
+
+# ============================================================================
+# FRONT 1G: TENRIKYO TOKAIDO PILGRIMAGE FRICTION (.40, on_five_year_pulse)
+# ============================================================================
+character_event = {
+	id = awu_nihon.40
+	title = EVTNAME_awu_nihon_40
+	desc = EVTDESC_awu_nihon_40
+	picture = GFX_evt_ateoe_gov_sankin_bridge
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	war = no
+	religion = shinto
+	trigger = {
+		OR = {
+			has_landed_title = k_nihon_kanto
+			has_landed_title = e_tenno
+		}
+		religion = shinto
+		war = no
+		k_nihon_chubu = {
+			has_holder = yes
+			holder_scope = {
+				independent = yes
+				religion = tenrikyo
+			}
+		}
+		NOT = { has_character_modifier = awu_tokaido_pilgrim_trade }
+	}
+
+	weight_multiplier = {
+		days = 1
+		modifier = { factor = 0.55 always = yes }
+	}
+
+	# Option A: Allow Tenrikyo pilgrims along the Tokaido for toll silver
+	option = {
+		name = EVTOPTA_awu_nihon_40
+		ai_chance = { factor = 45 }
+		wealth = 90
+		piety = -50
+		add_character_modifier = {
+			name = awu_tokaido_pilgrim_trade
+			years = 5
+		}
+	}
+
+	# Option B: Close the Hakone barriers and turn back their preachers
+	option = {
+		name = EVTOPTB_awu_nihon_40
+		ai_chance = { factor = 55 }
+		piety = 100
+		prestige = 60
+		k_nihon_chubu = {
+			holder_scope = {
+				opinion = {
+					modifier = opinion_awu_tokaido_clash
+					who = ROOT
+				}
+			}
+		}
+	}
+}
+
+# ============================================================================
+# FRONT 2: INLAND SEA PINCER - SOKA LEAGUE (.50) & WESTERN SHINTO ALARM (.55)
+# ============================================================================
+character_event = {
+	id = awu_nihon.50
+	title = EVTNAME_awu_nihon_50
+	desc = EVTDESC_awu_nihon_50
+	picture = GFX_evt_ateoe_gov_sankin_bridge
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	religion = soka_gakkai
+	trigger = {
+		has_landed_title = k_nihon_kansai
+		religion = soka_gakkai
+		NOT = { has_character_modifier = awu_setouchi_league }
+		k_nihon_shikoku = {
+			has_holder = yes
+			holder_scope = {
+				independent = yes
+				religion = soka_gakkai
+				NOT = { character = ROOT }
+				NOT = { war_with = ROOT }
+			}
+		}
+	}
+
+	# Option A: Seal the Inland Sea League with Shikoku
+	option = {
+		name = EVTOPTA_awu_nihon_50
+		ai_chance = { factor = 75 }
+		prestige = 100
+		add_character_modifier = {
+			name = awu_setouchi_league
+			years = 8
+		}
+		k_nihon_shikoku = {
+			holder_scope = {
+				add_alliance = { who = ROOT years = 8 }
+				add_character_modifier = {
+					name = awu_setouchi_league
+					years = 8
+				}
+			}
+		}
+	}
+
+	# Option B: Assert Osaka's lone primacy over the Seto Sea
+	option = {
+		name = EVTOPTB_awu_nihon_50
+		ai_chance = { factor = 25 }
+		prestige = 150
+		wealth = 80
+	}
+}
+
+# on_new_holder: Kansai Soka expands into Chugoku or Chubu -> Chugoku & Kyushu tighten Shinto vigil
+character_event = {
+	id = awu_nihon.55
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			NOT = { has_global_flag = awu_western_shinto_alarm_cd }
+			had_global_flag = { flag = awu_western_shinto_alarm_cd days = 3650 }
+		}
+		top_liege = {
+			has_landed_title = k_nihon_kansai
+			religion = soka_gakkai
+		}
+		FROM = {
+			tier = COUNT
+			OR = {
+				kingdom = { title = k_nihon_chugoku }
+				kingdom = { title = k_nihon_chubu }
+			}
+		}
+	}
+
+	immediate = {
+		clr_global_flag = awu_western_shinto_alarm_cd
+		set_global_flag = awu_western_shinto_alarm_cd
+		if = {
+			limit = { k_nihon_chugoku = { has_holder = yes holder_scope = { religion = shinto independent = yes } } }
+			k_nihon_chugoku = {
+				holder_scope = {
+					save_event_target_as = awu_chugoku_king
+					character_event = { id = awu_nihon.56 days = 3 }
+				}
+			}
+		}
+		if = {
+			limit = { k_nihon_kyushu = { has_holder = yes holder_scope = { religion = shinto independent = yes } } }
+			k_nihon_kyushu = {
+				holder_scope = {
+					save_event_target_as = awu_kyushu_king
+					character_event = { id = awu_nihon.56 days = 3 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				k_nihon_chugoku = { has_holder = yes holder_scope = { religion = shinto independent = yes } }
+				k_nihon_kyushu = { has_holder = yes holder_scope = { religion = shinto independent = yes } }
+			}
+			k_nihon_chugoku = {
+				holder_scope = {
+					k_nihon_kyushu = {
+						holder_scope = {
+							opinion = { modifier = opinion_awu_shinto_vigil who = PREVPREV }
+							reverse_opinion = { modifier = opinion_awu_shinto_vigil who = PREVPREV }
+						}
+					}
+				}
+			}
+		}
+		character_event = { id = awu_nihon.57 days = 3650 }
+	}
+}
+
+character_event = {
+	id = awu_nihon.56
+	title = EVTNAME_awu_nihon_56
+	desc = EVTDESC_awu_nihon_56
+	picture = GFX_evt_ateoe_gov_daimyo_parade
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_nihon_56
+		add_character_modifier = {
+			name = awu_shinto_western_vigil
+			years = 8
+		}
+	}
+}
+
+character_event = {
+	id = awu_nihon.57
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		clr_global_flag = awu_western_shinto_alarm_cd
+	}
+}
+
+# ============================================================================
+# FRONT 3: WESTERN FRACTURE - KIRISHITAN CATACOMB UPRISING (.60) & RYUKYU (.65)
+# ============================================================================
+character_event = {
+	id = awu_nihon.60
+	title = EVTNAME_awu_nihon_60
+	desc = EVTDESC_awu_nihon_60
+	picture = GFX_evt_ateoe_conq_scourge_battle
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = d_nihon_saga_goto
+		religion = kakure_kirishitan
+		NOT = { has_character_modifier = awu_kirishitan_bastion }
+		FROM = {
+			NOT = { religion = kakure_kirishitan }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_awu_nihon_60
+		piety = 150
+		add_character_modifier = {
+			name = awu_kirishitan_bastion
+			years = 4
+		}
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			earmark = awu_kirishitan_catacomb_host
+			troops = {
+				heavy_infantry = { 1100 1100 }
+				archers = { 900 900 }
+				pikemen = { 600 600 }
+			}
+			attrition = 0.5
+			maintenance_multiplier = 0
+			disband_on_peace = yes
+			cannot_inherit = yes
+		}
+	}
+}
+
+character_event = {
+	id = awu_nihon.65
+	title = EVTNAME_awu_nihon_65
+	desc = EVTDESC_awu_nihon_65
+	picture = GFX_evt_ateoe_gov_sankin_bridge
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	religion = shinko
+	trigger = {
+		has_landed_title = d_nihon_ryukyu
+		religion = shinko
+		NOT = { has_character_modifier = awu_ryukyu_harbors }
+	}
+
+	option = {
+		name = EVTOPTA_awu_nihon_65
+		ai_chance = { factor = 55 }
+		wealth = 120
+		prestige = 60
+		add_character_modifier = {
+			name = awu_ryukyu_harbors
+			years = 6
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_nihon_65
+		ai_chance = { factor = 45 }
+		piety = 120
+		prestige = 100
+		add_character_modifier = {
+			name = awu_ryukyu_harbors
+			years = 6
+		}
+	}
+}
+
+# ============================================================================
+# FRONT 4: ALPINE IKKO LEAGUES (.70) & TSUNAMI / BELL FERVOR PULSE (.300)
+# ============================================================================
+character_event = {
+	id = awu_nihon.70
+	title = EVTNAME_awu_nihon_70
+	desc = EVTDESC_awu_nihon_70
+	picture = GFX_evt_ateoe_conq_kim_heavy_snow
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = k_nihon_shinetsu
+		religion = jodo_shinshu
+		NOT = { has_character_modifier = awu_ikko_snow_leagues }
+		FROM = {
+			NOT = { religion = jodo_shinshu }
+			OR = {
+				has_landed_title = k_nihon_kanto
+				has_landed_title = k_nihon_chubu
+				has_landed_title = k_nihon_kansai
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_awu_nihon_70
+		piety = 120
+		add_character_modifier = {
+			name = awu_ikko_snow_leagues
+			years = 4
+		}
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			earmark = awu_ikko_peasant_levy
+			troops = {
+				pikemen = { 1200 1200 }
+				archers = { 900 900 }
+				light_infantry = { 700 700 }
+			}
+			attrition = 0.5
+			maintenance_multiplier = 0
+			disband_on_peace = yes
+			cannot_inherit = yes
+		}
+	}
+}
+
+# Tsunami & Kanenone Bell Fervor Pulse (on_five_year_pulse)
+character_event = {
+	id = awu_nihon.300
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_nihon_tohoku
+			has_landed_title = k_nihon_michinoku
+		}
+		OR = {
+			NOT = { has_global_flag = awu_japan_tsunami_cd }
+			had_global_flag = { flag = awu_japan_tsunami_cd days = 4380 }
+		}
+	}
+
+	immediate = {
+		random = {
+			chance = 35
+			clr_global_flag = awu_japan_tsunami_cd
+			set_global_flag = awu_japan_tsunami_cd
+			# Strike one coastal province in Honshu & awaken Kanenone / Shugendo bell fervor!
+			if = {
+				limit = { any_realm_province = { is_coastal = yes } }
+				random_realm_province = {
+					limit = { is_coastal = yes }
+					add_province_modifier = { name = awu_tsunami_scar years = 3 }
+				}
+			}
+			if = {
+				limit = { k_nihon_tohoku = { has_holder = yes } }
+				k_nihon_tohoku = { holder_scope = { character_event = { id = awu_nihon.301 days = 2 } } }
+			}
+			if = {
+				limit = { k_nihon_michinoku = { has_holder = yes } }
+				k_nihon_michinoku = { holder_scope = { character_event = { id = awu_nihon.301 days = 2 } } }
+			}
+			character_event = { id = awu_nihon.302 days = 4380 }
+		}
+	}
+}
+
+character_event = {
+	id = awu_nihon.301
+	title = EVTNAME_awu_nihon_301
+	desc = EVTDESC_awu_nihon_301
+	picture = GFX_evt_ateoe_conq_kim_snow_river
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_nihon_301
+		piety = 150
+		add_character_modifier = {
+			name = awu_kanenone_bell_fervor
+			years = 6
+		}
+	}
+}
+
+character_event = {
+	id = awu_nihon.302
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		clr_global_flag = awu_japan_tsunami_cd
+	}
+}
+
+# ============================================================================
+# FRONT 5: TSUGARU STRAIT - AINU RAIDS OR BRONZE TRADE (.80) & ISLAND PACT (.85)
+# ============================================================================
+character_event = {
+	id = awu_nihon.80
+	title = EVTNAME_awu_nihon_80
+	desc = EVTDESC_awu_nihon_80
+	picture = GFX_evt_ateoe_conq_kim_north_hills
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_nihon_hokkaido
+			has_landed_title = k_nihon_doto
+		}
+		NOT = { has_character_modifier = awu_tsugaru_bronze_trade }
+		k_nihon_tohoku = {
+			has_holder = yes
+			holder_scope = {
+				independent = yes
+				NOT = { character = ROOT }
+				NOT = { war_with = ROOT }
+			}
+		}
+	}
+
+	# Option A: Send Ainu war-boats across Tsugaru to raid Aomori!
+	option = {
+		name = EVTOPTA_awu_nihon_80
+		ai_chance = {
+			factor = 55
+			modifier = { factor = 2.0 trait = wroth }
+			modifier = { factor = 1.5 culture = ainu }
+		}
+		prestige = 120
+		custom_tooltip = {
+			text = TT_awu_nihon_80_raid
+			hidden_tooltip = {
+				if = {
+					limit = { culture = ainu }
+					spawn_unit = {
+						province = 21
+						home = capital_scope
+						owner = ROOT
+						is_looter = yes
+						earmark = awu_tsugaru_ainu_raiders
+						troops = {
+							light_infantry = { 900 900 }
+							archers = { 600 600 }
+							light_cavalry = { 300 300 }
+						}
+						attrition = 0.5
+						maintenance_multiplier = 0
+						cannot_inherit = yes
+					}
+				}
+				else_if = {
+					limit = { k_nihon_doto = { has_holder = yes holder_scope = { culture = ainu } } }
+					k_nihon_doto = {
+						holder_scope = {
+							spawn_unit = {
+								province = 21
+								home = capital_scope
+								owner = THIS
+								is_looter = yes
+								earmark = awu_tsugaru_ainu_raiders
+								troops = {
+									light_infantry = { 900 900 }
+									archers = { 600 600 }
+									light_cavalry = { 300 300 }
+								}
+								attrition = 0.5
+								maintenance_multiplier = 0
+								cannot_inherit = yes
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# Option B: Barter furs and iron for Tohoku bell-bronze across the strait
+	option = {
+		name = EVTOPTB_awu_nihon_80
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2.0 trait = patient }
+		}
+		wealth = 80
+		add_character_modifier = {
+			name = awu_tsugaru_bronze_trade
+			years = 6
+		}
+		k_nihon_tohoku = {
+			holder_scope = {
+				add_character_modifier = {
+					name = awu_tsugaru_bronze_trade
+					years = 6
+				}
+				opinion = { modifier = opinion_awu_tsugaru_truce who = ROOT origin_description = opinion_awu_tsugaru_truce }
+				reverse_opinion = { modifier = opinion_awu_tsugaru_truce who = ROOT origin_description = opinion_awu_tsugaru_truce }
+			}
+		}
+	}
+}
+
+# on_war_started: If Honshu invades Hokkaido or Doto, the other northern kingdom joins defensively!
+character_event = {
+	id = awu_nihon.85
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_nihon_hokkaido
+			has_landed_title = k_nihon_doto
+		}
+		FROM = {
+			NOT = { has_landed_title = k_nihon_hokkaido }
+			NOT = { has_landed_title = k_nihon_doto }
+			capital_scope = {
+				empire = { title = e_awu_nihon }
+				NOT = { kingdom = { title = k_nihon_hokkaido } }
+				NOT = { kingdom = { title = k_nihon_doto } }
+			}
+		}
+	}
+
+	immediate = {
+		save_event_target_as = awu_northern_defender
+		FROM = { save_event_target_as = awu_honshu_invader }
+		if = {
+			limit = {
+				has_landed_title = k_nihon_hokkaido
+				k_nihon_doto = {
+					has_holder = yes
+					holder_scope = {
+						independent = yes
+						NOT = { character = ROOT }
+						NOT = { war_with = ROOT }
+						NOT = { is_allied_with = FROM }
+					}
+				}
+			}
+			k_nihon_doto = { holder_scope = { character_event = { id = awu_nihon.86 days = 3 } } }
+		}
+		else_if = {
+			limit = {
+				has_landed_title = k_nihon_doto
+				k_nihon_hokkaido = {
+					has_holder = yes
+					holder_scope = {
+						independent = yes
+						NOT = { character = ROOT }
+						NOT = { war_with = ROOT }
+						NOT = { is_allied_with = FROM }
+					}
+				}
+			}
+			k_nihon_hokkaido = { holder_scope = { character_event = { id = awu_nihon.86 days = 3 } } }
+		}
+	}
+}
+
+character_event = {
+	id = awu_nihon.86
+	title = EVTNAME_awu_nihon_86
+	desc = EVTDESC_awu_nihon_86
+	picture = GFX_evt_ateoe_conq_kim_heavy_snow
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_nihon_86
+		ai_chance = { factor = 85 }
+		prestige = 120
+		join_defender_wars = event_target:awu_northern_defender
+	}
+
+	option = {
+		name = EVTOPTB_awu_nihon_86
+		ai_chance = { factor = 15 }
+		prestige = -100
+	}
+}

@@ -1,0 +1,163 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_court_decisions.txt)
+
+offmap_decisions = {
+	ateoe_court_casa_factory = {
+		only_playable = yes
+		button_name = offmap_boons
+		ai_check_interval = 120
+
+		potential = {
+			is_offmap_tag = offmap_china
+		}
+		from_potential = {
+			has_dlc = "Jade Dragon"
+			is_landed = yes
+			age = 16
+			NOT = { tier = baron }
+			any_demesne_province = { is_coastal = yes }
+		}
+		allow = {
+			FROM = {
+				show_scope_change = no
+				prisoner = no
+				NOT = { trait = incapable }
+				is_inaccessible_trigger = no
+				any_demesne_province = { # The Casa only charters ports inside its reach
+					is_coastal = yes
+				}
+				NOT = { has_character_modifier = ateoe_court_factory_cd }
+				scaled_wealth = { value = 0.25 min = 40 max = 250 }
+				any_demesne_province = {
+					is_coastal = yes
+					NOT = { has_province_modifier = ateoe_court_factory_chartered }
+					NOT = { has_province_modifier = ateoe_court_factory_free }
+				}
+				NOT = {
+					any_demesne_province = {
+						count = 3
+						OR = { has_province_modifier = ateoe_court_factory_chartered has_province_modifier = ateoe_court_factory_free }
+					}
+				}
+			}
+			offmap_china = { NOT = { has_policy = china_isolationist } }
+		}
+		effect = {
+			FROM = {
+				show_scope_change = no
+				scaled_wealth = { value = -0.25 min = -40 max = -250 }
+				remove_character_modifier = ateoe_court_factory_cd
+				add_character_modifier = { name = ateoe_court_factory_cd years = 3 hidden = yes }
+				custom_tooltip = { text = ateoe_court_casa_factory_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_court.1 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.2
+			modifier = { factor = 0 FROM = { NOT = { scaled_wealth = { value = 1 min = 100 max = 500 } } } }
+		}
+	}
+
+	ateoe_court_fleet = {
+		only_playable = yes
+		button_name = offmap_boons
+		ai_check_interval = 120
+
+		potential = {
+			is_offmap_tag = offmap_china
+		}
+		from_potential = {
+			has_dlc = "Jade Dragon"
+			is_landed = yes
+			age = 16
+			NOT = { tier = baron }
+			any_demesne_province = { is_coastal = yes }
+		}
+		allow = {
+			FROM = {
+				show_scope_change = no
+				prisoner = no
+				NOT = { trait = incapable }
+				is_inaccessible_trigger = no
+				any_demesne_province = { # The Casa only charters ports inside its reach
+					is_coastal = yes
+				}
+				war = no
+				NOT = { has_character_modifier = ateoe_court_fleet_cd }
+				NOT = { has_character_flag = ateoe_court_fleet_out }
+				scaled_wealth = { value = 0.35 min = 60 max = 400 }
+			}
+			offmap_china = { NOT = { has_policy = china_isolationist } }
+		}
+		effect = {
+			FROM = {
+				show_scope_change = no
+				scaled_wealth = { value = -0.35 min = -60 max = -400 }
+				remove_character_modifier = ateoe_court_fleet_cd
+				add_character_modifier = { name = ateoe_court_fleet_cd years = 4 hidden = yes }
+				custom_tooltip = { text = ateoe_court_fleet_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_court.10 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.2
+			modifier = { factor = 0 FROM = { NOT = { scaled_wealth = { value = 1 min = 150 max = 700 } } } }
+		}
+	}
+
+	ateoe_court_request_monopoly = {
+		only_playable = yes
+		button_name = offmap_boons
+		ai_check_interval = 120
+
+		potential = {
+			is_offmap_tag = offmap_china
+		}
+		from_potential = {
+			has_dlc = "Jade Dragon"
+			is_landed = yes
+			age = 16
+			NOT = { tier = baron }
+			NOT = { tier = count }
+			any_demesne_province = { is_coastal = yes }
+		}
+		allow = {
+			FROM = {
+				show_scope_change = no
+				prisoner = no
+				NOT = { trait = incapable }
+				is_inaccessible_trigger = no
+				any_demesne_province = { # The Casa only charters ports inside its reach
+					is_coastal = yes
+				}
+				has_grace_major_trigger = yes
+				NOT = { has_character_modifier = ateoe_court_monopoly }
+				NOT = { has_character_modifier = ateoe_court_monopoly_shared }
+				NOT = { has_character_modifier = ateoe_court_monopoly_cd }
+				any_demesne_province = { has_province_modifier = ateoe_court_factory_chartered }
+			}
+			offmap_china = { NOT = { has_policy = china_isolationist } }
+		}
+		effect = {
+			FROM = {
+				show_scope_change = no
+				detract_grace_major_effect = yes
+				remove_character_modifier = ateoe_court_monopoly_cd
+				add_character_modifier = { name = ateoe_court_monopoly_cd years = 20 hidden = yes }
+				custom_tooltip = { text = ateoe_court_request_monopoly_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_court.20 }
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.15
+		}
+	}
+}

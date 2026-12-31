@@ -1,0 +1,257 @@
+# A World Unmade- Nhi Thien Events
+namespace = ateoe_nhi_thien
+
+# .10: Human player subjugated by the Second Otter -- choice to embrace Nhi Thien against his oath
+character_event = {
+	id = ateoe_nhi_thien.10
+	title = EVTNAME_ateoe_nhi_thien_10
+	desc = EVTDESC_ateoe_nhi_thien_10
+	picture = GFX_evt_ateoe_nhi_thien_heaven
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_nhi_thien_10
+		religion = nhi_thien
+		add_trait = zealous
+		add_character_modifier = { name = ateoe_nhi_thien_vow_fervor years = 25 }
+		if = {
+			limit = { NOT = { has_global_flag = ateoe_nhi_thien_ra_seeded } }
+			set_global_flag = ateoe_nhi_thien_ra_seeded
+			religion_authority = { modifier = ateoe_nhi_thien_miracle_ra years = 60 }
+		}
+		capital_scope = { religion = nhi_thien }
+		piety = 100
+	}
+	option = {
+		name = EVTOPTB_ateoe_nhi_thien_10
+		piety = 40
+	}
+}
+
+# .12: Chapter 7 reaction for Nhi Thien rulers when the Second Otter smashes the cellar altar
+character_event = {
+	id = ateoe_nhi_thien.12
+	title = EVTNAME_ateoe_nhi_thien_12
+	desc = EVTDESC_ateoe_nhi_thien_12
+	picture = GFX_evt_ateoe_nhi_thien_heaven
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_nhi_thien_12
+		piety = 80
+		add_character_modifier = { name = ateoe_nhi_thien_vow_fervor years = 15 }
+	}
+}
+
+# .15: Chapter 16 Rotura Awakening -- The Second Otter ascends at dawn; Nhi Thien steps out of the cellar
+narrative_event = {
+	id = ateoe_nhi_thien.15
+	title = EVTNAME_ateoe_nhi_thien_15
+	desc = EVTDESC_ateoe_nhi_thien_15
+	picture = GFX_evt_ateoe_nhi_thien_heaven
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_nhi_thien_15
+		piety = 150
+		prestige = 100
+	}
+}
+
+# .20: Sanctity of Human Life -- fired via on_executed when a Nhi Thien ruler executes a captive
+# Note: in on_executed, ROOT = executed victim, FROM = executioner!
+character_event = {
+	id = ateoe_nhi_thien.20
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = {
+			religion = nhi_thien
+			is_alive = yes
+		}
+	}
+
+	immediate = {
+		FROM = {
+			character_event = { id = ateoe_nhi_thien.201 }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_nhi_thien.201
+	title = EVTNAME_ateoe_nhi_thien_201
+	desc = EVTDESC_ateoe_nhi_thien_201
+	picture = GFX_evt_ateoe_nhi_thien_heaven
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_nhi_thien_201
+		piety = -150
+		add_character_modifier = { name = ateoe_nhi_thien_stained_hand years = 5 }
+		if = { limit = { trait = cruel } remove_trait = cruel }
+	}
+	option = {
+		name = EVTOPTB_ateoe_nhi_thien_201
+		piety = -250
+		add_character_modifier = { name = ateoe_nhi_thien_stained_hand years = 8 }
+		prestige = 40
+	}
+}
+
+# .21: Dew Village Founded
+character_event = {
+	id = ateoe_nhi_thien.21
+	title = EVTNAME_ateoe_nhi_thien_21
+	desc = EVTDESC_ateoe_nhi_thien_21
+	picture = GFX_evt_ateoe_nhi_thien_heaven
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_nhi_thien_21
+		prestige = 25
+	}
+}
+
+# .22: Idols of the First Heaven Pulled Down
+character_event = {
+	id = ateoe_nhi_thien.22
+	title = EVTNAME_ateoe_nhi_thien_22
+	desc = EVTDESC_ateoe_nhi_thien_22
+	picture = GFX_evt_ateoe_nhi_thien_heaven
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_nhi_thien_22
+		prestige = 30
+	}
+}
+
+# .23: Assembly of the Second Heaven Convened
+narrative_event = {
+	id = ateoe_nhi_thien.23
+	title = EVTNAME_ateoe_nhi_thien_23
+	desc = EVTDESC_ateoe_nhi_thien_23
+	picture = GFX_evt_ateoe_nhi_thien_heaven
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_nhi_thien_23
+		piety = 100
+	}
+}
+
+# === ATEOE: Interactive Nhi Thien Decision Dilemma Events (.24, .25, .26) ===
+
+# .24 - Footwashing Agape dilemma (rich vassal arrives in clean boots with silk towel)
+character_event = {
+	id = ateoe_nhi_thien.24
+	title = EVTNAME_ateoe_nhi_thien_24
+	desc = EVTDESC_ateoe_nhi_thien_24
+	picture = GFX_evt_ateoe_nhi_thien_heaven
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_nhi_thien_24
+		piety = 45
+		if = { limit = { NOT = { trait = humble } } random = { chance = 35 add_trait = humble } }
+		random_vassal = {
+			limit = { is_adult = yes prisoner = no }
+			opinion = { modifier = ateoe_op_nhi_thien_rebuked_luxury who = ROOT years = 5 }
+		}
+		ai_chance = { factor = 45 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_nhi_thien_24
+		prestige = 35
+		piety = -15
+		any_vassal = {
+			limit = { religion = nhi_thien }
+			opinion = { modifier = ateoe_op_nhi_thien_freed_baptized who = ROOT years = 3 }
+		}
+		ai_chance = { factor = 30 }
+	}
+	option = {
+		name = EVTOPTC_ateoe_nhi_thien_24
+		wealth = 20
+		piety = 20
+		if = { limit = { trait = proud } remove_trait = proud }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .25 - Pochan Debt-Burning dilemma (port bailiff hides the blue salt-debt ledger)
+character_event = {
+	id = ateoe_nhi_thien.25
+	title = EVTNAME_ateoe_nhi_thien_25
+	desc = EVTDESC_ateoe_nhi_thien_25
+	picture = GFX_evt_ateoe_nhi_thien_heaven
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_nhi_thien_25
+		piety = 60
+		wealth = -25
+		if = { limit = { NOT = { trait = just } } random = { chance = 30 add_trait = just } }
+		ai_chance = { factor = 45 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_nhi_thien_25
+		wealth = 35
+		piety = -25
+		if = { limit = { NOT = { trait = deceitful } } random = { chance = 30 add_trait = deceitful } }
+		ai_chance = { factor = 30 }
+	}
+	option = {
+		name = EVTOPTC_ateoe_nhi_thien_25
+		wealth = 55
+		prestige = 30
+		random_vassal = {
+			limit = { is_adult = yes prisoner = no }
+			opinion = { modifier = ateoe_op_nhi_thien_pochan_anger who = ROOT years = 6 }
+		}
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .26 - Consecrate the Second Dagger dilemma (veteran whispers the blade was cast last winter in Can Tho)
+character_event = {
+	id = ateoe_nhi_thien.26
+	title = EVTNAME_ateoe_nhi_thien_26
+	desc = EVTDESC_ateoe_nhi_thien_26
+	picture = GFX_evt_ateoe_nhi_thien_heaven
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_nhi_thien_26
+		prestige = 80
+		if = { limit = { NOT = { trait = cynical } } random = { chance = 35 add_trait = cynical } }
+		ai_chance = { factor = 30 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_nhi_thien_26
+		piety = 120
+		if = { limit = { NOT = { trait = zealous } } random = { chance = 45 add_trait = zealous } }
+		if = { limit = { NOT = { trait = humble } } random = { chance = 40 add_trait = humble } }
+		ai_chance = { factor = 45 }
+	}
+	option = {
+		name = EVTOPTC_ateoe_nhi_thien_26
+		wealth = 60
+		piety = 50
+		prestige = -40
+		if = { limit = { NOT = { trait = charitable } } random = { chance = 50 add_trait = charitable } }
+		ai_chance = { factor = 25 }
+	}
+}

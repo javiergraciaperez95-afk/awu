@@ -1,0 +1,316 @@
+# ============================================================================
+# A World Unmade- Geopolitical Containment & Proxy Events
+# O(1) on_five_year_pulse dispatcher (is_triggered_only)
+# ============================================================================
+
+namespace = ateoe_pol
+
+# 200: Lightweight on_five_year_pulse Geopolitical Dispatcher
+character_event = {
+	id = ateoe_pol.200
+	hide_window = yes
+	is_triggered_only = yes
+	only_independent = yes
+	only_playable = yes
+
+	min_age = 16
+	prisoner = no
+	capable_only = yes
+	trigger = {
+		independent = yes
+		is_landed = yes
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+
+	immediate = {
+		# Anti-Blob Overstretch Check: Sprawling realms >= 28 counties face imperial overextension
+		if = {
+			limit = {
+				num_of_count_titles_in_realm = 28
+				NOT = { has_character_modifier = ateoe_mod_imperial_overstretch }
+				NOT = { has_character_modifier = ateoe_mod_decentralized_charter }
+			}
+			character_event = { id = ateoe_pol.208 days = 10 }
+		}
+		# Lightweight Asia-Pacific Frontier / Enclave / Strait / Hegemony pulse
+		random_list = {
+			68 = { }
+			5 = {
+				modifier = { factor = 0 NOT = { any_neighbor_independent_ruler = { num_of_count_titles_in_realm = 15 } } }
+				character_event = { id = ateoe_pol.201 days = 20 }
+			}
+			5 = {
+				modifier = { factor = 0 num_of_count_titles_in_realm = 6 }
+				character_event = { id = ateoe_pol.202 days = 25 }
+			}
+			5 = {
+				modifier = {
+					factor = 0
+					NOR = {
+						is_merchant_republic = yes
+						capital_scope = { port = yes }
+					}
+				}
+				character_event = { id = ateoe_pol.203 days = 30 }
+			}
+			5 = {
+				modifier = { factor = 0 NOT = { tier = EMPEROR } }
+				character_event = { id = ateoe_pol.204 days = 35 }
+			}
+			4 = {
+				modifier = {
+					factor = 0
+					NOR = {
+						has_character_modifier = ateoe_mod_armed_truce_detente
+						has_character_modifier = ateoe_mod_buffer_zone
+					}
+				}
+				character_event = { id = ateoe_pol.205 days = 40 }
+			}
+			4 = {
+				modifier = { factor = 0 NOT = { any_rival = { independent = yes } } }
+				character_event = { id = ateoe_pol.206 days = 45 }
+			}
+			4 = {
+				character_event = { id = ateoe_pol.207 days = 50 }
+			}
+		}
+	}
+}
+
+# 201: Frontier Fault-Line Skirmish
+character_event = {
+	id = ateoe_pol.201
+	title = EVTTITLE_ateoe_pol_201
+	desc = EVTDESC_ateoe_pol_201
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_pol_201
+		prestige = 40
+		add_character_modifier = { name = ateoe_mod_border_mobilization years = 5 }
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_pol_201
+		wealth = -35
+		piety = 25
+		ai_chance = { factor = 40 }
+	}
+}
+
+# 202: Enclave Smuggling & Survival Corridor
+character_event = {
+	id = ateoe_pol.202
+	title = EVTTITLE_ateoe_pol_202
+	desc = EVTDESC_ateoe_pol_202
+	picture = GFX_evt_market
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_pol_202
+		wealth = 65
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_pol_202
+		prestige = 45
+		add_character_modifier = { name = ateoe_mod_smuggling_corridor years = 4 }
+		ai_chance = { factor = 50 }
+	}
+}
+
+# 203: Maritime Strait Blockade Tension
+character_event = {
+	id = ateoe_pol.203
+	title = EVTTITLE_ateoe_pol_203
+	desc = EVTDESC_ateoe_pol_203
+	picture = GFX_evt_busy_trading_dock_republic
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_pol_203
+		wealth = 80
+		prestige = -20
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_pol_203
+		wealth = -40
+		prestige = 75
+		ai_chance = { factor = 45 }
+	}
+}
+
+# 204: Imperial Frontier Garrison Unrest
+character_event = {
+	id = ateoe_pol.204
+	title = EVTTITLE_ateoe_pol_204
+	desc = EVTDESC_ateoe_pol_204
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_pol_204
+		wealth = -85
+		prestige = 30
+		ai_chance = { factor = 65 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_pol_204
+		add_character_modifier = { name = ateoe_mod_imperial_decay years = 5 }
+		ai_chance = { factor = 35 }
+	}
+}
+
+# 205: Secret Buffer-Zone Protocol
+character_event = {
+	id = ateoe_pol.205
+	title = EVTTITLE_ateoe_pol_205
+	desc = EVTDESC_ateoe_pol_205
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_pol_205
+		add_character_modifier = { name = ateoe_mod_buffer_zone years = 8 }
+		prestige = 35
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_pol_205
+		wealth = 50
+		ai_chance = { factor = 40 }
+	}
+}
+
+# 206: Irredentist Border Broadsheets
+character_event = {
+	id = ateoe_pol.206
+	title = EVTTITLE_ateoe_pol_206
+	desc = EVTDESC_ateoe_pol_206
+	picture = GFX_evt_whispers
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_pol_206
+		prestige = 50
+		random_rival = {
+			limit = { independent = yes }
+			opinion = { modifier = ateoe_op_frontier_rival who = ROOT }
+		}
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_pol_206
+		piety = 30
+		ai_chance = { factor = 40 }
+	}
+}
+
+# 207: Exiles and Artisans Seek Shelter
+character_event = {
+	id = ateoe_pol.207
+	title = EVTTITLE_ateoe_pol_207
+	desc = EVTDESC_ateoe_pol_207
+	picture = GFX_evt_carriage
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_pol_207
+		wealth = 40
+		piety = 30
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_pol_207
+		prestige = 40
+		culture_techpoints = 15
+		ai_chance = { factor = 45 }
+	}
+}
+
+# 208: Anti-Hegemonic Overstretch Alarm (Anti-Blobbing Mechanic)
+character_event = {
+	id = ateoe_pol.208
+	title = EVTTITLE_ateoe_pol_208
+	desc = EVTDESC_ateoe_pol_208
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_pol_208
+		add_character_modifier = { name = ateoe_mod_imperial_overstretch years = 8 }
+		any_independent_ruler = {
+			limit = {
+				NOT = { character = ROOT }
+				NOT = { distance_from_realm = { who = ROOT value = 280 } }
+			}
+			opinion = { modifier = ateoe_op_anti_blob_alarm who = ROOT }
+		}
+		ai_chance = { factor = 75 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_pol_208
+		wealth = -150
+		prestige = -150
+		add_character_modifier = { name = ateoe_mod_decentralized_charter years = 8 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# 210: Proxy Insurgency Notification (for victim of ateoe_pol_fund_border_proxies)
+character_event = {
+	id = ateoe_pol.210
+	title = EVTTITLE_ateoe_pol_210
+	desc = EVTDESC_ateoe_pol_210
+	picture = GFX_evt_whispers
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_pol_210
+		prestige = -25
+	}
+}
+
+# 211: Containment Coalition Accord Sealed
+character_event = {
+	id = ateoe_pol.211
+	title = EVTTITLE_ateoe_pol_211
+	desc = EVTDESC_ateoe_pol_211
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_pol_211
+		prestige = 30
+	}
+}
+
+# 212: The Hegemonic Manifesto Proclaimed
+character_event = {
+	id = ateoe_pol.212
+	title = EVTTITLE_ateoe_pol_212
+	desc = EVTDESC_ateoe_pol_212
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_pol_212
+		military_techpoints = 25
+	}
+}

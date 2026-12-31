@@ -1,0 +1,839 @@
+# A World Unmade - Teatros 9-12 LATAM & Caribbean Reactive Events
+# Strictly is_triggered_only = yes via on_startup / on_yearly_pulse / on_war_ended_victory
+# Purely event-driven, scoped by title and capital kingdom only
+
+namespace = awu_t912_latam
+
+# ============================================================================
+# 1. STARTUP INITIALIZER & MR SAFEGUARD
+# Upgrades the 20 Patrician Palaces across Veracruz, La Habana, Canal de Panama,
+# and Guayaquil and ensures merchant_republic_government on all 4 LATAM MRs.
+# ============================================================================
+character_event = {
+	id = awu_t912_latam.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		has_landed_title = k_awu_a_canal_panama
+		NOT = { has_global_flag = awu_t912_latam_initialized }
+	}
+
+	immediate = {
+		set_global_flag = awu_t912_latam_initialized
+
+		# 1. RM de Veracruz
+		k_awu_a_veracruz = {
+			if = {
+				limit = { has_holder = yes }
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { government = merchant_republic_government }
+							is_female = no
+							higher_real_tier_than = COUNT
+							capital_scope = { port = yes }
+						}
+						set_government_type = merchant_republic_government
+					}
+				}
+				b_awu_ver_house_1 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_warehouse_2
+					add_building = fp_shipyard_1
+					add_building = fp_shipyard_2
+					add_building = fp_barracks_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 450 prestige = 280 }
+				}
+				b_awu_ver_house_2 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+				b_awu_ver_house_3 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+				b_awu_ver_house_4 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+				b_awu_ver_house_5 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+			}
+		}
+
+		# 2. La Habana is now Feudal Capital of e_awu_imperio_antilleano
+
+		# 3. RM del Canal de Panama
+		k_awu_a_canal_panama = {
+			if = {
+				limit = { has_holder = yes }
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { government = merchant_republic_government }
+							is_female = no
+							higher_real_tier_than = COUNT
+							capital_scope = { port = yes }
+						}
+						set_government_type = merchant_republic_government
+					}
+				}
+				b_awu_pan_house_1 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_warehouse_2
+					add_building = fp_shipyard_1
+					add_building = fp_shipyard_2
+					add_building = fp_barracks_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 540 prestige = 350 }
+				}
+				b_awu_pan_house_2 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 240 prestige = 160 }
+				}
+				b_awu_pan_house_3 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 240 prestige = 160 }
+				}
+				b_awu_pan_house_4 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 240 prestige = 160 }
+				}
+				b_awu_pan_house_5 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 240 prestige = 160 }
+				}
+			}
+		}
+
+		# 4. RM de Guayaquil
+		k_awu_a_litoral_ecuatorial = {
+			if = {
+				limit = { has_holder = yes }
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { government = merchant_republic_government }
+							is_female = no
+							higher_real_tier_than = COUNT
+							capital_scope = { port = yes }
+						}
+						set_government_type = merchant_republic_government
+					}
+				}
+				b_awu_gya_house_1 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_warehouse_2
+					add_building = fp_shipyard_1
+					add_building = fp_shipyard_2
+					add_building = fp_barracks_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 460 prestige = 290 }
+				}
+				b_awu_gya_house_2 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+				b_awu_gya_house_3 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+				b_awu_gya_house_4 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+				b_awu_gya_house_5 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+			}
+		}
+	}
+}
+
+# ============================================================================
+# 2. HUMAN PLAYER INTRO EVENT - LATAM & CARIBBEAN
+# ============================================================================
+narrative_event = {
+	id = awu_t912_latam.2
+	title = EVTTITLE_AWU_T912_LATAM_2
+	desc = EVTDESC_AWU_T912_LATAM_2
+	picture = GFX_evt_awu_12_maritime_port_merchants
+	border = GFX_event_narrative_frame_economy
+
+	is_triggered_only = yes
+
+	ai = no
+	only_playable = yes
+
+	trigger = {
+		is_landed = yes
+		NOT = { has_character_flag = awu_t912_latam_intro_seen }
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_g_sonora }
+				kingdom = { title = k_awu_a_bajio_occidente }
+				kingdom = { title = k_awu_a_jalisco }
+				kingdom = { title = k_awu_a_norte_bravo }
+				kingdom = { title = k_awu_a_nuevo_leon }
+				kingdom = { title = k_awu_a_sur_yucatan }
+				kingdom = { title = k_awu_a_valle_golfo }
+				kingdom = { title = k_awu_a_veracruz }
+				kingdom = { title = k_awu_a_yucatan }
+				kingdom = { title = k_awu_a_cuba }
+				kingdom = { title = k_awu_a_canal_panama }
+				kingdom = { title = k_awu_a_costa_rica }
+				kingdom = { title = k_awu_a_cuscatlan_hibueras }
+				kingdom = { title = k_awu_a_guatemala }
+				kingdom = { title = k_awu_a_mosquitia }
+				kingdom = { title = k_awu_a_nicaragua_mosquitia }
+				kingdom = { title = k_awu_a_galapagos }
+				kingdom = { title = k_awu_a_litoral_ecuatorial }
+				kingdom = { title = k_awu_a_pacifico_colombiano }
+				kingdom = { title = k_awu_a_sierra_equinoccial }
+				kingdom = { title = k_awu_a_costa_norte_pe }
+				kingdom = { title = k_awu_a_sierra_norte_pe }
+			}
+		}
+	}
+
+	immediate = {
+		set_character_flag = awu_t912_latam_intro_seen
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T912_LATAM_2
+		prestige = 50
+	}
+}
+
+# ============================================================================
+# 10. PANAMA CANAL TOLLS & PACIFIC CORRIDOR RIVALRIES
+# ============================================================================
+character_event = {
+	id = awu_t912_latam.10
+	desc = EVTDESC_AWU_T912_LATAM_10
+	picture = GFX_evt_awu_11_maritime_southern_ships
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	only_independent = yes
+	trigger = {
+		independent = yes
+		is_landed = yes
+		NOT = { has_character_modifier = awu_t912_canal_tolls_accord }
+		NOT = { has_character_modifier = awu_t912_canal_lock_blockade }
+		OR = {
+			has_landed_title = k_awu_a_canal_panama
+			has_landed_title = k_awu_a_litoral_ecuatorial
+			has_landed_title = d_awu_a_choco_mataje
+			has_landed_title = d_awu_a_valle_central_cr
+			has_landed_title = d_awu_a_guanacaste_puntarenas
+			has_landed_title = d_awu_a_archipielago_galapagos
+		}
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_a_canal_panama }
+				kingdom = { title = k_awu_a_litoral_ecuatorial }
+				kingdom = { title = k_awu_a_pacifico_colombiano }
+				kingdom = { title = k_awu_a_costa_rica }
+				kingdom = { title = k_awu_a_galapagos }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T912_LATAM_10
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 1.8
+				is_merchant_republic = yes
+			}
+		}
+		scaled_wealth = 0.25
+		prestige = 40
+		add_character_modifier = {
+			name = awu_t912_canal_tolls_accord
+			duration = 1460
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_awu_a_canal_panama } }
+			k_awu_a_canal_panama = {
+				if = {
+					limit = { has_holder = yes }
+					holder_scope = {
+						opinion = {
+							modifier = opinion_awu_t912_canal_partner
+							who = ROOT
+							years = 5
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_awu_a_litoral_ecuatorial } }
+			k_awu_a_litoral_ecuatorial = {
+				if = {
+					limit = { has_holder = yes }
+					holder_scope = {
+						opinion = {
+							modifier = opinion_awu_t912_canal_partner
+							who = ROOT
+							years = 5
+						}
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T912_LATAM_10
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 1.8
+				trait = ambitious
+			}
+		}
+		prestige = 65
+		add_character_modifier = {
+			name = awu_t912_canal_lock_blockade
+			duration = 1460
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_awu_a_canal_panama } }
+			k_awu_a_canal_panama = {
+				if = {
+					limit = { has_holder = yes }
+					holder_scope = {
+						opinion = {
+							modifier = opinion_awu_t912_canal_rival
+							who = ROOT
+							years = 5
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_awu_a_litoral_ecuatorial } }
+			k_awu_a_litoral_ecuatorial = {
+				if = {
+					limit = { has_holder = yes }
+					holder_scope = {
+						opinion = {
+							modifier = opinion_awu_t912_canal_rival
+							who = ROOT
+							years = 5
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# ============================================================================
+# 20. VERACRUZ - LA HABANA GULF CARIBBEAN TRADE AXIS
+# ============================================================================
+character_event = {
+	id = awu_t912_latam.20
+	desc = EVTDESC_AWU_T912_LATAM_20
+	picture = GFX_evt_awu_59_casa_maritime_council
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	only_independent = yes
+	trigger = {
+		independent = yes
+		is_landed = yes
+		NOT = { has_character_modifier = awu_t912_gulf_veracruz_habana_convoy }
+		NOT = { has_character_modifier = awu_t912_gulf_corsair_patrol }
+		OR = {
+			has_landed_title = k_awu_a_veracruz
+			has_landed_title = k_awu_a_cuba
+			has_landed_title = k_awu_a_valle_golfo
+			has_landed_title = k_awu_a_yucatan
+			has_landed_title = k_awu_a_sur_yucatan
+			has_landed_title = d_awu_a_huasteca_tampico
+			has_landed_title = d_awu_a_tamaulipas_bravo
+		}
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_a_veracruz }
+				kingdom = { title = k_awu_a_cuba }
+				kingdom = { title = k_awu_a_valle_golfo }
+				kingdom = { title = k_awu_a_yucatan }
+				kingdom = { title = k_awu_a_sur_yucatan }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T912_LATAM_20
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 1.8
+				is_merchant_republic = yes
+			}
+		}
+		scaled_wealth = 0.22
+		prestige = 35
+		add_character_modifier = {
+			name = awu_t912_gulf_veracruz_habana_convoy
+			duration = 1460
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_awu_a_veracruz } }
+			k_awu_a_veracruz = {
+				if = {
+					limit = { has_holder = yes }
+					holder_scope = {
+						opinion = {
+							modifier = opinion_awu_t912_gulf_convoy_ally
+							who = ROOT
+							years = 5
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_awu_a_cuba } }
+			k_awu_a_cuba = {
+				if = {
+					limit = { has_holder = yes }
+					holder_scope = {
+						opinion = {
+							modifier = opinion_awu_t912_gulf_convoy_ally
+							who = ROOT
+							years = 5
+						}
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T912_LATAM_20
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 1.7
+				martial = 10
+			}
+		}
+		prestige = 60
+		add_character_modifier = {
+			name = awu_t912_gulf_corsair_patrol
+			duration = 1460
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_awu_a_veracruz } }
+			k_awu_a_veracruz = {
+				if = {
+					limit = { has_holder = yes }
+					holder_scope = {
+						opinion = {
+							modifier = opinion_awu_t912_gulf_corsair_rival
+							who = ROOT
+							years = 5
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_landed_title = k_awu_a_cuba } }
+			k_awu_a_cuba = {
+				if = {
+					limit = { has_holder = yes }
+					holder_scope = {
+						opinion = {
+							modifier = opinion_awu_t912_gulf_corsair_rival
+							who = ROOT
+							years = 5
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# ============================================================================
+# 30. CRUZOOB SPEAKING CROSS & CENTRAL AMERICA FRONTIER
+# ============================================================================
+character_event = {
+	id = awu_t912_latam.30
+	desc = EVTDESC_AWU_T912_LATAM_30
+	picture = GFX_evt_awu_07_temple_misty_mountain
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	only_independent = yes
+	trigger = {
+		independent = yes
+		is_landed = yes
+		NOT = { has_character_modifier = awu_t912_speaking_cross_pilgrimage }
+		NOT = { has_character_modifier = awu_t912_speaking_cross_warpath }
+		OR = {
+			religion = cruz_parlante
+			has_landed_title = k_awu_a_yucatan
+			capital_scope = {
+				OR = {
+					kingdom = { title = k_awu_a_guatemala }
+					kingdom = { title = k_awu_a_cuscatlan_hibueras }
+					kingdom = { title = k_awu_a_nicaragua_mosquitia }
+					kingdom = { title = k_awu_a_mosquitia }
+					kingdom = { title = k_awu_a_costa_rica }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T912_LATAM_30
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 1.8
+				religion = cruz_parlante
+			}
+		}
+		piety = 55
+		prestige = 30
+		add_character_modifier = {
+			name = awu_t912_speaking_cross_pilgrimage
+			duration = 1460
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T912_LATAM_30
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 1.9
+				is_tribal = yes
+			}
+		}
+		prestige = 60
+		add_character_modifier = {
+			name = awu_t912_speaking_cross_warpath
+			duration = 1460
+		}
+	}
+}
+
+# ============================================================================
+# 40. NORTHERN MEXICO FRONTIER WARLORDS & SILVER CARAVANS
+# ============================================================================
+character_event = {
+	id = awu_t912_latam.40
+	desc = EVTDESC_AWU_T912_LATAM_40
+	picture = GFX_evt_awu_40_caravan_leaving_oasis
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	only_independent = yes
+	trigger = {
+		independent = yes
+		is_landed = yes
+		NOT = { has_character_modifier = awu_t912_northern_frontier_pact }
+		NOT = { has_character_modifier = awu_t912_northern_warlord_levy }
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_g_sonora }
+				kingdom = { title = k_awu_a_norte_bravo }
+				kingdom = { title = k_awu_a_nuevo_leon }
+				kingdom = { title = k_awu_a_bajio_occidente }
+				kingdom = { title = k_awu_a_jalisco }
+				duchy = { title = d_awu_a_tamaulipas_bravo }
+				duchy = { title = d_awu_a_huasteca_tampico }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T912_LATAM_40
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 1.6
+				stewardship = 10
+			}
+		}
+		scaled_wealth = 0.20
+		prestige = 30
+		add_character_modifier = {
+			name = awu_t912_northern_frontier_pact
+			duration = 1460
+		}
+		random_neighbor_independent_ruler = {
+			limit = {
+				capital_scope = {
+					OR = {
+						kingdom = { title = k_awu_g_sonora }
+						kingdom = { title = k_awu_a_norte_bravo }
+						kingdom = { title = k_awu_a_nuevo_leon }
+						kingdom = { title = k_awu_a_bajio_occidente }
+						kingdom = { title = k_awu_a_jalisco }
+					}
+				}
+			}
+			opinion = {
+				modifier = opinion_awu_t912_frontier_pact_ally
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T912_LATAM_40
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2.0
+				OR = {
+					is_tribal = yes
+					martial = 10
+				}
+			}
+		}
+		prestige = 60
+		add_character_modifier = {
+			name = awu_t912_northern_warlord_levy
+			duration = 1460
+		}
+	}
+}
+
+# ============================================================================
+# 50. DARWIN ARK, ANDEAN COMPACT & PURPLE BROTHERHOOD OF PERU
+# ============================================================================
+character_event = {
+	id = awu_t912_latam.50
+	desc = EVTDESC_AWU_T912_LATAM_50
+	picture = GFX_evt_awu_52_oceania_australis_coast
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	only_independent = yes
+	trigger = {
+		independent = yes
+		is_landed = yes
+		NOT = { has_character_modifier = awu_t912_darwin_purple_synod }
+		NOT = { has_character_modifier = awu_t912_andes_maritime_vigil }
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_a_galapagos }
+				kingdom = { title = k_awu_a_sierra_equinoccial }
+				kingdom = { title = k_awu_a_costa_norte_pe }
+				kingdom = { title = k_awu_a_sierra_norte_pe }
+				kingdom = { title = k_awu_a_litoral_ecuatorial }
+				kingdom = { title = k_awu_a_pacifico_colombiano }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T912_LATAM_50
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 1.8
+				OR = {
+					religion = arca_de_darwin
+					religion = pacto_andino
+					religion = hermandad_morada
+				}
+			}
+		}
+		piety = 50
+		prestige = 30
+		add_character_modifier = {
+			name = awu_t912_darwin_purple_synod
+			duration = 1460
+		}
+		random_neighbor_independent_ruler = {
+			limit = {
+				capital_scope = {
+					OR = {
+						kingdom = { title = k_awu_a_sierra_equinoccial }
+						kingdom = { title = k_awu_a_costa_norte_pe }
+						kingdom = { title = k_awu_a_litoral_ecuatorial }
+						kingdom = { title = k_awu_a_pacifico_colombiano }
+					}
+				}
+			}
+			opinion = {
+				modifier = opinion_awu_t912_andes_fellowship
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T912_LATAM_50
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 1.7
+				stewardship = 10
+			}
+		}
+		scaled_wealth = 0.20
+		prestige = 45
+		add_character_modifier = {
+			name = awu_t912_andes_maritime_vigil
+			duration = 1460
+		}
+	}
+}
+
+# ============================================================================
+# 60. REACTIVE WAR VICTORY CHARTER IN LATAM & CARIBBEAN
+# ============================================================================
+character_event = {
+	id = awu_t912_latam.60
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = {
+			independent = yes
+			is_landed = yes
+			NOT = { has_character_modifier = awu_t912_latam_victory_charter }
+			capital_scope = {
+				OR = {
+					kingdom = { title = k_awu_g_sonora }
+					kingdom = { title = k_awu_a_bajio_occidente }
+					kingdom = { title = k_awu_a_jalisco }
+					kingdom = { title = k_awu_a_norte_bravo }
+					kingdom = { title = k_awu_a_nuevo_leon }
+					kingdom = { title = k_awu_a_sur_yucatan }
+					kingdom = { title = k_awu_a_valle_golfo }
+					kingdom = { title = k_awu_a_veracruz }
+					kingdom = { title = k_awu_a_yucatan }
+					kingdom = { title = k_awu_a_cuba }
+					kingdom = { title = k_awu_a_canal_panama }
+					kingdom = { title = k_awu_a_costa_rica }
+					kingdom = { title = k_awu_a_cuscatlan_hibueras }
+					kingdom = { title = k_awu_a_guatemala }
+					kingdom = { title = k_awu_a_mosquitia }
+					kingdom = { title = k_awu_a_nicaragua_mosquitia }
+					kingdom = { title = k_awu_a_galapagos }
+					kingdom = { title = k_awu_a_litoral_ecuatorial }
+					kingdom = { title = k_awu_a_pacifico_colombiano }
+					kingdom = { title = k_awu_a_sierra_equinoccial }
+					kingdom = { title = k_awu_a_costa_norte_pe }
+					kingdom = { title = k_awu_a_sierra_norte_pe }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		FROM = {
+			prestige = 75
+			scaled_wealth = 0.15
+			add_character_modifier = {
+				name = awu_t912_latam_victory_charter
+				duration = 1095
+			}
+		}
+	}
+}

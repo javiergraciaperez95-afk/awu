@@ -1,0 +1,327 @@
+# A World Unmade - Synchronous Hidden Event Dispatchers (AST Load-Time Optimization)
+# Prevents Clausewitz from macro-expanding multi-hundred-KB scripted_effects dozens/hundreds of times.
+# Immediate synchronous events (no days=) execute inline on the exact same tick with 100% identical state.
+namespace = awu_perf_opt
+
+# 1. Recalculate all 24 trade routes (invoked on province 1923)
+province_event = {
+	id = awu_perf_opt.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		ateoe_trade_recalc_maritime_silk_trade_effect = yes
+		ateoe_trade_recalc_ateoe_silk_road_trade_effect = yes
+		ateoe_trade_recalc_ateoe_manila_galleon_trade_effect = yes
+		ateoe_trade_recalc_ateoe_grand_canal_trade_effect = yes
+		ateoe_trade_recalc_ateoe_fujian_nanyang_trade_effect = yes
+		ateoe_trade_recalc_ateoe_jade_irrawaddy_trade_effect = yes
+		ateoe_trade_recalc_ateoe_southern_silk_road_effect = yes
+		ateoe_trade_recalc_ateoe_amur_kyakhta_tea_trade_effect = yes
+		ateoe_trade_recalc_ateoe_yangtze_porcelain_trade_effect = yes
+		ateoe_trade_recalc_ateoe_borneo_sulu_trade_effect = yes
+		ateoe_trade_recalc_ateoe_java_sunda_pepper_trade_effect = yes
+		ateoe_trade_recalc_royal_thai_road_trade_effect = yes
+		ateoe_trade_recalc_ateoe_bay_of_bengal_trade_effect = yes
+		ateoe_trade_recalc_ateoe_tea_horse_road_effect = yes
+		ateoe_trade_recalc_ateoe_bengal_himalaya_trade_effect = yes
+		ateoe_trade_recalc_nutmeg_trade_effect = yes
+		ateoe_trade_recalc_ateoe_torres_trepang_kula_trade_effect = yes
+		ateoe_trade_recalc_mekong_river_trade_effect = yes
+		ateoe_trade_recalc_dragon_road_trade_effect = yes
+		ateoe_trade_recalc_ateoe_east_sea_trade_effect = yes
+		ateoe_trade_recalc_tokaido_trade_effect = yes
+		ateoe_trade_recalc_saikaido_trade_effect = yes
+		ateoe_trade_recalc_higashimawari_trade_effect = yes
+		ateoe_trade_recalc_ateoe_siberian_river_trade_effect = yes
+	}
+}
+
+# 2. Evaluate a single trade chokepoint province
+province_event = {
+	id = awu_perf_opt.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# Layer 3: War occupation, raids, piracy
+		if = {
+			limit = {
+				OR = {
+					is_occupied = yes
+					any_province_holding = { is_occupied = yes }
+					has_province_modifier = ateoe_trade_raided_hub
+					has_province_modifier = ateoe_trade_pirate_infested
+				}
+			}
+			1923 = {
+				change_variable = { which = tr_mult value = -0.18 }
+				change_variable = { which = tr_disrupt value = 0.18 }
+			}
+		}
+		# Layer 3: Chokepoint Blockade or Haijin/Sakoku Closure
+		if = {
+			limit = {
+				OR = {
+					has_province_modifier = ateoe_trade_chokepoint_blockade
+					has_province_modifier = ateoe_prov_tariff_closed
+				}
+			}
+			1923 = {
+				change_variable = { which = tr_mult value = -0.35 }
+				change_variable = { which = tr_disrupt value = 0.35 }
+			}
+		}
+		# Layer 3: Special Crisis/Boom province modifiers
+		if = {
+			limit = { has_province_modifier = ateoe_trade_canal_breach }
+			1923 = {
+				change_variable = { which = tr_mult value = -0.30 }
+				change_variable = { which = tr_disrupt value = 0.30 }
+			}
+		}
+		if = {
+			limit = { has_province_modifier = ateoe_trade_jade_rush }
+			1923 = { change_variable = { which = tr_mult value = 0.25 } }
+		}
+		if = {
+			limit = { has_province_modifier = ateoe_trade_silver_deflation }
+			1923 = { change_variable = { which = tr_mult value = -0.15 } }
+		}
+		if = {
+			limit = { has_province_modifier = ateoe_trade_jiaozi_notes }
+			1923 = { change_variable = { which = tr_mult value = 0.10 } }
+		}
+		# Tariff marks on chokepoint
+		if = {
+			limit = { has_province_modifier = ateoe_prov_tariff_free }
+			1923 = { change_variable = { which = tr_mult value = 0.08 } }
+		}
+		if = {
+			limit = { has_province_modifier = ateoe_prov_tariff_extractive }
+			1923 = {
+				change_variable = { which = tr_mult value = -0.10 }
+				change_variable = { which = tr_base value = -10 }
+			}
+		}
+		# Layer 4: Epidemics & Strict Quarantines
+		if = {
+			limit = { has_disease = yes }
+			if = {
+				limit = {
+					OR = {
+						disease = bubonic_plague
+						disease = great_pacific_grippe
+						disease = typhoid_fever
+					}
+				}
+				1923 = { change_variable = { which = tr_epi_cnt value = 2 } }
+			}
+			else = {
+				1923 = { change_variable = { which = tr_epi_cnt value = 1 } }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_province_modifier = ateoe_epi_cordon
+					has_province_modifier = ateoe_epi_island_lockout
+					has_province_modifier = ateoe_epi_lazaretto
+				}
+			}
+			1923 = { change_variable = { which = tr_mult value = -0.20 } }
+		}
+		# Layer 5: Trade Post Infrastructure (Tier 3 universal + Tier 3 regional)
+		if = {
+			limit = { ateoe_has_trade_tier3_building_trigger = yes }
+			1923 = { change_variable = { which = tr_base value = 4 } }
+		}
+		if = {
+			limit = { ateoe_has_regional_tier3_building_trigger = yes }
+			1923 = { change_variable = { which = tr_base value = 3 } }
+		}
+	}
+}
+
+# 3. Sync CK3 standing (stress / dread / legitimacy)
+character_event = {
+	id = awu_perf_opt.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				is_ruler = yes
+				is_landed = yes
+				age = 16
+			}
+			if = {
+				limit = { NOT = { has_character_flag = ateoe_ck3_standing_init } }
+				ateoe_ck3_init_standing_effect = yes
+			}
+
+			# Clamp variables
+			if = {
+				limit = { NOT = { check_variable = { which = ateoe_ck3_stress value = 0 } } }
+				set_variable = { which = ateoe_ck3_stress value = 0 }
+			}
+			if = {
+				limit = { check_variable = { which = ateoe_ck3_stress value = 300 } }
+				set_variable = { which = ateoe_ck3_stress value = 300 }
+			}
+			if = {
+				limit = { NOT = { check_variable = { which = ateoe_ck3_dread value = 0 } } }
+				set_variable = { which = ateoe_ck3_dread value = 0 }
+			}
+			if = {
+				limit = { check_variable = { which = ateoe_ck3_dread value = 100 } }
+				set_variable = { which = ateoe_ck3_dread value = 100 }
+			}
+			if = {
+				limit = { NOT = { check_variable = { which = ateoe_ck3_legit value = 0 } } }
+				set_variable = { which = ateoe_ck3_legit value = 0 }
+			}
+			if = {
+				limit = { check_variable = { which = ateoe_ck3_legit value = 100 } }
+				set_variable = { which = ateoe_ck3_legit value = 100 }
+			}
+
+			hidden_effect = {
+				# Sync Stress tier modifiers
+				if = {
+					limit = { check_variable = { which = ateoe_ck3_stress value = 300 } }
+					remove_character_modifier = ateoe_ck3_stress_1
+					remove_character_modifier = ateoe_ck3_stress_2
+					if = {
+						limit = { NOT = { has_character_modifier = ateoe_ck3_stress_3 } }
+						add_character_modifier = { name = ateoe_ck3_stress_3 duration = -1 }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = ateoe_ck3_stress value = 200 } }
+					remove_character_modifier = ateoe_ck3_stress_1
+					remove_character_modifier = ateoe_ck3_stress_3
+					if = {
+						limit = { NOT = { has_character_modifier = ateoe_ck3_stress_2 } }
+						add_character_modifier = { name = ateoe_ck3_stress_2 duration = -1 }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = ateoe_ck3_stress value = 100 } }
+					remove_character_modifier = ateoe_ck3_stress_2
+					remove_character_modifier = ateoe_ck3_stress_3
+					if = {
+						limit = { NOT = { has_character_modifier = ateoe_ck3_stress_1 } }
+						add_character_modifier = { name = ateoe_ck3_stress_1 duration = -1 }
+					}
+				}
+				else = {
+					remove_character_modifier = ateoe_ck3_stress_1
+					remove_character_modifier = ateoe_ck3_stress_2
+					remove_character_modifier = ateoe_ck3_stress_3
+				}
+
+				# Sync Dread tier modifiers
+				if = {
+					limit = { check_variable = { which = ateoe_ck3_dread value = 75 } }
+					remove_character_modifier = ateoe_ck3_dread_1
+					if = {
+						limit = { NOT = { has_character_modifier = ateoe_ck3_dread_2 } }
+						add_character_modifier = { name = ateoe_ck3_dread_2 duration = -1 }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = ateoe_ck3_dread value = 40 } }
+					remove_character_modifier = ateoe_ck3_dread_2
+					if = {
+						limit = { NOT = { has_character_modifier = ateoe_ck3_dread_1 } }
+						add_character_modifier = { name = ateoe_ck3_dread_1 duration = -1 }
+					}
+				}
+				else = {
+					remove_character_modifier = ateoe_ck3_dread_1
+					remove_character_modifier = ateoe_ck3_dread_2
+				}
+
+				# Sync Legitimacy tier modifiers (5 levels)
+				if = {
+					limit = { check_variable = { which = ateoe_ck3_legit value = 85 } }
+					remove_character_modifier = ateoe_ck3_legit_1
+					remove_character_modifier = ateoe_ck3_legit_2
+					remove_character_modifier = ateoe_ck3_legit_3
+					remove_character_modifier = ateoe_ck3_legit_4
+					if = {
+						limit = { NOT = { has_character_modifier = ateoe_ck3_legit_5 } }
+						add_character_modifier = { name = ateoe_ck3_legit_5 duration = -1 }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = ateoe_ck3_legit value = 65 } }
+					remove_character_modifier = ateoe_ck3_legit_1
+					remove_character_modifier = ateoe_ck3_legit_2
+					remove_character_modifier = ateoe_ck3_legit_3
+					remove_character_modifier = ateoe_ck3_legit_5
+					if = {
+						limit = { NOT = { has_character_modifier = ateoe_ck3_legit_4 } }
+						add_character_modifier = { name = ateoe_ck3_legit_4 duration = -1 }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = ateoe_ck3_legit value = 40 } }
+					remove_character_modifier = ateoe_ck3_legit_1
+					remove_character_modifier = ateoe_ck3_legit_2
+					remove_character_modifier = ateoe_ck3_legit_4
+					remove_character_modifier = ateoe_ck3_legit_5
+					if = {
+						limit = { NOT = { has_character_modifier = ateoe_ck3_legit_3 } }
+						add_character_modifier = { name = ateoe_ck3_legit_3 duration = -1 }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { which = ateoe_ck3_legit value = 20 } }
+					remove_character_modifier = ateoe_ck3_legit_1
+					remove_character_modifier = ateoe_ck3_legit_3
+					remove_character_modifier = ateoe_ck3_legit_4
+					remove_character_modifier = ateoe_ck3_legit_5
+					if = {
+						limit = { NOT = { has_character_modifier = ateoe_ck3_legit_2 } }
+						add_character_modifier = { name = ateoe_ck3_legit_2 duration = -1 }
+					}
+				}
+				else = {
+					remove_character_modifier = ateoe_ck3_legit_2
+					remove_character_modifier = ateoe_ck3_legit_3
+					remove_character_modifier = ateoe_ck3_legit_4
+					remove_character_modifier = ateoe_ck3_legit_5
+					if = {
+						limit = { NOT = { has_character_modifier = ateoe_ck3_legit_1 } }
+						add_character_modifier = { name = ateoe_ck3_legit_1 duration = -1 }
+					}
+				}
+
+				# Trigger Mental Break if Stress threshold reached and not on cooldown
+				if = {
+					limit = {
+						prisoner = no
+						NOT = { trait = incapable }
+						NOT = { has_character_modifier = ateoe_ck3_break_cd }
+						check_variable = { which = ateoe_ck3_stress value = 100 }
+					}
+					add_character_modifier = { name = ateoe_ck3_break_cd days = 1095 hidden = yes }
+					if = {
+						limit = { check_variable = { which = ateoe_ck3_stress value = 300 } }
+						character_event = { id = ateoe_ck3_core.102 days = 1 }
+					}
+					else_if = {
+						limit = { check_variable = { which = ateoe_ck3_stress value = 200 } }
+						character_event = { id = ateoe_ck3_core.101 days = 1 }
+					}
+					else = {
+						character_event = { id = ateoe_ck3_core.100 days = 1 }
+					}
+				}
+			}
+		}
+	}
+}

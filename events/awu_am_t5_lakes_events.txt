@@ -1,0 +1,721 @@
+# A World Unmade (AWU) - Teatro 5 Great Lakes Reactive Events
+# Strictly is_triggered_only = yes via on_startup / on_yearly_pulse / on_war_ended_victory
+# Purely event-driven, scoped by title and capital kingdom only
+
+namespace = awu_t5_lakes
+
+# ============================================================================
+# 1. STARTUP INITIALIZER & MR SAFEGUARD (3000.1.1)
+# Upgrades the 20 Patrician Palaces across Chicago, Toronto, Milwaukee, Cleveland
+# and ensures merchant_republic_government on all 4 Great Lakes Merchant Republics.
+# ============================================================================
+character_event = {
+	id = awu_t5_lakes.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		has_landed_title = d_awu_a_chicago_lago
+		NOT = { has_global_flag = awu_t5_lakes_initialized }
+	}
+
+	immediate = {
+		set_global_flag = awu_t5_lakes_initialized
+
+		# 1. Chicago Merchant Republic
+		d_awu_a_chicago_lago = {
+			if = {
+				limit = { has_holder = yes }
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { government = merchant_republic_government }
+							is_female = no
+							higher_real_tier_than = COUNT
+							capital_scope = { port = yes }
+						}
+						set_government_type = merchant_republic_government
+					}
+				}
+				b_awu_chi_house_1 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_warehouse_2
+					add_building = fp_shipyard_1
+					add_building = fp_shipyard_2
+					add_building = fp_barracks_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 480 prestige = 300 }
+				}
+				b_awu_chi_house_2 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+				b_awu_chi_house_3 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+				b_awu_chi_house_4 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+				b_awu_chi_house_5 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 220 prestige = 150 }
+				}
+			}
+		}
+
+		# 2. Toronto Merchant Republic
+		d_awu_a_gran_toronto = {
+			if = {
+				limit = { has_holder = yes }
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { government = merchant_republic_government }
+							is_female = no
+							higher_real_tier_than = COUNT
+							capital_scope = { port = yes }
+						}
+						set_government_type = merchant_republic_government
+					}
+				}
+				b_awu_tor_house_1 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_warehouse_2
+					add_building = fp_shipyard_1
+					add_building = fp_shipyard_2
+					add_building = fp_barracks_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 460 prestige = 300 }
+				}
+				b_awu_tor_house_2 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 210 prestige = 150 }
+				}
+				b_awu_tor_house_3 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 210 prestige = 150 }
+				}
+				b_awu_tor_house_4 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 210 prestige = 150 }
+				}
+				b_awu_tor_house_5 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 210 prestige = 150 }
+				}
+			}
+		}
+
+		# 3. Milwaukee Merchant Republic
+		d_awu_a_lago_milwaukee = {
+			if = {
+				limit = { has_holder = yes }
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { government = merchant_republic_government }
+							is_female = no
+							higher_real_tier_than = COUNT
+							capital_scope = { port = yes }
+						}
+						set_government_type = merchant_republic_government
+					}
+				}
+				b_awu_mil_house_1 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_warehouse_2
+					add_building = fp_shipyard_1
+					add_building = fp_shipyard_2
+					add_building = fp_barracks_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 420 prestige = 260 }
+				}
+				b_awu_mil_house_2 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 200 prestige = 140 }
+				}
+				b_awu_mil_house_3 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 200 prestige = 140 }
+				}
+				b_awu_mil_house_4 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 200 prestige = 140 }
+				}
+				b_awu_mil_house_5 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 200 prestige = 140 }
+				}
+			}
+		}
+
+		# 4. Cleveland Merchant Republic
+		d_awu_a_cleveland_akron = {
+			if = {
+				limit = { has_holder = yes }
+				holder_scope = {
+					if = {
+						limit = {
+							NOT = { government = merchant_republic_government }
+							is_female = no
+							higher_real_tier_than = COUNT
+							capital_scope = { port = yes }
+						}
+						set_government_type = merchant_republic_government
+					}
+				}
+				b_awu_cle_house_1 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_warehouse_2
+					add_building = fp_shipyard_1
+					add_building = fp_shipyard_2
+					add_building = fp_barracks_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 440 prestige = 280 }
+				}
+				b_awu_cle_house_2 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 200 prestige = 140 }
+				}
+				b_awu_cle_house_3 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 200 prestige = 140 }
+				}
+				b_awu_cle_house_4 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 200 prestige = 140 }
+				}
+				b_awu_cle_house_5 = {
+					add_building = fp_mansion_1
+					add_building = fp_mansion_2
+					add_building = fp_warehouse_1
+					add_building = fp_shipyard_1
+					add_building = fp_vault_1
+					holder_scope = { wealth = 200 prestige = 140 }
+				}
+			}
+		}
+	}
+}
+
+# ============================================================================
+# 2. HUMAN PLAYER INTRO EVENT (Great Lakes Archipelago)
+# ============================================================================
+narrative_event = {
+	id = awu_t5_lakes.2
+	title = EVTTITLE_AWU_T5_LAKES_2
+	desc = EVTDESC_AWU_T5_LAKES_2
+	picture = GFX_evt_busy_trading_dock_republic
+	border = GFX_event_narrative_frame_economy
+
+	is_triggered_only = yes
+
+	ai = no
+	only_playable = yes
+
+	trigger = {
+		is_landed = yes
+		NOT = { has_character_flag = awu_t5_lakes_intro_seen }
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_a_gran_ontario }
+				kingdom = { title = k_awu_a_algoma_georgiana }
+				kingdom = { title = k_awu_a_michigan }
+				kingdom = { title = k_awu_a_ohio_erie }
+				kingdom = { title = k_awu_a_chicagoland }
+				kingdom = { title = k_awu_a_wisconsin }
+				kingdom = { title = k_awu_a_downstate_indiana }
+				kingdom = { title = k_awu_a_north_star }
+			}
+		}
+	}
+
+	immediate = {
+		set_character_flag = awu_t5_lakes_intro_seen
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T5_LAKES_2
+		prestige = 50
+	}
+}
+
+# ============================================================================
+# 10. LAKE TRADE RIVALRY & PORT CHARTERS (4 MRs & Coastal Great Lakes Dukes)
+# ============================================================================
+character_event = {
+	id = awu_t5_lakes.10
+	desc = EVTDESC_AWU_T5_LAKES_10
+	picture = GFX_evt_busy_trading_dock_republic
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	only_independent = yes
+	trigger = {
+		independent = yes
+		is_landed = yes
+		NOT = { has_character_modifier = awu_t5_lake_charter_boom }
+		NOT = { has_character_modifier = awu_t5_lake_tariff_blockade }
+		OR = {
+			is_merchant_republic = yes
+			has_landed_title = d_awu_a_chicago_lago
+			has_landed_title = d_awu_a_gran_toronto
+			has_landed_title = d_awu_a_lago_milwaukee
+			has_landed_title = d_awu_a_cleveland_akron
+			capital_scope = { port = yes }
+		}
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_a_gran_ontario }
+				kingdom = { title = k_awu_a_michigan }
+				kingdom = { title = k_awu_a_ohio_erie }
+				kingdom = { title = k_awu_a_chicagoland }
+				kingdom = { title = k_awu_a_wisconsin }
+				kingdom = { title = k_awu_a_north_star }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T5_LAKES_10
+		ai_chance = {
+			factor = 60
+			modifier = {
+				factor = 2.0
+				is_merchant_republic = yes
+			}
+		}
+		scaled_wealth = 0.25
+		prestige = 35
+		add_character_modifier = {
+			name = awu_t5_lake_charter_boom
+			duration = 1460
+		}
+		random_neighbor_independent_ruler = {
+			limit = {
+				capital_scope = {
+					OR = {
+						kingdom = { title = k_awu_a_gran_ontario }
+						kingdom = { title = k_awu_a_michigan }
+						kingdom = { title = k_awu_a_ohio_erie }
+						kingdom = { title = k_awu_a_chicagoland }
+						kingdom = { title = k_awu_a_wisconsin }
+						kingdom = { title = k_awu_a_north_star }
+					}
+				}
+			}
+			opinion = {
+				modifier = opinion_awu_t5_lake_charter_partner
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T5_LAKES_10
+		ai_chance = {
+			factor = 40
+			modifier = {
+				factor = 1.8
+				trait = ambitious
+			}
+		}
+		prestige = 65
+		add_character_modifier = {
+			name = awu_t5_lake_tariff_blockade
+			duration = 1460
+		}
+		random_neighbor_independent_ruler = {
+			limit = {
+				capital_scope = {
+					OR = {
+						kingdom = { title = k_awu_a_gran_ontario }
+						kingdom = { title = k_awu_a_michigan }
+						kingdom = { title = k_awu_a_ohio_erie }
+						kingdom = { title = k_awu_a_chicagoland }
+						kingdom = { title = k_awu_a_wisconsin }
+						kingdom = { title = k_awu_a_north_star }
+					}
+				}
+			}
+			opinion = {
+				modifier = opinion_awu_t5_lake_tariff_rival
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+}
+
+# ============================================================================
+# 20. SOO LOCKS TOLL & NORTHERN BOREAL PASSAGE (Tribal & Superior Duchies)
+# ============================================================================
+character_event = {
+	id = awu_t5_lakes.20
+	desc = EVTDESC_AWU_T5_LAKES_20
+	picture = GFX_evt_awu_54_siberia_taiga_winter
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	only_independent = yes
+	trigger = {
+		independent = yes
+		is_landed = yes
+		NOT = { has_character_modifier = awu_t5_soo_locks_toll }
+		NOT = { has_character_modifier = awu_t5_boreal_iron_passage }
+		OR = {
+			has_landed_title = d_awu_a_algoma_soo
+			has_landed_title = d_awu_a_sudbury_nipissing
+			has_landed_title = d_awu_michig_escanaba
+			has_landed_title = d_awu_michig_escanaba_2
+			has_landed_title = d_awu_north_bemidji
+			has_landed_title = d_awu_a_hierro_superior_mn
+			has_landed_title = d_awu_a_norte_mackinac
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T5_LAKES_20
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 2.0
+				OR = {
+					has_landed_title = d_awu_a_algoma_soo
+					has_landed_title = d_awu_a_hierro_superior_mn
+				}
+			}
+		}
+		scaled_wealth = 0.25
+		prestige = 40
+		add_character_modifier = {
+			name = awu_t5_soo_locks_toll
+			duration = 1460
+		}
+		random_neighbor_independent_ruler = {
+			limit = {
+				capital_scope = {
+					OR = {
+						kingdom = { title = k_awu_a_algoma_georgiana }
+						kingdom = { title = k_awu_a_michigan }
+						kingdom = { title = k_awu_a_north_star }
+					}
+				}
+			}
+			opinion = {
+				modifier = opinion_awu_t5_soo_toll_dispute
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T5_LAKES_20
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2.0
+				is_tribal = yes
+			}
+		}
+		prestige = 60
+		add_character_modifier = {
+			name = awu_t5_boreal_iron_passage
+			duration = 1460
+		}
+	}
+}
+
+# ============================================================================
+# 30. STEEL BELT GUILD COMPETITION (Detroit, Cleveland, Youngstown, Calumet)
+# ============================================================================
+character_event = {
+	id = awu_t5_lakes.30
+	desc = EVTDESC_AWU_T5_LAKES_30
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	only_independent = yes
+	trigger = {
+		independent = yes
+		is_landed = yes
+		NOT = { has_character_modifier = awu_t5_steel_foundry_contracts }
+		NOT = { has_character_modifier = awu_t5_rustbelt_iron_militia }
+		OR = {
+			religion = rueda_de_acero
+			religion = quiebraoxidos
+			has_landed_title = d_awu_a_gran_detroit
+			has_landed_title = d_awu_a_cleveland_akron
+			has_landed_title = d_awu_a_valles_acero_erie
+			has_landed_title = d_awu_a_interior_michigan
+			has_landed_title = d_awu_ohio_toledo
+			has_landed_title = d_awu_downst_jasper
+			has_landed_title = d_awu_a_corredor_fox_joliet
+		}
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_a_michigan }
+				kingdom = { title = k_awu_a_ohio_erie }
+				kingdom = { title = k_awu_a_chicagoland }
+				kingdom = { title = k_awu_a_downstate_indiana }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T5_LAKES_30
+		ai_chance = {
+			factor = 55
+			modifier = {
+				factor = 1.8
+				stewardship = 9
+			}
+		}
+		scaled_wealth = 0.20
+		prestige = 30
+		add_character_modifier = {
+			name = awu_t5_steel_foundry_contracts
+			duration = 1460
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T5_LAKES_30
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2.0
+				OR = {
+					religion = quiebraoxidos
+					has_landed_title = d_awu_a_gran_detroit
+				}
+			}
+		}
+		prestige = 55
+		add_character_modifier = {
+			name = awu_t5_rustbelt_iron_militia
+			duration = 1460
+		}
+		random_neighbor_independent_ruler = {
+			limit = {
+				OR = {
+					religion = rueda_de_acero
+					religion = quiebraoxidos
+					is_merchant_republic = yes
+				}
+			}
+			opinion = {
+				modifier = opinion_awu_t5_steel_guild_rival
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+}
+
+# ============================================================================
+# 40. FREE COMMUNES & HEARTLAND HARVEST COMPACT
+# ============================================================================
+character_event = {
+	id = awu_t5_lakes.40
+	desc = EVTDESC_AWU_T5_LAKES_40
+	picture = GFX_evt_market
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	only_independent = yes
+	trigger = {
+		independent = yes
+		is_landed = yes
+		is_merchant_republic = no
+		is_tribal = no
+		NOT = { has_character_modifier = awu_t5_commune_harvest_compact }
+		NOT = { has_character_modifier = awu_t5_commune_civic_militia }
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_a_wisconsin }
+				kingdom = { title = k_awu_a_downstate_indiana }
+				kingdom = { title = k_awu_a_north_star }
+				kingdom = { title = k_awu_a_chicagoland }
+				kingdom = { title = k_awu_a_ohio_erie }
+				kingdom = { title = k_awu_a_gran_ontario }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T5_LAKES_40
+		ai_chance = { factor = 60 }
+		scaled_wealth = 0.20
+		add_character_modifier = {
+			name = awu_t5_commune_harvest_compact
+			duration = 1460
+		}
+		random_neighbor_independent_ruler = {
+			limit = {
+				is_merchant_republic = no
+				capital_scope = {
+					OR = {
+						kingdom = { title = k_awu_a_wisconsin }
+						kingdom = { title = k_awu_a_downstate_indiana }
+						kingdom = { title = k_awu_a_north_star }
+						kingdom = { title = k_awu_a_chicagoland }
+						kingdom = { title = k_awu_a_ohio_erie }
+						kingdom = { title = k_awu_a_gran_ontario }
+					}
+				}
+			}
+			opinion = {
+				modifier = opinion_awu_t5_commune_solidarity
+				who = ROOT
+				years = 5
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T5_LAKES_40
+		ai_chance = { factor = 40 }
+		piety = 40
+		prestige = 35
+		add_character_modifier = {
+			name = awu_t5_commune_civic_militia
+			duration = 1460
+		}
+	}
+}
+
+# ============================================================================
+# 50. REACTIVE WAR VICTORY IN THE GREAT LAKES (on_war_ended_victory: FROM = Winner)
+# ============================================================================
+character_event = {
+	id = awu_t5_lakes.50
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = {
+			independent = yes
+			is_landed = yes
+			NOT = { has_character_modifier = awu_t5_lakes_victory_charter }
+			capital_scope = {
+				OR = {
+					kingdom = { title = k_awu_a_gran_ontario }
+					kingdom = { title = k_awu_a_algoma_georgiana }
+					kingdom = { title = k_awu_a_michigan }
+					kingdom = { title = k_awu_a_ohio_erie }
+					kingdom = { title = k_awu_a_chicagoland }
+					kingdom = { title = k_awu_a_wisconsin }
+					kingdom = { title = k_awu_a_downstate_indiana }
+					kingdom = { title = k_awu_a_north_star }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		FROM = {
+			prestige = 75
+			scaled_wealth = 0.15
+			add_character_modifier = {
+				name = awu_t5_lakes_victory_charter
+				duration = 1095
+			}
+		}
+	}
+}

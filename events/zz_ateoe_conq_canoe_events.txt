@@ -1,0 +1,822 @@
+# A World Unmade - Great Conquerors: The Return of the White Canoes (type canoe, prefix conq_canoe).
+# Pacific Americanist Kon-Tiki epic: a devout island navigator lashes nine pale trunks without iron,
+# crosses the typhoon under Fifty Stars, renews the Crusade of the White Sun, and drowns when no carriers return.
+# .1 start (called by the core on a candidate); hidden stages .1-.15 -> narrative events .31-.45 (15 chapters);
+# Act I .1-.5 (~2.3y), Crowning .6, Act II .7-.12 (6 chapters), Act III .13-.15 (3 chapters),
+# .16 hidden collapse + vanishing -> .90 The Rotura (Chapter 16, fired by ateoe_conq_collapse_effect).
+
+namespace = ateoe_conq_canoe
+
+# Stage 1: START - The Paper of Providence.
+character_event = {
+	id = ateoe_conq_canoe.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_1 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_canoe
+		set_global_flag = ateoe_conq_spawned_canoe
+		set_global_flag = ateoe_conq_seen_canoe
+		ateoe_conq_shield_effect = yes
+		ateoe_conq_mark_stg_1_effect = yes
+		if = {
+			limit = { NOT = { religion = remembrancer } }
+			religion = remembrancer
+		}
+		if = {
+			limit = { NOT = { independent = yes } }
+			set_defacto_liege = THIS
+		}
+		add_artifact = ateoe_conq_canoe_paper
+		save_global_event_target_as = ateoe_conq_canoe_chief
+		capital_scope = { save_global_event_target_as = ateoe_conq_canoe_home }
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_canoe.31 }
+			}
+		}
+		character_event = { id = ateoe_conq_canoe.2 days = 140 random = 30 }
+	}
+}
+
+# Stage 2: The Grey Hull of the White Sun (Omen 1).
+character_event = {
+	id = ateoe_conq_canoe.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_canoe
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_2 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_2_effect = yes
+		set_character_flag = ateoe_conq_omen_1
+		ateoe_conq_omen_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_canoe.32 }
+			}
+		}
+		character_event = { id = ateoe_conq_canoe.3 days = 150 random = 35 }
+	}
+}
+
+# Stage 3: Nine Pale Trunks, Fifty Stars.
+character_event = {
+	id = ateoe_conq_canoe.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_canoe
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_3 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_3_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_canoe.33 }
+			}
+		}
+		character_event = { id = ateoe_conq_canoe.4 days = 150 random = 35 }
+	}
+}
+
+# Stage 4: Five Believers on the Deck (Omen 2 + spawns 4 named lieutenants).
+character_event = {
+	id = ateoe_conq_canoe.4
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_canoe
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_4 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_4_effect = yes
+		clr_character_flag = ateoe_conq_omen_1
+		set_character_flag = ateoe_conq_omen_2
+		ateoe_conq_omen_effect = yes
+		# Four captains of the white raft (lieutenants)
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = no
+			age = 38
+			culture = chamorro
+			religion = remembrancer
+			employer = THIS
+			attributes = { martial = 9 diplomacy = 5 stewardship = 7 intrigue = 7 learning = 4 }
+			trait = greedy
+			trait = ambitious
+			trait = brave
+		}
+		new_character = {
+			save_global_event_target_as = ateoe_conq_canoe_lt1
+			set_character_flag = ateoe_conq_lt_canoe
+			if = {
+				limit = { can_join_society = ateoe_tide_compact }
+				join_society = ateoe_tide_compact
+			}
+			ateoe_conq_lieutenant_effect = yes
+		}
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = yes
+			age = 26
+			culture = chamorro
+			religion = remembrancer
+			employer = THIS
+			attributes = { martial = 7 diplomacy = 6 stewardship = 5 intrigue = 4 learning = 10 }
+			trait = mystic
+			trait = patient
+			trait = skilled_tactician
+		}
+		new_character = {
+			save_global_event_target_as = ateoe_conq_canoe_lt2
+			set_character_flag = ateoe_conq_lt_canoe
+			ateoe_conq_lieutenant_effect = yes
+		}
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = no
+			age = 33
+			culture = tagalog
+			religion = remembrancer
+			employer = THIS
+			attributes = { martial = 10 diplomacy = 6 stewardship = 5 intrigue = 5 learning = 4 }
+			trait = brilliant_strategist
+			trait = brave
+			trait = zealous
+		}
+		new_character = {
+			save_global_event_target_as = ateoe_conq_canoe_lt3
+			set_character_flag = ateoe_conq_lt_canoe
+			ateoe_conq_lieutenant_effect = yes
+		}
+		create_character = {
+			random_traits = no
+			dynasty = random
+			female = yes
+			age = 29
+			culture = tagalog
+			religion = remembrancer
+			employer = THIS
+			attributes = { martial = 9 diplomacy = 4 stewardship = 4 intrigue = 6 learning = 5 }
+			trait = skilled_tactician
+			trait = wroth
+			trait = cruel
+		}
+		new_character = {
+			save_global_event_target_as = ateoe_conq_canoe_lt4
+			set_character_flag = ateoe_conq_lt_canoe
+			ateoe_conq_lieutenant_effect = yes
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_canoe.34 }
+			}
+		}
+		character_event = { id = ateoe_conq_canoe.5 days = 160 random = 40 }
+	}
+}
+
+# Stage 5: The Typhoon of the Generals.
+character_event = {
+	id = ateoe_conq_canoe.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_canoe
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_5 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_5_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_canoe.35 }
+			}
+		}
+		character_event = { id = ateoe_conq_canoe.6 days = 160 random = 40 }
+	}
+}
+
+# Stage 6: CROWNING - The Return of MacArthur's Fleet (Omen 3, Empire, 32k troops, 500 galleys).
+character_event = {
+	id = ateoe_conq_canoe.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_canoe
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_6 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_6_effect = yes
+		clr_character_flag = ateoe_conq_omen_2
+		set_character_flag = ateoe_conq_omen_3
+		ateoe_conq_omen_effect = yes
+		if = {
+			limit = { independent = no }
+			set_defacto_liege = THIS
+		}
+		set_character_flag = ateoe_conq_name_canoe_eng
+		ateoe_conq_crown_effect = yes
+		if = {
+			limit = { NOT = { has_global_flag = ateoe_conq_canoe_bl_done } }
+			set_global_flag = ateoe_conq_canoe_bl_done
+			create_bloodline = { type = ateoe_conq_canoe_bl }
+		}
+		# 100 bonus galleys on top of the core 400 (500 total for the White Sun Armada)
+		spawn_fleet = {
+			province = closest
+			owner = THIS
+			earmark = ateoe_conq_fleet
+			cannot_inherit = yes
+			disband_on_peace = no
+			troops = {
+				galleys = { 100 100 }
+			}
+		}
+		any_independent_ruler = {
+			limit = {
+				NOT = { ateoe_conq_story_char_live = yes }
+				capital_scope = {
+					is_coastal = yes
+					OR = {
+						empire = { title = e_awu_maharlika }
+						empire = { title = e_awu_nihon }
+					}
+				}
+			}
+			add_character_modifier = { name = ateoe_conq_canoe_white_sails years = 10 }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_canoe.36 }
+			}
+		}
+		character_event = { id = ateoe_conq_canoe.7 days = 950 random = 120 }
+	}
+}
+
+# Stage 7 (Act II): Island by Island to Manila.
+character_event = {
+	id = ateoe_conq_canoe.7
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_canoe
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_7 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_7_effect = yes
+		any_independent_ruler = {
+			limit = {
+				NOT = { ateoe_conq_story_char_live = yes }
+				society_member_of = ateoe_tide_compact
+			}
+			add_character_modifier = { name = ateoe_conq_canoe_tide_loot years = 8 }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_canoe.37 }
+			}
+		}
+		character_event = { id = ateoe_conq_canoe.8 days = 980 random = 120 }
+	}
+}
+
+# Stage 8 (Act II): The Ruins of Manila Bay.
+character_event = {
+	id = ateoe_conq_canoe.8
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_canoe
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_8 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_8_effect = yes
+		any_independent_ruler = {
+			limit = {
+				NOT = { ateoe_conq_story_char_live = yes }
+				capital_scope = { is_coastal = yes }
+			}
+			add_character_modifier = { name = ateoe_conq_canoe_closed_harbours years = 5 }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_canoe.38 }
+			}
+		}
+		character_event = { id = ateoe_conq_canoe.9 days = 1020 random = 120 }
+	}
+}
+
+# Stage 9 (Act II): The Sulu Sea Clash.
+character_event = {
+	id = ateoe_conq_canoe.9
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_canoe
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_9 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_9_effect = yes
+		any_independent_ruler = {
+			limit = {
+				NOT = { ateoe_conq_story_char_live = yes }
+				society_member_of = ateoe_tide_compact
+			}
+			add_character_modifier = { name = ateoe_conq_canoe_tide_loot years = 6 }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_canoe.39 }
+			}
+		}
+		character_event = { id = ateoe_conq_canoe.10 days = 1050 random = 140 }
+	}
+}
+
+# Stage 10 (Act II): The Crusade of the White Sun.
+character_event = {
+	id = ateoe_conq_canoe.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_canoe
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_10 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_10_effect = yes
+		any_independent_ruler = {
+			limit = {
+				NOT = { ateoe_conq_story_char_live = yes }
+				capital_scope = { empire = { title = e_awu_nihon } }
+			}
+			add_character_modifier = { name = ateoe_conq_canoe_japan_alarm years = 6 }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_canoe.40 }
+			}
+		}
+		character_event = { id = ateoe_conq_canoe.11 days = 1050 random = 140 }
+	}
+}
+
+# Stage 11 (Act II): The Whale Shark of Providence.
+character_event = {
+	id = ateoe_conq_canoe.11
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_canoe
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_11 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_11_effect = yes
+		piety = 150
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_canoe.41 }
+			}
+		}
+		character_event = { id = ateoe_conq_canoe.12 days = 1050 random = 140 }
+	}
+}
+
+# Stage 12 (Act II): The Promise of the True Carriers.
+character_event = {
+	id = ateoe_conq_canoe.12
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_canoe
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_12 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_12_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_canoe.42 }
+			}
+		}
+		character_event = { id = ateoe_conq_canoe.13 days = 1020 random = 140 }
+	}
+}
+
+# Stage 13 (Act III): The Quarrel of the Five Stars.
+character_event = {
+	id = ateoe_conq_canoe.13
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_canoe
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_13 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_13_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_canoe.43 }
+			}
+		}
+		character_event = { id = ateoe_conq_canoe.14 days = 980 random = 140 }
+	}
+}
+
+# Stage 14 (Act III): The Empty Horizon (the promised third spring arrives).
+character_event = {
+	id = ateoe_conq_canoe.14
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_canoe
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_14 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_14_effect = yes
+		any_independent_ruler = {
+			limit = {
+				NOT = { ateoe_conq_story_char_live = yes }
+				religion = remembrancer
+			}
+			add_character_modifier = { name = ateoe_conq_canoe_empty_horizon years = 6 }
+		}
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_canoe.44 }
+			}
+		}
+		character_event = { id = ateoe_conq_canoe.15 days = 950 random = 120 }
+	}
+}
+
+# Stage 15 (Act III): Broken Timber, Deaf Sky.
+character_event = {
+	id = ateoe_conq_canoe.15
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_canoe
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_15 }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_scourge
+		set_character_flag = ateoe_conq_crowned
+		ateoe_conq_mark_stg_15_effect = yes
+		hidden_tooltip = {
+			any_player = {
+				narrative_event = { id = ateoe_conq_canoe.45 }
+			}
+		}
+		character_event = { id = ateoe_conq_canoe.16 days = 300 random = 90 }
+	}
+}
+
+# Stage 16: The typhoon takes him; The Rotura (.90) follows at once.
+character_event = {
+	id = ateoe_conq_canoe.16
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_canoe
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		NOT = { has_character_flag = ateoe_conq_stg_16 }
+	}
+
+	immediate = {
+		ateoe_conq_mark_stg_16_effect = yes
+		save_event_target_as = ateoe_conq_fallen
+		ateoe_conq_collapse_effect = yes
+		death = { death_reason = death_missing }
+	}
+}
+
+#################################################################
+# NARRATIVE EVENTS TO EVERY PLAYER (15 chapters + .90 Rotura = 16)
+#################################################################
+
+narrative_event = {
+	id = ateoe_conq_canoe.31
+	title = ateoe_conq_canoe_31_title
+	desc = ateoe_conq_canoe_31_desc
+	picture = GFX_evt_ateoe_conq_canoe_moonrise
+	portrait = event_target:ateoe_conq_canoe_chief
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = ateoe_conq_canoe_31_a
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_canoe.32
+	title = ateoe_conq_canoe_32_title
+	desc = ateoe_conq_canoe_32_desc
+	picture = GFX_evt_ateoe_conq_canoe_grey_hull
+	portrait = event_target:ateoe_conq_canoe_chief
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = ateoe_conq_canoe_32_a
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_canoe.33
+	title = ateoe_conq_canoe_33_title
+	desc = ateoe_conq_canoe_33_desc
+	picture = GFX_evt_ateoe_conq_canoe_reef_light
+	portrait = event_target:ateoe_conq_canoe_chief
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = ateoe_conq_canoe_33_a
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_canoe.34
+	title = ateoe_conq_canoe_34_title
+	desc = ateoe_conq_canoe_34_desc
+	picture = GFX_evt_ateoe_conq_canoe_five_believers
+	portrait = event_target:ateoe_conq_canoe_chief
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = ateoe_conq_canoe_34_a
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_canoe.35
+	title = ateoe_conq_canoe_35_title
+	desc = ateoe_conq_canoe_35_desc
+	picture = GFX_evt_ateoe_conq_canoe_typhoon_generals
+	portrait = event_target:ateoe_conq_canoe_chief
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = ateoe_conq_canoe_35_a
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_canoe.36
+	title = ateoe_conq_canoe_36_title
+	desc = ateoe_conq_canoe_36_desc
+	picture = GFX_evt_ateoe_conq_canoe_macarthur_fleet
+	portrait = event_target:ateoe_conq_canoe_chief
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = ateoe_conq_canoe_36_a
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_canoe.37
+	title = ateoe_conq_canoe_37_title
+	desc = ateoe_conq_canoe_37_desc
+	picture = GFX_evt_ateoe_conq_canoe_coronation_beach
+	portrait = event_target:ateoe_conq_canoe_chief
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = ateoe_conq_canoe_37_a
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_canoe.38
+	title = ateoe_conq_canoe_38_title
+	desc = ateoe_conq_canoe_38_desc
+	picture = GFX_evt_ateoe_conq_canoe_misty_bay
+	portrait = event_target:ateoe_conq_canoe_chief
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = ateoe_conq_canoe_38_a
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_canoe.39
+	title = ateoe_conq_canoe_39_title
+	desc = ateoe_conq_canoe_39_desc
+	picture = GFX_evt_ateoe_conq_canoe_sulu_storm
+	portrait = event_target:ateoe_conq_canoe_chief
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = ateoe_conq_canoe_39_a
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_canoe.40
+	title = ateoe_conq_canoe_40_title
+	desc = ateoe_conq_canoe_40_desc
+	picture = GFX_evt_ateoe_conq_canoe_japan_shore
+	portrait = event_target:ateoe_conq_canoe_chief
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = ateoe_conq_canoe_40_a
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_canoe.41
+	title = ateoe_conq_canoe_41_title
+	desc = ateoe_conq_canoe_41_desc
+	picture = GFX_evt_ateoe_conq_canoe_whale_shark
+	portrait = event_target:ateoe_conq_canoe_chief
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = ateoe_conq_canoe_41_a
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_canoe.42
+	title = ateoe_conq_canoe_42_title
+	desc = ateoe_conq_canoe_42_desc
+	picture = GFX_evt_ateoe_conq_canoe_waiting_boats
+	portrait = event_target:ateoe_conq_canoe_chief
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = ateoe_conq_canoe_42_a
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_canoe.43
+	title = ateoe_conq_canoe_43_title
+	desc = ateoe_conq_canoe_43_desc
+	picture = GFX_evt_ateoe_conq_canoe_fleeing_barks
+	portrait = event_target:ateoe_conq_canoe_chief
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = ateoe_conq_canoe_43_a
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_canoe.44
+	title = ateoe_conq_canoe_44_title
+	desc = ateoe_conq_canoe_44_desc
+	picture = GFX_evt_ateoe_conq_canoe_empty_horizon
+	portrait = event_target:ateoe_conq_canoe_chief
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = ateoe_conq_canoe_44_a
+	}
+}
+
+narrative_event = {
+	id = ateoe_conq_canoe.45
+	title = ateoe_conq_canoe_45_title
+	desc = ateoe_conq_canoe_45_desc
+	picture = GFX_evt_ateoe_conq_canoe_broken_timber
+	portrait = event_target:ateoe_conq_canoe_chief
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = ateoe_conq_canoe_45_a
+	}
+}
+
+# THE ROTURA (Chapter 16, fired by ateoe_conq_collapse_effect).
+narrative_event = {
+	id = ateoe_conq_canoe.90
+	title = ateoe_conq_canoe_90_title
+	desc = ateoe_conq_canoe_90_desc
+	picture = GFX_evt_ateoe_conq_canoe_shipwreck
+	portrait = event_target:ateoe_conq_canoe_chief
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+	ai = no
+
+	option = {
+		name = ateoe_conq_canoe_90_a
+	}
+}

@@ -1,0 +1,470 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_gov_v2_decisions.txt)
+
+targetted_decisions = {
+	ateoe_gov_bribe_rival_general = {
+		only_playable = yes
+		filter = all
+		ai_target_filter = rivals
+		ai_check_interval = 48
+		from_potential = {
+			government = warlord_clique_government
+			higher_tier_than = BARON
+		}
+		potential = {
+			is_ruler = yes
+			higher_real_tier_than = BARON
+			NOT = { character = FROM }
+			NOT = { vassal_of = FROM }
+			NOT = { has_character_modifier = ateoe_warlord_bribed_sabotage }
+			top_liege = {
+				NOT = { character = FROM }
+				OR = {
+					war_with = FROM
+					is_rival = FROM
+					any_realm_province = {
+						any_neighbor_province = {
+							owner = { top_liege = { character = FROM } }
+						}
+					}
+				}
+			}
+		}
+		allow = {
+			prisoner = no
+			FROM = {
+				wealth = 120
+				NOT = { has_character_modifier = ateoe_warlord_bribe_cd }
+			}
+		}
+		effect = {
+			FROM = {
+				wealth = -120
+				add_character_modifier = { name = ateoe_warlord_bribe_cd duration = 1095 }
+			}
+			save_event_target_as = ateoe_bribed_general
+			FROM = { character_event = { id = ateoe_gov.610 } }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { FROM = { wealth = 250 } } }
+			modifier = { factor = 0.03 always = yes }
+		}
+	}
+
+	ateoe_gov_sultan_lease_pact = {
+		only_playable = yes
+		filter = independent_rulers
+		ai_target_filter = independent_rulers
+		ai_check_interval = 60
+		from_potential = {
+			government = kongsi_republic_government
+			independent = yes
+		}
+		potential = {
+			independent = yes
+			higher_real_tier_than = DUKE
+			NOT = { character = FROM }
+			NOT = { has_opinion_modifier = { who = FROM modifier = opinion_ateoe_sultan_lease } }
+			OR = {
+				government = mandala_government
+				government = ghazi_government
+				government = diwan_government
+				government = malaysian_confederacy
+				government = chinese_mandate_government
+				government = barangay_thalassocracy_government
+			}
+		}
+		allow = {
+			war = no
+			prisoner = no
+			FROM = { war = no wealth = 75 }
+		}
+		effect = {
+			FROM = { wealth = -75 }
+			save_event_target_as = ateoe_lease_sultan
+			FROM = { character_event = { id = ateoe_gov.650 } }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { FROM = { wealth = 180 } } }
+			modifier = { factor = 0.03 always = yes }
+		}
+	}
+
+	ateoe_gov_hostile_buyout = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = vassals
+		ai_check_interval = 36
+		from_potential = {
+			government = corporate_zaibatsu_government
+			primary_title = { has_law = corporate_charter_law_3 }
+		}
+		potential = {
+			vassal_of = FROM
+			is_ruler = yes
+			tier = COUNT
+			NOT = { character = FROM }
+		}
+		allow = {
+			war = no
+			prisoner = no
+			FROM = {
+				war = no
+				wealth = 350
+				NOT = { has_character_modifier = ateoe_hostile_buyout_cd }
+			}
+		}
+		effect = {
+			FROM = { add_character_modifier = { name = ateoe_hostile_buyout_cd duration = 1825 } }
+			save_event_target_as = ateoe_buyout_target
+			FROM = { character_event = { id = ateoe_gov.690 } }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { FROM = { wealth = 550 } } }
+			modifier = { factor = 0.02 always = yes }
+		}
+	}
+
+	ateoe_gov_adopt_executive = {
+		ai = no
+		only_playable = yes
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 36
+		from_potential = {
+			government = corporate_zaibatsu_government
+			higher_tier_than = BARON
+		}
+		potential = {
+			is_adult = yes
+			prisoner = no
+			NOT = { dynasty = FROM }
+			NOT = { has_character_modifier = ateoe_mukoyoshi_adopted }
+			stewardship = 14
+			is_ruler = no
+		}
+		allow = {
+			FROM = { wealth = 100 prestige = 150 }
+		}
+		effect = {
+			FROM = { wealth = -100 prestige = -150 }
+			dynasty = FROM
+			add_character_modifier = { name = ateoe_mukoyoshi_adopted duration = -1 }
+			opinion = { modifier = opinion_ateoe_kongsi_dividend who = FROM }
+		}
+		ai_will_do = {
+			factor = 0 # Player strategic dynastic tool
+		}
+	}
+
+	ateoe_gov_throw_moka = {
+		only_playable = yes
+		filter = all
+		ai_target_filter = vassals
+		ai_check_interval = 48
+		from_potential = {
+			government = bigman_wantok_government
+			higher_tier_than = BARON
+		}
+		potential = {
+			is_ruler = yes
+			higher_real_tier_than = BARON
+			NOT = { character = FROM }
+			NOT = { has_character_modifier = ateoe_moka_debtor }
+			OR = {
+				vassal_of = FROM
+				AND = {
+					independent = yes
+					any_realm_province = {
+						any_neighbor_province = {
+							owner = { top_liege = { character = FROM } }
+						}
+					}
+				}
+			}
+		}
+		allow = {
+			war = no
+			prisoner = no
+			FROM = { war = no wealth = 120 }
+		}
+		effect = {
+			FROM = {
+				wealth = -120
+				remove_character_modifier = ateoe_wantok_stingy_mod
+			}
+			save_event_target_as = ateoe_moka_recipient
+			FROM = { character_event = { id = ateoe_gov.880 } }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { FROM = { wealth = 200 } } }
+			modifier = { factor = 0.05 always = yes }
+		}
+	}
+
+	ateoe_gov_extort_protection_toll = {
+		only_playable = yes
+		filter = independent_rulers
+		ai_target_filter = independent_rulers
+		ai_check_interval = 48
+		from_potential = {
+			government = pirate_government
+			independent = yes
+			higher_tier_than = COUNT
+		}
+		potential = {
+			independent = yes
+			NOT = { character = FROM }
+			NOT = { government = pirate_government }
+			NOT = { has_opinion_modifier = { who = FROM modifier = opinion_ateoe_corsair_truce } }
+			any_realm_province = { port = yes }
+		}
+		allow = {
+			war = no
+			prisoner = no
+			FROM = {
+				war = no
+				prestige = 150
+				NOT = { has_character_modifier = ateoe_extort_toll_cd }
+			}
+		}
+		effect = {
+			FROM = {
+				prestige = -150
+				add_character_modifier = { name = ateoe_extort_toll_cd duration = 1095 }
+			}
+			save_event_target_as = ateoe_toll_target
+			FROM = { character_event = { id = ateoe_gov.970 } }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { FROM = { prestige = 400 } } }
+			modifier = { factor = 0.03 always = yes }
+		}
+	}
+
+	ateoe_gov_designate_novice_heir = {
+		ai = no
+		only_playable = yes
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 36
+		from_potential = {
+			government = cenobitic_government
+			higher_tier_than = BARON
+		}
+		potential = {
+			is_adult = yes
+			prisoner = no
+			religion = FROM
+			learning = 10
+			NOT = { dynasty = FROM }
+			NOT = { has_character_modifier = ateoe_monastic_novice_designated }
+			is_ruler = no
+		}
+		allow = {
+			FROM = { piety = 150 }
+		}
+		effect = {
+			FROM = { piety = -150 }
+			dynasty = FROM
+			add_character_modifier = { name = ateoe_monastic_novice_designated duration = -1 }
+		}
+		ai_will_do = {
+			factor = 0 # Player safeguard for celibate monastic dynasties
+		}
+	}
+}
+
+title_decisions = {
+	ateoe_gov_levy_lijin = {
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		ai_check_interval = 48
+		from_potential = {
+			government = warlord_clique_government
+		}
+		potential = {
+			tier = COUNT
+			holder_scope = { character = FROM }
+			location = { NOT = { has_province_modifier = ateoe_lijin_squeezed } }
+		}
+		allow = {
+			FROM = { prisoner = no }
+		}
+		effect = {
+			FROM = { wealth = 95 }
+			location = {
+				add_province_modifier = { name = ateoe_lijin_squeezed duration = 1825 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 FROM = { wealth = 150 } }
+			modifier = { factor = 0.05 always = yes }
+		}
+	}
+
+	ateoe_gov_mining_concession = {
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		ai_check_interval = 36
+		from_potential = {
+			government = kongsi_republic_government
+		}
+		potential = {
+			tier = COUNT
+			holder_scope = { character = FROM }
+			location = {
+				NOT = { has_province_modifier = ateoe_kongsi_mine }
+				OR = {
+					terrain = hills
+					terrain = mountain
+					terrain = jungle
+					terrain = forest
+				}
+			}
+		}
+		allow = {
+			FROM = { wealth = 100 prisoner = no }
+		}
+		effect = {
+			FROM = { wealth = -100 }
+			location = {
+				add_province_modifier = { name = ateoe_kongsi_mine duration = 5475 }
+			}
+			FROM = { character_event = { id = ateoe_gov.645 } }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { FROM = { wealth = 220 } } }
+			modifier = { factor = 0.04 always = yes }
+		}
+	}
+
+	ateoe_gov_fortify_rail_depot = {
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		ai_check_interval = 36
+		from_potential = {
+			government = railway_corridor_government
+		}
+		potential = {
+			tier = COUNT
+			holder_scope = { character = FROM }
+			location = { NOT = { has_province_modifier = ateoe_rail_depot } }
+		}
+		allow = {
+			FROM = { wealth = 90 prisoner = no }
+		}
+		effect = {
+			FROM = { wealth = -90 }
+			location = {
+				add_province_modifier = { name = ateoe_rail_depot duration = 5475 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { FROM = { wealth = 180 } } }
+			modifier = { factor = 0.04 always = yes }
+		}
+	}
+
+	ateoe_gov_quarantine_station = {
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		ai_check_interval = 48
+		from_potential = {
+			government = railway_corridor_government
+		}
+		potential = {
+			tier = COUNT
+			holder_scope = { character = FROM }
+			location = { NOT = { has_province_modifier = ateoe_rail_quarantine } }
+		}
+		allow = {
+			FROM = { wealth = 40 prisoner = no }
+		}
+		effect = {
+			FROM = { wealth = -40 }
+			location = {
+				add_province_modifier = { name = ateoe_rail_quarantine duration = 1095 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { location = { has_disease = yes } } }
+		}
+	}
+
+	ateoe_gov_consecrate_citadel = {
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		ai_check_interval = 36
+		from_potential = {
+			government = militant_sangha_government
+		}
+		potential = {
+			tier = COUNT
+			holder_scope = { character = FROM }
+			location = {
+				NOT = { has_province_modifier = ateoe_citadel_temple }
+				any_province_holding = { holding_type = temple }
+			}
+		}
+		allow = {
+			FROM = { piety = 120 wealth = 50 prisoner = no }
+		}
+		effect = {
+			FROM = { piety = -120 wealth = -50 }
+			location = {
+				add_province_modifier = { name = ateoe_citadel_temple duration = 5475 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { FROM = { piety = 250 wealth = 120 } } }
+			modifier = { factor = 0.04 always = yes }
+		}
+	}
+
+	ateoe_gov_charter_harbor_convoy = {
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		ai_check_interval = 36
+		from_potential = {
+			government = strait_emporium_government
+		}
+		potential = {
+			tier = COUNT
+			holder_scope = { character = FROM }
+			location = {
+				port = yes
+				NOT = { has_province_modifier = ateoe_kora_kora_port }
+			}
+		}
+		allow = {
+			FROM = { wealth = 85 prisoner = no }
+		}
+		effect = {
+			FROM = { wealth = -85 }
+			location = {
+				add_province_modifier = { name = ateoe_kora_kora_port duration = 3650 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { FROM = { wealth = 180 } } }
+			modifier = { factor = 0.04 always = yes }
+		}
+	}
+}

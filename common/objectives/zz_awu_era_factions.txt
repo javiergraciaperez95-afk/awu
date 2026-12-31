@@ -1,0 +1,140 @@
+# =============================================================================
+# A World Unmade - Era VI Global Faction: Demand Urban Charter
+# Active only once has_global_flag = awu_era_6 (Year 3421+).
+# =============================================================================
+
+faction_awu_urban_charter = {
+	type = liege_titles
+
+	warning_level = 0.75
+	cancel_on_leader_death = yes
+
+	# Plotter scope (ROOT = vassal forming faction)
+	potential = {
+		has_global_flag = awu_era_6
+		prisoner = no
+		is_ruler = yes
+		independent = no
+		is_landed = yes
+		is_adult = yes
+		NOT = { trait = incapable }
+		primary_title = { holy_order = no }
+		OR = {
+			is_republic = yes
+			is_merchant_republic = yes
+			wealth = 300
+			any_demesne_province = {
+				any_province_holding = {
+					holding_type = city
+				}
+			}
+		}
+		liege = {
+			NOT = { has_character_modifier = awu_era6_urban_autonomy }
+			primary_title = { is_vice_royalty = no }
+			NOT = { any_demesne_title = { temporary = yes } }
+		}
+	}
+
+	# Target scope (ROOT = liege title, FROM = plotter)
+	allow = {
+		is_primary_holder_title = yes
+		holder_scope = {
+			NOT = { has_character_modifier = awu_era6_urban_autonomy }
+			NOT = {
+				any_war = {
+					using_cb = overthrow_ruler
+					defender = { character = PREVPREV }
+				}
+			}
+			NOT = {
+				reverse_has_opinion_modifier = {
+					who = FROM
+					modifier = opinion_coerced_into_leaving_faction
+				}
+			}
+		}
+	}
+
+	# Joiner scope (ROOT = joiner, FROM = target title)
+	allow_join = {
+		ROOT = {
+			has_global_flag = awu_era_6
+			is_ruler = yes
+			independent = no
+			is_landed = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+	}
+
+	# AI creation weight (ROOT = target title, FROM = plotter)
+	chance = {
+		factor = 1
+		modifier = {
+			factor = 0
+			FROM = {
+				OR = {
+					prisoner = yes
+					has_character_modifier = in_seclusion
+					trait = content
+				}
+			}
+		}
+		modifier = {
+			factor = 0
+			holder_scope = {
+				reverse_opinion = { who = FROM value = 45 }
+			}
+		}
+		modifier = {
+			factor = 2.5
+			FROM = { OR = { is_republic = yes is_merchant_republic = yes } }
+		}
+		modifier = {
+			factor = 2.0
+			holder_scope = { has_character_modifier = awu_era6_traditional_charter }
+		}
+		modifier = {
+			factor = 1.5
+			FROM = { trait = ambitious }
+		}
+	}
+
+	# AI membership weight (ROOT = joiner, FROM = faction leader, FROMFROM = target title)
+	membership = {
+		factor = 1
+		modifier = {
+			factor = 0
+			OR = {
+				prisoner = yes
+				has_character_modifier = in_seclusion
+				trait = content
+			}
+		}
+		modifier = {
+			factor = 0
+			FROMFROM = {
+				holder_scope = {
+					reverse_opinion = { who = ROOT value = 40 }
+				}
+			}
+		}
+		modifier = {
+			factor = 2.5
+			OR = { is_republic = yes is_merchant_republic = yes }
+		}
+		modifier = {
+			factor = 1.8
+			FROMFROM = {
+				holder_scope = { has_character_modifier = awu_era6_traditional_charter }
+			}
+		}
+	}
+
+	success = { always = no }
+	abort = { always = no }
+	abort_effect = {}
+	effect = {}
+}

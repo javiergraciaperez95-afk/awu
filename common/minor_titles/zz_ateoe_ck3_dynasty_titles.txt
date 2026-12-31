@@ -1,0 +1,195 @@
+# ATEO Expanded - CK3 Court Chronicler and Acclaimed Champions Minor Titles (zz_ateoe_ck3_dynasty_*)
+# Combat and stat modifiers are applied via event_modifiers inside gain_effect and cleaned up
+# in lose_effect, retire_effect, and death_effect (minor titles cannot carry duel skill directly).
+
+title_ateoe_ck3_chronicler = {
+	dignity = 0.12
+	grant_limit = 1
+	opinion_effect = 10
+	revoke_allowed = yes
+
+	monthly_salary = 0.08
+	monthly_prestige = 0.35
+
+	allowed_to_grant = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+	}
+
+	allowed_to_hold = {
+		is_ruler = no
+		is_adult = yes
+		learning = 10
+		OR = {
+			male_can_hold_minor_title_trigger = yes
+			female_can_hold_minor_title_trigger = yes
+		}
+		NOT = { trait = incapable }
+		prisoner = no
+	}
+
+	revoke_trigger = {
+		always = yes
+	}
+
+	gain_effect = {
+		remove_character_modifier = ateoe_ck3_chronicler_mod
+		add_character_modifier = { name = ateoe_ck3_chronicler_mod duration = -1 }
+	}
+	lose_effect = {
+		remove_character_modifier = ateoe_ck3_chronicler_mod
+	}
+	retire_effect = {
+		remove_character_modifier = ateoe_ck3_chronicler_mod
+	}
+	death_effect = {
+		remove_character_modifier = ateoe_ck3_chronicler_mod
+	}
+
+	message = yes
+}
+
+title_ateoe_ck3_acclaimed_blade = {
+	dignity = 0.15
+	grant_limit = 1
+	opinion_effect = 12
+	revoke_allowed = yes
+
+	monthly_salary = 0.10
+	monthly_prestige = 0.40
+
+	allowed_to_grant = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+	}
+
+	allowed_to_hold = {
+		is_ruler = no
+		is_adult = yes
+		martial = 12
+		NOT = { has_minor_title = title_ateoe_ck3_acclaimed_vanguard }
+		OR = {
+			male_can_hold_minor_title_trigger = yes
+			female_can_hold_minor_commander_title_trigger = yes
+			martial = 15
+			liege = {
+				OR = {
+					has_law = status_of_women_3
+					has_law = status_of_women_4
+				}
+			}
+		}
+		NOT = { trait = incapable }
+		prisoner = no
+	}
+
+	revoke_trigger = {
+		always = yes
+	}
+
+	gain_effect = {
+		remove_character_modifier = ateoe_ck3_champion_blade_mod
+		add_character_modifier = { name = ateoe_ck3_champion_blade_mod duration = -1 }
+		if = {
+			limit = {
+				liege = {
+					has_character_modifier = ateoe_ck3_accolade_successor
+					check_variable = { which = ateoe_ck3_accolade_glory value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { check_variable = { which = ateoe_ck3_accolade_glory which = liege } } }
+				set_variable = { which = ateoe_ck3_accolade_glory which = liege }
+			}
+			liege = {
+				remove_character_modifier = ateoe_ck3_accolade_successor
+				set_variable = { which = ateoe_ck3_accolade_glory value = 0 }
+			}
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = ateoe_ck3_champion_blade_mod
+	}
+	retire_effect = {
+		remove_character_modifier = ateoe_ck3_champion_blade_mod
+	}
+	death_effect = {
+		remove_character_modifier = ateoe_ck3_champion_blade_mod
+	}
+
+	message = yes
+}
+
+title_ateoe_ck3_acclaimed_vanguard = {
+	dignity = 0.15
+	grant_limit = 1
+	opinion_effect = 12
+	revoke_allowed = yes
+
+	monthly_salary = 0.10
+	monthly_prestige = 0.40
+
+	allowed_to_grant = {
+		is_playable = yes
+		is_landed = yes
+		is_adult = yes
+	}
+
+	allowed_to_hold = {
+		is_ruler = no
+		is_adult = yes
+		martial = 12
+		NOT = { has_minor_title = title_ateoe_ck3_acclaimed_blade }
+		OR = {
+			male_can_hold_minor_title_trigger = yes
+			female_can_hold_minor_commander_title_trigger = yes
+			martial = 15
+			liege = {
+				OR = {
+					has_law = status_of_women_3
+					has_law = status_of_women_4
+				}
+			}
+		}
+		NOT = { trait = incapable }
+		prisoner = no
+	}
+
+	revoke_trigger = {
+		always = yes
+	}
+
+	gain_effect = {
+		remove_character_modifier = ateoe_ck3_champion_vanguard_mod
+		add_character_modifier = { name = ateoe_ck3_champion_vanguard_mod duration = -1 }
+		if = {
+			limit = {
+				liege = {
+					has_character_modifier = ateoe_ck3_accolade_successor
+					check_variable = { which = ateoe_ck3_accolade_glory value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { check_variable = { which = ateoe_ck3_accolade_glory which = liege } } }
+				set_variable = { which = ateoe_ck3_accolade_glory which = liege }
+			}
+			liege = {
+				remove_character_modifier = ateoe_ck3_accolade_successor
+				set_variable = { which = ateoe_ck3_accolade_glory value = 0 }
+			}
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = ateoe_ck3_champion_vanguard_mod
+	}
+	retire_effect = {
+		remove_character_modifier = ateoe_ck3_champion_vanguard_mod
+	}
+	death_effect = {
+		remove_character_modifier = ateoe_ck3_champion_vanguard_mod
+	}
+
+	message = yes
+}

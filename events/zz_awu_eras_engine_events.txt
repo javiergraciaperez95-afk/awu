@@ -1,0 +1,1144 @@
+# =============================================================================
+# A World Unmade - 500-Year Global Timeline Engine & Events (3000-3500)
+# Namespace: awu_era
+# Strictly is_triggered_only = yes via on_yearly_pulse (ZERO MTTH, ZERO day-1 popups).
+# =============================================================================
+
+namespace = awu_era
+
+# -----------------------------------------------------------------------------
+# awu_era.1 - O(1) Global Era Dispatcher (runs on human player or single anchor)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = awu_era.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		OR = {
+			ai = no
+			has_landed_title = e_awu_imperio_antilleano
+			has_landed_title = c_awu_oahu
+		}
+	}
+
+	immediate = {
+		# Era I (3000-3075): Silent activation (no day-1 popup)
+		if = {
+			limit = { NOT = { has_global_flag = awu_era_1 } }
+			set_global_flag = awu_era_1
+		}
+
+		# Era II (3076+): Migrations & New Tongues
+		if = {
+			limit = {
+				year = 3076
+				NOT = { has_global_flag = awu_era_2 }
+			}
+			set_global_flag = awu_era_2
+			any_playable_ruler = {
+				limit = { ai = no }
+				narrative_event = { id = awu_era.12 }
+			}
+		}
+
+		# Era III (3161+): The Great Mortality
+		if = {
+			limit = {
+				year = 3161
+				NOT = { has_global_flag = awu_era_3 }
+			}
+			set_global_flag = awu_era_3
+			any_playable_ruler = {
+				limit = { ai = no }
+				narrative_event = { id = awu_era.13 }
+			}
+		}
+
+		# Era III Wave 1 (3163+): Maritime outbreak (Panama, Oahu, Melaka, Kyoto)
+		if = {
+			limit = {
+				year = 3163
+				has_global_flag = awu_era_3
+				NOT = { has_global_flag = awu_era3_wave1_fired }
+			}
+			set_global_flag = awu_era3_wave1_fired
+			5225 = { spawn_disease = great_pacific_grippe }
+			3951 = { spawn_disease = great_pacific_grippe }
+			354 = { spawn_disease = great_pacific_grippe }
+			81 = { spawn_disease = great_pacific_grippe }
+		}
+
+		# Era III Wave 2 (3195+): Continental outbreak (Dhaka, Salt Lake, Nanjing, Havana)
+		if = {
+			limit = {
+				year = 3195
+				has_global_flag = awu_era_3
+				NOT = { has_global_flag = awu_era3_wave2_fired }
+			}
+			set_global_flag = awu_era3_wave2_fired
+			2362 = { spawn_disease = bubonic_plague }
+			5139 = { spawn_disease = bubonic_plague }
+			1765 = { spawn_disease = bubonic_plague }
+			5224 = { spawn_disease = bubonic_plague }
+		}
+
+		# Era IV (3241+): Reopening of the Seas
+		if = {
+			limit = {
+				year = 3241
+				NOT = { has_global_flag = awu_era_4 }
+			}
+			set_global_flag = awu_era_4
+			any_playable_ruler = {
+				limit = { ai = no }
+				narrative_event = { id = awu_era.14 }
+			}
+		}
+
+		# Era V (3331+): Gunpowder & The Thaw
+		if = {
+			limit = {
+				year = 3331
+				NOT = { has_global_flag = awu_era_5 }
+			}
+			set_global_flag = awu_era_5
+			any_playable_ruler = {
+				limit = { higher_real_tier_than = DUKE }
+				military_techpoints = 150
+			}
+			any_playable_ruler = {
+				limit = { ai = no }
+				narrative_event = { id = awu_era.15 }
+			}
+		}
+
+		# Era VI (3421+): Steam & End of Feudalism
+		if = {
+			limit = {
+				year = 3421
+				NOT = { has_global_flag = awu_era_6 }
+			}
+			set_global_flag = awu_era_6
+			any_playable_ruler = {
+				limit = { higher_real_tier_than = DUKE }
+				economy_techpoints = 150
+				culture_techpoints = 100
+			}
+			any_playable_ruler = {
+				limit = { ai = no }
+				narrative_event = { id = awu_era.16 }
+			}
+		}
+
+		# Finale (3499+): Threshold of Year 3500
+		if = {
+			limit = {
+				year = 3499
+				NOT = { has_global_flag = awu_era_finale_fired }
+			}
+			set_global_flag = awu_era_finale_fired
+			any_playable_ruler = {
+				limit = { ai = no }
+				narrative_event = { id = awu_era.99 }
+			}
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# awu_era.2 - Annual Era Mechanics & Event Pulse for Playable Rulers (hidden)
+# -----------------------------------------------------------------------------
+character_event = {
+	id = awu_era.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+
+	immediate = {
+		# --- ERA I (3000-3075) ---
+		if = {
+			limit = {
+				has_global_flag = awu_era_1
+				NOT = { has_global_flag = awu_era_2 }
+			}
+			# Credit crunch applies 3001-3035 to maritime/merchant rulers without moratorium
+			if = {
+				limit = {
+					year = 3001
+					NOT = { year = 3036 }
+					NOT = { has_character_modifier = awu_era1_credit_crunch }
+					NOT = { has_character_modifier = awu_era1_debt_moratorium }
+					OR = {
+						is_merchant_republic = yes
+						is_republic = yes
+						capital_scope = { port = yes }
+					}
+				}
+				add_character_modifier = { name = awu_era1_credit_crunch years = 8 }
+			}
+			# Occasional Era I dilemmas (8-year cooldown)
+			if = {
+				limit = {
+					year = 3002
+					OR = {
+						NOT = { has_character_flag = awu_era_evt_cd }
+						had_character_flag = { flag = awu_era_evt_cd days = 2920 }
+					}
+				}
+				random = {
+					chance = 14
+					clr_character_flag = awu_era_evt_cd
+					set_character_flag = awu_era_evt_cd
+					random_list = {
+						35 = { character_event = { id = awu_era.101 days = 20 random = 40 } }
+						35 = { character_event = { id = awu_era.102 days = 20 random = 40 } }
+						30 = {
+							modifier = { factor = 0 NOT = { capital_scope = { port = yes } } }
+							character_event = { id = awu_era.103 days = 20 random = 40 }
+						}
+					}
+				}
+			}
+			break = yes
+		}
+
+		# --- ERA II (3076-3160) ---
+		if = {
+			limit = {
+				has_global_flag = awu_era_2
+				NOT = { has_global_flag = awu_era_3 }
+			}
+			# Dynamic emergence of the 42 unifying/syncretic cultures (requires realm_size >= 6)
+			if = {
+				limit = {
+					independent = yes
+					realm_size = 6
+				}
+				random = {
+					chance = 12
+					random_realm_province = {
+						limit = {
+							NOR = {
+								culture_group = awu_syn_east_asia_group
+								culture_group = awu_syn_se_asia_oceania_group
+								culture_group = awu_syn_eurasia_india_group
+								culture_group = awu_syn_north_america_group
+								culture_group = awu_syn_latam_group
+								culture = antilleano
+								culture = peranakan
+								culture = khmer
+								culture = hindustani
+								culture = bengali
+								culture = cascadian
+								culture = deseret
+								culture = yankee
+							}
+						}
+						save_event_target_as = awu_era2_prov
+						owner = {
+							if = {
+								limit = {
+									OR = {
+										NOT = { has_character_flag = awu_era2_syn_cd }
+										had_character_flag = { flag = awu_era2_syn_cd days = 1825 }
+									}
+								}
+								clr_character_flag = awu_era2_syn_cd
+								set_character_flag = awu_era2_syn_cd
+								character_event = { id = awu_era.201 days = 15 random = 30 }
+							}
+						}
+					}
+				}
+			}
+			# Identity tension in provinces differing in both culture & religion from owner
+			if = {
+				limit = {
+					any_demesne_province = {
+						NOT = { culture = ROOT }
+						NOT = { religion = ROOT }
+						NOT = { has_province_modifier = awu_era2_identity_tension }
+					}
+				}
+				random = {
+					chance = 18
+					random_demesne_province = {
+						limit = {
+							NOT = { culture = ROOT }
+							NOT = { religion = ROOT }
+							NOT = { has_province_modifier = awu_era2_identity_tension }
+						}
+						add_province_modifier = { name = awu_era2_identity_tension years = 6 }
+					}
+				}
+			}
+			# Era II flavor dilemmas
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_character_flag = awu_era_evt_cd }
+						had_character_flag = { flag = awu_era_evt_cd days = 2920 }
+					}
+				}
+				random = {
+					chance = 12
+					clr_character_flag = awu_era_evt_cd
+					set_character_flag = awu_era_evt_cd
+					random_list = {
+						50 = { character_event = { id = awu_era.202 days = 20 random = 40 } }
+						50 = { character_event = { id = awu_era.203 days = 20 random = 40 } }
+					}
+				}
+			}
+			break = yes
+		}
+
+		# --- ERA III (3161-3240) ---
+		if = {
+			limit = {
+				has_global_flag = awu_era_3
+				NOT = { has_global_flag = awu_era_4 }
+			}
+			# Port quarantine during peak outbreaks
+			if = {
+				limit = {
+					OR = {
+						AND = { year = 3163 NOT = { year = 3178 } }
+						AND = { year = 3195 NOT = { year = 3210 } }
+					}
+					capital_scope = {
+						port = yes
+						NOT = { has_province_modifier = awu_era3_quarantine }
+					}
+				}
+				capital_scope = {
+					add_province_modifier = { name = awu_era3_quarantine years = 6 }
+				}
+			}
+			# Hospital reward (level 2+ hospitals give medical_edge recovery)
+			if = {
+				limit = {
+					year = 3175
+					any_demesne_province = {
+						hospital_level = 2
+						NOT = { has_province_modifier = awu_era3_medical_edge }
+					}
+				}
+				random_demesne_province = {
+					limit = {
+						hospital_level = 2
+						NOT = { has_province_modifier = awu_era3_medical_edge }
+					}
+					add_province_modifier = { name = awu_era3_medical_edge years = 20 }
+				}
+			}
+			# Era III dilemmas
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_character_flag = awu_era_evt_cd }
+						had_character_flag = { flag = awu_era_evt_cd days = 2920 }
+					}
+				}
+				random = {
+					chance = 14
+					clr_character_flag = awu_era_evt_cd
+					set_character_flag = awu_era_evt_cd
+					random_list = {
+						35 = {
+							modifier = { factor = 0 NOT = { capital_scope = { port = yes } } }
+							character_event = { id = awu_era.301 days = 20 random = 40 }
+						}
+						35 = { character_event = { id = awu_era.302 days = 20 random = 40 } }
+						30 = { character_event = { id = awu_era.303 days = 20 random = 40 } }
+					}
+				}
+			}
+			break = yes
+		}
+
+		# --- ERA IV (3241-3330) ---
+		if = {
+			limit = {
+				has_global_flag = awu_era_4
+				NOT = { has_global_flag = awu_era_5 }
+			}
+			# Maritime boom on coastal capitals
+			if = {
+				limit = {
+					capital_scope = {
+						port = yes
+						NOT = { has_province_modifier = awu_era4_maritime_boom }
+					}
+				}
+				capital_scope = {
+					add_province_modifier = { name = awu_era4_maritime_boom years = 15 }
+				}
+			}
+			# Era IV dilemmas
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_character_flag = awu_era_evt_cd }
+						had_character_flag = { flag = awu_era_evt_cd days = 2920 }
+					}
+				}
+				random = {
+					chance = 13
+					clr_character_flag = awu_era_evt_cd
+					set_character_flag = awu_era_evt_cd
+					random_list = {
+						35 = {
+							modifier = { factor = 0 NOT = { capital_scope = { port = yes } } }
+							character_event = { id = awu_era.401 days = 20 random = 40 }
+						}
+						35 = { character_event = { id = awu_era.402 days = 20 random = 40 } }
+						30 = { character_event = { id = awu_era.403 days = 20 random = 40 } }
+					}
+				}
+			}
+			break = yes
+		}
+
+		# --- ERA V (3331-3420) ---
+		if = {
+			limit = {
+				has_global_flag = awu_era_5
+				NOT = { has_global_flag = awu_era_6 }
+			}
+			# Hydraulic crisis (3385-3405) hits coastal/lowland provinces across all continents
+			if = {
+				limit = {
+					year = 3385
+					NOT = { year = 3406 }
+					NOT = { has_character_modifier = awu_era5_dike_plan }
+					any_demesne_province = {
+						OR = { terrain = plains terrain = marsh terrain = jungle }
+						NOT = { has_province_modifier = awu_era5_great_flood }
+						NOT = { has_province_modifier = awu_era5_dike_plan }
+					}
+					OR = {
+						NOT = { has_character_flag = awu_era5_flood_cd }
+						had_character_flag = { flag = awu_era5_flood_cd days = 2555 }
+					}
+				}
+				random = {
+					chance = 16
+					clr_character_flag = awu_era5_flood_cd
+					set_character_flag = awu_era5_flood_cd
+					random_demesne_province = {
+						limit = {
+							OR = { terrain = plains terrain = marsh terrain = jungle }
+							NOT = { has_province_modifier = awu_era5_great_flood }
+						}
+						save_event_target_as = awu_flood_prov
+					}
+					character_event = { id = awu_era.502 days = 15 random = 30 }
+				}
+			}
+			# Era V gunpowder & bastion dilemmas
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_character_flag = awu_era_evt_cd }
+						had_character_flag = { flag = awu_era_evt_cd days = 3285 }
+					}
+				}
+				random = {
+					chance = 12
+					clr_character_flag = awu_era_evt_cd
+					set_character_flag = awu_era_evt_cd
+					random_list = {
+						50 = { character_event = { id = awu_era.501 days = 20 random = 40 } }
+						50 = { character_event = { id = awu_era.503 days = 20 random = 40 } }
+					}
+				}
+			}
+			break = yes
+		}
+
+		# --- ERA VI (3421-3500) ---
+		if = {
+			limit = {
+				has_global_flag = awu_era_6
+			}
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_character_flag = awu_era_evt_cd }
+						had_character_flag = { flag = awu_era_evt_cd days = 2920 }
+					}
+				}
+				random = {
+					chance = 14
+					clr_character_flag = awu_era_evt_cd
+					set_character_flag = awu_era_evt_cd
+					random_list = {
+						35 = { character_event = { id = awu_era.601 days = 20 random = 40 } }
+						35 = {
+							modifier = { factor = 0 NOT = { capital_scope = { port = yes } } }
+							character_event = { id = awu_era.602 days = 20 random = 40 }
+						}
+						30 = { character_event = { id = awu_era.603 days = 20 random = 40 } }
+					}
+				}
+			}
+		}
+	}
+}
+
+# =============================================================================
+# GLOBAL ERA TRANSITION NARRATIVES (awu_era.12 - awu_era.16 & awu_era.99)
+# =============================================================================
+narrative_event = {
+	id = awu_era.12
+	title = EVTTITLE_awu_era_12
+	desc = EVTDESC_awu_era_12
+	picture = GFX_evt_market
+	border = GFX_event_narrative_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_12
+		culture_techpoints = 50
+	}
+}
+
+narrative_event = {
+	id = awu_era.13
+	title = EVTTITLE_awu_era_13
+	desc = EVTDESC_awu_era_13
+	picture = GFX_evt_plague_doctor
+	border = GFX_event_narrative_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_13
+		custom_tooltip = { text = TT_AWU_ERA_13 }
+	}
+}
+
+narrative_event = {
+	id = awu_era.14
+	title = EVTTITLE_awu_era_14
+	desc = EVTDESC_awu_era_14
+	picture = GFX_evt_busy_trading_dock_republic
+	border = GFX_event_narrative_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_14
+		economy_techpoints = 75
+	}
+}
+
+narrative_event = {
+	id = awu_era.15
+	title = EVTTITLE_awu_era_15
+	desc = EVTDESC_awu_era_15
+	picture = GFX_evt_siege
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_15
+		military_techpoints = 100
+	}
+}
+
+narrative_event = {
+	id = awu_era.16
+	title = EVTTITLE_awu_era_16
+	desc = EVTDESC_awu_era_16
+	picture = GFX_evt_castle_construction
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_16
+		economy_techpoints = 100
+	}
+}
+
+narrative_event = {
+	id = awu_era.99
+	title = EVTTITLE_awu_era_99
+	desc = EVTDESC_awu_era_99
+	picture = GFX_evt_coronation
+	border = GFX_event_narrative_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_99
+		prestige = 500
+		piety = 250
+	}
+}
+
+# =============================================================================
+# ERA I EVENTS (3000-3075): awu_era.101 - 103
+# =============================================================================
+character_event = {
+	id = awu_era.101
+	title = EVTTITLE_awu_era_101
+	desc = EVTDESC_awu_era_101
+	picture = GFX_evt_market
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_101
+		scaled_wealth = -0.50
+		prestige = 50
+		ai_chance = { factor = 50 modifier = { factor = 0 NOT = { wealth = 100 } } }
+	}
+	option = {
+		name = EVTOPTB_awu_era_101
+		scaled_wealth = 0.35
+		capital_scope = { add_province_modifier = { name = awu_era2_identity_tension years = 5 } }
+		ai_chance = { factor = 50 }
+	}
+}
+
+character_event = {
+	id = awu_era.102
+	title = EVTTITLE_awu_era_102
+	desc = EVTDESC_awu_era_102
+	picture = GFX_evt_siege
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_102
+		scaled_wealth = -0.35
+		prestige = 40
+		ai_chance = { factor = 55 modifier = { factor = 0 NOT = { wealth = 80 } } }
+	}
+	option = {
+		name = EVTOPTB_awu_era_102
+		add_character_modifier = { name = awu_era1_garrison_disbanded years = 5 }
+		ai_chance = { factor = 45 }
+	}
+}
+
+character_event = {
+	id = awu_era.103
+	title = EVTTITLE_awu_era_103
+	desc = EVTDESC_awu_era_103
+	picture = GFX_evt_busy_trading_dock_republic
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_103
+		wealth = -60
+		economy_techpoints = 35
+		prestige = 30
+		ai_chance = { factor = 60 modifier = { factor = 0 NOT = { wealth = 120 } } }
+	}
+	option = {
+		name = EVTOPTB_awu_era_103
+		prestige = -20
+		ai_chance = { factor = 40 }
+	}
+}
+
+# =============================================================================
+# ERA II EVENTS (3076-3160): awu_era.201 - 203
+# =============================================================================
+character_event = {
+	id = awu_era.201
+	title = EVTTITLE_awu_era_201
+	desc = EVTDESC_awu_era_201
+	picture = GFX_evt_market
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	# Foster the emerging syncretic/unifying culture
+	option = {
+		name = EVTOPTA_awu_era_201
+		event_target:awu_era2_prov = {
+			awu_apply_regional_syncretic_culture_effect = yes
+			add_province_modifier = { name = awu_era2_syncretic_boom years = 10 }
+		}
+		prestige = 30
+		ai_chance = { factor = 65 }
+	}
+	# Tax the newcomers instead
+	option = {
+		name = EVTOPTB_awu_era_201
+		wealth = 50
+		event_target:awu_era2_prov = {
+			awu_apply_regional_syncretic_culture_effect = yes
+		}
+		ai_chance = { factor = 20 }
+	}
+	# Suppress it to preserve old ways
+	option = {
+		name = EVTOPTC_awu_era_201
+		piety = 25
+		event_target:awu_era2_prov = {
+			add_province_modifier = { name = awu_era2_identity_tension years = 6 }
+		}
+		ai_chance = { factor = 15 }
+	}
+}
+
+character_event = {
+	id = awu_era.202
+	title = EVTTITLE_awu_era_202
+	desc = EVTDESC_awu_era_202
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_202
+		wealth = 75
+		prestige = -40
+		culture_techpoints = 30
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = EVTOPTB_awu_era_202
+		prestige = 50
+		ai_chance = { factor = 45 }
+	}
+}
+
+character_event = {
+	id = awu_era.203
+	title = EVTTITLE_awu_era_203
+	desc = EVTDESC_awu_era_203
+	picture = GFX_evt_cathedral
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_203
+		piety = 75
+		wealth = -40
+		ai_chance = { factor = 55 modifier = { factor = 0 NOT = { wealth = 80 } } }
+	}
+	option = {
+		name = EVTOPTB_awu_era_203
+		piety = -40
+		wealth = 40
+		ai_chance = { factor = 45 }
+	}
+}
+
+# =============================================================================
+# ERA III EVENTS (3161-3240): awu_era.301 - 303
+# =============================================================================
+character_event = {
+	id = awu_era.301
+	title = EVTTITLE_awu_era_301
+	desc = EVTDESC_awu_era_301
+	picture = GFX_evt_plague_doctor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_301
+		wealth = 120
+		random = {
+			chance = 35
+			capital_scope = { spawn_disease = great_pacific_grippe }
+		}
+		ai_chance = { factor = 35 modifier = { factor = 2.0 trait = greedy } }
+	}
+	option = {
+		name = EVTOPTB_awu_era_301
+		piety = 50
+		prestige = 25
+		ai_chance = { factor = 65 }
+	}
+}
+
+character_event = {
+	id = awu_era.302
+	title = EVTTITLE_awu_era_302
+	desc = EVTDESC_awu_era_302
+	picture = GFX_evt_burning_house
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_302
+		piety = 40
+		capital_scope = { add_province_modifier = { name = awu_era2_syncretic_boom years = 8 } }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = EVTOPTB_awu_era_302
+		scaled_wealth = 0.40
+		capital_scope = { add_province_modifier = { name = awu_era2_identity_tension years = 6 } }
+		ai_chance = { factor = 45 }
+	}
+}
+
+character_event = {
+	id = awu_era.303
+	title = EVTTITLE_awu_era_303
+	desc = EVTDESC_awu_era_303
+	picture = GFX_evt_plague_doctor
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_303
+		wealth = -75
+		piety = 80
+		capital_scope = { add_province_modifier = { name = awu_era3_medical_edge years = 10 } }
+		ai_chance = { factor = 60 modifier = { factor = 0 NOT = { wealth = 120 } } }
+	}
+	option = {
+		name = EVTOPTB_awu_era_303
+		piety = -35
+		ai_chance = { factor = 40 }
+	}
+}
+
+# =============================================================================
+# ERA IV EVENTS (3241-3330): awu_era.401 - 403
+# =============================================================================
+character_event = {
+	id = awu_era.401
+	title = EVTTITLE_awu_era_401
+	desc = EVTDESC_awu_era_401
+	picture = GFX_evt_busy_trading_dock_republic
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_401
+		add_character_modifier = { name = awu_era4_maritime_league years = 15 }
+		prestige = -30
+		ai_chance = { factor = 65 }
+	}
+	option = {
+		name = EVTOPTB_awu_era_401
+		prestige = 60
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = awu_era.402
+	title = EVTTITLE_awu_era_402
+	desc = EVTDESC_awu_era_402
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_402
+		wealth = -80
+		economy_techpoints = 75
+		military_techpoints = 35
+		ai_chance = { factor = 65 modifier = { factor = 0 NOT = { wealth = 150 } } }
+	}
+	option = {
+		name = EVTOPTB_awu_era_402
+		prestige = 15
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = awu_era.403
+	title = EVTTITLE_awu_era_403
+	desc = EVTDESC_awu_era_403
+	picture = GFX_evt_market
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_403
+		wealth = 90
+		prestige = -25
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = EVTOPTB_awu_era_403
+		prestige = 75
+		wealth = -30
+		ai_chance = { factor = 45 modifier = { factor = 0 NOT = { wealth = 60 } } }
+	}
+}
+
+# =============================================================================
+# ERA V EVENTS (3331-3420): awu_era.501 - 503
+# =============================================================================
+character_event = {
+	id = awu_era.501
+	title = EVTTITLE_awu_era_501
+	desc = EVTDESC_awu_era_501
+	picture = GFX_evt_siege
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_501
+		wealth = -150
+		random_list = {
+			85 = {
+				add_character_modifier = { name = awu_era5_gunpowder_mastery years = 15 }
+				military_techpoints = 75
+			}
+			15 = {
+				prestige = -50
+				add_trait = wounded
+			}
+		}
+		ai_chance = { factor = 65 modifier = { factor = 0 NOT = { wealth = 250 } } }
+	}
+	option = {
+		name = EVTOPTB_awu_era_501
+		prestige = -15
+		ai_chance = { factor = 35 }
+	}
+}
+
+# Hydraulic Collapse (3385-3405)
+character_event = {
+	id = awu_era.502
+	title = EVTTITLE_awu_era_502
+	desc = EVTDESC_awu_era_502
+	picture = GFX_evt_burning_house
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_502
+		scaled_wealth = -0.50
+		event_target:awu_flood_prov = {
+			add_province_modifier = { name = awu_era5_great_flood years = 2 }
+		}
+		ai_chance = { factor = 60 modifier = { factor = 0 NOT = { wealth = 120 } } }
+	}
+	option = {
+		name = EVTOPTB_awu_era_502
+		event_target:awu_flood_prov = {
+			add_province_modifier = { name = awu_era5_great_flood years = 8 }
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = awu_era.503
+	title = EVTTITLE_awu_era_503
+	desc = EVTDESC_awu_era_503
+	picture = GFX_evt_castle_construction
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_503
+		wealth = -100
+		military_techpoints = 60
+		capital_scope = { add_province_modifier = { name = awu_era5_dike_plan years = 10 } }
+		ai_chance = { factor = 60 modifier = { factor = 0 NOT = { wealth = 200 } } }
+	}
+	option = {
+		name = EVTOPTB_awu_era_503
+		prestige = 25
+		ai_chance = { factor = 40 }
+	}
+}
+
+# =============================================================================
+# ERA VI EVENTS (3421-3500): awu_era.601 - 603, 610 (Charter), 650-652 (Faction)
+# =============================================================================
+character_event = {
+	id = awu_era.601
+	title = EVTTITLE_awu_era_601
+	desc = EVTDESC_awu_era_601
+	picture = GFX_evt_castle_construction
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_601
+		wealth = -150
+		economy_techpoints = 80
+		capital_scope = { add_province_modifier = { name = awu_era6_steam_license years = 20 } }
+		ai_chance = { factor = 65 modifier = { factor = 0 NOT = { wealth = 250 } } }
+	}
+	option = {
+		name = EVTOPTB_awu_era_601
+		piety = 50
+		prestige = 40
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = awu_era.602
+	title = EVTTITLE_awu_era_602
+	desc = EVTDESC_awu_era_602
+	picture = GFX_evt_busy_trading_dock_republic
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_602
+		add_character_modifier = { name = awu_era6_urban_autonomy years = 15 }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = EVTOPTB_awu_era_602
+		capital_scope = { add_province_modifier = { name = awu_era6_shipyard_strike years = 5 } }
+		prestige = 50
+		ai_chance = { factor = 45 }
+	}
+}
+
+character_event = {
+	id = awu_era.603
+	title = EVTTITLE_awu_era_603
+	desc = EVTDESC_awu_era_603
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_603
+		wealth = -120
+		military_techpoints = 50
+		economy_techpoints = 50
+		prestige = 60
+		ai_chance = { factor = 65 modifier = { factor = 0 NOT = { wealth = 200 } } }
+	}
+	option = {
+		name = EVTOPTB_awu_era_603
+		prestige = -20
+		ai_chance = { factor = 35 }
+	}
+}
+
+# Era VI Strategic Choice: Industrial Path vs Traditional Path (from decision)
+character_event = {
+	id = awu_era.610
+	title = EVTTITLE_awu_era_610
+	desc = EVTDESC_awu_era_610
+	picture = GFX_evt_throne_room
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_610
+		prestige = -100
+		add_character_modifier = { name = awu_era6_industrial_charter duration = -1 }
+		ai_chance = { factor = 60 modifier = { factor = 2.0 stewardship = 12 } }
+	}
+	option = {
+		name = EVTOPTB_awu_era_610
+		piety = 100
+		add_character_modifier = { name = awu_era6_traditional_charter duration = -1 }
+		ai_chance = { factor = 40 modifier = { factor = 2.0 trait = zealous } }
+	}
+}
+
+# Era VI Faction Ultimatum: Demand Urban Charter
+letter_event = {
+	id = awu_era.650
+	desc = EVTDESC_awu_era_650
+	border = GFX_event_letter_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { in_faction = faction_awu_urban_charter }
+	}
+
+	immediate = {
+		FROM = {
+			diplomatic_immunity = yes
+			any_faction_backer = {
+				faction = faction_awu_urban_charter
+				diplomatic_immunity = yes
+			}
+		}
+	}
+
+	# Option A: Grant Urban Charter
+	option = {
+		name = EVTOPTA_awu_era_650
+		add_character_modifier = { name = awu_era6_urban_autonomy years = 20 }
+		prestige = -100
+		FROM = {
+			diplomatic_immunity = no
+			any_faction_backer = {
+				faction = faction_awu_urban_charter
+				diplomatic_immunity = no
+			}
+			letter_event = { id = awu_era.652 }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = {
+				factor = 2.5
+				FROM = { faction_power = { faction = faction_awu_urban_charter power = 1.25 } }
+			}
+		}
+	}
+
+	# Option B: Refuse -> Urban Revolt War
+	option = {
+		name = EVTOPTB_awu_era_650
+		FROM = {
+			diplomatic_immunity = no
+			any_faction_backer = {
+				faction = faction_awu_urban_charter
+				diplomatic_immunity = no
+			}
+			letter_event = { id = awu_era.651 }
+		}
+		ai_chance = {
+			factor = 55
+			modifier = { factor = 2.0 trait = proud }
+		}
+	}
+}
+
+letter_event = {
+	id = awu_era.651
+	desc = EVTDESC_awu_era_651
+	border = GFX_event_letter_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_651
+		clr_character_flag = awu_urban_charter_ultimatum_taken
+		war = {
+			target = FROM
+			casus_belli = overthrow_ruler
+			faction = faction_awu_urban_charter
+		}
+	}
+}
+
+letter_event = {
+	id = awu_era.652
+	desc = EVTDESC_awu_era_652
+	border = GFX_event_letter_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_era_652
+		clr_character_flag = awu_urban_charter_ultimatum_taken
+		prestige = 120
+	}
+}

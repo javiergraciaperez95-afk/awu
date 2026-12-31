@@ -1,0 +1,340 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_gc_03_oldworld_decisions.txt)
+
+targeted_decisions = {
+	ateoe_gc_act_vanguard_purge = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = court
+		ai_check_interval = 60
+		from_potential = { government = vanguard_party_government prisoner = no }
+		potential = {
+			has_minor_title = title_ateoe_gc_vanguard_cadre
+			liege = { character = FROM }
+		}
+		allow = {
+			FROM = {
+				prestige = 100
+				NOT = { has_character_modifier = ateoe_gccd_b3_action }
+			}
+		}
+		effect = {
+			save_event_target_as = gc_target
+			remove_title = title_ateoe_gc_vanguard_cadre
+			prestige = -150
+			FROM = {
+				prestige = -100
+				set_character_flag = ateoe_vanguard_recent_purge
+				add_character_modifier = { name = ateoe_gccd_b3_action years = 4 hidden = yes }
+				add_character_modifier = { name = ateoe_gcl_vanguard_orthodoxy years = 5 }
+				character_event = { id = ateoe_govc.3011 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.05
+			modifier = { factor = 5 NOT = { opinion = { who = FROM value = -25 } } }
+		}
+	}
+
+	ateoe_gc_act_vanguard_plan = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = court
+		ai_check_interval = 60
+		from_potential = { government = vanguard_party_government prisoner = no }
+		potential = { has_minor_title = title_ateoe_go_vanguard_planner liege = { character = FROM } }
+		allow = { FROM = { wealth = 60 NOT = { has_character_modifier = ateoe_gccd_b3_action } } }
+		effect = {
+			FROM = {
+				wealth = -60
+				add_character_modifier = { name = ateoe_gccd_b3_action years = 5 hidden = yes }
+				capital_scope = { add_province_modifier = { name = ateoe_gcl_vanguard_fiveyear years = 6 } }
+			}
+			if = {
+				limit = { stewardship = 15 }
+				FROM = { economy_techpoints = 35 }
+			}
+		}
+		ai_will_do = { factor = 0.2 }
+	}
+
+	ateoe_gc_act_vanguard_struggle = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = court
+		ai_check_interval = 60
+		from_potential = { government = vanguard_party_government prisoner = no }
+		potential = { has_minor_title = title_ateoe_go_vanguard_cell liege = { character = FROM } }
+		allow = { FROM = { prestige = 60 NOT = { has_character_modifier = ateoe_gccd_b3_action } } }
+		effect = {
+			save_event_target_as = gc_officer
+			FROM = {
+				prestige = -60
+				add_character_modifier = { name = ateoe_gccd_b3_action years = 5 hidden = yes }
+				character_event = { id = ateoe_govc.3012 }
+			}
+		}
+		ai_will_do = { factor = 0.15 }
+	}
+
+	ateoe_gc_act_syndicate_shock = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = court
+		ai_check_interval = 60
+		from_potential = { government = industrial_syndicate_government prisoner = no }
+		potential = { has_minor_title = title_ateoe_go_syndicate_boiler liege = { character = FROM } }
+		allow = { FROM = { prestige = 50 NOT = { has_character_modifier = ateoe_gccd_b3_action } } }
+		effect = {
+			save_event_target_as = gc_officer
+			FROM = {
+				prestige = -50
+				add_character_modifier = { name = ateoe_gccd_b3_action years = 5 hidden = yes }
+				character_event = { id = ateoe_govc.3021 }
+			}
+		}
+		ai_will_do = { factor = 0.2 }
+	}
+
+	ateoe_gc_act_syndicate_arbitrate = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = court
+		ai_check_interval = 36
+		from_potential = { government = industrial_syndicate_government prisoner = no }
+		potential = { has_minor_title = title_ateoe_go_syndicate_arbiter liege = { character = FROM } }
+		allow = { FROM = { wealth = 50 NOT = { has_character_modifier = ateoe_gccd_b3_action } } }
+		effect = {
+			FROM = {
+				wealth = -50
+				remove_character_modifier = ateoe_gcl_syndicate_strike
+				add_character_modifier = { name = ateoe_gccd_b3_action years = 4 hidden = yes }
+				add_character_modifier = { name = ateoe_gcl_syndicate_accord years = 5 }
+			}
+		}
+		ai_will_do = {
+			factor = 0.15
+			modifier = { factor = 8 FROM = { has_character_modifier = ateoe_gcl_syndicate_strike } }
+		}
+	}
+
+	ateoe_gc_act_rail_train = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = court
+		ai_check_interval = 48
+		from_potential = { government = railway_corridor_government prisoner = no }
+		potential = { has_minor_title = title_ateoe_go_rail_armored liege = { character = FROM } }
+		allow = { FROM = { wealth = 85 NOT = { has_character_modifier = ateoe_gccd_b3_action } } }
+		effect = {
+			save_event_target_as = gc_officer
+			FROM = {
+				wealth = -85
+				add_character_modifier = { name = ateoe_gccd_b3_action years = 5 hidden = yes }
+				character_event = { id = ateoe_govc.3031 }
+			}
+		}
+		ai_will_do = { factor = 0.1 modifier = { factor = 5 FROM = { war = yes } } }
+	}
+
+	ateoe_gc_act_rail_coal = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = court
+		ai_check_interval = 60
+		from_potential = { government = railway_corridor_government prisoner = no }
+		potential = { has_minor_title = title_ateoe_go_rail_coal liege = { character = FROM } }
+		allow = { FROM = { wealth = 50 NOT = { has_character_modifier = ateoe_gccd_b3_action } } }
+		effect = {
+			FROM = {
+				wealth = -50
+				add_character_modifier = { name = ateoe_gccd_b3_action years = 5 hidden = yes }
+				add_character_modifier = { name = ateoe_gcl_rail_coal_stock years = 5 }
+			}
+		}
+		ai_will_do = { factor = 0.2 }
+	}
+
+	ateoe_gc_act_hong_scrip = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = court
+		ai_check_interval = 60
+		from_potential = { government = corporate_zaibatsu_government prisoner = no }
+		potential = { has_minor_title = title_ateoe_go_hong_broker liege = { character = FROM } }
+		allow = { FROM = { prestige = 60 NOT = { has_character_modifier = ateoe_gccd_b3_action } } }
+		effect = {
+			save_event_target_as = gc_officer
+			FROM = {
+				prestige = -60
+				add_character_modifier = { name = ateoe_gccd_b3_action years = 5 hidden = yes }
+				character_event = { id = ateoe_govc.3041 }
+			}
+		}
+		ai_will_do = { factor = 0.2 }
+	}
+
+	ateoe_gc_act_hong_raider = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = court
+		ai_check_interval = 60
+		from_potential = { government = corporate_zaibatsu_government prisoner = no }
+		potential = { has_minor_title = title_ateoe_go_hong_raider liege = { character = FROM } }
+		allow = { FROM = { wealth = 50 NOT = { has_character_modifier = ateoe_gccd_b3_action } } }
+		effect = {
+			save_event_target_as = gc_officer
+			FROM = {
+				wealth = -50
+				add_character_modifier = { name = ateoe_gccd_b3_action years = 5 hidden = yes }
+				character_event = { id = ateoe_govc.3042 }
+			}
+		}
+		ai_will_do = { factor = 0.15 }
+	}
+
+	ateoe_gc_act_hong_yojinbo = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = court
+		ai_check_interval = 60
+		from_potential = { government = corporate_zaibatsu_government prisoner = no }
+		potential = { has_minor_title = title_ateoe_go_hong_yojinbo liege = { character = FROM } }
+		allow = { FROM = { wealth = 45 NOT = { has_character_modifier = ateoe_gccd_b3_action } } }
+		effect = {
+			FROM = {
+				wealth = -45
+				add_character_modifier = { name = ateoe_gccd_b3_action years = 5 hidden = yes }
+				add_character_modifier = { name = ateoe_gcl_hong_yojinbo_detail years = 6 }
+			}
+		}
+		ai_will_do = { factor = 0.15 }
+	}
+
+	ateoe_gc_act_commune_brigade = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = court
+		ai_check_interval = 60
+		from_potential = { government = communal_government prisoner = no }
+		potential = { has_minor_title = title_ateoe_commune_steward liege = { character = FROM } }
+		allow = { FROM = { prestige = 40 NOT = { has_character_modifier = ateoe_gccd_b3_action } } }
+		effect = {
+			FROM = {
+				prestige = -40
+				add_character_modifier = { name = ateoe_gccd_b3_action years = 5 hidden = yes }
+				capital_scope = { add_province_modifier = { name = ateoe_gcl_commune_harvest years = 6 } }
+			}
+		}
+		ai_will_do = { factor = 0.25 }
+	}
+
+	ateoe_gc_act_commune_medic = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = court
+		ai_check_interval = 60
+		from_potential = { government = communal_government prisoner = no }
+		potential = { has_minor_title = title_ateoe_go_commune_medic liege = { character = FROM } }
+		allow = { FROM = { wealth = 30 NOT = { has_character_modifier = ateoe_gccd_b3_action } } }
+		effect = {
+			FROM = {
+				wealth = -30
+				add_character_modifier = { name = ateoe_gccd_b3_action years = 5 hidden = yes }
+				capital_scope = { add_province_modifier = { name = ateoe_gcl_commune_medics years = 6 } }
+			}
+		}
+		ai_will_do = { factor = 0.25 }
+	}
+
+	ateoe_gc_act_commune_literacy = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = court
+		ai_check_interval = 60
+		from_potential = { government = communal_government prisoner = no }
+		potential = { has_minor_title = title_ateoe_go_commune_teacher liege = { character = FROM } }
+		allow = { FROM = { wealth = 35 NOT = { has_character_modifier = ateoe_gccd_b3_action } } }
+		effect = {
+			FROM = {
+				wealth = -35
+				add_character_modifier = { name = ateoe_gccd_b3_action years = 5 hidden = yes }
+				add_character_modifier = { name = ateoe_gcl_commune_literacy years = 5 }
+				culture_techpoints = 30
+			}
+		}
+		ai_will_do = { factor = 0.2 }
+	}
+
+	ateoe_gc_act_civic_edile = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = court
+		ai_check_interval = 60
+		from_potential = { government = civic_republic_government prisoner = no }
+		potential = { has_minor_title = title_ateoe_go_civic_edile liege = { character = FROM } }
+		allow = { FROM = { wealth = 55 NOT = { has_character_modifier = ateoe_gccd_b3_action } } }
+		effect = {
+			FROM = {
+				wealth = -55
+				add_character_modifier = { name = ateoe_gccd_b3_action years = 5 hidden = yes }
+				capital_scope = { add_province_modifier = { name = ateoe_gcl_civic_edile_works years = 6 } }
+				prestige = 40
+			}
+		}
+		ai_will_do = { factor = 0.2 }
+	}
+
+	ateoe_gc_act_civic_militia = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = court
+		ai_check_interval = 48
+		from_potential = { government = civic_republic_government prisoner = no }
+		potential = { has_minor_title = title_ateoe_go_civic_militia liege = { character = FROM } }
+		allow = { FROM = { prestige = 75 NOT = { has_character_modifier = ateoe_gccd_b3_action } } }
+		effect = {
+			FROM = {
+				prestige = -75
+				add_character_modifier = { name = ateoe_gccd_b3_action years = 5 hidden = yes }
+				character_event = { id = ateoe_govc.3061 }
+			}
+		}
+		ai_will_do = { factor = 0.1 modifier = { factor = 4 FROM = { war = yes } } }
+	}
+
+	ateoe_gc_act_frontier_sheriff = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = court
+		ai_check_interval = 60
+		from_potential = { government = frontier_assembly_government prisoner = no }
+		potential = { has_minor_title = title_ateoe_go_frontier_sheriff liege = { character = FROM } }
+		allow = { FROM = { wealth = 45 NOT = { has_character_modifier = ateoe_gccd_b3_action } } }
+		effect = {
+			FROM = {
+				wealth = -45
+				add_character_modifier = { name = ateoe_gccd_b3_action years = 5 hidden = yes }
+				add_character_modifier = { name = ateoe_gcl_frontier_posse years = 5 }
+			}
+		}
+		ai_will_do = { factor = 0.2 }
+	}
+
+	ateoe_gc_act_frontier_survey = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = court
+		ai_check_interval = 60
+		from_potential = { government = frontier_assembly_government prisoner = no }
+		potential = { has_minor_title = title_ateoe_go_frontier_surveyor liege = { character = FROM } }
+		allow = { FROM = { wealth = 50 NOT = { has_character_modifier = ateoe_gccd_b3_action } } }
+		effect = {
+			FROM = {
+				wealth = -50
+				add_character_modifier = { name = ateoe_gccd_b3_action years = 5 hidden = yes }
+				capital_scope = { add_province_modifier = { name = ateoe_gcl_frontier_homestead years = 6 } }
+			}
+		}
+		ai_will_do = { factor = 0.2 }
+	}
+}

@@ -1,0 +1,1160 @@
+# ATEO Expanded - CK3 Dynasty Legacies, Legends, Accolades & Cultural Traditions (zz_ateoe_ck3_dynasty_*)
+# 1: Yearly Renown & accolade upkeep | 2: Inheritance sync
+# 10-15: Dynasty Hub & 5 Legacy Tracks
+# 20, 30-33: Dynastic Legends & Court Chronicler
+# 40-46: Acclaimed Champions / Accolades
+# 50-53: Cultural Traditions & Cultural Acceptance
+
+namespace = ateoe_ck3_dynasty
+
+# ==============================================================================
+# 1-2: YEARLY RENOWN PULSE & INHERITANCE SYNC
+# ==============================================================================
+
+character_event = {
+	id = ateoe_ck3_dynasty.1
+	only_playable = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	min_age = 16
+	trigger = {
+		is_playable = yes
+		is_landed = yes
+		age = 16
+		OR = {
+			ai = no
+			higher_tier_than = COUNT
+			independent = yes
+		}
+	}
+
+	immediate = {
+		# Base yearly Renown
+		change_variable = { which = ateoe_ck3_renown value = 3 }
+
+		# High Legitimacy bonus (+2)
+		if = {
+			limit = { check_variable = { which = ateoe_ck3_legit value = 65 } }
+			change_variable = { which = ateoe_ck3_renown value = 2 }
+		}
+
+		# Independent King/Emperor bonus (+3 / +5)
+		if = {
+			limit = { independent = yes }
+			if = {
+				limit = { tier = EMPEROR }
+				change_variable = { which = ateoe_ck3_renown value = 5 }
+			}
+			else_if = {
+				limit = { tier = KING }
+				change_variable = { which = ateoe_ck3_renown value = 3 }
+			}
+		}
+
+		# Landed kinsmen bonus (+2)
+		if = {
+			limit = {
+				any_dynasty_member = {
+					count = 3
+					is_landed = yes
+				}
+			}
+			change_variable = { which = ateoe_ck3_renown value = 2 }
+		}
+
+		# Clear stale liege accolade modifier if no champion and no successor window remain
+		if = {
+			limit = {
+				OR = {
+					has_character_modifier = ateoe_ck3_accolade_liege_1
+					has_character_modifier = ateoe_ck3_accolade_liege_2
+					has_character_modifier = ateoe_ck3_accolade_liege_3
+				}
+				NOT = { has_character_modifier = ateoe_ck3_accolade_successor }
+				NOT = {
+					any_courtier = {
+						OR = {
+							has_minor_title = title_ateoe_ck3_acclaimed_blade
+							has_minor_title = title_ateoe_ck3_acclaimed_vanguard
+						}
+					}
+				}
+			}
+			remove_character_modifier = ateoe_ck3_accolade_liege_1
+			remove_character_modifier = ateoe_ck3_accolade_liege_2
+			remove_character_modifier = ateoe_ck3_accolade_liege_3
+			set_variable = { which = ateoe_ck3_accolade_glory value = 0 }
+		}
+	}
+}
+
+# on_new_holder_inheritance: ROOT = new holder, FROM = title, FROMFROM = previous holder
+character_event = {
+	id = ateoe_ck3_dynasty.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		FROMFROM = {
+			dynasty = ROOT
+		}
+		NOT = { has_character_modifier = ateoe_ck3_dyn_inherit_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ck3_dyn_inherit_cd days = 5 hidden = yes }
+
+		if = {
+			limit = { NOT = { check_variable = { which = ateoe_ck3_renown which = FROMFROM } } }
+			set_variable = { which = ateoe_ck3_renown which = FROMFROM }
+		}
+
+		# Warfare legacies
+		if = {
+			limit = { FROMFROM = { has_character_modifier = ateoe_ck3_leg_war_1 } NOT = { has_character_modifier = ateoe_ck3_leg_war_1 } }
+			add_character_modifier = { name = ateoe_ck3_leg_war_1 duration = -1 }
+		}
+		if = {
+			limit = { FROMFROM = { has_character_modifier = ateoe_ck3_leg_war_2 } NOT = { has_character_modifier = ateoe_ck3_leg_war_2 } }
+			add_character_modifier = { name = ateoe_ck3_leg_war_2 duration = -1 }
+		}
+		if = {
+			limit = { FROMFROM = { has_character_modifier = ateoe_ck3_leg_war_3 } NOT = { has_character_modifier = ateoe_ck3_leg_war_3 } }
+			add_character_modifier = { name = ateoe_ck3_leg_war_3 duration = -1 }
+		}
+
+		# Law legacies
+		if = {
+			limit = { FROMFROM = { has_character_modifier = ateoe_ck3_leg_law_1 } NOT = { has_character_modifier = ateoe_ck3_leg_law_1 } }
+			add_character_modifier = { name = ateoe_ck3_leg_law_1 duration = -1 }
+		}
+		if = {
+			limit = { FROMFROM = { has_character_modifier = ateoe_ck3_leg_law_2 } NOT = { has_character_modifier = ateoe_ck3_leg_law_2 } }
+			add_character_modifier = { name = ateoe_ck3_leg_law_2 duration = -1 }
+		}
+		if = {
+			limit = { FROMFROM = { has_character_modifier = ateoe_ck3_leg_law_3 } NOT = { has_character_modifier = ateoe_ck3_leg_law_3 } }
+			add_character_modifier = { name = ateoe_ck3_leg_law_3 duration = -1 }
+		}
+
+		# Guile legacies
+		if = {
+			limit = { FROMFROM = { has_character_modifier = ateoe_ck3_leg_guile_1 } NOT = { has_character_modifier = ateoe_ck3_leg_guile_1 } }
+			add_character_modifier = { name = ateoe_ck3_leg_guile_1 duration = -1 }
+		}
+		if = {
+			limit = { FROMFROM = { has_character_modifier = ateoe_ck3_leg_guile_2 } NOT = { has_character_modifier = ateoe_ck3_leg_guile_2 } }
+			add_character_modifier = { name = ateoe_ck3_leg_guile_2 duration = -1 }
+		}
+		if = {
+			limit = { FROMFROM = { has_character_modifier = ateoe_ck3_leg_guile_3 } NOT = { has_character_modifier = ateoe_ck3_leg_guile_3 } }
+			add_character_modifier = { name = ateoe_ck3_leg_guile_3 duration = -1 }
+		}
+
+		# Erudition legacies
+		if = {
+			limit = { FROMFROM = { has_character_modifier = ateoe_ck3_leg_erud_1 } NOT = { has_character_modifier = ateoe_ck3_leg_erud_1 } }
+			add_character_modifier = { name = ateoe_ck3_leg_erud_1 duration = -1 }
+		}
+		if = {
+			limit = { FROMFROM = { has_character_modifier = ateoe_ck3_leg_erud_2 } NOT = { has_character_modifier = ateoe_ck3_leg_erud_2 } }
+			add_character_modifier = { name = ateoe_ck3_leg_erud_2 duration = -1 }
+		}
+		if = {
+			limit = { FROMFROM = { has_character_modifier = ateoe_ck3_leg_erud_3 } NOT = { has_character_modifier = ateoe_ck3_leg_erud_3 } }
+			add_character_modifier = { name = ateoe_ck3_leg_erud_3 duration = -1 }
+		}
+
+		# Kin / Blood legacies
+		if = {
+			limit = { FROMFROM = { has_character_modifier = ateoe_ck3_leg_kin_1 } NOT = { has_character_modifier = ateoe_ck3_leg_kin_1 } }
+			add_character_modifier = { name = ateoe_ck3_leg_kin_1 duration = -1 }
+		}
+		if = {
+			limit = { FROMFROM = { has_character_modifier = ateoe_ck3_leg_kin_2 } NOT = { has_character_modifier = ateoe_ck3_leg_kin_2 } }
+			add_character_modifier = { name = ateoe_ck3_leg_kin_2 duration = -1 }
+		}
+		if = {
+			limit = { FROMFROM = { has_character_modifier = ateoe_ck3_leg_kin_3 } NOT = { has_character_modifier = ateoe_ck3_leg_kin_3 } }
+			add_character_modifier = { name = ateoe_ck3_leg_kin_3 duration = -1 }
+		}
+
+		# Cultural Traditions (3-slot cap)
+		if = {
+			limit = {
+				FROMFROM = { has_character_modifier = ateoe_ck3_trad_maritime }
+				NOT = { has_character_modifier = ateoe_ck3_trad_maritime }
+				NOT = { check_variable = { which = ateoe_ck3_trad_count value = 3 } }
+			}
+			add_character_modifier = { name = ateoe_ck3_trad_maritime duration = -1 }
+			change_variable = { which = ateoe_ck3_trad_count value = 1 }
+		}
+		if = {
+			limit = {
+				FROMFROM = { has_character_modifier = ateoe_ck3_trad_scholars }
+				NOT = { has_character_modifier = ateoe_ck3_trad_scholars }
+				NOT = { check_variable = { which = ateoe_ck3_trad_count value = 3 } }
+			}
+			add_character_modifier = { name = ateoe_ck3_trad_scholars duration = -1 }
+			change_variable = { which = ateoe_ck3_trad_count value = 1 }
+		}
+		if = {
+			limit = {
+				FROMFROM = { has_character_modifier = ateoe_ck3_trad_syncretic }
+				NOT = { has_character_modifier = ateoe_ck3_trad_syncretic }
+				NOT = { check_variable = { which = ateoe_ck3_trad_count value = 3 } }
+			}
+			add_character_modifier = { name = ateoe_ck3_trad_syncretic duration = -1 }
+			change_variable = { which = ateoe_ck3_trad_count value = 1 }
+		}
+		if = {
+			limit = {
+				FROMFROM = { has_character_modifier = ateoe_ck3_trad_artisans }
+				NOT = { has_character_modifier = ateoe_ck3_trad_artisans }
+				NOT = { check_variable = { which = ateoe_ck3_trad_count value = 3 } }
+			}
+			add_character_modifier = { name = ateoe_ck3_trad_artisans duration = -1 }
+			change_variable = { which = ateoe_ck3_trad_count value = 1 }
+		}
+		if = {
+			limit = {
+				FROMFROM = { has_character_modifier = ateoe_ck3_trad_riders }
+				NOT = { has_character_modifier = ateoe_ck3_trad_riders }
+				NOT = { check_variable = { which = ateoe_ck3_trad_count value = 3 } }
+			}
+			add_character_modifier = { name = ateoe_ck3_trad_riders duration = -1 }
+			change_variable = { which = ateoe_ck3_trad_count value = 1 }
+		}
+		if = {
+			limit = {
+				FROMFROM = { has_character_modifier = ateoe_ck3_trad_scavengers }
+				NOT = { has_character_modifier = ateoe_ck3_trad_scavengers }
+				NOT = { check_variable = { which = ateoe_ck3_trad_count value = 3 } }
+			}
+			add_character_modifier = { name = ateoe_ck3_trad_scavengers duration = -1 }
+			change_variable = { which = ateoe_ck3_trad_count value = 1 }
+		}
+	}
+}
+
+# ==============================================================================
+# 10-15: DYNASTY & LEGACIES HUB
+# ==============================================================================
+
+character_event = {
+	id = ateoe_ck3_dynasty.10
+	title = ateoe_ck3_dynasty_10_t
+	desc = ateoe_ck3_dynasty_10_d
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	immediate = {
+		change_variable = { which = ateoe_ck3_renown value = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_10_a
+		custom_tooltip = { text = ateoe_ck3_dynasty_10_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_dynasty.11 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_10_b
+		trigger = {
+			NOT = { has_character_modifier = ateoe_ck3_legend_cd }
+			NOT = { has_character_modifier = ateoe_ck3_legend_stage_1 }
+			NOT = { has_character_modifier = ateoe_ck3_legend_stage_2 }
+			NOT = { has_character_modifier = ateoe_ck3_legend_stage_3 }
+			OR = {
+				wealth = 80
+				AND = {
+					wealth = 50
+					any_courtier = { has_minor_title = title_ateoe_ck3_chronicler }
+				}
+			}
+		}
+		custom_tooltip = { text = ateoe_ck3_dynasty_10_b_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_dynasty.20 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_10_c
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Legacy Tracks Page 1: Warfare, Law, Guile
+character_event = {
+	id = ateoe_ck3_dynasty.11
+	title = ateoe_ck3_dynasty_11_t
+	desc = ateoe_ck3_dynasty_11_d
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_dynasty_11_a
+		trigger = { NOT = { has_character_modifier = ateoe_ck3_leg_war_3 } }
+		custom_tooltip = { text = ateoe_ck3_dynasty_11_a_tt }
+		hidden_tooltip = {
+			if = {
+				limit = {
+					has_character_modifier = ateoe_ck3_leg_war_2
+					check_variable = { which = ateoe_ck3_renown value = 70 }
+				}
+				change_variable = { which = ateoe_ck3_renown value = -70 }
+				add_character_modifier = { name = ateoe_ck3_leg_war_3 duration = -1 }
+				any_dynasty_member = {
+					limit = { is_landed = yes is_alive = yes NOT = { has_character_modifier = ateoe_ck3_leg_war_3 } }
+					add_character_modifier = { name = ateoe_ck3_leg_war_3 duration = -1 }
+				}
+				character_event = { id = ateoe_ck3_dynasty.15 }
+			}
+			else_if = {
+				limit = {
+					has_character_modifier = ateoe_ck3_leg_war_1
+					NOT = { has_character_modifier = ateoe_ck3_leg_war_2 }
+					check_variable = { which = ateoe_ck3_renown value = 45 }
+				}
+				change_variable = { which = ateoe_ck3_renown value = -45 }
+				add_character_modifier = { name = ateoe_ck3_leg_war_2 duration = -1 }
+				any_dynasty_member = {
+					limit = { is_landed = yes is_alive = yes NOT = { has_character_modifier = ateoe_ck3_leg_war_2 } }
+					add_character_modifier = { name = ateoe_ck3_leg_war_2 duration = -1 }
+				}
+				character_event = { id = ateoe_ck3_dynasty.15 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_modifier = ateoe_ck3_leg_war_1 }
+					check_variable = { which = ateoe_ck3_renown value = 25 }
+				}
+				change_variable = { which = ateoe_ck3_renown value = -25 }
+				add_character_modifier = { name = ateoe_ck3_leg_war_1 duration = -1 }
+				any_dynasty_member = {
+					limit = { is_landed = yes is_alive = yes NOT = { has_character_modifier = ateoe_ck3_leg_war_1 } }
+					add_character_modifier = { name = ateoe_ck3_leg_war_1 duration = -1 }
+				}
+				character_event = { id = ateoe_ck3_dynasty.15 }
+			}
+			else = {
+				character_event = { id = ateoe_ck3_dynasty.14 }
+			}
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_11_b
+		trigger = { NOT = { has_character_modifier = ateoe_ck3_leg_law_3 } }
+		custom_tooltip = { text = ateoe_ck3_dynasty_11_b_tt }
+		hidden_tooltip = {
+			if = {
+				limit = {
+					has_character_modifier = ateoe_ck3_leg_law_2
+					check_variable = { which = ateoe_ck3_renown value = 70 }
+				}
+				change_variable = { which = ateoe_ck3_renown value = -70 }
+				add_character_modifier = { name = ateoe_ck3_leg_law_3 duration = -1 }
+				any_dynasty_member = {
+					limit = { is_landed = yes is_alive = yes NOT = { has_character_modifier = ateoe_ck3_leg_law_3 } }
+					add_character_modifier = { name = ateoe_ck3_leg_law_3 duration = -1 }
+				}
+				character_event = { id = ateoe_ck3_dynasty.15 }
+			}
+			else_if = {
+				limit = {
+					has_character_modifier = ateoe_ck3_leg_law_1
+					NOT = { has_character_modifier = ateoe_ck3_leg_law_2 }
+					check_variable = { which = ateoe_ck3_renown value = 45 }
+				}
+				change_variable = { which = ateoe_ck3_renown value = -45 }
+				add_character_modifier = { name = ateoe_ck3_leg_law_2 duration = -1 }
+				any_dynasty_member = {
+					limit = { is_landed = yes is_alive = yes NOT = { has_character_modifier = ateoe_ck3_leg_law_2 } }
+					add_character_modifier = { name = ateoe_ck3_leg_law_2 duration = -1 }
+				}
+				character_event = { id = ateoe_ck3_dynasty.15 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_modifier = ateoe_ck3_leg_law_1 }
+					check_variable = { which = ateoe_ck3_renown value = 25 }
+				}
+				change_variable = { which = ateoe_ck3_renown value = -25 }
+				add_character_modifier = { name = ateoe_ck3_leg_law_1 duration = -1 }
+				any_dynasty_member = {
+					limit = { is_landed = yes is_alive = yes NOT = { has_character_modifier = ateoe_ck3_leg_law_1 } }
+					add_character_modifier = { name = ateoe_ck3_leg_law_1 duration = -1 }
+				}
+				character_event = { id = ateoe_ck3_dynasty.15 }
+			}
+			else = {
+				character_event = { id = ateoe_ck3_dynasty.14 }
+			}
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_11_c
+		trigger = { NOT = { has_character_modifier = ateoe_ck3_leg_guile_3 } }
+		custom_tooltip = { text = ateoe_ck3_dynasty_11_c_tt }
+		hidden_tooltip = {
+			if = {
+				limit = {
+					has_character_modifier = ateoe_ck3_leg_guile_2
+					check_variable = { which = ateoe_ck3_renown value = 70 }
+				}
+				change_variable = { which = ateoe_ck3_renown value = -70 }
+				add_character_modifier = { name = ateoe_ck3_leg_guile_3 duration = -1 }
+				any_dynasty_member = {
+					limit = { is_landed = yes is_alive = yes NOT = { has_character_modifier = ateoe_ck3_leg_guile_3 } }
+					add_character_modifier = { name = ateoe_ck3_leg_guile_3 duration = -1 }
+				}
+				character_event = { id = ateoe_ck3_dynasty.15 }
+			}
+			else_if = {
+				limit = {
+					has_character_modifier = ateoe_ck3_leg_guile_1
+					NOT = { has_character_modifier = ateoe_ck3_leg_guile_2 }
+					check_variable = { which = ateoe_ck3_renown value = 45 }
+				}
+				change_variable = { which = ateoe_ck3_renown value = -45 }
+				add_character_modifier = { name = ateoe_ck3_leg_guile_2 duration = -1 }
+				any_dynasty_member = {
+					limit = { is_landed = yes is_alive = yes NOT = { has_character_modifier = ateoe_ck3_leg_guile_2 } }
+					add_character_modifier = { name = ateoe_ck3_leg_guile_2 duration = -1 }
+				}
+				character_event = { id = ateoe_ck3_dynasty.15 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_modifier = ateoe_ck3_leg_guile_1 }
+					check_variable = { which = ateoe_ck3_renown value = 25 }
+				}
+				change_variable = { which = ateoe_ck3_renown value = -25 }
+				add_character_modifier = { name = ateoe_ck3_leg_guile_1 duration = -1 }
+				any_dynasty_member = {
+					limit = { is_landed = yes is_alive = yes NOT = { has_character_modifier = ateoe_ck3_leg_guile_1 } }
+					add_character_modifier = { name = ateoe_ck3_leg_guile_1 duration = -1 }
+				}
+				character_event = { id = ateoe_ck3_dynasty.15 }
+			}
+			else = {
+				character_event = { id = ateoe_ck3_dynasty.14 }
+			}
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_11_o4
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_dynasty.12 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Legacy Tracks Page 2: Erudition, Kin
+character_event = {
+	id = ateoe_ck3_dynasty.12
+	title = ateoe_ck3_dynasty_12_t
+	desc = ateoe_ck3_dynasty_12_d
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_dynasty_12_a
+		trigger = { NOT = { has_character_modifier = ateoe_ck3_leg_erud_3 } }
+		custom_tooltip = { text = ateoe_ck3_dynasty_12_a_tt }
+		hidden_tooltip = {
+			if = {
+				limit = {
+					has_character_modifier = ateoe_ck3_leg_erud_2
+					check_variable = { which = ateoe_ck3_renown value = 70 }
+				}
+				change_variable = { which = ateoe_ck3_renown value = -70 }
+				add_character_modifier = { name = ateoe_ck3_leg_erud_3 duration = -1 }
+				any_dynasty_member = {
+					limit = { is_landed = yes is_alive = yes NOT = { has_character_modifier = ateoe_ck3_leg_erud_3 } }
+					add_character_modifier = { name = ateoe_ck3_leg_erud_3 duration = -1 }
+				}
+				character_event = { id = ateoe_ck3_dynasty.15 }
+			}
+			else_if = {
+				limit = {
+					has_character_modifier = ateoe_ck3_leg_erud_1
+					NOT = { has_character_modifier = ateoe_ck3_leg_erud_2 }
+					check_variable = { which = ateoe_ck3_renown value = 45 }
+				}
+				change_variable = { which = ateoe_ck3_renown value = -45 }
+				add_character_modifier = { name = ateoe_ck3_leg_erud_2 duration = -1 }
+				any_dynasty_member = {
+					limit = { is_landed = yes is_alive = yes NOT = { has_character_modifier = ateoe_ck3_leg_erud_2 } }
+					add_character_modifier = { name = ateoe_ck3_leg_erud_2 duration = -1 }
+				}
+				character_event = { id = ateoe_ck3_dynasty.15 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_modifier = ateoe_ck3_leg_erud_1 }
+					check_variable = { which = ateoe_ck3_renown value = 25 }
+				}
+				change_variable = { which = ateoe_ck3_renown value = -25 }
+				add_character_modifier = { name = ateoe_ck3_leg_erud_1 duration = -1 }
+				any_dynasty_member = {
+					limit = { is_landed = yes is_alive = yes NOT = { has_character_modifier = ateoe_ck3_leg_erud_1 } }
+					add_character_modifier = { name = ateoe_ck3_leg_erud_1 duration = -1 }
+				}
+				character_event = { id = ateoe_ck3_dynasty.15 }
+			}
+			else = {
+				character_event = { id = ateoe_ck3_dynasty.14 }
+			}
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_12_b
+		trigger = { NOT = { has_character_modifier = ateoe_ck3_leg_kin_3 } }
+		custom_tooltip = { text = ateoe_ck3_dynasty_12_b_tt }
+		hidden_tooltip = {
+			if = {
+				limit = {
+					has_character_modifier = ateoe_ck3_leg_kin_2
+					check_variable = { which = ateoe_ck3_renown value = 70 }
+				}
+				change_variable = { which = ateoe_ck3_renown value = -70 }
+				add_character_modifier = { name = ateoe_ck3_leg_kin_3 duration = -1 }
+				any_dynasty_member = {
+					limit = { is_landed = yes is_alive = yes NOT = { has_character_modifier = ateoe_ck3_leg_kin_3 } }
+					add_character_modifier = { name = ateoe_ck3_leg_kin_3 duration = -1 }
+				}
+				character_event = { id = ateoe_ck3_dynasty.15 }
+			}
+			else_if = {
+				limit = {
+					has_character_modifier = ateoe_ck3_leg_kin_1
+					NOT = { has_character_modifier = ateoe_ck3_leg_kin_2 }
+					check_variable = { which = ateoe_ck3_renown value = 45 }
+				}
+				change_variable = { which = ateoe_ck3_renown value = -45 }
+				add_character_modifier = { name = ateoe_ck3_leg_kin_2 duration = -1 }
+				any_dynasty_member = {
+					limit = { is_landed = yes is_alive = yes NOT = { has_character_modifier = ateoe_ck3_leg_kin_2 } }
+					add_character_modifier = { name = ateoe_ck3_leg_kin_2 duration = -1 }
+				}
+				character_event = { id = ateoe_ck3_dynasty.15 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_character_modifier = ateoe_ck3_leg_kin_1 }
+					check_variable = { which = ateoe_ck3_renown value = 25 }
+				}
+				change_variable = { which = ateoe_ck3_renown value = -25 }
+				add_character_modifier = { name = ateoe_ck3_leg_kin_1 duration = -1 }
+				any_dynasty_member = {
+					limit = { is_landed = yes is_alive = yes NOT = { has_character_modifier = ateoe_ck3_leg_kin_1 } }
+					add_character_modifier = { name = ateoe_ck3_leg_kin_1 duration = -1 }
+				}
+				character_event = { id = ateoe_ck3_dynasty.15 }
+			}
+			else = {
+				character_event = { id = ateoe_ck3_dynasty.14 }
+			}
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_12_c
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_dynasty.11 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_12_o4
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_dynasty.10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Insufficient Renown Notice
+character_event = {
+	id = ateoe_ck3_dynasty.14
+	title = ateoe_ck3_dynasty_14_t
+	desc = ateoe_ck3_dynasty_14_d
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_dynasty_14_a
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_dynasty.10 }
+		}
+	}
+}
+
+# Legacy Unlocked Confirmation
+character_event = {
+	id = ateoe_ck3_dynasty.15
+	title = ateoe_ck3_dynasty_15_t
+	desc = ateoe_ck3_dynasty_15_d
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_dynasty_15_a
+		custom_tooltip = { text = ateoe_ck3_dynasty_15_a_tt }
+	}
+}
+
+# ==============================================================================
+# 20, 30-33: DYNASTIC LEGENDS & COURT CHRONICLER
+# ==============================================================================
+
+character_event = {
+	id = ateoe_ck3_dynasty.20
+	title = ateoe_ck3_dynasty_20_t
+	desc = ateoe_ck3_dynasty_20_d
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_dynasty_20_a
+		if = {
+			limit = { any_courtier = { has_minor_title = title_ateoe_ck3_chronicler } }
+			wealth = -50
+			change_variable = { which = ateoe_ck3_renown value = 8 }
+		}
+		else = {
+			wealth = -80
+			change_variable = { which = ateoe_ck3_renown value = 5 }
+		}
+		add_character_modifier = { name = ateoe_ck3_legend_cd years = 12 hidden = yes }
+		add_character_modifier = { name = ateoe_ck3_legend_stage_1 duration = -1 }
+		clr_character_flag = ateoe_ck3_legend_holy
+		clr_character_flag = ateoe_ck3_legend_legit
+		set_character_flag = ateoe_ck3_legend_heroic
+		custom_tooltip = { text = ateoe_ck3_dynasty_20_a_tt }
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_20_b
+		if = {
+			limit = { any_courtier = { has_minor_title = title_ateoe_ck3_chronicler } }
+			wealth = -50
+			change_variable = { which = ateoe_ck3_renown value = 8 }
+		}
+		else = {
+			wealth = -80
+			change_variable = { which = ateoe_ck3_renown value = 5 }
+		}
+		add_character_modifier = { name = ateoe_ck3_legend_cd years = 12 hidden = yes }
+		add_character_modifier = { name = ateoe_ck3_legend_stage_1 duration = -1 }
+		clr_character_flag = ateoe_ck3_legend_heroic
+		clr_character_flag = ateoe_ck3_legend_legit
+		set_character_flag = ateoe_ck3_legend_holy
+		custom_tooltip = { text = ateoe_ck3_dynasty_20_b_tt }
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_20_c
+		if = {
+			limit = { any_courtier = { has_minor_title = title_ateoe_ck3_chronicler } }
+			wealth = -50
+			change_variable = { which = ateoe_ck3_renown value = 8 }
+		}
+		else = {
+			wealth = -80
+			change_variable = { which = ateoe_ck3_renown value = 5 }
+		}
+		add_character_modifier = { name = ateoe_ck3_legend_cd years = 12 hidden = yes }
+		add_character_modifier = { name = ateoe_ck3_legend_stage_1 duration = -1 }
+		clr_character_flag = ateoe_ck3_legend_heroic
+		clr_character_flag = ateoe_ck3_legend_holy
+		set_character_flag = ateoe_ck3_legend_legit
+		custom_tooltip = { text = ateoe_ck3_dynasty_20_c_tt }
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_20_o4
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_dynasty.10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# on_bi_yearly_pulse: Progress active Dynastic Legend
+character_event = {
+	id = ateoe_ck3_dynasty.30
+	only_playable = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_landed = yes
+		OR = {
+			has_character_modifier = ateoe_ck3_legend_stage_1
+			has_character_modifier = ateoe_ck3_legend_stage_2
+			has_character_modifier = ateoe_ck3_legend_stage_3
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					any_courtier = { has_minor_title = title_ateoe_ck3_chronicler }
+					random = 25
+				}
+			}
+			if = {
+				limit = { has_character_modifier = ateoe_ck3_legend_stage_1 }
+				remove_character_modifier = ateoe_ck3_legend_stage_1
+				add_character_modifier = { name = ateoe_ck3_legend_stage_2 duration = -1 }
+				character_event = { id = ateoe_ck3_dynasty.31 }
+			}
+			else_if = {
+				limit = { has_character_modifier = ateoe_ck3_legend_stage_2 }
+				remove_character_modifier = ateoe_ck3_legend_stage_2
+				add_character_modifier = { name = ateoe_ck3_legend_stage_3 duration = -1 }
+				character_event = { id = ateoe_ck3_dynasty.32 }
+			}
+			else_if = {
+				limit = { has_character_modifier = ateoe_ck3_legend_stage_3 }
+				remove_character_modifier = ateoe_ck3_legend_stage_1
+				remove_character_modifier = ateoe_ck3_legend_stage_2
+				remove_character_modifier = ateoe_ck3_legend_stage_3
+				remove_character_modifier = ateoe_ck3_legend_complete
+				add_character_modifier = { name = ateoe_ck3_legend_complete duration = -1 }
+				character_event = { id = ateoe_ck3_dynasty.33 }
+			}
+		}
+	}
+}
+
+# Stage 2: Illustrious Legend
+character_event = {
+	id = ateoe_ck3_dynasty.31
+	title = ateoe_ck3_dynasty_31_t
+	desc = ateoe_ck3_dynasty_31_d
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_dynasty_31_a
+		prestige = 75
+		custom_tooltip = { text = ateoe_ck3_dynasty_31_a_tt }
+	}
+}
+
+# Stage 3: Mythical Legend
+character_event = {
+	id = ateoe_ck3_dynasty.32
+	title = ateoe_ck3_dynasty_32_t
+	desc = ateoe_ck3_dynasty_32_d
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_dynasty_32_a
+		prestige = 125
+		custom_tooltip = { text = ateoe_ck3_dynasty_32_a_tt }
+	}
+}
+
+# Legend Completed!
+character_event = {
+	id = ateoe_ck3_dynasty.33
+	title = ateoe_ck3_dynasty_33_t
+	desc = ateoe_ck3_dynasty_33_d
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_dynasty_33_a
+		change_variable = { which = ateoe_ck3_legit value = 25 }
+		change_variable = { which = ateoe_ck3_renown value = 20 }
+		if = {
+			limit = { any_courtier = { has_minor_title = title_ateoe_ck3_chronicler } }
+			change_variable = { which = ateoe_ck3_renown value = 5 }
+		}
+		if = {
+			limit = { has_character_flag = ateoe_ck3_legend_heroic }
+			prestige = 150
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_ck3_legend_holy }
+			piety = 150
+		}
+		else = {
+			prestige = 100
+			change_variable = { which = ateoe_ck3_legit value = 5 }
+		}
+		ateoe_ck3_sync_standing_effect = yes
+		clr_character_flag = ateoe_ck3_legend_heroic
+		clr_character_flag = ateoe_ck3_legend_holy
+		clr_character_flag = ateoe_ck3_legend_legit
+		custom_tooltip = { text = ateoe_ck3_dynasty_33_a_tt }
+	}
+}
+
+# ==============================================================================
+# 40-46: ACCLAIMED CHAMPIONS / ACCOLADES
+# ==============================================================================
+
+# on_battle_won_leader: ROOT = winning commander, FROM = losing commander
+character_event = {
+	id = ateoe_ck3_dynasty.40
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_minor_title = title_ateoe_ck3_acclaimed_blade
+			has_minor_title = title_ateoe_ck3_acclaimed_vanguard
+		}
+		liege = {
+			is_playable = yes
+			is_landed = yes
+		}
+	}
+
+	immediate = {
+		change_variable = { which = ateoe_ck3_accolade_glory value = 1 }
+		prestige = 25
+		save_event_target_as = ateoe_ck3_champion
+
+		if = {
+			limit = { check_variable = { which = ateoe_ck3_accolade_glory value = 6 } }
+			liege = {
+				if = {
+					limit = { NOT = { has_character_modifier = ateoe_ck3_accolade_liege_3 } }
+					remove_character_modifier = ateoe_ck3_accolade_liege_1
+					remove_character_modifier = ateoe_ck3_accolade_liege_2
+					add_character_modifier = { name = ateoe_ck3_accolade_liege_3 duration = -1 }
+					if = {
+						limit = { ai = no }
+						character_event = { id = ateoe_ck3_dynasty.41 }
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = ateoe_ck3_accolade_glory value = 3 } }
+			liege = {
+				if = {
+					limit = {
+						NOT = { has_character_modifier = ateoe_ck3_accolade_liege_2 }
+						NOT = { has_character_modifier = ateoe_ck3_accolade_liege_3 }
+					}
+					remove_character_modifier = ateoe_ck3_accolade_liege_1
+					add_character_modifier = { name = ateoe_ck3_accolade_liege_2 duration = -1 }
+					if = {
+						limit = { ai = no }
+						character_event = { id = ateoe_ck3_dynasty.41 }
+					}
+				}
+			}
+		}
+		else = {
+			liege = {
+				if = {
+					limit = {
+						NOT = { has_character_modifier = ateoe_ck3_accolade_liege_1 }
+						NOT = { has_character_modifier = ateoe_ck3_accolade_liege_2 }
+						NOT = { has_character_modifier = ateoe_ck3_accolade_liege_3 }
+					}
+					add_character_modifier = { name = ateoe_ck3_accolade_liege_1 duration = -1 }
+					if = {
+						limit = { ai = no }
+						character_event = { id = ateoe_ck3_dynasty.41 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Liege notification on Accolade Glory tier-up
+character_event = {
+	id = ateoe_ck3_dynasty.41
+	title = ateoe_ck3_dynasty_41_t
+	desc = ateoe_ck3_dynasty_41_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_dynasty_41_a
+		prestige = 25
+		custom_tooltip = { text = ateoe_ck3_dynasty_41_a_tt }
+	}
+}
+
+# on_death: ROOT = dying Acclaimed Champion
+character_event = {
+	id = ateoe_ck3_dynasty.45
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_minor_title = title_ateoe_ck3_acclaimed_blade
+			has_minor_title = title_ateoe_ck3_acclaimed_vanguard
+		}
+		check_variable = { which = ateoe_ck3_accolade_glory value = 1 }
+		liege = {
+			is_playable = yes
+			is_landed = yes
+			is_alive = yes
+		}
+	}
+
+	immediate = {
+		save_event_target_as = ateoe_ck3_fallen_champ
+		liege = {
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_character_modifier = ateoe_ck3_accolade_successor }
+						NOT = { check_variable = { which = ateoe_ck3_accolade_glory which = ROOT } }
+					}
+				}
+				set_variable = { which = ateoe_ck3_accolade_glory which = ROOT }
+			}
+			remove_character_modifier = ateoe_ck3_accolade_successor
+			add_character_modifier = { name = ateoe_ck3_accolade_successor years = 3 }
+			if = {
+				limit = { ai = no }
+				character_event = { id = ateoe_ck3_dynasty.46 }
+			}
+		}
+	}
+}
+
+# Liege notification on Acclaimed Champion death
+character_event = {
+	id = ateoe_ck3_dynasty.46
+	title = ateoe_ck3_dynasty_46_t
+	desc = ateoe_ck3_dynasty_46_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_dynasty_46_a
+		custom_tooltip = { text = ateoe_ck3_dynasty_46_a_tt }
+	}
+}
+
+# ==============================================================================
+# 50-53: CULTURAL TRADITIONS & CULTURAL ACCEPTANCE HUB
+# ==============================================================================
+
+character_event = {
+	id = ateoe_ck3_dynasty.50
+	title = ateoe_ck3_dynasty_50_t
+	desc = ateoe_ck3_dynasty_50_d
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	immediate = {
+		change_variable = { which = ateoe_ck3_trad_count value = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_50_a
+		trigger = {
+			NOT = { check_variable = { which = ateoe_ck3_trad_count value = 3 } }
+			wealth = 50
+			prestige = 100
+		}
+		custom_tooltip = { text = ateoe_ck3_dynasty_50_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_dynasty.51 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_50_b
+		trigger = {
+			NOT = { has_character_modifier = ateoe_ck3_acceptance_cd }
+			wealth = 60
+		}
+		wealth = -60
+		add_character_modifier = { name = ateoe_ck3_acceptance_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_ck3_cultural_harmony
+		add_character_modifier = { name = ateoe_ck3_cultural_harmony years = 5 }
+		custom_tooltip = { text = ateoe_ck3_dynasty_50_b_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = -10 }
+			change_variable = { which = ateoe_ck3_legit value = 8 }
+			ateoe_ck3_sync_standing_effect = yes
+			any_demesne_province = {
+				limit = { NOT = { culture = ROOT } }
+				remove_province_modifier = cultural_unrest
+				remove_province_modifier = peasant_unrest
+				remove_province_modifier = peasants_upset
+				remove_province_modifier = religious_unrest
+				remove_province_modifier = religious_tension
+				remove_province_modifier = peasants_scorned
+				remove_province_modifier = ateoe_ck3_prov_harmony
+				add_province_modifier = { name = ateoe_ck3_prov_harmony years = 5 }
+			}
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_50_c
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Cultural Traditions Page 1: Maritime, Scholars, Syncretic
+character_event = {
+	id = ateoe_ck3_dynasty.51
+	title = ateoe_ck3_dynasty_51_t
+	desc = ateoe_ck3_dynasty_51_d
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_dynasty_51_a
+		trigger = { NOT = { has_character_modifier = ateoe_ck3_trad_maritime } }
+		wealth = -50
+		prestige = -100
+		change_variable = { which = ateoe_ck3_trad_count value = 1 }
+		add_character_modifier = { name = ateoe_ck3_trad_maritime duration = -1 }
+		hidden_tooltip = { character_event = { id = ateoe_ck3_dynasty.53 } }
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_51_b
+		trigger = { NOT = { has_character_modifier = ateoe_ck3_trad_scholars } }
+		wealth = -50
+		prestige = -100
+		change_variable = { which = ateoe_ck3_trad_count value = 1 }
+		add_character_modifier = { name = ateoe_ck3_trad_scholars duration = -1 }
+		hidden_tooltip = { character_event = { id = ateoe_ck3_dynasty.53 } }
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_51_c
+		trigger = { NOT = { has_character_modifier = ateoe_ck3_trad_syncretic } }
+		wealth = -50
+		prestige = -100
+		change_variable = { which = ateoe_ck3_trad_count value = 1 }
+		add_character_modifier = { name = ateoe_ck3_trad_syncretic duration = -1 }
+		hidden_tooltip = { character_event = { id = ateoe_ck3_dynasty.53 } }
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_51_o4
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_dynasty.52 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Cultural Traditions Page 2: Artisans, Riders, Scavengers
+character_event = {
+	id = ateoe_ck3_dynasty.52
+	title = ateoe_ck3_dynasty_52_t
+	desc = ateoe_ck3_dynasty_52_d
+	picture = GFX_evt_ateoe_c2_ruins_vault
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_dynasty_52_a
+		trigger = { NOT = { has_character_modifier = ateoe_ck3_trad_artisans } }
+		wealth = -50
+		prestige = -100
+		change_variable = { which = ateoe_ck3_trad_count value = 1 }
+		add_character_modifier = { name = ateoe_ck3_trad_artisans duration = -1 }
+		hidden_tooltip = { character_event = { id = ateoe_ck3_dynasty.53 } }
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_52_b
+		trigger = { NOT = { has_character_modifier = ateoe_ck3_trad_riders } }
+		wealth = -50
+		prestige = -100
+		change_variable = { which = ateoe_ck3_trad_count value = 1 }
+		add_character_modifier = { name = ateoe_ck3_trad_riders duration = -1 }
+		hidden_tooltip = { character_event = { id = ateoe_ck3_dynasty.53 } }
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_52_c
+		trigger = { NOT = { has_character_modifier = ateoe_ck3_trad_scavengers } }
+		wealth = -50
+		prestige = -100
+		change_variable = { which = ateoe_ck3_trad_count value = 1 }
+		add_character_modifier = { name = ateoe_ck3_trad_scavengers duration = -1 }
+		hidden_tooltip = { character_event = { id = ateoe_ck3_dynasty.53 } }
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ck3_dynasty_52_o4
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_dynasty.50 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Cultural Tradition Adopted Confirmation
+character_event = {
+	id = ateoe_ck3_dynasty.53
+	title = ateoe_ck3_dynasty_53_t
+	desc = ateoe_ck3_dynasty_53_d
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_ck3_dynasty_53_a
+		custom_tooltip = { text = ateoe_ck3_dynasty_53_a_tt }
+	}
+}

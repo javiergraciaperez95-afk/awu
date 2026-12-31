@@ -1,0 +1,153 @@
+# ============================================================================
+# A World Unmade-- India Events (Paramount Raj & Sarkari)
+# ============================================================================
+namespace = ateoe_gov
+
+# ateoe_gov.350: Convene the Imperial Durbar (Paramount Raj)
+character_event = {
+	id = ateoe_gov.350
+	desc = EVTDESC_ateoe_gov_350
+	picture = GFX_evt_ateoe_gov_ranjit_durbar
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = { # Award 21-Gun Salute honors to loyal princes!
+		name = EVTOPTA_ateoe_gov_350
+		ai_chance = { factor = 60 }
+		add_character_modifier = { name = ateoe_durbar_splendor duration = 3650 }
+		prestige = 200
+		any_vassal = {
+			limit = { higher_real_tier_than = COUNT opinion = { who = ROOT value = 10 } }
+			add_character_modifier = { name = ateoe_gun_salute_21 duration = 3650 }
+			opinion = { modifier = opinion_ateoe_durbar_honored who = ROOT }
+		}
+	}
+	option = { # Humiliate unruly princes in protocol precedence
+		name = EVTOPTB_ateoe_gov_350
+		ai_chance = { factor = 40 }
+		add_character_modifier = { name = ateoe_durbar_splendor duration = 3650 }
+		prestige = 300
+		wealth = 80
+		any_vassal = {
+			limit = { higher_real_tier_than = COUNT NOT = { opinion = { who = ROOT value = 10 } } }
+			prestige = -100
+			opinion = { modifier = opinion_ateoe_durbar_snubbed who = ROOT }
+		}
+	}
+}
+
+# ateoe_gov.370: Doctrine of Lapse Seizure (Paramount Raj -- raj_paramountcy_law_3)
+character_event = {
+	id = ateoe_gov.370
+	desc = EVTDESC_ateoe_gov_370
+	picture = GFX_evt_ateoe_gov_delhi_entry
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		war = no
+		in_revolt = no
+	}
+
+	option = { # Enforce Lapse and annex the heirless princely domain!
+		name = EVTOPTA_ateoe_gov_370
+		ai_chance = { factor = 60 }
+		event_target:ateoe_lapse_target = {
+			primary_title = {
+				gain_title = ROOT
+			}
+			opinion = { modifier = opinion_ateoe_lapse_seizure who = ROOT }
+		}
+		any_vassal = {
+			limit = { higher_real_tier_than = COUNT }
+			opinion = { modifier = opinion_ateoe_lapse_seizure who = ROOT }
+		}
+		prestige = 100
+	}
+	option = { # Recognize their adopted heir for a heavy Succession Nazarana
+		name = EVTOPTB_ateoe_gov_370
+		ai_chance = { factor = 40 }
+		wealth = 100
+		event_target:ateoe_lapse_target = {
+			wealth = -100
+			opinion = { modifier = opinion_ateoe_durbar_honored who = ROOT }
+		}
+	}
+}
+
+# ateoe_gov.380: Sarkari ICS / Babu Civil Service Examination
+character_event = {
+	id = ateoe_gov.380
+	desc = EVTDESC_ateoe_gov_380
+	picture = GFX_evt_ateoe_gov_exam_hall
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = { # Promote top meritocratic examinees into the Collectorate
+		name = EVTOPTA_ateoe_gov_380
+		ai_chance = { factor = 70 }
+		add_character_modifier = { name = ateoe_sarkari_ics_badge duration = 3650 }
+		prestige = 80
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			religion = ROOT
+			culture = ROOT
+			female = no
+			age = 26
+			attributes = {
+				stewardship = 12
+				learning = 10
+			}
+			trait = fortune_builder
+			trait = diligent
+		}
+	}
+	option = { # Open the exam benches to provincial zamindars too
+		name = EVTOPTB_ateoe_gov_380
+		ai_chance = { factor = 30 }
+		add_character_modifier = { name = ateoe_sarkari_ics_badge duration = 1825 }
+		any_vassal = {
+			limit = { higher_real_tier_than = BARON }
+			opinion = { modifier = opinion_ateoe_durbar_honored who = ROOT }
+		}
+	}
+}
+
+# ateoe_gov.390: Bi-yearly pulse -- Sarkari "The Missing Triplicate" Audit Crisis
+character_event = {
+	id = ateoe_gov.390
+	only_playable = yes
+	desc = EVTDESC_ateoe_gov_390
+	picture = GFX_evt_ateoe_gov_calcutta_house
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	prisoner = no
+	war = no
+	trigger = {
+		government = sarkari_collectorate_government
+		higher_tier_than = BARON
+		war = no
+		prisoner = no
+	}
+
+	option = { # Dispatch the District Collector to reconstruct every ledger!
+		name = EVTOPTA_ateoe_gov_390
+		trigger = {
+			OR = {
+				stewardship = 12
+				any_courtier_or_vassal = { has_minor_title = title_ateoe_district_collector }
+			}
+		}
+		ai_chance = { factor = 70 }
+		wealth = 75
+		piety = 50
+	}
+	option = { # Freeze disbursements until Form 14-B surfaces in triplicate
+		name = EVTOPTB_ateoe_gov_390
+		ai_chance = { factor = 30 }
+		add_character_modifier = { name = ateoe_missing_triplicate duration = 730 }
+		piety = 80
+	}
+}

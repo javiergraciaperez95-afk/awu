@@ -1,0 +1,285 @@
+# ATEO Expanded - Epidemics & Public Health Overhaul v2
+# O(1) Hydro-Meteorological Engine (Monsoon/ENSO & Boreal Thaw/Severe Winter),
+# Multi-Wave Pandemic Transition Controller, Post-Outbreak Herd Memory, and Trade Route Collapse.
+# ZERO province_event MTTH loops, ZERO any_character loops!
+
+namespace = ateoe_epi
+
+# 700: Annual O(1) Asia-Pacific Hydro-Meteorological Engine (on_startup + on_yearly_pulse)
+# Guarded by a 350-day global flag so it runs ONCE per year globally!
+character_event = {
+	id = ateoe_epi.700
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		OR = {
+			NOT = { has_global_flag = ateoe_clim_tick }
+			had_global_flag = { flag = ateoe_clim_tick days = 350 }
+		}
+	}
+
+	immediate = {
+		clr_global_flag = ateoe_clim_tick
+		set_global_flag = ateoe_clim_tick
+
+		# Clear previous year's global hydro-meteorological regime
+		clr_global_flag = ateoe_clim_strong_monsoon
+		clr_global_flag = ateoe_clim_el_nino
+		clr_global_flag = ateoe_clim_arctic_thaw
+		clr_global_flag = ateoe_clim_harsh_winter
+
+		if = {
+			limit = { has_game_rule = { name = ateoe_epidemic_seasonality value = realistic } }
+			# 1. Monsoon / ENSO Regime (South Asia, SE Asia, Nusantara, Tropical Australasia)
+			random_list = {
+				55 = { } # Normal Monsoon
+				25 = { set_global_flag = ateoe_clim_strong_monsoon } # La Nina Torrential Monsoon: cholera, malaria, melioidosis, JE
+				20 = { set_global_flag = ateoe_clim_el_nino }        # El Nino Drought: urban dengue storage jars, Nipah bat spillover
+			}
+			# 2. Boreal / Continental Regime (Siberia, Dongbei, Inner Asian Steppe)
+			random_list = {
+				60 = { } # Normal Boreal Year
+				20 = { set_global_flag = ateoe_clim_arctic_thaw }    # Arctic Heat Anomaly: permafrost anthrax & taiga ticks
+				20 = { set_global_flag = ateoe_clim_harsh_winter }   # Severe Continental Winter: louse typhus & pneumonic plague
+			}
+		}
+	}
+}
+
+# 701: Optional Player Climate Anomaly Bulletin (on_yearly_pulse random_events, once every 4y max)
+character_event = {
+	id = ateoe_epi.701
+	desc = {
+		text = ateoe_epi_701_monsoon
+		trigger = { has_global_flag = ateoe_clim_strong_monsoon capital_scope = { OR = { region = custom_monsoon_region region = custom_eastern_india_full region = custom_maritime_nusantara region = custom_australasia_tropics } } }
+	}
+	desc = {
+		text = ateoe_epi_701_elnino
+		trigger = { has_global_flag = ateoe_clim_el_nino capital_scope = { OR = { region = custom_monsoon_region region = custom_eastern_india_full region = custom_maritime_nusantara region = custom_australasia_tropics } } }
+	}
+	desc = {
+		text = ateoe_epi_701_thaw
+		trigger = { has_global_flag = ateoe_clim_arctic_thaw capital_scope = { region = custom_siberia_far_east } }
+	}
+	desc = {
+		text = ateoe_epi_701_winter
+		trigger = { has_global_flag = ateoe_clim_harsh_winter capital_scope = { OR = { region = custom_siberia_far_east region = custom_dongbei region = custom_steppe_inner_asia } } }
+	}
+	picture = GFX_evt_ateoe_epi_mangrove
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	ai = no
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		has_game_rule = { name = ateoe_epidemic_seasonality value = realistic }
+		NOT = { has_character_modifier = ateoe_epi_clim_alert_cd }
+		OR = {
+			AND = {
+				OR = { has_global_flag = ateoe_clim_strong_monsoon has_global_flag = ateoe_clim_el_nino }
+				capital_scope = { OR = { region = custom_monsoon_region region = custom_eastern_india_full region = custom_maritime_nusantara region = custom_australasia_tropics } }
+			}
+			AND = {
+				has_global_flag = ateoe_clim_arctic_thaw
+				capital_scope = { region = custom_siberia_far_east }
+			}
+			AND = {
+				has_global_flag = ateoe_clim_harsh_winter
+				capital_scope = { OR = { region = custom_siberia_far_east region = custom_dongbei region = custom_steppe_inner_asia } }
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_epi_clim_alert_cd years = 4 hidden = yes }
+	}
+
+	option = { # Prepare Granaries, Drainage & Medical Reserves
+		name = ateoe_epi_701_a
+		trigger = { wealth = 35 }
+		wealth = -35
+		capital_scope = { add_province_modifier = { name = ateoe_epi_seasonal_readiness years = 2 } }
+	}
+
+	option = { # Trust Routine Harvests and Watch the Skies
+		name = ateoe_epi_701_b
+	}
+}
+
+# 702: Global O(1) Multi-Wave Pandemic Transition Controller (on_yearly_pulse)
+# Manages Inter-Wave Calm -> Wave II windows for Tarbagan Plague, Pale-Sail Grippe, and Great Ganges Cholera!
+character_event = {
+	id = ateoe_epi.702
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		has_game_rule = { name = ateoe_pandemic_waves value = multiwave }
+		OR = {
+			NOT = { has_global_flag = ateoe_wave_tick }
+			had_global_flag = { flag = ateoe_wave_tick days = 350 }
+		}
+	}
+
+	immediate = {
+		clr_global_flag = ateoe_wave_tick
+		set_global_flag = ateoe_wave_tick
+
+		# 1. Tarbagan Plague Wave II (Winter Pneumonic Mutation: 2-4 years after Wave I start)
+		if = {
+			limit = {
+				has_global_flag = ateoe_tarbagan_wave1_started
+				had_global_flag = { flag = ateoe_tarbagan_wave1_started days = 820 }
+				NOT = { has_global_flag = ateoe_tarbagan_wave2_done }
+				NOT = { has_global_flag = ateoe_tarbagan_pneumonic_wave }
+			}
+			set_global_flag = ateoe_tarbagan_pneumonic_wave
+			any_playable_ruler = {
+				limit = { ai = no }
+				narrative_event = { id = ateoe_epi.6 days = 3 }
+			}
+		}
+		else_if = {
+			limit = {
+				has_global_flag = ateoe_tarbagan_pneumonic_wave
+				had_global_flag = { flag = ateoe_tarbagan_pneumonic_wave days = 540 }
+			}
+			clr_global_flag = ateoe_tarbagan_pneumonic_wave
+			set_global_flag = ateoe_tarbagan_wave2_done
+		}
+
+		# 2. Pale-Sail Grippe Wave II (Lethal Autumn Cytokine Wave: 12-18 months after Wave I start)
+		if = {
+			limit = {
+				has_global_flag = ateoe_grippe_wave1_started
+				had_global_flag = { flag = ateoe_grippe_wave1_started days = 420 }
+				NOT = { has_global_flag = ateoe_grippe_wave2_done }
+				NOT = { has_global_flag = ateoe_grippe_autumn_wave }
+			}
+			set_global_flag = ateoe_grippe_autumn_wave
+			any_playable_ruler = {
+				limit = { ai = no }
+				narrative_event = { id = ateoe_epi.7 days = 3 }
+			}
+		}
+		else_if = {
+			limit = {
+				has_global_flag = ateoe_grippe_autumn_wave
+				had_global_flag = { flag = ateoe_grippe_autumn_wave days = 480 }
+			}
+			clr_global_flag = ateoe_grippe_autumn_wave
+			set_global_flag = ateoe_grippe_wave2_done
+		}
+
+		# 3. Great Ganges Cholera Wave II (Maritime Monsoon Wake into Malacca/Java/Canton: 15-24 months after Wave I)
+		if = {
+			limit = {
+				has_global_flag = ateoe_ganges_wave1_started
+				had_global_flag = { flag = ateoe_ganges_wave1_started days = 500 }
+				NOT = { has_global_flag = ateoe_ganges_wave2_done }
+				NOT = { has_global_flag = ateoe_ganges_maritime_wave }
+			}
+			set_global_flag = ateoe_ganges_maritime_wave
+			any_playable_ruler = {
+				limit = { ai = no }
+				narrative_event = { id = ateoe_epi.8 days = 3 }
+			}
+		}
+		else_if = {
+			limit = {
+				has_global_flag = ateoe_ganges_maritime_wave
+				had_global_flag = { flag = ateoe_ganges_maritime_wave days = 480 }
+			}
+			clr_global_flag = ateoe_ganges_maritime_wave
+			set_global_flag = ateoe_ganges_wave2_done
+		}
+	}
+}
+
+# 705: O(1) Post-Outbreak Herd Immunity Memory, Virgin-Soil Generational Resolution, & Trade Route Paralysis
+character_event = {
+	id = ateoe_epi.705
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	immediate = {
+		any_demesne_province = {
+			# 1. Post-outbreak Herd Immunity Memory (8 years) + Generational Virgin-Soil resolution (50 years)
+			if = {
+				limit = {
+					has_disease = no
+					has_province_flag = ateoe_epi_had_recent_outbreak
+				}
+				clr_province_flag = ateoe_epi_had_recent_outbreak
+				if = {
+					limit = {
+						NOT = { has_province_modifier = ateoe_epi_herd_memory }
+						OR = {
+							has_province_modifier = depopulated_1
+							has_province_modifier = depopulated_2
+							has_province_modifier = depopulated_3
+						}
+					}
+					add_province_modifier = { name = ateoe_epi_herd_memory years = 8 }
+				}
+				if = {
+					limit = {
+						has_province_flag = ateoe_virgin_soil_zone
+						has_province_modifier = ateoe_epi_virgin_soil_shock
+					}
+					clr_province_flag = ateoe_virgin_soil_zone
+					add_province_modifier = { name = ateoe_epi_acclimatized_memory years = 50 }
+				}
+			}
+
+			# 2. Trade Route Paralysis Check (if an active trade-route port borders multiple depopulated/plague hubs)
+			if = {
+				limit = {
+					ateoe_epi_is_on_trade_route_trigger = yes
+					port = yes
+					NOT = { has_province_modifier = ateoe_epi_trade_collapse }
+					OR = {
+						has_disease = yes
+						has_province_modifier = depopulated_2
+						has_province_modifier = depopulated_3
+					}
+					any_neighbor_province = {
+						ateoe_epi_is_on_trade_route_trigger = yes
+						OR = {
+							has_disease = yes
+							has_province_modifier = depopulated_2
+							has_province_modifier = depopulated_3
+						}
+					}
+				}
+				random = {
+					chance = 20
+					add_province_modifier = { name = ateoe_epi_trade_collapse years = 2 }
+				}
+			}
+		}
+
+		# 3. Seasonal Malaria Spleen flare-up check (mild monsoon fever penalty for spleen carriers)
+		if = {
+			limit = {
+				trait = ateoe_malarial_spleen
+				has_global_flag = ateoe_clim_strong_monsoon
+				NOT = { has_character_modifier = ateoe_epi_spleen_flare }
+			}
+			random = {
+				chance = 25
+				add_character_modifier = { name = ateoe_epi_spleen_flare months = 4 }
+			}
+		}
+	}
+}

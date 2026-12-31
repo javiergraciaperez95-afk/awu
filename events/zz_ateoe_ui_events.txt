@@ -1,0 +1,367 @@
+# ATEO Expanded - UI Coordinator Events (zz_ateoe_ui_*)
+# Standalone self-portrait right-click menus for CK3 mechanics:
+# 2: Ruler Standing & Royal Court
+# 3: Grand Activities & Travels
+# 4: Dynasty, Legends & Culture
+# 5: Regional Struggles & Imperial Merit
+
+namespace = ateoe_ui
+
+# ==============================================================================
+# 2: RULER STANDING & ROYAL COURT
+# ==============================================================================
+
+character_event = {
+	id = ateoe_ui.2
+	title = ateoe_ui_2_t
+	desc = ateoe_ui_2_d
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	immediate = {
+		ateoe_ck3_init_standing_effect = yes
+		change_variable = { which = ateoe_ck3_stress value = 0 }
+		change_variable = { which = ateoe_ck3_dread value = 0 }
+		change_variable = { which = ateoe_ck3_legit value = 0 }
+	}
+
+	option = {
+		name = ateoe_ui_2_o1
+		trigger = {
+			is_playable = yes
+			is_landed = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+		custom_tooltip = { text = ateoe_ui_2_o1_tt }
+		hidden_tooltip = {
+			ateoe_ck3_sync_standing_effect = yes
+			character_event = { id = ateoe_ck3_core.200 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ui_2_o2
+		trigger = {
+			is_playable = yes
+			is_landed = yes
+			is_adult = yes
+			OR = {
+				independent = yes
+				higher_real_tier_than = DUKE
+			}
+			NOT = { has_character_modifier = ateoe_ck3_crowned }
+			NOT = { trait = crowned_by_priest }
+			NOT = { trait = crowned_by_bishop }
+			NOT = { trait = crowned_by_pope }
+			NOT = { trait = crowned_by_myself }
+			NOT = { trait = crowned_by_priest_rd }
+			NOT = { trait = crowned_by_bishop_rd }
+			NOT = { trait = crowned_by_pope_rd }
+			NOT = {
+				AND = {
+					has_dlc = "Holy Fury"
+					religion = catholic
+					is_feudal = yes
+					higher_real_tier_than = DUKE
+					is_vice_royalty = no
+					NOT = { government = order_government }
+				}
+			}
+			war = no
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			wealth = 75
+			NOT = { has_character_flag = ateoe_ck3_coronation_active }
+			NOT = { has_character_flag = flag_preparing_coronation }
+		}
+		set_character_flag = ateoe_ck3_coronation_active
+		custom_tooltip = { text = ateoe_ui_2_o2_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_core.300 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ui_2_o3
+		trigger = {
+			is_playable = yes
+			is_adult = yes
+			OR = {
+				higher_tier_than = DUKE
+				AND = {
+					tier = DUKE
+					independent = yes
+				}
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+			NOT = { has_character_modifier = ateoe_ck3_traveling }
+			NOT = { has_character_flag = ateoe_ck3_holding_court }
+		}
+		custom_tooltip = { text = ateoe_ui_2_o3_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.1 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ui_2_o4
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ==============================================================================
+# 3: GRAND ACTIVITIES & TRAVELS
+# ==============================================================================
+
+character_event = {
+	id = ateoe_ui.3
+	title = ateoe_ui_3_t
+	desc = ateoe_ui_3_d
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	immediate = {
+		ateoe_ck3_init_standing_effect = yes
+		change_variable = { which = ateoe_ck3_stress value = 0 }
+	}
+
+	option = {
+		name = ateoe_ui_3_o1
+		trigger = {
+			is_playable = yes
+			is_adult = yes
+			war = no
+			in_command = no
+			prisoner = no
+			NOT = { trait = incapable }
+			NOT = { has_character_modifier = ateoe_ck3_traveling }
+		}
+		custom_tooltip = { text = ateoe_ui_3_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.2 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ui_3_o2
+		trigger = {
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+		custom_tooltip = { text = ateoe_ui_3_o2_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_struggle.150 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ui_3_o3
+		trigger = {
+			is_playable = yes
+			is_landed = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			NOT = { has_character_modifier = ateoe_ck3_relief_cd }
+			check_variable = { which = ateoe_ck3_stress value = 20 }
+		}
+		custom_tooltip = { text = ateoe_ui_3_o3_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_core.201 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ui_3_o4
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ==============================================================================
+# 4: DYNASTY, LEGENDS & CULTURE
+# ==============================================================================
+
+character_event = {
+	id = ateoe_ui.4
+	title = ateoe_ui_4_t
+	desc = ateoe_ui_4_d
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	immediate = {
+		ateoe_ck3_init_standing_effect = yes
+		change_variable = { which = ateoe_ck3_renown value = 0 }
+		change_variable = { which = ateoe_ck3_trad_count value = 0 }
+	}
+
+	option = {
+		name = ateoe_ui_4_o1
+		trigger = {
+			is_playable = yes
+			is_landed = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+		custom_tooltip = { text = ateoe_ui_4_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_dynasty.10 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ui_4_o2
+		trigger = {
+			is_playable = yes
+			is_landed = yes
+			is_adult = yes
+			OR = {
+				higher_tier_than = DUKE
+				AND = {
+					tier = DUKE
+					independent = yes
+				}
+			}
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+		custom_tooltip = { text = ateoe_ui_4_o2_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_dynasty.50 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ui_4_o3
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ==============================================================================
+# 5: REGIONAL STRUGGLES & IMPERIAL MERIT
+# ==============================================================================
+
+character_event = {
+	id = ateoe_ui.5
+	title = ateoe_ui_5_t
+	desc = ateoe_ui_5_d
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	immediate = {
+		ateoe_ck3_init_standing_effect = yes
+	}
+
+	option = {
+		name = ateoe_ui_5_o1
+		trigger = {
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			NOT = { has_global_flag = ateoe_ck3_straits_ended }
+			OR = {
+				capital_scope = {
+					OR = {
+						region = custom_pennisular_malaysia
+						region = custom_sumatra
+						region = custom_singapura
+						region = world_indochina
+						region = world_the_philippines
+					}
+				}
+				culture_group = malayan
+				culture_group = nusantaran
+				culture_group = chamic
+				culture_group = dayak
+				culture_group = sulawesi
+				culture_group = maluku
+				culture_group = timor
+				culture_group = philippine
+				culture_group = barrier_batak
+			}
+		}
+		custom_tooltip = { text = ateoe_ui_5_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_struggle.10 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ui_5_o2
+		trigger = {
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			NOT = { has_global_flag = ateoe_ck3_mandate_ended }
+			OR = {
+				capital_scope = { region = world_old_china }
+				culture_group = han
+				government = chinese_imperial_government
+				government = chinese_mandate_government
+				government = sinic_bureaucracy_government
+				government = vanguard_party_government
+				government = industrial_syndicate_government
+				government = five_yuan_republic_government
+			}
+		}
+		custom_tooltip = { text = ateoe_ui_5_o2_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_struggle.60 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ui_5_o3
+		trigger = {
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			OR = {
+				government = sinic_bureaucracy_government
+				government = vanguard_party_government
+				government = industrial_syndicate_government
+				government = five_yuan_republic_government
+				government = chinese_mandate_government
+				government = chinese_imperial_government
+				government = mandala_government
+				government = ritsuryo_government
+				government = sarkari_collectorate_government
+				higher_tier_than = KING
+			}
+		}
+		custom_tooltip = { text = ateoe_ui_5_o3_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_struggle.100 }
+		}
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = ateoe_ui_5_o4
+		ai_chance = { factor = 1 }
+	}
+}

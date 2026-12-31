@@ -1,0 +1,2354 @@
+# ATEO Expanded - Living-World Event Director & 18 Once-Per-Reign Narrative Scenes (zz_ateoe_living_*)
+# 1:       Director of Living-World Pace (on_yearly_pulse, player-only peacetime gatekeeper)
+# 101-118: 18 unique once-per-reign scenes (ateoe_living_seen_01..18) with dedicated paintings
+#          GFX_evt_ateoe_living_01..18, smoothly bridging live realm situations into CK3,
+#          Casa de Contratacion, and Old-World Ruins mechanics.
+
+namespace = ateoe_living
+
+# ==============================================================================
+# 1: DIRECTOR OF LIVING-WORLD PACE
+# ==============================================================================
+
+character_event = {
+	id = ateoe_living.1
+	only_rulers = yes
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+	ai = no
+
+	min_age = 16
+	prisoner = no
+	capable_only = yes
+	war = no
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		war = no
+		prisoner = no
+		in_command = no
+		NOT = { trait = incapable }
+		is_inaccessible_trigger = no
+		NOT = { has_character_modifier = ateoe_living_pace_cd }
+		NOT = { has_character_modifier = ateoe_ck3_traveling }
+		NOT = { has_character_modifier = ateoe_ck3_wandering_expedition }
+		NOT = { has_character_flag = ateoe_ck3_holding_court }
+		NOT = { has_character_flag = ateoe_ck3_coronation_active }
+	}
+
+	immediate = {
+		ateoe_ck3_init_standing_effect = yes
+		random = {
+			chance = 60
+			random_list = {
+				# 101: The Restless Scion
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_character_flag = ateoe_living_seen_01
+							has_character_modifier = ateoe_ck3_scion_cd
+							NOR = {
+								any_child = {
+									age = 18
+									is_alive = yes
+									is_ruler = no
+									prisoner = no
+									in_command = no
+									NOT = { trait = incapable }
+									NOT = { has_character_modifier = ateoe_ck3_errant_scion }
+								}
+								any_sibling = {
+									age = 18
+									is_alive = yes
+									is_ruler = no
+									prisoner = no
+									in_command = no
+									NOT = { trait = incapable }
+									NOT = { has_character_modifier = ateoe_ck3_errant_scion }
+								}
+							}
+						}
+					}
+					add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+					character_event = { id = ateoe_living.101 days = 30 random = 90 }
+				}
+
+				# 102: A Vassal Demands Terms
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_character_flag = ateoe_living_seen_02
+							NOT = {
+								any_vassal = {
+									is_playable = yes
+									is_alive = yes
+									is_adult = yes
+									prisoner = no
+									NOT = { opinion = { who = ROOT value = 25 } }
+									NOT = { has_character_modifier = ateoe_ck3_contract_cd }
+								}
+							}
+						}
+					}
+					add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+					character_event = { id = ateoe_living.102 days = 30 random = 90 }
+				}
+
+				# 103: The Whispered Ledger
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_character_flag = ateoe_living_seen_03
+							has_character_modifier = ateoe_ck3_find_secrets_cd
+							NOR = {
+								any_vassal = {
+									is_alive = yes
+									age = 16
+									NOT = { character = ROOT }
+									NOT = { owes_favor_to = ROOT }
+									NOT = { has_opinion_modifier = { who = ROOT modifier = opinion_ateoe_ck3_strong_hook } }
+								}
+								any_rival = {
+									is_alive = yes
+									age = 16
+									same_realm = ROOT
+									NOT = { character = ROOT }
+									NOT = { owes_favor_to = ROOT }
+									NOT = { has_opinion_modifier = { who = ROOT modifier = opinion_ateoe_ck3_strong_hook } }
+								}
+							}
+						}
+					}
+					add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+					character_event = { id = ateoe_living.103 days = 30 random = 90 }
+				}
+
+				# 104: Pledge of a Young Ward
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_character_flag = ateoe_living_seen_04
+							any_courtier = {
+								count = 5
+								has_minor_title = title_ateoe_ck3_hostage
+							}
+							NOR = {
+								any_vassal = {
+									is_playable = yes
+									is_alive = yes
+									NOT = { war_with = ROOT }
+									NOT = { opinion = { who = ROOT value = 15 } }
+									NOT = { has_character_modifier = ateoe_ck3_hostage_cd }
+									any_child = {
+										is_alive = yes
+										age = 6
+										NOT = { age = 16 }
+										is_ruler = no
+										prisoner = no
+										NOT = { has_minor_title = title_ateoe_ck3_hostage }
+									}
+								}
+								any_rival = {
+									is_ruler = yes
+									is_alive = yes
+									NOT = { war_with = ROOT }
+									NOT = { has_character_modifier = ateoe_ck3_hostage_cd }
+									any_child = {
+										is_alive = yes
+										age = 6
+										NOT = { age = 16 }
+										is_ruler = no
+										prisoner = no
+										NOT = { has_minor_title = title_ateoe_ck3_hostage }
+									}
+								}
+							}
+						}
+					}
+					add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+					character_event = { id = ateoe_living.104 days = 30 random = 90 }
+				}
+
+				# 105: Petitioners at the Outer Gate
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_character_flag = ateoe_living_seen_05
+							has_character_modifier = ateoe_ck3_hold_court_cd
+							has_character_flag = ateoe_ck3_holding_court
+							NOT = { wealth = 25 }
+							NOR = {
+								higher_tier_than = DUKE
+								AND = {
+									tier = DUKE
+									independent = yes
+								}
+							}
+						}
+					}
+					add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+					character_event = { id = ateoe_living.105 days = 30 random = 90 }
+				}
+
+				# 106: The Traveling Masterpiece
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_character_flag = ateoe_living_seen_06
+							has_character_modifier = ateoe_ck3_artisan_cd
+							has_character_flag = ateoe_ck3_artisan_active
+							NOR = {
+								has_character_modifier = ateoe_ck3_grandeur_2
+								has_character_modifier = ateoe_ck3_grandeur_3
+								has_character_modifier = ateoe_ck3_grandeur_4
+								wealth = 80
+							}
+						}
+					}
+					add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+					character_event = { id = ateoe_living.106 days = 30 random = 90 }
+				}
+
+				# 107: Roads That Forget Your Name
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_character_flag = ateoe_living_seen_07
+							has_character_modifier = ateoe_ck3_tour_cd
+							NOT = { wealth = 75 }
+							NOT = {
+								any_vassal = {
+									count = 2
+									is_playable = yes
+									is_adult = yes
+									prisoner = no
+								}
+							}
+						}
+					}
+					add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+					character_event = { id = ateoe_living.107 days = 30 random = 90 }
+				}
+
+				# 108: The Unsung Chronicle
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_character_flag = ateoe_living_seen_08
+							has_character_modifier = ateoe_ck3_legend_stage_1
+							has_character_modifier = ateoe_ck3_legend_stage_2
+							has_character_modifier = ateoe_ck3_legend_stage_3
+							has_character_modifier = ateoe_ck3_legend_complete
+							has_character_modifier = ateoe_ck3_legend_cd
+							NOT = { prestige = 250 }
+						}
+					}
+					add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+					character_event = { id = ateoe_living.108 days = 30 random = 90 }
+				}
+
+				# 109: Echoes of the Ancestors
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_character_flag = ateoe_living_seen_09
+							NOT = { check_variable = { which = ateoe_ck3_renown value = 25 } }
+						}
+					}
+					add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+					character_event = { id = ateoe_living.109 days = 30 random = 90 }
+				}
+
+				# 110: Two Tongues in One Market
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_character_flag = ateoe_living_seen_10
+							NOR = {
+								higher_tier_than = DUKE
+								AND = {
+									tier = DUKE
+									independent = yes
+								}
+							}
+							NOT = {
+								any_demesne_province = {
+									NOT = { culture = ROOT }
+								}
+							}
+						}
+					}
+					add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+					character_event = { id = ateoe_living.110 days = 30 random = 90 }
+				}
+
+				# 111: A Blade Seeking a Banner
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_character_flag = ateoe_living_seen_11
+							AND = {
+								any_courtier = { has_minor_title = title_ateoe_ck3_acclaimed_blade }
+								any_courtier = { has_minor_title = title_ateoe_ck3_acclaimed_vanguard }
+							}
+							NOT = {
+								any_courtier = {
+									is_alive = yes
+									is_ruler = no
+									is_adult = yes
+									prisoner = no
+									NOT = { trait = incapable }
+									martial = 12
+									NOT = { has_minor_title = title_ateoe_ck3_acclaimed_blade }
+									NOT = { has_minor_title = title_ateoe_ck3_acclaimed_vanguard }
+									OR = {
+										male_can_hold_minor_title_trigger = yes
+										female_can_hold_minor_commander_title_trigger = yes
+										martial = 15
+										liege = {
+											OR = {
+												has_law = status_of_women_3
+												has_law = status_of_women_4
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+					add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+					character_event = { id = ateoe_living.111 days = 30 random = 90 }
+				}
+
+				# 112: The Weight of the Crown
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_character_flag = ateoe_living_seen_12
+							has_character_modifier = ateoe_ck3_relief_cd
+							NOT = { check_variable = { which = ateoe_ck3_stress value = 60 } }
+						}
+					}
+					add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+					character_event = { id = ateoe_living.112 days = 30 random = 90 }
+				}
+
+				# 113: The Uncrowned Throne
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_character_flag = ateoe_living_seen_13
+							NOT = { wealth = 75 }
+							NOR = {
+								independent = yes
+								higher_real_tier_than = DUKE
+							}
+							has_character_modifier = ateoe_ck3_crowned
+							trait = crowned_by_priest
+							trait = crowned_by_bishop
+							trait = crowned_by_pope
+							trait = crowned_by_myself
+							trait = crowned_by_priest_rd
+							trait = crowned_by_bishop_rd
+							trait = crowned_by_pope_rd
+							has_character_flag = ateoe_ck3_coronation_active
+							has_character_flag = flag_preparing_coronation
+							AND = {
+								has_dlc = "Holy Fury"
+								religion = catholic
+								is_feudal = yes
+								higher_real_tier_than = DUKE
+								is_vice_royalty = no
+								NOT = { government = order_government }
+							}
+						}
+					}
+					add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+					character_event = { id = ateoe_living.113 days = 30 random = 90 }
+				}
+
+				# 114: Whisper of a Blood Debt
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_character_flag = ateoe_living_seen_14
+							has_character_modifier = ateoe_ck3_house_feud
+							has_character_modifier = ateoe_ck3_feud_cd
+							NOT = {
+								any_rival = {
+									is_alive = yes
+									is_ruler = yes
+									is_adult = yes
+									NOT = { dynasty = ROOT }
+									NOT = { has_character_modifier = ateoe_ck3_house_feud }
+								}
+							}
+						}
+					}
+					add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+					character_event = { id = ateoe_living.114 days = 30 random = 90 }
+				}
+
+				# 115: Sails Across the Narrow Sea
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_character_flag = ateoe_living_seen_15
+							has_global_flag = ateoe_ck3_straits_ended
+							NOR = {
+								capital_scope = {
+									OR = {
+										region = custom_pennisular_malaysia
+										region = custom_sumatra
+										region = custom_singapura
+										region = world_indochina
+										region = world_the_philippines
+									}
+								}
+								culture_group = malayan
+								culture_group = nusantaran
+								culture_group = chamic
+								culture_group = dayak
+								culture_group = sulawesi
+								culture_group = maluku
+								culture_group = timor
+								culture_group = philippine
+								culture_group = barrier_batak
+							}
+						}
+					}
+					add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+					character_event = { id = ateoe_living.115 days = 30 random = 90 }
+				}
+
+				# 116: Ink, Seals and the Fractured Mandate
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_character_flag = ateoe_living_seen_16
+							NOR = {
+								AND = {
+									NOT = { has_global_flag = ateoe_ck3_mandate_ended }
+									OR = {
+										capital_scope = { region = world_old_china }
+										culture_group = han
+										government = chinese_imperial_government
+										government = chinese_mandate_government
+										government = sinic_bureaucracy_government
+										government = vanguard_party_government
+										government = industrial_syndicate_government
+										government = five_yuan_republic_government
+									}
+								}
+								government = sinic_bureaucracy_government
+								government = vanguard_party_government
+								government = industrial_syndicate_government
+								government = five_yuan_republic_government
+								government = chinese_mandate_government
+								government = chinese_imperial_government
+								government = mandala_government
+								government = ritsuryo_government
+								government = sarkari_collectorate_government
+								higher_tier_than = KING
+							}
+						}
+					}
+					add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+					character_event = { id = ateoe_living.116 days = 30 random = 90 }
+				}
+
+				# 117: A Sealed Crate from the Casa
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_character_flag = ateoe_living_seen_17
+							NOT = { has_dlc = "Jade Dragon" }
+							NOT = { any_demesne_province = { is_coastal = yes } }
+							offmap_china = {
+								OR = {
+									has_policy = china_isolationist
+									has_status = china_famine
+								}
+							}
+						}
+					}
+					add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+					character_event = { id = ateoe_living.117 days = 30 random = 90 }
+				}
+
+				# 118: Concrete Beneath the Roots
+				10 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_character_flag = ateoe_living_seen_18
+							NOT = { wealth = 40 }
+							has_character_modifier = ateoe_ruins_busy
+							NOT = {
+								any_realm_province = {
+									NOT = { has_province_modifier = ateoe_ruins_cd }
+									NOT = { has_province_modifier = ateoe_ruins_underway }
+								}
+							}
+						}
+					}
+					add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+					character_event = { id = ateoe_living.118 days = 30 random = 90 }
+				}
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# 101: THE RESTLESS SCION (Errant Scion bridge)
+# ==============================================================================
+
+character_event = {
+	id = ateoe_living.101
+	title = ateoe_living_101_t
+	desc = ateoe_living_101_desc
+	picture = GFX_evt_ateoe_living_01
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		set_character_flag = ateoe_living_seen_01
+		remove_character_modifier = ateoe_living_pace_cd
+		add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+		ateoe_ck3_init_standing_effect = yes
+		if = {
+			limit = {
+				any_child = {
+					age = 18
+					is_alive = yes
+					is_ruler = no
+					prisoner = no
+					in_command = no
+					NOT = { trait = incapable }
+					NOT = { has_character_modifier = ateoe_ck3_errant_scion }
+				}
+			}
+			random_child = {
+				limit = {
+					age = 18
+					is_alive = yes
+					is_ruler = no
+					prisoner = no
+					in_command = no
+					NOT = { trait = incapable }
+					NOT = { has_character_modifier = ateoe_ck3_errant_scion }
+				}
+				save_event_target_as = ateoe_living_scion
+			}
+		}
+		else_if = {
+			limit = {
+				any_sibling = {
+					age = 18
+					is_alive = yes
+					is_ruler = no
+					prisoner = no
+					in_command = no
+					NOT = { trait = incapable }
+					NOT = { has_character_modifier = ateoe_ck3_errant_scion }
+				}
+			}
+			random_sibling = {
+				limit = {
+					age = 18
+					is_alive = yes
+					is_ruler = no
+					prisoner = no
+					in_command = no
+					NOT = { trait = incapable }
+					NOT = { has_character_modifier = ateoe_ck3_errant_scion }
+				}
+				save_event_target_as = ateoe_living_scion
+			}
+		}
+		else_if = {
+			limit = { any_courtier = { is_alive = yes is_adult = yes prisoner = no } }
+			random_courtier = {
+				limit = { is_alive = yes is_adult = yes prisoner = no }
+				save_event_target_as = ateoe_living_scion
+			}
+		}
+		else = {
+			save_event_target_as = ateoe_living_scion
+		}
+	}
+
+	option = {
+		name = ateoe_living_101_o1
+		trigger = {
+			wealth = 40
+			NOT = { has_character_modifier = ateoe_ck3_scion_cd }
+			event_target:ateoe_living_scion = {
+				is_alive = yes
+				is_ruler = no
+				prisoner = no
+				in_command = no
+				NOT = { trait = incapable }
+				NOT = { has_character_modifier = ateoe_ck3_errant_scion }
+				OR = {
+					is_child_of = ROOT
+					sibling = ROOT
+				}
+			}
+		}
+		wealth = -40
+		add_character_modifier = { name = ateoe_ck3_scion_cd years = 5 hidden = yes }
+		event_target:ateoe_living_scion = {
+			set_character_flag = ateoe_ck3_scion_abroad
+			add_character_modifier = { name = ateoe_ck3_errant_scion days = 1095 }
+			hidden_tooltip = {
+				character_event = { id = ateoe_ck3_struggle.154 days = 1095 }
+			}
+		}
+		custom_tooltip = { text = ateoe_living_101_o1_tt }
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_living_101_o2
+		remove_character_modifier = ateoe_living_quiet_council
+		add_character_modifier = { name = ateoe_living_quiet_council years = 5 }
+		if = {
+			limit = {
+				event_target:ateoe_living_scion = {
+					is_alive = yes
+					NOT = { character = ROOT }
+				}
+			}
+			event_target:ateoe_living_scion = {
+				change_stewardship = 1
+				opinion = { who = ROOT modifier = opinion_disgruntled years = 3 }
+			}
+		}
+		custom_tooltip = { text = ateoe_living_stress_up_8_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = 8 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_living_101_o3
+		prestige = 35
+		if = {
+			limit = {
+				event_target:ateoe_living_scion = {
+					is_alive = yes
+					NOT = { character = ROOT }
+				}
+			}
+			event_target:ateoe_living_scion = {
+				opinion = { who = ROOT modifier = opinion_glad years = 5 }
+			}
+		}
+		custom_tooltip = { text = ateoe_living_stress_down_10_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = -10 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+# ==============================================================================
+# 102: A VASSAL DEMANDS TERMS (Vassal Contract bridge)
+# ==============================================================================
+
+character_event = {
+	id = ateoe_living.102
+	title = ateoe_living_102_t
+	desc = ateoe_living_102_desc
+	picture = GFX_evt_ateoe_living_02
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		set_character_flag = ateoe_living_seen_02
+		remove_character_modifier = ateoe_living_pace_cd
+		add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+		ateoe_ck3_init_standing_effect = yes
+		if = {
+			limit = {
+				any_vassal = {
+					is_playable = yes
+					is_alive = yes
+					is_adult = yes
+					prisoner = no
+					NOT = { opinion = { who = ROOT value = 25 } }
+					NOT = { has_character_modifier = ateoe_ck3_contract_cd }
+				}
+			}
+			random_vassal = {
+				limit = {
+					is_playable = yes
+					is_alive = yes
+					is_adult = yes
+					prisoner = no
+					NOT = { opinion = { who = ROOT value = 25 } }
+					NOT = { has_character_modifier = ateoe_ck3_contract_cd }
+				}
+				save_event_target_as = ateoe_living_vassal
+			}
+		}
+		else_if = {
+			limit = { any_vassal = { is_playable = yes is_alive = yes } }
+			random_vassal = {
+				limit = { is_playable = yes is_alive = yes }
+				save_event_target_as = ateoe_living_vassal
+			}
+		}
+		else_if = {
+			limit = { any_vassal = { is_alive = yes } }
+			random_vassal = {
+				limit = { is_alive = yes }
+				save_event_target_as = ateoe_living_vassal
+			}
+		}
+		else = {
+			save_event_target_as = ateoe_living_vassal
+		}
+	}
+
+	option = {
+		name = ateoe_living_102_o1
+		trigger = {
+			event_target:ateoe_living_vassal = {
+				is_alive = yes
+				is_playable = yes
+				is_vassal_or_below = ROOT
+				NOT = { character = ROOT }
+				NOT = { has_character_modifier = ateoe_ck3_contract_cd }
+			}
+		}
+		event_target:ateoe_living_vassal = {
+			save_event_target_as = ateoe_contract_vassal
+			remove_character_modifier = ateoe_ck3_contract_cd
+			add_character_modifier = { name = ateoe_ck3_contract_cd years = 10 hidden = yes }
+		}
+		custom_tooltip = { text = ateoe_living_102_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_diplo.30 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_living_102_o2
+		trigger = {
+			check_variable = { which = ateoe_ck3_dread value = 40 }
+			event_target:ateoe_living_vassal = {
+				is_alive = yes
+				NOT = { character = ROOT }
+			}
+		}
+		if = {
+			limit = {
+				event_target:ateoe_living_vassal = {
+					NOT = { owes_favor_to = ROOT }
+					NOT = { trait = brave }
+				}
+			}
+			add_favor = event_target:ateoe_living_vassal
+			event_target:ateoe_living_vassal = {
+				opinion = { who = ROOT modifier = opinion_threatened_me years = 5 }
+			}
+		}
+		else = {
+			event_target:ateoe_living_vassal = {
+				opinion = { who = ROOT modifier = opinion_scared_into_submission years = 5 }
+			}
+		}
+		custom_tooltip = { text = ateoe_living_dread_up_8_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 8 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_living_102_o3
+		trigger = {
+			wealth = 30
+			event_target:ateoe_living_vassal = {
+				is_alive = yes
+				NOT = { character = ROOT }
+			}
+		}
+		wealth = -30
+		event_target:ateoe_living_vassal = {
+			wealth = 30
+			opinion = { who = ROOT modifier = opinion_glad years = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_living_102_o4
+		prestige = 25
+		if = {
+			limit = {
+				event_target:ateoe_living_vassal = {
+					is_alive = yes
+					NOT = { character = ROOT }
+				}
+			}
+			event_target:ateoe_living_vassal = {
+				opinion = { who = ROOT modifier = opinion_disgruntled years = 4 }
+			}
+		}
+		custom_tooltip = { text = ateoe_living_dread_up_5_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 5 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ==============================================================================
+# 103: THE WHISPERED LEDGER (Find Secrets bridge)
+# ==============================================================================
+
+character_event = {
+	id = ateoe_living.103
+	title = ateoe_living_103_t
+	desc = ateoe_living_103_desc
+	picture = GFX_evt_ateoe_living_03
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		set_character_flag = ateoe_living_seen_03
+		remove_character_modifier = ateoe_living_pace_cd
+		add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+		ateoe_ck3_init_standing_effect = yes
+		if = {
+			limit = {
+				any_rival = {
+					is_alive = yes
+					age = 16
+					same_realm = ROOT
+					NOT = { character = ROOT }
+					NOT = { owes_favor_to = ROOT }
+					NOT = { has_opinion_modifier = { who = ROOT modifier = opinion_ateoe_ck3_strong_hook } }
+				}
+			}
+			random_rival = {
+				limit = {
+					is_alive = yes
+					age = 16
+					same_realm = ROOT
+					NOT = { character = ROOT }
+					NOT = { owes_favor_to = ROOT }
+					NOT = { has_opinion_modifier = { who = ROOT modifier = opinion_ateoe_ck3_strong_hook } }
+				}
+				save_event_target_as = ateoe_living_suspect
+			}
+		}
+		else_if = {
+			limit = {
+				any_vassal = {
+					is_alive = yes
+					age = 16
+					NOT = { character = ROOT }
+					NOT = { owes_favor_to = ROOT }
+					NOT = { has_opinion_modifier = { who = ROOT modifier = opinion_ateoe_ck3_strong_hook } }
+				}
+			}
+			random_vassal = {
+				limit = {
+					is_alive = yes
+					age = 16
+					NOT = { character = ROOT }
+					NOT = { owes_favor_to = ROOT }
+					NOT = { has_opinion_modifier = { who = ROOT modifier = opinion_ateoe_ck3_strong_hook } }
+				}
+				save_event_target_as = ateoe_living_suspect
+			}
+		}
+		else_if = {
+			limit = { any_realm_character = { is_alive = yes age = 16 NOT = { character = ROOT } } }
+			random_realm_character = {
+				limit = { is_alive = yes age = 16 NOT = { character = ROOT } }
+				save_event_target_as = ateoe_living_suspect
+			}
+		}
+		else = {
+			save_event_target_as = ateoe_living_suspect
+		}
+	}
+
+	option = {
+		name = ateoe_living_103_o1
+		trigger = {
+			wealth = 15
+			NOT = { has_character_modifier = ateoe_ck3_find_secrets_cd }
+			event_target:ateoe_living_suspect = {
+				is_alive = yes
+				NOT = { character = ROOT }
+			}
+		}
+		wealth = -15
+		remove_character_modifier = ateoe_ck3_find_secrets_cd
+		add_character_modifier = { name = ateoe_ck3_find_secrets_cd years = 4 hidden = yes }
+		event_target:ateoe_living_suspect = {
+			save_event_target_as = ateoe_secret_target
+		}
+		custom_tooltip = { text = ateoe_living_103_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_diplo.10 days = 7 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_living_103_o2
+		custom_tooltip = { text = ateoe_living_103_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = -12 }
+			change_variable = { which = ateoe_ck3_legit value = 5 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_living_103_o3
+		wealth = 35
+		if = {
+			limit = {
+				event_target:ateoe_living_suspect = {
+					is_alive = yes
+					NOT = { character = ROOT }
+				}
+			}
+			event_target:ateoe_living_suspect = {
+				opinion = { who = ROOT modifier = opinion_glad years = 3 }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ==============================================================================
+# 104: PLEDGE OF A YOUNG WARD (Diplomatic Hostage bridge)
+# ==============================================================================
+
+character_event = {
+	id = ateoe_living.104
+	title = ateoe_living_104_t
+	desc = ateoe_living_104_desc
+	picture = GFX_evt_ateoe_living_04
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		set_character_flag = ateoe_living_seen_04
+		remove_character_modifier = ateoe_living_pace_cd
+		add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+		ateoe_ck3_init_standing_effect = yes
+		if = {
+			limit = {
+				any_vassal = {
+					is_playable = yes
+					is_alive = yes
+					NOT = { war_with = ROOT }
+					NOT = { opinion = { who = ROOT value = 15 } }
+					NOT = { has_character_modifier = ateoe_ck3_hostage_cd }
+					any_child = {
+						is_alive = yes
+						age = 6
+						NOT = { age = 16 }
+						is_ruler = no
+						prisoner = no
+						NOT = { has_minor_title = title_ateoe_ck3_hostage }
+					}
+				}
+			}
+			random_vassal = {
+				limit = {
+					is_playable = yes
+					is_alive = yes
+					NOT = { war_with = ROOT }
+					NOT = { opinion = { who = ROOT value = 15 } }
+					NOT = { has_character_modifier = ateoe_ck3_hostage_cd }
+					any_child = {
+						is_alive = yes
+						age = 6
+						NOT = { age = 16 }
+						is_ruler = no
+						prisoner = no
+						NOT = { has_minor_title = title_ateoe_ck3_hostage }
+					}
+				}
+				save_event_target_as = ateoe_living_parent
+			}
+		}
+		else_if = {
+			limit = {
+				any_rival = {
+					is_ruler = yes
+					is_alive = yes
+					NOT = { war_with = ROOT }
+					NOT = { has_character_modifier = ateoe_ck3_hostage_cd }
+					any_child = {
+						is_alive = yes
+						age = 6
+						NOT = { age = 16 }
+						is_ruler = no
+						prisoner = no
+						NOT = { has_minor_title = title_ateoe_ck3_hostage }
+					}
+				}
+			}
+			random_rival = {
+				limit = {
+					is_ruler = yes
+					is_alive = yes
+					NOT = { war_with = ROOT }
+					NOT = { has_character_modifier = ateoe_ck3_hostage_cd }
+					any_child = {
+						is_alive = yes
+						age = 6
+						NOT = { age = 16 }
+						is_ruler = no
+						prisoner = no
+						NOT = { has_minor_title = title_ateoe_ck3_hostage }
+					}
+				}
+				save_event_target_as = ateoe_living_parent
+			}
+		}
+		else_if = {
+			limit = {
+				any_vassal = {
+					is_ruler = yes
+					is_alive = yes
+					any_child = {
+						is_alive = yes
+						age = 6
+						NOT = { age = 16 }
+						is_ruler = no
+						prisoner = no
+						NOT = { has_minor_title = title_ateoe_ck3_hostage }
+					}
+				}
+			}
+			random_vassal = {
+				limit = {
+					is_ruler = yes
+					is_alive = yes
+					any_child = {
+						is_alive = yes
+						age = 6
+						NOT = { age = 16 }
+						is_ruler = no
+						prisoner = no
+						NOT = { has_minor_title = title_ateoe_ck3_hostage }
+					}
+				}
+				save_event_target_as = ateoe_living_parent
+			}
+		}
+		else_if = {
+			limit = { any_vassal = { is_alive = yes } }
+			random_vassal = {
+				limit = { is_alive = yes }
+				save_event_target_as = ateoe_living_parent
+			}
+		}
+		else = {
+			save_event_target_as = ateoe_living_parent
+		}
+	}
+
+	option = {
+		name = ateoe_living_104_o1
+		trigger = {
+			NOT = {
+				any_courtier = {
+					count = 5
+					has_minor_title = title_ateoe_ck3_hostage
+				}
+			}
+			event_target:ateoe_living_parent = {
+				is_alive = yes
+				is_ruler = yes
+				NOT = { character = ROOT }
+				NOT = { war_with = ROOT }
+				NOT = { has_character_modifier = ateoe_ck3_hostage_cd }
+				any_child = {
+					is_alive = yes
+					age = 6
+					NOT = { age = 16 }
+					is_ruler = no
+					prisoner = no
+					NOT = { has_minor_title = title_ateoe_ck3_hostage }
+				}
+			}
+		}
+		prestige = -25
+		save_event_target_as = ateoe_hostage_demander
+		event_target:ateoe_living_parent = {
+			remove_character_modifier = ateoe_ck3_hostage_cd
+			add_character_modifier = { name = ateoe_ck3_hostage_cd years = 10 hidden = yes }
+			hidden_tooltip = {
+				character_event = { id = ateoe_ck3_diplo.40 days = 5 }
+			}
+		}
+		custom_tooltip = { text = ateoe_living_104_o1_tt }
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_living_104_o2
+		if = {
+			limit = {
+				event_target:ateoe_living_parent = {
+					is_alive = yes
+					NOT = { character = ROOT }
+				}
+			}
+			event_target:ateoe_living_parent = {
+				opinion = { who = ROOT modifier = opinion_happy years = 5 }
+			}
+		}
+		custom_tooltip = { text = ateoe_living_legit_up_6_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 6 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_living_104_o3
+		prestige = 20
+		custom_tooltip = { text = ateoe_living_dread_up_6_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 6 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ==============================================================================
+# 105: PETITIONERS AT THE OUTER GATE (Hold Court bridge)
+# ==============================================================================
+
+character_event = {
+	id = ateoe_living.105
+	title = ateoe_living_105_t
+	desc = ateoe_living_105_desc
+	picture = GFX_evt_ateoe_living_05
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		set_character_flag = ateoe_living_seen_05
+		remove_character_modifier = ateoe_living_pace_cd
+		add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+		ateoe_ck3_init_standing_effect = yes
+	}
+
+	option = {
+		name = ateoe_living_105_o1
+		trigger = {
+			wealth = 25
+			war = no
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			NOT = { has_character_modifier = ateoe_ck3_hold_court_cd }
+			NOT = { has_character_flag = ateoe_ck3_holding_court }
+			NOT = { has_character_modifier = ateoe_ck3_traveling }
+		}
+		wealth = -25
+		remove_character_modifier = ateoe_ck3_hold_court_cd
+		add_character_modifier = { name = ateoe_ck3_hold_court_cd years = 3 hidden = yes }
+		set_character_flag = ateoe_ck3_holding_court
+		set_variable = { which = ateoe_ck3_pet_count value = 0 }
+		clr_character_flag = ateoe_ck3_pet_1
+		clr_character_flag = ateoe_ck3_pet_2
+		clr_character_flag = ateoe_ck3_pet_3
+		clr_character_flag = ateoe_ck3_pet_4
+		clr_character_flag = ateoe_ck3_pet_5
+		clr_character_flag = ateoe_ck3_pet_6
+		clr_character_flag = ateoe_ck3_pet_7
+		clr_character_flag = ateoe_ck3_pet_8
+		custom_tooltip = { text = ateoe_living_105_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.10 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_living_105_o2
+		custom_tooltip = { text = ateoe_living_105_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 3 }
+			change_variable = { which = ateoe_ck3_stress value = -8 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_living_105_o3
+		custom_tooltip = { text = ateoe_living_105_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 10 }
+			change_variable = { which = ateoe_ck3_legit value = -6 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ==============================================================================
+# 106: THE TRAVELING MASTERPIECE (Inspired Artisan bridge)
+# ==============================================================================
+
+character_event = {
+	id = ateoe_living.106
+	title = ateoe_living_106_t
+	desc = ateoe_living_106_desc
+	picture = GFX_evt_ateoe_living_06
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		set_character_flag = ateoe_living_seen_06
+		remove_character_modifier = ateoe_living_pace_cd
+		add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+		ateoe_ck3_init_standing_effect = yes
+	}
+
+	option = {
+		name = ateoe_living_106_o1
+		trigger = {
+			wealth = 75
+			NOT = { has_character_modifier = ateoe_ck3_artisan_cd }
+			NOT = { has_character_flag = ateoe_ck3_artisan_active }
+		}
+		custom_tooltip = { text = ateoe_living_106_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.40 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_living_106_o2
+		trigger = { wealth = 30 }
+		wealth = -30
+		prestige = 40
+		economy_techpoints = 20
+		culture_techpoints = 20
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_living_106_o3
+		prestige = 10
+		custom_tooltip = { text = ateoe_living_stress_down_5_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = -5 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ==============================================================================
+# 107: ROADS THAT FORGET YOUR NAME (Grand Tour bridge)
+# ==============================================================================
+
+character_event = {
+	id = ateoe_living.107
+	title = ateoe_living_107_t
+	desc = ateoe_living_107_desc
+	picture = GFX_evt_ateoe_living_07
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		set_character_flag = ateoe_living_seen_07
+		remove_character_modifier = ateoe_living_pace_cd
+		add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+		ateoe_ck3_init_standing_effect = yes
+	}
+
+	option = {
+		name = ateoe_living_107_o1
+		trigger = {
+			wealth = 75
+			war = no
+			prisoner = no
+			in_command = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			NOT = { has_character_modifier = ateoe_ck3_tour_cd }
+			NOT = { has_character_modifier = ateoe_ck3_traveling }
+			any_vassal = {
+				is_adult = yes
+				is_playable = yes
+				prisoner = no
+			}
+		}
+		custom_tooltip = { text = ateoe_living_107_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_court.100 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_living_107_o2
+		wealth = 50
+		custom_tooltip = { text = ateoe_living_dread_up_5_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 5 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_living_107_o3
+		custom_tooltip = { text = ateoe_living_107_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 8 }
+			change_variable = { which = ateoe_ck3_stress value = -10 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+# ==============================================================================
+# 108: THE UNSUNG CHRONICLE (Dynastic Legend bridge)
+# ==============================================================================
+
+character_event = {
+	id = ateoe_living.108
+	title = ateoe_living_108_t
+	desc = ateoe_living_108_desc
+	picture = GFX_evt_ateoe_living_08
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		set_character_flag = ateoe_living_seen_08
+		remove_character_modifier = ateoe_living_pace_cd
+		add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+		ateoe_ck3_init_standing_effect = yes
+		change_variable = { which = ateoe_ck3_renown value = 0 }
+	}
+
+	option = {
+		name = ateoe_living_108_o1
+		trigger = {
+			NOT = { has_character_modifier = ateoe_ck3_legend_cd }
+			NOT = { has_character_modifier = ateoe_ck3_legend_stage_1 }
+			NOT = { has_character_modifier = ateoe_ck3_legend_stage_2 }
+			NOT = { has_character_modifier = ateoe_ck3_legend_stage_3 }
+			OR = {
+				wealth = 80
+				AND = {
+					wealth = 50
+					any_courtier = { has_minor_title = title_ateoe_ck3_chronicler }
+				}
+			}
+		}
+		custom_tooltip = { text = ateoe_living_108_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_dynasty.20 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_living_108_o2
+		trigger = { wealth = 25 }
+		wealth = -25
+		prestige = 30
+		custom_tooltip = { text = ateoe_living_renown_up_8_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_renown value = 8 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_living_108_o3
+		piety = 20
+		custom_tooltip = { text = ateoe_living_stress_down_8_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = -8 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ==============================================================================
+# 109: ECHOES OF THE ANCESTORS (Dynasty Legacies bridge)
+# ==============================================================================
+
+character_event = {
+	id = ateoe_living.109
+	title = ateoe_living_109_t
+	desc = ateoe_living_109_desc
+	picture = GFX_evt_ateoe_living_09
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		set_character_flag = ateoe_living_seen_09
+		remove_character_modifier = ateoe_living_pace_cd
+		add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+		ateoe_ck3_init_standing_effect = yes
+		change_variable = { which = ateoe_ck3_renown value = 0 }
+	}
+
+	option = {
+		name = ateoe_living_109_o1
+		trigger = {
+			check_variable = { which = ateoe_ck3_renown value = 25 }
+		}
+		custom_tooltip = { text = ateoe_living_109_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_dynasty.11 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_living_109_o2
+		trigger = { wealth = 25 }
+		wealth = -25
+		remove_character_modifier = ateoe_living_ancestral_feast
+		add_character_modifier = { name = ateoe_living_ancestral_feast years = 5 }
+		custom_tooltip = { text = ateoe_living_stress_down_15_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = -15 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_living_109_o3
+		wealth = 45
+		prestige = -15
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ==============================================================================
+# 110: TWO TONGUES IN ONE MARKET (Cultural Traditions & Acceptance bridge)
+# ==============================================================================
+
+character_event = {
+	id = ateoe_living.110
+	title = ateoe_living_110_t
+	desc = ateoe_living_110_desc
+	picture = GFX_evt_ateoe_living_10
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		set_character_flag = ateoe_living_seen_10
+		remove_character_modifier = ateoe_living_pace_cd
+		add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+		ateoe_ck3_init_standing_effect = yes
+	}
+
+	option = {
+		name = ateoe_living_110_o1
+		trigger = {
+			OR = {
+				higher_tier_than = DUKE
+				AND = {
+					tier = DUKE
+					independent = yes
+				}
+			}
+		}
+		custom_tooltip = { text = ateoe_living_110_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_dynasty.50 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_living_110_o2
+		remove_character_modifier = ateoe_living_market_charter
+		add_character_modifier = { name = ateoe_living_market_charter years = 6 }
+		custom_tooltip = { text = ateoe_living_legit_up_5_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 5 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_living_110_o3
+		prestige = 30
+		custom_tooltip = { text = ateoe_living_dread_up_8_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 8 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ==============================================================================
+# 111: A BLADE SEEKING A BANNER (Acclaimed Champion / Accolade bridge)
+# ==============================================================================
+
+character_event = {
+	id = ateoe_living.111
+	title = ateoe_living_111_t
+	desc = ateoe_living_111_desc
+	picture = GFX_evt_ateoe_living_11
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		set_character_flag = ateoe_living_seen_11
+		remove_character_modifier = ateoe_living_pace_cd
+		add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+		ateoe_ck3_init_standing_effect = yes
+		if = {
+			limit = {
+				any_courtier = {
+					is_alive = yes
+					is_ruler = no
+					is_adult = yes
+					prisoner = no
+					NOT = { trait = incapable }
+					martial = 12
+					NOT = { has_minor_title = title_ateoe_ck3_acclaimed_blade }
+					NOT = { has_minor_title = title_ateoe_ck3_acclaimed_vanguard }
+					OR = {
+						male_can_hold_minor_title_trigger = yes
+						female_can_hold_minor_commander_title_trigger = yes
+						martial = 15
+						liege = {
+							OR = {
+								has_law = status_of_women_3
+								has_law = status_of_women_4
+							}
+						}
+					}
+				}
+			}
+			random_courtier = {
+				limit = {
+					is_alive = yes
+					is_ruler = no
+					is_adult = yes
+					prisoner = no
+					NOT = { trait = incapable }
+					martial = 12
+					NOT = { has_minor_title = title_ateoe_ck3_acclaimed_blade }
+					NOT = { has_minor_title = title_ateoe_ck3_acclaimed_vanguard }
+					OR = {
+						male_can_hold_minor_title_trigger = yes
+						female_can_hold_minor_commander_title_trigger = yes
+						martial = 15
+						liege = {
+							OR = {
+								has_law = status_of_women_3
+								has_law = status_of_women_4
+							}
+						}
+					}
+				}
+				save_event_target_as = ateoe_living_blade
+			}
+		}
+		else_if = {
+			limit = { any_courtier = { is_alive = yes is_adult = yes prisoner = no } }
+			random_courtier = {
+				limit = { is_alive = yes is_adult = yes prisoner = no }
+				save_event_target_as = ateoe_living_blade
+			}
+		}
+		else = {
+			save_event_target_as = ateoe_living_blade
+		}
+	}
+
+	option = {
+		name = ateoe_living_111_o1
+		trigger = {
+			OR = {
+				NOT = { any_courtier = { has_minor_title = title_ateoe_ck3_acclaimed_blade } }
+				NOT = { any_courtier = { has_minor_title = title_ateoe_ck3_acclaimed_vanguard } }
+			}
+			event_target:ateoe_living_blade = {
+				is_alive = yes
+				is_ruler = no
+				is_adult = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				martial = 12
+				NOT = { has_minor_title = title_ateoe_ck3_acclaimed_blade }
+				NOT = { has_minor_title = title_ateoe_ck3_acclaimed_vanguard }
+				OR = {
+					male_can_hold_minor_title_trigger = yes
+					female_can_hold_minor_commander_title_trigger = yes
+					martial = 15
+					liege = {
+						OR = {
+							has_law = status_of_women_3
+							has_law = status_of_women_4
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { any_courtier = { has_minor_title = title_ateoe_ck3_acclaimed_blade } } }
+			event_target:ateoe_living_blade = {
+				give_minor_title = title_ateoe_ck3_acclaimed_blade
+			}
+		}
+		else = {
+			event_target:ateoe_living_blade = {
+				give_minor_title = title_ateoe_ck3_acclaimed_vanguard
+			}
+		}
+		prestige = 25
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_living_111_o2
+		trigger = {
+			wealth = 20
+			event_target:ateoe_living_blade = {
+				is_alive = yes
+				NOT = { character = ROOT }
+			}
+		}
+		wealth = -20
+		event_target:ateoe_living_blade = {
+			wealth = 20
+			opinion = { who = ROOT modifier = opinion_happy years = 5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_living_111_o3
+		remove_character_modifier = ateoe_living_stern_discipline
+		add_character_modifier = { name = ateoe_living_stern_discipline years = 5 }
+		custom_tooltip = { text = ateoe_living_dread_up_5_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 5 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ==============================================================================
+# 112: THE WEIGHT OF THE CROWN (Stress Relief bridge)
+# ==============================================================================
+
+character_event = {
+	id = ateoe_living.112
+	title = ateoe_living_112_t
+	desc = ateoe_living_112_desc
+	picture = GFX_evt_ateoe_living_12
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		set_character_flag = ateoe_living_seen_12
+		remove_character_modifier = ateoe_living_pace_cd
+		add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+		ateoe_ck3_init_standing_effect = yes
+	}
+
+	option = {
+		name = ateoe_living_112_o1
+		trigger = {
+			NOT = { has_character_modifier = ateoe_ck3_relief_cd }
+		}
+		custom_tooltip = { text = ateoe_living_112_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_core.201 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_living_112_o2
+		wealth = 45
+		custom_tooltip = { text = ateoe_living_stress_up_10_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = 10 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ateoe_living_112_o3
+		custom_tooltip = { text = ateoe_living_stress_down_20_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = -20 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+# ==============================================================================
+# 113: THE UNCROWNED THRONE (Universal Coronation bridge)
+# ==============================================================================
+
+character_event = {
+	id = ateoe_living.113
+	title = ateoe_living_113_t
+	desc = ateoe_living_113_desc
+	picture = GFX_evt_ateoe_living_13
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		set_character_flag = ateoe_living_seen_13
+		remove_character_modifier = ateoe_living_pace_cd
+		add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+		ateoe_ck3_init_standing_effect = yes
+	}
+
+	option = {
+		name = ateoe_living_113_o1
+		trigger = {
+			is_playable = yes
+			is_landed = yes
+			is_adult = yes
+			war = no
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			wealth = 75
+			OR = {
+				independent = yes
+				higher_real_tier_than = DUKE
+			}
+			NOT = { has_character_modifier = ateoe_ck3_crowned }
+			NOT = { trait = crowned_by_priest }
+			NOT = { trait = crowned_by_bishop }
+			NOT = { trait = crowned_by_pope }
+			NOT = { trait = crowned_by_myself }
+			NOT = { trait = crowned_by_priest_rd }
+			NOT = { trait = crowned_by_bishop_rd }
+			NOT = { trait = crowned_by_pope_rd }
+			NOT = { has_character_flag = ateoe_ck3_coronation_active }
+			NOT = { has_character_flag = flag_preparing_coronation }
+			NOT = {
+				AND = {
+					has_dlc = "Holy Fury"
+					religion = catholic
+					is_feudal = yes
+					higher_real_tier_than = DUKE
+					is_vice_royalty = no
+					NOT = { government = order_government }
+				}
+			}
+		}
+		set_character_flag = ateoe_ck3_coronation_active
+		custom_tooltip = { text = ateoe_living_113_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_core.300 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_living_113_o2
+		prestige = 25
+		custom_tooltip = { text = ateoe_living_legit_up_6_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 6 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_living_113_o3
+		custom_tooltip = { text = ateoe_living_dread_up_10_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 10 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ==============================================================================
+# 114: WHISPER OF A BLOOD DEBT (House Feud bridge)
+# ==============================================================================
+
+character_event = {
+	id = ateoe_living.114
+	title = ateoe_living_114_t
+	desc = ateoe_living_114_desc
+	picture = GFX_evt_ateoe_living_14
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		set_character_flag = ateoe_living_seen_14
+		remove_character_modifier = ateoe_living_pace_cd
+		add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+		ateoe_ck3_init_standing_effect = yes
+		if = {
+			limit = {
+				any_rival = {
+					is_alive = yes
+					is_ruler = yes
+					is_adult = yes
+					NOT = { dynasty = ROOT }
+					NOT = { has_character_modifier = ateoe_ck3_house_feud }
+				}
+			}
+			random_rival = {
+				limit = {
+					is_alive = yes
+					is_ruler = yes
+					is_adult = yes
+					NOT = { dynasty = ROOT }
+					NOT = { has_character_modifier = ateoe_ck3_house_feud }
+				}
+				save_event_target_as = ateoe_living_rival
+			}
+		}
+		else_if = {
+			limit = { any_rival = { is_alive = yes } }
+			random_rival = {
+				limit = { is_alive = yes }
+				save_event_target_as = ateoe_living_rival
+			}
+		}
+		else_if = {
+			limit = { any_vassal = { is_alive = yes } }
+			random_vassal = {
+				limit = { is_alive = yes }
+				save_event_target_as = ateoe_living_rival
+			}
+		}
+		else = {
+			save_event_target_as = ateoe_living_rival
+		}
+	}
+
+	option = {
+		name = ateoe_living_114_o1
+		trigger = {
+			NOT = { has_character_modifier = ateoe_ck3_house_feud }
+			NOT = { has_character_modifier = ateoe_ck3_feud_cd }
+			event_target:ateoe_living_rival = {
+				is_alive = yes
+				is_ruler = yes
+				is_adult = yes
+				NOT = { character = ROOT }
+				NOT = { dynasty = ROOT }
+				NOT = { has_character_modifier = ateoe_ck3_house_feud }
+			}
+		}
+		if = {
+			limit = { NOT = { is_rival = event_target:ateoe_living_rival } }
+			add_rival = event_target:ateoe_living_rival
+		}
+		opinion = { who = event_target:ateoe_living_rival modifier = opinion_ateoe_ck3_feud years = 20 }
+		remove_character_modifier = ateoe_ck3_house_feud
+		add_character_modifier = { name = ateoe_ck3_house_feud years = 20 }
+		set_variable = { which = ateoe_ck3_feud_score value = 0 }
+		event_target:ateoe_living_rival = {
+			opinion = { who = ROOT modifier = opinion_ateoe_ck3_feud years = 20 }
+			remove_character_modifier = ateoe_ck3_house_feud
+			add_character_modifier = { name = ateoe_ck3_house_feud years = 20 }
+			set_variable = { which = ateoe_ck3_feud_score value = 0 }
+			hidden_tooltip = {
+				character_event = { id = ateoe_ck3_diplo.53 }
+			}
+		}
+		custom_tooltip = { text = ateoe_living_114_o1_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 5 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_living_114_o2
+		wealth = 40
+		custom_tooltip = { text = ateoe_living_dread_up_5_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 5 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_living_114_o3
+		custom_tooltip = { text = ateoe_living_114_o3_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_stress value = -12 }
+			change_variable = { which = ateoe_ck3_legit value = 5 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+# ==============================================================================
+# 115: SAILS ACROSS THE NARROW SEA (Straits & Spice Struggle bridge)
+# ==============================================================================
+
+character_event = {
+	id = ateoe_living.115
+	title = ateoe_living_115_t
+	desc = ateoe_living_115_desc
+	picture = GFX_evt_ateoe_living_15
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		set_character_flag = ateoe_living_seen_15
+		remove_character_modifier = ateoe_living_pace_cd
+		add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+		ateoe_ck3_init_standing_effect = yes
+	}
+
+	option = {
+		name = ateoe_living_115_o1
+		trigger = {
+			NOT = { has_global_flag = ateoe_ck3_straits_ended }
+		}
+		custom_tooltip = { text = ateoe_living_115_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_struggle.10 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_living_115_o2
+		wealth = 55
+		custom_tooltip = { text = ateoe_living_dread_up_6_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_dread value = 6 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_living_115_o3
+		prestige = 40
+		custom_tooltip = { text = ateoe_living_legit_up_8_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 8 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+# ==============================================================================
+# 116: INK, SEALS AND THE FRACTURED MANDATE (Mandate & Imperial Merit bridge)
+# ==============================================================================
+
+character_event = {
+	id = ateoe_living.116
+	title = ateoe_living_116_t
+	desc = ateoe_living_116_desc
+	picture = GFX_evt_ateoe_living_16
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		set_character_flag = ateoe_living_seen_16
+		remove_character_modifier = ateoe_living_pace_cd
+		add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+		ateoe_ck3_init_standing_effect = yes
+	}
+
+	option = {
+		name = ateoe_living_116_o1
+		trigger = {
+			NOT = { has_global_flag = ateoe_ck3_mandate_ended }
+			OR = {
+				capital_scope = { region = world_old_china }
+				culture_group = han
+				government = chinese_imperial_government
+				government = chinese_mandate_government
+				government = sinic_bureaucracy_government
+				government = vanguard_party_government
+				government = industrial_syndicate_government
+				government = five_yuan_republic_government
+			}
+		}
+		custom_tooltip = { text = ateoe_living_116_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_struggle.60 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_living_116_o2
+		trigger = {
+			OR = {
+				government = sinic_bureaucracy_government
+				government = vanguard_party_government
+				government = industrial_syndicate_government
+				government = five_yuan_republic_government
+				government = chinese_mandate_government
+				government = chinese_imperial_government
+				government = mandala_government
+				government = ritsuryo_government
+				government = sarkari_collectorate_government
+				higher_tier_than = KING
+			}
+		}
+		custom_tooltip = { text = ateoe_living_116_o2_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ck3_struggle.100 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_living_116_o3
+		prestige = 30
+		custom_tooltip = { text = ateoe_living_116_o3_tt }
+		hidden_tooltip = {
+			if = {
+				limit = { NOT = { has_character_flag = ateoe_ck3_inf_init } }
+				set_character_flag = ateoe_ck3_inf_init
+				set_variable = { which = ateoe_ck3_influence value = 15 }
+			}
+			change_variable = { which = ateoe_ck3_influence value = 15 }
+			if = {
+				limit = { check_variable = { which = ateoe_ck3_influence value = 100 } }
+				set_variable = { which = ateoe_ck3_influence value = 100 }
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_living_116_o4
+		wealth = 45
+		ai_chance = { factor = 1 }
+	}
+}
+
+# ==============================================================================
+# 117: A SEALED CRATE FROM THE CASA (Casa de Contratacion bridge)
+# ==============================================================================
+
+character_event = {
+	id = ateoe_living.117
+	title = ateoe_living_117_t
+	desc = ateoe_living_117_desc
+	picture = GFX_evt_ateoe_living_17
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		set_character_flag = ateoe_living_seen_17
+		remove_character_modifier = ateoe_living_pace_cd
+		add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+		ateoe_ck3_init_standing_effect = yes
+	}
+
+	option = {
+		name = ateoe_living_117_o1
+		trigger = {
+			has_dlc = "Jade Dragon"
+			NOT = { has_character_modifier = ateoe_casa_cartaz_truce }
+			offmap_china = {
+				NOT = { has_policy = china_isolationist }
+				NOT = { has_status = china_famine }
+			}
+		}
+		custom_tooltip = { text = ateoe_living_117_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_casa.10 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_living_117_o2
+		trigger = {
+			has_dlc = "Jade Dragon"
+			any_demesne_province = { is_coastal = yes }
+			war = no
+			wealth = 40
+			NOT = { has_character_modifier = ateoe_casa_hostile_waters }
+			NOT = { has_character_modifier = ateoe_casa_fair_cd }
+			offmap_china = {
+				NOT = { has_policy = china_isolationist }
+				NOT = { has_status = china_famine }
+			}
+		}
+		wealth = -40
+		add_character_modifier = { name = ateoe_casa_fair_cd years = 5 hidden = yes }
+		custom_tooltip = { text = ateoe_living_117_o2_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_casa.15 }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_living_117_o3
+		wealth = 45
+		custom_tooltip = { text = ateoe_living_legit_up_5_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 5 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+# ==============================================================================
+# 118: CONCRETE BENEATH THE ROOTS (Old-World Ruins expedition bridge)
+# ==============================================================================
+
+character_event = {
+	id = ateoe_living.118
+	title = ateoe_living_118_t
+	desc = ateoe_living_118_desc
+	picture = GFX_evt_ateoe_living_18
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+	}
+
+	immediate = {
+		set_character_flag = ateoe_living_seen_18
+		remove_character_modifier = ateoe_living_pace_cd
+		add_character_modifier = { name = ateoe_living_pace_cd days = 1095 hidden = yes }
+		ateoe_ck3_init_standing_effect = yes
+		if = {
+			limit = {
+				any_realm_province = {
+					has_province_modifier = ateoe_ruins_site
+					NOT = { has_province_modifier = ateoe_ruins_cd }
+					NOT = { has_province_modifier = ateoe_ruins_underway }
+				}
+			}
+			random_realm_province = {
+				limit = {
+					has_province_modifier = ateoe_ruins_site
+					NOT = { has_province_modifier = ateoe_ruins_cd }
+					NOT = { has_province_modifier = ateoe_ruins_underway }
+				}
+				save_event_target_as = ateoe_living_ruin_prov
+			}
+		}
+		else_if = {
+			limit = {
+				any_demesne_province = {
+					NOT = { has_province_modifier = ateoe_ruins_cd }
+					NOT = { has_province_modifier = ateoe_ruins_underway }
+				}
+			}
+			random_demesne_province = {
+				limit = {
+					NOT = { has_province_modifier = ateoe_ruins_cd }
+					NOT = { has_province_modifier = ateoe_ruins_underway }
+				}
+				save_event_target_as = ateoe_living_ruin_prov
+			}
+		}
+		else = {
+			capital_scope = {
+				save_event_target_as = ateoe_living_ruin_prov
+			}
+		}
+	}
+
+	option = {
+		name = ateoe_living_118_o1
+		trigger = {
+			war = no
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			NOT = { has_character_modifier = ateoe_ruins_busy }
+			scaled_wealth = { value = 0.1 min = 10 max = 80 }
+			event_target:ateoe_living_ruin_prov = {
+				NOT = { has_province_modifier = ateoe_ruins_cd }
+				NOT = { has_province_modifier = ateoe_ruins_underway }
+			}
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -80 }
+		clr_character_flag = ateoe_ruins_t_sol
+		clr_character_flag = ateoe_ruins_t_sch
+		clr_character_flag = ateoe_ruins_t_scv
+		clr_character_flag = ateoe_ruins_map
+		clr_character_flag = ateoe_ruins_deep
+		clr_character_flag = ateoe_ruins_success
+		remove_character_modifier = ateoe_ruins_busy
+		add_character_modifier = { name = ateoe_ruins_busy years = 2 hidden = yes }
+		event_target:ateoe_living_ruin_prov = {
+			if = {
+				limit = { NOT = { has_province_modifier = ateoe_ruins_site } }
+				add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+			}
+			add_province_modifier = { name = ateoe_ruins_underway years = 2 }
+		}
+		custom_tooltip = { text = ateoe_living_118_o1_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_ruins.2 }
+		}
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = ateoe_living_118_o2
+		piety = 50
+		custom_tooltip = { text = ateoe_living_118_o2_tt }
+		hidden_tooltip = {
+			change_variable = { which = ateoe_ck3_legit value = 6 }
+			change_variable = { which = ateoe_ck3_stress value = -10 }
+			ateoe_ck3_sync_standing_effect = yes
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = ateoe_living_118_o3
+		wealth = 60
+		if = {
+			limit = {
+				event_target:ateoe_living_ruin_prov = {
+					NOT = { has_province_modifier = ateoe_ruins_site }
+				}
+			}
+			event_target:ateoe_living_ruin_prov = {
+				add_province_modifier = { name = ateoe_ruins_site duration = -1 }
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+}

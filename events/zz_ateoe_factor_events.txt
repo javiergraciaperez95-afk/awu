@@ -1,0 +1,85 @@
+# ATEO Expanded - Wandering factors of the Casa de Contratacion visit coastal/trade rulers and trade in grace.
+
+namespace = ateoe_factor
+
+# A factor of the Casa arrives at the court.
+character_event = {
+	id = ateoe_factor.1
+	title = ateoe_factor_1_title
+	desc = ateoe_factor_1_desc
+	picture = GFX_evt_ateoe_casa_quay
+	border = GFX_event_normal_frame_economy
+
+	only_playable = yes
+	only_independent = yes
+
+	capable_only = yes
+	prisoner = no
+	has_dlc = "Jade Dragon"
+	trigger = {
+		is_landed = yes
+		prisoner = no
+		NOT = { trait = incapable }
+		is_inaccessible_trigger = no
+		NOT = { has_character_modifier = ateoe_casa_factor_cd }
+		NOT = { has_character_modifier = ateoe_casa_visit_cd }
+		has_dlc = "Jade Dragon"
+		offmap_china = { NOT = { has_policy = china_isolationist } }
+		any_demesne_province = { is_coastal = yes }
+	}
+
+	mean_time_to_happen = {
+		months = 72
+		modifier = {
+			factor = 0.75
+			has_character_modifier = ateoe_casa_cartaz_truce
+		}
+		modifier = {
+			factor = 0.75
+			any_demesne_province = { province_id = 389 } # Singapore
+		}
+		modifier = {
+			factor = 1.5
+			has_character_modifier = ateoe_casa_hostile_waters
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_casa_factor_cd years = 4 hidden = yes }
+		add_character_modifier = { name = ateoe_casa_visit_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_factor_1_o1 # Buy goods with grace
+		trigger = {
+			has_offmap_currency = { offmap = offmap_china value = 30 }
+		}
+		add_offmap_currency = { offmap = offmap_china value = -30 }
+		wealth = 120
+		prestige = 20
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 NOT = { wealth = 100 } }
+		}
+	}
+
+	option = {
+		name = ateoe_factor_1_o2 # Sell goods for grace
+		trigger = {
+			wealth = 80
+		}
+		wealth = -80
+		add_offmap_currency = { offmap = offmap_china value = 35 }
+		prestige = 20
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 wealth = 300 }
+		}
+	}
+
+	option = {
+		name = ateoe_factor_1_o3 # Send him away
+		prestige = 10
+		ai_chance = { factor = 0.5 }
+	}
+}

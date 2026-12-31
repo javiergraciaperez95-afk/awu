@@ -1,0 +1,1256 @@
+# ============================================================================
+# ATEOE - Religious & Realm Laws Events (Plan 02)
+# Namespace: ateoe_rellaw
+# Event-driven, realm-bounded scopes only; strictly traditional lore.
+# ============================================================================
+
+namespace = ateoe_rellaw
+
+# ============================================================================
+# 1. MASTER SYNCHRONIZER (pass_effect, on_startup, on_yearly_pulse,
+#    on_new_holder*, on_character_convert_religion)
+# ============================================================================
+character_event = {
+	id = ateoe_rellaw.1
+	only_rulers = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		higher_tier_than = BARON
+	}
+
+	immediate = {
+		# 1. Clean previous synced character modifiers
+		remove_character_modifier = ateoe_st_autonomy
+		remove_character_modifier = ateoe_st_ministry
+		remove_character_modifier = ateoe_st_supremacy
+		remove_character_modifier = ateoe_obl_piety_4
+		remove_character_modifier = ateoe_obl_piety_3
+		remove_character_modifier = ateoe_obl_piety_2
+		remove_character_modifier = ateoe_obl_piety_1
+		remove_character_modifier = ateoe_obl_fisc_1
+		remove_character_modifier = ateoe_obl_fisc_2
+		remove_character_modifier = ateoe_obl_fisc_3
+		remove_character_modifier = ateoe_obl_fisc_4
+
+		# 2. Apply character modifiers from active primary_title laws
+		if = {
+			limit = { is_nomadic = no }
+			primary_title = {
+				if = {
+					limit = { has_law = state_temple_charter_0 }
+					ROOT = { add_character_modifier = { name = ateoe_st_autonomy duration = -1 } }
+				}
+				else_if = {
+					limit = { has_law = state_temple_charter_2 }
+					ROOT = { add_character_modifier = { name = ateoe_st_ministry duration = -1 } }
+				}
+				else_if = {
+					limit = { has_law = state_temple_charter_3 }
+					ROOT = { add_character_modifier = { name = ateoe_st_supremacy duration = -1 } }
+				}
+
+				if = {
+					limit = { has_law = sacred_endowment_obligations_0 }
+					ROOT = { add_character_modifier = { name = ateoe_obl_piety_4 duration = -1 } }
+				}
+				else_if = {
+					limit = { has_law = sacred_endowment_obligations_1 }
+					ROOT = { add_character_modifier = { name = ateoe_obl_piety_3 duration = -1 } }
+				}
+				else_if = {
+					limit = { has_law = sacred_endowment_obligations_2 }
+					ROOT = { add_character_modifier = { name = ateoe_obl_piety_2 duration = -1 } }
+				}
+				else_if = {
+					limit = { has_law = sacred_endowment_obligations_3 }
+					ROOT = { add_character_modifier = { name = ateoe_obl_piety_1 duration = -1 } }
+				}
+				else_if = {
+					limit = { has_law = sacred_endowment_obligations_5 }
+					ROOT = { add_character_modifier = { name = ateoe_obl_fisc_1 duration = -1 } }
+				}
+				else_if = {
+					limit = { has_law = sacred_endowment_obligations_6 }
+					ROOT = { add_character_modifier = { name = ateoe_obl_fisc_2 duration = -1 } }
+				}
+				else_if = {
+					limit = { has_law = sacred_endowment_obligations_7 }
+					ROOT = { add_character_modifier = { name = ateoe_obl_fisc_3 duration = -1 } }
+				}
+				else_if = {
+					limit = { has_law = sacred_endowment_obligations_8 }
+					ROOT = { add_character_modifier = { name = ateoe_obl_fisc_4 duration = -1 } }
+				}
+			}
+		}
+
+		# 3. Sync minority-faith province modifiers (only independent realms)
+		if = {
+			limit = { independent = yes }
+			if = {
+				limit = { is_nomadic = yes }
+				any_realm_province = {
+					remove_province_modifier = ateoe_min_parity
+					remove_province_modifier = ateoe_min_tribute
+					remove_province_modifier = ateoe_min_surtax
+					remove_province_modifier = ateoe_min_seizure
+				}
+			}
+			else = {
+				if = {
+					limit = { primary_title = { has_law = confessional_fiscal_law_0 } }
+					any_realm_province = {
+						if = {
+							limit = { religion = ROOT }
+							remove_province_modifier = ateoe_min_parity
+							remove_province_modifier = ateoe_min_tribute
+							remove_province_modifier = ateoe_min_surtax
+							remove_province_modifier = ateoe_min_seizure
+						}
+						else_if = {
+							limit = { NOT = { has_province_modifier = ateoe_min_parity } }
+							remove_province_modifier = ateoe_min_tribute
+							remove_province_modifier = ateoe_min_surtax
+							remove_province_modifier = ateoe_min_seizure
+							add_province_modifier = { name = ateoe_min_parity duration = -1 }
+						}
+					}
+				}
+				else_if = {
+					limit = { primary_title = { has_law = confessional_fiscal_law_1 } }
+					any_realm_province = {
+						if = {
+							limit = { religion = ROOT }
+							remove_province_modifier = ateoe_min_parity
+							remove_province_modifier = ateoe_min_tribute
+							remove_province_modifier = ateoe_min_surtax
+							remove_province_modifier = ateoe_min_seizure
+						}
+						else_if = {
+							limit = { NOT = { has_province_modifier = ateoe_min_tribute } }
+							remove_province_modifier = ateoe_min_parity
+							remove_province_modifier = ateoe_min_surtax
+							remove_province_modifier = ateoe_min_seizure
+							add_province_modifier = { name = ateoe_min_tribute duration = -1 }
+						}
+					}
+				}
+				else_if = {
+					limit = { primary_title = { has_law = confessional_fiscal_law_2 } }
+					any_realm_province = {
+						if = {
+							limit = { religion = ROOT }
+							remove_province_modifier = ateoe_min_parity
+							remove_province_modifier = ateoe_min_tribute
+							remove_province_modifier = ateoe_min_surtax
+							remove_province_modifier = ateoe_min_seizure
+						}
+						else_if = {
+							limit = { NOT = { has_province_modifier = ateoe_min_surtax } }
+							remove_province_modifier = ateoe_min_parity
+							remove_province_modifier = ateoe_min_tribute
+							remove_province_modifier = ateoe_min_seizure
+							add_province_modifier = { name = ateoe_min_surtax duration = -1 }
+						}
+					}
+				}
+				else_if = {
+					limit = { primary_title = { has_law = confessional_fiscal_law_3 } }
+					any_realm_province = {
+						if = {
+							limit = { religion = ROOT }
+							remove_province_modifier = ateoe_min_parity
+							remove_province_modifier = ateoe_min_tribute
+							remove_province_modifier = ateoe_min_surtax
+							remove_province_modifier = ateoe_min_seizure
+						}
+						else_if = {
+							limit = { NOT = { has_province_modifier = ateoe_min_seizure } }
+							remove_province_modifier = ateoe_min_parity
+							remove_province_modifier = ateoe_min_tribute
+							remove_province_modifier = ateoe_min_surtax
+							add_province_modifier = { name = ateoe_min_seizure duration = -1 }
+						}
+					}
+				}
+				else = {
+					any_realm_province = {
+						limit = {
+							OR = {
+								has_province_modifier = ateoe_min_parity
+								has_province_modifier = ateoe_min_tribute
+								has_province_modifier = ateoe_min_surtax
+								has_province_modifier = ateoe_min_seizure
+							}
+						}
+						remove_province_modifier = ateoe_min_parity
+						remove_province_modifier = ateoe_min_tribute
+						remove_province_modifier = ateoe_min_surtax
+						remove_province_modifier = ateoe_min_seizure
+					}
+				}
+			}
+		}
+	}
+}
+
+# ============================================================================
+# 2. YEARLY INSTITUTIONAL PULSE (decadence, scholar flight, secret-cult sweep)
+# ============================================================================
+character_event = {
+	id = ateoe_rellaw.2
+	only_rulers = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		higher_tier_than = BARON
+		is_nomadic = no
+	}
+
+	immediate = {
+		# Ulema Primacy lowers dynastic decadence annually
+		if = {
+			limit = {
+				uses_decadence = yes
+				primary_title = { has_law = islamic_sharia_qanun_law_3 }
+			}
+			decadence = -1
+		}
+
+		# Doctrinal Purge: annual risk of Scholar Flight to open-disputation neighbors
+		if = {
+			limit = {
+				primary_title = { has_law = orthodoxy_censorship_law_3 }
+				any_courtier = {
+					is_adult = yes
+					is_ruler = no
+					prisoner = no
+					learning = 14
+					NOT = { trait = zealous }
+				}
+			}
+			random = {
+				chance = 20
+				character_event = { id = ateoe_rellaw.70 days = 20 }
+			}
+		}
+
+		# Proactive secret-cult sweep under Inquisition / Doctrinal Purge / Terauke
+		if = {
+			limit = {
+				OR = {
+					primary_title = { has_law = orthodoxy_censorship_law_2 }
+					primary_title = { has_law = orthodoxy_censorship_law_3 }
+					primary_title = { has_law = yamato_terauke_law_2 }
+				}
+				any_realm_character = {
+					is_adult = yes
+					prisoner = no
+					NOT = { character = ROOT }
+					has_secret_religion = yes
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						primary_title = { has_law = orthodoxy_censorship_law_3 }
+						AND = {
+							primary_title = { has_law = yamato_terauke_law_2 }
+							primary_title = { has_law = bakufu_shohatto_law_3 }
+						}
+					}
+				}
+				random = {
+					chance = 30
+					character_event = { id = ateoe_rellaw.75 days = 35 }
+				}
+			}
+			else = {
+				random = {
+					chance = 15
+					character_event = { id = ateoe_rellaw.75 days = 35 }
+				}
+			}
+		}
+	}
+}
+
+# ============================================================================
+# DECISION HELPER EVENTS (20 - 60)
+# ============================================================================
+
+# 20. Synod of Obedience (state_temple_charter_3)
+character_event = {
+	id = ateoe_rellaw.20
+	title = EVTNAME_ateoe_rellaw_20
+	desc = EVTDESC_ateoe_rellaw_20
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_rellaw_20
+		any_vassal = {
+			limit = { is_theocracy = yes }
+			if = {
+				limit = {
+					OR = {
+						opinion = { who = ROOT value = 0 }
+						trait = content
+						trait = craven
+					}
+				}
+				opinion = { who = ROOT modifier = opinion_ateoe_synod_oath years = 5 }
+				ROOT = { wealth = 25 }
+			}
+			else = {
+				opinion = { who = ROOT modifier = opinion_ateoe_synod_defied years = 10 }
+			}
+		}
+		prestige = 60
+	}
+
+	option = {
+		name = EVTOPTB_ateoe_rellaw_20
+		any_vassal = {
+			limit = { is_theocracy = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_synod_oath years = 5 }
+		}
+		piety = 40
+	}
+}
+
+# 25. Press & Disputation Fair (orthodoxy_censorship_law_0)
+character_event = {
+	id = ateoe_rellaw.25
+	title = EVTNAME_ateoe_rellaw_25
+	desc = EVTDESC_ateoe_rellaw_25
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_rellaw_25
+		culture_techpoints = 45
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			religion = ROOT
+			culture = ROOT
+			female = no
+			age = 30
+			attributes = { learning = 15 }
+			trait = scholar
+		}
+		if = {
+			limit = {
+				NOT = { trait = zealous }
+				NOT = { ateoe_has_any_sympathy_trait = yes }
+			}
+			random_list = {
+				25 = { add_trait = sympathy_eastern }
+				25 = { add_trait = sympathy_indian }
+				25 = { add_trait = sympathy_oldworld }
+				25 = { prestige = 25 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ateoe_rellaw_25
+		culture_techpoints = 65
+		prestige = 30
+	}
+}
+
+# 30. Sasana Visodhani Inspection (sangha_governance_law_3)
+character_event = {
+	id = ateoe_rellaw.30
+	title = EVTNAME_ateoe_rellaw_30
+	desc = EVTDESC_ateoe_rellaw_30
+	picture = GFX_evt_bishop
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_rellaw_30
+		scaled_wealth = { value = 0.50 min = 60 max = 350 }
+		prestige = 75
+		religion_authority = { modifier = ateoe_rel_sasana_purified years = 15 }
+		capital_scope = { remove_province_modifier = ateoe_wuttagan_erosion }
+		if = {
+			limit = {
+				OR = {
+					trait = cynical
+					trait = greedy
+				}
+			}
+			capital_scope = {
+				add_province_modifier = { name = ateoe_temple_strike_prov duration = 1095 }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ateoe_rellaw_30
+		piety = 100
+		religion_authority = { modifier = ateoe_rel_sasana_purified years = 15 }
+		capital_scope = { remove_province_modifier = ateoe_wuttagan_erosion }
+	}
+}
+
+# 35. Devadana Temple Loan Due (indian_dharma_charter_1)
+character_event = {
+	id = ateoe_rellaw.35
+	title = EVTNAME_ateoe_rellaw_35
+	desc = EVTDESC_ateoe_rellaw_35
+	picture = GFX_evt_market
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_modifier = ateoe_devadana_loan_active
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_rellaw_35
+		trigger = { wealth = 225 }
+		wealth = -225
+		piety = 35
+		remove_character_modifier = ateoe_devadana_loan_active
+	}
+
+	option = {
+		name = EVTOPTB_ateoe_rellaw_35
+		remove_character_modifier = ateoe_devadana_loan_active
+		piety = -150
+		prestige = -75
+		add_character_modifier = { name = ateoe_devadana_loan_default duration = 2920 }
+	}
+}
+
+# 40. Official Gazette 5-Year Edict Choice (oldworld_ideology_charter_2)
+character_event = {
+	id = ateoe_rellaw.40
+	title = EVTNAME_ateoe_rellaw_40
+	desc = EVTDESC_ateoe_rellaw_40
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_rellaw_40
+		add_character_modifier = { name = ateoe_gazette_fiscal_focus duration = 1825 }
+	}
+
+	option = {
+		name = EVTOPTB_ateoe_rellaw_40
+		add_character_modifier = { name = ateoe_gazette_labor_focus duration = 1825 }
+	}
+
+	option = {
+		name = EVTOPTC_ateoe_rellaw_40
+		add_character_modifier = { name = ateoe_gazette_literacy_focus duration = 1825 }
+	}
+}
+
+# 45. Great Oracle War Consultation (steppe_tarkhan_law_2/_3)
+character_event = {
+	id = ateoe_rellaw.45
+	title = EVTNAME_ateoe_rellaw_45
+	desc = EVTDESC_ateoe_rellaw_45
+	picture = GFX_evt_comet
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_rellaw_45
+		random_list = {
+			70 = {
+				add_character_modifier = { name = ateoe_oracle_blessed_war duration = 1095 }
+				prestige = 50
+			}
+			30 = {
+				add_character_modifier = { name = ateoe_oracle_ill_omen duration = 730 }
+				piety = 50
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ateoe_rellaw_45
+		wealth = -40
+		add_character_modifier = { name = ateoe_oracle_blessed_war duration = 1095 }
+		piety = 30
+	}
+}
+
+# 50. Doctrinal Interrogation (target receives; FROM is ruler)
+character_event = {
+	id = ateoe_rellaw.50
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					has_secret_religion = yes
+					NOT = { religion = FROM }
+				}
+			}
+			FROM = { character_event = { id = ateoe_rellaw.51 } }
+		}
+		else = {
+			FROM = { character_event = { id = ateoe_rellaw.52 } }
+		}
+	}
+}
+
+# 51. Doctrinal Interrogation: Secret Cultist / Heretic Found
+character_event = {
+	id = ateoe_rellaw.51
+	title = EVTNAME_ateoe_rellaw_51
+	desc = EVTDESC_ateoe_rellaw_51
+	picture = GFX_evt_heretic
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_rellaw_51
+		FROM = {
+			clear_secret_religion = yes
+			religion = ROOT
+			opinion = { who = ROOT modifier = opinion_ateoe_interrogated_heretic years = 10 }
+		}
+		piety = 50
+	}
+
+	option = {
+		name = EVTOPTB_ateoe_rellaw_51
+		FROM = {
+			if = {
+				limit = { has_secret_religion = yes }
+				convert_to_secret_religion = yes
+			}
+			imprison = ROOT
+			opinion = { who = ROOT modifier = opinion_ateoe_interrogated_heretic years = 10 }
+		}
+		piety = 30
+	}
+}
+
+# 52. Doctrinal Interrogation: Innocent Subject Humiliated
+character_event = {
+	id = ateoe_rellaw.52
+	title = EVTNAME_ateoe_rellaw_52
+	desc = EVTDESC_ateoe_rellaw_52
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_rellaw_52
+		prestige = -30
+		FROM = {
+			opinion = { who = ROOT modifier = opinion_ateoe_interrogated_innocent years = 5 }
+		}
+	}
+}
+
+# 55. State Oracle Veto (vajra_choyon_law_3; target is ROOT, ruler is FROM)
+character_event = {
+	id = ateoe_rellaw.55
+	title = EVTNAME_ateoe_rellaw_55
+	desc = EVTDESC_ateoe_rellaw_55
+	picture = GFX_evt_bishop
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_rellaw_55
+		ai_chance = {
+			factor = 75
+			modifier = { factor = 2 trait = zealous }
+			modifier = { factor = 0.4 trait = proud }
+		}
+		opinion = { who = FROM modifier = opinion_coerced_into_leaving_faction years = 5 }
+		opinion = { who = FROM modifier = opinion_ateoe_oracle_vetoed years = 5 }
+	}
+
+	option = {
+		name = EVTOPTB_ateoe_rellaw_55
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 2 trait = cynical }
+		}
+		piety = -120
+		opinion = { who = FROM modifier = opinion_ateoe_synod_defied years = 10 }
+	}
+}
+
+# 60. Conversion Tax Exemption Outcome (province_event under confessional_fiscal_law_2)
+province_event = {
+	id = ateoe_rellaw.60
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_province_modifier = ateoe_rel_exempt_conv
+		owner = { NOT = { religion = ROOT } }
+	}
+
+	immediate = {
+		random = {
+			chance = 25
+			owner = {
+				ROOT = { religion = PREV }
+				piety = 30
+			}
+		}
+	}
+}
+
+# ============================================================================
+# YEARLY & BI-YEARLY FLAVOR / CONSEQUENCES (70 - 85)
+# ============================================================================
+
+# 70. Scholar Flight under Doctrinal Purge (orthodoxy_censorship_law_3)
+character_event = {
+	id = ateoe_rellaw.70
+	title = EVTNAME_ateoe_rellaw_70
+	desc = EVTDESC_ateoe_rellaw_70
+	picture = GFX_evt_library
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		primary_title = { has_law = orthodoxy_censorship_law_3 }
+		any_courtier = {
+			is_adult = yes
+			is_ruler = no
+			prisoner = no
+			learning = 14
+			NOT = { trait = zealous }
+		}
+	}
+
+	immediate = {
+		random_courtier = {
+			limit = {
+				is_adult = yes
+				is_ruler = no
+				prisoner = no
+				learning = 14
+				NOT = { trait = zealous }
+			}
+			save_event_target_as = ateoe_fleeing_scholar
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_rellaw_70
+		culture_techpoints = -25
+		if = {
+			limit = {
+				any_neighbor_independent_ruler = {
+					primary_title = { has_law = orthodoxy_censorship_law_0 }
+				}
+			}
+			random_neighbor_independent_ruler = {
+				limit = { primary_title = { has_law = orthodoxy_censorship_law_0 } }
+				event_target:ateoe_fleeing_scholar = { move_character = PREV }
+			}
+		}
+		else = {
+			event_target:ateoe_fleeing_scholar = { banish = yes }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ateoe_rellaw_70
+		piety = -20
+		event_target:ateoe_fleeing_scholar = { imprison = ROOT }
+	}
+}
+
+# 75. Proactive Inquisitorial / Terauke Secret Cult Discovery
+character_event = {
+	id = ateoe_rellaw.75
+	title = EVTNAME_ateoe_rellaw_75
+	desc = EVTDESC_ateoe_rellaw_75
+	picture = GFX_evt_heretic
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	trigger = {
+		any_realm_character = {
+			is_adult = yes
+			prisoner = no
+			NOT = { character = ROOT }
+			has_secret_religion = yes
+		}
+	}
+
+	immediate = {
+		random_realm_character = {
+			limit = {
+				is_adult = yes
+				prisoner = no
+				NOT = { character = ROOT }
+				has_secret_religion = yes
+			}
+			save_event_target_as = ateoe_exposed_cultist
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_rellaw_75
+		event_target:ateoe_exposed_cultist = {
+			clear_secret_religion = yes
+			imprison = ROOT
+			opinion = { who = ROOT modifier = opinion_ateoe_interrogated_heretic years = 10 }
+		}
+		piety = 40
+	}
+
+	option = {
+		name = EVTOPTB_ateoe_rellaw_75
+		event_target:ateoe_exposed_cultist = {
+			clear_secret_religion = yes
+			opinion = { who = ROOT modifier = opinion_ateoe_interrogated_innocent years = 5 }
+		}
+		piety = 15
+	}
+}
+
+# 80. Wuttagan Tax Base Erosion (sangha_governance_law_1)
+character_event = {
+	id = ateoe_rellaw.80
+	title = EVTNAME_ateoe_rellaw_80
+	desc = EVTDESC_ateoe_rellaw_80
+	picture = GFX_evt_bishop
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		primary_title = { has_law = sangha_governance_law_1 }
+		capital_scope = { NOT = { has_province_modifier = ateoe_wuttagan_erosion } }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_rellaw_80
+		piety = 80
+		capital_scope = {
+			add_province_modifier = { name = ateoe_wuttagan_erosion duration = 3650 }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ateoe_rellaw_80
+		piety = -50
+		wealth = 50
+		any_vassal = {
+			limit = { is_theocracy = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_muhtasib_dismissed years = 5 }
+		}
+	}
+}
+
+# 85. Vernacular Bhakti Flowering (indian_dharma_charter_3)
+character_event = {
+	id = ateoe_rellaw.85
+	title = EVTNAME_ateoe_rellaw_85
+	desc = EVTDESC_ateoe_rellaw_85
+	picture = GFX_evt_religious_exultation
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		primary_title = { has_law = indian_dharma_charter_3 }
+		NOT = { has_character_modifier = ateoe_bhakti_bloom_mod }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_rellaw_85
+		add_character_modifier = { name = ateoe_bhakti_bloom_mod duration = 1825 }
+		culture_techpoints = 35
+		any_vassal = {
+			limit = { is_theocracy = yes trait = zealous }
+			opinion = { who = ROOT modifier = opinion_ateoe_muhtasib_dismissed years = 5 }
+		}
+	}
+
+	option = {
+		name = EVTOPTB_ateoe_rellaw_85
+		piety = 60
+		prestige = 30
+	}
+}
+
+# ============================================================================
+# THE 6 MAJOR DYNAMIC CRISIS CHAINS (Plan 02 Section 5.2: 100 - 156)
+# ============================================================================
+
+# 100. CRISIS 1: Clerical Strike / Regional Interdict (state_temple_charter_3 or obligations_8)
+character_event = {
+	id = ateoe_rellaw.100
+	title = EVTNAME_ateoe_rellaw_100
+	desc = EVTDESC_ateoe_rellaw_100
+	picture = GFX_evt_bishop
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		NOT = { has_character_modifier = ateoe_temple_strike_cd }
+		OR = {
+			primary_title = { has_law = state_temple_charter_3 }
+			primary_title = { has_law = sacred_endowment_obligations_8 }
+		}
+		any_vassal = {
+			is_theocracy = yes
+			NOT = { opinion = { who = ROOT value = -15 } }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_temple_strike_cd duration = 2920 hidden = yes }
+	}
+
+	# Option A: Grant temporary exemption and pay indemnity
+	option = {
+		name = EVTOPTA_ateoe_rellaw_100
+		scaled_wealth = { value = -0.35 min = -40 max = -250 }
+		prestige = -40
+		any_vassal = {
+			limit = { is_theocracy = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_clergy_appeased years = 5 }
+		}
+	}
+
+	# Option B: Reopen the temples by force with the guard
+	option = {
+		name = EVTOPTB_ateoe_rellaw_100
+		piety = -100
+		religion_authority = { modifier = ateoe_rel_temple_strike years = 10 }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_temple_strike_prov duration = 1460 }
+		}
+		any_vassal = {
+			limit = { is_theocracy = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_clergy_crushed years = 10 }
+		}
+	}
+
+	# Option C: Divide the clergy through scholarship, Mahzar, or Ober-Prokuror
+	option = {
+		name = EVTOPTC_ateoe_rellaw_100
+		trigger = {
+			OR = {
+				learning = 15
+				diplomacy = 15
+				has_character_modifier = ateoe_mahzar_decree_mod
+				any_vassal = { has_minor_title = title_ateoe_ober_prokuror }
+				any_courtier = { has_minor_title = title_ateoe_ober_prokuror }
+			}
+		}
+		prestige = 75
+		piety = 25
+		any_vassal = {
+			limit = { is_theocracy = yes opinion = { who = ROOT value = -30 } }
+			opinion = { who = ROOT modifier = opinion_ateoe_clergy_appeased years = 5 }
+		}
+	}
+}
+
+# 110. CRISIS 2: Paper Monasteries - Forged Dudie Certificates Scandal (sinic_rites_register_2)
+character_event = {
+	id = ateoe_rellaw.110
+	title = EVTNAME_ateoe_rellaw_110
+	desc = EVTDESC_ateoe_rellaw_110
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = ateoe_dudie_recent_sale
+	}
+
+	# Option A: Purge the paper monasteries and restore register integrity
+	option = {
+		name = EVTOPTA_ateoe_rellaw_110
+		wealth = -60
+		prestige = 50
+		piety = 40
+	}
+
+	# Option B: Pocket the bribes and hush up the censor
+	option = {
+		name = EVTOPTB_ateoe_rellaw_110
+		wealth = 90
+		prestige = -50
+		add_character_modifier = { name = ateoe_paper_monasteries_scandal duration = 1095 }
+	}
+}
+
+# 120-124. CRISIS 3: Fumi-e Tribunal & the Suspected Vassal (yamato_terauke_law_2)
+# 120: Target receives the summons to tread upon the sacred image (FROM is liege)
+character_event = {
+	id = ateoe_rellaw.120
+	title = EVTNAME_ateoe_rellaw_120
+	desc = EVTDESC_ateoe_rellaw_120
+	picture = GFX_evt_heretic
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	# Option A: Tread upon the image (innocent clears test; secret cultist abjures in tears)
+	option = {
+		name = EVTOPTA_ateoe_rellaw_120
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 3 has_secret_religion = no }
+			modifier = { factor = 2 trait = craven }
+			modifier = { factor = 0.2 trait = zealous }
+		}
+		if = {
+			limit = { has_secret_religion = yes }
+			clear_secret_religion = yes
+			piety = -75
+			FROM = { character_event = { id = ateoe_rellaw.121 days = 2 } }
+		}
+		else = {
+			add_character_modifier = { name = ateoe_fumie_cleared duration = 3650 }
+			if = {
+				limit = { OR = { trait = proud trait = wroth } }
+				opinion = { who = FROM modifier = opinion_ateoe_fumie_humiliated years = 10 }
+				add_rival = FROM
+			}
+			FROM = { character_event = { id = ateoe_rellaw.124 days = 2 } }
+		}
+	}
+
+	# Option B: Refuse and confess true faith openly
+	option = {
+		name = EVTOPTB_ateoe_rellaw_120
+		trigger = {
+			OR = {
+				has_secret_religion = yes
+				NOT = { religion = FROM }
+			}
+		}
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 3 trait = zealous }
+			modifier = { factor = 2 trait = brave }
+		}
+		if = {
+			limit = { has_secret_religion = yes }
+			convert_to_secret_religion = yes
+		}
+		piety = 100
+		FROM = { character_event = { id = ateoe_rellaw.122 days = 2 } }
+	}
+
+	# Option C: Flee into exile (unlanded courtiers)
+	option = {
+		name = EVTOPTC_ateoe_rellaw_120
+		trigger = {
+			has_secret_religion = yes
+			is_ruler = no
+		}
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 2 trait = deceitful }
+		}
+		banish = yes
+		FROM = { character_event = { id = ateoe_rellaw.123 days = 2 } }
+	}
+}
+
+# 121: Liege informed suspect broke down and abjured
+character_event = {
+	id = ateoe_rellaw.121
+	title = EVTNAME_ateoe_rellaw_121
+	desc = EVTDESC_ateoe_rellaw_121
+	picture = GFX_evt_heretic
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_rellaw_121
+		piety = 40
+		prestige = 25
+	}
+}
+
+# 122: Liege informed suspect openly defied the Fumi-e
+character_event = {
+	id = ateoe_rellaw.122
+	title = EVTNAME_ateoe_rellaw_122
+	desc = EVTDESC_ateoe_rellaw_122
+	picture = GFX_evt_heretic
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_rellaw_122
+		FROM = {
+			imprison = ROOT
+			opinion = { who = ROOT modifier = opinion_ateoe_fumie_exposed years = 10 }
+		}
+		piety = 35
+	}
+
+	option = {
+		name = EVTOPTB_ateoe_rellaw_122
+		FROM = {
+			opinion = { who = ROOT modifier = opinion_ateoe_fumie_exposed years = 10 }
+		}
+		prestige = -25
+	}
+}
+
+# 123: Liege informed suspect fled into exile
+character_event = {
+	id = ateoe_rellaw.123
+	title = EVTNAME_ateoe_rellaw_123
+	desc = EVTDESC_ateoe_rellaw_123
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_rellaw_123
+		piety = 20
+	}
+}
+
+# 124: Liege informed suspect passed Fumi-e as loyal innocent
+character_event = {
+	id = ateoe_rellaw.124
+	title = EVTNAME_ateoe_rellaw_124
+	desc = EVTDESC_ateoe_rellaw_124
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_rellaw_124
+		prestige = -10
+	}
+}
+
+# 130. CRISIS 4: Overzealous Muhtasib in the Grand Bazaar (islamic_sharia_qanun_law_2)
+character_event = {
+	id = ateoe_rellaw.130
+	title = EVTNAME_ateoe_rellaw_130
+	desc = EVTDESC_ateoe_rellaw_130
+	picture = GFX_evt_market
+	border = GFX_event_normal_frame_economy
+
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		primary_title = { has_law = islamic_sharia_qanun_law_2 }
+	}
+
+	# Option A: Back the Muhtasib (+piety, calm ulema, hurts merchants)
+	option = {
+		name = EVTOPTA_ateoe_rellaw_130
+		piety = 75
+		wealth = -35
+		any_vassal = {
+			limit = { is_theocracy = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_muhtasib_backed years = 5 }
+		}
+	}
+
+	# Option B: Dismiss the Muhtasib and indemnify the foreign merchants
+	option = {
+		name = EVTOPTB_ateoe_rellaw_130
+		piety = -40
+		add_character_modifier = { name = ateoe_muhtasib_bazaar_boom duration = 1825 }
+		any_vassal = {
+			limit = { is_theocracy = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_muhtasib_dismissed years = 5 }
+		}
+	}
+}
+
+# 140. CRISIS 5: Taiga Raskol Hermitage Standoff (synodal_ecclesia_law_3)
+character_event = {
+	id = ateoe_rellaw.140
+	title = EVTNAME_ateoe_rellaw_140
+	desc = EVTDESC_ateoe_rellaw_140
+	picture = GFX_evt_burning_house
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		primary_title = { has_law = synodal_ecclesia_law_3 }
+		any_demesne_province = {
+			NOT = { religion = ROOT }
+		}
+	}
+
+	immediate = {
+		random_demesne_province = {
+			limit = { NOT = { religion = ROOT } }
+			save_event_target_as = ateoe_raskol_prov
+		}
+	}
+
+	# Option A: Negotiate double-tax ransom (Dvoynoy Oklad)
+	option = {
+		name = EVTOPTA_ateoe_rellaw_140
+		wealth = 70
+		event_target:ateoe_raskol_prov = {
+			add_province_modifier = { name = ateoe_raskol_double_tax duration = 1825 }
+		}
+	}
+
+	# Option B: Storm the fortified skit hermitage
+	option = {
+		name = EVTOPTB_ateoe_rellaw_140
+		piety = 50
+		prestige = -25
+		event_target:ateoe_raskol_prov = {
+			decrease_prosperity_effect = yes
+			random_list = {
+				55 = { religion = ROOT }
+				45 = { add_province_modifier = { name = ateoe_temple_strike_prov duration = 1460 } }
+			}
+		}
+	}
+
+	# Option C: Grant quiet frontier amnesty
+	option = {
+		name = EVTOPTC_ateoe_rellaw_140
+		piety = -40
+		event_target:ateoe_raskol_prov = {
+			remove_province_modifier = ateoe_raskol_double_tax
+		}
+	}
+}
+
+# 150. CRISIS 6: Foreign Merchants Violate Sacred Rahui (oceanic_tapu_law_1)
+character_event = {
+	id = ateoe_rellaw.150
+	title = EVTNAME_ateoe_rellaw_150
+	desc = EVTDESC_ateoe_rellaw_150
+	picture = GFX_evt_market
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		primary_title = { has_law = oceanic_tapu_law_1 }
+		any_demesne_province = {
+			has_province_modifier = ateoe_rahui_active
+		}
+	}
+
+	immediate = {
+		random_demesne_province = {
+			limit = { has_province_modifier = ateoe_rahui_active }
+			save_event_target_as = ateoe_rahui_prov
+		}
+	}
+
+	# Option A: Seize the trespassers' cargo to uphold Tapu-Rahui
+	option = {
+		name = EVTOPTA_ateoe_rellaw_150
+		wealth = 65
+		piety = 55
+		religion_authority = { modifier = ateoe_rel_tapu_sanctuary years = 15 }
+		any_neighbor_independent_ruler = {
+			limit = { is_republic = yes }
+			opinion = { who = ROOT modifier = opinion_ateoe_rahui_seized_cargo years = 5 }
+		}
+	}
+
+	# Option B: Levy a toll and grant commercial exception (breaks ecological recovery)
+	option = {
+		name = EVTOPTB_ateoe_rellaw_150
+		wealth = 110
+		piety = -60
+		event_target:ateoe_rahui_prov = {
+			clr_province_flag = ateoe_rahui_ongoing
+			remove_province_modifier = ateoe_rahui_active
+		}
+	}
+}
+
+# 155. Rahui Ban Lifted -> Ecological Regeneration & Bounty (province_event)
+province_event = {
+	id = ateoe_rellaw.155
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_province_flag = ateoe_rahui_ongoing
+		NOT = { has_province_modifier = ateoe_rahui_bounty }
+		owner = {
+			primary_title = { has_law = oceanic_tapu_law_1 }
+		}
+	}
+
+	immediate = {
+		clr_province_flag = ateoe_rahui_ongoing
+		decrease_depopulation_effect = yes
+		increase_prosperity_effect = yes
+		add_province_modifier = { name = ateoe_rahui_bounty duration = 1825 }
+		owner = { character_event = { id = ateoe_rellaw.156 } }
+	}
+}
+
+# 156. Notification to Ruler that Rahui Harvest Has Regenerated
+character_event = {
+	id = ateoe_rellaw.156
+	title = EVTNAME_ateoe_rellaw_156
+	desc = EVTDESC_ateoe_rellaw_156
+	picture = GFX_evt_religious_exultation
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_rellaw_156
+		piety = 30
+		prestige = 25
+	}
+}

@@ -1,0 +1,671 @@
+# ATEO Expanded - Epidemics & Public Health Overhaul v2
+# Pillar 4: Martial Fire-Cleansing, Chapekar Revenge & Frozen Pyres (ateoe_epi.225 - 235)
+# Pillar 5: Military Epidemiology, Plague March, Garrison Parleys, Mercs, Cordons, Lazarettos & Bio-Warfare (ateoe_epi.250 - 282)
+# v2 Fixes: ateoe_epi.256 now copies the ACTUAL province disease on sack; sanitary_law_3 hooks in 271 & 275;
+#           ateoe_hosp_maritime_hygeia_1 waives Casa Grace penalty in 276; all 5 new diseases supported in 255 & 280.
+
+namespace = ateoe_epi
+
+# --- PILLAR 4: MARTIAL FIRE-CLEANSING (1894 Tai Ping Shan / 1897 Bombay Act) & FROZEN PYRES ---
+
+character_event = { # 225: Martial Act - Whitewash & Fire-Cleansing Panic Button
+	id = ateoe_epi.225
+	desc = ateoe_epi_225_desc
+	picture = GFX_evt_ateoe_epi_whitewash
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = { # Raze and Lime-Wash the Infected Quarter Immediately
+		name = ateoe_epi_225_a
+		event_target:ateoe_burn_prov = {
+			reduce_disease = 0.85
+			add_province_modifier = { name = ateoe_epi_burned_quarters years = 5 }
+			random_province_holding = {
+				limit = { NOT = { holding_type = nomad } }
+				destroy_random_building = THIS
+			}
+		}
+		add_character_modifier = { name = ateoe_epi_chapekar_wrath years = 5 }
+		if = { limit = { NOT = { trait = cruel } } random = { chance = 35 add_trait = cruel } }
+		any_vassal = {
+			limit = { higher_tier_than = BARON }
+			opinion = { modifier = opinion_fire_cleansing who = ROOT }
+		}
+	}
+
+	option = { # Compensate Displaced Burgher Families and Clear a Public Park (Blake Garden model)
+		name = ateoe_epi_225_b
+		trigger = { wealth = 150 }
+		wealth = -150
+		event_target:ateoe_burn_prov = {
+			reduce_disease = 0.70
+			add_province_modifier = { name = ateoe_epi_vector_countered years = 5 }
+		}
+		prestige = 60
+		ateoe_epi_add_reformer_point_effect = yes
+	}
+}
+
+character_event = { # 230: Chapekar / Walter Rand Revenge Assassination Plot (or Peacetime Martial Act Resentment)!
+	id = ateoe_epi.230
+	desc = ateoe_epi_230_desc
+	picture = GFX_evt_ateoe_epi_plague_house
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			has_character_modifier = ateoe_epi_chapekar_wrath
+			AND = {
+				primary_title = { has_law = sanitary_law_3 }
+				war = no
+				NOT = { any_demesne_province = { has_disease = yes } }
+			}
+		}
+		NOT = { has_character_modifier = ateoe_epi_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_epi_cd years = 3 hidden = yes }
+	}
+
+	option = { # Ride Under Heavy Guard and Hunt the Conspirators
+		name = ateoe_epi_230_a
+		random_list = {
+			65 = { prestige = 40 remove_character_modifier = ateoe_epi_chapekar_wrath }
+			25 = { add_trait = wounded }
+			10 = {
+				if = {
+					limit = { has_assigned_minor_title = title_ateoe_sanitary_warden }
+					random_courtier_or_vassal = {
+						limit = { has_minor_title = title_ateoe_sanitary_warden }
+						death = { death_reason = death_murder_unknown }
+					}
+				}
+				else = { add_trait = maimed }
+			}
+		}
+	}
+
+	option = { # Repeal the Harsh Search Warrants and Issue Public Apologies
+		name = ateoe_epi_230_b
+		prestige = -75
+		remove_character_modifier = ateoe_epi_chapekar_wrath
+		capital_scope = { remove_province_modifier = ateoe_epi_burned_quarters }
+	}
+}
+
+character_event = { # 235: The Frozen Pyres (Harbin Lunar New Year 1911 Cremation Dilemma)
+	id = ateoe_epi.235
+	desc = ateoe_epi_235_desc
+	picture = GFX_evt_ateoe_epi_whitewash
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		any_demesne_province = {
+			OR = { disease = bubonic_plague disease = great_pacific_grippe disease = siberian_anthrax disease = ganges_great_cholera }
+		}
+		NOT = { has_character_modifier = ateoe_epi_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_epi_cd years = 3 hidden = yes }
+		random_demesne_province = {
+			limit = { OR = { disease = bubonic_plague disease = great_pacific_grippe disease = siberian_anthrax disease = ganges_great_cholera } }
+			save_event_target_as = ateoe_pyre_prov
+		}
+	}
+
+	option = { # Mandate Mass Sanitary Cremation (free of piety hit if Sanitary Lime-Kiln built or sanitary_law_2!)
+		name = ateoe_epi_235_a
+		event_target:ateoe_pyre_prov = { reduce_disease = 0.30 }
+		if = {
+			limit = {
+				OR = {
+					event_target:ateoe_pyre_prov = { hospital_has_building = ateoe_hosp_crematorium_1 }
+					primary_title = { has_law = sanitary_law_2 }
+				}
+			}
+			prestige = 40
+		}
+		else = {
+			piety = -75
+			if = {
+				limit = { OR = { religion_group = eastern religion_group = muslim religion_group = christian } }
+				any_vassal = { limit = { is_theocracy = yes } opinion = { modifier = opinion_refused_quarantine who = ROOT } }
+			}
+		}
+		ateoe_epi_add_reformer_point_effect = yes
+	}
+
+	option = { # Honor Traditional Ancestral Burial Rites
+		name = ateoe_epi_235_b
+		piety = 75
+		event_target:ateoe_pyre_prov = { increase_depopulation_effect = yes }
+	}
+}
+
+# --- PILLAR 5: MILITARY & CAMPAIGN EPIDEMIOLOGY ---
+
+character_event = { # 250: Camp Squalor & Siege Fever (on_siege_pulse)
+	id = ateoe_epi.250
+	desc = ateoe_epi_250_desc
+	picture = GFX_evt_ateoe_epi_camp_fever
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	in_command = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		in_siege = yes
+		NOT = { has_character_modifier = ateoe_epi_siege_cd }
+		NOT = { has_character_modifier = ateoe_epi_camp_discipline }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_epi_siege_cd years = 2 hidden = yes }
+	}
+
+	option = { # Fund Latrine Trenches, Boiled Water & Coarse Barley Rations
+		name = ateoe_epi_250_a
+		if = {
+			limit = { society_member_of = ateoe_white_thread }
+			prestige = 20
+		}
+		else = {
+			wealth = -35
+		}
+		add_character_modifier = { name = ateoe_epi_camp_discipline years = 2 }
+	}
+
+	option = { # Save Coin and Press the Siege Lines Harder
+		name = ateoe_epi_250_b
+		siege = {
+			troops = -0.14
+			morale = -0.12
+		}
+		if = {
+			limit = { ateoe_epi_has_visible_immunity_trigger = no }
+			random = { chance = 20 add_trait = dysentery }
+		}
+	}
+}
+
+character_event = { # 255: The Plague March - Armies Picking Up / Spreading Contagion (on_siege_pulse)
+	id = ateoe_epi.255
+	hide_window = yes
+	is_triggered_only = yes
+
+	in_command = yes
+
+	immediate = {
+		if = {
+			limit = { location = { has_disease = yes } }
+			location = { save_event_target_as = ateoe_carrier_prov }
+			ateoe_epi_tag_army_carrier_effect = yes
+		}
+		else_if = {
+			limit = {
+				has_character_modifier = ateoe_epi_army_carrier
+				NOT = { has_character_modifier = ateoe_epi_siege_cd }
+				location = { has_disease = no }
+			}
+			random = {
+				chance = 14
+				add_character_modifier = { name = ateoe_epi_siege_cd years = 2 hidden = yes }
+				location = {
+					if = { limit = { ROOT = { has_character_flag = ateoe_army_carrier_plague } } spawn_disease = bubonic_plague }
+					else_if = { limit = { ROOT = { has_character_flag = ateoe_army_carrier_grippe } } spawn_disease = great_pacific_grippe }
+					else_if = { limit = { ROOT = { has_character_flag = ateoe_army_carrier_ganges_cholera } } spawn_disease = ganges_great_cholera }
+					else_if = { limit = { ROOT = { has_character_flag = ateoe_army_carrier_cholera } } spawn_disease = typhoid_fever }
+					else_if = { limit = { ROOT = { has_character_flag = ateoe_army_carrier_pox } } spawn_disease = small_pox }
+					else_if = { limit = { ROOT = { has_character_flag = ateoe_army_carrier_measles } } spawn_disease = measles }
+					else_if = { limit = { ROOT = { has_character_flag = ateoe_army_carrier_malaria } } spawn_disease = monsoon_malaria }
+					else_if = { limit = { ROOT = { has_character_flag = ateoe_army_carrier_siberian_typhus } } spawn_disease = siberian_louse_typhus }
+					else_if = { limit = { ROOT = { has_character_flag = ateoe_army_carrier_anthrax } } spawn_disease = siberian_anthrax }
+					else_if = { limit = { ROOT = { has_character_flag = ateoe_army_carrier_harvest } } spawn_disease = autumn_harvest_fever }
+					else_if = { limit = { ROOT = { has_character_flag = ateoe_army_carrier_scrub } } spawn_disease = scrub_typhus }
+					else_if = { limit = { ROOT = { has_character_flag = ateoe_army_carrier_nipah } } spawn_disease = nipah_bat_fever }
+					else_if = { limit = { ROOT = { has_character_flag = ateoe_army_carrier_kyasanur } } spawn_disease = kyasanur_forest_fever }
+					else = { spawn_disease = typhus }
+				}
+				ateoe_epi_clear_army_carrier_flags_effect = yes
+			}
+		}
+	}
+}
+
+character_event = { # 256: on_siege_over_winner - Sacking a Plague Holding Copies the ACTUAL Local Disease!
+	id = ateoe_epi.256
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { FROM = { location = { has_disease = yes } } }
+			FROM = { location = { save_event_target_as = ateoe_carrier_prov } }
+			ateoe_epi_tag_army_carrier_effect = yes
+		}
+	}
+}
+
+character_event = { # 260: Plague-Ravaged Garrison Early Surrender Parley (on_siege_pulse)
+	id = ateoe_epi.260
+	desc = ateoe_epi_260_desc
+	picture = GFX_evt_ateoe_epi_siege_wall
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	in_command = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		in_siege = yes
+		siege = { is_attacker = yes }
+		location = {
+			has_disease = yes
+			OR = { has_province_modifier = depopulated_1 has_province_modifier = depopulated_2 has_province_modifier = depopulated_3 }
+		}
+		NOT = { has_character_modifier = ateoe_epi_siege_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_epi_siege_cd years = 2 hidden = yes }
+	}
+
+	option = { # Accept the Sickly Garrison's Early Surrender (fast collapse, real carrier risk)
+		name = ateoe_epi_260_a
+		siege = { enemy = { morale = -0.60 troops = -0.35 } }
+		location = { save_event_target_as = ateoe_carrier_prov }
+		ateoe_epi_tag_army_carrier_effect = yes
+		prestige = 30
+	}
+
+	option = { # Keep Distance and Hurl Infected Carcasses Over the Walls (cruel scandal)
+		name = ateoe_epi_260_b
+		siege = { enemy = { morale = -0.40 troops = -0.25 } }
+		piety = -75
+		if = { limit = { NOT = { trait = cruel } } add_trait = cruel }
+	}
+
+	option = { # Maintain Clean Siege Lines and Wait Them Out
+		name = ateoe_epi_260_c
+		prestige = 20
+	}
+}
+
+character_event = { # 265: Mercenary Hazard-Pay Extortion During Outbreak War
+	id = ateoe_epi.265
+	desc = ateoe_epi_265_desc
+	picture = GFX_evt_ateoe_epi_camp_fever
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+	war = yes
+
+	trigger = {
+		any_demesne_province = { has_disease = yes }
+		NOT = { has_character_modifier = ateoe_epi_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_epi_cd years = 3 hidden = yes }
+	}
+
+	option = { # Pay Hazard Bonus and Issue Spirits & Masks
+		name = ateoe_epi_265_a
+		scaled_wealth = { value = -0.25 min = -150 max = -40 }
+		add_character_modifier = { name = ateoe_epi_camp_discipline years = 2 }
+	}
+
+	option = { # Refuse Their Extortion and Discipline the Deserters
+		name = ateoe_epi_265_b
+		prestige = -40
+		capital_scope = { add_province_modifier = { name = ateoe_epi_hoarding_unrest years = 1 } }
+	}
+}
+
+# --- CORDONS, DEFIANT GRANDEE (DR. MESNY), LAZARETTOS, HESPERIA & BIO-WARFARE ---
+
+character_event = { # 270: Sanitary Cordon & Sekisho Checkpoint Established
+	id = ateoe_epi.270
+	desc = ateoe_epi_270_desc
+	picture = GFX_evt_ateoe_epi_border_cordon
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_epi_270_a
+		prestige = 15
+	}
+}
+
+character_event = { # 271: Sekisho Checkpoint Smugglers & Desperate Refugees
+	id = ateoe_epi.271
+	desc = ateoe_epi_271_desc
+	picture = GFX_evt_ateoe_epi_sekisho
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		any_demesne_province = { has_province_modifier = ateoe_epi_cordon }
+		NOT = { has_character_modifier = ateoe_epi_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_epi_cd years = 2 hidden = yes }
+		random_demesne_province = {
+			limit = { has_province_modifier = ateoe_epi_cordon }
+			save_event_target_as = ateoe_chk_prov
+		}
+	}
+
+	option = { # Turn Back the Smugglers and Refugees at Spearpoint
+		name = ateoe_epi_271_a
+		prestige = 25
+		if = { limit = { NOT = { trait = cruel } } random = { chance = 20 add_trait = cruel } }
+	}
+
+	option = { # Process Refugees Through a Funded Disinfection Camp
+		name = ateoe_epi_271_b
+		wealth = -45
+		piety = 40
+		event_target:ateoe_chk_prov = { change_variable = { which = prosperity_value value = 4 } }
+	}
+
+	option = { # Quietly Pocket Passage Bribes (risks breaching the cordon!)
+		name = ateoe_epi_271_c
+		wealth = 85
+		if = { limit = { NOT = { trait = greedy } } random = { chance = 30 add_trait = greedy } }
+		random = {
+			chance = 35
+			event_target:ateoe_chk_prov = { remove_province_modifier = ateoe_epi_cordon }
+		}
+	}
+
+	option = { # Martial Epidemic Act: Make an Example of the Smugglers (+0.10 disease_defence checkpoint!)
+		name = ateoe_epi_271_d
+		trigger = { primary_title = { has_law = sanitary_law_3 } }
+		prestige = 40
+		piety = -25
+		event_target:ateoe_chk_prov = {
+			add_province_modifier = { name = ateoe_epi_martial_checkpoint years = 3 }
+		}
+	}
+}
+
+character_event = { # 272: The Defiant Grandee (Inspired by Dr. Gerald Mesny in Harbin 1911)
+	id = ateoe_epi.272
+	desc = ateoe_epi_272_desc
+	picture = GFX_evt_ateoe_epi_mask
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		any_demesne_province = {
+			OR = { disease = bubonic_plague disease = great_pacific_grippe has_province_modifier = ateoe_epi_cordon }
+		}
+		any_vassal = { is_adult = yes prisoner = no }
+		NOT = { has_character_modifier = ateoe_epi_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_epi_cd years = 3 hidden = yes }
+		random_vassal = {
+			limit = { is_adult = yes prisoner = no }
+			save_event_target_as = ateoe_mesny_vassal
+		}
+	}
+
+	option = { # Enforce the Gauze-Mask Order Even on Highborn Lords
+		name = ateoe_epi_272_a
+		event_target:ateoe_mesny_vassal = { opinion = { modifier = opinion_refused_quarantine who = ROOT } }
+		prestige = 40
+		ateoe_epi_add_reformer_point_effect = yes
+	}
+
+	option = { # Let the Proud Lord Enter the Ward Unmasked to Prove His Point
+		name = ateoe_epi_272_b
+		event_target:ateoe_mesny_vassal = {
+			random_list = {
+				65 = { add_trait = pneumonic }
+				35 = { prestige = 30 }
+			}
+		}
+		capital_scope = { add_province_modifier = { name = ateoe_epi_vector_countered years = 2 } }
+	}
+}
+
+character_event = { # 275: Maritime Lazaretto vs Full Island Lockout (Cumpston / American Samoa vs SS Talune)
+	id = ateoe_epi.275
+	desc = ateoe_epi_275_desc
+	picture = GFX_evt_ateoe_epi_stjohns
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = { # Charter a Standard 40-Day Port Lazaretto (Dejima / St. John's / Mariveles)
+		name = ateoe_epi_275_a
+		event_target:ateoe_lazaretto_prov = {
+			if = {
+				limit = { OR = { hospital_has_building = ateoe_hosp_lazaretto_pier_1 hospital_has_building = ateoe_hosp_maritime_hygeia_1 } }
+				add_province_modifier = { name = ateoe_epi_lazaretto_pier_eff years = 5 }
+			}
+			else = {
+				add_province_modifier = { name = ateoe_epi_lazaretto years = 5 }
+			}
+			if = {
+				limit = {
+					has_disease = yes
+					ROOT = { primary_title = { has_law = sanitary_law_3 } }
+				}
+				reduce_disease = 0.15
+			}
+		}
+	}
+
+	option = { # Enforce Total Maritime Lockout (Cumpston Shield: huge defence, massive trade hit)
+		name = ateoe_epi_275_b
+		event_target:ateoe_lazaretto_prov = {
+			add_province_modifier = { name = ateoe_epi_island_lockout years = 3 }
+			if = {
+				limit = {
+					has_disease = yes
+					ROOT = { primary_title = { has_law = sanitary_law_3 } }
+				}
+				reduce_disease = 0.15
+			}
+		}
+		prestige = 30
+	}
+}
+
+character_event = { # 276: The Defiant Foreign Galleon (1879 Hesperia Incident / SS Talune Dilemma)
+	id = ateoe_epi.276
+	desc = ateoe_epi_276_desc
+	picture = GFX_evt_ateoe_epi_dejima
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		any_demesne_province = {
+			port = yes
+			has_disease = no
+			NOT = { has_province_modifier = ateoe_epi_mau_grievance }
+			OR = {
+				has_province_modifier = ateoe_epi_lazaretto
+				has_province_modifier = ateoe_epi_lazaretto_pier_eff
+				has_province_modifier = ateoe_epi_island_lockout
+				has_province_modifier = ateoe_casa_port_fair
+				hospital_has_building = ateoe_hosp_maritime_hygeia_1
+			}
+		}
+		NOT = { has_character_modifier = ateoe_epi_cd }
+		NOT = { has_character_modifier = ateoe_epi_setpiece_cd }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_epi_cd years = 3 hidden = yes }
+		add_character_modifier = { name = ateoe_epi_setpiece_cd years = 8 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				port = yes
+				has_disease = no
+				NOT = { has_province_modifier = ateoe_epi_mau_grievance }
+				OR = {
+					has_province_modifier = ateoe_epi_lazaretto
+					has_province_modifier = ateoe_epi_lazaretto_pier_eff
+					has_province_modifier = ateoe_epi_island_lockout
+					has_province_modifier = ateoe_casa_port_fair
+					hospital_has_building = ateoe_hosp_maritime_hygeia_1
+				}
+			}
+			preferred_limit = {
+				OR = {
+					hospital_has_building = ateoe_hosp_maritime_hygeia_1
+					has_province_modifier = ateoe_epi_lazaretto
+					has_province_modifier = ateoe_epi_lazaretto_pier_eff
+					has_province_modifier = ateoe_epi_island_lockout
+				}
+			}
+			save_event_target_as = ateoe_port_prov
+		}
+	}
+
+	option = { # Enforce Quarantine Inspection on the Foreign Vessel (Zero Grace loss with Hygeia Hospital Ship or 40-Day Edict!)
+		name = ateoe_epi_276_a
+		prestige = 120
+		if = {
+			limit = {
+				NOT = { event_target:ateoe_port_prov = { hospital_has_building = ateoe_hosp_maritime_hygeia_1 } }
+				NOT = { has_character_modifier = ateoe_epi_quarantine_40_days }
+			}
+			add_offmap_currency = { offmap = offmap_china value = -120 }
+		}
+		ateoe_epi_add_reformer_point_effect = yes
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2.5 primary_title = { OR = { has_law = sanitary_law_2 has_law = sanitary_law_3 } } }
+			modifier = { factor = 2 event_target:ateoe_port_prov = { hospital_has_building = ateoe_hosp_maritime_hygeia_1 } }
+			modifier = { factor = 1.5 has_character_modifier = ateoe_epi_quarantine_40_days }
+			modifier = { factor = 1.5 OR = { trait = paranoid trait = diligent trait = just trait = temperate trait = scholar } }
+			modifier = { factor = 0.5 trait = greedy }
+		}
+	}
+
+	option = { # Grant Extraterritorial Berth for Gold and Casa Grace (SS Talune contagion risk!)
+		name = ateoe_epi_276_b
+		wealth = 125
+		add_offmap_currency = { offmap = offmap_china value = 100 }
+		random = {
+			chance = 12
+			event_target:ateoe_port_prov = {
+				if = {
+					limit = { has_disease = no }
+					spawn_disease = small_pox
+				}
+				add_province_modifier = { name = ateoe_epi_mau_grievance years = 5 }
+			}
+		}
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 2.5 trait = greedy }
+			modifier = { factor = 1.5 trait = arbitrary }
+			modifier = { factor = 0.3 primary_title = { OR = { has_law = sanitary_law_2 has_law = sanitary_law_3 } } }
+			modifier = { factor = 0.4 OR = { trait = paranoid trait = diligent } }
+		}
+	}
+}
+
+character_event = { # 280: Sanitary Warfare - Divert Infected Caravans Into Rival Lands
+	id = ateoe_epi.280
+	desc = ateoe_epi_280_desc
+	picture = GFX_evt_ateoe_epi_sekisho
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	immediate = {
+		event_target:ateoe_sabotage_src = {
+			random_neighbor_province = {
+				limit = {
+					has_disease = no
+					owner = {
+						NOT = { character = ROOT }
+						NOT = { is_liege_or_above = ROOT }
+						NOT = { is_vassal_or_below = ROOT }
+					}
+				}
+				preferred_limit = { owner = { OR = { is_rival = ROOT war_with = ROOT } } }
+				save_event_target_as = ateoe_sabotage_dst
+				owner = { save_event_target_as = ateoe_sabotage_victim }
+			}
+		}
+	}
+
+	option = { # Funnel Tainted Pelts and Refugee Carts Across the Border at Night
+		name = ateoe_epi_280_a
+		event_target:ateoe_sabotage_dst = {
+			add_province_modifier = { name = ateoe_epi_border_contagion months = 18 }
+			random = {
+				chance = 20
+				if = {
+					limit = { has_disease = no }
+					if = { limit = { event_target:ateoe_sabotage_src = { disease = bubonic_plague } } spawn_disease = bubonic_plague }
+					else_if = { limit = { event_target:ateoe_sabotage_src = { disease = great_pacific_grippe } } spawn_disease = great_pacific_grippe }
+					else_if = { limit = { event_target:ateoe_sabotage_src = { disease = ganges_great_cholera } } spawn_disease = ganges_great_cholera }
+					else_if = { limit = { event_target:ateoe_sabotage_src = { disease = small_pox } } spawn_disease = small_pox }
+					else_if = { limit = { event_target:ateoe_sabotage_src = { disease = typhoid_fever } } spawn_disease = typhoid_fever }
+					else_if = { limit = { event_target:ateoe_sabotage_src = { disease = monsoon_malaria } } spawn_disease = monsoon_malaria }
+					else_if = { limit = { event_target:ateoe_sabotage_src = { disease = siberian_louse_typhus } } spawn_disease = siberian_louse_typhus }
+					else_if = { limit = { event_target:ateoe_sabotage_src = { disease = nipah_bat_fever } } spawn_disease = nipah_bat_fever }
+					else_if = { limit = { event_target:ateoe_sabotage_src = { disease = kyasanur_forest_fever } } spawn_disease = kyasanur_forest_fever }
+					else = { spawn_disease = typhus }
+				}
+			}
+		}
+		random_list = {
+			55 = { } # Unnoticed
+			45 = { # Exposed!
+				modifier = { factor = 0.6 intrigue = 15 }
+				modifier = { factor = 0.7 society_member_of = ateoe_night_bazaar }
+				prestige = -150
+				piety = -100
+				event_target:ateoe_sabotage_victim = {
+					add_rival = ROOT
+					opinion = { modifier = opinion_plague_sabotage who = ROOT }
+				}
+			}
+		}
+	}
+
+	option = { # Think Better of Unleashing Pestilence on Our Neighbors
+		name = ateoe_epi_280_b
+		piety = 30
+	}
+}

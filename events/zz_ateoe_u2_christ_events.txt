@@ -1,0 +1,1984 @@
+# ============================================================================
+# A World Unmade- PKG-1 Christian Events (U2)
+# 45 unique multi-option events covering 10 priority Christian faiths (+ C4 INC/Rizalista TDs)
+# Namespace: ateoe_u2_chr (IDs 101..900)
+# ============================================================================
+namespace = ateoe_u2_chr
+
+# ============================================================================
+# 1. AGLIPAYAN (Iglesia Filipina Independiente) - .101..104
+# ============================================================================
+
+# .101 - Wired onto ateoe_c4_dec_aglipayan_canonize_martyrs
+character_event = {
+	id = ateoe_u2_chr.101
+	title = EVTTITLE_ATEOE_U2_CHR_101
+	desc = EVTDESC_ATEOE_U2_CHR_101
+	picture = GFX_evt_ateoe_c4_aglipayan
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_101
+		prestige = 120
+		add_character_modifier = { name = c4_dm_patriot_martyrs years = 7 }
+		any_vassal = {
+			limit = { religion = aglipayan }
+			opinion = { modifier = c4_op_patriot_saint_fervor who = ROOT years = 6 }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = zealous trait = brave } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_101
+		wealth = -25
+		prestige = 75
+		culture_techpoints = 30
+		add_character_modifier = { name = c4_dm_aglipayan_synod years = 5 }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 OR = { trait = erudite trait = scholar } }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_101
+		piety = 45
+		prestige = 60
+		military_techpoints = 20
+		if = {
+			limit = { NOT = { trait = brave } NOT = { trait = craven } }
+			random = { chance = 25 add_trait = brave }
+		}
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .102 - Wired onto TD ateoe_c4_td_aglipayan_patriot_blessing
+character_event = {
+	id = ateoe_u2_chr.102
+	title = EVTTITLE_ATEOE_U2_CHR_102
+	desc = EVTDESC_ATEOE_U2_CHR_102
+	picture = GFX_evt_ateoe_c4_aglipayan
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_102
+		prestige = 45
+		event_target:u2_chr_target = { piety = 40 }
+		if = {
+			limit = {
+				OR = {
+					any_courtier_or_vassal = { has_minor_title = title_c4_cncl_aglip_vicar }
+					any_courtier_or_vassal = { has_minor_title = title_c4_mt_aglip_obispo }
+				}
+			}
+			piety = 15
+			prestige = 20
+		}
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = kind trait = just } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_102
+		wealth = 25
+		piety = -15
+		add_character_modifier = { name = u2_chr_mod_pari_widow_pension years = 5 }
+		event_target:u2_chr_target = { wealth = -25 }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_102
+		piety = 25
+		military_techpoints = 15
+		event_target:u2_chr_target = { prestige = 35 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .103 - NEW ateoe_u2_chr_aglipayan_balintawak_feast
+character_event = {
+	id = ateoe_u2_chr.103
+	title = EVTTITLE_ATEOE_U2_CHR_103
+	desc = EVTDESC_ATEOE_U2_CHR_103
+	picture = GFX_evt_ateoe_c4_aglipayan
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_103
+		wealth = -20
+		piety = 65
+		add_character_modifier = { name = u2_chr_mod_balintawak_march years = 6 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = zealous trait = brave } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_103
+		prestige = 70
+		piety = -20
+		capital_scope = { add_province_modifier = { name = c4_pm_vernacular_parish years = 6 } }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_103
+		piety = 35
+		culture_techpoints = 25
+		if = {
+			limit = { NOT = { trait = humble } NOT = { trait = proud } }
+			random = { chance = 30 add_trait = humble }
+		}
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .104 - NEW ateoe_u2_chr_aglipayan_parish_deeds
+character_event = {
+	id = ateoe_u2_chr.104
+	title = EVTTITLE_ATEOE_U2_CHR_104
+	desc = EVTDESC_ATEOE_U2_CHR_104
+	picture = GFX_evt_ateoe_c4_aglipayan
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_104
+		wealth = -20
+		piety = 50
+		add_character_modifier = { name = u2_chr_mod_pari_widow_pension years = 7 }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2 OR = { trait = charitable trait = just } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_104
+		wealth = 45
+		piety = -30
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_parish_glebe_trust years = 8 } }
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_104
+		prestige = 55
+		economy_techpoints = 20
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_parish_glebe_trust years = 5 } }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# ============================================================================
+# 2. FONACIERIST (Unitarian Anti-Episcopalian Split) - .201..205
+# ============================================================================
+
+# .201 - NEW ateoe_u2_chr_fonacierist_catechism
+character_event = {
+	id = ateoe_u2_chr.201
+	title = EVTTITLE_ATEOE_U2_CHR_201
+	desc = EVTDESC_ATEOE_U2_CHR_201
+	picture = GFX_evt_ateoe_c4_aglipayan
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_201
+		piety = 60
+		culture_techpoints = 25
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_unitarian_press years = 8 } }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = erudite trait = scholar } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_201
+		wealth = 35
+		prestige = 40
+		piety = -20
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_201
+		piety = 35
+		prestige = 30
+		if = {
+			limit = { NOT = { trait = erudite } }
+			random = { chance = 20 add_trait = erudite }
+		}
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .202 - NEW ateoe_u2_chr_fonacierist_river_baptism
+character_event = {
+	id = ateoe_u2_chr.202
+	title = EVTTITLE_ATEOE_U2_CHR_202
+	desc = EVTDESC_ATEOE_U2_CHR_202
+	picture = GFX_evt_ateoe_c4_aglipayan
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_202
+		piety = 65
+		add_character_modifier = { name = u2_chr_mod_river_conscience years = 6 }
+		if = { limit = { trait = stressed } remove_trait = stressed }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = humble trait = zealous } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_202
+		prestige = 55
+		piety = 20
+		add_character_modifier = { name = u2_chr_mod_ilocano_road_preachers years = 5 }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = gregarious }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_202
+		wealth = -15
+		piety = 40
+		culture_techpoints = 20
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .203 - NEW ateoe_u2_chr_fonacierist_barrio_deeds
+character_event = {
+	id = ateoe_u2_chr.203
+	title = EVTTITLE_ATEOE_U2_CHR_203
+	desc = EVTDESC_ATEOE_U2_CHR_203
+	picture = GFX_evt_ateoe_c4_aglipayan
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_203
+		piety = 45
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_barrio_deed_chest years = 8 } }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = just trait = diligent } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_203
+		wealth = 55
+		piety = -35
+		prestige = -15
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 3 trait = greedy }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_203
+		wealth = -20
+		military_techpoints = 20
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_barrio_deed_chest years = 6 } }
+		ai_chance = { factor = 30 }
+	}
+}
+
+# .204 - NEW ateoe_u2_chr_fonacierist_road_preachers
+character_event = {
+	id = ateoe_u2_chr.204
+	title = EVTTITLE_ATEOE_U2_CHR_204
+	desc = EVTDESC_ATEOE_U2_CHR_204
+	picture = GFX_evt_ateoe_c4_aglipayan
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_204
+		prestige = 65
+		piety = 35
+		add_character_modifier = { name = u2_chr_mod_ilocano_road_preachers years = 6 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = zealous trait = brave } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_204
+		piety = 55
+		culture_techpoints = 20
+		if = {
+			limit = { NOT = { trait = patient } NOT = { trait = wroth } }
+			random = { chance = 25 add_trait = patient }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = patient }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_204
+		wealth = 30
+		economy_techpoints = 15
+		piety = -15
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .205 - NEW ateoe_u2_chr_fonacierist_fonacier_memorial
+character_event = {
+	id = ateoe_u2_chr.205
+	title = EVTTITLE_ATEOE_U2_CHR_205
+	desc = EVTDESC_ATEOE_U2_CHR_205
+	picture = GFX_evt_ateoe_c4_aglipayan
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_205
+		piety = 75
+		prestige = -20
+		add_character_modifier = { name = u2_chr_mod_fonacier_plain_table years = 7 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = zealous trait = temperate } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_205
+		wealth = 45
+		culture_techpoints = 20
+		piety = -15
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = erudite }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_205
+		piety = 40
+		prestige = 35
+		add_character_modifier = { name = u2_chr_mod_river_conscience years = 5 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# ============================================================================
+# 3. RESTORATIONIST / INC (Upgrading 3 silent C4 buttons) - .301..303
+# ============================================================================
+
+# .301 - Wired onto ateoe_c4_dec_inc_lingap_aid
+character_event = {
+	id = ateoe_u2_chr.301
+	title = EVTTITLE_ATEOE_U2_CHR_301
+	desc = EVTDESC_ATEOE_U2_CHR_301
+	picture = GFX_evt_ateoe_c4_restorationist
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_301
+		piety = 90
+		prestige = 40
+		capital_scope = { add_province_modifier = { name = c4_pm_lingap_clinic years = 8 } }
+		random_demesne_province = {
+			limit = { NOT = { is_capital = yes } }
+			add_province_modifier = { name = c4_pm_lingap_clinic years = 6 }
+		}
+		if = {
+			limit = { NOT = { trait = charitable } NOT = { trait = greedy } }
+			random = { chance = 30 add_trait = charitable }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = charitable trait = kind } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_301
+		piety = 55
+		add_character_modifier = { name = u2_chr_mod_lingap_grain_order years = 6 }
+		capital_scope = { add_province_modifier = { name = c4_pm_lingap_clinic years = 6 } }
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 2 trait = diligent }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_301
+		wealth = 30
+		prestige = 60
+		piety = -25
+		capital_scope = { add_province_modifier = { name = c4_pm_lingap_clinic years = 5 } }
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+}
+
+# .302 - Wired onto ateoe_c4_dec_inc_scan_muster
+character_event = {
+	id = ateoe_u2_chr.302
+	title = EVTTITLE_ATEOE_U2_CHR_302
+	desc = EVTDESC_ATEOE_U2_CHR_302
+	picture = GFX_evt_ateoe_c4_restorationist
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_302
+		add_character_modifier = { name = c4_dm_scan_alert years = 3 }
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					troops = {
+						light_infantry = { 350 350 }
+						archers = { 250 250 }
+					}
+					attrition = 0.5
+					disband_on_peace = yes
+					maintenance_multiplier = 0.3
+				}
+			}
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 2 trait = brave }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_302
+		wealth = -20
+		add_character_modifier = { name = u2_chr_mod_scan_signal_lines years = 4 }
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					troops = {
+						light_infantry = { 200 200 }
+						archers = { 150 150 }
+					}
+					attrition = 0.5
+					disband_on_peace = yes
+					maintenance_multiplier = 0.25
+				}
+			}
+		}
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = paranoid }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_302
+		piety = 35
+		military_techpoints = 20
+		add_character_modifier = { name = c4_dm_scan_alert years = 4 }
+		ai_chance = { factor = 20 }
+	}
+}
+
+# .303 - Wired onto TD ateoe_c4_td_inc_tiwalag
+character_event = {
+	id = ateoe_u2_chr.303
+	title = EVTTITLE_ATEOE_U2_CHR_303
+	desc = EVTDESC_ATEOE_U2_CHR_303
+	picture = GFX_evt_ateoe_c4_restorationist
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_303
+		piety = 50
+		prestige = 30
+		event_target:u2_chr_target = {
+			add_character_modifier = { name = c4_dm_td_tiwalag_stigma years = 6 }
+		}
+		if = {
+			limit = {
+				OR = {
+					any_courtier_or_vassal = { has_minor_title = title_c4_mt_inc_tiwalag }
+					any_courtier_or_vassal = { has_minor_title = title_c4_cncl_inc_sanggunian }
+				}
+			}
+			piety = 20
+			prestige = 20
+		}
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = zealous trait = just } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_303
+		wealth = 40
+		piety = -20
+		event_target:u2_chr_target = {
+			wealth = -40
+			add_character_modifier = { name = c4_dm_td_tiwalag_stigma years = 6 }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_303
+		piety = 25
+		prestige = -15
+		event_target:u2_chr_target = {
+			if = { limit = { trait = cynical } remove_trait = cynical }
+			piety = -30
+		}
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+}
+
+# ============================================================================
+# 4. RESTORED DEFENDERS (inc_defenders) - 5 BRAND-NEW (.311..315)
+# ============================================================================
+
+# .311 - NEW ateoe_u2_chr_defenders_storefront_worship
+character_event = {
+	id = ateoe_u2_chr.311
+	title = EVTTITLE_ATEOE_U2_CHR_311
+	desc = EVTDESC_ATEOE_U2_CHR_311
+	picture = GFX_evt_ateoe_c4_restorationist
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_311
+		piety = 65
+		add_character_modifier = { name = u2_chr_mod_storefront_flock years = 6 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = humble trait = zealous } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_311
+		prestige = 55
+		piety = 25
+		if = {
+			limit = { NOT = { trait = brave } NOT = { trait = craven } }
+			random = { chance = 25 add_trait = brave }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = brave }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_311
+		wealth = -15
+		piety = 40
+		culture_techpoints = 20
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .312 - NEW ateoe_u2_chr_defenders_audit_ledgers
+character_event = {
+	id = ateoe_u2_chr.312
+	title = EVTTITLE_ATEOE_U2_CHR_312
+	desc = EVTDESC_ATEOE_U2_CHR_312
+	picture = GFX_evt_ateoe_c4_restorationist
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_312
+		prestige = 75
+		piety = 40
+		add_character_modifier = { name = u2_chr_mod_exposed_syndicate years = 6 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = just trait = brave } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_312
+		piety = 60
+		economy_techpoints = 20
+		add_character_modifier = { name = u2_chr_mod_storefront_flock years = 5 }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = patient }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_312
+		wealth = 50
+		piety = -25
+		prestige = 20
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+}
+
+# .313 - NEW ateoe_u2_chr_defenders_shelter_tiwalag
+character_event = {
+	id = ateoe_u2_chr.313
+	title = EVTTITLE_ATEOE_U2_CHR_313
+	desc = EVTDESC_ATEOE_U2_CHR_313
+	picture = GFX_evt_ateoe_c4_restorationist
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_313
+		wealth = -25
+		piety = 75
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_tiwalag_refuge years = 8 } }
+		if = {
+			limit = { NOT = { trait = charitable } NOT = { trait = greedy } }
+			random = { chance = 30 add_trait = charitable }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = charitable trait = kind } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_313
+		economy_techpoints = 20
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_tiwalag_refuge years = 6 } }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = diligent }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_313
+		prestige = 50
+		piety = 30
+		military_techpoints = 15
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .314 - NEW ateoe_u2_chr_defenders_open_offering
+character_event = {
+	id = ateoe_u2_chr.314
+	title = EVTTITLE_ATEOE_U2_CHR_314
+	desc = EVTDESC_ATEOE_U2_CHR_314
+	picture = GFX_evt_ateoe_c4_restorationist
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_314
+		piety = 60
+		add_character_modifier = { name = u2_chr_mod_open_basket_audit years = 6 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = just trait = temperate } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_314
+		wealth = -15
+		piety = 80
+		add_character_modifier = { name = u2_chr_mod_storefront_flock years = 5 }
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 2 trait = charitable }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_314
+		wealth = 35
+		piety = -20
+		economy_techpoints = 15
+		ai_chance = { factor = 20 }
+	}
+}
+
+# .315 - NEW ateoe_u2_chr_defenders_1914_witness
+character_event = {
+	id = ateoe_u2_chr.315
+	title = EVTTITLE_ATEOE_U2_CHR_315
+	desc = EVTDESC_ATEOE_U2_CHR_315
+	picture = GFX_evt_ateoe_c4_restorationist
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_315
+		piety = 75
+		add_character_modifier = { name = u2_chr_mod_bare_1914_creed years = 7 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = zealous trait = erudite } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_315
+		prestige = 70
+		culture_techpoints = 25
+		piety = -15
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = brave }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_315
+		piety = 40
+		add_character_modifier = { name = u2_chr_mod_open_basket_audit years = 5 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# ============================================================================
+# 5. RIZALISTA TD (.400) & COLORUM (.401..405)
+# ============================================================================
+
+# .400 - Wired onto TD ateoe_c4_td_rizalista_agimat_grant (narrowed to rizalista)
+character_event = {
+	id = ateoe_u2_chr.400
+	title = EVTTITLE_ATEOE_U2_CHR_400
+	desc = EVTDESC_ATEOE_U2_CHR_400
+	picture = GFX_evt_ateoe_c4_rizalista
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_400
+		piety = 35
+		event_target:u2_chr_target = { prestige = 30 }
+		if = {
+			limit = {
+				OR = {
+					any_courtier_or_vassal = { has_minor_title = title_c4_mt_rizal_suprema }
+					any_courtier_or_vassal = { has_minor_title = title_c4_cncl_rizal_suprema }
+				}
+			}
+			wealth = 10
+			piety = 15
+		}
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_400
+		piety = -15
+		prestige = 45
+		event_target:u2_chr_target = {
+			if = { limit = { trait = stressed } remove_trait = stressed }
+			piety = 25
+		}
+		ai_chance = { factor = 30 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_400
+		culture_techpoints = 15
+		piety = 20
+		ai_chance = { factor = 20 }
+	}
+}
+
+# .401 - Wired onto ateoe_c4_dec_rizalista_colorum_bolo (moved exclusively to colorum!)
+character_event = {
+	id = ateoe_u2_chr.401
+	title = EVTTITLE_ATEOE_U2_CHR_401
+	desc = EVTDESC_ATEOE_U2_CHR_401
+	picture = GFX_evt_ateoe_c4_rizalista
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_401
+		add_character_modifier = { name = c4_dm_colorum_fervor years = 4 }
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					troops = {
+						light_infantry = { 450 450 }
+						archers = { 200 200 }
+					}
+					attrition = 0.5
+					disband_on_peace = yes
+					maintenance_multiplier = 0.25
+				}
+			}
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 2 OR = { trait = brave trait = wroth } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_401
+		wealth = 35
+		piety = -20
+		add_character_modifier = { name = c4_dm_colorum_fervor years = 3 }
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					troops = {
+						light_infantry = { 300 300 }
+						archers = { 150 150 }
+					}
+					attrition = 0.5
+					disband_on_peace = yes
+					maintenance_multiplier = 0.25
+				}
+			}
+		}
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_401
+		prestige = 60
+		military_techpoints = 20
+		add_character_modifier = { name = u2_chr_mod_pulahan_war_cloth years = 4 }
+		ai_chance = { factor = 20 }
+	}
+}
+
+# .402 - NEW ateoe_u2_chr_colorum_latin_chant
+character_event = {
+	id = ateoe_u2_chr.402
+	title = EVTTITLE_ATEOE_U2_CHR_402
+	desc = EVTDESC_ATEOE_U2_CHR_402
+	picture = GFX_evt_ateoe_c4_rizalista
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_402
+		piety = 65
+		add_character_modifier = { name = u2_chr_mod_broken_latin_trance years = 6 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = zealous trait = brave } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_402
+		prestige = 60
+		military_techpoints = 20
+		piety = -15
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_402
+		piety = 40
+		culture_techpoints = 20
+		if = {
+			limit = { trait = stressed }
+			remove_trait = stressed
+		}
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .403 - NEW ateoe_u2_chr_colorum_eclipse_oath
+character_event = {
+	id = ateoe_u2_chr.403
+	title = EVTTITLE_ATEOE_U2_CHR_403
+	desc = EVTDESC_ATEOE_U2_CHR_403
+	picture = GFX_evt_ateoe_c4_rizalista
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_403
+		prestige = 65
+		add_character_modifier = { name = u2_chr_mod_eclipse_blood_oath years = 7 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = brave trait = wroth } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_403
+		wealth = -15
+		prestige = -20
+		piety = 85
+		if = {
+			limit = { NOT = { trait = temperate } NOT = { trait = gluttonous } }
+			random = { chance = 30 add_trait = temperate }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_403
+		piety = 40
+		prestige = 30
+		add_character_modifier = { name = u2_chr_mod_broken_latin_trance years = 5 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .404 - NEW ateoe_u2_chr_colorum_burn_tax_rolls
+character_event = {
+	id = ateoe_u2_chr.404
+	title = EVTTITLE_ATEOE_U2_CHR_404
+	desc = EVTDESC_ATEOE_U2_CHR_404
+	picture = GFX_evt_ateoe_c4_rizalista
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_404
+		piety = 70
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_burned_tax_rolls years = 7 } }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = just trait = zealous } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_404
+		wealth = 55
+		piety = -35
+		prestige = 30
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 3 trait = greedy }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_404
+		piety = 35
+		military_techpoints = 25
+		add_character_modifier = { name = u2_chr_mod_broken_latin_trance years = 5 }
+		ai_chance = { factor = 30 }
+	}
+}
+
+# .405 - NEW ateoe_u2_chr_colorum_pulahan_cloth
+character_event = {
+	id = ateoe_u2_chr.405
+	title = EVTTITLE_ATEOE_U2_CHR_405
+	desc = EVTDESC_ATEOE_U2_CHR_405
+	picture = GFX_evt_ateoe_c4_rizalista
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_405
+		wealth = -20
+		add_character_modifier = { name = u2_chr_mod_pulahan_war_cloth years = 6 }
+		if = {
+			limit = { NOT = { trait = brave } NOT = { trait = craven } }
+			random = { chance = 30 add_trait = brave }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = brave trait = zealous } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_405
+		piety = 45
+		military_techpoints = 25
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_burned_tax_rolls years = 5 } }
+		ai_chance = { factor = 30 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_405
+		wealth = 35
+		prestige = 30
+		piety = -20
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+}
+
+# ============================================================================
+# 6. JIATING (Wenzhou House Church) - .501..503
+# ============================================================================
+
+# .501 - Wired onto ateoe_c4_dec_jiating_rooftop_cross
+character_event = {
+	id = ateoe_u2_chr.501
+	title = EVTTITLE_ATEOE_U2_CHR_501
+	desc = EVTDESC_ATEOE_U2_CHR_501
+	picture = GFX_evt_ateoe_c4_jiating
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_501
+		capital_scope = { add_province_modifier = { name = c4_pm_rooftop_cross years = 10 } }
+		add_character_modifier = { name = c4_dm_rooftop_zeal years = 7 }
+		any_vassal = {
+			limit = { NOT = { religion = jiating } }
+			opinion = { modifier = c4_op_defiant_cross who = ROOT years = 6 }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = zealous trait = brave } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_501
+		piety = 55
+		add_character_modifier = { name = u2_chr_mod_rooftop_red_steel years = 6 }
+		capital_scope = { add_province_modifier = { name = c4_pm_rooftop_cross years = 6 } }
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 2 trait = patient }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_501
+		wealth = 35
+		prestige = -20
+		piety = 25
+		add_character_modifier = { name = u2_chr_mod_cellar_tonggong_net years = 5 }
+		ai_chance = { factor = 20 }
+	}
+}
+
+# .502 - NEW ateoe_u2_chr_jiating_boss_pool
+character_event = {
+	id = ateoe_u2_chr.502
+	title = EVTTITLE_ATEOE_U2_CHR_502
+	desc = EVTDESC_ATEOE_U2_CHR_502
+	picture = GFX_evt_ateoe_c4_jiating
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_502
+		economy_techpoints = 25
+		piety = -15
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_boss_brick_chapel years = 8 } }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2 OR = { trait = diligent trait = greedy } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_502
+		wealth = -20
+		piety = 70
+		add_character_modifier = { name = c4_dm_boss_christian_fellowship years = 6 }
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 2 OR = { trait = just trait = humble } }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_502
+		piety = 45
+		prestige = 40
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_boss_brick_chapel years = 5 } }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .503 - NEW ateoe_u2_chr_jiating_cellar_elders
+character_event = {
+	id = ateoe_u2_chr.503
+	title = EVTTITLE_ATEOE_U2_CHR_503
+	desc = EVTDESC_ATEOE_U2_CHR_503
+	picture = GFX_evt_ateoe_c4_jiating
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_503
+		piety = 65
+		add_character_modifier = { name = u2_chr_mod_cellar_tonggong_net years = 6 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = zealous trait = erudite } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_503
+		wealth = -20
+		culture_techpoints = 30
+		prestige = 35
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = scholar }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_503
+		wealth = 40
+		piety = -20
+		economy_techpoints = 15
+		ai_chance = { factor = 25 }
+	}
+}
+
+# ============================================================================
+# 7. HANGUK BOKUM (Korean Revivalist) - .601..602
+# ============================================================================
+
+# .601 - Wired onto ateoe_c4_dec_hanguk_saebyeok_gido
+character_event = {
+	id = ateoe_u2_chr.601
+	title = EVTTITLE_ATEOE_U2_CHR_601
+	desc = EVTDESC_ATEOE_U2_CHR_601
+	picture = GFX_evt_ateoe_c4_hanguk_bokum
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_601
+		piety = 55
+		add_character_modifier = { name = c4_dm_dawn_prayer_roar years = 6 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = zealous trait = diligent } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_601
+		prestige = 50
+		add_character_modifier = { name = u2_chr_mod_tongseong_discipline years = 6 }
+		if = { limit = { trait = stressed } remove_trait = stressed }
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 2 trait = brave }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_601
+		wealth = 35
+		piety = -20
+		prestige = 25
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+}
+
+# .602 - NEW ateoe_u2_chr_hanguk_pyongyang_revival
+character_event = {
+	id = ateoe_u2_chr.602
+	title = EVTTITLE_ATEOE_U2_CHR_602
+	desc = EVTDESC_ATEOE_U2_CHR_602
+	picture = GFX_evt_ateoe_c4_hanguk_bokum
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_602
+		piety = 85
+		prestige = -20
+		add_character_modifier = { name = u2_chr_mod_pyongyang_confession years = 7 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = zealous trait = humble } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_602
+		wealth = 50
+		culture_techpoints = 25
+		piety = -15
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = diligent }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_602
+		wealth = -20
+		prestige = 75
+		add_character_modifier = { name = u2_chr_mod_tongseong_discipline years = 5 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# ============================================================================
+# 8. MINJUNG CHRISTIAN (Anti-Seseup Liberation Theology) - 5 BRAND-NEW (.651..655)
+# ============================================================================
+
+# .651 - NEW ateoe_u2_chr_minjung_madang_eucharist
+character_event = {
+	id = ateoe_u2_chr.651
+	title = EVTTITLE_ATEOE_U2_CHR_651
+	desc = EVTDESC_ATEOE_U2_CHR_651
+	picture = GFX_evt_ateoe_c4_hanguk_bokum
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_651
+		piety = 70
+		prestige = -15
+		add_character_modifier = { name = u2_chr_mod_madang_barley_feast years = 6 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = humble trait = charitable } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_651
+		wealth = -20
+		piety = 55
+		military_techpoints = 20
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = brave }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_651
+		piety = 40
+		prestige = 40
+		if = { limit = { trait = depressed } remove_trait = depressed }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .652 - NEW ateoe_u2_chr_minjung_han_puri
+character_event = {
+	id = ateoe_u2_chr.652
+	title = EVTTITLE_ATEOE_U2_CHR_652
+	desc = EVTDESC_ATEOE_U2_CHR_652
+	picture = GFX_evt_ateoe_c4_hanguk_bokum
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_652
+		piety = 65
+		add_character_modifier = { name = u2_chr_mod_han_puri_verdict years = 6 }
+		if = {
+			limit = { NOT = { trait = just } NOT = { trait = arbitrary } }
+			random = { chance = 30 add_trait = just }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = just trait = zealous } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_652
+		prestige = 50
+		piety = 35
+		add_character_modifier = { name = u2_chr_mod_madang_barley_feast years = 5 }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_652
+		culture_techpoints = 25
+		piety = 35
+		wealth = -15
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .653 - NEW ateoe_u2_chr_minjung_talchum_liturgy
+character_event = {
+	id = ateoe_u2_chr.653
+	title = EVTTITLE_ATEOE_U2_CHR_653
+	desc = EVTDESC_ATEOE_U2_CHR_653
+	picture = GFX_evt_ateoe_c4_hanguk_bokum
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_653
+		prestige = 65
+		piety = 25
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_talchum_gospel years = 7 } }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = gregarious trait = brave } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_653
+		piety = 75
+		prestige = -15
+		if = { limit = { trait = stressed } remove_trait = stressed }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = humble }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_653
+		wealth = -20
+		culture_techpoints = 30
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_talchum_gospel years = 5 } }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .654 - NEW ateoe_u2_chr_minjung_worker_coop
+character_event = {
+	id = ateoe_u2_chr.654
+	title = EVTTITLE_ATEOE_U2_CHR_654
+	desc = EVTDESC_ATEOE_U2_CHR_654
+	picture = GFX_evt_ateoe_c4_hanguk_bokum
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_654
+		wealth = -25
+		piety = 60
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_granary_coop years = 8 } }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = charitable trait = diligent } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_654
+		economy_techpoints = 25
+		wealth = 30
+		piety = -15
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_granary_coop years = 6 } }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_654
+		military_techpoints = 20
+		piety = 40
+		add_character_modifier = { name = u2_chr_mod_madang_barley_feast years = 5 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .655 - NEW ateoe_u2_chr_minjung_denounce_seseup
+character_event = {
+	id = ateoe_u2_chr.655
+	title = EVTTITLE_ATEOE_U2_CHR_655
+	desc = EVTDESC_ATEOE_U2_CHR_655
+	picture = GFX_evt_ateoe_c4_hanguk_bokum
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_655
+		piety = 85
+		prestige = -20
+		add_character_modifier = { name = u2_chr_mod_anti_seseup_charter years = 7 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = zealous trait = just } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_655
+		wealth = 50
+		piety = 30
+		prestige = -25
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = wroth }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_655
+		prestige = 60
+		piety = 40
+		culture_techpoints = 20
+		ai_chance = { factor = 25 }
+	}
+}
+
+# ============================================================================
+# 9. KAKURE KIRISHITAN (Western Kyushu / Goto Hidden Christians) - .701..704
+# ============================================================================
+
+# .701 - Wired onto ateoe_c4_dec_kakure_maria_kannon
+character_event = {
+	id = ateoe_u2_chr.701
+	title = EVTTITLE_ATEOE_U2_CHR_701
+	desc = EVTDESC_ATEOE_U2_CHR_701
+	picture = GFX_evt_ateoe_c4_kakure
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_701
+		add_character_modifier = { name = c4_dm_maria_kannon_harmony years = 8 }
+		capital_scope = { add_province_modifier = { name = c4_pm_quiet_hamlet years = 8 } }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = patient trait = deceitful } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_701
+		piety = 65
+		add_character_modifier = { name = u2_chr_mod_fumie_composure years = 6 }
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 2 trait = paranoid }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_701
+		wealth = 40
+		economy_techpoints = 15
+		piety = -20
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+}
+
+# .702 - Wired onto TD ateoe_c4_td_kakure_baptize_secret
+character_event = {
+	id = ateoe_u2_chr.702
+	title = EVTTITLE_ATEOE_U2_CHR_702
+	desc = EVTDESC_ATEOE_U2_CHR_702
+	picture = GFX_evt_ateoe_c4_kakure
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_702
+		piety = 45
+		event_target:u2_chr_target = {
+			if = {
+				limit = { NOT = { religion = kakure_kirishitan } is_ruler = no }
+				religion = kakure_kirishitan
+			}
+			if = { limit = { trait = cynical } remove_trait = cynical }
+		}
+		if = {
+			limit = {
+				OR = {
+					any_courtier_or_vassal = { has_minor_title = title_c4_mt_kakure_mizukata }
+					any_courtier_or_vassal = { has_minor_title = title_c4_cncl_kakure_chokata }
+				}
+			}
+			piety = 20
+			prestige = 15
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_702
+		piety = 25
+		add_character_modifier = { name = u2_chr_mod_fumie_composure years = 5 }
+		event_target:u2_chr_target = {
+			if = { limit = { trait = cynical } remove_trait = cynical }
+			prestige = 25
+		}
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 OR = { trait = deceitful trait = paranoid } }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_702
+		wealth = -15
+		piety = 35
+		culture_techpoints = 15
+		event_target:u2_chr_target = {
+			if = {
+				limit = { NOT = { religion = kakure_kirishitan } is_ruler = no }
+				religion = kakure_kirishitan
+			}
+		}
+		ai_chance = { factor = 20 }
+	}
+}
+
+# .703 - NEW ateoe_u2_chr_kakure_tenchi_recital
+character_event = {
+	id = ateoe_u2_chr.703
+	title = EVTTITLE_ATEOE_U2_CHR_703
+	desc = EVTDESC_ATEOE_U2_CHR_703
+	picture = GFX_evt_ateoe_c4_kakure
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_703
+		piety = 65
+		add_character_modifier = { name = u2_chr_mod_tenchi_memory years = 6 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = erudite trait = paranoid } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_703
+		culture_techpoints = 30
+		prestige = 30
+		piety = -15
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = scholar }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_703
+		piety = 40
+		add_character_modifier = { name = c4_dm_hidden_orasho years = 5 }
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .704 - NEW ateoe_u2_chr_kakure_orasho_vigil
+character_event = {
+	id = ateoe_u2_chr.704
+	title = EVTTITLE_ATEOE_U2_CHR_704
+	desc = EVTDESC_ATEOE_U2_CHR_704
+	picture = GFX_evt_ateoe_c4_kakure
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_704
+		piety = 50
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_orasho_skiffs years = 7 } }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = diligent trait = patient } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_704
+		wealth = -20
+		add_character_modifier = { name = u2_chr_mod_fumie_composure years = 7 }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = deceitful }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_704
+		piety = 65
+		prestige = -20
+		military_techpoints = 20
+		ai_chance = { factor = 25 }
+	}
+}
+
+# ============================================================================
+# 10. YANG CHRISTIAN (Central Highlands Nha Rong Gospel) - .801..802 + Branch .900
+# ============================================================================
+
+# .801 - NEW ateoe_u2_chr_yang_bok_circuit
+character_event = {
+	id = ateoe_u2_chr.801
+	title = EVTTITLE_ATEOE_U2_CHR_801
+	desc = EVTDESC_ATEOE_U2_CHR_801
+	picture = GFX_evt_bishop
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_801
+		piety = 65
+		add_character_modifier = { name = u2_chr_mod_bok_ridge_circuit years = 6 }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = zealous trait = erudite } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_801
+		wealth = -20
+		economy_techpoints = 20
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_upland_harvest_truce years = 6 } }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = charitable }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_801
+		prestige = 60
+		piety = 25
+		culture_techpoints = 20
+		ai_chance = { factor = 25 }
+	}
+}
+
+# .802 - NEW ateoe_u2_chr_yang_basalt_harvest_truce
+character_event = {
+	id = ateoe_u2_chr.802
+	title = EVTTITLE_ATEOE_U2_CHR_802
+	desc = EVTDESC_ATEOE_U2_CHR_802
+	picture = GFX_evt_feast
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_802
+		piety = 55
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_upland_harvest_truce years = 8 } }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = just trait = kind } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_802
+		wealth = -20
+		prestige = 45
+		add_character_modifier = { name = u2_chr_mod_basalt_ridge_watch years = 7 }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = brave }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_802
+		wealth = 40
+		piety = -20
+		military_techpoints = 15
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+}
+
+# ============================================================================
+# 11. NHI THIEN (Second Heaven Council & TD Events) - .851..855
+# ============================================================================
+
+# .851 - Wired onto ateoe_nhi_thien_council_granary_relief
+character_event = {
+	id = ateoe_u2_chr.851
+	title = EVTTITLE_ATEOE_U2_CHR_851
+	desc = EVTDESC_ATEOE_U2_CHR_851
+	picture = GFX_evt_ateoe_nhi_thien_heaven
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_851
+		wealth = -20
+		piety = 85
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_nhi_thien_open_bowl years = 7 } }
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = charitable trait = kind } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_851
+		piety = 55
+		prestige = 30
+		any_vassal = {
+			limit = { religion = nhi_thien }
+			opinion = { modifier = c4_op_granary_relief who = ROOT years = 6 }
+		}
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 2 trait = diligent }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_851
+		economy_techpoints = 25
+		piety = 25
+		wealth = 20
+		ai_chance = { factor = 20 }
+	}
+}
+
+# .852 - Wired onto ateoe_nhi_thien_council_landless_edict
+character_event = {
+	id = ateoe_u2_chr.852
+	title = EVTTITLE_ATEOE_U2_CHR_852
+	desc = EVTDESC_ATEOE_U2_CHR_852
+	picture = GFX_evt_ateoe_nhi_thien_heaven
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_852
+		piety = 75
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_nhi_thien_canal_plots years = 8 } }
+		any_vassal = {
+			limit = { trait = greedy }
+			opinion = { modifier = ateoe_op_nhi_thien_pochan_anger who = ROOT years = 6 }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = just trait = zealous } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_852
+		wealth = -25
+		piety = 60
+		prestige = 35
+		capital_scope = { add_province_modifier = { name = u2_chr_mod_nhi_thien_canal_plots years = 6 } }
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 2 trait = charitable }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_852
+		piety = 30
+		economy_techpoints = 20
+		ai_chance = { factor = 20 }
+	}
+}
+
+# .853 - Wired onto TD ateoe_nhi_thien_td_baptize_release
+character_event = {
+	id = ateoe_u2_chr.853
+	title = EVTTITLE_ATEOE_U2_CHR_853
+	desc = EVTDESC_ATEOE_U2_CHR_853
+	picture = GFX_evt_ateoe_nhi_thien_heaven
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_853
+		wealth = -15
+		piety = 90
+		if = {
+			limit = { has_character_modifier = ateoe_nhi_thien_stained_hand }
+			remove_character_modifier = ateoe_nhi_thien_stained_hand
+		}
+		event_target:u2_chr_target = { religion = nhi_thien }
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 2 OR = { trait = zealous trait = charitable } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_853
+		piety = 75
+		add_character_modifier = { name = u2_chr_mod_nhi_thien_barefoot_witness years = 6 }
+		if = {
+			limit = { has_character_modifier = ateoe_nhi_thien_stained_hand }
+			remove_character_modifier = ateoe_nhi_thien_stained_hand
+		}
+		event_target:u2_chr_target = { religion = nhi_thien }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = humble }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_853
+		wealth = 20
+		piety = 55
+		ai_chance = { factor = 20 }
+	}
+}
+
+# .854 - Wired onto TD ateoe_nhi_thien_td_dew_anointing
+character_event = {
+	id = ateoe_u2_chr.854
+	title = EVTTITLE_ATEOE_U2_CHR_854
+	desc = EVTDESC_ATEOE_U2_CHR_854
+	picture = GFX_evt_ateoe_nhi_thien_heaven
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_854
+		piety = 50
+		event_target:u2_chr_target = {
+			if = { limit = { trait = ill } remove_trait = ill }
+			if = { limit = { trait = stressed } remove_trait = stressed }
+			if = { limit = { trait = depressed } random = { chance = 60 remove_trait = depressed } }
+			if = { limit = { trait = wounded } remove_trait = wounded }
+			if = { limit = { NOT = { religion = nhi_thien } } random = { chance = 45 religion = nhi_thien } }
+		}
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_854
+		wealth = -15
+		piety = 75
+		add_character_modifier = { name = u2_chr_mod_nhi_thien_barefoot_witness years = 5 }
+		event_target:u2_chr_target = {
+			if = { limit = { trait = ill } remove_trait = ill }
+			if = { limit = { trait = stressed } remove_trait = stressed }
+			if = { limit = { trait = wounded } remove_trait = wounded }
+			if = { limit = { NOT = { religion = nhi_thien } } random = { chance = 65 religion = nhi_thien } }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_854
+		piety = 25
+		event_target:u2_chr_target = {
+			if = { limit = { trait = pneumonic } random = { chance = 50 remove_trait = pneumonic } }
+			if = { limit = { trait = depressed } remove_trait = depressed }
+			if = { limit = { trait = ill } remove_trait = ill }
+			if = { limit = { trait = wounded } remove_trait = wounded }
+		}
+		ai_chance = { factor = 20 }
+	}
+}
+
+# .855 - Wired onto TD ateoe_nhi_thien_td_rebuke_luxury
+character_event = {
+	id = ateoe_u2_chr.855
+	title = EVTTITLE_ATEOE_U2_CHR_855
+	desc = EVTDESC_ATEOE_U2_CHR_855
+	picture = GFX_evt_ateoe_nhi_thien_heaven
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_855
+		piety = 75
+		prestige = 25
+		event_target:u2_chr_target = {
+			if = { limit = { trait = greedy } remove_trait = greedy }
+			else_if = { limit = { trait = cruel } remove_trait = cruel }
+			else_if = { limit = { trait = proud } remove_trait = proud }
+			else = { remove_trait = arbitrary }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2 OR = { trait = zealous trait = just } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_855
+		wealth = 35
+		piety = 40
+		prestige = -15
+		event_target:u2_chr_target = {
+			wealth = -35
+			if = { limit = { trait = greedy } remove_trait = greedy }
+			else_if = { limit = { trait = proud } remove_trait = proud }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_855
+		piety = 45
+		prestige = 35
+		add_character_modifier = { name = u2_chr_mod_nhi_thien_barefoot_witness years = 5 }
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+}
+
+# ============================================================================
+# 12. YANG CHRISTIAN 3-WAY DOCTRINAL BRANCH SELECTION - .900
+# ============================================================================
+
+# Yang Christian (yang_christian) - Doctrinal School Selection
+# Follows exact zz_ateoe_c4_branches.txt pattern (hidden_tooltip around remove_trait)
+character_event = {
+	id = ateoe_u2_chr.900
+	title = EVTTITLE_ATEOE_U2_CHR_900
+	desc = EVTDESC_ATEOE_U2_CHR_900
+	picture = GFX_evt_cathedral
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	after = {
+		set_character_flag = ateoe_v3_has_branch
+		clr_character_flag = ateoe_v3_picking_branch
+	}
+	option = {
+		name = EVTOPTA_ATEOE_U2_CHR_900
+		hidden_tooltip = {
+			remove_trait = ateoe_br_yang_christian_2
+			remove_trait = ateoe_br_yang_christian_3
+		}
+		add_trait = ateoe_br_yang_christian_1
+		piety = 30
+		ai_chance = {
+			factor = 34
+			modifier = { factor = 2 OR = { trait = erudite trait = scholar trait = zealous } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_U2_CHR_900
+		hidden_tooltip = {
+			remove_trait = ateoe_br_yang_christian_1
+			remove_trait = ateoe_br_yang_christian_3
+		}
+		add_trait = ateoe_br_yang_christian_2
+		prestige = 30
+		ai_chance = {
+			factor = 33
+			modifier = { factor = 2 OR = { trait = brave trait = wroth trait = diligent } }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_U2_CHR_900
+		hidden_tooltip = {
+			remove_trait = ateoe_br_yang_christian_1
+			remove_trait = ateoe_br_yang_christian_2
+		}
+		add_trait = ateoe_br_yang_christian_3
+		piety = 30
+		ai_chance = {
+			factor = 33
+			modifier = { factor = 2 OR = { trait = gregarious trait = just trait = charitable } }
+		}
+	}
+}

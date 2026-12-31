@@ -1,0 +1,258 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_menu_01_corte_y_reino_pol.txt)
+
+decisions = {
+	ateoe_pol_enclave_defense_pact = {
+		only_independent = yes
+		only_playable = yes
+		ai_check_interval = 48
+		potential = {
+			independent = yes
+			is_landed = yes
+			NOT = { num_of_count_titles_in_realm = 6 }
+			NOT = { has_character_modifier = ateoe_mod_enclave_fortress }
+			OR = {
+				ai = yes
+				has_character_flag = ateoe_ui_show_corte_reino
+				has_character_flag = ateoe_ui_show_corte_reino
+			}
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			wealth = 60
+			prestige = 75
+		}
+		effect = {
+			wealth = -60
+			prestige = -75
+			add_character_modifier = { name = ateoe_mod_enclave_fortress years = 8 }
+			any_independent_ruler = {
+				limit = {
+					NOT = { character = ROOT }
+					NOT = { num_of_count_titles_in_realm = 6 }
+					NOT = { distance_from_realm = { who = ROOT value = 240 } }
+				}
+				opinion = { modifier = ateoe_op_enclave_solidarity who = ROOT }
+				reverse_opinion = { modifier = ateoe_op_enclave_solidarity who = ROOT }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 140 } }
+			modifier = { factor = 3 war = yes }
+		}
+	}
+
+	ateoe_pol_fund_border_proxies = {
+		only_independent = yes
+		only_playable = yes
+		ai_check_interval = 36
+		potential = {
+			independent = yes
+			is_landed = yes
+			OR = {
+				ai = yes
+				has_character_flag = ateoe_ui_show_corte_reino
+			}
+			OR = {
+				any_rival = {
+					independent = yes
+					is_landed = yes
+					NOT = { has_character_modifier = ateoe_mod_proxy_unrest }
+				}
+				any_neighbor_independent_ruler = {
+					num_of_count_titles_in_realm = 12
+					NOT = { is_allied_with = ROOT }
+					NOT = { has_non_aggression_pact_with = ROOT }
+					NOT = { has_character_modifier = ateoe_mod_proxy_unrest }
+				}
+			}
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			wealth = 90
+			intrigue = 7
+			NOT = { has_character_modifier = ateoe_mod_proxy_cd }
+		}
+		effect = {
+			wealth = -90
+			add_character_modifier = { name = ateoe_mod_proxy_cd years = 5 hidden = yes }
+			if = {
+				limit = {
+					any_rival = {
+						independent = yes
+						is_landed = yes
+						NOT = { has_character_modifier = ateoe_mod_proxy_unrest }
+					}
+				}
+				random_rival = {
+					limit = {
+						independent = yes
+						is_landed = yes
+						NOT = { has_character_modifier = ateoe_mod_proxy_unrest }
+					}
+					add_character_modifier = { name = ateoe_mod_proxy_unrest years = 5 }
+					opinion = { modifier = ateoe_op_proxy_sabotage who = ROOT }
+					character_event = { id = ateoe_pol.210 days = 10 }
+				}
+			}
+			else = {
+				random_neighbor_independent_ruler = {
+					limit = {
+						num_of_count_titles_in_realm = 12
+						NOT = { is_allied_with = ROOT }
+						NOT = { has_non_aggression_pact_with = ROOT }
+						NOT = { has_character_modifier = ateoe_mod_proxy_unrest }
+					}
+					add_character_modifier = { name = ateoe_mod_proxy_unrest years = 5 }
+					opinion = { modifier = ateoe_op_proxy_sabotage who = ROOT }
+					character_event = { id = ateoe_pol.210 days = 10 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 220 } }
+			modifier = { factor = 2 intrigue = 12 }
+		}
+	}
+
+	ateoe_pol_anti_blob_containment = {
+		only_independent = yes
+		only_playable = yes
+		ai_check_interval = 180
+		potential = {
+			independent = yes
+			is_landed = yes
+			OR = {
+				ai = yes
+				has_character_flag = ateoe_ui_show_corte_reino
+			}
+			NOT = { num_of_count_titles_in_realm = 15 }
+			NOT = { has_character_modifier = ateoe_mod_containment_league }
+			any_independent_ruler = {
+				NOT = { character = ROOT }
+				num_of_count_titles_in_realm = 20
+				NOT = { distance_from_realm = { who = ROOT value = 350 } }
+			}
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			prestige = 120
+		}
+		effect = {
+			prestige = -120
+			add_character_modifier = { name = ateoe_mod_containment_league years = 10 }
+			random_independent_ruler = {
+				limit = {
+					NOT = { character = ROOT }
+					num_of_count_titles_in_realm = 20
+					NOT = { distance_from_realm = { who = ROOT value = 350 } }
+				}
+				ROOT = { opinion = { modifier = ateoe_op_anti_blob_alarm who = PREV } }
+			}
+			any_independent_ruler = {
+				limit = {
+					NOT = { character = ROOT }
+					NOT = { num_of_count_titles_in_realm = 15 }
+					has_character_modifier = ateoe_mod_containment_league
+					NOT = { distance_from_realm = { who = ROOT value = 320 } }
+				}
+				opinion = { modifier = ateoe_op_enclave_solidarity who = ROOT }
+				reverse_opinion = { modifier = ateoe_op_enclave_solidarity who = ROOT }
+			}
+			character_event = { id = ateoe_pol.211 }
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 0 NOT = { prestige = 220 } }
+		}
+	}
+
+	ateoe_pol_armed_buffer_truce = {
+		only_independent = yes
+		only_playable = yes
+		ai_check_interval = 60
+		potential = {
+			independent = yes
+			is_landed = yes
+			NOT = { has_character_modifier = ateoe_mod_armed_truce_detente }
+			OR = {
+				ai = yes
+				has_character_flag = ateoe_ui_show_corte_reino
+				has_character_flag = ateoe_ui_show_corte_reino
+			}
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			war = no
+			diplomacy = 8
+			prestige = 100
+		}
+		effect = {
+			prestige = -100
+			add_character_modifier = { name = ateoe_mod_armed_truce_detente years = 6 }
+			remove_character_modifier = ateoe_mod_border_mobilization
+			any_neighbor_independent_ruler = {
+				limit = {
+					war = no
+					NOT = { is_rival = ROOT }
+				}
+				opinion = { modifier = ateoe_op_buffer_detente who = ROOT }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { has_character_modifier = ateoe_mod_border_mobilization } }
+		}
+	}
+
+	ateoe_pol_hegemonic_manifesto = {
+		only_independent = yes
+		only_playable = yes
+		ai_check_interval = 60
+		potential = {
+			independent = yes
+			is_landed = yes
+			num_of_count_titles_in_realm = 15
+			NOT = { has_character_modifier = ateoe_mod_hegemonic_ambition }
+			OR = {
+				ai = yes
+				has_character_flag = ateoe_ui_show_corte_reino
+				has_character_flag = ateoe_ui_show_corte_reino
+			}
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			prestige = 350
+			wealth = 150
+		}
+		effect = {
+			wealth = -150
+			prestige = 200
+			add_character_modifier = { name = ateoe_mod_hegemonic_ambition years = 12 }
+			any_independent_ruler = {
+				limit = {
+					NOT = { character = ROOT }
+					NOT = { distance_from_realm = { who = ROOT value = 280 } }
+				}
+				opinion = { modifier = ateoe_op_anti_blob_alarm who = ROOT }
+			}
+			character_event = { id = ateoe_pol.212 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 350 } }
+			modifier = { factor = 2 trait = ambitious }
+		}
+	}
+}

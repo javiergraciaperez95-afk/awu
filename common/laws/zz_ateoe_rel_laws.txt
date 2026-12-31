@@ -1,0 +1,2866 @@
+# ============================================================================
+# A World Unmade - Religious & Realm Laws (Plan 02)
+# 14 Law Groups / 61 Individual Laws:
+#   - Layer 1 (Universal Realm, 3 groups x 4 = 12 laws):
+#       state_temple_charter, orthodoxy_censorship_law, confessional_fiscal_law
+#   - Layer 2 (Obligations Slider, 1 group x 9 = 9 laws):
+#       sacred_endowment_obligations (GFX_tax_levy_slider, 9 steps)
+#   - Layer 3 (Regional-Confessional Realm, 10 groups x 4 = 40 laws):
+#       Exact disjoint partition of all 137 religions in 00_religions.txt
+# ============================================================================
+
+law_groups = {
+	# Layer 1: Universal Realm Laws (4 buttons each)
+	state_temple_charter = {
+		law_type = realm
+		allowed_for_councillors = yes
+	}
+	orthodoxy_censorship_law = {
+		law_type = realm
+		allowed_for_councillors = yes
+	}
+	confessional_fiscal_law = {
+		law_type = realm
+		allowed_for_councillors = yes
+	}
+
+	# Layer 2: Sacred Endowments Slider in Obligations Tab (9 steps)
+	sacred_endowment_obligations = {
+		law_type = obligations
+		left_value = ATEOE_OBL_SANCTUARY
+		right_value = ATEOE_OBL_TREASURY
+		slider_sprite = GFX_tax_levy_slider
+		allowed_for_councillors = yes
+	}
+
+	# Layer 3: Regional-Confessional Statutes (10 disjoint groups, 1 visible per ruler)
+	sinic_rites_register = {
+		law_type = realm
+		allowed_for_councillors = yes
+	}
+	yamato_terauke_law = {
+		law_type = realm
+		allowed_for_councillors = yes
+	}
+	sangha_governance_law = {
+		law_type = realm
+		allowed_for_councillors = yes
+	}
+	vajra_choyon_law = {
+		law_type = realm
+		allowed_for_councillors = yes
+	}
+	indian_dharma_charter = {
+		law_type = realm
+		allowed_for_councillors = yes
+	}
+	islamic_sharia_qanun_law = {
+		law_type = realm
+		allowed_for_councillors = yes
+	}
+	oldworld_ideology_charter = {
+		law_type = realm
+		allowed_for_councillors = yes
+	}
+	synodal_ecclesia_law = {
+		law_type = realm
+		allowed_for_councillors = yes
+	}
+	steppe_tarkhan_law = {
+		law_type = realm
+		allowed_for_councillors = yes
+	}
+	oceanic_tapu_law = {
+		law_type = realm
+		allowed_for_councillors = yes
+	}
+}
+
+laws = {
+
+	# =========================================================================
+	# UNIVERSAL 1: state_temple_charter (State-Temple Law)
+	# =========================================================================
+	state_temple_charter_0 = {
+		group = state_temple_charter
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						government = theocracy_government
+						government = theocratic_feudal_government
+						government = militant_sangha_government
+						controls_religion = yes
+					}
+				}
+			}
+		}
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				NOT = { government = nomadic_government }
+			}
+		}
+		allow = {
+			OR = {
+				has_law = state_temple_charter_1
+				has_law = state_temple_charter_2
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 3 holder_scope = { OR = { trait = zealous is_theocracy = yes government = theocratic_feudal_government government = militant_sangha_government } } }
+			modifier = { factor = 0 holder_scope = { OR = { trait = cynical ateoe_rellaw_bureaucratic_state_trigger = yes } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = state_temple_charter_0_tt }
+			hidden_tooltip = {
+				revoke_law = state_temple_charter_1
+				revoke_law = state_temple_charter_2
+				revoke_law = state_temple_charter_3
+			}
+		}
+		church_opinion = 12
+		temple_opinion = 10
+		rel_head_opinion = 10
+		temple_vassal_tax_modifier = -0.1
+		vassal_limit = -2
+	}
+	state_temple_charter_1 = {
+		group = state_temple_charter
+		default = yes
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				NOT = { government = nomadic_government }
+			}
+		}
+		allow = {
+			OR = {
+				has_law = state_temple_charter_0
+				has_law = state_temple_charter_2
+				has_law = state_temple_charter_3
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 2 holder_scope = { OR = { trait = just trait = kind } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = state_temple_charter_1_tt }
+			hidden_tooltip = {
+				revoke_law = state_temple_charter_0
+				revoke_law = state_temple_charter_2
+				revoke_law = state_temple_charter_3
+			}
+		}
+		church_opinion = 5
+		feudal_opinion = 4
+	}
+	state_temple_charter_2 = {
+		group = state_temple_charter
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = { ateoe_rellaw_bureaucratic_state_trigger = yes }
+			}
+		}
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				NOT = { government = nomadic_government }
+			}
+		}
+		allow = {
+			OR = {
+				has_law = state_temple_charter_1
+				has_law = state_temple_charter_3
+			}
+			holder_scope = {
+				OR = {
+					prestige = 350
+					learning = 12
+					ateoe_rellaw_bureaucratic_state_trigger = yes
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.45
+			modifier = { factor = 2.5 holder_scope = { OR = { ateoe_rellaw_bureaucratic_state_trigger = yes trait = ambitious trait = scholar } } }
+			modifier = { factor = 0.2 holder_scope = { trait = zealous } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = state_temple_charter_2_tt }
+			hidden_tooltip = {
+				revoke_law = state_temple_charter_0
+				revoke_law = state_temple_charter_1
+				revoke_law = state_temple_charter_3
+			}
+		}
+		vassal_limit = 4
+		temple_vassal_tax_modifier = 0.08
+		tech_growth_modifier = 0.05
+		church_opinion = -6
+		rel_head_opinion = -10
+	}
+	state_temple_charter_3 = {
+		group = state_temple_charter
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				NOT = { government = nomadic_government }
+			}
+		}
+		allow = {
+			has_law = state_temple_charter_2
+			holder_scope = {
+				prestige = 700
+				is_theocracy = no
+				controls_religion = no
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 3 holder_scope = { OR = { trait = cynical trait = ambitious government = vanguard_party_government } } }
+			modifier = { factor = 0 holder_scope = { OR = { trait = zealous trait = humble } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = state_temple_charter_3_tt }
+			hidden_tooltip = {
+				revoke_law = state_temple_charter_0
+				revoke_law = state_temple_charter_1
+				revoke_law = state_temple_charter_2
+			}
+		}
+		demesne_size = 1
+		temple_vassal_tax_modifier = 0.16
+		temple_vassal_min_levy = 0.1
+		church_opinion = -16
+		rel_head_opinion = -25
+		zealous_opinion = -10
+	}
+	# =========================================================================
+	# UNIVERSAL 2: orthodoxy_censorship_law (Censorship & Heresy)
+	# =========================================================================
+	orthodoxy_censorship_law_0 = {
+		group = orthodoxy_censorship_law
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						ateoe_rellaw_open_civic_gov_trigger = yes
+					}
+				}
+			}
+		}
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+			}
+		}
+		allow = {
+			has_law = orthodoxy_censorship_law_1
+			NOT = { has_law = religion_tolerance_4 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.30
+			modifier = { factor = 3 holder_scope = { OR = { ateoe_rellaw_open_civic_gov_trigger = yes trait = scholar trait = cynical ateoe_has_any_sympathy_trait = yes } } }
+			modifier = { factor = 0 holder_scope = { OR = { trait = zealous trait = paranoid } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = orthodoxy_censorship_law_0_tt }
+			hidden_tooltip = {
+				revoke_law = orthodoxy_censorship_law_1
+				revoke_law = orthodoxy_censorship_law_2
+				revoke_law = orthodoxy_censorship_law_3
+			}
+		}
+		tech_growth_modifier = 0.12
+		town_opinion = 8
+		religion_flex = -0.35
+		zealous_opinion = -10
+		church_opinion = -6
+	}
+	orthodoxy_censorship_law_1 = {
+		group = orthodoxy_censorship_law
+		default = yes
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+			}
+		}
+		allow = {
+			OR = {
+				has_law = orthodoxy_censorship_law_0
+				has_law = orthodoxy_censorship_law_2
+				has_law = orthodoxy_censorship_law_3
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 2 holder_scope = { trait = just } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = orthodoxy_censorship_law_1_tt }
+			hidden_tooltip = {
+				revoke_law = orthodoxy_censorship_law_0
+				revoke_law = orthodoxy_censorship_law_2
+				revoke_law = orthodoxy_censorship_law_3
+			}
+		}
+		global_revolt_risk = -0.01
+		tech_growth_modifier = 0.03
+	}
+	orthodoxy_censorship_law_2 = {
+		group = orthodoxy_censorship_law
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						government = vanguard_party_government
+						religion = salafi
+					}
+				}
+			}
+		}
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+			}
+		}
+		allow = {
+			OR = {
+				has_law = orthodoxy_censorship_law_1
+				has_law = orthodoxy_censorship_law_3
+			}
+			NOT = { has_law = religion_tolerance_0 }
+			holder_scope = {
+				OR = {
+					piety = 250
+					intrigue = 12
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.40
+			modifier = { factor = 2.5 holder_scope = { OR = { trait = zealous trait = paranoid government = vanguard_party_government } } }
+			modifier = { factor = 0.2 holder_scope = { OR = { trait = kind trait = cynical } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = orthodoxy_censorship_law_2_tt }
+			hidden_tooltip = {
+				revoke_law = orthodoxy_censorship_law_0
+				revoke_law = orthodoxy_censorship_law_1
+				revoke_law = orthodoxy_censorship_law_3
+			}
+		}
+		global_revolt_risk = -0.01
+		zealous_opinion = 8
+		church_opinion = 6
+		tech_growth_modifier = -0.06
+		town_opinion = -6
+	}
+	orthodoxy_censorship_law_3 = {
+		group = orthodoxy_censorship_law
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+			}
+		}
+		allow = {
+			has_law = orthodoxy_censorship_law_2
+			OR = {
+				has_law = religion_tolerance_3
+				has_law = religion_tolerance_4
+			}
+			holder_scope = {
+				NOT = { has_religion_feature = religion_cosmopolitan }
+				OR = {
+					trait = zealous
+					trait = paranoid
+					intrigue = 14
+					piety = 500
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.15
+			modifier = { factor = 3 holder_scope = { OR = { trait = zealous trait = cruel trait = impaler } } }
+			modifier = { factor = 0 holder_scope = { OR = { trait = kind trait = scholar ateoe_has_any_sympathy_trait = yes } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = orthodoxy_censorship_law_3_tt }
+			hidden_tooltip = {
+				revoke_law = orthodoxy_censorship_law_0
+				revoke_law = orthodoxy_censorship_law_1
+				revoke_law = orthodoxy_censorship_law_2
+			}
+		}
+		religion_flex = 0.5
+		zealous_opinion = 14
+		tech_growth_modifier = -0.14
+		global_revolt_risk = 0.02
+		vassal_opinion = -8
+		town_opinion = -10
+	}
+	# =========================================================================
+	# UNIVERSAL 3: confessional_fiscal_law (Minority Faith Law)
+	# =========================================================================
+	confessional_fiscal_law_0 = {
+		group = confessional_fiscal_law
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						government = sinic_bureaucracy_government
+						government = mandala_government
+						ateoe_rellaw_open_civic_gov_trigger = yes
+					}
+				}
+			}
+		}
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+			}
+		}
+		allow = {
+			has_law = confessional_fiscal_law_1
+			NOR = {
+				has_law = revoke_title_law_2
+				has_law = religion_tolerance_4
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.30
+			modifier = { factor = 3 holder_scope = { OR = { trait = kind ateoe_has_any_sympathy_trait = yes ateoe_rellaw_open_civic_gov_trigger = yes government = mandala_government } } }
+			modifier = { factor = 0 holder_scope = { OR = { trait = zealous trait = cruel } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = confessional_fiscal_law_0_tt }
+			set_allow_free_infidel_revokation = no
+			hidden_tooltip = {
+				revoke_law = confessional_fiscal_law_1
+				revoke_law = confessional_fiscal_law_2
+				revoke_law = confessional_fiscal_law_3
+			}
+		}
+		religion_flex = -0.5
+		town_opinion = 6
+		zealous_opinion = -8
+	}
+	confessional_fiscal_law_1 = {
+		group = confessional_fiscal_law
+		default = yes
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+			}
+		}
+		allow = {
+			OR = {
+				has_law = confessional_fiscal_law_0
+				has_law = confessional_fiscal_law_2
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.40
+			modifier = { factor = 2 holder_scope = { OR = { religion_group = muslim religion = sarkari religion = wokou } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = confessional_fiscal_law_1_tt }
+			hidden_tooltip = {
+				revoke_law = confessional_fiscal_law_0
+				revoke_law = confessional_fiscal_law_2
+				revoke_law = confessional_fiscal_law_3
+			}
+		}
+		global_tax_modifier = 0.04
+		city_vassal_tax_modifier = 0.05
+		zealous_opinion = 2
+	}
+	confessional_fiscal_law_2 = {
+		group = confessional_fiscal_law
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+			}
+		}
+		allow = {
+			OR = {
+				has_law = confessional_fiscal_law_1
+				has_law = confessional_fiscal_law_3
+			}
+			NOT = { has_law = religion_tolerance_0 }
+			holder_scope = {
+				OR = {
+					stewardship = 10
+					prestige = 300
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.30
+			modifier = { factor = 2.5 holder_scope = { OR = { trait = greedy trait = zealous } } }
+			modifier = { factor = 0.2 holder_scope = { OR = { trait = kind ateoe_has_any_sympathy_trait = yes } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = confessional_fiscal_law_2_tt }
+			hidden_tooltip = {
+				revoke_law = confessional_fiscal_law_0
+				revoke_law = confessional_fiscal_law_1
+				revoke_law = confessional_fiscal_law_3
+			}
+		}
+		global_tax_modifier = 0.08
+		zealous_opinion = 6
+		town_opinion = -6
+		religion_flex = 0.35
+	}
+	confessional_fiscal_law_3 = {
+		group = confessional_fiscal_law
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+			}
+		}
+		allow = {
+			has_law = confessional_fiscal_law_2
+			OR = {
+				has_law = religion_tolerance_3
+				has_law = religion_tolerance_4
+			}
+			holder_scope = {
+				NOT = { has_religion_feature = religion_cosmopolitan }
+				OR = {
+					prestige = 500
+					piety = 350
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.15
+			modifier = { factor = 3 holder_scope = { OR = { trait = zealous trait = cruel trait = greedy } } }
+			modifier = { factor = 0 holder_scope = { OR = { trait = kind trait = just ateoe_has_any_sympathy_trait = yes } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = confessional_fiscal_law_3_tt }
+			set_allow_free_infidel_revokation = yes
+			hidden_tooltip = {
+				revoke_law = confessional_fiscal_law_0
+				revoke_law = confessional_fiscal_law_1
+				revoke_law = confessional_fiscal_law_2
+			}
+		}
+		castle_vassal_tax_modifier = 0.06
+		zealous_opinion = 12
+		town_opinion = -12
+		global_revolt_risk = 0.02
+		religion_flex = 0.65
+	}
+	# =========================================================================
+	# OBLIGATIONS SLIDER: sacred_endowment_obligations (9 steps, 0..8)
+	# =========================================================================
+	sacred_endowment_obligations_0 = {
+		group = sacred_endowment_obligations
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+			}
+		}
+		allow = {
+			has_law = sacred_endowment_obligations_1
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.12
+			modifier = { factor = 3 holder_scope = { OR = { trait = zealous trait = charitable is_theocracy = yes } } }
+			modifier = { factor = 0 holder_scope = { OR = { trait = greedy trait = cynical } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = sacred_endowment_obligations_0_tt }
+			hidden_tooltip = {
+				revoke_law = sacred_endowment_obligations_1
+				revoke_law = sacred_endowment_obligations_2
+				revoke_law = sacred_endowment_obligations_3
+				revoke_law = sacred_endowment_obligations_4
+				revoke_law = sacred_endowment_obligations_5
+				revoke_law = sacred_endowment_obligations_6
+				revoke_law = sacred_endowment_obligations_7
+				revoke_law = sacred_endowment_obligations_8
+			}
+		}
+		global_tax_modifier = -0.12
+		temple_vassal_tax_modifier = -0.25
+		church_opinion = 16
+		temple_opinion = 16
+		tech_growth_modifier = 0.12
+		global_revolt_risk = -0.03
+	}
+	sacred_endowment_obligations_1 = {
+		group = sacred_endowment_obligations
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+			}
+		}
+		allow = {
+			OR = {
+				has_law = sacred_endowment_obligations_0
+				has_law = sacred_endowment_obligations_2
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.18
+			modifier = { factor = 2 holder_scope = { OR = { trait = zealous trait = charitable } } }
+			modifier = { factor = 0.2 holder_scope = { trait = greedy } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			hidden_tooltip = {
+				revoke_law = sacred_endowment_obligations_0
+				revoke_law = sacred_endowment_obligations_2
+				revoke_law = sacred_endowment_obligations_3
+				revoke_law = sacred_endowment_obligations_4
+				revoke_law = sacred_endowment_obligations_5
+				revoke_law = sacred_endowment_obligations_6
+				revoke_law = sacred_endowment_obligations_7
+				revoke_law = sacred_endowment_obligations_8
+			}
+		}
+		global_tax_modifier = -0.09
+		temple_vassal_tax_modifier = -0.18
+		church_opinion = 12
+		temple_opinion = 12
+		tech_growth_modifier = 0.09
+		global_revolt_risk = -0.02
+	}
+	sacred_endowment_obligations_2 = {
+		group = sacred_endowment_obligations
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+			}
+		}
+		allow = {
+			OR = {
+				has_law = sacred_endowment_obligations_1
+				has_law = sacred_endowment_obligations_3
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 2 holder_scope = { OR = { trait = zealous trait = kind } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			hidden_tooltip = {
+				revoke_law = sacred_endowment_obligations_0
+				revoke_law = sacred_endowment_obligations_1
+				revoke_law = sacred_endowment_obligations_3
+				revoke_law = sacred_endowment_obligations_4
+				revoke_law = sacred_endowment_obligations_5
+				revoke_law = sacred_endowment_obligations_6
+				revoke_law = sacred_endowment_obligations_7
+				revoke_law = sacred_endowment_obligations_8
+			}
+		}
+		global_tax_modifier = -0.06
+		temple_vassal_tax_modifier = -0.12
+		church_opinion = 8
+		temple_opinion = 8
+		tech_growth_modifier = 0.06
+		global_revolt_risk = -0.01
+	}
+	sacred_endowment_obligations_3 = {
+		group = sacred_endowment_obligations
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+			}
+		}
+		allow = {
+			OR = {
+				has_law = sacred_endowment_obligations_2
+				has_law = sacred_endowment_obligations_4
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.30
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			hidden_tooltip = {
+				revoke_law = sacred_endowment_obligations_0
+				revoke_law = sacred_endowment_obligations_1
+				revoke_law = sacred_endowment_obligations_2
+				revoke_law = sacred_endowment_obligations_4
+				revoke_law = sacred_endowment_obligations_5
+				revoke_law = sacred_endowment_obligations_6
+				revoke_law = sacred_endowment_obligations_7
+				revoke_law = sacred_endowment_obligations_8
+			}
+		}
+		global_tax_modifier = -0.03
+		temple_vassal_tax_modifier = -0.06
+		church_opinion = 4
+		temple_opinion = 4
+		tech_growth_modifier = 0.03
+	}
+	sacred_endowment_obligations_4 = {
+		group = sacred_endowment_obligations
+		default = yes
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+			}
+		}
+		allow = {
+			OR = {
+				has_law = sacred_endowment_obligations_3
+				has_law = sacred_endowment_obligations_5
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			hidden_tooltip = {
+				revoke_law = sacred_endowment_obligations_0
+				revoke_law = sacred_endowment_obligations_1
+				revoke_law = sacred_endowment_obligations_2
+				revoke_law = sacred_endowment_obligations_3
+				revoke_law = sacred_endowment_obligations_5
+				revoke_law = sacred_endowment_obligations_6
+				revoke_law = sacred_endowment_obligations_7
+				revoke_law = sacred_endowment_obligations_8
+			}
+		}
+	}
+	sacred_endowment_obligations_5 = {
+		group = sacred_endowment_obligations
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+			}
+		}
+		allow = {
+			OR = {
+				has_law = sacred_endowment_obligations_4
+				has_law = sacred_endowment_obligations_6
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.30
+			modifier = { factor = 2 holder_scope = { OR = { trait = greedy ateoe_rellaw_bureaucratic_state_trigger = yes } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			hidden_tooltip = {
+				revoke_law = sacred_endowment_obligations_0
+				revoke_law = sacred_endowment_obligations_1
+				revoke_law = sacred_endowment_obligations_2
+				revoke_law = sacred_endowment_obligations_3
+				revoke_law = sacred_endowment_obligations_4
+				revoke_law = sacred_endowment_obligations_6
+				revoke_law = sacred_endowment_obligations_7
+				revoke_law = sacred_endowment_obligations_8
+			}
+		}
+		global_tax_modifier = 0.03
+		temple_vassal_tax_modifier = 0.06
+		church_opinion = -4
+		temple_opinion = -4
+	}
+	sacred_endowment_obligations_6 = {
+		group = sacred_endowment_obligations
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+			}
+		}
+		allow = {
+			OR = {
+				has_law = sacred_endowment_obligations_5
+				has_law = sacred_endowment_obligations_7
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 2.5 holder_scope = { OR = { trait = greedy NOT = { wealth = 50 } } } }
+			modifier = { factor = 0.2 holder_scope = { trait = zealous } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			hidden_tooltip = {
+				revoke_law = sacred_endowment_obligations_0
+				revoke_law = sacred_endowment_obligations_1
+				revoke_law = sacred_endowment_obligations_2
+				revoke_law = sacred_endowment_obligations_3
+				revoke_law = sacred_endowment_obligations_4
+				revoke_law = sacred_endowment_obligations_5
+				revoke_law = sacred_endowment_obligations_7
+				revoke_law = sacred_endowment_obligations_8
+			}
+		}
+		global_tax_modifier = 0.06
+		temple_vassal_tax_modifier = 0.12
+		build_cost_modifier = -0.03
+		church_opinion = -8
+		temple_opinion = -8
+		global_revolt_risk = 0.01
+	}
+	sacred_endowment_obligations_7 = {
+		group = sacred_endowment_obligations
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+			}
+		}
+		allow = {
+			OR = {
+				has_law = sacred_endowment_obligations_6
+				has_law = sacred_endowment_obligations_8
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.15
+			modifier = { factor = 3 holder_scope = { OR = { trait = greedy trait = cynical NOT = { wealth = 25 } } } }
+			modifier = { factor = 0 holder_scope = { OR = { trait = zealous is_theocracy = yes } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = sacred_endowment_obligations_7_tt }
+			hidden_tooltip = {
+				revoke_law = sacred_endowment_obligations_0
+				revoke_law = sacred_endowment_obligations_1
+				revoke_law = sacred_endowment_obligations_2
+				revoke_law = sacred_endowment_obligations_3
+				revoke_law = sacred_endowment_obligations_4
+				revoke_law = sacred_endowment_obligations_5
+				revoke_law = sacred_endowment_obligations_6
+				revoke_law = sacred_endowment_obligations_8
+			}
+		}
+		global_tax_modifier = 0.09
+		temple_vassal_tax_modifier = 0.18
+		build_cost_modifier = -0.06
+		church_opinion = -12
+		temple_opinion = -12
+		rel_head_opinion = -10
+		global_revolt_risk = 0.02
+	}
+	sacred_endowment_obligations_8 = {
+		group = sacred_endowment_obligations
+		potential = {
+			has_dlc = "Zeus"
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+			}
+		}
+		allow = {
+			has_law = sacred_endowment_obligations_7
+			holder_scope = {
+				is_theocracy = no
+				controls_religion = no
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.08
+			modifier = { factor = 3 holder_scope = { OR = { trait = cynical trait = greedy government = vanguard_party_government } } }
+			modifier = { factor = 0 holder_scope = { OR = { trait = zealous trait = kind is_theocracy = yes } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = sacred_endowment_obligations_8_tt }
+			hidden_tooltip = {
+				revoke_law = sacred_endowment_obligations_0
+				revoke_law = sacred_endowment_obligations_1
+				revoke_law = sacred_endowment_obligations_2
+				revoke_law = sacred_endowment_obligations_3
+				revoke_law = sacred_endowment_obligations_4
+				revoke_law = sacred_endowment_obligations_5
+				revoke_law = sacred_endowment_obligations_6
+				revoke_law = sacred_endowment_obligations_7
+			}
+		}
+		global_tax_modifier = 0.12
+		temple_vassal_tax_modifier = 0.25
+		build_cost_modifier = -0.1
+		tech_growth_modifier = -0.06
+		church_opinion = -18
+		temple_opinion = -18
+		rel_head_opinion = -20
+		zealous_opinion = -10
+		global_revolt_risk = 0.03
+	}
+	# =========================================================================
+	# REGIONAL 1: sinic_rites_register (Sinosphere - 8 religions)
+	# =========================================================================
+	sinic_rites_register_0 = {
+		group = sinic_rites_register
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						religion = xianghuo
+						religion = xianghuo
+						religion = taoist
+					}
+					NOT = { ateoe_rellaw_bureaucratic_state_trigger = yes }
+				}
+			}
+		}
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_sinic_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = sinic_rites_register_1 has_law = sinic_rites_register_2 has_law = sinic_rites_register_3 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 2 holder_scope = { OR = { trait = kind religion = taoist religion = xianghuo } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = sinic_rites_register_0_tt }
+			hidden_tooltip = {
+				revoke_law = sinic_rites_register_1
+				revoke_law = sinic_rites_register_2
+				revoke_law = sinic_rites_register_3
+			}
+		}
+		global_revolt_risk = -0.02
+		town_opinion = 6
+		culture_flex = -0.35
+		global_tax_modifier = -0.04
+	}
+	sinic_rites_register_1 = {
+		group = sinic_rites_register
+		default = yes
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_sinic_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = sinic_rites_register_0 has_law = sinic_rites_register_2 has_law = sinic_rites_register_3 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.45
+			modifier = { factor = 2 holder_scope = { OR = { religion = ruist ateoe_rellaw_bureaucratic_state_trigger = yes } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = sinic_rites_register_1_tt }
+			hidden_tooltip = {
+				revoke_law = sinic_rites_register_0
+				revoke_law = sinic_rites_register_2
+				revoke_law = sinic_rites_register_3
+			}
+		}
+		vassal_opinion = 5
+		church_opinion = 6
+		tech_growth_modifier = 0.05
+	}
+	sinic_rites_register_2 = {
+		group = sinic_rites_register
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_sinic_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = sinic_rites_register_1 has_law = sinic_rites_register_3 }
+			holder_scope = {
+				OR = {
+					stewardship = 10
+					prestige = 300
+					ateoe_rellaw_bureaucratic_state_trigger = yes
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.40
+			modifier = { factor = 2.5 holder_scope = { OR = { trait = greedy ateoe_rellaw_bureaucratic_state_trigger = yes } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = sinic_rites_register_2_tt }
+			hidden_tooltip = {
+				revoke_law = sinic_rites_register_0
+				revoke_law = sinic_rites_register_1
+				revoke_law = sinic_rites_register_3
+			}
+		}
+		global_tax_modifier = 0.08
+		temple_vassal_tax_modifier = 0.1
+		vassal_limit = 4
+		church_opinion = -5
+	}
+	sinic_rites_register_3 = {
+		group = sinic_rites_register
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_sinic_trigger = yes
+			}
+		}
+		allow = {
+			has_law = sinic_rites_register_2
+			holder_scope = {
+				prestige = 600
+				NOT = { trait = kind }
+				NOT = { religion = quanzhen }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.15
+			modifier = { factor = 3 holder_scope = { OR = { trait = cruel trait = greedy trait = cynical } } }
+			modifier = { factor = 0 holder_scope = { OR = { trait = zealous trait = kind } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = sinic_rites_register_3_tt }
+			hidden_tooltip = {
+				revoke_law = sinic_rites_register_0
+				revoke_law = sinic_rites_register_1
+				revoke_law = sinic_rites_register_2
+			}
+		}
+		global_tax_modifier = 0.14
+		levy_size = 0.08
+		build_cost_modifier = -0.08
+		church_opinion = -18
+		temple_opinion = -18
+		global_revolt_risk = 0.03
+	}
+	# =========================================================================
+	# REGIONAL 2: yamato_terauke_law (Japan & Archipelago - 9 religions)
+	# =========================================================================
+	yamato_terauke_law_0 = {
+		group = yamato_terauke_law
+		default = yes
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_yamato_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = yamato_terauke_law_1 has_law = yamato_terauke_law_2 has_law = yamato_terauke_law_3 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 2 holder_scope = { OR = { trait = kind government = ritsuryo_government } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = yamato_terauke_law_0_tt }
+			hidden_tooltip = {
+				revoke_law = yamato_terauke_law_1
+				revoke_law = yamato_terauke_law_2
+				revoke_law = yamato_terauke_law_3
+			}
+		}
+		religion_flex = -0.5
+		church_opinion = 8
+		global_revolt_risk = -0.02
+		castle_vassal_tax_modifier = -0.04
+	}
+	yamato_terauke_law_1 = {
+		group = yamato_terauke_law
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				higher_tier_than = COUNT
+				holder_scope = { government = bakuhan_government }
+			}
+		}
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_yamato_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = yamato_terauke_law_0 has_law = yamato_terauke_law_2 has_law = yamato_terauke_law_3 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.45
+			modifier = { factor = 2.5 holder_scope = { government = bakuhan_government } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = yamato_terauke_law_1_tt }
+			hidden_tooltip = {
+				revoke_law = yamato_terauke_law_0
+				revoke_law = yamato_terauke_law_2
+				revoke_law = yamato_terauke_law_3
+			}
+		}
+		vassal_limit = 4
+		temple_vassal_max_levy = -0.15
+		temple_vassal_tax_modifier = 0.08
+		feudal_opinion = 5
+		temple_opinion = -6
+	}
+	yamato_terauke_law_2 = {
+		group = yamato_terauke_law
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_yamato_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = yamato_terauke_law_1 has_law = yamato_terauke_law_3 }
+			holder_scope = {
+				OR = {
+					prestige = 350
+					intrigue = 11
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.40
+			modifier = { factor = 2.5 holder_scope = { OR = { government = bakuhan_government trait = paranoid trait = zealous } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = yamato_terauke_law_2_tt }
+			hidden_tooltip = {
+				revoke_law = yamato_terauke_law_0
+				revoke_law = yamato_terauke_law_1
+				revoke_law = yamato_terauke_law_3
+			}
+		}
+		global_revolt_risk = -0.03
+		global_tax_modifier = 0.06
+		church_opinion = 6
+		town_opinion = -6
+		religion_flex = 0.4
+	}
+	yamato_terauke_law_3 = {
+		group = yamato_terauke_law
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_yamato_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = yamato_terauke_law_1 has_law = yamato_terauke_law_2 }
+			holder_scope = {
+				prestige = 600
+				NOT = { has_religion_feature = religion_cosmopolitan }
+				OR = {
+					religion = shinto
+					religion = shinko
+					government = ritsuryo_government
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.20
+			modifier = { factor = 3 holder_scope = { OR = { trait = zealous government = ritsuryo_government } } }
+			modifier = { factor = 0 holder_scope = { trait = kind } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = yamato_terauke_law_3_tt }
+			hidden_tooltip = {
+				revoke_law = yamato_terauke_law_0
+				revoke_law = yamato_terauke_law_1
+				revoke_law = yamato_terauke_law_2
+			}
+		}
+		levy_size = 0.1
+		zealous_opinion = 12
+		rel_head_opinion = 10
+		church_opinion = -12
+		global_revolt_risk = 0.02
+		religion_flex = 0.65
+	}
+	# =========================================================================
+	# REGIONAL 3: sangha_governance_law (Buddhist SE Asia & Cao Dai - 10 rel)
+	# =========================================================================
+	sangha_governance_law_0 = {
+		group = sangha_governance_law
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						is_tribal = yes
+						tier = COUNT
+					}
+				}
+			}
+		}
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_sangha_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = sangha_governance_law_1 has_law = sangha_governance_law_2 has_law = sangha_governance_law_3 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 2 holder_scope = { OR = { is_tribal = yes trait = humble } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = sangha_governance_law_0_tt }
+			hidden_tooltip = {
+				revoke_law = sangha_governance_law_1
+				revoke_law = sangha_governance_law_2
+				revoke_law = sangha_governance_law_3
+			}
+		}
+		temple_opinion = 10
+		global_revolt_risk = -0.02
+		vassal_opinion = 4
+		temple_vassal_tax_modifier = -0.1
+	}
+	sangha_governance_law_1 = {
+		group = sangha_governance_law
+		default = yes
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_sangha_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = sangha_governance_law_0 has_law = sangha_governance_law_2 has_law = sangha_governance_law_3 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 2 holder_scope = { OR = { trait = charitable trait = zealous } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = sangha_governance_law_1_tt }
+			hidden_tooltip = {
+				revoke_law = sangha_governance_law_0
+				revoke_law = sangha_governance_law_2
+				revoke_law = sangha_governance_law_3
+			}
+		}
+		tech_growth_modifier = 0.08
+		church_opinion = 10
+		temple_all_opinion = 8
+		global_tax_modifier = -0.06
+	}
+	sangha_governance_law_2 = {
+		group = sangha_governance_law
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_sangha_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = sangha_governance_law_1 has_law = sangha_governance_law_3 }
+			holder_scope = {
+				OR = {
+					piety = 300
+					learning = 12
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.45
+			modifier = { factor = 2.5 holder_scope = { OR = { government = mandala_government trait = scholar learning = 14 } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = sangha_governance_law_2_tt }
+			hidden_tooltip = {
+				revoke_law = sangha_governance_law_0
+				revoke_law = sangha_governance_law_1
+				revoke_law = sangha_governance_law_3
+			}
+		}
+		vassal_limit = 5
+		tech_growth_modifier = 0.06
+		temple_vassal_tax_modifier = 0.06
+		church_opinion = 4
+		feudal_opinion = -4
+	}
+	sangha_governance_law_3 = {
+		group = sangha_governance_law
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_sangha_trigger = yes
+			}
+		}
+		allow = {
+			has_law = sangha_governance_law_2
+			holder_scope = {
+				piety = 450
+				OR = {
+					trait = zealous
+					trait = just
+					learning = 14
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 2.5 holder_scope = { OR = { trait = zealous trait = just trait = ambitious } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = sangha_governance_law_3_tt }
+			hidden_tooltip = {
+				revoke_law = sangha_governance_law_0
+				revoke_law = sangha_governance_law_1
+				revoke_law = sangha_governance_law_2
+			}
+		}
+		global_tax_modifier = 0.1
+		temple_vassal_tax_modifier = 0.12
+		zealous_opinion = 10
+		temple_opinion = -14
+		global_revolt_risk = 0.01
+	}
+	# =========================================================================
+	# REGIONAL 4: vajra_choyon_law (Tibet & Himalayas - 5 religions)
+	# =========================================================================
+	vajra_choyon_law_0 = {
+		group = vajra_choyon_law
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = { religion = rime }
+			}
+		}
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_vajra_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = vajra_choyon_law_1 has_law = vajra_choyon_law_2 has_law = vajra_choyon_law_3 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.30
+			modifier = { factor = 3 holder_scope = { OR = { religion = rime trait = scholar trait = kind } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = vajra_choyon_law_0_tt }
+			hidden_tooltip = {
+				revoke_law = vajra_choyon_law_1
+				revoke_law = vajra_choyon_law_2
+				revoke_law = vajra_choyon_law_3
+			}
+		}
+		religion_flex = -0.6
+		tech_growth_modifier = 0.1
+		vassal_opinion = 6
+		zealous_opinion = -8
+	}
+	vajra_choyon_law_1 = {
+		group = vajra_choyon_law
+		default = yes
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_vajra_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = vajra_choyon_law_0 has_law = vajra_choyon_law_2 has_law = vajra_choyon_law_3 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.40
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = vajra_choyon_law_1_tt }
+			hidden_tooltip = {
+				revoke_law = vajra_choyon_law_0
+				revoke_law = vajra_choyon_law_2
+				revoke_law = vajra_choyon_law_3
+			}
+		}
+		church_opinion = 8
+		feudal_opinion = 4
+		vassal_limit = 3
+	}
+	vajra_choyon_law_2 = {
+		group = vajra_choyon_law
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_vajra_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = vajra_choyon_law_1 has_law = vajra_choyon_law_3 }
+			holder_scope = { piety = 300 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 2 holder_scope = { OR = { government = theocratic_feudal_government government = militant_sangha_government trait = zealous } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = vajra_choyon_law_2_tt }
+			hidden_tooltip = {
+				revoke_law = vajra_choyon_law_0
+				revoke_law = vajra_choyon_law_1
+				revoke_law = vajra_choyon_law_3
+			}
+		}
+		temple_vassal_min_levy = 0.15
+		temple_vassal_max_levy = 0.15
+		temple_opinion = 12
+		levy_reinforce_rate = -0.08
+		town_opinion = -8
+	}
+	vajra_choyon_law_3 = {
+		group = vajra_choyon_law
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_vajra_trigger = yes
+			}
+		}
+		allow = {
+			has_law = vajra_choyon_law_2
+			holder_scope = {
+				piety = 500
+				NOT = { religion = rime }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.20
+			modifier = { factor = 2.5 holder_scope = { OR = { trait = zealous religion = gelugpa religion = dorje_shugden } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = vajra_choyon_law_3_tt }
+			hidden_tooltip = {
+				revoke_law = vajra_choyon_law_0
+				revoke_law = vajra_choyon_law_1
+				revoke_law = vajra_choyon_law_2
+			}
+		}
+		demesne_size = 1
+		temple_vassal_tax_modifier = 0.12
+		zealous_opinion = 12
+		feudal_opinion = -10
+		religion_flex = 0.5
+	}
+	# =========================================================================
+	# REGIONAL 5: indian_dharma_charter (Dharmic India - 6 religions)
+	# =========================================================================
+	indian_dharma_charter_0 = {
+		group = indian_dharma_charter
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_dharma_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = indian_dharma_charter_1 has_law = indian_dharma_charter_2 has_law = indian_dharma_charter_3 }
+			holder_scope = { NOT = { trait = cruel } }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 3 holder_scope = { OR = { trait = kind trait = just ateoe_has_any_sympathy_trait = yes } } }
+			modifier = { factor = 0 holder_scope = { trait = wroth } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = indian_dharma_charter_0_tt }
+			hidden_tooltip = {
+				revoke_law = indian_dharma_charter_1
+				revoke_law = indian_dharma_charter_2
+				revoke_law = indian_dharma_charter_3
+			}
+		}
+		religion_flex = -0.6
+		culture_flex = -0.4
+		global_revolt_risk = -0.03
+		vassal_opinion = 6
+		levy_size = -0.08
+	}
+	indian_dharma_charter_1 = {
+		group = indian_dharma_charter
+		default = yes
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_dharma_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = indian_dharma_charter_0 has_law = indian_dharma_charter_2 has_law = indian_dharma_charter_3 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.40
+			modifier = { factor = 2 holder_scope = { OR = { stewardship = 12 government = indian_raj_government } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = indian_dharma_charter_1_tt }
+			hidden_tooltip = {
+				revoke_law = indian_dharma_charter_0
+				revoke_law = indian_dharma_charter_2
+				revoke_law = indian_dharma_charter_3
+			}
+		}
+		global_tax_modifier = 0.08
+		build_cost_modifier = -0.08
+		temple_opinion = 10
+		feudal_opinion = -4
+	}
+	indian_dharma_charter_2 = {
+		group = indian_dharma_charter
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_dharma_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = indian_dharma_charter_1 has_law = indian_dharma_charter_3 }
+			holder_scope = {
+				piety = 300
+				NOT = { religion = ekasarana }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.30
+			modifier = { factor = 2.5 holder_scope = { OR = { trait = zealous trait = brave } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = indian_dharma_charter_2_tt }
+			hidden_tooltip = {
+				revoke_law = indian_dharma_charter_0
+				revoke_law = indian_dharma_charter_1
+				revoke_law = indian_dharma_charter_3
+			}
+		}
+		church_opinion = 12
+		zealous_opinion = 10
+		castle_vassal_min_levy = 0.08
+		town_opinion = -8
+		tech_growth_modifier = -0.05
+	}
+	indian_dharma_charter_3 = {
+		group = indian_dharma_charter
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						religion = ekasarana
+						religion = shakta
+					}
+				}
+			}
+		}
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_dharma_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = indian_dharma_charter_0 has_law = indian_dharma_charter_1 has_law = indian_dharma_charter_2 }
+			holder_scope = {
+				OR = {
+					learning = 12
+					prestige = 400
+					religion = ekasarana
+					religion = shakta
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.30
+			modifier = { factor = 3 holder_scope = { OR = { religion = ekasarana religion = shakta trait = poet trait = scholar } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = indian_dharma_charter_3_tt }
+			hidden_tooltip = {
+				revoke_law = indian_dharma_charter_0
+				revoke_law = indian_dharma_charter_1
+				revoke_law = indian_dharma_charter_2
+			}
+		}
+		town_opinion = 10
+		tech_growth_modifier = 0.08
+		levy_reinforce_rate = 0.1
+		church_opinion = -12
+		feudal_opinion = -6
+	}
+	# =========================================================================
+	# REGIONAL 6: islamic_sharia_qanun_law (Indian Ocean Islam - 8 religions)
+	# =========================================================================
+	islamic_sharia_qanun_law_0 = {
+		group = islamic_sharia_qanun_law
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_islamic_trigger = yes
+			}
+		}
+		allow = {
+			has_law = islamic_sharia_qanun_law_1
+			NOT = { has_law = religion_tolerance_4 }
+			holder_scope = {
+				OR = {
+					NOT = { religion = salafi }
+					trait = cynical
+					learning = 16
+					ateoe_has_any_sympathy_trait = yes
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 3 holder_scope = { OR = { trait = scholar trait = cynical ateoe_has_any_sympathy_trait = yes religion = kebatinan } } }
+			modifier = { factor = 0 holder_scope = { OR = { trait = zealous religion = salafi } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = islamic_sharia_qanun_law_0_tt }
+			hidden_tooltip = {
+				revoke_law = islamic_sharia_qanun_law_1
+				revoke_law = islamic_sharia_qanun_law_2
+				revoke_law = islamic_sharia_qanun_law_3
+			}
+		}
+		religion_flex = -0.75
+		culture_flex = -0.5
+		vassal_limit = 5
+		tech_growth_modifier = 0.08
+		zealous_opinion = -14
+		church_opinion = -10
+	}
+	islamic_sharia_qanun_law_1 = {
+		group = islamic_sharia_qanun_law
+		default = yes
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_islamic_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = islamic_sharia_qanun_law_0 has_law = islamic_sharia_qanun_law_2 has_law = islamic_sharia_qanun_law_3 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.45
+			modifier = { factor = 2 holder_scope = { OR = { religion = wali_songo religion = kebatinan religion = hui government = malaysian_confederacy } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = islamic_sharia_qanun_law_1_tt }
+			hidden_tooltip = {
+				revoke_law = islamic_sharia_qanun_law_0
+				revoke_law = islamic_sharia_qanun_law_2
+				revoke_law = islamic_sharia_qanun_law_3
+			}
+		}
+		town_opinion = 8
+		vassal_opinion = 6
+		city_vassal_tax_modifier = 0.08
+		global_revolt_risk = -0.02
+	}
+	islamic_sharia_qanun_law_2 = {
+		group = islamic_sharia_qanun_law
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						religion = renewalist
+						religion = shiite
+					}
+				}
+			}
+		}
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_islamic_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = islamic_sharia_qanun_law_1 has_law = islamic_sharia_qanun_law_3 }
+			holder_scope = {
+				OR = {
+					stewardship = 10
+					piety = 250
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.40
+			modifier = { factor = 2 holder_scope = { OR = { trait = just religion = renewalist religion = shiite government = diwan_government } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = islamic_sharia_qanun_law_2_tt }
+			hidden_tooltip = {
+				revoke_law = islamic_sharia_qanun_law_0
+				revoke_law = islamic_sharia_qanun_law_1
+				revoke_law = islamic_sharia_qanun_law_3
+			}
+		}
+		global_tax_modifier = 0.08
+		global_revolt_risk = -0.02
+		church_opinion = 6
+		town_opinion = -6
+	}
+	islamic_sharia_qanun_law_3 = {
+		group = islamic_sharia_qanun_law
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = { religion = salafi }
+			}
+		}
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_islamic_trigger = yes
+			}
+		}
+		allow = {
+			has_law = islamic_sharia_qanun_law_2
+			holder_scope = {
+				piety = 400
+				NOT = { religion = kebatinan }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 3 holder_scope = { OR = { religion = salafi trait = zealous government = ghazi_government } } }
+			modifier = { factor = 0 holder_scope = { OR = { trait = cynical religion = kebatinan } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = islamic_sharia_qanun_law_3_tt }
+			hidden_tooltip = {
+				revoke_law = islamic_sharia_qanun_law_0
+				revoke_law = islamic_sharia_qanun_law_1
+				revoke_law = islamic_sharia_qanun_law_2
+			}
+		}
+		church_opinion = 14
+		zealous_opinion = 14
+		levy_size = 0.1
+		religion_flex = 0.5
+		tech_growth_modifier = -0.08
+		town_opinion = -10
+	}
+	# =========================================================================
+	# REGIONAL 7: oldworld_ideology_charter (Old World & Americanists - 16 rel)
+	# =========================================================================
+	oldworld_ideology_charter_0 = {
+		group = oldworld_ideology_charter
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						religion = remembrancer
+					}
+				}
+			}
+		}
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_oldworld_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = oldworld_ideology_charter_1 has_law = oldworld_ideology_charter_2 has_law = oldworld_ideology_charter_3 }
+			NOT = { has_law = vanguard_cadre_law_3 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.30
+			modifier = { factor = 3 holder_scope = { OR = { religion = remembrancer ateoe_rellaw_open_civic_gov_trigger = yes } } }
+			modifier = { factor = 0 holder_scope = { government = vanguard_party_government } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = oldworld_ideology_charter_0_tt }
+			hidden_tooltip = {
+				revoke_law = oldworld_ideology_charter_1
+				revoke_law = oldworld_ideology_charter_2
+				revoke_law = oldworld_ideology_charter_3
+			}
+		}
+		religion_flex = -0.65
+		tech_growth_modifier = 0.12
+		town_opinion = 10
+		zealous_opinion = -12
+		church_opinion = -8
+	}
+	oldworld_ideology_charter_1 = {
+		group = oldworld_ideology_charter
+		default = yes
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_oldworld_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = oldworld_ideology_charter_0 has_law = oldworld_ideology_charter_2 has_law = oldworld_ideology_charter_3 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.40
+			modifier = { factor = 2.5 holder_scope = { OR = { religion = ekushey religion = qorghan } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = oldworld_ideology_charter_1_tt }
+			hidden_tooltip = {
+				revoke_law = oldworld_ideology_charter_0
+				revoke_law = oldworld_ideology_charter_2
+				revoke_law = oldworld_ideology_charter_3
+			}
+		}
+		vassal_opinion = 6
+		culture_flex = -0.4
+		religion_flex = -0.35
+		vassal_limit = 4
+		global_revolt_risk = -0.02
+	}
+	oldworld_ideology_charter_2 = {
+		group = oldworld_ideology_charter
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						religion = sarkari
+						religion = gongye_shenjiao
+						religion = neftian
+					}
+				}
+			}
+		}
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_oldworld_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = oldworld_ideology_charter_1 has_law = oldworld_ideology_charter_3 }
+			holder_scope = {
+				OR = {
+					stewardship = 11
+					prestige = 350
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.40
+			modifier = { factor = 2.5 holder_scope = { OR = { religion = sarkari religion = gongye_shenjiao government = sarkari_collectorate_government government = industrial_syndicate_government } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = oldworld_ideology_charter_2_tt }
+			hidden_tooltip = {
+				revoke_law = oldworld_ideology_charter_0
+				revoke_law = oldworld_ideology_charter_1
+				revoke_law = oldworld_ideology_charter_3
+			}
+		}
+		global_tax_modifier = 0.1
+		vassal_limit = 6
+		build_time_modifier = -0.08
+		town_opinion = -6
+		feudal_opinion = -6
+	}
+	oldworld_ideology_charter_3 = {
+		group = oldworld_ideology_charter
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					government = vanguard_party_government
+				}
+			}
+		}
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_oldworld_trigger = yes
+			}
+		}
+		allow = {
+			has_law = oldworld_ideology_charter_2
+			holder_scope = {
+				OR = {
+					government = vanguard_party_government
+					trait = zealous
+					trait = cruel
+					intrigue = 14
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.20
+			modifier = { factor = 3 holder_scope = { OR = { government = vanguard_party_government trait = zealous } } }
+			modifier = { factor = 0 holder_scope = { OR = { trait = kind } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = oldworld_ideology_charter_3_tt }
+			hidden_tooltip = {
+				revoke_law = oldworld_ideology_charter_0
+				revoke_law = oldworld_ideology_charter_1
+				revoke_law = oldworld_ideology_charter_2
+			}
+		}
+		levy_size = 0.12
+		demesne_size = 1
+		zealous_opinion = 12
+		vassal_opinion = -12
+		global_revolt_risk = 0.03
+		religion_flex = 0.65
+	}
+	# =========================================================================
+	# REGIONAL 8: synodal_ecclesia_law (Christian, LDS, Jewish, Zoro - 25 rel)
+	# =========================================================================
+	synodal_ecclesia_law_0 = {
+		group = synodal_ecclesia_law
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						religion = old_believer
+						religion = vissarionite
+						religion = yehowist
+						religion = fuyin
+						religion = baptist
+						religion = jewish
+					}
+				}
+			}
+		}
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_synodal_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = synodal_ecclesia_law_1 has_law = synodal_ecclesia_law_2 has_law = synodal_ecclesia_law_3 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.30
+			modifier = { factor = 2.5 holder_scope = { OR = { religion = old_believer religion = baptist religion = fuyin religion = jewish is_theocracy = yes } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = synodal_ecclesia_law_0_tt }
+			hidden_tooltip = {
+				revoke_law = synodal_ecclesia_law_1
+				revoke_law = synodal_ecclesia_law_2
+				revoke_law = synodal_ecclesia_law_3
+			}
+		}
+		church_opinion = 12
+		temple_all_opinion = 10
+		global_revolt_risk = -0.02
+		temple_vassal_tax_modifier = -0.1
+	}
+	synodal_ecclesia_law_1 = {
+		group = synodal_ecclesia_law
+		default = yes
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_synodal_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = synodal_ecclesia_law_0 has_law = synodal_ecclesia_law_2 has_law = synodal_ecclesia_law_3 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.40
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = synodal_ecclesia_law_1_tt }
+			hidden_tooltip = {
+				revoke_law = synodal_ecclesia_law_0
+				revoke_law = synodal_ecclesia_law_2
+				revoke_law = synodal_ecclesia_law_3
+			}
+		}
+		church_opinion = 5
+		free_invest_vassal_opinion = 8
+		vassal_limit = 3
+	}
+	synodal_ecclesia_law_2 = {
+		group = synodal_ecclesia_law
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_synodal_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = synodal_ecclesia_law_1 has_law = synodal_ecclesia_law_3 }
+			holder_scope = {
+				is_theocracy = no
+				OR = {
+					prestige = 400
+					stewardship = 12
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 2.5 holder_scope = { OR = { trait = ambitious trait = cynical religion = orthodox religion = aiguo } } }
+			modifier = { factor = 0 holder_scope = { is_theocracy = yes } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = synodal_ecclesia_law_2_tt }
+			hidden_tooltip = {
+				revoke_law = synodal_ecclesia_law_0
+				revoke_law = synodal_ecclesia_law_1
+				revoke_law = synodal_ecclesia_law_3
+			}
+		}
+		global_tax_modifier = 0.08
+		temple_vassal_tax_modifier = 0.14
+		vassal_limit = 5
+		tech_growth_modifier = 0.06
+		church_opinion = -10
+		rel_head_opinion = -15
+	}
+	synodal_ecclesia_law_3 = {
+		group = synodal_ecclesia_law
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_synodal_trigger = yes
+			}
+		}
+		allow = {
+			has_law = synodal_ecclesia_law_2
+			holder_scope = {
+				NOT = { religion = old_believer }
+				NOT = { religion = vissarionite }
+				NOT = { has_religion_feature = religion_cosmopolitan }
+				OR = {
+					trait = zealous
+					trait = cruel
+					piety = 350
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.18
+			modifier = { factor = 2.5 holder_scope = { OR = { trait = zealous trait = cruel } } }
+			modifier = { factor = 0 holder_scope = { trait = kind } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = synodal_ecclesia_law_3_tt }
+			hidden_tooltip = {
+				revoke_law = synodal_ecclesia_law_0
+				revoke_law = synodal_ecclesia_law_1
+				revoke_law = synodal_ecclesia_law_2
+			}
+		}
+		global_tax_modifier = 0.1
+		zealous_opinion = 12
+		religion_flex = 0.55
+		global_revolt_risk = 0.03
+		town_opinion = -8
+	}
+	# =========================================================================
+	# REGIONAL 9: steppe_tarkhan_law (Steppe, Siberia & Shamanism - 28 rel)
+	# =========================================================================
+	steppe_tarkhan_law_0 = {
+		group = steppe_tarkhan_law
+		default = yes
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				ateoe_rellaw_tarkhan_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = steppe_tarkhan_law_1 has_law = steppe_tarkhan_law_2 has_law = steppe_tarkhan_law_3 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 2 holder_scope = { is_tribal = yes } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = steppe_tarkhan_law_0_tt }
+			hidden_tooltip = {
+				revoke_law = steppe_tarkhan_law_1
+				revoke_law = steppe_tarkhan_law_2
+				revoke_law = steppe_tarkhan_law_3
+			}
+		}
+		tribal_opinion = 10
+		unreformed_tribal_opinion = 8
+		global_revolt_risk = -0.02
+		build_cost_modifier = 0.05
+	}
+	steppe_tarkhan_law_1 = {
+		group = steppe_tarkhan_law
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						government = nomadic_government
+						religion = khanist
+						religion = khanist_reformed
+					}
+				}
+			}
+		}
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				ateoe_rellaw_tarkhan_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = steppe_tarkhan_law_0 has_law = steppe_tarkhan_law_2 has_law = steppe_tarkhan_law_3 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.45
+			modifier = { factor = 2.5 holder_scope = { OR = { government = nomadic_government religion = khanist religion = khanist_reformed ateoe_has_any_sympathy_trait = yes } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = steppe_tarkhan_law_1_tt }
+			hidden_tooltip = {
+				revoke_law = steppe_tarkhan_law_0
+				revoke_law = steppe_tarkhan_law_2
+				revoke_law = steppe_tarkhan_law_3
+			}
+		}
+		religion_flex = -0.75
+		culture_flex = -0.5
+		church_opinion = 10
+		vassal_limit = 5
+		temple_vassal_tax_modifier = -0.2
+	}
+	steppe_tarkhan_law_2 = {
+		group = steppe_tarkhan_law
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				ateoe_rellaw_tarkhan_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = steppe_tarkhan_law_1 has_law = steppe_tarkhan_law_3 }
+			holder_scope = {
+				OR = {
+					prestige = 350
+					is_reformed_religion = yes
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 2 holder_scope = { OR = { trait = brave trait = ambitious is_reformed_religion = yes } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = steppe_tarkhan_law_2_tt }
+			hidden_tooltip = {
+				revoke_law = steppe_tarkhan_law_0
+				revoke_law = steppe_tarkhan_law_1
+				revoke_law = steppe_tarkhan_law_3
+			}
+		}
+		levy_size = 0.1
+		levy_reinforce_rate = 0.08
+		tribal_vassal_min_levy = 0.1
+		religion_flex = 0.3
+		tribal_opinion = -5
+	}
+	steppe_tarkhan_law_3 = {
+		group = steppe_tarkhan_law
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				ateoe_rellaw_tarkhan_trigger = yes
+			}
+		}
+		allow = {
+			has_law = steppe_tarkhan_law_2
+			holder_scope = {
+				NOT = { has_religion_feature = religion_cosmopolitan }
+				OR = {
+					is_reformed_religion = yes
+					prestige = 700
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.18
+			modifier = { factor = 2.5 holder_scope = { OR = { trait = zealous trait = ambitious } } }
+			modifier = { factor = 0 holder_scope = { trait = kind } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = steppe_tarkhan_law_3_tt }
+			hidden_tooltip = {
+				revoke_law = steppe_tarkhan_law_0
+				revoke_law = steppe_tarkhan_law_1
+				revoke_law = steppe_tarkhan_law_2
+			}
+		}
+		levy_size = 0.15
+		zealous_opinion = 14
+		tribal_vassal_tax_modifier = 0.1
+		religion_flex = 0.65
+		tribal_opinion = -10
+		global_revolt_risk = 0.02
+	}
+	# =========================================================================
+	# REGIONAL 10: oceanic_tapu_law (Oceania, Austronesia & Wokou - 22 rel)
+	# =========================================================================
+	oceanic_tapu_law_0 = {
+		group = oceanic_tapu_law
+		default_selection = {
+			factor = 0
+			additive_modifier = {
+				value = 10
+				holder_scope = {
+					OR = {
+						religion = wokou
+						religion = pagan
+						government = pirate_government
+					}
+				}
+			}
+		}
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_tapu_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = oceanic_tapu_law_1 has_law = oceanic_tapu_law_2 has_law = oceanic_tapu_law_3 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.30
+			modifier = { factor = 3 holder_scope = { OR = { religion = wokou government = pirate_government trait = greedy } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = oceanic_tapu_law_0_tt }
+			hidden_tooltip = {
+				revoke_law = oceanic_tapu_law_1
+				revoke_law = oceanic_tapu_law_2
+				revoke_law = oceanic_tapu_law_3
+			}
+		}
+		town_opinion = 8
+		city_vassal_tax_modifier = 0.08
+		tribal_opinion = -4
+	}
+	oceanic_tapu_law_1 = {
+		group = oceanic_tapu_law
+		default = yes
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_tapu_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = oceanic_tapu_law_0 has_law = oceanic_tapu_law_2 has_law = oceanic_tapu_law_3 }
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.45
+			modifier = { factor = 2 holder_scope = { OR = { trait = just trait = charitable religion = dreaming religion = kaharingan religion = dayawist } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = oceanic_tapu_law_1_tt }
+			hidden_tooltip = {
+				revoke_law = oceanic_tapu_law_0
+				revoke_law = oceanic_tapu_law_2
+				revoke_law = oceanic_tapu_law_3
+			}
+		}
+		global_revolt_risk = -0.02
+		build_cost_modifier = -0.06
+		tribal_opinion = 6
+		global_tax_modifier = -0.04
+	}
+	oceanic_tapu_law_2 = {
+		group = oceanic_tapu_law
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_tapu_trigger = yes
+			}
+		}
+		allow = {
+			OR = { has_law = oceanic_tapu_law_1 has_law = oceanic_tapu_law_3 }
+			holder_scope = {
+				OR = {
+					piety = 250
+					prestige = 300
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 2 holder_scope = { OR = { trait = zealous trait = just } } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = oceanic_tapu_law_2_tt }
+			hidden_tooltip = {
+				revoke_law = oceanic_tapu_law_0
+				revoke_law = oceanic_tapu_law_1
+				revoke_law = oceanic_tapu_law_3
+			}
+		}
+		church_opinion = 10
+		tribal_opinion = 8
+		vassal_limit = 4
+		levy_reinforce_rate = 0.08
+		city_vassal_tax_modifier = -0.06
+	}
+	oceanic_tapu_law_3 = {
+		group = oceanic_tapu_law
+		potential = {
+			higher_tier_than = BARON
+			holy_order = no
+			mercenary = no
+			holder_scope = {
+				is_nomadic = no
+				ateoe_rellaw_tapu_trigger = yes
+			}
+		}
+		allow = {
+			has_law = oceanic_tapu_law_2
+			holder_scope = {
+				NOT = { has_religion_feature = religion_cosmopolitan }
+				OR = {
+					is_reformed_religion = yes
+					piety = 450
+				}
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.18
+			modifier = { factor = 2.5 holder_scope = { OR = { trait = zealous trait = proud } } }
+			modifier = { factor = 0 holder_scope = { trait = kind } }
+		}
+		ai_will_revoke = { factor = 0 }
+		pass_effect = {
+			holder_scope = { character_event = { id = ateoe_rellaw.1 } }
+		}
+		effect = {
+			custom_tooltip = { text = oceanic_tapu_law_3_tt }
+			hidden_tooltip = {
+				revoke_law = oceanic_tapu_law_0
+				revoke_law = oceanic_tapu_law_1
+				revoke_law = oceanic_tapu_law_2
+			}
+		}
+		levy_size = 0.14
+		zealous_opinion = 12
+		religion_flex = 0.5
+		global_revolt_risk = -0.01
+		town_opinion = -12
+		tech_growth_modifier = -0.08
+	}
+}

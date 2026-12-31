@@ -1,0 +1,201 @@
+# AWU - Plan 07: The Meridian Company (ateoe_meridian_company)
+ateoe_meridian_company = {
+	primary_attribute = stewardship
+	is_secret = no
+	criminal = no
+	opinion_to_other_members = +10
+	opinion_per_rank_above = +5
+	sound = hermetic_society_interface
+	society_ranks_gfx = generic_ranks
+	society_influence = yes
+	active = { OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" } }
+	indestructible = yes
+
+	can_join_society = {
+		age = 16
+		prisoner = no
+		OR = {
+			ai = no
+			is_playable = yes
+			is_ruler = yes
+		}
+		hidden_trigger = {
+			NAND = {
+				ai = yes
+				is_society_rank_full = { society = ateoe_meridian_company rank = 1 }
+			}
+			NOT = { has_character_flag = society_join_block }
+			NOT = { trait = incapable }
+		}
+		NOT = { trait = slothful }
+		OR = {
+			stewardship = 10
+			learning = 10
+			is_patrician = yes
+			trait = adventurer
+			trait = administrator
+			trait = scholar
+			AND = {
+				is_landed = yes
+				capital_scope = {
+					OR = {
+						port = yes
+						has_trade_post = yes
+						region = awu_siberia_occidental_central
+						region = world_steppe
+						region = awu_region_turan
+						region = awu_himalaya_ganges_bengala
+					}
+				}
+			}
+		}
+	}
+
+	show_society = {
+		age = 16
+		OR = {
+			society_member_of = ateoe_meridian_company
+			stewardship = 8
+			learning = 9
+			is_patrician = yes
+			trait = adventurer
+			trait = administrator
+			trait = scholar
+			capital_scope = {
+				OR = {
+					port = yes
+					has_trade_post = yes
+					region = awu_siberia_occidental_central
+					region = world_steppe
+					region = awu_region_turan
+					region = awu_himalaya_ganges_bengala
+				}
+			}
+		}
+	}
+	potential = {
+		age = 16
+		OR = {
+			society_member_of = ateoe_meridian_company
+			ai = no
+			is_playable = yes
+			is_ruler = yes
+		}
+	}
+
+	society_rank = {
+		level = 1
+		limit = 100
+		startup_limit = 25
+		modifier = {
+			stewardship = 1
+			days_of_supply = 15
+		}
+		decisions = {
+			ateoe_meridian_draw_portolan
+			ateoe_meridian_asian_caravan
+			ateoe_soc_meridian_read_chronicle
+		}
+	}
+
+	society_rank = {
+		level = 2
+		limit = 120
+		startup_limit = 20
+		modifier = {
+			stewardship = 1
+			learning = 1
+			economy_techpoints = 0.05
+			days_of_supply = 20
+		}
+		decisions = {
+			ateoe_meridian_build_caravanserai
+			ateoe_meridian_recruit_oldworlder
+			ateoe_meridian_foreign_waystation
+		}
+	}
+
+	society_rank = {
+		level = 3
+		limit = 40
+		startup_limit = 8
+		modifier = {
+			stewardship = 2
+			learning = 1
+			global_tax_modifier = 0.05
+			economy_techpoints = 0.05
+		}
+		decisions = {
+			ateoe_meridian_oldworld_expedition
+			ateoe_meridian_casa_charter
+			ateoe_meridian_safe_conduct
+		}
+	}
+
+	society_rank = {
+		level = 4
+		limit = 5
+		startup_limit = 1
+		modifier = {
+			stewardship = 2
+			learning = 2
+			diplomacy = 1
+			global_tax_modifier = 0.08
+			monthly_character_prestige = 0.30
+		}
+		decisions = {
+			ateoe_meridian_grand_padron
+		}
+	}
+
+	plots = { }
+
+	monthly_currency_gain = {
+		name = currency_name_ateoe_meridian_company
+		per_attribute = { name = stewardship value = 0.5 }
+		has_trait = { trait = administrator value = 3 }
+		has_trait = { trait = scholar value = 3 }
+		has_trait = { trait = adventurer value = 2 }
+		has_trait = { trait = diligent value = 2 }
+		has_trait = { trait = brave value = 2 }
+		has_trait = { trait = gregarious value = 2 }
+		has_trait = { trait = ateoe_ruins_delver value = 2 }
+		has_trait = { trait = shrewd value = 1 }
+		has_trait = { trait = patient value = 1 }
+		society_rank = { rank = 4 value = 10 }
+	}
+
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = { factor = 1.5 trait = administrator }
+		modifier = { factor = 1.5 trait = scholar }
+		modifier = { factor = 1.4 trait = adventurer }
+		modifier = { factor = 1.3 is_patrician = yes }
+	}
+
+	startup_populate = {
+		trigger = {
+			ai = yes
+			age = 16
+			is_in_society = no
+			controls_religion = no
+			prisoner = no
+			NOT = { trait = incapable }
+			NOT = { trait = slothful }
+			NOR = {
+				mercenary = yes
+				holy_order = yes
+			}
+			OR = {
+				stewardship = 10
+				learning = 10
+				is_patrician = yes
+				trait = adventurer
+				trait = administrator
+				trait = scholar
+			}
+		}
+	}
+}

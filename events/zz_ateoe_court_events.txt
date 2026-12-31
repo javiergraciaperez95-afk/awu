@@ -1,0 +1,2030 @@
+# ATEO Expanded - Casa de Contratacion and Chinese-style bureaucracy (zz_ateoe_court_*).
+# CASA: 1 Casa factory (decision), 3-6 factory interference/boom/sack/armada, 10-17 Fleet of the Indies (decision),
+#   20-24 monopoly concession (decision), 30-32 random: factor, friars, adventurer.
+# BUREAUCRACY (sinic/mandate/imperial governments): 100 periodic court balance (random), 101-107 faction events,
+#   110-113 purge a faction (decision), 120-125 the Censorate (decision), 130-136 Mandate legitimacy crises (random).
+# Faction power lives in title variables ateoe_court_eun / _sch / _gen (eunuchs, scholars, generals) and ateoe_court_man
+# (mandate). Random entries 3 4 5 30 31 32 100 130 fire from ateoe_court_pulse (common/on_actions); hidden 5-year cooldowns.
+
+namespace = ateoe_court
+
+character_event = {
+	id = ateoe_court.1
+	title = ateoe_court_1_t
+	desc = ateoe_court_1_d
+	picture = GFX_evt_ateoe_casa_quay
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	immediate = {
+		random_demesne_province = {
+			limit = {
+				is_coastal = yes
+				NOT = { has_province_modifier = ateoe_court_factory_chartered }
+				NOT = { has_province_modifier = ateoe_court_factory_free }
+			}
+			save_event_target_as = ateoe_court_factory_prov
+		}
+	}
+	option = {
+		name = ateoe_court_1_o1
+		event_target:ateoe_court_factory_prov = { add_province_modifier = { name = ateoe_court_factory_chartered duration = -1 } }
+		add_grace_minor_effect = yes
+		remove_character_modifier = ateoe_court_chartered_house
+		add_character_modifier = { name = ateoe_court_chartered_house years = 15 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_1_o2
+		event_target:ateoe_court_factory_prov = { add_province_modifier = { name = ateoe_court_factory_free duration = -1 } }
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.3
+	title = ateoe_court_3_t
+	desc = ateoe_court_3_d
+	picture = GFX_evt_ateoe_casa_ledger
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		has_dlc = "Jade Dragon"
+		any_demesne_province = { is_coastal = yes }
+		offmap_china = { NOT = { has_policy = china_isolationist } }
+		any_demesne_province = { OR = { has_province_modifier = ateoe_court_factory_chartered has_province_modifier = ateoe_court_factory_free } }
+		NOR = {
+			has_character_modifier = ateoe_faith_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_court_casa_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_court_casa_cd
+		add_character_modifier = { name = ateoe_court_casa_cd years = 5 hidden = yes }
+	}
+	option = {
+		name = ateoe_court_3_o1
+		scaled_wealth = { value = -0.05 min = -8 max = -50 }
+		add_grace_trivial_effect = yes
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_court_3_o2
+		scaled_wealth = { value = -0.12 min = -15 max = -100 }
+		random_list = {
+			60 = { prestige = 5 }
+			40 = {
+				detract_grace_minor_effect = yes
+				add_character_modifier = { name = ateoe_court_casa_displeased years = 5 }
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_3_o3
+		prestige = 10
+		detract_grace_minor_effect = yes
+		random_list = {
+			50 = { character_event = { id = ateoe_court.6 days = 60 random = 60 } }
+			50 = { }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.4
+	title = ateoe_court_4_t
+	desc = ateoe_court_4_d
+	picture = GFX_evt_ateoe_casa_quay
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		has_dlc = "Jade Dragon"
+		any_demesne_province = { is_coastal = yes }
+		offmap_china = { NOT = { has_policy = china_isolationist } }
+		any_demesne_province = { OR = { has_province_modifier = ateoe_court_factory_chartered has_province_modifier = ateoe_court_factory_free } }
+		NOR = {
+			has_character_modifier = ateoe_faith_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_court_casa_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_court_casa_cd
+		add_character_modifier = { name = ateoe_court_casa_cd years = 5 hidden = yes }
+	}
+	option = {
+		name = ateoe_court_4_o1
+		scaled_wealth = { value = 0.15 min = 20 max = 120 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_court_4_o2
+		prestige = 15
+		random_demesne_province = {
+			limit = { OR = { has_province_modifier = ateoe_court_factory_chartered has_province_modifier = ateoe_court_factory_free } }
+			add_province_modifier = { name = ateoe_court_boom years = 10 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_4_o3
+		scaled_wealth = { value = -0.05 min = -8 max = -40 }
+		add_grace_medium_effect = yes
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.5
+	title = ateoe_court_5_t
+	desc = ateoe_court_5_d
+	picture = GFX_evt_ateoe_casa_corsair
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		has_dlc = "Jade Dragon"
+		any_demesne_province = { is_coastal = yes }
+		offmap_china = { NOT = { has_policy = china_isolationist } }
+		any_demesne_province = { OR = { has_province_modifier = ateoe_court_factory_chartered has_province_modifier = ateoe_court_factory_free } }
+		NOR = {
+			has_character_modifier = ateoe_faith_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_court_casa_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_court_casa_cd
+		add_character_modifier = { name = ateoe_court_casa_cd years = 5 hidden = yes }
+	}
+	option = {
+		name = ateoe_court_5_o1
+		scaled_wealth = { value = -0.2 min = -25 max = -150 }
+		prestige = 5
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_court_5_o2
+		scaled_wealth = { value = -0.1 min = -15 max = -80 }
+		random_demesne_province = {
+			limit = { OR = { has_province_modifier = ateoe_court_factory_chartered has_province_modifier = ateoe_court_factory_free } }
+			add_province_modifier = { name = ateoe_court_guarded years = 10 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_5_o3
+		prestige = -10
+		random_demesne_province = {
+			limit = { OR = { has_province_modifier = ateoe_court_factory_chartered has_province_modifier = ateoe_court_factory_free } }
+			if = {
+				limit = { has_province_modifier = ateoe_court_factory_chartered }
+				remove_province_modifier = ateoe_court_factory_chartered
+			}
+			if = {
+				limit = { has_province_modifier = ateoe_court_factory_free }
+				remove_province_modifier = ateoe_court_factory_free
+			}
+		}
+		ai_chance = { factor = 0.5 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.6
+	title = ateoe_court_6_t
+	desc = ateoe_court_6_d
+	picture = GFX_evt_ateoe_casa_fleet
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_6_o1
+		scaled_wealth = { value = -0.2 min = -25 max = -150 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_court_6_o2
+		trigger = {
+			any_demesne_province = { has_province_modifier = ateoe_court_factory_free }
+		}
+		random_demesne_province = {
+			limit = { has_province_modifier = ateoe_court_factory_free }
+			remove_province_modifier = ateoe_court_factory_free
+			add_province_modifier = { name = ateoe_court_factory_chartered duration = -1 }
+		}
+		add_grace_minor_effect = yes
+		prestige = -10
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_6_o3
+		random_list = {
+			50 = { prestige = 20 }
+			50 = {
+				detract_grace_major_effect = yes
+				add_character_modifier = { name = ateoe_court_casa_displeased years = 10 }
+				random_demesne_province = {
+					limit = { OR = { has_province_modifier = ateoe_court_factory_chartered has_province_modifier = ateoe_court_factory_free } }
+					if = {
+						limit = { has_province_modifier = ateoe_court_factory_chartered }
+						remove_province_modifier = ateoe_court_factory_chartered
+					}
+					if = {
+						limit = { has_province_modifier = ateoe_court_factory_free }
+						remove_province_modifier = ateoe_court_factory_free
+					}
+				}
+			}
+		}
+		ai_chance = { factor = 0.5 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.10
+	title = ateoe_court_10_t
+	desc = ateoe_court_10_d
+	picture = GFX_evt_ateoe_casa_fleet
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_10_o1
+		set_character_flag = ateoe_court_fleet_out
+		set_character_flag = ateoe_court_fleet_safe
+		character_event = { id = ateoe_court.11 days = 40 random = 40 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_10_o2
+		set_character_flag = ateoe_court_fleet_out
+		set_character_flag = ateoe_court_fleet_cape
+		character_event = { id = ateoe_court.11 days = 40 random = 40 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_10_o3
+		set_character_flag = ateoe_court_fleet_out
+		set_character_flag = ateoe_court_fleet_indies
+		character_event = { id = ateoe_court.11 days = 40 random = 40 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.11
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_character_flag = ateoe_court_fleet_safe }
+			random_list = {
+				15 = { character_event = { id = ateoe_court.12 } }
+				15 = { character_event = { id = ateoe_court.13 } }
+				70 = { character_event = { id = ateoe_court.14 } }
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_court_fleet_cape }
+			random_list = {
+				30 = { character_event = { id = ateoe_court.12 } }
+				25 = { character_event = { id = ateoe_court.13 } }
+				40 = { character_event = { id = ateoe_court.14 } }
+				5 = {
+					set_character_flag = ateoe_court_fleet_lost
+					character_event = { id = ateoe_court.15 days = 60 random = 40 }
+				}
+			}
+		}
+		else = {
+			random_list = {
+				30 = { character_event = { id = ateoe_court.12 } }
+				28 = { character_event = { id = ateoe_court.13 } }
+				32 = { character_event = { id = ateoe_court.14 } }
+				10 = {
+					set_character_flag = ateoe_court_fleet_lost
+					character_event = { id = ateoe_court.15 days = 60 random = 40 }
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_court.12
+	title = ateoe_court_12_t
+	desc = ateoe_court_12_d
+	picture = GFX_evt_ateoe_casa_corsair
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_12_o1
+		random_list = {
+			30 = { set_character_flag = ateoe_court_fleet_lost }
+			70 = { set_character_flag = ateoe_court_fleet_dmg }
+		}
+		character_event = { id = ateoe_court.15 days = 45 random = 30 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_12_o2
+		set_character_flag = ateoe_court_fleet_late
+		character_event = { id = ateoe_court.15 days = 75 random = 45 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_12_o3
+		set_character_flag = ateoe_court_fleet_dmg
+		prestige = 5
+		character_event = { id = ateoe_court.15 days = 45 random = 30 }
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.13
+	title = ateoe_court_13_t
+	desc = ateoe_court_13_d
+	picture = GFX_evt_ateoe_casa_corsair
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_13_o1
+		random_list = {
+			50 = {
+				prestige = 15
+			}
+			50 = {
+				set_character_flag = ateoe_court_fleet_dmg
+			}
+		}
+		character_event = { id = ateoe_court.15 days = 45 random = 30 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_13_o2
+		scaled_wealth = { value = -0.15 min = -20 max = -120 }
+		character_event = { id = ateoe_court.15 days = 45 random = 30 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_13_o3
+		random_list = {
+			40 = { }
+			60 = { set_character_flag = ateoe_court_fleet_dmg }
+		}
+		character_event = { id = ateoe_court.15 days = 45 random = 30 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.14
+	title = ateoe_court_14_t
+	desc = ateoe_court_14_d
+	picture = GFX_evt_ateoe_casa_fleet
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_14_o1
+		random_list = {
+			60 = { set_character_flag = ateoe_court_fleet_extra }
+			40 = { set_character_flag = ateoe_court_fleet_dmg }
+		}
+		character_event = { id = ateoe_court.15 days = 45 random = 30 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_14_o2
+		character_event = { id = ateoe_court.15 days = 45 random = 30 }
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.15
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_character_flag = ateoe_court_fleet_lost }
+			character_event = { id = ateoe_court.16 }
+		}
+		else = {
+			character_event = { id = ateoe_court.17 }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_court.16
+	title = ateoe_court_16_t
+	desc = ateoe_court_16_d
+	picture = GFX_evt_ateoe_casa_corsair
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	immediate = {
+		clr_character_flag = ateoe_court_fleet_out
+		clr_character_flag = ateoe_court_fleet_safe
+		clr_character_flag = ateoe_court_fleet_cape
+		clr_character_flag = ateoe_court_fleet_indies
+		clr_character_flag = ateoe_court_fleet_dmg
+		clr_character_flag = ateoe_court_fleet_lost
+		clr_character_flag = ateoe_court_fleet_late
+		clr_character_flag = ateoe_court_fleet_extra
+	}
+	option = {
+		name = ateoe_court_16_o1
+		scaled_wealth = { value = -0.1 min = -12 max = -80 }
+		prestige = 15
+		add_character_modifier = { name = ateoe_court_fleet_lost years = 3 }
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_court_16_o2
+		prestige = -10
+		add_character_modifier = { name = ateoe_court_fleet_lost years = 3 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.17
+	title = ateoe_court_17_t
+	desc = ateoe_court_17_d
+	picture = GFX_evt_ateoe_casa_treasure
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_17_o1
+		if = {
+			limit = { has_character_flag = ateoe_court_fleet_indies }
+			if = {
+				limit = { has_character_flag = ateoe_court_fleet_dmg }
+				scaled_wealth = { value = 0.90 min = 120 max = 600 }
+			}
+			else = {
+				scaled_wealth = { value = 1.50 min = 200 max = 1000 }
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_court_fleet_cape }
+			if = {
+				limit = { has_character_flag = ateoe_court_fleet_dmg }
+				scaled_wealth = { value = 0.54 min = 72 max = 360 }
+			}
+			else = {
+				scaled_wealth = { value = 0.90 min = 120 max = 600 }
+			}
+		}
+		else = {
+			if = {
+				limit = { has_character_flag = ateoe_court_fleet_dmg }
+				scaled_wealth = { value = 0.27 min = 36 max = 180 }
+			}
+			else = {
+				scaled_wealth = { value = 0.45 min = 60 max = 300 }
+			}
+		}
+		if = {
+			limit = { has_character_flag = ateoe_court_fleet_late }
+			scaled_wealth = { value = -0.10 min = -12 max = -80 }
+		}
+		if = {
+			limit = { has_character_flag = ateoe_court_fleet_extra }
+			scaled_wealth = { value = 0.30 min = 40 max = 250 }
+		}
+		add_character_modifier = { name = ateoe_court_fleet_profit years = 3 }
+		clr_character_flag = ateoe_court_fleet_out
+		clr_character_flag = ateoe_court_fleet_safe
+		clr_character_flag = ateoe_court_fleet_cape
+		clr_character_flag = ateoe_court_fleet_indies
+		clr_character_flag = ateoe_court_fleet_dmg
+		clr_character_flag = ateoe_court_fleet_late
+		clr_character_flag = ateoe_court_fleet_extra
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_court_17_o2
+		random_list = {
+			55 = {
+				if = {
+					limit = { has_character_flag = ateoe_court_fleet_indies }
+					if = {
+						limit = { has_character_flag = ateoe_court_fleet_dmg }
+						scaled_wealth = { value = 1.44 min = 192 max = 960 }
+					}
+					else = {
+						scaled_wealth = { value = 2.40 min = 320 max = 1600 }
+					}
+				}
+				else_if = {
+					limit = { has_character_flag = ateoe_court_fleet_cape }
+					if = {
+						limit = { has_character_flag = ateoe_court_fleet_dmg }
+						scaled_wealth = { value = 0.86 min = 115 max = 576 }
+					}
+					else = {
+						scaled_wealth = { value = 1.44 min = 192 max = 960 }
+					}
+				}
+				else = {
+					if = {
+						limit = { has_character_flag = ateoe_court_fleet_dmg }
+						scaled_wealth = { value = 0.43 min = 57 max = 288 }
+					}
+					else = {
+						scaled_wealth = { value = 0.72 min = 96 max = 480 }
+					}
+				}
+				if = {
+					limit = { has_character_flag = ateoe_court_fleet_late }
+					scaled_wealth = { value = -0.16 min = -19 max = -128 }
+				}
+				if = {
+					limit = { has_character_flag = ateoe_court_fleet_extra }
+					scaled_wealth = { value = 0.48 min = 64 max = 400 }
+				}
+			}
+			45 = {
+				if = {
+					limit = { has_character_flag = ateoe_court_fleet_indies }
+					if = {
+						limit = { has_character_flag = ateoe_court_fleet_dmg }
+						scaled_wealth = { value = 0.45 min = 60 max = 300 }
+					}
+					else = {
+						scaled_wealth = { value = 0.75 min = 100 max = 500 }
+					}
+				}
+				else_if = {
+					limit = { has_character_flag = ateoe_court_fleet_cape }
+					if = {
+						limit = { has_character_flag = ateoe_court_fleet_dmg }
+						scaled_wealth = { value = 0.27 min = 36 max = 180 }
+					}
+					else = {
+						scaled_wealth = { value = 0.45 min = 60 max = 300 }
+					}
+				}
+				else = {
+					if = {
+						limit = { has_character_flag = ateoe_court_fleet_dmg }
+						scaled_wealth = { value = 0.14 min = 18 max = 90 }
+					}
+					else = {
+						scaled_wealth = { value = 0.23 min = 30 max = 150 }
+					}
+				}
+				if = {
+					limit = { has_character_flag = ateoe_court_fleet_late }
+					scaled_wealth = { value = -0.05 min = -6 max = -40 }
+				}
+				if = {
+					limit = { has_character_flag = ateoe_court_fleet_extra }
+					scaled_wealth = { value = 0.15 min = 20 max = 125 }
+				}
+			}
+		}
+		clr_character_flag = ateoe_court_fleet_out
+		clr_character_flag = ateoe_court_fleet_safe
+		clr_character_flag = ateoe_court_fleet_cape
+		clr_character_flag = ateoe_court_fleet_indies
+		clr_character_flag = ateoe_court_fleet_dmg
+		clr_character_flag = ateoe_court_fleet_late
+		clr_character_flag = ateoe_court_fleet_extra
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_17_o3
+		if = {
+			limit = { has_character_flag = ateoe_court_fleet_indies }
+			if = {
+				limit = { has_character_flag = ateoe_court_fleet_dmg }
+				scaled_wealth = { value = 0.63 min = 84 max = 420 }
+			}
+			else = {
+				scaled_wealth = { value = 1.05 min = 140 max = 700 }
+			}
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_court_fleet_cape }
+			if = {
+				limit = { has_character_flag = ateoe_court_fleet_dmg }
+				scaled_wealth = { value = 0.38 min = 50 max = 252 }
+			}
+			else = {
+				scaled_wealth = { value = 0.63 min = 84 max = 420 }
+			}
+		}
+		else = {
+			if = {
+				limit = { has_character_flag = ateoe_court_fleet_dmg }
+				scaled_wealth = { value = 0.19 min = 25 max = 126 }
+			}
+			else = {
+				scaled_wealth = { value = 0.32 min = 42 max = 210 }
+			}
+		}
+		if = {
+			limit = { has_character_flag = ateoe_court_fleet_late }
+			scaled_wealth = { value = -0.07 min = -8 max = -56 }
+		}
+		if = {
+			limit = { has_character_flag = ateoe_court_fleet_extra }
+			scaled_wealth = { value = 0.21 min = 28 max = 175 }
+		}
+		add_grace_medium_effect = yes
+		prestige = 10
+		clr_character_flag = ateoe_court_fleet_out
+		clr_character_flag = ateoe_court_fleet_safe
+		clr_character_flag = ateoe_court_fleet_cape
+		clr_character_flag = ateoe_court_fleet_indies
+		clr_character_flag = ateoe_court_fleet_dmg
+		clr_character_flag = ateoe_court_fleet_late
+		clr_character_flag = ateoe_court_fleet_extra
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.20
+	title = ateoe_court_20_t
+	desc = ateoe_court_20_d
+	picture = GFX_evt_ateoe_casa_charter
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_20_o1
+		scaled_wealth = { value = -0.3 min = -40 max = -300 }
+		character_event = { id = ateoe_court.21 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_20_o2
+		random_list = {
+			40 = {
+				modifier = { factor = 1.75 diplomacy = 14 }
+				character_event = { id = ateoe_court.21 }
+			}
+			60 = { character_event = { id = ateoe_court.23 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_20_o3
+		set_character_flag = ateoe_court_mono_shared
+		character_event = { id = ateoe_court.21 }
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.21
+	title = ateoe_court_21_t
+	desc = ateoe_court_21_d
+	picture = GFX_evt_ateoe_casa_charter
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_character_flag = ateoe_court_mono_shared }
+			remove_character_modifier = ateoe_court_monopoly_shared
+			add_character_modifier = { name = ateoe_court_monopoly_shared years = 15 }
+			clr_character_flag = ateoe_court_mono_shared
+		}
+		else = {
+			remove_character_modifier = ateoe_court_monopoly
+			add_character_modifier = { name = ateoe_court_monopoly years = 15 }
+		}
+		any_independent_ruler = {
+			limit = {
+				NOT = { character = ROOT }
+				is_within_diplo_range = ROOT
+				any_demesne_province = { is_coastal = yes }
+			}
+			opinion = { who = ROOT modifier = opinion_disgruntled years = 10 }
+		}
+		character_event = { id = ateoe_court.22 days = 300 random = 200 }
+		character_event = { id = ateoe_court.24 days = 900 random = 600 }
+	}
+	option = {
+		name = ateoe_court_21_o1
+		prestige = 15
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_21_o2
+		scaled_wealth = { value = -0.05 min = -8 max = -40 }
+		prestige = 25
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.22
+	title = ateoe_court_22_t
+	desc = ateoe_court_22_d
+	picture = GFX_evt_ateoe_casa_iberia
+	border = GFX_event_normal_frame_economy
+	trigger = {
+		OR = {
+			has_character_modifier = ateoe_court_monopoly
+			has_character_modifier = ateoe_court_monopoly_shared
+		}
+	}
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_22_o1
+		scaled_wealth = { value = 0.2 min = 25 max = 160 }
+		prestige = -5
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_22_o2
+		prestige = 10
+		random_independent_ruler = {
+			limit = {
+				NOT = { character = ROOT }
+				is_within_diplo_range = ROOT
+				any_demesne_province = { is_coastal = yes }
+			}
+			opinion = { who = ROOT modifier = opinion_angry years = 10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_22_o3
+		prestige = 5
+		random_independent_ruler = {
+			limit = {
+				NOT = { character = ROOT }
+				is_within_diplo_range = ROOT
+				any_demesne_province = { is_coastal = yes }
+			}
+			opinion = { who = ROOT modifier = opinion_pleased years = 10 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.23
+	title = ateoe_court_23_t
+	desc = ateoe_court_23_d
+	picture = GFX_evt_ateoe_casa_ledger
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_23_o1
+		add_grace_medium_effect = yes
+		prestige = -5
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_court_23_o2
+		prestige = -10
+		add_character_modifier = { name = ateoe_court_casa_displeased years = 5 }
+		ai_chance = { factor = 0.5 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.24
+	title = ateoe_court_24_t
+	desc = ateoe_court_24_d
+	picture = GFX_evt_ateoe_casa_treasure
+	border = GFX_event_normal_frame_economy
+	trigger = {
+		OR = {
+			has_character_modifier = ateoe_court_monopoly
+			has_character_modifier = ateoe_court_monopoly_shared
+		}
+	}
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_24_o1
+		prestige = 10
+		piety = -5
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_24_o2
+		scaled_wealth = { value = 0.15 min = 20 max = 120 }
+		prestige = -5
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_24_o3
+		detract_grace_minor_effect = yes
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.30
+	title = ateoe_court_30_t
+	desc = ateoe_court_30_d
+	picture = GFX_evt_ateoe_casa_ledger
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		has_dlc = "Jade Dragon"
+		any_demesne_province = { is_coastal = yes }
+		offmap_china = { NOT = { has_policy = china_isolationist } }
+		any_demesne_province = {
+			is_coastal = yes
+			NOT = { has_province_modifier = ateoe_court_factory_chartered }
+			NOT = { has_province_modifier = ateoe_court_factory_free }
+		}
+		# The Casa charters at most three factories per ruler, exactly as the decision does.
+		NOT = {
+			any_demesne_province = {
+				count = 3
+				OR = { has_province_modifier = ateoe_court_factory_chartered has_province_modifier = ateoe_court_factory_free }
+			}
+		}
+		NOR = {
+			has_character_modifier = ateoe_faith_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_court_casa_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_court_casa_cd
+		add_character_modifier = { name = ateoe_court_casa_cd years = 5 hidden = yes }
+	}
+	option = {
+		name = ateoe_court_30_o1
+		scaled_wealth = { value = 0.1 min = 15 max = 80 }
+		add_grace_trivial_effect = yes
+		random_demesne_province = {
+			limit = {
+				is_coastal = yes
+				NOT = { has_province_modifier = ateoe_court_factory_chartered }
+				NOT = { has_province_modifier = ateoe_court_factory_free }
+			}
+			add_province_modifier = { name = ateoe_court_factory_chartered duration = -1 }
+		}
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_court_30_o2
+		scaled_wealth = { value = 0.05 min = 8 max = 40 }
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_30_o3
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.31
+	title = ateoe_court_31_t
+	desc = ateoe_court_31_d
+	picture = GFX_evt_ateoe_casa_iberia
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		has_dlc = "Jade Dragon"
+		any_demesne_province = { is_coastal = yes }
+		offmap_china = { NOT = { has_policy = china_isolationist } }
+		NOR = {
+			has_character_modifier = ateoe_faith_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_court_casa_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_court_casa_cd
+		add_character_modifier = { name = ateoe_court_casa_cd years = 5 hidden = yes }
+	}
+	option = {
+		name = ateoe_court_31_o1
+		add_grace_trivial_effect = yes
+		if = {
+			limit = { religion_group = christian }
+			piety = 15
+		}
+		else = {
+			piety = -15
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_31_o2
+		scaled_wealth = { value = 0.05 min = 8 max = 40 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_31_o3
+		detract_grace_trivial_effect = yes
+		if = {
+			limit = { NOT = { religion_group = christian } }
+			piety = 10
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.32
+	title = ateoe_court_32_t
+	desc = ateoe_court_32_d
+	picture = GFX_evt_ateoe_casa_fleet
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		has_dlc = "Jade Dragon"
+		any_demesne_province = { is_coastal = yes }
+		offmap_china = { NOT = { has_policy = china_isolationist } }
+		NOR = {
+			has_character_modifier = ateoe_faith_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_court_casa_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_court_casa_cd
+		add_character_modifier = { name = ateoe_court_casa_cd years = 5 hidden = yes }
+	}
+	option = {
+		name = ateoe_court_32_o1
+		create_character = {
+			random_traits = no
+			dynasty = NONE
+			female = no
+			age = 30
+			religion = ROOT
+			culture = ROOT
+			trait = ambitious
+			trait = brave
+			trait = skilled_tactician
+			attributes = {
+				martial = 11
+				diplomacy = 8
+				stewardship = 8
+				intrigue = 7
+				learning = 6
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_32_o2
+		scaled_wealth = { value = -0.15 min = -20 max = -100 }
+		random_list = {
+			50 = {
+				scaled_wealth = { value = 0.45 min = 60 max = 300 }
+				prestige = 10
+			}
+			50 = {
+				prestige = -5
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_32_o3
+		add_grace_minor_effect = yes
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.100
+	only_rulers = yes
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		OR = { ateoe_is_sinic_court_gov_trigger = yes government = chinese_imperial_government }
+		is_landed = yes
+		higher_real_tier_than = COUNT
+		NOR = {
+			has_character_modifier = ateoe_faith_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_court_bureau_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_court_bureau_cd
+		add_character_modifier = { name = ateoe_court_bureau_cd years = 4 hidden = yes }
+		primary_title = {
+			if = {
+				limit = { NOT = { has_title_flag = ateoe_court_init } }
+				set_title_flag = ateoe_court_init
+				set_variable = { which = ateoe_court_eun value = 35 }
+				set_variable = { which = ateoe_court_sch value = 35 }
+				set_variable = { which = ateoe_court_gen value = 35 }
+				set_variable = { which = ateoe_court_man value = 55 }
+			}
+		}
+		primary_title = {
+			random_list = {
+				30 = { change_variable = { which = ateoe_court_eun value = 14 } change_variable = { which = ateoe_court_sch value = -4 } }
+				30 = { change_variable = { which = ateoe_court_sch value = 14 } change_variable = { which = ateoe_court_gen value = -4 } }
+				30 = { change_variable = { which = ateoe_court_gen value = 14 } change_variable = { which = ateoe_court_eun value = -4 } }
+				10 = { }
+			}
+		}
+		if = {
+			limit = { NOT = { prestige = 0 } }
+			primary_title = { change_variable = { which = ateoe_court_man value = -8 } }
+		}
+		if = {
+			limit = { any_courtier = { OR = { trait = imp_ex1 trait = imp_ex2 trait = imp_ex3 trait = imp_ex4 } } }
+			primary_title = { change_variable = { which = ateoe_court_sch value = 6 } }
+		}
+		if = {
+			limit = { any_courtier = { trait = eunuch } }
+			primary_title = { change_variable = { which = ateoe_court_eun value = 6 } }
+		}
+		if = {
+			limit = { martial = 14 }
+			primary_title = { change_variable = { which = ateoe_court_gen value = 6 } }
+		}
+		if = {
+			limit = { NOT = { primary_title = { check_variable = { which = ateoe_court_man value = 31 } } } }
+			character_event = { id = ateoe_court.136 }
+		}
+		else_if = {
+			limit = { primary_title = { check_variable = { which = ateoe_court_eun value = 70 } } }
+			character_event = { id = ateoe_court.105 }
+		}
+		else_if = {
+			limit = { primary_title = { check_variable = { which = ateoe_court_sch value = 70 } } }
+			character_event = { id = ateoe_court.106 }
+		}
+		else_if = {
+			limit = { primary_title = { check_variable = { which = ateoe_court_gen value = 70 } } }
+			character_event = { id = ateoe_court.107 }
+		}
+		else_if = {
+			limit = { primary_title = { check_variable = { which = ateoe_court_eun value = 55 } } }
+			character_event = { id = ateoe_court.101 }
+		}
+		else_if = {
+			limit = { primary_title = { check_variable = { which = ateoe_court_sch value = 55 } } }
+			character_event = { id = ateoe_court.102 }
+		}
+		else_if = {
+			limit = { primary_title = { check_variable = { which = ateoe_court_gen value = 55 } } }
+			character_event = { id = ateoe_court.103 }
+		}
+		else = {
+			character_event = { id = ateoe_court.104 }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_court.101
+	title = ateoe_court_101_t
+	desc = ateoe_court_101_d
+	picture = GFX_evt_shadowy_cabal
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_101_o1
+		primary_title = { change_variable = { which = ateoe_court_eun value = 10 } }
+		primary_title = { change_variable = { which = ateoe_court_sch value = -8 } }
+		remove_character_modifier = ateoe_court_eunuch_favor
+		add_character_modifier = { name = ateoe_court_eunuch_favor years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_101_o2
+		primary_title = { change_variable = { which = ateoe_court_eun value = -15 } }
+		primary_title = { change_variable = { which = ateoe_court_sch value = 5 } }
+		prestige = -10
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_101_o3
+		random_list = {
+			50 = {
+				modifier = { factor = 1.5 intrigue = 14 }
+				primary_title = { change_variable = { which = ateoe_court_eun value = -10 } }
+				primary_title = { change_variable = { which = ateoe_court_gen value = 5 } }
+				prestige = 10
+			}
+			50 = {
+				primary_title = { change_variable = { which = ateoe_court_eun value = 5 } }
+				prestige = -10
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.102
+	title = ateoe_court_102_t
+	desc = ateoe_court_102_d
+	picture = GFX_evt_book_carolingian_script
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_102_o1
+		primary_title = { change_variable = { which = ateoe_court_sch value = 10 } }
+		primary_title = { change_variable = { which = ateoe_court_gen value = -5 } }
+		any_courtier = {
+			limit = { OR = { trait = imp_ex1 trait = imp_ex2 trait = imp_ex3 trait = imp_ex4 } }
+			opinion = { who = ROOT modifier = opinion_grateful years = 10 }
+		}
+		remove_character_modifier = ateoe_court_scholar_favor
+		add_character_modifier = { name = ateoe_court_scholar_favor years = 5 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_102_o2
+		primary_title = { change_variable = { which = ateoe_court_sch value = -10 } }
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_102_o3
+		scaled_wealth = { value = -0.15 min = -20 max = -100 }
+		primary_title = { change_variable = { which = ateoe_court_sch value = 5 } }
+		piety = 10
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.103
+	title = ateoe_court_103_t
+	desc = ateoe_court_103_d
+	picture = GFX_evt_china_rebel_general
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_103_o1
+		primary_title = { change_variable = { which = ateoe_court_gen value = 10 } }
+		primary_title = { change_variable = { which = ateoe_court_eun value = -5 } }
+		remove_character_modifier = ateoe_court_general_favor
+		add_character_modifier = { name = ateoe_court_general_favor years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_103_o2
+		primary_title = { change_variable = { which = ateoe_court_gen value = -10 } }
+		scaled_wealth = { value = -0.1 min = -12 max = -70 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_103_o3
+		primary_title = { change_variable = { which = ateoe_court_gen value = -5 } }
+		random_list = {
+			50 = { prestige = 15 }
+			50 = { prestige = -5 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.104
+	title = ateoe_court_104_t
+	desc = ateoe_court_104_d
+	picture = GFX_evt_council_agreement
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_104_o1
+		primary_title = { change_variable = { which = ateoe_court_man value = 8 } }
+		remove_character_modifier = ateoe_court_balance
+		add_character_modifier = { name = ateoe_court_balance years = 5 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_104_o2
+		scaled_wealth = { value = 0.1 min = 12 max = 70 }
+		prestige = 5
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.105
+	title = ateoe_court_105_t
+	desc = ateoe_court_105_d
+	picture = GFX_evt_shadowy_cabal
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_105_o1
+		random_list = {
+			60 = {
+				primary_title = { change_variable = { which = ateoe_court_eun value = -35 } }
+				prestige = 25
+			}
+			40 = {
+				primary_title = { change_variable = { which = ateoe_court_eun value = -15 } }
+				prestige = -10
+				add_character_modifier = { name = ateoe_court_terror years = 3 }
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_105_o2
+		primary_title = { change_variable = { which = ateoe_court_eun value = 10 } }
+		primary_title = { change_variable = { which = ateoe_court_sch value = -15 } }
+		primary_title = { change_variable = { which = ateoe_court_gen value = -15 } }
+		add_character_modifier = { name = ateoe_court_eunuch_favor years = 5 }
+		prestige = -20
+		ai_chance = { factor = 0.5 }
+	}
+	option = {
+		name = ateoe_court_105_o3
+		primary_title = { change_variable = { which = ateoe_court_gen value = 15 } }
+		primary_title = { change_variable = { which = ateoe_court_eun value = -30 } }
+		add_character_modifier = { name = ateoe_court_general_favor years = 5 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.106
+	title = ateoe_court_106_t
+	desc = ateoe_court_106_d
+	picture = GFX_evt_council_quarrelling
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_106_o1
+		primary_title = { change_variable = { which = ateoe_court_sch value = 10 } }
+		prestige = -15
+		primary_title = { change_variable = { which = ateoe_court_man value = 5 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_106_o2
+		primary_title = { change_variable = { which = ateoe_court_sch value = -30 } }
+		prestige = 10
+		add_character_modifier = { name = ateoe_court_terror years = 3 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_106_o3
+		scaled_wealth = { value = -0.2 min = -25 max = -150 }
+		primary_title = { change_variable = { which = ateoe_court_sch value = -10 } }
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.107
+	title = ateoe_court_107_t
+	desc = ateoe_court_107_d
+	picture = GFX_evt_china_civil_war
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_107_o1
+		scaled_wealth = { value = -0.3 min = -40 max = -250 }
+		primary_title = { change_variable = { which = ateoe_court_gen value = -10 } }
+		prestige = -10
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_107_o2
+		random_list = {
+			50 = {
+				primary_title = { change_variable = { which = ateoe_court_gen value = -35 } }
+				prestige = 25
+			}
+			50 = {
+				primary_title = { change_variable = { which = ateoe_court_gen value = -10 } }
+				prestige = -15
+				add_character_modifier = { name = ateoe_court_terror years = 5 }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_107_o3
+		primary_title = { change_variable = { which = ateoe_court_gen value = -20 } }
+		primary_title = { change_variable = { which = ateoe_court_eun value = 5 } }
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.110
+	title = ateoe_court_110_t
+	desc = ateoe_court_110_d
+	picture = GFX_evt_council
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	immediate = {
+		primary_title = {
+			if = {
+				limit = { NOT = { has_title_flag = ateoe_court_init } }
+				set_title_flag = ateoe_court_init
+				set_variable = { which = ateoe_court_eun value = 35 }
+				set_variable = { which = ateoe_court_sch value = 35 }
+				set_variable = { which = ateoe_court_gen value = 35 }
+				set_variable = { which = ateoe_court_man value = 55 }
+			}
+		}
+	}
+	option = {
+		name = ateoe_court_110_o1
+		trigger = {
+			primary_title = { check_variable = { which = ateoe_court_eun value = 30 } }
+		}
+		character_event = { id = ateoe_court.111 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_110_o2
+		trigger = {
+			primary_title = { check_variable = { which = ateoe_court_sch value = 30 } }
+		}
+		character_event = { id = ateoe_court.112 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_110_o3
+		trigger = {
+			primary_title = { check_variable = { which = ateoe_court_gen value = 30 } }
+		}
+		character_event = { id = ateoe_court.113 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_110_fallback
+		trigger = {
+			primary_title = {
+				NOT = { check_variable = { which = ateoe_court_eun value = 30 } }
+				NOT = { check_variable = { which = ateoe_court_sch value = 30 } }
+				NOT = { check_variable = { which = ateoe_court_gen value = 30 } }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.111
+	title = ateoe_court_111_t
+	desc = ateoe_court_111_d
+	picture = GFX_evt_death_execution_beheading
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_111_o1
+		primary_title = { change_variable = { which = ateoe_court_eun value = -45 } }
+		prestige = 15
+		random_courtier = {
+			limit = { trait = eunuch is_adult = yes prisoner = no is_ruler = no NOT = { is_close_relative = ROOT } }
+			if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_execution killer = ROOT } }
+		}
+		add_character_modifier = { name = ateoe_court_terror years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_111_o2
+		primary_title = { change_variable = { which = ateoe_court_eun value = -30 } }
+		prestige = 5
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_111_o3
+		primary_title = { change_variable = { which = ateoe_court_eun value = -15 } }
+		piety = 5
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.112
+	title = ateoe_court_112_t
+	desc = ateoe_court_112_d
+	picture = GFX_evt_into_the_dungeon
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_112_o1
+		primary_title = { change_variable = { which = ateoe_court_sch value = -45 } }
+		prestige = 15
+		random_courtier = {
+			limit = { OR = { trait = scholar trait = imp_ex1 trait = imp_ex2 trait = imp_ex3 trait = imp_ex4 } is_adult = yes prisoner = no is_ruler = no NOT = { is_close_relative = ROOT } }
+			if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_execution killer = ROOT } }
+		}
+		any_vassal = {
+			limit = { learning = 12 }
+			opinion = { who = ROOT modifier = opinion_angry years = 10 }
+		}
+		add_character_modifier = { name = ateoe_court_terror years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_112_o2
+		primary_title = { change_variable = { which = ateoe_court_sch value = -30 } }
+		prestige = 5
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_112_o3
+		primary_title = { change_variable = { which = ateoe_court_sch value = -15 } }
+		piety = 5
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.113
+	title = ateoe_court_113_t
+	desc = ateoe_court_113_d
+	picture = GFX_evt_into_the_dungeon
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_113_o1
+		primary_title = { change_variable = { which = ateoe_court_gen value = -45 } }
+		prestige = 15
+		random_courtier = {
+			limit = { has_job_title = job_marshal is_adult = yes prisoner = no is_ruler = no NOT = { is_close_relative = ROOT } }
+			if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_execution killer = ROOT } }
+		}
+		any_vassal = {
+			limit = { martial = 12 }
+			opinion = { who = ROOT modifier = opinion_angry years = 10 }
+		}
+		add_character_modifier = { name = ateoe_court_terror years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_113_o2
+		primary_title = { change_variable = { which = ateoe_court_gen value = -30 } }
+		prestige = 5
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_113_o3
+		primary_title = { change_variable = { which = ateoe_court_gen value = -15 } }
+		piety = 5
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.120
+	title = ateoe_court_120_t
+	desc = ateoe_court_120_d
+	picture = GFX_evt_spymaster
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	immediate = {
+		primary_title = {
+			if = {
+				limit = { NOT = { has_title_flag = ateoe_court_init } }
+				set_title_flag = ateoe_court_init
+				set_variable = { which = ateoe_court_eun value = 35 }
+				set_variable = { which = ateoe_court_sch value = 35 }
+				set_variable = { which = ateoe_court_gen value = 35 }
+				set_variable = { which = ateoe_court_man value = 55 }
+			}
+		}
+	}
+	option = {
+		name = ateoe_court_120_o1
+		set_character_flag = ateoe_court_cens_honest
+		character_event = { id = ateoe_court.121 days = 60 random = 60 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_120_o2
+		set_character_flag = ateoe_court_cens_political
+		primary_title = { change_variable = { which = ateoe_court_sch value = -5 } }
+		primary_title = { change_variable = { which = ateoe_court_eun value = -5 } }
+		character_event = { id = ateoe_court.121 days = 60 random = 60 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_120_o3
+		set_character_flag = ateoe_court_cens_balanced
+		character_event = { id = ateoe_court.121 days = 60 random = 60 }
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.121
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		random_list = {
+			30 = { character_event = { id = ateoe_court.122 } }
+			35 = {
+				trigger = { any_courtier = { is_adult = yes prisoner = no is_ruler = no NOT = { is_close_relative = ROOT } } }
+				modifier = { factor = 1.7 has_character_flag = ateoe_court_cens_honest }
+				modifier = { factor = 1.5 has_character_modifier = sold_bureaucratic_positions }
+				character_event = { id = ateoe_court.123 }
+			}
+			15 = {
+				modifier = { factor = 2 has_character_flag = ateoe_court_cens_political }
+				character_event = { id = ateoe_court.124 }
+			}
+			20 = { character_event = { id = ateoe_court.125 } }
+		}
+		clr_character_flag = ateoe_court_cens_honest
+		clr_character_flag = ateoe_court_cens_political
+		clr_character_flag = ateoe_court_cens_balanced
+	}
+}
+
+character_event = {
+	id = ateoe_court.122
+	title = ateoe_court_122_t
+	desc = ateoe_court_122_d
+	picture = GFX_evt_book_carolingian_script
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_122_o1
+		scaled_wealth = { value = 0.1 min = 12 max = 80 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_122_o2
+		scaled_wealth = { value = -0.1 min = -12 max = -70 }
+		remove_character_modifier = ateoe_court_clean_registers
+		add_character_modifier = { name = ateoe_court_clean_registers years = 6 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_122_o3
+		prestige = -5
+		ai_chance = { factor = 0.5 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.123
+	title = ateoe_court_123_t
+	desc = ateoe_court_123_d
+	picture = GFX_evt_into_the_dungeon
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	immediate = {
+		random_courtier = {
+			limit = { is_adult = yes prisoner = no is_ruler = no NOT = { is_close_relative = ROOT } }
+			save_event_target_as = ateoe_court_official
+		}
+	}
+	option = {
+		name = ateoe_court_123_o1
+		event_target:ateoe_court_official = {
+			if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_execution killer = ROOT } }
+		}
+		scaled_wealth = { value = 0.25 min = 30 max = 200 }
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_123_o2
+		scaled_wealth = { value = 0.15 min = 20 max = 120 }
+		event_target:ateoe_court_official = {
+			opinion = { who = ROOT modifier = opinion_angry years = 15 }
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_123_o3
+		scaled_wealth = { value = 0.1 min = 15 max = 80 }
+		prestige = -10
+		event_target:ateoe_court_official = {
+			opinion = { who = ROOT modifier = opinion_grateful years = 15 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.124
+	title = ateoe_court_124_t
+	desc = ateoe_court_124_d
+	picture = GFX_evt_death_execution_hanging
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_124_o1
+		prestige = -5
+		scaled_wealth = { value = -0.05 min = -8 max = -40 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_124_o2
+		remove_character_modifier = ateoe_court_censor_terror
+		add_character_modifier = { name = ateoe_court_censor_terror years = 8 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_124_o3
+		prestige = -10
+		primary_title = { change_variable = { which = ateoe_court_sch value = 5 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.125
+	title = ateoe_court_125_t
+	desc = ateoe_court_125_d
+	picture = GFX_evt_upsetting_letter
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_125_o1
+		prestige = -5
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_125_o2
+		scaled_wealth = { value = -0.1 min = -12 max = -70 }
+		character_event = { id = ateoe_court.122 days = 45 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_125_o3
+		scaled_wealth = { value = -0.05 min = -8 max = -40 }
+		piety = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.130
+	only_rulers = yes
+	title = ateoe_court_130_t
+	desc = ateoe_court_130_d
+	picture = GFX_evt_china_unrest
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		OR = { ateoe_is_sinic_court_gov_trigger = yes government = chinese_imperial_government }
+		is_landed = yes
+		higher_real_tier_than = COUNT
+		NOR = {
+			has_character_modifier = ateoe_faith_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_court_mandate_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+		modifier = { factor = 3 NOT = { prestige = 100 } }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_court_mandate_cd
+		add_character_modifier = { name = ateoe_court_mandate_cd years = 5 hidden = yes }
+		primary_title = {
+			if = {
+				limit = { NOT = { has_title_flag = ateoe_court_init } }
+				set_title_flag = ateoe_court_init
+				set_variable = { which = ateoe_court_eun value = 35 }
+				set_variable = { which = ateoe_court_sch value = 35 }
+				set_variable = { which = ateoe_court_gen value = 35 }
+				set_variable = { which = ateoe_court_man value = 55 }
+			}
+		}
+	}
+	option = {
+		name = ateoe_court_130_o1
+		prestige = -10
+		primary_title = { change_variable = { which = ateoe_court_man value = 15 } }
+		character_event = { id = ateoe_court.131 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_130_o2
+		character_event = { id = ateoe_court.132 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_130_o3
+		primary_title = { change_variable = { which = ateoe_court_man value = -15 } }
+		character_event = { id = ateoe_court.133 days = 150 random = 100 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.131
+	title = ateoe_court_131_t
+	desc = ateoe_court_131_d
+	picture = GFX_evt_china_stable
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_131_o1
+		scaled_wealth = { value = -0.15 min = -20 max = -100 }
+		primary_title = { change_variable = { which = ateoe_court_man value = 15 } }
+		remove_character_modifier = ateoe_court_granaries_open
+		add_character_modifier = { name = ateoe_court_granaries_open years = 5 }
+		character_event = { id = ateoe_court.135 days = 180 random = 120 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_131_o2
+		piety = 25
+		primary_title = { change_variable = { which = ateoe_court_man value = 10 } }
+		character_event = { id = ateoe_court.135 days = 180 random = 120 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_131_o3
+		prestige = 5
+		primary_title = { change_variable = { which = ateoe_court_man value = 5 } }
+		character_event = { id = ateoe_court.135 days = 180 random = 120 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.132
+	title = ateoe_court_132_t
+	desc = ateoe_court_132_d
+	picture = GFX_evt_council_quarrelling
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_132_o1
+		random_courtier = {
+			limit = { is_adult = yes prisoner = no is_ruler = no NOT = { is_close_relative = ROOT } }
+			if = { limit = { NOT = { trait = ateoe_conq_destiny } } death = { death_reason = death_execution killer = ROOT } }
+		}
+		prestige = -10
+		primary_title = { change_variable = { which = ateoe_court_man value = 10 } }
+		character_event = { id = ateoe_court.135 days = 180 random = 120 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_132_o2
+		primary_title = { change_variable = { which = ateoe_court_sch value = -10 } }
+		primary_title = { change_variable = { which = ateoe_court_man value = 5 } }
+		character_event = { id = ateoe_court.135 days = 180 random = 120 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_132_o3
+		primary_title = { change_variable = { which = ateoe_court_eun value = -15 } }
+		primary_title = { change_variable = { which = ateoe_court_man value = 10 } }
+		character_event = { id = ateoe_court.135 days = 180 random = 120 }
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.133
+	title = ateoe_court_133_t
+	desc = ateoe_court_133_d
+	picture = GFX_evt_china_famine
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_133_o1
+		prestige = 10
+		primary_title = { change_variable = { which = ateoe_court_man value = -5 } }
+		random_demesne_province = {
+			add_province_modifier = { name = ateoe_court_unrest years = 5 }
+		}
+		if = {
+			limit = { any_vassal = { is_adult = yes prisoner = no } }
+			character_event = { id = ateoe_court.134 days = 60 random = 30 }
+		}
+		else = {
+			character_event = { id = ateoe_court.135 days = 180 random = 120 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_133_o2
+		scaled_wealth = { value = -0.15 min = -20 max = -100 }
+		primary_title = { change_variable = { which = ateoe_court_man value = 10 } }
+		character_event = { id = ateoe_court.135 days = 180 random = 120 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_133_o3
+		piety = 15
+		prestige = -10
+		primary_title = { change_variable = { which = ateoe_court_man value = 5 } }
+		character_event = { id = ateoe_court.135 days = 180 random = 120 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.134
+	title = ateoe_court_134_t
+	desc = ateoe_court_134_d
+	picture = GFX_evt_china_diplomatic_incident
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	immediate = {
+		random_vassal = {
+			limit = { is_adult = yes prisoner = no }
+			save_event_target_as = ateoe_court_claimant
+		}
+	}
+	option = {
+		name = ateoe_court_134_o1
+		random_list = {
+			60 = { event_target:ateoe_court_claimant = { opinion = { who = ROOT modifier = opinion_disgruntled years = 5 } } }
+			40 = { event_target:ateoe_court_claimant = { opinion = { who = ROOT modifier = opinion_angry years = 10 } } }
+		}
+		prestige = 5
+		character_event = { id = ateoe_court.135 days = 180 random = 120 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_134_o2
+		scaled_wealth = { value = -0.15 min = -20 max = -100 }
+		event_target:ateoe_court_claimant = { opinion = { who = ROOT modifier = opinion_grateful years = 10 } }
+		character_event = { id = ateoe_court.135 days = 180 random = 120 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_134_o3
+		prestige = 10
+		primary_title = { change_variable = { which = ateoe_court_man value = -5 } }
+		event_target:ateoe_court_claimant = { opinion = { who = ROOT modifier = opinion_angry years = 15 } }
+		character_event = { id = ateoe_court.135 days = 180 random = 120 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.135
+	title = ateoe_court_135_t
+	desc = ateoe_court_135_d
+	picture = GFX_evt_china_golden_age
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_135_o1
+		trigger = {
+			primary_title = { check_variable = { which = ateoe_court_man value = 50 } }
+		}
+		primary_title = { change_variable = { which = ateoe_court_man value = 10 } }
+		remove_character_modifier = ateoe_court_mandate_restored
+		add_character_modifier = { name = ateoe_court_mandate_restored years = 10 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_135_o2
+		trigger = {
+			NOT = { primary_title = { check_variable = { which = ateoe_court_man value = 50 } } }
+		}
+		remove_character_modifier = ateoe_court_mandate_doubted
+		add_character_modifier = { name = ateoe_court_mandate_doubted years = 10 }
+		ai_chance = { factor = 2 }
+	}
+}
+
+character_event = {
+	id = ateoe_court.136
+	title = ateoe_court_136_t
+	desc = ateoe_court_136_d
+	picture = GFX_evt_china_mongols_invade
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_court_136_o1
+		prestige = -50
+		scaled_wealth = { value = -0.3 min = -40 max = -250 }
+		primary_title = { set_variable = { which = ateoe_court_man value = 50 } }
+		add_character_modifier = { name = ateoe_court_mandate_doubted years = 5 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_court_136_o2
+		piety = -50
+		random_list = {
+			50 = {
+				primary_title = { set_variable = { which = ateoe_court_man value = 65 } }
+				add_character_modifier = { name = ateoe_court_mandate_restored years = 10 }
+			}
+			50 = {
+				primary_title = { set_variable = { which = ateoe_court_man value = 35 } }
+				add_character_modifier = { name = ateoe_court_mandate_doubted years = 10 }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_court_136_o3
+		primary_title = { set_variable = { which = ateoe_court_man value = 45 } }
+		add_character_modifier = { name = ateoe_court_terror years = 10 }
+		prestige = -20
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Safeguard: ensure the Casa de Contratacion's Captain-General (e_casa_governor)
+# always has a living holder (recovers existing saves where the title was destroyed and
+# guarantees a holder in Random World / Alternate Start so offmap interactions work).
+character_event = {
+	id = ateoe_court.90
+	ai = no
+	hide_window = yes
+	is_triggered_only = yes
+
+	ai = no
+	has_dlc = "Jade Dragon"
+	trigger = {
+		has_dlc = "Jade Dragon"
+		ai = no
+		e_casa_governor = {
+			has_holder = no
+		}
+	}
+
+	immediate = {
+		activate_title = { title = e_casa_governor status = yes }
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			religion = catholic
+			culture = portuguese
+			female = no
+			age = 36
+		}
+		new_character = {
+			grant_title = e_casa_governor
+			set_defacto_liege = THIS
+			set_government_type = confucian_bureaucracy
+		}
+	}
+}

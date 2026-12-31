@@ -1,0 +1,630 @@
+# A World Unmade - Vietnam, Dao Bac Ca, Perfumed Emperor & Indochina Events
+namespace = awu_viet
+
+# ============================================================================
+# 1. GAME START INITIALIZER (3000.1.1)
+# ============================================================================
+character_event = {
+	id = awu_viet.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		has_landed_title = e_awu_dai_viet
+		NOT = { has_global_flag = awu_viet_initialized }
+	}
+
+	immediate = {
+		set_global_flag = awu_viet_initialized
+
+		# Ensure Perfumed Emperor bloodline, trait, and nickname
+		if = {
+			limit = { NOT = { trait = awu_bac_ca_redil } }
+			add_trait = awu_bac_ca_redil
+		}
+		if = {
+			limit = {
+				NOT = { any_owned_bloodline = { has_bloodline_flag = awu_perfumed_emperor_bl } }
+			}
+			create_bloodline = {
+				type = awu_perfumed_emperor_bloodline
+			}
+		}
+		if = {
+			limit = { NOT = { has_nickname = nick_the_perfumed_emperor } }
+			give_nickname = nick_the_perfumed_emperor
+		}
+
+		# Assign Elder Uncle Quang Minh (200730001) as Bac Ca so Hanoi starts blessed
+		random_courtier = {
+			limit = {
+				dynasty = ROOT
+				religion = bac_ca_cult
+				is_adult = yes
+				is_female = no
+				NOT = { has_minor_title = title_ateoe_bac_ca }
+			}
+			preferred_limit = {
+				character = 200730001
+			}
+			give_minor_title = title_ateoe_bac_ca
+		}
+
+		# Bind Dai Viet and Guangdong (k_shuanghua) as Imperial Tributaries of Gran Yong
+		if = {
+			limit = {
+				NOT = { has_global_flag = awu_china_shattered }
+				e_awu_yong = { has_holder = yes }
+			}
+			e_awu_yong = {
+				holder_scope = {
+					if = {
+						limit = { ROOT = { is_tributary = no } }
+						make_tributary = { who = ROOT tributary_type = awu_yong_imperial_tributary }
+					}
+					if = {
+						limit = {
+							k_shuanghua = {
+								has_holder = yes
+								holder_scope = { independent = yes is_tributary = no }
+							}
+						}
+						k_shuanghua = {
+							holder_scope = {
+								PREVPREV = {
+									make_tributary = { who = PREV tributary_type = awu_yong_imperial_tributary }
+								}
+							}
+						}
+					}
+				}
+			}
+			add_character_modifier = { name = awu_yong_tributary_restraint duration = -1 }
+
+			# Apply Pax Yong to the 4 peaceful southern Vietnamese kingdoms
+			k_ann_champa = {
+				holder_scope = {
+					if = {
+						limit = { independent = yes }
+						add_character_modifier = { name = awu_pax_yong_south duration = -1 }
+					}
+				}
+			}
+			k_ann_gia_dhinh = {
+				holder_scope = {
+					if = {
+						limit = { independent = yes }
+						add_character_modifier = { name = awu_pax_yong_south duration = -1 }
+					}
+				}
+			}
+			k_ann_cuu_long = {
+				holder_scope = {
+					if = {
+						limit = { independent = yes }
+						add_character_modifier = { name = awu_pax_yong_south duration = -1 }
+					}
+				}
+			}
+			k_ann_ha_tien = {
+				holder_scope = {
+					if = {
+						limit = { independent = yes }
+						add_character_modifier = { name = awu_pax_yong_south duration = -1 }
+					}
+				}
+			}
+		}
+
+		# Run initial Dao Bac Ca Tribute & Tolerance Audit
+		character_event = { id = awu_viet.20 }
+	}
+}
+
+# ============================================================================
+# 2. DAO BAC CA RESPECTFUL SUBMISSION & TRIBUTE ENGINE (Performance-Clean)
+# ============================================================================
+character_event = {
+	id = awu_viet.20
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		OR = {
+			religion = bac_ca_cult
+			trait = awu_bac_ca_redil
+			has_character_modifier = awu_bac_ca_vassal_submission
+			has_character_modifier = awu_bac_ca_tribute_tier_1
+			has_character_modifier = awu_bac_ca_tribute_tier_2
+			has_character_modifier = awu_bac_ca_tribute_tier_3
+		}
+	}
+
+	immediate = {
+		# A) Maintain Keeper of the Fold tolerance trait on Dao Bac Ca rulers
+		if = {
+			limit = {
+				religion = bac_ca_cult
+				NOT = { trait = awu_bac_ca_redil }
+			}
+			add_trait = awu_bac_ca_redil
+		}
+		else_if = {
+			limit = {
+				NOT = { religion = bac_ca_cult }
+				trait = awu_bac_ca_redil
+			}
+			remove_trait = awu_bac_ca_redil
+		}
+
+		# B) Clean up tribute tiers if no longer Dao Bac Ca or no longer above Count
+		if = {
+			limit = {
+				OR = {
+					NOT = { religion = bac_ca_cult }
+					lower_tier_than = DUKE
+				}
+			}
+			remove_character_modifier = awu_bac_ca_tribute_tier_1
+			remove_character_modifier = awu_bac_ca_tribute_tier_2
+			remove_character_modifier = awu_bac_ca_tribute_tier_3
+		}
+
+		# C) Clean up vassal submission if converted to Dao Bac Ca or top liege is not Dao Bac Ca
+		if = {
+			limit = {
+				has_character_modifier = awu_bac_ca_vassal_submission
+				OR = {
+					religion = bac_ca_cult
+					independent = yes
+					top_liege = { NOT = { religion = bac_ca_cult } }
+				}
+			}
+			remove_character_modifier = awu_bac_ca_vassal_submission
+		}
+
+		# D) If ROOT is a Dao Bac Ca top liege (Duke/King/Emperor), audit direct vassals & compute tribute tier
+		if = {
+			limit = {
+				religion = bac_ca_cult
+				independent = yes
+				higher_tier_than = COUNT
+			}
+			set_variable = { which = awu_bac_ca_sub_count value = 0 }
+			any_vassal = {
+				limit = { higher_tier_than = BARON }
+				if = {
+					limit = { NOT = { religion = bac_ca_cult } }
+					ROOT = { change_variable = { which = awu_bac_ca_sub_count value = 1 } }
+					if = {
+						limit = { NOT = { has_character_modifier = awu_bac_ca_vassal_submission } }
+						add_character_modifier = { name = awu_bac_ca_vassal_submission duration = -1 }
+					}
+					if = {
+						limit = { NOT = { has_opinion_modifier = { who = ROOT modifier = opinion_awu_bac_ca_respect } } }
+						opinion = { modifier = opinion_awu_bac_ca_respect who = ROOT years = 5 }
+					}
+					if = {
+						limit = { NOT = { has_opinion_modifier = { who = ROOT modifier = opinion_awu_bac_ca_exaction } } }
+						opinion = { modifier = opinion_awu_bac_ca_exaction who = ROOT years = 5 }
+					}
+				}
+				else = {
+					if = {
+						limit = { has_character_modifier = awu_bac_ca_vassal_submission }
+						remove_character_modifier = awu_bac_ca_vassal_submission
+					}
+				}
+			}
+
+			# Apply exact tribute tier cleanly (delta-checked)
+			if = {
+				limit = { check_variable = { which = awu_bac_ca_sub_count value = 8 } }
+				remove_character_modifier = awu_bac_ca_tribute_tier_1
+				remove_character_modifier = awu_bac_ca_tribute_tier_2
+				if = {
+					limit = { NOT = { has_character_modifier = awu_bac_ca_tribute_tier_3 } }
+					add_character_modifier = { name = awu_bac_ca_tribute_tier_3 duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { which = awu_bac_ca_sub_count value = 4 } }
+				remove_character_modifier = awu_bac_ca_tribute_tier_1
+				remove_character_modifier = awu_bac_ca_tribute_tier_3
+				if = {
+					limit = { NOT = { has_character_modifier = awu_bac_ca_tribute_tier_2 } }
+					add_character_modifier = { name = awu_bac_ca_tribute_tier_2 duration = -1 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { which = awu_bac_ca_sub_count value = 1 } }
+				remove_character_modifier = awu_bac_ca_tribute_tier_2
+				remove_character_modifier = awu_bac_ca_tribute_tier_3
+				if = {
+					limit = { NOT = { has_character_modifier = awu_bac_ca_tribute_tier_1 } }
+					add_character_modifier = { name = awu_bac_ca_tribute_tier_1 duration = -1 }
+				}
+			}
+			else = {
+				remove_character_modifier = awu_bac_ca_tribute_tier_1
+				remove_character_modifier = awu_bac_ca_tribute_tier_2
+				remove_character_modifier = awu_bac_ca_tribute_tier_3
+			}
+		}
+	}
+}
+
+# ============================================================================
+# 3. THE AWAKENING OF THE PERFUMED EMPEROR (When Gran Yong Collapses!)
+# ============================================================================
+narrative_event = {
+	id = awu_viet.100
+	title = EVTNAME_awu_viet_100
+	desc = EVTDESC_awu_viet_100
+	picture = GFX_evt_awu_01_imperial_court_visit
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		has_landed_title = e_awu_dai_viet
+		religion = bac_ca_cult
+		NOT = { has_global_flag = awu_viet_awakening_fired }
+	}
+
+	immediate = {
+		set_global_flag = awu_viet_awakening_fired
+		remove_character_modifier = awu_yong_tributary_restraint
+		# Safety cleanup in case tributary was not already broken by awu_collapse.300
+		if = {
+			limit = { is_tributary = yes }
+			suzerain = { remove_tributary = ROOT }
+		}
+	}
+
+	# Option A (Canon, AI 95%): Proclaim the Nam Tien of the Great Uncle!
+	option = {
+		name = EVTOPTA_awu_viet_100
+		ai_chance = { factor = 95 }
+		set_global_flag = awu_nam_tien_active
+		prestige = 250
+		piety = 100
+		add_character_modifier = {
+			name = awu_nam_tien_fervor
+			years = 15
+		}
+		# Disciplined Imperial Vanguard assembled in Hanoi
+		136 = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					troops = {
+						light_infantry = { 1600 1600 }
+						heavy_infantry = { 900 900 }
+						archers = { 1000 1000 }
+					}
+					attrition = 0.5
+					maintenance_multiplier = 0.25
+					disband_on_peace = no
+				}
+			}
+		}
+		custom_tooltip = { text = AWU_NAM_TIEN_CB_UNLOCKED_TIP }
+
+		# Dispatch the Perfumed Drums ultimatum to the 4 peaceful southern kingdoms
+		hidden_tooltip = {
+			k_ann_champa = {
+				holder_scope = {
+					if = {
+						limit = { independent = yes NOT = { character = ROOT } }
+						narrative_event = { id = awu_viet.110 days = 4 }
+					}
+				}
+			}
+			k_ann_gia_dhinh = {
+				holder_scope = {
+					if = {
+						limit = { independent = yes NOT = { character = ROOT } }
+						narrative_event = { id = awu_viet.110 days = 5 }
+					}
+				}
+			}
+			k_ann_cuu_long = {
+				holder_scope = {
+					if = {
+						limit = { independent = yes NOT = { character = ROOT } }
+						narrative_event = { id = awu_viet.110 days = 6 }
+					}
+				}
+			}
+			k_ann_ha_tien = {
+				holder_scope = {
+					if = {
+						limit = { independent = yes NOT = { character = ROOT } }
+						narrative_event = { id = awu_viet.110 days = 7 }
+					}
+				}
+			}
+			# Notify human players in Indochina / China
+			any_playable_ruler = {
+				limit = {
+					ai = no
+					NOT = { character = ROOT }
+					NOT = { has_landed_title = k_ann_champa }
+					NOT = { has_landed_title = k_ann_gia_dhinh }
+					NOT = { has_landed_title = k_ann_cuu_long }
+					NOT = { has_landed_title = k_ann_ha_tien }
+					capital_scope = {
+						OR = {
+							region = world_indochina
+							region = world_china
+						}
+					}
+				}
+				character_event = { id = awu_viet.105 days = 8 }
+			}
+		}
+	}
+
+	# Option B (AI 5%, Player peaceful path): Consolidate the Red River first
+	option = {
+		name = EVTOPTB_awu_viet_100
+		ai_chance = { factor = 5 }
+		prestige = 200
+		piety = 150
+		add_character_modifier = {
+			name = awu_bac_ca_incense_harmony
+			years = 10
+		}
+		hidden_tooltip = {
+			# The south still wakes up from Pax Yong
+			k_ann_champa = { holder_scope = { remove_character_modifier = awu_pax_yong_south } }
+			k_ann_gia_dhinh = { holder_scope = { remove_character_modifier = awu_pax_yong_south } }
+			k_ann_cuu_long = { holder_scope = { remove_character_modifier = awu_pax_yong_south } }
+			k_ann_ha_tien = { holder_scope = { remove_character_modifier = awu_pax_yong_south } }
+		}
+	}
+}
+
+# Safe yearly fallback in case Gran Yong fell outside awu_collapse.300
+character_event = {
+	id = awu_viet.101
+	only_rulers = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	religion = bac_ca_cult
+	trigger = {
+		has_landed_title = e_awu_dai_viet
+		religion = bac_ca_cult
+		NOT = { has_global_flag = awu_viet_awakening_fired }
+		OR = {
+			has_global_flag = awu_china_shattered
+			e_awu_yong = { has_holder = no }
+		}
+	}
+
+	immediate = {
+		narrative_event = { id = awu_viet.100 days = 5 }
+	}
+}
+
+# Regional notice for other players in Indochina / China
+character_event = {
+	id = awu_viet.105
+	title = EVTNAME_awu_viet_105
+	desc = EVTDESC_awu_viet_105
+	picture = GFX_evt_awu_57_conqueror_war_banner
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_viet_105
+	}
+}
+
+# ============================================================================
+# 4. SOUTHERN KINGDOMS RESPONSE: THE MEKONG LEAGUE OR PEACEFUL SUBMISSION
+# ============================================================================
+narrative_event = {
+	id = awu_viet.110
+	title = EVTNAME_awu_viet_110
+	desc = EVTDESC_awu_viet_110
+	picture = GFX_evt_awu_11_maritime_southern_ships
+	is_triggered_only = yes
+
+	immediate = {
+		remove_character_modifier = awu_pax_yong_south
+	}
+
+	# Option A: Join the defensive Mekong League with the other southern crowns
+	option = {
+		name = EVTOPTA_awu_viet_110
+		ai_chance = {
+			factor = 55
+			modifier = { factor = 1.5 trait = brave }
+			modifier = { factor = 1.5 trait = zealous }
+		}
+		set_character_flag = awu_mekong_league_member
+		prestige = 100
+		add_character_modifier = { name = awu_mekong_league_defender years = 10 }
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					troops = {
+						light_infantry = { 650 650 }
+						archers = { 350 350 }
+						heavy_infantry = { 200 200 }
+					}
+					attrition = 0.5
+					maintenance_multiplier = 0.25
+					disband_on_peace = no
+				}
+			}
+		}
+		hidden_tooltip = {
+			# Ally with every other southern king already in the Mekong League
+			any_independent_ruler = {
+				limit = {
+					has_character_flag = awu_mekong_league_member
+					NOT = { character = ROOT }
+				}
+				opinion = { modifier = opinion_awu_mekong_ally who = ROOT years = 10 }
+				reverse_opinion = { modifier = opinion_awu_mekong_ally who = ROOT years = 10 }
+				add_alliance = { who = ROOT years = 10 }
+			}
+		}
+	}
+
+	# Option B: Accept our place on the map - swear respectful fealty to the Perfumed Emperor!
+	option = {
+		name = EVTOPTB_awu_viet_110
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 2.0 trait = craven }
+			modifier = { factor = 1.8 trait = content }
+			modifier = { factor = 1.5 trait = patient }
+			modifier = { factor = 0.2 trait = proud }
+		}
+		e_awu_dai_viet = {
+			holder_scope = {
+				ROOT = {
+					set_defacto_liege = PREV
+					if = {
+						limit = { NOT = { religion = bac_ca_cult } }
+						add_character_modifier = { name = awu_bac_ca_vassal_submission duration = -1 }
+					}
+					opinion = { modifier = opinion_awu_peaceful_submission who = PREV years = 10 }
+					reverse_opinion = { modifier = opinion_awu_peaceful_submission who = PREV years = 10 }
+				}
+				character_event = { id = awu_viet.20 days = 2 }
+				if = {
+					limit = { ai = no }
+					letter_event = { id = awu_viet.112 days = 2 }
+				}
+			}
+		}
+	}
+
+	# Option C: Defend our crown alone
+	option = {
+		name = EVTOPTC_awu_viet_110
+		ai_chance = { factor = 20 }
+		prestige = 150
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					troops = {
+						light_infantry = { 400 400 }
+						archers = { 200 200 }
+					}
+					attrition = 0.5
+					maintenance_multiplier = 0.25
+					disband_on_peace = no
+				}
+			}
+		}
+	}
+}
+
+# Letter to Perfumed Emperor when a Southern Kingdom accepts its place peacefully
+letter_event = {
+	id = awu_viet.112
+	desc = EVTDESC_awu_viet_112
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_viet_112
+		prestige = 100
+	}
+}
+
+# ============================================================================
+# 5. DECISION EVENTS: INCENSE COUNCIL, MEKONG FOLD & DAI VIET UNIFICATION
+# ============================================================================
+character_event = {
+	id = awu_viet.120
+	title = EVTNAME_awu_viet_120
+	desc = EVTDESC_awu_viet_120
+	picture = GFX_evt_awu_05_imperial_palace_garden
+	is_triggered_only = yes
+
+	# Option A: Honor the shrines of every tolerated people (Harmony & Stability)
+	option = {
+		name = EVTOPTA_awu_viet_120
+		ai_chance = { factor = 50 }
+		piety = 120
+		remove_character_modifier = awu_bac_ca_incense_exaction
+		add_character_modifier = { name = awu_bac_ca_incense_harmony years = 5 }
+		character_event = { id = awu_viet.20 }
+	}
+
+	# Option B: Remind every house of the Great Uncle's levy and rice tallies (Taxes & Troops)
+	option = {
+		name = EVTOPTB_awu_viet_120
+		ai_chance = { factor = 35 }
+		prestige = 100
+		remove_character_modifier = awu_bac_ca_incense_harmony
+		add_character_modifier = { name = awu_bac_ca_incense_exaction years = 5 }
+		character_event = { id = awu_viet.20 }
+	}
+
+	# Option C: Endow the Perfume Pagoda and Hanoi Mausoleum jointly
+	option = {
+		name = EVTOPTC_awu_viet_120
+		ai_chance = { factor = 15 }
+		wealth = -75
+		piety = 200
+		prestige = 100
+		character_event = { id = awu_viet.20 }
+	}
+}
+
+# Expanding the Fold across Laos & Cambodia (e_awu_mekong_kambuja)
+narrative_event = {
+	id = awu_viet.125
+	title = EVTNAME_awu_viet_125
+	desc = EVTDESC_awu_viet_125
+	picture = GFX_evt_awu_07_temple_misty_mountain
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_viet_125
+		set_global_flag = awu_mekong_fold_unlocked
+		prestige = 300
+		custom_tooltip = { text = AWU_MEKONG_FOLD_CB_TIP }
+	}
+}
+
+# Capstone: Crowning the Great Family of Dai Viet
+narrative_event = {
+	id = awu_viet.130
+	title = EVTNAME_awu_viet_130
+	desc = EVTDESC_awu_viet_130
+	picture = GFX_evt_awu_01_imperial_court_visit
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_viet_130
+		prestige = 750
+		piety = 400
+		add_character_modifier = { name = awu_dai_viet_great_family duration = -1 }
+		if = {
+			limit = { NOT = { has_nickname = nick_the_perfumed_emperor } }
+			give_nickname = nick_unifier_of_dai_viet
+		}
+	}
+}

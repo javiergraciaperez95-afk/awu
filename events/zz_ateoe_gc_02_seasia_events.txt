@@ -1,0 +1,209 @@
+# Block 2 SE Asia, Straits & Oceania - Asymmetric Loops & Officer Events
+namespace = ateoe_govc
+
+# 2010: MANDALA - White Elephant Sacred Aura + Uparaja Ambition Check (Yearly)
+character_event = {
+	id = ateoe_govc.2010
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+	trigger = { government = mandala_government is_playable = yes }
+
+	immediate = {
+		if = {
+			limit = { any_courtier_or_vassal = { has_minor_title = title_ateoe_go_mandala_elephant } }
+			add_character_modifier = { name = ateoe_gcl_mandala_white_elephant days = 400 }
+		}
+	}
+}
+
+# 2011: MANDALA - Bunga Mas Outer-Ring Tribute Collected
+character_event = {
+	id = ateoe_govc.2011
+	desc = EVTDESC_ateoe_govc_2011
+	picture = GFX_evt_emissary
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_2011
+		if = {
+			limit = { event_target:gc_officer = { diplomacy = 14 } }
+			wealth = 160
+			prestige = 120
+		}
+		else = {
+			wealth = 90
+			prestige = 60
+		}
+	}
+}
+
+# 2020: MALAYSIAN CONFEDERACY - Majlis Raja-Raja Conference Harmony (Yearly)
+character_event = {
+	id = ateoe_govc.2020
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_rulers = yes
+	trigger = { government = malaysian_confederacy higher_tier_than = DUKE }
+
+	immediate = {
+		if = {
+			limit = {
+				any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_malay_bendahara }
+				any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_malay_sultan count = 2 }
+			}
+			add_character_modifier = { name = ateoe_gcl_malay_majlis_harmony days = 400 }
+		}
+	}
+}
+
+# 2031: BARANGAY - Launch War-Karakoa Flotilla (Galleys + Light Marines!)
+character_event = {
+	id = ateoe_govc.2031
+	desc = EVTDESC_ateoe_govc_2031
+	picture = GFX_evt_kraken
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_2031
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					owner = ROOT
+					troops = {
+						light_infantry = { 500 500 }
+						archers = { 250 250 }
+					}
+					attrition = 1.0
+					disband_on_peace = yes
+					maintenance_multiplier = 0.25
+				}
+				spawn_fleet = {
+					province = closest
+					owner = ROOT
+					troops = { galleys = { 25 25 } }
+					disband_on_peace = yes
+				}
+			}
+		}
+	}
+}
+
+# 2040: STRAIT EMPORIUM - Cosmopolitan Foreign-Quarter Boom (Yearly!)
+character_event = {
+	id = ateoe_govc.2040
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+	trigger = { government = strait_emporium_government is_playable = yes }
+
+	immediate = {
+		if = {
+			limit = {
+				any_courtier_or_vassal = {
+					has_minor_title = title_ateoe_gc_emporium_prior
+					NOT = { culture = ROOT }
+				}
+			}
+			add_character_modifier = { name = ateoe_gcl_emporium_cosmopolitan days = 400 }
+		}
+	}
+}
+
+# 2041: STRAIT EMPORIUM - Free Port vs Emergency Tariff Policy Choice!
+character_event = {
+	id = ateoe_govc.2041
+	desc = EVTDESC_ateoe_govc_2041
+	picture = GFX_evt_market
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_2041
+		capital_scope = { add_province_modifier = { name = ateoe_gcl_emporium_freeport years = 6 } }
+		prestige = 80
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_2041
+		wealth = 200
+		capital_scope = { add_province_modifier = { name = ateoe_gcl_emporium_tariff_boycott years = 4 } }
+		ai_chance = { factor = 40 }
+	}
+}
+
+# 2051: KONGSI - Prospect Tin & Gold Veins (Competence-Scaled Boom or Collapse!)
+character_event = {
+	id = ateoe_govc.2051
+	desc = EVTDESC_ateoe_govc_2051
+	picture = GFX_evt_castle_construction
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_2051
+		random_list = {
+			70 = {
+				modifier = { factor = 1.5 event_target:gc_officer = { stewardship = 14 } }
+				wealth = 180
+				capital_scope = { add_province_modifier = { name = ateoe_gcl_kongsi_tin_boom years = 6 } }
+			}
+			30 = {
+				capital_scope = { add_province_modifier = { name = ateoe_gcl_kongsi_mine_collapse years = 4 } }
+				prestige = -50
+			}
+		}
+	}
+}
+
+# 2061: ZOMIA TUSI - Salt & Silver Contraband Run
+character_event = {
+	id = ateoe_govc.2061
+	desc = EVTDESC_ateoe_govc_2061
+	picture = GFX_evt_pilgrims_epic_journey
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_2061
+		if = {
+			limit = { event_target:gc_officer = { intrigue = 13 } }
+			wealth = 140
+			prestige = 40
+		}
+		else = {
+			wealth = 75
+		}
+	}
+}
+
+# 2070: WANTOK BIG-MAN - Hoarder's Shame! (Must Redistribute Wealth via Moka/Kula!)
+character_event = {
+	id = ateoe_govc.2070
+	desc = EVTDESC_ateoe_govc_2070
+	picture = GFX_evt_feast
+	is_triggered_only = yes
+
+	trigger = {
+		government = bigman_wantok_government
+		wealth = 220
+		NOT = { has_character_modifier = ateoe_gcl_wantok_moka_glow }
+		NOT = { has_character_modifier = ateoe_gcl_wantok_hoarder_shame }
+		NOT = { has_character_modifier = ateoe_wantok_stingy_mod }
+		any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_wantok_partner }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_govc_2070
+		wealth = -100
+		prestige = 250
+		add_character_modifier = { name = ateoe_gcl_wantok_moka_glow years = 5 }
+		ai_chance = { factor = 70 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_2070
+		add_character_modifier = { name = ateoe_gcl_wantok_hoarder_shame years = 4 }
+		ai_chance = { factor = 30 }
+	}
+}

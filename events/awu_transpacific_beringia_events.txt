@@ -1,0 +1,313 @@
+# A World Unmade (AWU) - Phase 1: Beringia & Aleutian Straits Events
+# Connects Chukotka/Kamchatka (3893, 3894, 2105, 2112) with Alaska/Aleutians/Kodiak (3895-3900, 3908, 3916, 3925).
+
+namespace = awu_pac
+
+# ============================================================================
+# 100: Bering Strait Winter Ice Fair (Decision or Yearly Pulse)
+# ============================================================================
+character_event = {
+	id = awu_pac.100
+	only_rulers = yes
+	title = EVTNAME_awu_pac_100
+	desc = EVTDESC_awu_pac_100
+	picture = GFX_evt_awu_54_siberia_taiga_winter
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		is_landed = yes
+		age = 16
+		prisoner = no
+		is_incapable = no
+		NOT = { has_character_modifier = awu_bering_fair_cd }
+		OR = {
+			any_demesne_province = {
+				OR = {
+					province_id = 3893 # Provideniya
+					province_id = 3894 # Uelen
+					province_id = 3895 # St Lawrence
+					province_id = 3908 # Nome
+					province_id = 2105 # Ust-Kamchatsky
+					province_id = 2112 # Aleutsky
+					province_id = 3896 # Attu
+					province_id = 3897 # Adak
+					province_id = 3898 # Atka
+					province_id = 3899 # Unalaska
+					province_id = 3900 # Unimak
+					province_id = 3916 # Alaska Peninsula
+					province_id = 3925 # Kodiak
+				}
+			}
+			capital_scope = {
+				OR = {
+					region = world_alaska_beringia
+					region = awu_amur_artico_beringia
+					region = awu_region_kamchatka
+				}
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = {
+			name = awu_bering_fair_cd
+			years = 5
+			hidden = yes
+		}
+		# Check if ruler holds footholds on BOTH sides of Beringia / Commander-Aleutian bridge
+		if = {
+			limit = {
+				NOT = { has_character_modifier = awu_bering_strait_toll }
+				any_realm_province = {
+					OR = {
+						province_id = 3893
+						province_id = 3894
+						province_id = 2105
+						province_id = 2112
+					}
+				}
+				any_realm_province = {
+					OR = {
+						province_id = 3895
+						province_id = 3908
+						province_id = 3896
+						province_id = 3897
+						province_id = 3898
+						province_id = 3899
+						province_id = 3900
+						province_id = 3916
+						province_id = 3925
+					}
+				}
+			}
+			character_event = { id = awu_pac.105 days = 12 }
+		}
+	}
+
+	# Option A: Open the ice stalls to sleds from the far shore
+	option = {
+		name = EVTOPTA_awu_pac_100
+		ai_chance = { factor = 45 }
+		wealth = 65
+		prestige = 30
+		capital_scope = {
+			add_province_modifier = {
+				name = awu_bering_ice_fair
+				years = 4
+			}
+		}
+		economy_techpoints = 15
+	}
+
+	# Option B: Collect ivory, otter pelts, and copper toll
+	option = {
+		name = EVTOPTB_awu_pac_100
+		ai_chance = { factor = 35 }
+		wealth = 105
+		prestige = 20
+	}
+
+	# Option C: Recruit a skilled guide from across the strait
+	option = {
+		name = EVTOPTC_awu_pac_100
+		ai_chance = { factor = 20 }
+		trigger = { wealth = 25 }
+		wealth = -25
+		prestige = 40
+		if = {
+			limit = {
+				capital_scope = {
+					OR = {
+						region = awu_amur_artico_beringia
+						region = awu_region_kamchatka
+						region = world_siberia
+					}
+				}
+			}
+			create_character = {
+				random_traits = yes
+				dynasty = none
+				culture = unangan
+				religion = ellam_yua
+				female = no
+				age = 27
+				attributes = {
+					martial = 11
+					stewardship = 10
+					diplomacy = 8
+				}
+				trait = winter_soldier
+			}
+		}
+		else = {
+			create_character = {
+				random_traits = yes
+				dynasty = none
+				culture = chukchi
+				religion = ellam_yua
+				female = no
+				age = 28
+				attributes = {
+					martial = 11
+					stewardship = 10
+					diplomacy = 8
+				}
+				trait = winter_soldier
+			}
+		}
+		custom_tooltip = { text = AWU_PAC_100_C_TT }
+	}
+}
+
+# ============================================================================
+# 105: Master of Both Shores (Holds Asian & American Beringia Footholds)
+# ============================================================================
+character_event = {
+	id = awu_pac.105
+	title = EVTNAME_awu_pac_105
+	desc = EVTDESC_awu_pac_105
+	picture = GFX_evt_awu_55_siberia_steppe_nomads
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_pac_105
+		ai_chance = { factor = 60 }
+		prestige = 150
+		add_character_modifier = {
+			name = awu_bering_strait_toll
+			years = 10
+		}
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					troops = {
+						light_infantry = { 500 500 }
+						archers = { 300 300 }
+						light_cavalry = { 200 200 }
+					}
+					attrition = 0.5
+					maintenance_multiplier = 0.25
+					disband_on_peace = no
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_pac_105
+		ai_chance = { factor = 40 }
+		wealth = 140
+		prestige = 100
+		add_character_modifier = {
+			name = awu_bering_strait_toll
+			years = 10
+		}
+	}
+}
+
+# ============================================================================
+# 110: North Pacific Orthodox Exchange (Kamchatka <-> Aleutians & Kodiak)
+# ============================================================================
+character_event = {
+	id = awu_pac.110
+	only_rulers = yes
+	title = EVTNAME_awu_pac_110
+	desc = EVTDESC_awu_pac_110
+	picture = GFX_evt_awu_06_temple_summer_winter
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		is_landed = yes
+		age = 16
+		prisoner = no
+		is_incapable = no
+		NOT = { has_character_modifier = awu_bering_synod_cd }
+		OR = {
+			religion = alaskan_orthodox
+			religion = orthodox
+			religion = old_believer
+		}
+		capital_scope = {
+			OR = {
+				region = world_alaska_beringia
+				region = awu_region_kamchatka
+				region = awu_amur_artico_beringia
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = {
+			name = awu_bering_synod_cd
+			years = 8
+			hidden = yes
+		}
+	}
+
+	option = {
+		name = EVTOPTA_awu_pac_110
+		ai_chance = { factor = 55 }
+		trigger = { wealth = 40 }
+		wealth = -40
+		piety = 85
+		culture_techpoints = 25
+		add_character_modifier = {
+			name = awu_bering_orthodox_synod
+			years = 8
+		}
+	}
+
+	option = {
+		name = EVTOPTB_awu_pac_110
+		ai_chance = { factor = 35 }
+		piety = 45
+		if = {
+			limit = { religion = alaskan_orthodox }
+			create_character = {
+				random_traits = yes
+				dynasty = none
+				culture = petropavlovskiy
+				religion = orthodox
+				female = no
+				age = 34
+				attributes = {
+					learning = 13
+					diplomacy = 9
+				}
+				trait = scholar
+			}
+		}
+		else = {
+			create_character = {
+				random_traits = yes
+				dynasty = none
+				culture = alutiiq
+				religion = alaskan_orthodox
+				female = no
+				age = 32
+				attributes = {
+					learning = 13
+					diplomacy = 9
+				}
+				trait = scholar
+			}
+		}
+		custom_tooltip = { text = AWU_PAC_110_B_TT }
+	}
+
+	option = {
+		name = EVTOPTC_awu_pac_110
+		ai_chance = { factor = 10 }
+		prestige = 25
+	}
+}

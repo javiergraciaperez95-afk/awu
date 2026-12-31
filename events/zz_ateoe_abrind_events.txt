@@ -1,0 +1,1667 @@
+# ATEO Expanded - Abrahamic and Indian faiths of the East (zz_ateoe_abrind_*).
+# Namespace ateoe_abrind. Signature decisions in decisions/zz_ateoe_abrind_decisions.txt,
+# random flavour from the ateoe_abrind_pulse list (common/on_actions/zz_ateoe_abrind_on_actions.txt).
+
+namespace = ateoe_abrind
+
+# Council of Ulama (decision ateoe_abrind_ulama_council)
+character_event = {
+	id = ateoe_abrind.200
+	desc = ateoe_abrind_200_desc
+	picture = GFX_evt_ateoe_c2_faith_mosque
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_200_a
+		custom_tooltip = { text = ateoe_abrind_chain_tt }
+		hidden_tooltip = {
+			random_list = {
+				55 = {
+					modifier = { factor = 1.5 diplomacy = 12 }
+					modifier = { factor = 1.5 learning = 12 }
+					character_event = { id = ateoe_abrind.201 days = 5 }
+				}
+				45 = {
+					character_event = { id = ateoe_abrind.202 days = 5 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = ateoe_abrind_200_b
+		piety = 50
+		remove_character_modifier = ateoe_abrind_ulama_reform
+				add_character_modifier = { name = ateoe_abrind_ulama_reform years = 10 }
+		any_vassal = { limit = { OR = { religion = renewalist religion = salafi } } opinion = { modifier = opinion_grateful who = ROOT years = 3 } }
+		any_vassal = { limit = { OR = { religion = wali_songo religion = kebatinan } } opinion = { modifier = opinion_religious_quarrel who = ROOT years = 5 } }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_abrind_200_c
+		piety = 30
+		remove_character_modifier = ateoe_abrind_ulama_tradition
+				add_character_modifier = { name = ateoe_abrind_ulama_tradition years = 10 }
+		any_vassal = { limit = { OR = { religion = wali_songo religion = bani religion = hui religion = shiite } } opinion = { modifier = opinion_grateful who = ROOT years = 3 } }
+		any_vassal = { limit = { OR = { religion = salafi religion = renewalist } } opinion = { modifier = opinion_religious_quarrel who = ROOT years = 5 } }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = content }
+		}
+	}
+}
+
+# Council of Ulama: consensus
+character_event = {
+	id = ateoe_abrind.201
+	desc = ateoe_abrind_201_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_201_a
+		piety = 60
+		prestige = 60
+		remove_character_modifier = ateoe_abrind_ulama_concord
+				add_character_modifier = { name = ateoe_abrind_ulama_concord years = 10 }
+		ai_chance = {
+			factor = 2
+		}
+	}
+	option = {
+		name = ateoe_abrind_201_b
+		prestige = 30
+		scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Council of Ulama: schism
+character_event = {
+	id = ateoe_abrind.202
+	desc = ateoe_abrind_202_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_202_a
+		prestige = 30
+		piety = -30
+		remove_character_modifier = ateoe_abrind_ulama_rift
+				add_character_modifier = { name = ateoe_abrind_ulama_rift years = 5 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = ateoe_abrind_202_b
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 150 }
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -150 }
+		piety = 20
+		remove_character_modifier = ateoe_abrind_ulama_calm
+				add_character_modifier = { name = ateoe_abrind_ulama_calm years = 5 }
+		ai_chance = {
+			factor = 2
+		}
+	}
+}
+
+# Fatwa duel (random; Muslim ruler with a vassal of another school)
+character_event = {
+	id = ateoe_abrind.203
+	desc = ateoe_abrind_203_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion_group = muslim
+		any_vassal = {
+			religion_group = muslim
+			NOT = { religion = ROOT }
+		}
+		NOR = {
+			has_character_modifier = ateoe_abrind_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_abrind_event_cd
+		add_character_modifier = { name = ateoe_abrind_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_abrind_203_a
+		piety = 30
+		any_vassal = { limit = { OR = { religion = wali_songo religion = kebatinan religion = bani } } opinion = { modifier = opinion_religious_quarrel who = ROOT years = 5 } }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_abrind_203_b
+		piety = 20
+		any_vassal = { limit = { OR = { religion = renewalist religion = salafi } } opinion = { modifier = opinion_religious_quarrel who = ROOT years = 5 } }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = content }
+		}
+	}
+	option = {
+		name = ateoe_abrind_203_c
+		trigger = {
+			diplomacy = 10
+		}
+		prestige = 20
+		piety = -10
+		ai_chance = {
+			factor = 2
+		}
+	}
+}
+
+# Madrasah of Tajdid (decision ateoe_abrind_ren_madrasah)
+character_event = {
+	id = ateoe_abrind.10
+	desc = ateoe_abrind_10_desc
+	picture = GFX_evt_ateoe_c2_faith_mosque
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_10_a
+		remove_character_modifier = ateoe_abrind_ren_sciences
+				add_character_modifier = { name = ateoe_abrind_ren_sciences years = 10 }
+		custom_tooltip = { text = ateoe_abrind_chain_tt }
+				hidden_tooltip = { character_event = { id = ateoe_abrind.11 days = 400 random = 200 } }
+		ai_chance = {
+			factor = 2
+		}
+	}
+	option = {
+		name = ateoe_abrind_10_b
+		piety = 60
+		custom_tooltip = { text = ateoe_abrind_chain_tt }
+				hidden_tooltip = { character_event = { id = ateoe_abrind.11 days = 400 random = 200 } }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_abrind_10_c
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 80 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -80 }
+		prestige = 40
+		piety = 20
+		custom_tooltip = { text = ateoe_abrind_chain_tt }
+				hidden_tooltip = { character_event = { id = ateoe_abrind.11 days = 400 random = 200 } }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = charitable }
+		}
+	}
+}
+
+# Madrasah: the graduates
+character_event = {
+	id = ateoe_abrind.11
+	desc = ateoe_abrind_11_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_11_a
+		remove_character_modifier = ateoe_abrind_ren_graduates
+				add_character_modifier = { name = ateoe_abrind_ren_graduates years = 10 }
+		ai_chance = {
+			factor = 2
+		}
+	}
+	option = {
+		name = ateoe_abrind_11_b
+		piety = 50
+		remove_character_modifier = ateoe_abrind_ren_teachers
+				add_character_modifier = { name = ateoe_abrind_ren_teachers years = 8 }
+		any_vassal = { limit = { OR = { religion = wali_songo religion = kebatinan } } opinion = { modifier = opinion_religious_quarrel who = ROOT years = 5 } }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Renewalist: the saint's grave quarrel
+character_event = {
+	id = ateoe_abrind.12
+	desc = ateoe_abrind_12_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = renewalist
+		NOR = {
+			has_character_modifier = ateoe_abrind_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_abrind_event_cd
+		add_character_modifier = { name = ateoe_abrind_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_abrind_12_a
+		piety = 25
+		any_vassal = { limit = { OR = { religion = wali_songo religion = kebatinan } } opinion = { modifier = opinion_religious_quarrel who = ROOT years = 3 } }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_abrind_12_b
+		prestige = 15
+		any_vassal = { limit = { OR = { religion = wali_songo religion = kebatinan } } opinion = { modifier = opinion_grateful who = ROOT years = 3 } }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Purify the Tombs (decision ateoe_abrind_sal_purify)
+character_event = {
+	id = ateoe_abrind.20
+	desc = ateoe_abrind_20_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_20_a
+		piety = 100
+		remove_character_modifier = ateoe_abrind_sal_zeal
+				add_character_modifier = { name = ateoe_abrind_sal_zeal years = 10 }
+		any_vassal = { limit = { OR = { religion = wali_songo religion = kebatinan } } opinion = { modifier = opinion_religious_quarrel who = ROOT years = 5 } }
+		custom_tooltip = { text = ateoe_abrind_chain_tt }
+				hidden_tooltip = { character_event = { id = ateoe_abrind.21 days = 200 random = 100 } }
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_abrind_20_b
+		piety = 40
+		prestige = 10
+		remove_character_modifier = ateoe_abrind_sal_measured
+				add_character_modifier = { name = ateoe_abrind_sal_measured years = 8 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = ateoe_abrind_20_c
+		trigger = {
+			learning = 10
+		}
+		random_list = {
+			50 = {
+				modifier = { factor = 2 learning = 14 }
+				prestige = 50
+				piety = 30
+			}
+			50 = {
+				prestige = -20
+				piety = -20
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Purify the Tombs: the Ikhwan
+character_event = {
+	id = ateoe_abrind.21
+	desc = ateoe_abrind_21_desc
+	picture = GFX_evt_ateoe_c2_faith_mosque
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_21_a
+		remove_character_modifier = ateoe_abrind_sal_ikhwan
+				add_character_modifier = { name = ateoe_abrind_sal_ikhwan years = 8 }
+		piety = 20
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_abrind_21_b
+		prestige = -10
+		piety = 10
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Salafi: the hall of faceless figures
+character_event = {
+	id = ateoe_abrind.22
+	desc = ateoe_abrind_22_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = salafi
+		NOR = {
+			has_character_modifier = ateoe_abrind_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_abrind_event_cd
+		add_character_modifier = { name = ateoe_abrind_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_abrind_22_a
+		piety = 30
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_abrind_22_b
+		scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		piety = -20
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+}
+
+# Han Kitab (decision ateoe_abrind_hui_han_kitab)
+character_event = {
+	id = ateoe_abrind.30
+	desc = ateoe_abrind_30_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_30_a
+		prestige = 50
+		remove_character_modifier = ateoe_abrind_hui_synthesis
+				add_character_modifier = { name = ateoe_abrind_hui_synthesis years = 10 }
+		custom_tooltip = { text = ateoe_abrind_chain_tt }
+				hidden_tooltip = { character_event = { id = ateoe_abrind.31 days = 300 random = 200 } }
+		ai_chance = {
+			factor = 2
+		}
+	}
+	option = {
+		name = ateoe_abrind_30_b
+		piety = 60
+		remove_character_modifier = ateoe_abrind_hui_arabic
+				add_character_modifier = { name = ateoe_abrind_hui_arabic years = 10 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_abrind_30_c
+		scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		piety = 20
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+}
+
+# Han Kitab: the magistrate's letter
+character_event = {
+	id = ateoe_abrind.31
+	desc = ateoe_abrind_31_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_31_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 80 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -80 }
+		remove_character_modifier = ateoe_abrind_hui_bridge
+				add_character_modifier = { name = ateoe_abrind_hui_bridge years = 10 }
+		ai_chance = {
+			factor = 2
+		}
+	}
+	option = {
+		name = ateoe_abrind_31_b
+		piety = 40
+		prestige = 10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+}
+
+# Hui: the loud and the silent dhikr
+character_event = {
+	id = ateoe_abrind.32
+	desc = ateoe_abrind_32_desc
+	picture = GFX_evt_ateoe_c2_faith_mosque
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = hui
+		NOR = {
+			has_character_modifier = ateoe_abrind_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_abrind_event_cd
+		add_character_modifier = { name = ateoe_abrind_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_abrind_32_a
+		piety = 25
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = ateoe_abrind_32_b
+		prestige = 25
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Kyai Sepuh (decision ateoe_abrind_nus_kyai)
+character_event = {
+	id = ateoe_abrind.40
+	desc = ateoe_abrind_40_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_40_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 150 }
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -150 }
+		piety = 50
+		remove_character_modifier = ateoe_abrind_nus_pesantren
+				add_character_modifier = { name = ateoe_abrind_nus_pesantren years = 10 }
+		custom_tooltip = { text = ateoe_abrind_chain_tt }
+				hidden_tooltip = { character_event = { id = ateoe_abrind.41 days = 400 random = 200 } }
+		ai_chance = {
+			factor = 2
+		}
+	}
+	option = {
+		name = ateoe_abrind_40_b
+		prestige = 50
+		piety = 30
+		remove_character_modifier = ateoe_abrind_nus_wali
+				add_character_modifier = { name = ateoe_abrind_nus_wali years = 8 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = ateoe_abrind_40_c
+		trigger = {
+			any_vassal = { religion_group = muslim }
+		}
+		any_vassal = { limit = { OR = { religion = wali_songo religion = renewalist religion = salafi religion = kebatinan religion = bani religion = hui religion = shiite } } opinion = { modifier = opinion_grateful who = ROOT years = 3 } }
+		remove_character_modifier = ateoe_abrind_nus_mediator
+				add_character_modifier = { name = ateoe_abrind_nus_mediator years = 5 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Kyai Sepuh: santri against reformers
+character_event = {
+	id = ateoe_abrind.41
+	desc = ateoe_abrind_41_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_41_a
+		piety = 40
+		any_vassal = { limit = { OR = { religion = renewalist religion = salafi } } opinion = { modifier = opinion_religious_quarrel who = ROOT years = 5 } }
+		ai_chance = {
+			factor = 2
+		}
+	}
+	option = {
+		name = ateoe_abrind_41_b
+		prestige = 30
+		piety = -10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = just }
+		}
+	}
+}
+
+# Nusantara: the wayang of the saints
+character_event = {
+	id = ateoe_abrind.42
+	desc = ateoe_abrind_42_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = wali_songo
+		NOR = {
+			has_character_modifier = ateoe_abrind_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_abrind_event_cd
+		add_character_modifier = { name = ateoe_abrind_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_abrind_42_a
+		prestige = 20
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = ateoe_abrind_42_b
+		piety = 25
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+}
+
+# Tapa Brata (decision ateoe_abrind_keb_tapa)
+character_event = {
+	id = ateoe_abrind.50
+	desc = ateoe_abrind_50_desc
+	picture = GFX_evt_ateoe_c2_faith_mosque
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_50_a
+		custom_tooltip = { text = ateoe_abrind_chain_tt }
+				hidden_tooltip = { character_event = { id = ateoe_abrind.51 days = 15 random = 10 } }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = brave }
+		}
+	}
+	option = {
+		name = ateoe_abrind_50_b
+		piety = 50
+		remove_character_modifier = ateoe_abrind_keb_cave
+				add_character_modifier = { name = ateoe_abrind_keb_cave years = 10 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = ateoe_abrind_50_c
+		prestige = 60
+		remove_character_modifier = ateoe_abrind_keb_wahyu
+				add_character_modifier = { name = ateoe_abrind_keb_wahyu years = 10 }
+		ai_chance = {
+			factor = 2
+		}
+	}
+}
+
+# Tapa Brata: the Queen of the Southern Sea
+character_event = {
+	id = ateoe_abrind.51
+	desc = ateoe_abrind_51_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_51_a
+		prestige = 40
+		remove_character_modifier = ateoe_abrind_keb_queen
+				add_character_modifier = { name = ateoe_abrind_keb_queen years = 15 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = ambitious }
+		}
+	}
+	option = {
+		name = ateoe_abrind_51_b
+		piety = 40
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = humble }
+		}
+	}
+}
+
+# Kebatinan: the pulung falls on a steward
+character_event = {
+	id = ateoe_abrind.52
+	desc = ateoe_abrind_52_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = kebatinan
+		NOR = {
+			has_character_modifier = ateoe_abrind_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_abrind_event_cd
+		add_character_modifier = { name = ateoe_abrind_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_abrind_52_a
+		prestige = 20
+		piety = 10
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = ateoe_abrind_52_b
+		prestige = 10
+		piety = -10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = paranoid }
+		}
+	}
+}
+
+# Marja of Emulation (decision ateoe_abrind_shi_marja)
+character_event = {
+	id = ateoe_abrind.60
+	desc = ateoe_abrind_60_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_60_a
+		piety = 60
+		custom_tooltip = { text = ateoe_abrind_chain_tt }
+				hidden_tooltip = { character_event = { id = ateoe_abrind.61 days = 120 random = 90 } }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_abrind_60_b
+		piety = 20
+		remove_character_modifier = ateoe_abrind_shi_taqiyya
+				add_character_modifier = { name = ateoe_abrind_shi_taqiyya years = 10 }
+		ai_chance = {
+			factor = 2
+		}
+	}
+	option = {
+		name = ateoe_abrind_60_c
+		prestige = 30
+		piety = 30
+		remove_character_modifier = ateoe_abrind_shi_herders
+				add_character_modifier = { name = ateoe_abrind_shi_herders years = 10 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Marja of Emulation: the Salafi delegation
+character_event = {
+	id = ateoe_abrind.61
+	desc = ateoe_abrind_61_desc
+	picture = GFX_evt_ateoe_c2_faith_mosque
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_61_a
+		random_list = {
+			50 = {
+				modifier = { factor = 2 diplomacy = 12 }
+				prestige = 40
+			}
+			50 = {
+				piety = -20
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = ateoe_abrind_61_b
+		piety = 30
+		remove_character_modifier = ateoe_abrind_shi_guarded
+				add_character_modifier = { name = ateoe_abrind_shi_guarded years = 5 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Shiite: the shepherd of the well
+character_event = {
+	id = ateoe_abrind.62
+	desc = ateoe_abrind_62_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = shiite
+		NOR = {
+			has_character_modifier = ateoe_abrind_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_abrind_event_cd
+		add_character_modifier = { name = ateoe_abrind_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_abrind_62_a
+		prestige = 20
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = cynical }
+		}
+	}
+	option = {
+		name = ateoe_abrind_62_b
+		piety = 30
+		prestige = -10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+}
+
+# Acar and Katib (decision ateoe_abrind_ban_acar)
+character_event = {
+	id = ateoe_abrind.70
+	desc = ateoe_abrind_70_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_70_a
+		piety = 50
+		remove_character_modifier = ateoe_abrind_ban_clergy_fast
+				add_character_modifier = { name = ateoe_abrind_ban_clergy_fast years = 10 }
+		custom_tooltip = { text = ateoe_abrind_chain_tt }
+				hidden_tooltip = { character_event = { id = ateoe_abrind.71 days = 300 random = 200 } }
+		ai_chance = {
+			factor = 2
+		}
+	}
+	option = {
+		name = ateoe_abrind_70_b
+		piety = 80
+		remove_character_modifier = ateoe_abrind_ban_strict
+				add_character_modifier = { name = ateoe_abrind_ban_strict years = 8 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_abrind_70_c
+		prestige = 40
+		piety = -20
+		any_vassal = { limit = { OR = { religion = bani religion = hui } } opinion = { modifier = opinion_grateful who = ROOT years = 3 } }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = trusting }
+		}
+	}
+}
+
+# Acar and Katib: the widow's inheritance
+character_event = {
+	id = ateoe_abrind.71
+	desc = ateoe_abrind_71_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_71_a
+		prestige = 20
+		remove_character_modifier = ateoe_abrind_ban_matri
+				add_character_modifier = { name = ateoe_abrind_ban_matri years = 10 }
+		ai_chance = {
+			factor = 2
+		}
+	}
+	option = {
+		name = ateoe_abrind_71_b
+		piety = 40
+		prestige = -10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+}
+
+# Bani: the goddess in the holy water
+character_event = {
+	id = ateoe_abrind.72
+	desc = ateoe_abrind_72_desc
+	picture = GFX_evt_ateoe_c2_faith_mosque
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = bani
+		NOR = {
+			has_character_modifier = ateoe_abrind_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_abrind_event_cd
+		add_character_modifier = { name = ateoe_abrind_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_abrind_72_a
+		prestige = 25
+		piety = -10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = content }
+		}
+	}
+	option = {
+		name = ateoe_abrind_72_b
+		piety = 30
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+}
+
+# Shakti Peetha (decision ateoe_abrind_hin_shakti)
+character_event = {
+	id = ateoe_abrind.80
+	desc = ateoe_abrind_80_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_80_a
+		piety = 70
+		remove_character_modifier = ateoe_abrind_hin_peetha
+				add_character_modifier = { name = ateoe_abrind_hin_peetha years = 10 }
+		custom_tooltip = { text = ateoe_abrind_chain_tt }
+				hidden_tooltip = { character_event = { id = ateoe_abrind.81 days = 365 random = 200 } }
+		ai_chance = {
+			factor = 2
+		}
+	}
+	option = {
+		name = ateoe_abrind_80_b
+		prestige = 40
+		remove_character_modifier = ateoe_abrind_hin_hillfolk
+				add_character_modifier = { name = ateoe_abrind_hin_hillfolk years = 10 }
+		custom_tooltip = { text = ateoe_abrind_chain_tt }
+				hidden_tooltip = { character_event = { id = ateoe_abrind.81 days = 365 random = 200 } }
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = ateoe_abrind_80_c
+		trigger = {
+			diplomacy = 10
+		}
+		piety = 40
+		prestige = 30
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Shakti Peetha: the first festival
+character_event = {
+	id = ateoe_abrind.81
+	desc = ateoe_abrind_81_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_81_a
+		prestige = 20
+		piety = -10
+		capital_scope = {
+			remove_province_modifier = ateoe_abrind_hin_festival
+			add_province_modifier = { name = ateoe_abrind_hin_festival years = 10 }
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = ateoe_abrind_81_b
+		piety = 60
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+}
+
+# Hindu: the sadhu from the Ganges
+character_event = {
+	id = ateoe_abrind.82
+	desc = ateoe_abrind_82_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = hindu
+		NOR = {
+			has_character_modifier = ateoe_abrind_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_abrind_event_cd
+		add_character_modifier = { name = ateoe_abrind_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_abrind_82_a
+		piety = 20
+		prestige = 10
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = ateoe_abrind_82_b
+		piety = 10
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Ninth Avatar (decision ateoe_abrind_vai_ninth_avatar)
+character_event = {
+	id = ateoe_abrind.90
+	desc = ateoe_abrind_90_desc
+	picture = GFX_evt_ateoe_c2_faith_mosque
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_90_a
+		prestige = 40
+		piety = 40
+		remove_character_modifier = ateoe_abrind_vai_inclusive
+				add_character_modifier = { name = ateoe_abrind_vai_inclusive years = 10 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = trusting }
+		}
+	}
+	option = {
+		name = ateoe_abrind_90_b
+		piety = 30
+		custom_tooltip = { text = ateoe_abrind_chain_tt }
+				hidden_tooltip = { character_event = { id = ateoe_abrind.91 days = 180 random = 120 } }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_abrind_90_c
+		piety = 70
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Ninth Avatar: the white horse in the highlands
+character_event = {
+	id = ateoe_abrind.91
+	desc = ateoe_abrind_91_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_91_a
+		piety = 60
+		remove_character_modifier = ateoe_abrind_vai_kalki
+				add_character_modifier = { name = ateoe_abrind_vai_kalki years = 10 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_abrind_91_b
+		prestige = 30
+		piety = 10
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Vaishnava: Vishnu in the ruined pool
+character_event = {
+	id = ateoe_abrind.92
+	desc = ateoe_abrind_92_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = vaishnava
+		NOR = {
+			has_character_modifier = ateoe_abrind_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_abrind_event_cd
+		add_character_modifier = { name = ateoe_abrind_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_abrind_92_a
+		piety = 30
+		prestige = 10
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = ateoe_abrind_92_b
+		prestige = 15
+		remove_character_modifier = ateoe_abrind_vai_vishnu
+				add_character_modifier = { name = ateoe_abrind_vai_vishnu years = 8 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Melasti and Nyepi (decision ateoe_abrind_tir_nyepi)
+character_event = {
+	id = ateoe_abrind.100
+	desc = ateoe_abrind_100_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_100_a
+		prestige = 40
+		piety = 30
+		remove_character_modifier = ateoe_abrind_tir_melasti
+				add_character_modifier = { name = ateoe_abrind_tir_melasti years = 8 }
+		custom_tooltip = { text = ateoe_abrind_chain_tt }
+				hidden_tooltip = { character_event = { id = ateoe_abrind.101 days = 100 random = 60 } }
+		ai_chance = {
+			factor = 2
+		}
+	}
+	option = {
+		name = ateoe_abrind_100_b
+		piety = 40
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = craven }
+		}
+	}
+}
+
+# Melasti and Nyepi: smoke on the Day of Silence
+character_event = {
+	id = ateoe_abrind.101
+	desc = ateoe_abrind_101_desc
+	picture = GFX_evt_ateoe_c2_faith_mosque
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_101_a
+		piety = 60
+		prestige = 10
+		remove_character_modifier = ateoe_abrind_tir_silence
+				add_character_modifier = { name = ateoe_abrind_tir_silence years = 5 }
+		ai_chance = {
+			factor = 2
+		}
+	}
+	option = {
+		name = ateoe_abrind_101_b
+		prestige = 30
+		piety = -10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = paranoid }
+		}
+	}
+}
+
+# Tirthaist: the water-temple dispute
+character_event = {
+	id = ateoe_abrind.102
+	desc = ateoe_abrind_102_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = tirthaist
+		NOR = {
+			has_character_modifier = ateoe_abrind_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_abrind_event_cd
+		add_character_modifier = { name = ateoe_abrind_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_abrind_102_a
+		prestige = 20
+		capital_scope = {
+			remove_province_modifier = ateoe_abrind_tir_subak
+			add_province_modifier = { name = ateoe_abrind_tir_subak years = 10 }
+		}
+		ai_chance = {
+			factor = 2
+		}
+	}
+	option = {
+		name = ateoe_abrind_102_b
+		scaled_wealth = { value = 0.1 min = 10 max = 80 }
+		piety = -10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+}
+
+# Beth Din (decision ateoe_abrind_jew_beth_din)
+character_event = {
+	id = ateoe_abrind.110
+	desc = ateoe_abrind_110_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_110_a
+		piety = 60
+		remove_character_modifier = ateoe_abrind_jew_strict
+				add_character_modifier = { name = ateoe_abrind_jew_strict years = 10 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_abrind_110_b
+		prestige = 30
+		remove_character_modifier = ateoe_abrind_jew_open
+				add_character_modifier = { name = ateoe_abrind_jew_open years = 10 }
+		custom_tooltip = { text = ateoe_abrind_chain_tt }
+				hidden_tooltip = { character_event = { id = ateoe_abrind.111 days = 300 random = 200 } }
+		ai_chance = {
+			factor = 2
+		}
+	}
+	option = {
+		name = ateoe_abrind_110_c
+		prestige = 40
+		custom_tooltip = { text = ateoe_abrind_chain_tt }
+				hidden_tooltip = { character_event = { id = ateoe_abrind.111 days = 300 random = 200 } }
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Beth Din: open or closed
+character_event = {
+	id = ateoe_abrind.111
+	desc = ateoe_abrind_111_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_111_a
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		remove_character_modifier = ateoe_abrind_jew_school
+				add_character_modifier = { name = ateoe_abrind_jew_school years = 10 }
+		ai_chance = {
+			factor = 2
+		}
+	}
+	option = {
+		name = ateoe_abrind_111_b
+		piety = 50
+		remove_character_modifier = ateoe_abrind_jew_walls
+				add_character_modifier = { name = ateoe_abrind_jew_walls years = 10 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+}
+
+# Jewish: two scrolls compared
+character_event = {
+	id = ateoe_abrind.112
+	desc = ateoe_abrind_112_desc
+	picture = GFX_evt_ateoe_c2_faith_mosque
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = jewish
+		NOR = {
+			has_character_modifier = ateoe_abrind_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_abrind_event_cd
+		add_character_modifier = { name = ateoe_abrind_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_abrind_112_a
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		piety = 50
+		prestige = 20
+		ai_chance = {
+			factor = 2
+		}
+	}
+	option = {
+		name = ateoe_abrind_112_b
+		piety = 20
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Diaspora survival: the well rumour (random; Jewish ruler with non-Jewish provinces)
+character_event = {
+	id = ateoe_abrind.220
+	desc = ateoe_abrind_220_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = jewish
+		any_demesne_province = {
+			NOT = { religion = jewish }
+		}
+		NOR = {
+			has_character_modifier = ateoe_abrind_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_abrind_event_cd
+		add_character_modifier = { name = ateoe_abrind_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_abrind_220_a
+		piety = 30
+		remove_character_modifier = ateoe_abrind_jew_protected
+				add_character_modifier = { name = ateoe_abrind_jew_protected years = 8 }
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 2 trait = just }
+		}
+	}
+	option = {
+		name = ateoe_abrind_220_b
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		prestige = 10
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = ateoe_abrind_220_c
+		piety = -20
+		prestige = -15
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 3 trait = cynical }
+		}
+	}
+}
+
+# Temple-kingship (decision ateoe_abrind_devaraja; all Indian-group faiths)
+character_event = {
+	id = ateoe_abrind.210
+	desc = ateoe_abrind_210_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_210_a
+		trigger = {
+			scaled_wealth = { value = 0.3 min = 20 max = 200 }
+		}
+		scaled_wealth = { value = -0.3 min = -20 max = -200 }
+		piety = 100
+		remove_character_modifier = ateoe_abrind_dr_gold
+				add_character_modifier = { name = ateoe_abrind_dr_gold years = 15 }
+		set_character_flag = ateoe_abrind_devaraja
+		custom_tooltip = { text = ateoe_abrind_chain_tt }
+				hidden_tooltip = { character_event = { id = ateoe_abrind.211 days = 700 random = 300 } }
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = ateoe_abrind_210_b
+		prestige = 150
+		remove_character_modifier = ateoe_abrind_dr_war
+				add_character_modifier = { name = ateoe_abrind_dr_war years = 15 }
+		set_character_flag = ateoe_abrind_devaraja
+		custom_tooltip = { text = ateoe_abrind_chain_tt }
+				hidden_tooltip = { character_event = { id = ateoe_abrind.211 days = 700 random = 300 } }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = ambitious }
+		}
+	}
+	option = {
+		name = ateoe_abrind_210_c
+		prestige = 80
+		piety = 60
+		remove_character_modifier = ateoe_abrind_dr_justice
+				add_character_modifier = { name = ateoe_abrind_dr_justice years = 15 }
+		set_character_flag = ateoe_abrind_devaraja
+		custom_tooltip = { text = ateoe_abrind_chain_tt }
+				hidden_tooltip = { character_event = { id = ateoe_abrind.211 days = 700 random = 300 } }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = just }
+		}
+	}
+}
+
+# Temple-kingship: the lineage (once per game)
+character_event = {
+	id = ateoe_abrind.211
+	desc = ateoe_abrind_211_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_abrind_211_a
+		trigger = {
+			NOT = { has_global_flag = ateoe_abrind_devaraja_founded }
+		}
+		piety = 100
+		set_global_flag = ateoe_abrind_devaraja_founded
+		if = {
+			limit = { is_female = yes }
+			create_bloodline = {
+				type = ateoe_abrind_devaraja_line
+				inheritance = matrilineal
+			}
+		}
+		else = {
+			create_bloodline = {
+				type = ateoe_abrind_devaraja_line
+			}
+		}
+		ai_chance = {
+			factor = 3
+		}
+	}
+	option = {
+		name = ateoe_abrind_211_b
+		prestige = 50
+		ai_chance = {
+			factor = 1
+		}
+	}
+}
+
+# Temple-kingship: the temple wants more (random; ruler who raised the linga)
+character_event = {
+	id = ateoe_abrind.212
+	desc = ateoe_abrind_212_desc
+	picture = GFX_evt_ateoe_c2_faith_mosque
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion_group = indian_group
+		has_character_flag = ateoe_abrind_devaraja
+		NOR = {
+			has_character_modifier = ateoe_abrind_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_abrind_event_cd
+		add_character_modifier = { name = ateoe_abrind_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_abrind_212_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 80 }
+		}
+		piety = 40
+		scaled_wealth = { value = -0.1 min = -10 max = -80 }
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = ateoe_abrind_212_b
+		prestige = 30
+		piety = -30
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+}

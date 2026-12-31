@@ -1,0 +1,49 @@
+namespace = ateoe_shuanghua
+
+# Hidden: give the Golden Dagger of the Otter to Ta Shun at the start of a game (once per game)
+character_event = {
+	id = ateoe_shuanghua.0
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_global_flag = ateoe_golden_dagger_given }
+	}
+
+	immediate = {
+		set_global_flag = ateoe_golden_dagger_given
+		random_character = {
+			limit = {
+				character = 7745001
+				is_alive = yes
+			}
+			add_artifact = ateoe_golden_dagger_of_ta
+		}
+	}
+}
+
+# The legend, told once to a player of the House of Ta or ruler of the Two Flowers
+narrative_event = {
+	id = ateoe_shuanghua.1
+	title = EVTNAME_ateoe_shuanghua_1
+	desc = EVTDESC_ateoe_shuanghua_1
+	picture = GFX_evt_ateoe_golden_dagger_legend
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		NOT = { has_character_flag = ateoe_heard_golden_dagger_legend }
+		OR = {
+			dynasty = 7745000
+			has_landed_title = k_shuanghua
+		}
+	}
+
+	immediate = {
+		set_character_flag = ateoe_heard_golden_dagger_legend
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_shuanghua_1
+	}
+}

@@ -1,0 +1,1616 @@
+# ATEO Expanded - After the Disaster (zz_ateoe_disaster_*). Natural disasters, old-world hazards, reconstruction, faith and society flavour.
+# 1-9 natural disasters, 10-19 old-world hazards, 20-21 protection holds, 30-32 rebuilding (decisions), 40-49 flavour.
+# Fired from the ateoe_disaster_pulse list (on_actions). Disasters set the hidden 5-year ateoe_ds_cd, flavour the 3-year ateoe_ds_fl_cd.
+# Province targets: terrain, coast, regions of the ATEO map, ruins sites; never character IDs (works in random world).
+
+namespace = ateoe_disaster
+
+character_event = {
+	id = ateoe_disaster.1
+	only_rulers = yes
+	title = ateoe_disaster_1_title
+	desc = ateoe_disaster_1_desc
+	picture = GFX_evt_ateoe_c2_dis_typhoon
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			is_coastal = yes
+			OR = { region = custom_monsoon_region region = custom_guangdong region = custom_liangguang region = custom_hainan region = custom_shandong region = custom_korea }
+			NOT = { has_province_modifier = ateoe_ds_seawall }
+			NOT = { has_province_modifier = ateoe_ds_afflicted }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				is_coastal = yes
+				OR = { region = custom_monsoon_region region = custom_guangdong region = custom_liangguang region = custom_hainan region = custom_shandong region = custom_korea }
+				NOT = { has_province_modifier = ateoe_ds_seawall }
+				NOT = { has_province_modifier = ateoe_ds_afflicted }
+			}
+			save_event_target_as = ateoe_ds_prov
+			add_province_modifier = { name = ateoe_ds_typhoon years = 3 }
+			add_province_modifier = { name = ateoe_ds_afflicted years = 3 }
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_1_a
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		prestige = 5
+		event_target:ateoe_ds_prov = { remove_province_modifier = ateoe_ds_typhoon remove_province_modifier = ateoe_ds_afflicted add_province_modifier = { name = ateoe_ds_typhoon years = 1 } add_province_modifier = { name = ateoe_ds_afflicted years = 1 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_1_b
+		prestige = -3
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_1_c
+		piety = 10
+		ai_chance = { factor = 0.7 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.2
+	only_rulers = yes
+	title = ateoe_disaster_2_title
+	desc = ateoe_disaster_2_desc
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			region = custom_earthquake_region
+			NOT = { has_province_modifier = ateoe_ds_afflicted }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				region = custom_earthquake_region
+				NOT = { has_province_modifier = ateoe_ds_afflicted }
+			}
+			save_event_target_as = ateoe_ds_prov
+			add_province_modifier = { name = ateoe_ds_quake years = 4 }
+			add_province_modifier = { name = ateoe_ds_afflicted years = 4 }
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_2_a
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		prestige = 5
+		event_target:ateoe_ds_prov = { remove_province_modifier = ateoe_ds_quake remove_province_modifier = ateoe_ds_afflicted add_province_modifier = { name = ateoe_ds_quake years = 2 } add_province_modifier = { name = ateoe_ds_afflicted years = 2 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_2_b
+		prestige = -3
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_2_c
+		piety = 5
+		add_character_modifier = { name = ateoe_ds_cm_lore years = 5 }
+		ai_chance = { factor = 0.6 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.3
+	only_rulers = yes
+	title = ateoe_disaster_3_title
+	desc = ateoe_disaster_3_desc
+	picture = GFX_evt_ateoe_c2_dis_volcano
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			OR = { region = custom_earthquake_region region = custom_sumatra }
+			OR = { terrain = mountain terrain = hills }
+			NOT = { has_province_modifier = ateoe_ds_afflicted }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				OR = { region = custom_earthquake_region region = custom_sumatra }
+				OR = { terrain = mountain terrain = hills }
+				NOT = { has_province_modifier = ateoe_ds_afflicted }
+			}
+			save_event_target_as = ateoe_ds_prov
+			add_province_modifier = { name = ateoe_ds_volcano years = 5 }
+			add_province_modifier = { name = ateoe_ds_afflicted years = 5 }
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_3_a
+		scaled_wealth = { value = -0.15 min = -12 max = -80 }
+		prestige = 5
+		event_target:ateoe_ds_prov = { remove_province_modifier = ateoe_ds_volcano remove_province_modifier = ateoe_ds_afflicted add_province_modifier = { name = ateoe_ds_volcano years = 3 } add_province_modifier = { name = ateoe_ds_afflicted years = 3 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_3_b
+		prestige = -3
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_3_c
+		scaled_wealth = { value = 0.05 min = 5 max = 40 }
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.4
+	only_rulers = yes
+	title = ateoe_disaster_4_title
+	desc = ateoe_disaster_4_desc
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			OR = { terrain = plains terrain = farmlands }
+			OR = { region = custom_hubei region = custom_hunan region = custom_anhui region = custom_jiangsu region = custom_jiangxi region = custom_chongqing region = custom_sichuan }
+			NOT = { has_province_modifier = ateoe_ds_channels }
+			NOT = { has_province_modifier = ateoe_ds_afflicted }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				OR = { terrain = plains terrain = farmlands }
+				OR = { region = custom_hubei region = custom_hunan region = custom_anhui region = custom_jiangsu region = custom_jiangxi region = custom_chongqing region = custom_sichuan }
+				NOT = { has_province_modifier = ateoe_ds_channels }
+				NOT = { has_province_modifier = ateoe_ds_afflicted }
+			}
+			save_event_target_as = ateoe_ds_prov
+			add_province_modifier = { name = ateoe_ds_flood years = 3 }
+			add_province_modifier = { name = ateoe_ds_afflicted years = 3 }
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_4_a
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		prestige = 5
+		event_target:ateoe_ds_prov = { remove_province_modifier = ateoe_ds_flood remove_province_modifier = ateoe_ds_afflicted add_province_modifier = { name = ateoe_ds_flood years = 1 } add_province_modifier = { name = ateoe_ds_afflicted years = 1 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_4_b
+		prestige = -3
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_4_c
+		piety = 10
+		ai_chance = { factor = 0.7 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.5
+	only_rulers = yes
+	title = ateoe_disaster_5_title
+	desc = ateoe_disaster_5_desc
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			OR = { terrain = plains terrain = farmlands }
+			OR = { region = custom_henan region = custom_shandong region = custom_shanxi region = custom_shaanxi region = custom_ningxia region = custom_gansu region = custom_zhili }
+			NOT = { has_province_modifier = ateoe_ds_channels }
+			NOT = { has_province_modifier = ateoe_ds_afflicted }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				OR = { terrain = plains terrain = farmlands }
+				OR = { region = custom_henan region = custom_shandong region = custom_shanxi region = custom_shaanxi region = custom_ningxia region = custom_gansu region = custom_zhili }
+				NOT = { has_province_modifier = ateoe_ds_channels }
+				NOT = { has_province_modifier = ateoe_ds_afflicted }
+			}
+			save_event_target_as = ateoe_ds_prov
+			add_province_modifier = { name = ateoe_ds_flood years = 3 }
+			add_province_modifier = { name = ateoe_ds_afflicted years = 3 }
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_5_a
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		prestige = 5
+		event_target:ateoe_ds_prov = { remove_province_modifier = ateoe_ds_flood remove_province_modifier = ateoe_ds_afflicted add_province_modifier = { name = ateoe_ds_flood years = 1 } add_province_modifier = { name = ateoe_ds_afflicted years = 1 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_5_b
+		prestige = -3
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_5_c
+		piety = 10
+		ai_chance = { factor = 0.7 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.6
+	only_rulers = yes
+	title = ateoe_disaster_6_title
+	desc = ateoe_disaster_6_desc
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			OR = { terrain = plains terrain = farmlands terrain = jungle }
+			OR = { region = custom_old_laos region = custom_old_cambodia region = custom_old_vietnam region = custom_old_siam }
+			NOT = { has_province_modifier = ateoe_ds_channels }
+			NOT = { has_province_modifier = ateoe_ds_afflicted }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				OR = { terrain = plains terrain = farmlands terrain = jungle }
+				OR = { region = custom_old_laos region = custom_old_cambodia region = custom_old_vietnam region = custom_old_siam }
+				NOT = { has_province_modifier = ateoe_ds_channels }
+				NOT = { has_province_modifier = ateoe_ds_afflicted }
+			}
+			save_event_target_as = ateoe_ds_prov
+			add_province_modifier = { name = ateoe_ds_flood years = 3 }
+			add_province_modifier = { name = ateoe_ds_afflicted years = 3 }
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_6_a
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		prestige = 5
+		event_target:ateoe_ds_prov = { remove_province_modifier = ateoe_ds_flood remove_province_modifier = ateoe_ds_afflicted add_province_modifier = { name = ateoe_ds_flood years = 1 } add_province_modifier = { name = ateoe_ds_afflicted years = 1 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_6_b
+		prestige = -3
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_6_c
+		piety = 10
+		ai_chance = { factor = 0.7 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.7
+	only_rulers = yes
+	title = ateoe_disaster_7_title
+	desc = ateoe_disaster_7_desc
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			OR = { terrain = steppe terrain = desert terrain = plains }
+			OR = { region = custom_inner_mongolia region = custom_xibei region = custom_gansu region = custom_ningxia region = custom_shanxi region = custom_shaanxi region = custom_huabei region = custom_turkistan }
+			NOT = { has_province_modifier = ateoe_ds_afflicted }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				OR = { terrain = steppe terrain = desert terrain = plains }
+				OR = { region = custom_inner_mongolia region = custom_xibei region = custom_gansu region = custom_ningxia region = custom_shanxi region = custom_shaanxi region = custom_huabei region = custom_turkistan }
+				NOT = { has_province_modifier = ateoe_ds_afflicted }
+			}
+			save_event_target_as = ateoe_ds_prov
+			add_province_modifier = { name = ateoe_ds_drought years = 4 }
+			add_province_modifier = { name = ateoe_ds_afflicted years = 4 }
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_7_a
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		prestige = 5
+		event_target:ateoe_ds_prov = { remove_province_modifier = ateoe_ds_drought remove_province_modifier = ateoe_ds_afflicted add_province_modifier = { name = ateoe_ds_drought years = 2 } add_province_modifier = { name = ateoe_ds_afflicted years = 2 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_7_b
+		prestige = -3
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_7_c
+		piety = 10
+		ai_chance = { factor = 0.7 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.8
+	only_rulers = yes
+	title = ateoe_disaster_8_title
+	desc = ateoe_disaster_8_desc
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			OR = { terrain = plains terrain = farmlands terrain = steppe }
+			OR = { region = custom_china_core region = world_indochina region = custom_korea }
+			NOT = { has_province_modifier = ateoe_ds_afflicted }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				OR = { terrain = plains terrain = farmlands terrain = steppe }
+				OR = { region = custom_china_core region = world_indochina region = custom_korea }
+				NOT = { has_province_modifier = ateoe_ds_afflicted }
+			}
+			save_event_target_as = ateoe_ds_prov
+			add_province_modifier = { name = ateoe_ds_locust years = 2 }
+			add_province_modifier = { name = ateoe_ds_afflicted years = 2 }
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_8_a
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		prestige = 5
+		event_target:ateoe_ds_prov = { remove_province_modifier = ateoe_ds_locust remove_province_modifier = ateoe_ds_afflicted add_province_modifier = { name = ateoe_ds_locust years = 1 } add_province_modifier = { name = ateoe_ds_afflicted years = 1 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_8_b
+		piety = 8
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_8_c
+		scaled_wealth = { value = 0.03 min = 3 max = 25 }
+		prestige = -2
+		ai_chance = { factor = 0.6 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.9
+	only_rulers = yes
+	title = ateoe_disaster_9_title
+	desc = ateoe_disaster_9_desc
+	picture = GFX_evt_ateoe_c2_dis_typhoon
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			is_coastal = yes
+			OR = { region = custom_earthquake_region region = custom_sumatra region = custom_pennisular_malaysia region = custom_andaman }
+			NOT = { has_province_modifier = ateoe_ds_seawall }
+			NOT = { has_province_modifier = ateoe_ds_afflicted }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				is_coastal = yes
+				OR = { region = custom_earthquake_region region = custom_sumatra region = custom_pennisular_malaysia region = custom_andaman }
+				NOT = { has_province_modifier = ateoe_ds_seawall }
+				NOT = { has_province_modifier = ateoe_ds_afflicted }
+			}
+			save_event_target_as = ateoe_ds_prov
+			add_province_modifier = { name = ateoe_ds_tsunami years = 5 }
+			add_province_modifier = { name = ateoe_ds_afflicted years = 5 }
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_9_a
+		scaled_wealth = { value = -0.15 min = -12 max = -80 }
+		prestige = 5
+		event_target:ateoe_ds_prov = { remove_province_modifier = ateoe_ds_tsunami remove_province_modifier = ateoe_ds_afflicted add_province_modifier = { name = ateoe_ds_tsunami years = 3 } add_province_modifier = { name = ateoe_ds_afflicted years = 3 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_9_b
+		prestige = -3
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_9_c
+		piety = 10
+		ai_chance = { factor = 0.7 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.10
+	only_rulers = yes
+	title = ateoe_disaster_10_title
+	desc = ateoe_disaster_10_desc
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			has_province_modifier = ateoe_ruins_site
+			NOT = { has_province_modifier = ateoe_ds_afflicted }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				has_province_modifier = ateoe_ruins_site
+				NOT = { has_province_modifier = ateoe_ds_afflicted }
+			}
+			save_event_target_as = ateoe_ds_prov
+			add_province_modifier = { name = ateoe_ds_miasma years = 10 }
+			add_province_modifier = { name = ateoe_ds_afflicted years = 10 }
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_10_a
+		scaled_wealth = { value = -0.15 min = -12 max = -80 }
+		prestige = 5
+		event_target:ateoe_ds_prov = { remove_province_modifier = ateoe_ds_miasma remove_province_modifier = ateoe_ds_afflicted add_province_modifier = { name = ateoe_ds_miasma years = 5 } add_province_modifier = { name = ateoe_ds_afflicted years = 5 } }
+		add_character_modifier = { name = ateoe_ds_cm_lore years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_10_b
+		prestige = -2
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_10_c
+		scaled_wealth = { value = 0.08 min = 6 max = 50 }
+		ai_chance = { factor = 0.6 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.11
+	only_rulers = yes
+	title = ateoe_disaster_11_title
+	desc = ateoe_disaster_11_desc
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			OR = { terrain = plains terrain = farmlands terrain = hills terrain = forest }
+			NOT = { has_province_modifier = ateoe_ds_afflicted }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				OR = { terrain = plains terrain = farmlands terrain = hills terrain = forest }
+				NOT = { has_province_modifier = ateoe_ds_afflicted }
+			}
+			save_event_target_as = ateoe_ds_prov
+			add_province_modifier = { name = ateoe_ds_acidrain years = 4 }
+			add_province_modifier = { name = ateoe_ds_afflicted years = 4 }
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_11_a
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		prestige = 5
+		event_target:ateoe_ds_prov = { remove_province_modifier = ateoe_ds_acidrain remove_province_modifier = ateoe_ds_afflicted add_province_modifier = { name = ateoe_ds_acidrain years = 2 } add_province_modifier = { name = ateoe_ds_afflicted years = 2 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_11_b
+		scaled_wealth = { value = 0.04 min = 4 max = 30 }
+		ai_chance = { factor = 0.8 }
+	}
+	option = {
+		name = ateoe_disaster_11_c
+		prestige = -3
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.12
+	only_rulers = yes
+	title = ateoe_disaster_12_title
+	desc = ateoe_disaster_12_desc
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			OR = { terrain = plains terrain = farmlands terrain = hills terrain = steppe terrain = forest }
+			NOT = { has_province_modifier = ateoe_ds_afflicted }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				OR = { terrain = plains terrain = farmlands terrain = hills terrain = steppe terrain = forest }
+				NOT = { has_province_modifier = ateoe_ds_afflicted }
+			}
+			save_event_target_as = ateoe_ds_prov
+			add_province_modifier = { name = ateoe_ds_crater years = 15 }
+			add_province_modifier = { name = ateoe_ds_afflicted years = 15 }
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_12_a
+		random_list = {
+			40 = { add_artifact = ateoe_ruins_solar_lamp }
+			20 = { add_artifact = ateoe_ruins_radio }
+			20 = { add_artifact = ateoe_ruins_data_slate }
+			20 = { prestige = 8 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_12_b
+		piety = 10
+		prestige = 3
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.13
+	only_rulers = yes
+	title = ateoe_disaster_13_title
+	desc = ateoe_disaster_13_desc
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			has_province_modifier = ateoe_ruins_site
+			OR = { terrain = hills terrain = mountain terrain = forest }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				has_province_modifier = ateoe_ruins_site
+				OR = { terrain = hills terrain = mountain terrain = forest }
+			}
+			save_event_target_as = ateoe_ds_prov
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_13_a
+		create_character = {
+			random_traits = no
+			age = 24
+			culture = ROOT
+			religion = ROOT
+			dynasty = none
+			employer = ROOT
+			attributes = { learning = 12 intrigue = 5 diplomacy = 6 stewardship = 8 martial = 4 }
+			trait = genius
+			trait = mystic
+		}
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_13_b
+		piety = 5
+		prestige = -2
+		ai_chance = { factor = 0.5 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.14
+	only_rulers = yes
+	title = ateoe_disaster_14_title
+	desc = ateoe_disaster_14_desc
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			has_province_modifier = ateoe_ruins_site
+			OR = { terrain = hills terrain = plains terrain = mountain }
+			OR = { region = custom_hubei region = custom_chongqing region = custom_sichuan region = custom_hunan }
+			NOT = { has_province_modifier = ateoe_ds_afflicted }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				has_province_modifier = ateoe_ruins_site
+				OR = { terrain = hills terrain = plains terrain = mountain }
+				OR = { region = custom_hubei region = custom_chongqing region = custom_sichuan region = custom_hunan }
+				NOT = { has_province_modifier = ateoe_ds_afflicted }
+			}
+			save_event_target_as = ateoe_ds_prov
+			add_province_modifier = { name = ateoe_ds_dam years = 3 }
+			add_province_modifier = { name = ateoe_ds_afflicted years = 3 }
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_14_a
+		scaled_wealth = { value = -0.15 min = -12 max = -80 }
+		prestige = 5
+		event_target:ateoe_ds_prov = { remove_province_modifier = ateoe_ds_dam remove_province_modifier = ateoe_ds_afflicted add_province_modifier = { name = ateoe_ds_dam years = 3 } add_province_modifier = { name = ateoe_ds_afflicted years = 3 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_14_b
+		prestige = -3
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.15
+	only_rulers = yes
+	title = ateoe_disaster_15_title
+	desc = ateoe_disaster_15_desc
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			is_coastal = yes
+			has_province_modifier = ateoe_ruins_site
+			NOT = { has_province_modifier = ateoe_ds_lighthouse }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				is_coastal = yes
+				has_province_modifier = ateoe_ruins_site
+				NOT = { has_province_modifier = ateoe_ds_lighthouse }
+			}
+			save_event_target_as = ateoe_ds_prov
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_15_a
+		prestige = 8
+		event_target:ateoe_ds_prov = { add_province_modifier = { name = ateoe_ds_lighthouse years = 10 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_15_b
+		add_character_modifier = { name = ateoe_ds_cm_lore years = 5 }
+		event_target:ateoe_ds_prov = { add_province_modifier = { name = ateoe_ds_lighthouse years = 5 } }
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.16
+	only_rulers = yes
+	title = ateoe_disaster_16_title
+	desc = ateoe_disaster_16_desc
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			has_province_modifier = ateoe_ruins_site
+			NOT = { has_province_modifier = ateoe_ds_afflicted }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				has_province_modifier = ateoe_ruins_site
+				NOT = { has_province_modifier = ateoe_ds_afflicted }
+			}
+			save_event_target_as = ateoe_ds_prov
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_16_a
+		random_list = {
+			50 = { prestige = 10 }
+			30 = { prestige = 5
+				add_trait = wounded }
+			20 = { prestige = -5 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_16_b
+		add_character_modifier = { name = ateoe_ds_cm_lore years = 5 }
+		event_target:ateoe_ds_prov = { add_province_modifier = { name = ateoe_ds_drone years = 3 } add_province_modifier = { name = ateoe_ds_afflicted years = 3 } }
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.17
+	only_rulers = yes
+	title = ateoe_disaster_17_title
+	desc = ateoe_disaster_17_desc
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			OR = { terrain = hills terrain = plains terrain = mountain }
+			is_coastal = yes
+			NOT = { has_province_modifier = ateoe_ds_afflicted }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				OR = { terrain = hills terrain = plains terrain = mountain }
+				is_coastal = yes
+				NOT = { has_province_modifier = ateoe_ds_afflicted }
+			}
+			save_event_target_as = ateoe_ds_prov
+			add_province_modifier = { name = ateoe_ds_rust years = 6 }
+			add_province_modifier = { name = ateoe_ds_afflicted years = 6 }
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_17_a
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		prestige = 5
+		event_target:ateoe_ds_prov = { remove_province_modifier = ateoe_ds_rust remove_province_modifier = ateoe_ds_afflicted add_province_modifier = { name = ateoe_ds_rust years = 3 } add_province_modifier = { name = ateoe_ds_afflicted years = 3 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_17_b
+		scaled_wealth = { value = 0.05 min = 4 max = 30 }
+		ai_chance = { factor = 0.8 }
+	}
+	option = {
+		name = ateoe_disaster_17_c
+		piety = 8
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.18
+	only_rulers = yes
+	title = ateoe_disaster_18_title
+	desc = ateoe_disaster_18_desc
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			is_coastal = yes
+			NOT = { has_province_modifier = ateoe_ds_glowfish }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				is_coastal = yes
+				NOT = { has_province_modifier = ateoe_ds_glowfish }
+			}
+			save_event_target_as = ateoe_ds_prov
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_18_a
+		scaled_wealth = { value = 0.05 min = 5 max = 40 }
+		event_target:ateoe_ds_prov = { add_province_modifier = { name = ateoe_ds_glowfish years = 10 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_18_b
+		piety = 5
+		prestige = -2
+		ai_chance = { factor = 0.7 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.19
+	only_rulers = yes
+	title = ateoe_disaster_19_title
+	desc = ateoe_disaster_19_desc
+	picture = GFX_evt_ateoe_c2_mercs_corsairs
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			is_coastal = yes
+			NOT = { has_province_modifier = ateoe_ds_salvage }
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				is_coastal = yes
+				NOT = { has_province_modifier = ateoe_ds_salvage }
+			}
+			save_event_target_as = ateoe_ds_prov
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_19_a
+		scaled_wealth = { value = 0.12 min = 10 max = 70 }
+		event_target:ateoe_ds_prov = { add_province_modifier = { name = ateoe_ds_salvage years = 4 } }
+		random_list = {
+			60 = { }
+			40 = { add_artifact = ateoe_ruins_compass }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_19_b
+		scaled_wealth = { value = 0.06 min = 5 max = 35 }
+		prestige = 2
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.20
+	only_rulers = yes
+	title = ateoe_disaster_20_title
+	desc = ateoe_disaster_20_desc
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			has_province_modifier = ateoe_ds_seawall
+			is_coastal = yes
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				has_province_modifier = ateoe_ds_seawall
+				is_coastal = yes
+			}
+			save_event_target_as = ateoe_ds_prov
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_20_a
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.21
+	only_rulers = yes
+	title = ateoe_disaster_21_title
+	desc = ateoe_disaster_21_desc
+	picture = GFX_evt_ateoe_c2_dis_typhoon
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_cd }
+		any_demesne_province = {
+			has_province_modifier = ateoe_ds_channels
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				has_province_modifier = ateoe_ds_channels
+			}
+			save_event_target_as = ateoe_ds_prov
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_21_a
+		prestige = 10
+		scaled_wealth = { value = 0.03 min = 3 max = 25 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.30
+	title = ateoe_disaster_30_title
+	desc = ateoe_disaster_30_desc
+	picture = GFX_evt_ateoe_c2_dis_typhoon
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		any_demesne_province = { has_province_modifier = ateoe_ds_pending }
+	}
+
+	immediate = {
+		random_demesne_province = {
+			limit = { has_province_modifier = ateoe_ds_pending }
+			save_event_target_as = ateoe_ds_prov
+			remove_province_modifier = ateoe_ds_pending
+			remove_province_modifier = ateoe_ds_typhoon
+			remove_province_modifier = ateoe_ds_quake
+			remove_province_modifier = ateoe_ds_volcano
+			remove_province_modifier = ateoe_ds_flood
+			remove_province_modifier = ateoe_ds_drought
+			remove_province_modifier = ateoe_ds_locust
+			remove_province_modifier = ateoe_ds_tsunami
+			remove_province_modifier = ateoe_ds_miasma
+			remove_province_modifier = ateoe_ds_acidrain
+			remove_province_modifier = ateoe_ds_crater
+			remove_province_modifier = ateoe_ds_dam
+			remove_province_modifier = ateoe_ds_rust
+			remove_province_modifier = ateoe_ds_drone
+			remove_province_modifier = ateoe_ds_afflicted
+			add_province_modifier = { name = ateoe_ds_rebuilt years = 5 }
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_30_a
+		prestige = 8
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_30_b
+		piety = 5
+		scaled_wealth = { value = 0.03 min = 3 max = 20 }
+		prestige = 3
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.31
+	title = ateoe_disaster_31_title
+	desc = ateoe_disaster_31_desc
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		any_demesne_province = { has_province_modifier = ateoe_ds_pending }
+	}
+
+	immediate = {
+		random_demesne_province = {
+			limit = { has_province_modifier = ateoe_ds_pending }
+			save_event_target_as = ateoe_ds_prov
+			remove_province_modifier = ateoe_ds_pending
+			add_province_modifier = { name = ateoe_ds_seawall duration = -1 }
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_31_a
+		prestige = 8
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_31_b
+		piety = 8
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.32
+	title = ateoe_disaster_32_title
+	desc = ateoe_disaster_32_desc
+	picture = GFX_evt_ateoe_c2_dis_drought
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		any_demesne_province = { has_province_modifier = ateoe_ds_pending }
+	}
+
+	immediate = {
+		random_demesne_province = {
+			limit = { has_province_modifier = ateoe_ds_pending }
+			save_event_target_as = ateoe_ds_prov
+			remove_province_modifier = ateoe_ds_pending
+			add_province_modifier = { name = ateoe_ds_channels duration = -1 }
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_32_a
+		prestige = 8
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_32_b
+		add_character_modifier = { name = ateoe_ds_cm_lore years = 5 }
+		prestige = 3
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.40
+	only_rulers = yes
+	title = ateoe_disaster_40_title
+	desc = ateoe_disaster_40_desc
+	picture = GFX_evt_ateoe_c2_dis_volcano
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_fl_cd }
+		religion = cheondoist
+		any_demesne_province = { region = custom_korea }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_fl_cd years = 3 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_disaster_40_a
+		trigger = { scaled_wealth = { value = 0.06 min = 5 max = 40 } }
+		piety = 12
+		scaled_wealth = { value = -0.06 min = -5 max = -40 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_40_b
+		piety = 4
+		prestige = 2
+		ai_chance = { factor = 0.9 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.41
+	only_rulers = yes
+	title = ateoe_disaster_41_title
+	desc = ateoe_disaster_41_desc
+	picture = GFX_evt_ateoe_c2_dis_typhoon
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_fl_cd }
+		OR = { religion = wokou religion = xianghuo }
+		any_demesne_province = { is_coastal = yes }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_fl_cd years = 3 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_disaster_41_a
+		random_list = {
+			60 = { scaled_wealth = { value = 0.1 min = 8 max = 60 } }
+			25 = { prestige = 5 }
+			15 = { piety = 5 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_41_b
+		piety = 10
+		ai_chance = { factor = 0.9 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.42
+	only_rulers = yes
+	title = ateoe_disaster_42_title
+	desc = ateoe_disaster_42_desc
+	picture = GFX_evt_ateoe_c2_dis_volcano
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_fl_cd }
+		religion = xianghuo
+		is_landed = yes
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_fl_cd years = 3 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_disaster_42_a
+		trigger = { scaled_wealth = { value = 0.06 min = 5 max = 40 } }
+		piety = 12
+		scaled_wealth = { value = -0.06 min = -5 max = -40 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_42_b
+		piety = 3
+		prestige = 2
+		ai_chance = { factor = 0.9 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.43
+	only_rulers = yes
+	title = ateoe_disaster_43_title
+	desc = ateoe_disaster_43_desc
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_fl_cd }
+		religion = eastern_lightning
+		is_landed = yes
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_fl_cd years = 3 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_disaster_43_a
+		piety = 10
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_43_b
+		prestige = 5
+		add_character_modifier = { name = ateoe_ds_cm_lore years = 5 }
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.44
+	only_rulers = yes
+	title = ateoe_disaster_44_title
+	desc = ateoe_disaster_44_desc
+	picture = GFX_evt_ateoe_c2_dis_drought
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_fl_cd }
+		religion = weizzane
+		is_landed = yes
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_fl_cd years = 3 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_disaster_44_a
+		piety = 10
+		add_character_modifier = { name = ateoe_ds_cm_omen years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_44_b
+		piety = 3
+		prestige = 2
+		ai_chance = { factor = 0.9 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.45
+	only_rulers = yes
+	title = ateoe_disaster_45_title
+	desc = ateoe_disaster_45_desc
+	picture = GFX_evt_ateoe_c2_dis_fire
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_fl_cd }
+		religion = gongye_shenjiao
+		is_landed = yes
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_fl_cd years = 3 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_disaster_45_a
+		trigger = { scaled_wealth = { value = 0.06 min = 5 max = 40 } }
+		piety = 10
+		prestige = 3
+		scaled_wealth = { value = -0.06 min = -5 max = -40 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_45_b
+		add_character_modifier = { name = ateoe_ds_cm_lore years = 5 }
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.46
+	only_rulers = yes
+	title = ateoe_disaster_46_title
+	desc = ateoe_disaster_46_desc
+	picture = GFX_evt_ateoe_c2_dis_typhoon
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_fl_cd }
+		religion = lixian
+		is_landed = yes
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_fl_cd years = 3 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_disaster_46_a
+		trigger = { scaled_wealth = { value = 0.05 min = 4 max = 30 } }
+		piety = 8
+		prestige = 4
+		scaled_wealth = { value = -0.05 min = -4 max = -30 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_46_b
+		prestige = 2
+		ai_chance = { factor = 0.8 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.47
+	only_rulers = yes
+	title = ateoe_disaster_47_title
+	desc = ateoe_disaster_47_desc
+	picture = GFX_evt_ateoe_c2_dis_volcano
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_fl_cd }
+		religion = pugang
+		is_landed = yes
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_fl_cd years = 3 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_disaster_47_a
+		trigger = { scaled_wealth = { value = 0.04 min = 3 max = 25 } }
+		piety = 10
+		scaled_wealth = { value = -0.04 min = -3 max = -25 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_47_b
+		piety = 3
+		ai_chance = { factor = 0.9 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.48
+	only_rulers = yes
+	title = ateoe_disaster_48_title
+	desc = ateoe_disaster_48_desc
+	picture = GFX_evt_ateoe_c2_dis_flood
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_fl_cd }
+		any_demesne_province = { has_province_modifier = ateoe_ruins_site }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_fl_cd years = 3 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_disaster_48_a
+		piety = 8
+		prestige = 5
+		add_character_modifier = { name = ateoe_ds_cm_lore years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_48_b
+		piety = 4
+		prestige = 3
+		add_character_modifier = { name = ateoe_ds_cm_curio years = 5 }
+		ai_chance = { factor = 0.8 }
+	}
+	option = {
+		name = ateoe_disaster_48_c
+		scaled_wealth = { value = 0.25 min = 20 max = 150 }
+		piety = -15
+		prestige = -10
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+character_event = {
+	id = ateoe_disaster.49
+	only_rulers = yes
+	title = ateoe_disaster_49_title
+	desc = ateoe_disaster_49_desc
+	picture = GFX_evt_ateoe_c2_dis_typhoon
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = {
+		is_adult = yes
+		is_landed = yes
+		prisoner = no
+		higher_tier_than = baron
+		NOT = { has_character_modifier = ateoe_ds_fl_cd }
+		any_demesne_province = { is_coastal = yes has_province_modifier = ateoe_ds_afflicted }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_ds_fl_cd years = 3 hidden = yes }
+		random_demesne_province = {
+			limit = { is_coastal = yes has_province_modifier = ateoe_ds_afflicted }
+			save_event_target_as = ateoe_ds_prov
+		}
+	}
+
+	option = {
+		name = ateoe_disaster_49_a
+		trigger = { scaled_wealth = { value = 0.1 min = 8 max = 60 } }
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		prestige = 3
+		event_target:ateoe_ds_prov = { remove_province_modifier = ateoe_ds_typhoon remove_province_modifier = ateoe_ds_quake remove_province_modifier = ateoe_ds_volcano remove_province_modifier = ateoe_ds_flood remove_province_modifier = ateoe_ds_drought remove_province_modifier = ateoe_ds_locust remove_province_modifier = ateoe_ds_tsunami remove_province_modifier = ateoe_ds_miasma remove_province_modifier = ateoe_ds_acidrain remove_province_modifier = ateoe_ds_crater remove_province_modifier = ateoe_ds_dam remove_province_modifier = ateoe_ds_rust remove_province_modifier = ateoe_ds_drone remove_province_modifier = ateoe_ds_afflicted add_province_modifier = { name = ateoe_ds_rebuilt years = 5 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_disaster_49_b
+		prestige = 1
+		ai_chance = { factor = 0.8 }
+	}
+}

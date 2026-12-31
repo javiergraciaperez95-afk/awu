@@ -1,0 +1,182 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_rel_p1_decisions.txt)
+
+targetted_decisions = {
+	ateoe_mo_baeu_rodo_trial = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = vassals
+		ai_check_interval = 60
+		from_potential = {
+			OR = { religion = mo religion = mo_reformed }
+			is_landed = yes
+			age = 16
+			NOT = { has_character_modifier = ateoe_rel_p1_cd }
+		}
+		potential = {
+			is_adult = yes
+			NOT = { character = FROM }
+		}
+		allow = {
+			FROM = { piety = 40 prisoner = no }
+		}
+		effect = {
+			FROM = {
+				piety = -40
+				add_character_modifier = { name = ateoe_rel_p1_cd years = 5 hidden = yes }
+			}
+			character_event = { id = ateoe_relp1.2 }
+		}
+		ai_will_do = { factor = 0.05 }
+	}
+
+	ateoe_ren_legal_arbitration = {
+		only_playable = yes
+		filter = vassals
+		ai_target_filter = vassals
+		ai_check_interval = 60
+		from_potential = {
+			religion = renewalist
+			is_landed = yes
+			age = 16
+			NOT = { has_character_modifier = ateoe_rel_p1_cd }
+		}
+		potential = {
+			vassal_of = FROM
+			is_adult = yes
+			religion_group = muslim
+		}
+		allow = {
+			FROM = { piety = 75 prisoner = no }
+		}
+		effect = {
+			FROM = {
+				piety = -75
+				add_character_modifier = { name = ateoe_rel_p1_cd years = 5 hidden = yes }
+			}
+			character_event = { id = ateoe_relp1.11 }
+		}
+		ai_will_do = { factor = 0.04 }
+	}
+
+	ateoe_ruist_censorate_audit = {
+		only_playable = yes
+		filter = vassals
+		ai_target_filter = vassals
+		ai_check_interval = 60
+		from_potential = {
+			religion = ruist
+			is_landed = yes
+			age = 16
+			NOT = { has_character_modifier = ateoe_rel_p1_cd }
+		}
+		potential = {
+			vassal_of = FROM
+			is_adult = yes
+		}
+		allow = {
+			FROM = { prestige = 75 prisoner = no }
+		}
+		effect = {
+			FROM = {
+				prestige = -75
+				add_character_modifier = { name = ateoe_rel_p1_cd years = 5 hidden = yes }
+			}
+			character_event = { id = ateoe_relp1.21 }
+		}
+		ai_will_do = { factor = 0.04 }
+	}
+
+	ateoe_maha_temp_ordination = {
+		only_playable = yes
+		filter = dynasty
+		ai_target_filter = dynasty
+		ai_check_interval = 60
+		from_potential = {
+			religion = maha_nikaya
+			is_landed = yes
+			age = 16
+			NOT = { has_character_modifier = ateoe_rel_p1_cd }
+		}
+		potential = {
+			dynasty = FROM
+			is_adult = yes
+			NOT = { character = FROM }
+			NOT = { has_character_flag = ateoe_maha_ordained }
+		}
+		allow = {
+			FROM = { piety = 50 prisoner = no }
+			prisoner = no
+		}
+		effect = {
+			FROM = {
+				piety = -50
+				add_character_modifier = { name = ateoe_rel_p1_cd years = 5 hidden = yes }
+			}
+			set_character_flag = ateoe_maha_ordained
+			character_event = { id = ateoe_relp1.31 }
+		}
+		ai_will_do = { factor = 0.05 }
+	}
+
+	ateoe_ortho_arctic_exile = {
+		only_playable = yes
+		filter = court
+		ai_target_filter = court
+		ai_check_interval = 60
+		from_potential = {
+			religion = orthodox
+			is_landed = yes
+			age = 16
+		}
+		potential = {
+			prisoner = yes
+			host = { character = FROM }
+			is_adult = yes
+			is_ruler = no
+		}
+		allow = {
+			FROM = { piety = 25 prisoner = no }
+		}
+		effect = {
+			FROM = { piety = 60 }
+			prisoner = no
+			if = { limit = { is_female = yes } add_trait = nun }
+			else = { add_trait = monk }
+			FROM = { character_event = { id = ateoe_relp1.41 } }
+		}
+		ai_will_do = { factor = 0.08 }
+	}
+
+	ateoe_conc_invite_communion = {
+		only_playable = yes
+		filter = independent_rulers
+		ai_target_filter = independent_rulers
+		ai_check_interval = 120
+		from_potential = {
+			religion = concordanist
+			is_landed = yes
+			age = 16
+			NOT = { has_character_modifier = ateoe_rel_p1_cd }
+		}
+		potential = {
+			independent = yes
+			religion_group = christian
+			NOT = { religion = concordanist }
+			NOT = { has_opinion_modifier = { who = FROM modifier = ateoe_op_communion_pact } }
+		}
+		allow = {
+			FROM = { piety = 75 prisoner = no war = no }
+			war = no
+		}
+		effect = {
+			FROM = {
+				piety = -75
+				add_character_modifier = { name = ateoe_rel_p1_cd years = 6 hidden = yes }
+			}
+			opinion = { modifier = ateoe_op_communion_pact who = FROM }
+			reverse_opinion = { modifier = ateoe_op_communion_pact who = FROM }
+			FROM = { character_event = { id = ateoe_relp1.51 } }
+		}
+		ai_will_do = { factor = 0.05 }
+	}
+}

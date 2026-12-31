@@ -1,0 +1,66 @@
+# ATEO AWU - Trade Network v2 On-Actions (O(1) offmap pulses + localized narrative random_events)
+
+on_startup = {
+	events = {
+		ateoe_trade.1 # One-time initialization: chokepoint flags, initial monsoon season & 24-route calculation
+	}
+}
+
+on_offmap_policy_changed = {
+	events = {
+		ateoe_trade.2 # Immediate O(1) recalculation on Casa de Contratacion policy change
+	}
+}
+
+on_offmap_status_changed = {
+	events = {
+		ateoe_trade.2 # Immediate O(1) recalculation on Casa de Contratacion status change
+	}
+}
+
+on_offmap_monthly_pulse = {
+	events = {
+		ateoe_trade.3 # Biannual monsoon/Zimnik shift (May & November) + full 5-layer O(1) recalculation
+	}
+}
+
+on_siege_over_winner_trade_post = {
+	events = {
+		ateoe_trade.4 # Mark sacked trade hub & trigger O(1) recalculation if chokepoint
+	}
+}
+
+on_loot_province = {
+	events = {
+		ateoe_trade.5 # Mark raided chokepoint & trigger O(1) recalculation
+	}
+}
+
+on_yearly_pulse = {
+	random_events = {
+		ateoe_trade_v2_narrative_pulse = {
+			delay = 120
+			360 = 0
+			# Chain A: Monopoly Wars & Cartels
+			10 = ateoe_trade.100 # Maluku Spice Cartel Crisis
+			10 = ateoe_trade.101 # Co-hong Silver Dispute in Canton/Hong Kong
+			10 = ateoe_trade.102 # Jingdezhen Kaolin Clay Shortage
+			# Chain B: Piracy, Corsairs & Caravan Bandits
+			10 = ateoe_trade.200 # Wokou Raiders along Fujian & Ryukyu
+			10 = ateoe_trade.201 # Iranun & Balanguingui Corsairs of Sulu
+			10 = ateoe_trade.202 # Orang Laut Sea Nomads of Malacca Strait
+			10 = ateoe_trade.203 # Khampa Riders & Steppe Caravan Raiders
+			# Chain C: Smuggling, Customs & Corruption
+			10 = ateoe_trade.300 # The Ghost Galleon of Cavite
+			10 = ateoe_trade.301 # Bribery at the Shibosi Customs House
+			# Chain D: Supply Shocks, Booms & Trade Rerouting
+			10 = ateoe_trade.400 # Hpakant Imperial Jade Rush
+			10 = ateoe_trade.401 # Yellow River Sluice Breach on the Grand Canal
+			10 = ateoe_trade.402 # Malacca Rerouting Windfall in Sunda & Java
+			10 = ateoe_trade.403 # Atlantic Silver Deflation & Jiaozi Promissory Notes
+			# Chain E: Trade League Factors & Oasis/Trepang Caravans
+			10 = ateoe_trade.500 # Factor of the Casa de Contratacion / Trade League Envoy
+			10 = ateoe_trade.501 # Grand Oasis & Trepang Frontier Caravan
+		}
+	}
+}

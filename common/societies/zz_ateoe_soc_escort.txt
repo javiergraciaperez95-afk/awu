@@ -1,0 +1,168 @@
+# AWU - Plan 07: The Escort Pennants (ateoe_escort_pennants)
+ateoe_escort_pennants = {
+	primary_attribute = martial
+	is_secret = no
+	criminal = no
+	opinion_to_other_members = +12
+	opinion_per_rank_above = +5
+	sound = warrior_lodge_ambient_02
+	society_ranks_gfx = warriors_ranks
+	society_influence = yes
+	active = { OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" } }
+	indestructible = yes
+
+	can_join_society = {
+		hidden_trigger = {
+			NAND = {
+				ai = yes
+				is_society_rank_full = { society = ateoe_escort_pennants rank = 1 }
+			}
+			NOT = { has_character_flag = society_join_block }
+			NOT = { trait = incapable }
+		}
+		age = 16
+		prisoner = no
+		NOR = { trait = craven trait = cruel }
+		OR = {
+			martial = 10
+			trait = brave
+			trait = just
+			trait = organizer
+			trait = duelist
+			trait = strategist
+			has_job_title = job_marshal
+		}
+	}
+
+	show_society = {
+		age = 16
+		OR = {
+			society_member_of = ateoe_escort_pennants
+			martial = 9
+			trait = brave
+			trait = just
+			trait = organizer
+			trait = duelist
+		}
+	}
+	potential = {
+		age = 16
+		OR = {
+			society_member_of = ateoe_escort_pennants
+			ai = no
+			is_playable = yes
+			is_ruler = yes
+		}
+	}
+
+	society_rank = {
+		level = 1
+		limit = 100
+		startup_limit = 25
+		modifier = {
+			martial = 1
+			defensive_plot_power_modifier = 0.10
+			combat_rating = 5
+		}
+		decisions = {
+			ateoe_escort_biaoshi_guard
+			ateoe_escort_heihua_parley
+			ateoe_soc_escort_read_chronicle
+		}
+	}
+
+	society_rank = {
+		level = 2
+		limit = 120
+		startup_limit = 20
+		modifier = {
+			martial = 1
+			intrigue = 1
+			defensive_plot_power_modifier = 0.20
+			combat_rating = 10
+		}
+		decisions = {
+			ateoe_escort_bullion_convoy
+			ateoe_escort_bobusang_relay
+		}
+	}
+
+	society_rank = {
+		level = 3
+		limit = 40
+		startup_limit = 8
+		modifier = {
+			martial = 2
+			intrigue = 1
+			defensive_plot_power_modifier = 0.30
+			global_movement_speed = 0.10
+			combat_rating = 15
+		}
+		decisions = {
+			ateoe_escort_prison_break
+			ateoe_escort_scourge_evacuation
+		}
+	}
+
+	society_rank = {
+		level = 4
+		limit = 5
+		startup_limit = 1
+		modifier = {
+			martial = 3
+			intrigue = 2
+			defensive_plot_power_modifier = 0.45
+			global_movement_speed = 0.15
+			combat_rating = 22
+		}
+		decisions = {
+			ateoe_escort_armored_caravan
+		}
+	}
+
+	plots = { }
+
+	monthly_currency_gain = {
+		name = currency_name_ateoe_escort_pennants
+		per_attribute = { name = martial value = 0.5 }
+		has_trait = { trait = brave value = 3 }
+		has_trait = { trait = just value = 3 }
+		has_trait = { trait = honest value = 2 }
+		has_trait = { trait = diligent value = 2 }
+		has_trait = { trait = strategist value = 2 }
+		has_trait = { trait = duelist value = 2 }
+		has_trait = { trait = organizer value = 2 }
+		has_trait = { trait = patient value = 1 }
+		has_trait = { trait = strong value = 1 }
+		has_trait = { trait = craven value = -3 }
+		has_trait = { trait = deceitful value = -3 }
+		society_rank = { rank = 4 value = 10 }
+	}
+
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = { factor = 1.5 trait = brave }
+		modifier = { factor = 1.5 trait = just }
+		modifier = { factor = 1.4 trait = organizer }
+		modifier = { factor = 1.4 trait = duelist }
+	}
+
+	startup_populate = {
+		trigger = {
+			ai = yes
+			age = 16
+			is_in_society = no
+			controls_religion = no
+			prisoner = no
+			NOR = { trait = craven trait = cruel }
+			OR = {
+				martial = 10
+				trait = brave
+				trait = just
+				trait = organizer
+			}
+		}
+	}
+}

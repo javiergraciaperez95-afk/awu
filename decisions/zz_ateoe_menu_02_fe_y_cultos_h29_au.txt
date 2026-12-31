@@ -1,0 +1,400 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_menu_02_fe_y_cultos_h29_au.txt)
+
+decisions = {
+	ateoe_h29_au_rel_mantle_pedal_dispatch = {
+		only_playable = yes
+		ai_check_interval = 60
+		potential = {
+			religion = mantle_of_safety
+			OR = { ai = yes has_character_flag = ateoe_ui_show_fe }
+			is_landed = yes
+			age = 16
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			piety = 40
+			scaled_wealth = { value = 0.15 min = 20 max = 100 }
+			NOT = { has_character_modifier = ateoe_h29_au_cd_mantle_pedal }
+		}
+		effect = {
+			piety = -40
+			scaled_wealth = { value = -0.15 min = -20 max = -100 }
+			add_character_modifier = { name = ateoe_h29_au_cd_mantle_pedal years = 8 hidden = yes }
+			custom_tooltip = { text = ateoe_h29_au_rel_mantle_pedal_dispatch_tt }
+			hidden_tooltip = {
+				character_event = { id = ateoe_h29_au.1 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 1.6 trait = charitable }
+			modifier = { factor = 1.4 learning = 10 }
+		}
+	}
+
+	ateoe_h29_au_rel_shinju_obon_lanterns = {
+		only_playable = yes
+		ai_check_interval = 60
+		potential = {
+			religion = shinju_syncretic
+			OR = { ai = yes has_character_flag = ateoe_ui_show_fe }
+			is_landed = yes
+			age = 16
+		}
+		allow = {
+			prisoner = no
+			war = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			piety = 45
+			scaled_wealth = { value = 0.15 min = 25 max = 120 }
+			NOT = { has_character_modifier = ateoe_h29_au_cd_shinju_obon }
+		}
+		effect = {
+			piety = -45
+			scaled_wealth = { value = -0.15 min = -25 max = -120 }
+			add_character_modifier = { name = ateoe_h29_au_cd_shinju_obon years = 9 hidden = yes }
+			custom_tooltip = { text = ateoe_h29_au_rel_shinju_obon_lanterns_tt }
+			hidden_tooltip = {
+				character_event = { id = ateoe_h29_au.10 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 1.5 stewardship = 10 }
+		}
+	}
+
+	ateoe_h29_au_rel_wunggurr_build_up_truce = {
+		only_playable = yes
+		ai_check_interval = 60
+		potential = {
+			religion = saltway
+			OR = { ai = yes has_character_flag = ateoe_ui_show_fe }
+			is_landed = yes
+			age = 16
+		}
+		allow = {
+			prisoner = no
+			war = no
+			NOT = { trait = incapable }
+			is_inaccessible_trigger = no
+			piety = 50
+			NOT = { has_character_modifier = ateoe_h29_au_cd_wunggurr_truce }
+		}
+		effect = {
+			piety = -50
+			add_character_modifier = { name = ateoe_h29_au_cd_wunggurr_truce years = 9 hidden = yes }
+			custom_tooltip = { text = ateoe_h29_au_rel_wunggurr_build_up_truce_tt }
+			hidden_tooltip = {
+				character_event = { id = ateoe_h29_au.20 }
+			}
+		}
+		revoke_allowed = { always = no }
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 1.5 trait = just }
+			modifier = { factor = 1.3 diplomacy = 10 }
+		}
+	}
+}
+
+targetted_decisions = {
+	ateoe_h29_au_td_mantle_relief_column = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = vassals
+		ai_check_interval = 60
+		from_potential = {
+			is_playable = yes
+			religion = mantle_of_safety
+			age = 16
+		}
+		potential = {
+			is_adult = yes
+			NOT = { character = FROM }
+			NOT = { has_opinion_modifier = { who = FROM modifier = ateoe_h29_au_op_mantle_rescued } }
+			NOT = { has_opinion_modifier = { who = FROM modifier = ateoe_h29_au_op_mantle_refused } }
+		}
+		allow = {
+			prisoner = no
+			FROM = {
+				prisoner = no
+				NOT = { trait = incapable }
+				wealth = 25
+				piety = 25
+				NOT = { has_character_modifier = ateoe_h29_au_cd_mantle_relief }
+			}
+		}
+		effect = {
+			save_event_target_as = h29_au_relief_target
+			FROM = {
+				wealth = -25
+				piety = -25
+				add_character_modifier = { name = ateoe_h29_au_cd_mantle_relief years = 5 hidden = yes }
+				custom_tooltip = { text = ateoe_h29_au_td_mantle_relief_column_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_h29_au.4 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0.15
+			modifier = {
+				factor = 3.0
+				OR = {
+					trait = ill
+					trait = wounded
+					trait = pneumonic
+					trait = stressed
+				}
+			}
+		}
+	}
+
+	ateoe_h29_au_td_shinju_dive_charter = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = vassals
+		ai_check_interval = 60
+		from_potential = {
+			is_playable = yes
+			religion = shinju_syncretic
+			age = 16
+		}
+		potential = {
+			is_adult = yes
+			NOT = { character = FROM }
+			NOT = { has_opinion_modifier = { who = FROM modifier = ateoe_h29_au_op_pearl_partner } }
+			NOT = { has_opinion_modifier = { who = FROM modifier = ateoe_h29_au_op_pearl_cheated } }
+		}
+		allow = {
+			prisoner = no
+			FROM = {
+				prisoner = no
+				NOT = { trait = incapable }
+				wealth = 30
+				NOT = { has_character_modifier = ateoe_h29_au_cd_shinju_charter }
+			}
+		}
+		effect = {
+			save_event_target_as = h29_au_dive_partner
+			FROM = {
+				wealth = -30
+				add_character_modifier = { name = ateoe_h29_au_cd_shinju_charter years = 6 hidden = yes }
+				custom_tooltip = { text = ateoe_h29_au_td_shinju_dive_charter_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_h29_au.13 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0.15
+			modifier = { factor = 1.6 stewardship = 10 }
+		}
+	}
+
+	ateoe_h29_au_td_wunggurr_barnman_visit = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = vassals
+		ai_check_interval = 60
+		from_potential = {
+			is_playable = yes
+			religion = saltway
+			age = 16
+		}
+		potential = {
+			is_adult = yes
+			NOT = { character = FROM }
+			NOT = { has_opinion_modifier = { who = FROM modifier = ateoe_h29_au_op_barnman_accord } }
+		}
+		allow = {
+			prisoner = no
+			FROM = {
+				prisoner = no
+				NOT = { trait = incapable }
+				piety = 35
+				NOT = { has_character_modifier = ateoe_h29_au_cd_wunggurr_barnman }
+			}
+		}
+		effect = {
+			save_event_target_as = h29_au_barnman_target
+			FROM = {
+				piety = -35
+				add_character_modifier = { name = ateoe_h29_au_cd_wunggurr_barnman years = 6 hidden = yes }
+				custom_tooltip = { text = ateoe_h29_au_td_wunggurr_barnman_visit_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_h29_au.23 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0.15
+			modifier = {
+				factor = 2.5
+				OR = {
+					trait = ill
+					trait = stressed
+					trait = depressed
+				}
+			}
+		}
+	}
+}
+
+title_decisions = {
+	ateoe_h29_au_tld_wunggurr_cool_burn = {
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		ai_check_interval = 60
+		from_potential = {
+			is_playable = yes
+			religion = saltway
+			age = 16
+		}
+		potential = {
+			tier = COUNT
+			holder_scope = { character = FROM }
+			location = {
+				NOT = { has_province_modifier = ateoe_h29_au_pm_mosaic_burn }
+				NOT = { has_province_modifier = ateoe_h29_au_pm_wildfire_scar }
+			}
+		}
+		allow = {
+			FROM = {
+				prisoner = no
+				war = no
+				NOT = { trait = incapable }
+				piety = 30
+				prestige = 40
+			}
+		}
+		effect = {
+			location = { save_event_target_as = h29_au_burn_prov }
+			FROM = {
+				piety = -30
+				prestige = -40
+				custom_tooltip = { text = ateoe_h29_au_tld_wunggurr_cool_burn_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_h29_au.25 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0.15
+			modifier = {
+				factor = 2.5
+				month = 4
+				NOT = { month = 8 }
+			}
+			modifier = {
+				factor = 0.2
+				month = 8
+				NOT = { month = 11 }
+			}
+		}
+	}
+}
+
+settlement_decisions = {
+	ateoe_h29_au_sd_mantle_relay_station = {
+		only_playable = yes
+		filter = sub_realm_owned
+		ai_target_filter = owned
+		ai_check_interval = 72
+		from_potential = {
+			is_playable = yes
+			religion = mantle_of_safety
+			age = 16
+		}
+		potential = {
+			OR = {
+				holding_type = castle
+				holding_type = city
+				holding_type = temple
+				holding_type = tribal
+			}
+			location = {
+				owner = { character = FROM }
+				NOT = { has_province_modifier = ateoe_h29_au_pm_relay_sanctuary }
+			}
+		}
+		allow = {
+			FROM = {
+				prisoner = no
+				war = no
+				NOT = { trait = incapable }
+				wealth = 45
+				piety = 30
+			}
+		}
+		effect = {
+			location = { save_event_target_as = h29_au_relay_prov }
+			FROM = {
+				wealth = -45
+				piety = -30
+				custom_tooltip = { text = ateoe_h29_au_sd_mantle_relay_station_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_h29_au.6 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0.15
+		}
+	}
+
+	ateoe_h29_au_sd_shinju_careenage_shrine = {
+		only_playable = yes
+		filter = sub_realm_owned
+		ai_target_filter = owned
+		ai_check_interval = 72
+		from_potential = {
+			is_playable = yes
+			religion = shinju_syncretic
+			age = 16
+		}
+		potential = {
+			OR = {
+				holding_type = castle
+				holding_type = city
+				holding_type = temple
+				holding_type = tribal
+			}
+			location = {
+				owner = { character = FROM }
+				port = yes
+				NOT = { has_province_modifier = ateoe_h29_au_pm_pearl_careenage }
+			}
+		}
+		allow = {
+			FROM = {
+				prisoner = no
+				war = no
+				NOT = { trait = incapable }
+				wealth = 50
+				piety = 30
+			}
+		}
+		effect = {
+			location = { save_event_target_as = h29_au_careen_prov }
+			FROM = {
+				wealth = -50
+				piety = -30
+				custom_tooltip = { text = ateoe_h29_au_sd_shinju_careenage_shrine_tt }
+				hidden_tooltip = {
+					character_event = { id = ateoe_h29_au.15 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0.15
+		}
+	}
+}

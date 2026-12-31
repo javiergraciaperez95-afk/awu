@@ -1,0 +1,412 @@
+# A World Unmade (AWU) - Recovered decisions (zz_ateoe_succ_v2_decisions.txt)
+
+targetted_decisions = {
+	ateoe_adopt_mukoyoshi = {
+		only_playable = yes
+		filter = realm
+		ai_target_filter = court
+		ai_check_interval = 48
+
+		from_potential = {
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			primary_title = { has_law = succ_gosanke_adoptive }
+			NOT = {
+				any_dynasty_member = {
+					trait = ateoe_mukoyoshi_heir
+					is_alive = yes
+				}
+			}
+		}
+		potential = {
+			is_alive = yes
+			is_adult = yes
+			prisoner = no
+			independent = no
+			is_theocracy = no
+			NOT = { character = FROM }
+			NOT = { dynasty = FROM }
+			NOR = {
+				trait = incapable
+				trait = imbecile
+				trait = inbred
+				trait = eunuch
+				trait = monk
+				trait = nun
+				trait = ateoe_insei_retired
+			}
+			OR = {
+				is_female = no
+				FROM = {
+					primary_title = {
+						OR = {
+							has_law = true_cognatic_succession
+							has_law = enatic_cognatic_succession
+							has_law = enatic_succession
+						}
+					}
+				}
+			}
+			OR = {
+				any_spouse = { is_child_of = FROM }
+				AND = {
+					is_ruler = no
+					opinion = { who = FROM value = 20 }
+					OR = { martial = 12 stewardship = 12 }
+				}
+			}
+			NOT = {
+				any_heir_title = {
+					higher_tier_than = COUNT
+					holder_scope = { NOT = { same_realm = FROM } }
+				}
+			}
+		}
+		allow = {
+			FROM = {
+				war = no
+				prestige = 150
+				wealth = 80
+				NOT = { trait = incapable }
+			}
+		}
+		effect = {
+			FROM = {
+				prestige = -150
+				wealth = -80
+			}
+			dynasty = FROM
+			add_trait = ateoe_mukoyoshi_heir
+			if = {
+				limit = { FROM = { could_be_parent_of = ROOT } }
+				if = {
+					limit = { FROM = { is_female = no } }
+					set_father = FROM
+				}
+				else = {
+					set_mother = FROM
+				}
+			}
+			any_child = {
+				limit = {
+					is_alive = yes
+					is_adult = no
+					OR = {
+						mother_even_if_dead = { is_child_of = FROM }
+						father_even_if_dead = { is_child_of = FROM }
+					}
+				}
+				dynasty = FROM
+			}
+			opinion = { modifier = opinion_ateoe_mukoyoshi_grateful who = FROM }
+			FROM = {
+				any_child = {
+					limit = {
+						is_alive = yes
+						NOT = { character = ROOT }
+					}
+					opinion = { modifier = opinion_ateoe_displaced_by_mukoyoshi who = FROM }
+				}
+			}
+			save_event_target_as = ateoe_mukoyoshi_target
+			FROM = { character_event = { id = ateoe_succ.101 } }
+		}
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 4.0 FROM = { NOT = { any_child = { is_alive = yes is_female = no is_adult = yes NOT = { trait = incapable } } } } }
+			modifier = { factor = 2.0 any_spouse = { is_child_of = FROM } }
+			modifier = { factor = 0.1 FROM = { any_child = { is_alive = yes is_female = no is_adult = yes OR = { martial = 12 stewardship = 12 } } } }
+		}
+	}
+
+	ateoe_seal_secret_box = {
+		only_playable = yes
+		filter = dynasty
+		ai_target_filter = dynasty
+		ai_check_interval = 36
+
+		from_potential = {
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			primary_title = { has_law = succ_secret_box }
+		}
+		potential = {
+			dynasty = FROM
+			is_alive = yes
+			is_theocracy = no
+			NOT = { character = FROM }
+			NOT = { has_character_flag = ateoe_sealed_edict_pick }
+			NOR = { trait = eunuch trait = incapable trait = monk trait = nun }
+			OR = {
+				is_child_of = FROM
+				father_even_if_dead = { is_child_of = FROM }
+				mother_even_if_dead = { is_child_of = FROM }
+				sibling = FROM
+				has_character_flag = ateoe_yangja_adopted
+			}
+		}
+		allow = {
+			FROM = {
+				prestige = 150
+				piety = 75
+				NOT = { trait = incapable }
+				NOT = { has_character_modifier = ateoe_secret_box_cd }
+			}
+		}
+		effect = {
+			FROM = {
+				prestige = -150
+				piety = -75
+				add_character_modifier = { name = ateoe_secret_box_cd years = 5 hidden = yes }
+				add_character_modifier = { name = ateoe_secret_box_sealed years = 10 }
+				any_dynasty_member = {
+					limit = { has_character_flag = ateoe_sealed_edict_pick }
+					clr_character_flag = ateoe_sealed_edict_pick
+				}
+				primary_title = {
+					save_persistent_event_target = { name = ateoe_box_heir scope = ROOT }
+				}
+			}
+			set_character_flag = ateoe_sealed_edict_pick
+			save_event_target_as = ateoe_box_selected_heir
+			FROM = { character_event = { id = ateoe_succ.200 } }
+		}
+		ai_will_do = {
+			factor = 0.2
+			modifier = { factor = 3.0 FROM = { NOT = { has_character_modifier = ateoe_secret_box_sealed } } }
+			modifier = { factor = 2.0 OR = { stewardship = 13 learning = 13 trait = just trait = diligent } }
+			modifier = { factor = 0.1 OR = { trait = imbecile trait = cruel trait = arbitrary } }
+		}
+	}
+
+	ateoe_adopt_yangja = {
+		only_playable = yes
+		filter = dynasty
+		ai_target_filter = dynasty
+		ai_check_interval = 48
+
+		from_potential = {
+			is_playable = yes
+			age = 38
+			prisoner = no
+			OR = {
+				primary_title = { has_law = succ_secret_box }
+				culture_group = korean
+				religion = ruist
+			}
+			NOT = {
+				any_child = {
+					is_alive = yes
+					is_female = no
+					NOR = { trait = incapable trait = eunuch trait = monk }
+				}
+			}
+		}
+		potential = {
+			dynasty = FROM
+			is_alive = yes
+			is_female = no
+			independent = no
+			is_theocracy = no
+			NOT = { character = FROM }
+			NOT = { is_child_of = FROM }
+			NOT = { has_character_flag = ateoe_yangja_adopted }
+			NOR = { trait = incapable trait = eunuch trait = monk }
+			FROM = { could_be_parent_of = ROOT }
+		}
+		allow = {
+			FROM = {
+				war = no
+				prestige = 100
+				piety = 50
+				NOT = { trait = incapable }
+			}
+		}
+		effect = {
+			FROM = {
+				prestige = -100
+				piety = -50
+			}
+			set_character_flag = ateoe_yangja_adopted
+			if = {
+				limit = { FROM = { is_female = no } }
+				set_father = FROM
+			}
+			else = {
+				set_mother = FROM
+			}
+			opinion = { modifier = opinion_ateoe_mukoyoshi_grateful who = FROM }
+			save_event_target_as = ateoe_yangja_target
+			FROM = { character_event = { id = ateoe_succ.210 } }
+		}
+		ai_will_do = {
+			factor = 0.4
+			modifier = { factor = 2.5 FROM = { age = 48 } }
+			modifier = { factor = 2.0 OR = { learning = 12 stewardship = 12 trait = diligent } }
+		}
+	}
+
+	ateoe_purge_rollkram = {
+		only_playable = yes
+		filter = dynasty
+		ai_target_filter = dynasty
+		ai_check_interval = 48
+
+		from_potential = {
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			primary_title = { has_law = succ_rollkram_seniority }
+		}
+		potential = {
+			dynasty = FROM
+			is_alive = yes
+			is_adult = yes
+			same_realm = FROM
+			NOT = { character = FROM }
+			NOT = { trait = ateoe_roll_class_c }
+		}
+		allow = {
+			FROM = {
+				prestige = 150
+				NOT = { trait = incapable }
+				OR = {
+					intrigue = 12
+					primary_title = {
+						OR = {
+							has_law = raj_paramountcy_law_2
+							has_law = raj_paramountcy_law_3
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			FROM = { prestige = -150 }
+			add_trait = ateoe_roll_class_c
+			if = {
+				limit = { has_minor_title = title_ateoe_mukhtiyar }
+				remove_title = title_ateoe_mukhtiyar
+			}
+			add_rival = FROM
+			opinion = { modifier = opinion_ateoe_roll_purged who = FROM }
+			FROM = {
+				any_dynasty_member = {
+					limit = {
+						is_alive = yes
+						is_adult = yes
+						same_realm = FROM
+						NOT = { character = FROM }
+						NOT = { character = ROOT }
+					}
+					opinion = { modifier = opinion_ateoe_roll_purge_dismay who = FROM }
+				}
+			}
+			save_event_target_as = ateoe_purged_kinsman
+			FROM = { character_event = { id = ateoe_succ.801 } }
+		}
+		ai_will_do = {
+			factor = 0.05
+			modifier = { factor = 5.0 is_rival = FROM }
+			modifier = { factor = 3.0 OR = { trait = imbecile trait = cruel trait = kinslayer } }
+			modifier = { factor = 0.1 FROM = { trait = kind } }
+			modifier = { factor = 0 opinion = { who = FROM value = 25 } }
+		}
+	}
+
+	ateoe_sponsor_heir_exam = {
+		only_playable = yes
+		filter = dynasty
+		ai_target_filter = dynasty
+		ai_check_interval = 36
+
+		from_potential = {
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			primary_title = { has_law = succ_merit_gazette }
+		}
+		potential = {
+			dynasty = FROM
+			is_alive = yes
+			is_adult = yes
+			same_realm = FROM
+			NOT = { character = FROM }
+			NOR = {
+				has_character_modifier = ateoe_sarkari_ics_badge
+				has_character_modifier = ateoe_hero_of_labor
+				trait = incapable
+			}
+		}
+		allow = {
+			FROM = {
+				wealth = 100
+				prestige = 50
+				NOT = { trait = incapable }
+				NOT = { has_character_modifier = ateoe_exam_sponsor_cd }
+			}
+		}
+		effect = {
+			FROM = {
+				wealth = -100
+				prestige = -50
+				add_character_modifier = { name = ateoe_exam_sponsor_cd years = 3 hidden = yes }
+			}
+			save_event_target_as = ateoe_exam_candidate
+			FROM = { character_event = { id = ateoe_succ.1001 } }
+		}
+		ai_will_do = {
+			factor = 0.3
+			modifier = { factor = 3.0 is_child_of = FROM }
+			modifier = { factor = 2.0 OR = { stewardship = 10 learning = 10 } }
+			modifier = { factor = 0 NOT = { FROM = { wealth = 200 } } }
+		}
+	}
+
+	ateoe_sponsor_heir_moka = {
+		only_playable = yes
+		filter = dynasty
+		ai_target_filter = dynasty
+		ai_check_interval = 36
+
+		from_potential = {
+			is_playable = yes
+			is_adult = yes
+			prisoner = no
+			primary_title = { has_law = succ_moka_bigman }
+		}
+		potential = {
+			dynasty = FROM
+			is_alive = yes
+			is_adult = yes
+			same_realm = FROM
+			NOT = { character = FROM }
+			NOT = { has_character_modifier = ateoe_moka_donor_3 }
+			NOT = { trait = incapable }
+		}
+		allow = {
+			FROM = {
+				war = no
+				wealth = 150
+				NOT = { trait = incapable }
+				NOT = { has_character_modifier = ateoe_moka_sponsor_cd }
+			}
+		}
+		effect = {
+			FROM = {
+				wealth = -150
+				add_character_modifier = { name = ateoe_moka_sponsor_cd years = 4 hidden = yes }
+			}
+			save_event_target_as = ateoe_moka_heir
+			FROM = { character_event = { id = ateoe_succ.1302 } }
+		}
+		ai_will_do = {
+			factor = 0.25
+			modifier = { factor = 3.5 is_child_of = FROM }
+			modifier = { factor = 2.0 diplomacy = 12 }
+			modifier = { factor = 0 NOT = { FROM = { wealth = 250 } } }
+		}
+	}
+}

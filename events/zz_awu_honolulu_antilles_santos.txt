@@ -1,0 +1,412 @@
+# =============================================================================
+# A World Unmade (AWU) - Honolulu Panic: Antillean Revuelta de los Santos Revolts
+# Namespace: awu_honolulu_ant
+# Strictly triggered events ONLY (ZERO MTTH).
+# Causes localized single-county liberation revolts in e_awu_imperio_antilleano
+# WITHOUT collapsing the empire.
+# =============================================================================
+
+namespace = awu_honolulu_ant
+
+# =============================================================================
+# awu_honolulu_ant.1 - Severe Honolulu Shockwave hits the Antillean Emperor
+# =============================================================================
+narrative_event = {
+	id = awu_honolulu_ant.1
+	title = EVTNAME_awu_honolulu_ant_1
+	desc = EVTDESC_awu_honolulu_ant_1
+	picture = GFX_evt_awu_amsoc_caribbean_port
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = e_awu_imperio_antilleano
+		NOT = { has_global_flag = awu_honolulu_antilles_crisis_triggered }
+	}
+
+	immediate = {
+		set_global_flag = awu_honolulu_antilles_crisis_triggered
+		set_global_flag = awu_honolulu_antilles_crisis_active
+		add_character_modifier = {
+			name = awu_honolulu_antilles_fervor
+			years = 5
+		}
+	}
+
+	# Option A: Deploy the fleets and crush the fervor by arms (Default AI 75%)
+	option = {
+		name = EVTOPTA_awu_honolulu_ant_1
+		ai_chance = {
+			factor = 75
+		}
+		prestige = 50
+		5224 = {
+			set_variable = { which = awu_hon_ant_waves value = 5 }
+			province_event = { id = awu_honolulu_ant.11 days = 30 random = 20 }
+		}
+		custom_tooltip = { text = TT_AWU_HONOLULU_ANT_SEVERE_A }
+	}
+
+	# Option B: Distribute grain reserves and call public penance (Player mitigation / AI 25% if rich or pious)
+	option = {
+		name = EVTOPTB_awu_honolulu_ant_1
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 0
+				NOR = {
+					wealth = 250
+					piety = 200
+				}
+			}
+		}
+		wealth = -250
+		prestige = -75
+		piety = 50
+		5224 = {
+			set_variable = { which = awu_hon_ant_waves value = 3 }
+			province_event = { id = awu_honolulu_ant.11 days = 40 random = 25 }
+		}
+		custom_tooltip = { text = TT_AWU_HONOLULU_ANT_SEVERE_B }
+	}
+}
+
+# =============================================================================
+# awu_honolulu_ant.2 - Mild Honolulu Shockwave hits the Antillean Emperor
+# =============================================================================
+narrative_event = {
+	id = awu_honolulu_ant.2
+	title = EVTNAME_awu_honolulu_ant_2
+	desc = EVTDESC_awu_honolulu_ant_2
+	picture = GFX_evt_awu_amsoc_caribbean_port
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = e_awu_imperio_antilleano
+		NOT = { has_global_flag = awu_honolulu_antilles_crisis_triggered }
+	}
+
+	immediate = {
+		set_global_flag = awu_honolulu_antilles_crisis_triggered
+		set_global_flag = awu_honolulu_antilles_crisis_active
+		add_character_modifier = {
+			name = awu_honolulu_antilles_fervor_mild
+			years = 3
+		}
+	}
+
+	# Option A: Deploy the squadrons and contain the unrest by arms (Default AI 75%)
+	option = {
+		name = EVTOPTA_awu_honolulu_ant_2
+		ai_chance = {
+			factor = 75
+		}
+		prestige = 50
+		5224 = {
+			set_variable = { which = awu_hon_ant_waves value = 3 }
+			province_event = { id = awu_honolulu_ant.11 days = 45 random = 30 }
+		}
+		custom_tooltip = { text = TT_AWU_HONOLULU_ANT_MILD_A }
+	}
+
+	# Option B: Distribute grain reserves and call public penance (Player mitigation / AI 25% if rich or pious)
+	option = {
+		name = EVTOPTB_awu_honolulu_ant_2
+		ai_chance = {
+			factor = 25
+			modifier = {
+				factor = 0
+				NOR = {
+					wealth = 150
+					piety = 150
+				}
+			}
+		}
+		wealth = -150
+		prestige = -75
+		piety = 35
+		5224 = {
+			set_variable = { which = awu_hon_ant_waves value = 2 }
+			province_event = { id = awu_honolulu_ant.11 days = 55 random = 30 }
+		}
+		custom_tooltip = { text = TT_AWU_HONOLULU_ANT_MILD_B }
+	}
+}
+
+# =============================================================================
+# awu_honolulu_ant.11 - Hidden Province Relay on 5224 (La Habana)
+# Ensures remaining waves continue seamlessly even if the Emperor dies mid-crisis
+# =============================================================================
+province_event = {
+	id = awu_honolulu_ant.11
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = awu_honolulu_antilles_crisis_active
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				e_awu_imperio_antilleano = { has_holder = yes }
+			}
+			if = {
+				limit = {
+					check_variable = { which = awu_hon_ant_waves value = 1 }
+				}
+				e_awu_imperio_antilleano = {
+					holder_scope = {
+						character_event = { id = awu_honolulu_ant.10 }
+					}
+				}
+			}
+			else = {
+				e_awu_imperio_antilleano = {
+					holder_scope = {
+						narrative_event = { id = awu_honolulu_ant.99 }
+					}
+				}
+			}
+		}
+		else = {
+			clr_global_flag = awu_honolulu_antilles_crisis_active
+		}
+	}
+}
+
+# =============================================================================
+# awu_honolulu_ant.10 - Hidden Wave Dispatcher on e_awu_imperio_antilleano Holder
+# =============================================================================
+character_event = {
+	id = awu_honolulu_ant.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = awu_honolulu_antilles_crisis_active
+		has_landed_title = e_awu_imperio_antilleano
+		5224 = {
+			check_variable = { which = awu_hon_ant_waves value = 1 }
+		}
+	}
+
+	immediate = {
+		capital_scope = {
+			save_event_target_as = awu_antilles_emp_cap
+		}
+
+		random_realm_province = {
+			limit = {
+				empire = { title = e_awu_imperio_antilleano }
+				NOT = { province_id = 5224 }
+				NOT = { province = event_target:awu_antilles_emp_cap }
+				NOT = { has_province_modifier = awu_santos_revolt_pacified }
+				NOT = { has_province_flag = awu_hon_santos_revolted }
+				any_province_holding = {
+					NOT = { holding_type = nomad }
+				}
+			}
+			preferred_limit = {
+				NOT = { religion = revuelta_de_santos }
+				NOT = { kingdom = { title = k_awu_a_cuba } }
+			}
+			preferred_limit = {
+				NOT = { religion = revuelta_de_santos }
+			}
+			preferred_limit = {
+				NOT = { kingdom = { title = k_awu_a_cuba } }
+			}
+			province_event = { id = awu_honolulu_ant.20 }
+		}
+
+		5224 = {
+			change_variable = { which = awu_hon_ant_waves value = -1 }
+			if = {
+				limit = {
+					check_variable = { which = awu_hon_ant_waves value = 1 }
+				}
+				province_event = { id = awu_honolulu_ant.11 days = 240 random = 150 }
+			}
+			else = {
+				province_event = { id = awu_honolulu_ant.11 days = 365 }
+			}
+		}
+	}
+}
+
+# =============================================================================
+# awu_honolulu_ant.20 - Small County-Liberation Revolt Spawner (Province Scope)
+# =============================================================================
+province_event = {
+	id = awu_honolulu_ant.20
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_province_flag = awu_hon_santos_revolted
+		add_province_modifier = {
+			name = awu_santos_fervor_county
+			years = 3
+		}
+		save_event_target_as = awu_santos_revolt_prov
+
+		create_character = {
+			random_traits = yes
+			dynasty = none
+			religion = revuelta_de_santos
+			culture = ROOT
+			female = no
+			age = 31
+			attributes = {
+				martial = 8
+				learning = 7
+			}
+			trait = zealous
+			trait = brave
+			trait = skilled_tactician
+		}
+
+		new_character = {
+			save_event_target_as = awu_santos_rebel_leader
+			set_character_flag = awu_santos_honolulu_revolter
+
+			create_title = {
+				tier = DUKE
+				landless = yes
+				temporary = yes
+				rebel = yes
+				culture = ROOT
+				name = "AWU_SANTOS_HONOLULU_REBEL_TITLE"
+				holder = THIS
+			}
+
+			wealth = 100
+
+			# Spawn a small, authentic county-uprising zealot force (~950-1,350 men)
+			random_list = {
+				34 = {
+					spawn_unit = {
+						province = ROOT
+						home = ROOT
+						owner = THIS
+						troops = {
+							light_infantry = { 650 650 }
+							archers = { 200 200 }
+							heavy_infantry = { 100 100 }
+						}
+						attrition = 0.5
+						cannot_inherit = yes
+						disband_on_peace = yes
+					}
+				}
+				33 = {
+					spawn_unit = {
+						province = ROOT
+						home = ROOT
+						owner = THIS
+						troops = {
+							light_infantry = { 750 750 }
+							archers = { 250 250 }
+							heavy_infantry = { 150 150 }
+						}
+						attrition = 0.5
+						cannot_inherit = yes
+						disband_on_peace = yes
+					}
+				}
+				33 = {
+					spawn_unit = {
+						province = ROOT
+						home = ROOT
+						owner = THIS
+						troops = {
+							light_infantry = { 850 850 }
+							archers = { 300 300 }
+							heavy_infantry = { 200 200 }
+						}
+						attrition = 0.5
+						cannot_inherit = yes
+						disband_on_peace = yes
+					}
+				}
+			}
+
+			# Declare single-county liberation war against top liege (Antillean Emperor)
+			ROOT = {
+				owner = {
+					top_liege = {
+						reverse_war = {
+							target = PREVPREVPREV
+							casus_belli = awu_santos_honolulu_revolt
+							thirdparty_title = ROOT
+						}
+						reverse_opinion = {
+							who = PREVPREVPREV
+							modifier = opinion_evil_tyrant
+						}
+					}
+				}
+			}
+		}
+
+		# Notify the Antillean Emperor and, if human and distinct, the local county holder
+		owner = {
+			top_liege = {
+				character_event = { id = awu_honolulu_ant.21 }
+			}
+			if = {
+				limit = {
+					ai = no
+					top_liege = {
+						NOT = { character = PREV }
+					}
+				}
+				character_event = { id = awu_honolulu_ant.21 }
+			}
+		}
+	}
+}
+
+# =============================================================================
+# awu_honolulu_ant.21 - Notification of Local Revuelta de los Santos Uprising
+# =============================================================================
+character_event = {
+	id = awu_honolulu_ant.21
+	title = EVTNAME_awu_honolulu_ant_21
+	desc = EVTDESC_awu_honolulu_ant_21
+	picture = GFX_evt_heretic
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_honolulu_ant_21
+	}
+}
+
+# =============================================================================
+# awu_honolulu_ant.99 - Honolulu Fervor Ebbs (Resolution Narrative)
+# =============================================================================
+narrative_event = {
+	id = awu_honolulu_ant.99
+	title = EVTNAME_awu_honolulu_ant_99
+	desc = EVTDESC_awu_honolulu_ant_99
+	picture = GFX_evt_awu_amsoc_havana_cathedral
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = awu_honolulu_antilles_crisis_active
+	}
+
+	immediate = {
+		clr_global_flag = awu_honolulu_antilles_crisis_active
+	}
+
+	option = {
+		name = EVTOPTA_awu_honolulu_ant_99
+		prestige = 100
+		piety = 50
+	}
+}

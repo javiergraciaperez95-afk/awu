@@ -1,0 +1,391 @@
+# ============================================================================
+# A World Unmade - 5 Custom Elective Succession Voting Rules
+# ROOT = Voter, FROM = Candidate, FROMFROM = Title, FROMFROMFROM = Ruler's pick
+# ============================================================================
+
+# 1. POLITBURO CENTRAL COMMITTEE ELECTIVE (Vanguard Party-State)
+ateoe_politburo_elective = {
+	elector_selection = {
+		days = -5
+		additive_modifier = {
+			value = 30
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 15
+			vassal_of = FROMFROM
+			OR = {
+				has_job_title = job_chancellor
+				has_job_title = job_marshal
+				has_job_title = job_treasurer
+				has_job_title = job_spymaster
+				has_job_title = job_spiritual
+				has_minor_title = title_ateoe_gc_vanguard_cadre
+				has_minor_title = title_ateoe_gc_vanguard_security
+				has_minor_title = title_ateoe_go_vanguard_planner
+			}
+		}
+		additive_modifier = {
+			value = 10
+			vassal_of = FROMFROM
+			higher_real_tier_than = COUNT
+		}
+	}
+	elector_vote_strength = {
+		days = 1
+		additive_modifier = {
+			value = 3
+			localisation_key = tooltip_ateoe_vote_general_secretary
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_commissar
+			OR = {
+				has_minor_title = title_ateoe_gc_vanguard_cadre
+				has_minor_title = title_ateoe_gc_vanguard_security
+				has_minor_title = title_ateoe_go_vanguard_planner
+			}
+		}
+		additive_modifier = {
+			value = 1
+			localisation_key = tooltip_ateoe_vote_senior_cadre
+			higher_real_tier_than = DUKE
+		}
+	}
+	candidate_trigger = {
+		NOT = { character = FROM }
+		FROM = {
+			is_adult = yes
+			is_theocracy = no
+			OR = {
+				is_close_relative = ROOT
+				vassal_of = ROOT_FROMFROM
+				has_minor_title = title_ateoe_gc_vanguard_cadre
+				has_minor_title = title_ateoe_gc_vanguard_security
+				has_minor_title = title_ateoe_go_vanguard_planner
+			}
+		}
+	}
+	candidate_vote_score = {
+		days = 1
+		additive_modifier = {
+			value = 35
+			localisation_key = tooltip_ateoe_cand_party_heir
+			FROM = { character = ROOT_FROMFROMFROM }
+			FROMFROM = { holder_scope = { reverse_opinion = { who = ROOT value = 10 } } }
+		}
+		additive_modifier = {
+			value = 25
+			localisation_key = tooltip_ateoe_cand_zealous_cadre
+			FROM = { trait = zealous }
+		}
+		additive_modifier = {
+			value = 20
+			localisation_key = tooltip_ateoe_cand_iron_discipline
+			FROM = { OR = { martial = 14 intrigue = 14 } }
+		}
+		additive_modifier = {
+			value = 15
+			localisation_key = tooltip_ateoe_cand_commissar_veteran
+			FROM = {
+				OR = {
+					has_minor_title = title_ateoe_gc_vanguard_cadre
+					has_minor_title = title_ateoe_gc_vanguard_security
+					has_minor_title = title_ateoe_go_vanguard_planner
+				}
+			}
+		}
+		additive_modifier = {
+			value = 20
+			localisation_key = tooltip_ateoe_cand_bloodline_cult
+			FROMFROM = { has_law = vanguard_cadre_law_3 }
+			FROMFROM = { holder_scope = { is_close_relative = ROOT_FROM } }
+		}
+		additive_modifier = {
+			value = -35
+			localisation_key = tooltip_ateoe_cand_unreliable
+			FROM = { OR = { trait = slothful trait = cynical trait = craven } }
+		}
+	}
+}
+
+# 2. FIVE-YUAN NATIONAL ASSEMBLY ELECTIVE (Five-Yuan Republic)
+ateoe_five_yuan_elective = {
+	elector_selection = {
+		days = -5
+		additive_modifier = {
+			value = 25
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 15
+			vassal_of = FROMFROM
+			OR = {
+				higher_real_tier_than = COUNT
+				has_minor_title = title_ateoe_yushitai_censor
+				has_job_title = job_chancellor
+				has_job_title = job_treasurer
+			}
+		}
+	}
+	elector_vote_strength = {
+		days = 1
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_president
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_control_censor
+			has_minor_title = title_ateoe_yushitai_censor
+		}
+		additive_modifier = {
+			value = 1
+			localisation_key = tooltip_ateoe_vote_scholar_delegate
+			learning = 14
+		}
+	}
+	candidate_trigger = {
+		NOT = { character = FROM }
+		FROM = {
+			is_adult = yes
+			is_theocracy = no
+			OR = {
+				vassal_of = ROOT_FROMFROM
+				is_close_relative = ROOT
+				has_minor_title = title_ateoe_yushitai_censor
+			}
+		}
+	}
+	candidate_vote_score = {
+		days = 1
+		additive_modifier = {
+			value = 25
+			localisation_key = tooltip_ateoe_cand_exam_scholar
+			FROM = { OR = { learning = 14 stewardship = 14 trait = scholar } }
+		}
+		additive_modifier = {
+			value = 25
+			localisation_key = tooltip_ateoe_cand_just_statesman
+			FROM = { OR = { trait = just trait = diligent } }
+		}
+		additive_modifier = {
+			value = 20
+			localisation_key = tooltip_ateoe_cand_diplomatic_consensus
+			FROM = { diplomacy = 14 }
+		}
+		additive_modifier = {
+			value = 15
+			localisation_key = tooltip_ateoe_cand_party_heir
+			FROM = { character = ROOT_FROMFROMFROM }
+			FROMFROM = { holder_scope = { reverse_opinion = { who = ROOT value = 25 } } }
+		}
+		additive_modifier = {
+			value = -40
+			localisation_key = tooltip_ateoe_cand_tyrant_rejected
+			FROM = { OR = { trait = cruel trait = arbitrary trait = kinslayer } }
+		}
+	}
+}
+
+# 3. LABRANG & KASHAG MONASTIC ELECTIVE (Chosi Nyidren - Dynasty-Safe Tanistry)
+ateoe_labrang_elective = {
+	elector_selection = {
+		days = -5
+		additive_modifier = {
+			value = 25
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 15
+			vassal_of = FROMFROM
+			OR = {
+				is_theocracy = yes
+				higher_real_tier_than = COUNT
+				has_job_title = job_spiritual
+			}
+		}
+	}
+	elector_vote_strength = {
+		days = 1
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_regent
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_abbot
+			OR = { is_theocracy = yes has_job_title = job_spiritual }
+		}
+	}
+	candidate_trigger = {
+		NOT = { character = FROM }
+		FROMFROM = { holder_scope = { dynasty = FROM } }
+		FROM = {
+			OR = { is_adult = yes age = 6 }
+		}
+	}
+	candidate_vote_score = {
+		days = 1
+		additive_modifier = {
+			value = 30
+			localisation_key = tooltip_ateoe_cand_pious_tulku
+			FROM = { OR = { learning = 14 piety = 300 trait = theologian } }
+		}
+		additive_modifier = {
+			value = 25
+			localisation_key = tooltip_ateoe_cand_virtuous_lama
+			FROM = { OR = { trait = humble trait = patient trait = charitable trait = erudite } }
+		}
+		additive_modifier = {
+			value = 20
+			localisation_key = tooltip_ateoe_cand_endorsed_incarnation
+			FROM = { character = ROOT_FROMFROMFROM }
+		}
+		additive_modifier = {
+			value = -40
+			localisation_key = tooltip_ateoe_cand_impious_sin
+			FROM = { OR = { trait = cynical trait = cruel trait = wroth } }
+		}
+	}
+}
+
+# 4. COSSACK KRUG ELECTIVE (Cossack Voisko)
+ateoe_krug_elective = {
+	elector_selection = {
+		days = -5
+		additive_modifier = {
+			value = 25
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 15
+			vassal_of = FROMFROM
+			OR = {
+				higher_real_tier_than = BARON
+				has_minor_title = title_commander
+				has_job_title = job_marshal
+			}
+		}
+	}
+	elector_vote_strength = {
+		days = 1
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_ataman
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_starshyna_commander
+			OR = { has_minor_title = title_commander has_job_title = job_marshal martial = 15 }
+		}
+	}
+	candidate_trigger = {
+		NOT = { character = FROM }
+		FROM = {
+			is_adult = yes
+			is_theocracy = no
+			OR = {
+				vassal_of = ROOT_FROMFROM
+				is_close_relative = ROOT
+				has_minor_title = title_commander
+			}
+		}
+	}
+	candidate_vote_score = {
+		days = 1
+		additive_modifier = {
+			value = 35
+			localisation_key = tooltip_ateoe_cand_battle_ataman
+			FROM = { martial = 15 }
+		}
+		additive_modifier = {
+			value = 25
+			localisation_key = tooltip_ateoe_cand_brave_rider
+			FROM = { OR = { trait = brave trait = brilliant_strategist trait = skilled_tactician trait = duelist } }
+		}
+		additive_modifier = {
+			value = 20
+			localisation_key = tooltip_ateoe_cand_veteran_prestige
+			FROM = { prestige = 500 }
+		}
+		additive_modifier = {
+			value = -50
+			localisation_key = tooltip_ateoe_cand_craven_rejected
+			FROM = { OR = { trait = craven trait = weak trait = feeble } }
+		}
+	}
+}
+
+# 5. OUTBACK PARLIAMENT & GRAND FONO ELECTIVE (Frontier Assembly)
+ateoe_fono_assembly_elective = {
+	elector_selection = {
+		days = -5
+		additive_modifier = {
+			value = 25
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 15
+			vassal_of = FROMFROM
+			higher_real_tier_than = BARON
+		}
+	}
+	elector_vote_strength = {
+		days = 1
+		additive_modifier = {
+			value = 2
+			localisation_key = tooltip_ateoe_vote_speaker
+			FROMFROM = { holder_scope = { character = ROOT } }
+		}
+		additive_modifier = {
+			value = 1
+			localisation_key = tooltip_ateoe_vote_orator_delegate
+			diplomacy = 14
+		}
+	}
+	candidate_trigger = {
+		NOT = { character = FROM }
+		FROM = {
+			is_adult = yes
+			is_theocracy = no
+			OR = {
+				vassal_of = ROOT_FROMFROM
+				is_close_relative = ROOT
+			}
+		}
+	}
+	candidate_vote_score = {
+		days = 1
+		additive_modifier = {
+			value = 30
+			localisation_key = tooltip_ateoe_cand_silver_orator
+			FROM = { diplomacy = 14 }
+		}
+		additive_modifier = {
+			value = 25
+			localisation_key = tooltip_ateoe_cand_fair_steward
+			FROM = { OR = { stewardship = 14 trait = just trait = gregarious } }
+		}
+		additive_modifier = {
+			value = 35
+			localisation_key = tooltip_ateoe_cand_party_heir
+			FROMFROM = { holder_scope = { dynasty = FROM } }
+		}
+		additive_modifier = {
+			value = 15
+			localisation_key = tooltip_ateoe_cand_party_heir
+			FROM = { character = ROOT_FROMFROMFROM }
+			FROMFROM = { holder_scope = { reverse_opinion = { who = ROOT value = 20 } } }
+		}
+		additive_modifier = {
+			value = -35
+			localisation_key = tooltip_ateoe_cand_tyrant_rejected
+			FROM = { OR = { trait = cruel trait = arbitrary trait = shy } }
+		}
+	}
+}

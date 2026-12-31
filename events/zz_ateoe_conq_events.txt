@@ -1,0 +1,1697 @@
+# A World Unmade - Great Conquerors / Scourges, core (zz_ateoe_conq_*).
+#   1   hidden yearly tick: clock, cooldown, 5 year sanity check, roll for a new Scourge (about 1 in 12 a year)
+#   10  war engine (on the Scourge, self-chaining every 11-22 months): war + fear + bonus troops every ~2 years
+#   11  generic notice to a PLAYER who is attacked; 12 clears its cooldown flag
+#   20  heir inherits from a Scourge (modifier, fallback collapse)
+#   21  on_death: Scourge dies, the Rotura runs while his realm is still intact
+#   30  30 year safety collapse
+#   22  on_death: a lieutenant dies (loss)  23  lieutenant check every ~4 months (prisoner elsewhere = loss)
+#   24  narrative: A Pillar Falls  25  narrative: The Spine Breaks (all lost)  26  hidden: early Rotura
+#   40  War of the Successors (per living lieutenant)  41  narrative: War of the Successors
+#   70  posture decision for players: submit / resist / profit / stay out
+
+namespace = ateoe_conq
+
+# Yearly tick. Fired from on_yearly_pulse for every character, so the first line is a global flag check.
+character_event = {
+	id = ateoe_conq.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			NOT = { has_global_flag = ateoe_conq_tick }
+			had_global_flag = { flag = ateoe_conq_tick days = 365 }
+		}
+	}
+
+	immediate = {
+		clr_global_flag = ateoe_conq_tick
+		set_global_flag = ateoe_conq_tick
+		# the clock: a few calm years for the player
+		if = {
+			limit = { NOT = { has_global_flag = ateoe_conq_clock } }
+			set_global_flag = ateoe_conq_clock
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_flag = ateoe_conq_ready }
+				had_global_flag = { flag = ateoe_conq_clock days = 1095 }
+			}
+			set_global_flag = ateoe_conq_ready
+		}
+		# the cooldown after a Rotura lasts 8 years (enough recovery while ensuring multiple Conquerors per campaign)
+		if = {
+			limit = {
+				has_global_flag = ateoe_conq_cooldown
+				had_global_flag = { flag = ateoe_conq_cooldown days = 2920 }
+			}
+			clr_global_flag = ateoe_conq_cooldown
+			clr_global_flag = ateoe_conq_wait_start
+			set_global_flag = ateoe_conq_wait_start
+		}
+		# sanity every 3 years: an active Scourge that is gone or landless frees the slot immediately without false cooldown
+		if = {
+			limit = {
+				has_global_flag = ateoe_conq_active
+				had_global_flag = { flag = ateoe_conq_active days = 1095 }
+				OR = {
+					NOT = { has_global_flag = ateoe_conq_sanity }
+					had_global_flag = { flag = ateoe_conq_sanity days = 1095 }
+				}
+			}
+			clr_global_flag = ateoe_conq_sanity
+			set_global_flag = ateoe_conq_sanity
+			if = {
+				limit = {
+					NOT = {
+						any_playable_ruler = {
+							ateoe_conq_story_char_live = yes
+							is_ruler = yes
+						}
+					}
+				}
+				clr_global_flag = ateoe_conq_active
+				clr_global_flag = ateoe_conq_wait_start
+				set_global_flag = ateoe_conq_wait_start
+			}
+		}
+		# save-compat & belt-and-suspenders: deduplicate clones, ensure 30d vitality + story watchdog and 180d dynasty/war pulses
+		ateoe_conq_dedup_effect = yes
+		any_playable_ruler = {
+			limit = { ateoe_conq_story_char_live = yes }
+			set_global_flag = ateoe_conq_active
+			ateoe_conq_vitality_cleanse_effect = yes
+			ateoe_conq_story_watchdog_effect = yes
+			if = {
+				limit = {
+					ateoe_conq_is_active_scourge = yes
+					NOT = { has_character_flag = ateoe_conq_dyn_on }
+				}
+				set_character_flag = ateoe_conq_dyn_on
+				character_event = { id = ateoe_conq.16 days = 30 }
+			}
+		}
+		# start wait timer once ready & eligible
+		if = {
+			limit = {
+				has_global_flag = ateoe_conq_ready
+				NOT = { has_global_flag = ateoe_conq_active }
+				NOT = { has_global_flag = ateoe_conq_cooldown }
+				NOT = { has_global_flag = ateoe_conq_wait_start }
+			}
+			set_global_flag = ateoe_conq_wait_start
+		}
+		# roll for a new Scourge: 20%/year random chance + 100% pity timer after 8 years eligible (guarantees spawns every campaign!)
+		if = {
+			limit = {
+				has_global_flag = ateoe_conq_ready
+				NOT = { has_global_flag = ateoe_conq_active }
+				NOT = { has_global_flag = ateoe_conq_cooldown }
+			}
+			if = {
+				limit = {
+					had_global_flag = { flag = ateoe_conq_wait_start days = 2920 }
+				}
+				clr_global_flag = ateoe_conq_wait_start
+				ateoe_conq_pick_effect = yes
+			}
+			else = {
+				random = {
+					chance = 20
+					clr_global_flag = ateoe_conq_wait_start
+					ateoe_conq_pick_effect = yes
+				}
+			}
+		}
+	}
+}
+
+# War engine. ROOT = the Scourge.
+character_event = {
+	id = ateoe_conq.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+	ai = yes
+	trigger = {
+		ateoe_conq_is_active_scourge = yes
+		ai = yes
+	}
+
+	immediate = {
+		ateoe_conq_vitality_cleanse_effect = yes
+		ateoe_conq_ensure_land_effect = yes
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_character_flag = ateoe_conq_war_engine_ping }
+					had_character_flag = { flag = ateoe_conq_war_engine_ping days = 85 }
+				}
+			}
+			clr_character_flag = ateoe_conq_war_engine_ping
+			set_character_flag = ateoe_conq_war_engine_ping
+			character_event = { id = ateoe_conq.10 days = 90 random = 30 }
+		}
+		save_event_target_as = ateoe_conq_boss
+		capital_scope = { save_event_target_as = ateoe_conq_cap }
+		# realm stability (treasury + auto-distribute excess demesne) and conquest tier
+		ateoe_conq_manage_realm_effect = yes
+		ateoe_conq_tier_effect = yes
+		# ensure maritime Scourges always have a permanent war fleet
+		if = {
+			limit = {
+				OR = {
+					has_character_flag = ateoe_conq_sanmin
+					has_character_flag = ateoe_conq_canoe
+					has_character_flag = ateoe_conq_kim
+					has_character_flag = ateoe_conq_kelly
+					has_character_flag = ateoe_conq_otter
+				}
+				NOT = { has_character_flag = ateoe_conq_has_fleet }
+			}
+			set_character_flag = ateoe_conq_has_fleet
+			spawn_fleet = {
+				province = closest
+				owner = THIS
+				earmark = ateoe_conq_fleet
+				cannot_inherit = yes
+				disband_on_peace = no
+				troops = {
+					galleys = { 600 600 }
+				}
+			}
+		}
+		# Inland Scourges (Parma, Deer, Madan): once any reaches a coast, spawn 600 galleys
+		if = {
+			limit = {
+				OR = {
+					has_character_flag = ateoe_conq_parma
+					has_character_flag = ateoe_conq_deer
+					has_character_flag = ateoe_conq_madan
+				}
+				any_realm_province = { is_coastal = yes }
+				NOT = { has_character_flag = ateoe_conq_parma_fleet }
+			}
+			set_character_flag = ateoe_conq_parma_fleet
+			set_character_flag = ateoe_conq_has_fleet
+			spawn_fleet = {
+				province = closest
+				owner = THIS
+				earmark = ateoe_conq_fleet
+				cannot_inherit = yes
+				disband_on_peace = no
+				troops = {
+					galleys = { 600 600 }
+				}
+			}
+		}
+		# White Stag milestone: the first time she reaches salt water
+		if = {
+			limit = {
+				has_character_flag = ateoe_conq_deer
+				NOT = { has_global_flag = ateoe_conq_deer_saw_sea }
+				NOT = { has_character_flag = ateoe_conq_deer_sea_fired }
+				any_realm_province = { is_coastal = yes }
+			}
+			set_character_flag = ateoe_conq_deer_sea_fired
+			character_event = { id = ateoe_conq_deer.19 }
+		}
+		# the neighbours fear him; a player who first borders him is offered a posture
+		any_neighbor_independent_ruler = {
+			if = {
+				limit = { NOT = { ateoe_conq_story_char_live = yes } }
+				add_character_modifier = { name = ateoe_conq_fear years = 3 }
+			}
+			if = {
+				limit = { ateoe_conq_posture_candidate = yes }
+				narrative_event = { id = ateoe_conq.70 days = 10 }
+			}
+		}
+		# Front-line reinforcements every 2 years if below continental strength (capped at 90,000; Second Otter up to 165,000 with double wave)
+		if = {
+			limit = {
+				NOT = { has_character_modifier = ateoe_conq_reinforce_cd }
+				OR = {
+					NOT = { realm_levies = 90000 }
+					AND = {
+						has_character_flag = ateoe_conq_otter
+						NOT = { realm_levies = 165000 }
+					}
+				}
+			}
+			add_character_modifier = { name = ateoe_conq_reinforce_cd years = 2 hidden = yes }
+			if = {
+				limit = {
+					war = yes
+					any_realm_province = {
+						any_neighbor_province = {
+							owner = { war_with = ROOT }
+						}
+					}
+				}
+				random_realm_province = {
+					limit = {
+						any_neighbor_province = {
+							owner = { war_with = ROOT }
+						}
+					}
+					save_event_target_as = ateoe_conq_reinf_prov
+				}
+			}
+			else = {
+				event_target:ateoe_conq_cap = { save_event_target_as = ateoe_conq_reinf_prov }
+			}
+			spawn_unit = {
+				province = event_target:ateoe_conq_reinf_prov
+				home = event_target:ateoe_conq_cap
+				owner = THIS
+				troops = {
+					heavy_infantry = { 6000 6000 }
+					light_cavalry = { 4500 4500 }
+					horse_archers = { 2500 2500 }
+					pikemen = { 2500 2500 }
+					archers = { 2500 2500 }
+				}
+				earmark = ateoe_conq_troops
+				attrition = 0
+				cannot_inherit = yes
+				disband_on_peace = no
+				maintenance_multiplier = 0
+				reinforces = yes
+			}
+			if = {
+				limit = { has_character_flag = ateoe_conq_otter }
+				spawn_unit = {
+					province = event_target:ateoe_conq_reinf_prov
+					home = event_target:ateoe_conq_cap
+					owner = THIS
+					troops = {
+						heavy_infantry = { 6000 6000 }
+						light_cavalry = { 4500 4500 }
+						horse_archers = { 2500 2500 }
+						pikemen = { 2500 2500 }
+						archers = { 2500 2500 }
+					}
+					earmark = ateoe_conq_troops
+					attrition = 0
+					cannot_inherit = yes
+					disband_on_peace = no
+					maintenance_multiplier = 0
+					reinforces = yes
+				}
+			}
+		}
+
+		# Multi-front continental blitz: 2/3/4 wars standard; Second Otter pushes 3/5/6 concurrent fronts!
+		set_variable = { which = ateoe_conq_off_wars value = 0 }
+		any_war = {
+			limit = {
+				attacker = { character = ROOT }
+			}
+			ROOT = { change_variable = { which = ateoe_conq_off_wars value = 1 } }
+		}
+		if = {
+			limit = {
+				is_alive = yes
+				OR = {
+					NOT = { check_variable = { which = ateoe_conq_off_wars value = 2 } }
+					AND = {
+						realm_size = 40
+						NOT = { check_variable = { which = ateoe_conq_off_wars value = 3 } }
+					}
+					AND = {
+						realm_size = 140
+						NOT = { check_variable = { which = ateoe_conq_off_wars value = 4 } }
+					}
+					AND = {
+						has_character_flag = ateoe_conq_otter
+						NOT = { check_variable = { which = ateoe_conq_off_wars value = 3 } }
+					}
+					AND = {
+						has_character_flag = ateoe_conq_otter
+						realm_size = 40
+						NOT = { check_variable = { which = ateoe_conq_off_wars value = 5 } }
+					}
+					AND = {
+						has_character_flag = ateoe_conq_otter
+						realm_size = 120
+						NOT = { check_variable = { which = ateoe_conq_off_wars value = 6 } }
+					}
+				}
+			}
+			ateoe_conq_find_target_effect = yes
+			if = {
+				limit = { has_character_flag = ateoe_conq_has_target }
+				clr_character_flag = ateoe_conq_has_target
+				unsafe_war = {
+					target = event_target:ateoe_conq_target
+					casus_belli = ateoe_conq_cb
+					thirdparty_title = event_target:ateoe_conq_prize
+					tier = KING
+				}
+				# uprisings, landings, blitz
+				ateoe_conq_type_raid_effect = yes
+				# only players being attacked hear of it
+				event_target:ateoe_conq_target = {
+					if = {
+						limit = { ai = no }
+						narrative_event = { id = ateoe_conq.11 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Generic notice for a player who is attacked. ROOT = player, FROM = the Scourge.
+narrative_event = {
+	id = ateoe_conq.11
+	title = ateoe_conq_11_title
+	desc = ateoe_conq_11_desc
+	picture = GFX_evt_ateoe_conq_scourge_battle
+	border = GFX_event_narrative_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		NOT = { has_character_flag = ateoe_conq_warned }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_warned
+		character_event = { id = ateoe_conq.12 days = 1095 }
+	}
+
+	option = {
+		name = ateoe_conq_11_a
+	}
+}
+
+character_event = {
+	id = ateoe_conq.12
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		clr_character_flag = ateoe_conq_warned
+	}
+}
+
+# 30-day Vitality & Story Chain Watchdog: deduplicates clones, keeps every active Conqueror immune to disease/prison/death
+# until the Rotura, grants missing titular Empires, and automatically resumes any stalled 16-chapter story chain.
+character_event = {
+	id = ateoe_conq.15
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+	trigger = {
+		is_alive = yes
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+		OR = {
+			ateoe_conq_story_char_live = yes
+			trait = ateoe_conq_destiny
+		}
+	}
+
+	immediate = {
+		ateoe_conq_dedup_effect = yes
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_collapsed } }
+			ateoe_conq_vitality_cleanse_effect = yes
+			ateoe_conq_story_watchdog_effect = yes
+			# Self-heal war engine (.10) if a crowned AI Scourge ever drops its chain
+			if = {
+				limit = {
+					ai = yes
+					has_character_flag = ateoe_conq_crowned
+					OR = {
+						NOT = { has_character_flag = ateoe_conq_war_engine_ping }
+						had_character_flag = { flag = ateoe_conq_war_engine_ping days = 120 }
+					}
+				}
+				clr_character_flag = ateoe_conq_war_engine_ping
+				character_event = { id = ateoe_conq.10 days = 5 }
+			}
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_character_flag = ateoe_conq_watchdog_ping }
+						had_character_flag = { flag = ateoe_conq_watchdog_ping days = 85 }
+					}
+				}
+				clr_character_flag = ateoe_conq_watchdog_ping
+				set_character_flag = ateoe_conq_watchdog_ping
+				character_event = { id = ateoe_conq.15 days = 90 }
+			}
+		}
+	}
+}
+
+# 180-day Dynastic Marriage & Heir Pulse: guarantees every crowned Conqueror marries (matrilineally for Deer)
+# and produces 2-3 legitimate heirs so all 8 unique Bloodlines endure on the map after the Rotura.
+character_event = {
+	id = ateoe_conq.16
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		ateoe_conq_is_active_scourge = yes
+	}
+
+	immediate = {
+		# 1. Guarantee marriage (matrilineal for female Kazakh Conqueror Deer; patrilineal for the 7 male Conquerors)
+		if = {
+			limit = { is_female = yes }
+			if = {
+				limit = {
+					is_married = yes
+					is_married_matrilineally = no
+				}
+				spouse = { save_event_target_as = ateoe_conq_fix_husb }
+				remove_spouse = event_target:ateoe_conq_fix_husb
+				event_target:ateoe_conq_fix_husb = {
+					add_spouse_matrilineal = ROOT
+				}
+			}
+			else_if = {
+				limit = { is_married = no }
+				create_character = {
+					random_traits = no
+					dynasty = random
+					female = no
+					age = 22
+					culture = ROOT
+					religion = ROOT
+					trait = strong
+					trait = brave
+					trait = lustful
+					trait = tough_soldier
+					attributes = { martial = 10 diplomacy = 7 stewardship = 6 intrigue = 5 learning = 5 }
+				}
+				new_character = {
+					add_spouse_matrilineal = ROOT
+				}
+			}
+			# Ensure natural matrilineal heirs (up to 3 living children, spaced every 3 years)
+			if = {
+				limit = {
+					is_married = yes
+					is_pregnant = no
+					NOT = { num_of_children = 3 }
+					NOT = { has_character_modifier = ateoe_conq_heir_cd }
+				}
+				spouse = {
+					if = {
+						limit = { is_alive = yes }
+						ROOT = {
+							impregnate = PREV
+							add_character_modifier = { name = ateoe_conq_heir_cd years = 3 hidden = yes }
+						}
+					}
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					is_married = no
+					NAND = {
+						has_character_flag = ateoe_conq_stg_13
+						any_child = { is_alive = yes }
+					}
+				}
+				create_character = {
+					random_traits = no
+					dynasty = random
+					female = yes
+					age = 21
+					culture = ROOT
+					religion = ROOT
+					trait = fair
+					trait = kind
+					trait = lustful
+					trait = charismatic_negotiator
+					attributes = { diplomacy = 9 stewardship = 8 martial = 5 intrigue = 6 learning = 6 }
+				}
+				new_character = {
+					add_spouse = ROOT
+				}
+			}
+			# Ensure natural patrilineal heirs (up to 3 living children, spaced every 3 years)
+			if = {
+				limit = {
+					is_married = yes
+					NOT = { num_of_children = 3 }
+					NOT = { has_character_modifier = ateoe_conq_heir_cd }
+					any_spouse = {
+						is_alive = yes
+						is_pregnant = no
+						NOT = { age = 43 }
+					}
+				}
+				random_spouse = {
+					limit = {
+						is_alive = yes
+						is_pregnant = no
+						NOT = { age = 43 }
+					}
+					impregnate = ROOT
+				}
+				add_character_modifier = { name = ateoe_conq_heir_cd years = 3 hidden = yes }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_character_flag = ateoe_conq_heir_pulse_ping }
+					had_character_flag = { flag = ateoe_conq_heir_pulse_ping days = 150 }
+				}
+			}
+			clr_character_flag = ateoe_conq_heir_pulse_ping
+			set_character_flag = ateoe_conq_heir_pulse_ping
+			character_event = { id = ateoe_conq.16 days = 180 }
+		}
+	}
+}
+
+# An heir inherits from the Scourge. ROOT = heir, FROM = title, FROMFROM = the dead Scourge.
+character_event = {
+	id = ateoe_conq.20
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		FROMFROM = {
+			OR = {
+				has_character_flag = ateoe_conq_scourge
+				has_character_flag = ateoe_conq_crowned
+			}
+			is_alive = no
+		}
+		FROM = {
+			OR = {
+				tier = DUKE
+				tier = KING
+				tier = EMPEROR
+			}
+		}
+		NOT = { has_character_modifier = ateoe_conq_broken_empire }
+	}
+
+	immediate = {
+		FROMFROM = { save_event_target_as = ateoe_conq_fallen }
+		# fallback: normally the Rotura already ran in event 21
+		ateoe_conq_collapse_effect = yes
+		if = {
+			limit = { NOT = { has_character_modifier = ateoe_conq_broken_empire } }
+			add_character_modifier = { name = ateoe_conq_broken_empire years = 10 }
+		}
+	}
+}
+
+# on_death. ROOT = the dying character, his titles and vassals are still his: the Rotura runs now.
+character_event = {
+	id = ateoe_conq.21
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_character_flag = ateoe_conq_scourge
+			has_character_flag = ateoe_conq_crowned
+		}
+		NOT = { has_character_flag = ateoe_conq_collapsed }
+	}
+
+	immediate = {
+		ateoe_conq_collapse_effect = yes
+	}
+}
+
+# 30 year safety. ROOT = the Scourge.
+character_event = {
+	id = ateoe_conq.30
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		ateoe_conq_is_active_scourge = yes
+	}
+
+	immediate = {
+		ateoe_conq_collapse_effect = yes
+		remove_trait = ateoe_conq_destiny
+		death = { death_reason = death_natural }
+	}
+}
+
+# A lieutenant dies. ROOT = the dying character.
+character_event = {
+	id = ateoe_conq.22
+	hide_window = yes
+	is_triggered_only = yes
+
+	has_character_flag = ateoe_conq_lieutenant
+	trigger = {
+		has_character_flag = ateoe_conq_lieutenant
+		NOT = { has_character_flag = ateoe_conq_lt_gone }
+	}
+
+	immediate = {
+		ateoe_conq_lt_lost_effect = yes
+	}
+}
+
+# A lieutenant is checked every ~4 months: a prisoner of anyone but the Scourge is lost. ROOT = the lieutenant.
+character_event = {
+	id = ateoe_conq.23
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_flag = ateoe_conq_lieutenant
+		NOT = { has_character_flag = ateoe_conq_lt_gone }
+		is_alive = yes
+		ateoe_conq_lt_serves_trigger = yes
+	}
+
+	immediate = {
+		if = {
+			limit = { ateoe_conq_lt_lost_trigger = yes }
+			ateoe_conq_lt_lost_effect = yes
+		}
+		else = {
+			character_event = { id = ateoe_conq.23 days = 90 random = 60 }
+		}
+	}
+}
+
+# A Pillar Falls. ROOT = player, FROM = the Scourge, global target ateoe_conq_lt_fallen.
+narrative_event = {
+	id = ateoe_conq.24
+	title = ateoe_conq_24_title
+	desc = ateoe_conq_24_desc
+	picture = GFX_evt_ateoe_conq_scourge_battle
+	border = GFX_event_narrative_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+	}
+
+	option = {
+		name = ateoe_conq_24_a
+	}
+}
+
+# The Spine Breaks: every marshal is lost, the Rotura is near. ROOT = player, FROM = the Scourge.
+narrative_event = {
+	id = ateoe_conq.25
+	title = ateoe_conq_25_title
+	desc = ateoe_conq_25_desc
+	picture = GFX_evt_ateoe_conq_empty_horizon
+	border = GFX_event_narrative_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+	}
+
+	option = {
+		name = ateoe_conq_25_a
+	}
+}
+
+# Early Rotura. ROOT = the Scourge.
+character_event = {
+	id = ateoe_conq.26
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		ateoe_conq_is_active_scourge = yes
+	}
+
+	immediate = {
+		ateoe_conq_collapse_effect = yes
+	}
+}
+
+# War of the Successors: each independent successor (a lieutenant) attacks another one. ROOT = the successor.
+character_event = {
+	id = ateoe_conq.40
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_alive = yes
+		has_character_flag = ateoe_conq_diadochus
+		NOT = { has_character_flag = ateoe_conq_succ_try_3 }
+	}
+
+	immediate = {
+		if = {
+			limit = { has_character_flag = ateoe_conq_succ_try_2 }
+			set_character_flag = ateoe_conq_succ_try_3
+		}
+		else_if = {
+			limit = { has_character_flag = ateoe_conq_succ_try_1 }
+			set_character_flag = ateoe_conq_succ_try_2
+		}
+		else = {
+			set_character_flag = ateoe_conq_succ_try_1
+		}
+		clr_character_flag = ateoe_conq_has_target
+		random_independent_ruler = {
+			limit = {
+				has_character_flag = ateoe_conq_diadochus
+				is_alive = yes
+				NOT = { character = PREV }
+				NOT = { reverse_has_truce = PREV }
+				NOT = { war_with = PREV }
+				NOT = { is_allied_with = PREV }
+				is_within_diplo_range = PREV
+				any_demesne_title = { tier = COUNT }
+			}
+			save_event_target_as = ateoe_conq_succ_target
+			random_demesne_title = {
+				limit = { tier = COUNT }
+				save_event_target_as = ateoe_conq_succ_prize
+			}
+			PREV = { set_character_flag = ateoe_conq_has_target }
+		}
+		if = {
+			limit = { has_character_flag = ateoe_conq_has_target independent = yes }
+			clr_character_flag = ateoe_conq_has_target
+			war = {
+				target = event_target:ateoe_conq_succ_target
+				casus_belli = ateoe_conq_successor_cb
+				thirdparty_title = event_target:ateoe_conq_succ_prize
+			}
+			if = {
+				limit = { NOT = { has_global_flag = ateoe_conq_succ_told } }
+				set_global_flag = ateoe_conq_succ_told
+				any_player = { narrative_event = { id = ateoe_conq.41 } }
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = ateoe_conq_succ_try_3 } }
+			character_event = { id = ateoe_conq.40 days = 900 random = 400 }
+		}
+	}
+}
+
+# The War of the Successors, told to every player once. ROOT = player.
+narrative_event = {
+	id = ateoe_conq.41
+	title = ateoe_conq_41_title
+	desc = ateoe_conq_41_desc
+	picture = GFX_evt_council_quarrelling
+	border = GFX_event_narrative_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+	}
+
+	option = {
+		name = ateoe_conq_41_a
+	}
+}
+
+# POSTURE. A player is offered a stance toward the Scourge, once per Scourge. ROOT = player, FROM = the Scourge.
+# Never changes the Scourge's story: it only decides the player's own position, and is repaid at the Rotura.
+narrative_event = {
+	id = ateoe_conq.70
+	title = ateoe_conq_70_title
+	desc = ateoe_conq_70_desc
+	picture = GFX_evt_war_planning
+	portrait = FROM
+	border = GFX_event_narrative_frame_war
+
+	is_triggered_only = yes
+
+	trigger = {
+		ateoe_conq_posture_candidate = yes
+		has_global_flag = ateoe_conq_active
+		FROM = { ateoe_conq_is_active_scourge = yes }
+	}
+
+	immediate = {
+		set_character_flag = ateoe_conq_p_asked
+	}
+
+	# SUBMIT: tributary of the Scourge (pays, and is safe from his war engine)
+	option = {
+		name = ateoe_conq_70_a
+		prestige = -100
+		set_character_flag = ateoe_conq_p_submit
+		FROM = { make_tributary = { who = ROOT tributary_type = permanent } }
+	}
+
+	# RESIST: the Coalition
+	option = {
+		name = ateoe_conq_70_b
+		set_character_flag = ateoe_conq_coalition
+		add_character_modifier = { name = ateoe_conq_coalition_mod duration = -1 }
+		hidden_effect = {
+			any_independent_ruler = {
+				limit = {
+					has_character_flag = ateoe_conq_coalition
+					NOT = { character = ROOT }
+					is_within_diplo_range = ROOT
+				}
+				opinion = { who = ROOT modifier = ateoe_conq_coalition_bond years = 20 }
+				reverse_opinion = { who = ROOT modifier = ateoe_conq_coalition_bond years = 20 }
+			}
+			FROM = {
+				any_neighbor_independent_ruler = {
+					limit = {
+						ai = yes
+						NOT = { has_character_flag = ateoe_conq_coalition }
+						NOT = { character = ROOT }
+					}
+					set_character_flag = ateoe_conq_coalition
+					add_character_modifier = { name = ateoe_conq_coalition_mod duration = -1 }
+					opinion = { who = ROOT modifier = ateoe_conq_coalition_bond years = 20 }
+					reverse_opinion = { who = ROOT modifier = ateoe_conq_coalition_bond years = 20 }
+				}
+			}
+		}
+	}
+
+	# PROFIT: arms and ships for his armies
+	option = {
+		name = ateoe_conq_70_c
+		wealth = 300
+		set_character_flag = ateoe_conq_p_profit
+		add_character_modifier = { name = ateoe_conq_arms_profit duration = -1 }
+		hidden_effect = {
+			any_neighbor_independent_ruler = {
+				limit = { NOT = { character = ROOT } }
+				opinion = { who = ROOT modifier = ateoe_conq_arms_dealer years = 10 }
+			}
+		}
+	}
+
+	# STAY OUT
+	option = {
+		name = ateoe_conq_70_d
+	}
+}
+
+# Console launcher: "event ateoe_conq.50" lets the player force a Scourge to rise now (ignores clock and cooldown).
+character_event = {
+	id = ateoe_conq.50
+	desc = EVTDESC_ateoe_conq_50
+	picture = GFX_evt_war_planning
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_conq_50
+		trigger = { NOT = { has_global_flag = ateoe_conq_spawned_kim } NOT = { ateoe_conq_type_live_kim = yes } any_playable_ruler = { ai = yes ateoe_conq_kim_candidate_trigger = yes } }
+		clr_global_flag = ateoe_conq_cooldown
+		set_global_flag = ateoe_conq_ready
+		set_global_flag = ateoe_conq_active
+		set_global_flag = ateoe_conq_spawned_kim
+		set_global_flag = ateoe_conq_seen_kim
+		random_playable_ruler = {
+			limit = { ai = yes ateoe_conq_kim_candidate_trigger = yes }
+			character_event = { id = ateoe_conq_kim.1 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ateoe_conq_50
+		trigger = { NOT = { has_global_flag = ateoe_conq_spawned_sanmin } NOT = { ateoe_conq_type_live_sanmin = yes } any_playable_ruler = { ai = yes ateoe_conq_sanmin_candidate_trigger = yes } }
+		clr_global_flag = ateoe_conq_cooldown
+		set_global_flag = ateoe_conq_ready
+		set_global_flag = ateoe_conq_active
+		set_global_flag = ateoe_conq_spawned_sanmin
+		set_global_flag = ateoe_conq_seen_sanmin
+		random_playable_ruler = {
+			limit = { ai = yes ateoe_conq_sanmin_candidate_trigger = yes }
+			character_event = { id = ateoe_conq_sanmin.1 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ateoe_conq_50
+		trigger = { NOT = { has_global_flag = ateoe_conq_spawned_otter } NOT = { ateoe_conq_type_live_otter = yes } any_playable_ruler = { ai = yes ateoe_conq_otter_candidate_trigger = yes } }
+		clr_global_flag = ateoe_conq_cooldown
+		set_global_flag = ateoe_conq_ready
+		set_global_flag = ateoe_conq_active
+		random_playable_ruler = {
+			limit = { ai = yes ateoe_conq_otter_candidate_trigger = yes }
+			character_event = { id = ateoe_conq_otter.1 }
+		}
+	}
+	option = {
+		name = EVTOPTD_ateoe_conq_50
+		trigger = { NOT = { has_global_flag = ateoe_conq_spawned_canoe } NOT = { ateoe_conq_type_live_canoe = yes } any_playable_ruler = { ai = yes ateoe_conq_canoe_candidate_trigger = yes } }
+		clr_global_flag = ateoe_conq_cooldown
+		set_global_flag = ateoe_conq_ready
+		set_global_flag = ateoe_conq_active
+		set_global_flag = ateoe_conq_spawned_canoe
+		set_global_flag = ateoe_conq_seen_canoe
+		random_playable_ruler = {
+			limit = { ai = yes ateoe_conq_canoe_candidate_trigger = yes }
+			character_event = { id = ateoe_conq_canoe.1 }
+		}
+	}
+	option = {
+		name = EVTOPTE_ateoe_conq_50
+	}
+}
+
+# Console launcher (page 2): "event ateoe_conq.51" lets the player force one of the 4 new Scourges to rise now.
+character_event = {
+	id = ateoe_conq.51
+	desc = EVTDESC_ateoe_conq_51
+	picture = GFX_evt_war_planning
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_conq_51
+		trigger = { NOT = { has_global_flag = ateoe_conq_spawned_kelly } NOT = { ateoe_conq_type_live_kelly = yes } any_province = { ateoe_conq_seed_prov_kelly = yes } }
+		clr_global_flag = ateoe_conq_cooldown
+		set_global_flag = ateoe_conq_ready
+		set_global_flag = ateoe_conq_active
+		ateoe_conq_seed_kelly_effect = yes
+		event_target:ateoe_conq_seed_hero = {
+			character_event = { id = ateoe_conq_kelly.1 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ateoe_conq_51
+		trigger = { NOT = { has_global_flag = ateoe_conq_spawned_deer } NOT = { ateoe_conq_type_live_deer = yes } any_province = { ateoe_conq_seed_prov_deer = yes } }
+		clr_global_flag = ateoe_conq_cooldown
+		set_global_flag = ateoe_conq_ready
+		set_global_flag = ateoe_conq_active
+		ateoe_conq_seed_deer_effect = yes
+		event_target:ateoe_conq_seed_hero = {
+			character_event = { id = ateoe_conq_deer.1 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ateoe_conq_51
+		trigger = { NOT = { has_global_flag = ateoe_conq_spawned_madan } NOT = { ateoe_conq_type_live_madan = yes } any_province = { ateoe_conq_seed_prov_madan = yes } }
+		clr_global_flag = ateoe_conq_cooldown
+		set_global_flag = ateoe_conq_ready
+		set_global_flag = ateoe_conq_active
+		ateoe_conq_seed_madan_effect = yes
+		event_target:ateoe_conq_seed_hero = {
+			character_event = { id = ateoe_conq_madan.1 }
+		}
+	}
+	option = {
+		name = EVTOPTD_ateoe_conq_51
+		trigger = {
+			NOT = { has_global_flag = ateoe_conq_spawned_parma }
+			NOT = { ateoe_conq_type_live_parma = yes }
+			any_province = {
+				OR = {
+					ateoe_conq_seed_prov_parma = yes
+					ateoe_conq_seed_prov_parma_fallback = yes
+				}
+			}
+		}
+		clr_global_flag = ateoe_conq_cooldown
+		set_global_flag = ateoe_conq_ready
+		set_global_flag = ateoe_conq_active
+		ateoe_conq_seed_parma_effect = yes
+		event_target:ateoe_conq_seed_hero = {
+			character_event = { id = ateoe_conq_parma.1 }
+		}
+	}
+	option = {
+		name = EVTOPTE_ateoe_conq_51
+	}
+}
+
+# Random launcher: "event ateoe_conq.60". Picks one Scourge at random, locks its spawn flag on Tick 0, and begins Chapter 1 next day.
+character_event = {
+	id = ateoe_conq.60
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		clr_global_flag = ateoe_conq_cooldown
+		set_global_flag = ateoe_conq_ready
+		set_global_flag = ateoe_conq_active
+		random_list = {
+			25 = {
+				trigger = { any_province = { ateoe_conq_seed_prov_kim = yes } NOT = { has_global_flag = ateoe_conq_spawned_kim } NOT = { ateoe_conq_type_live_kim = yes } }
+				ateoe_conq_seed_kim_effect = yes
+				event_target:ateoe_conq_seed_hero = { character_event = { id = ateoe_conq_kim.1 days = 1 } }
+				event_target:ateoe_conq_seed_hero = { any_player = { narrative_event = { id = ateoe_conq.62 } } }
+			}
+			25 = {
+				trigger = { any_province = { ateoe_conq_seed_prov_sanmin = yes } NOT = { has_global_flag = ateoe_conq_spawned_sanmin } NOT = { ateoe_conq_type_live_sanmin = yes } }
+				ateoe_conq_seed_sanmin_effect = yes
+				event_target:ateoe_conq_seed_hero = { character_event = { id = ateoe_conq_sanmin.1 days = 1 } }
+				event_target:ateoe_conq_seed_hero = { any_player = { narrative_event = { id = ateoe_conq.62 } } }
+			}
+			25 = {
+				trigger = { any_province = { ateoe_conq_seed_prov_canoe = yes } NOT = { has_global_flag = ateoe_conq_spawned_canoe } NOT = { ateoe_conq_type_live_canoe = yes } }
+				ateoe_conq_seed_canoe_effect = yes
+				event_target:ateoe_conq_seed_hero = { character_event = { id = ateoe_conq_canoe.1 days = 1 } }
+				event_target:ateoe_conq_seed_hero = { any_player = { narrative_event = { id = ateoe_conq.62 } } }
+			}
+			25 = {
+				trigger = { NOT = { has_global_flag = ateoe_conq_spawned_otter } NOT = { ateoe_conq_type_live_otter = yes } any_playable_ruler = { ai = yes ateoe_conq_otter_candidate_trigger = yes } }
+				random_playable_ruler = {
+					limit = { ai = yes ateoe_conq_otter_candidate_trigger = yes }
+					capital_scope = { save_event_target_as = ateoe_conq_seed_prov }
+					character_event = { id = ateoe_conq_otter.1 }
+				}
+				event_target:ateoe_conq_otter_scourge = { any_player = { narrative_event = { id = ateoe_conq.62 } } }
+			}
+			25 = {
+				trigger = { any_province = { ateoe_conq_seed_prov_kelly = yes } NOT = { has_global_flag = ateoe_conq_spawned_kelly } NOT = { ateoe_conq_type_live_kelly = yes } }
+				ateoe_conq_seed_kelly_effect = yes
+				event_target:ateoe_conq_seed_hero = { character_event = { id = ateoe_conq_kelly.1 days = 1 } }
+				event_target:ateoe_conq_seed_hero = { any_player = { narrative_event = { id = ateoe_conq.62 } } }
+			}
+			25 = {
+				trigger = { any_province = { ateoe_conq_seed_prov_deer = yes } NOT = { has_global_flag = ateoe_conq_spawned_deer } NOT = { ateoe_conq_type_live_deer = yes } }
+				ateoe_conq_seed_deer_effect = yes
+				event_target:ateoe_conq_seed_hero = { character_event = { id = ateoe_conq_deer.1 days = 1 } }
+				event_target:ateoe_conq_seed_hero = { any_player = { narrative_event = { id = ateoe_conq.62 } } }
+			}
+			25 = {
+				trigger = { any_province = { ateoe_conq_seed_prov_madan = yes } NOT = { has_global_flag = ateoe_conq_spawned_madan } NOT = { ateoe_conq_type_live_madan = yes } }
+				ateoe_conq_seed_madan_effect = yes
+				event_target:ateoe_conq_seed_hero = { character_event = { id = ateoe_conq_madan.1 days = 1 } }
+				event_target:ateoe_conq_seed_hero = { any_player = { narrative_event = { id = ateoe_conq.62 } } }
+			}
+			25 = {
+				trigger = {
+					NOT = { has_global_flag = ateoe_conq_spawned_parma }
+					NOT = { ateoe_conq_type_live_parma = yes }
+					any_province = {
+						OR = {
+							ateoe_conq_seed_prov_parma = yes
+							ateoe_conq_seed_prov_parma_fallback = yes
+						}
+					}
+				}
+				ateoe_conq_seed_parma_effect = yes
+				event_target:ateoe_conq_seed_hero = { character_event = { id = ateoe_conq_parma.1 days = 1 } }
+				event_target:ateoe_conq_seed_hero = { any_player = { narrative_event = { id = ateoe_conq.62 } } }
+			}
+		}
+	}
+}
+
+# Omen to every player: something stirs in a province; the story begins next day.
+narrative_event = {
+	id = ateoe_conq.62
+	title = EVTNAME_ateoe_conq_62
+	desc = EVTDESC_ateoe_conq_62
+	picture = GFX_evt_ateoe_conq_famine_winter
+	portrait = FROM
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_global_flag = ateoe_conq_dev_silent }
+	}
+
+	option = { name = EVTOPTA_ateoe_conq_62 }
+}
+
+# Direct launcher: "event ateoe_conq.64" raises the Eternal Sun Reborn from zero (atomic Tick-0 lock, zero duplicate window).
+character_event = {
+	id = ateoe_conq.64
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { ateoe_conq_type_live_kim = yes }
+		NOT = { has_global_flag = ateoe_conq_legacy_kim }
+	}
+
+	immediate = {
+		clr_global_flag = ateoe_conq_spawned_kim
+		clr_global_flag = ateoe_conq_cooldown
+		set_global_flag = ateoe_conq_ready
+		if = {
+			limit = { any_province = { ateoe_conq_seed_prov_kim = yes } }
+			set_global_flag = ateoe_conq_active
+			ateoe_conq_seed_kim_effect = yes
+			event_target:ateoe_conq_seed_hero = {
+				character_event = { id = ateoe_conq_kim.1 days = 1 }
+			}
+			event_target:ateoe_conq_seed_hero = { any_player = { narrative_event = { id = ateoe_conq.62 } } }
+		}
+	}
+}
+
+# Direct launcher: "event ateoe_conq.65" raises the Second Otter from zero (synchronous Tick-0 creation, zero host-death or duplicate window).
+character_event = {
+	id = ateoe_conq.65
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { ateoe_conq_type_live_otter = yes }
+		NOT = { has_global_flag = ateoe_conq_legacy_otter }
+	}
+
+	immediate = {
+		clr_global_flag = ateoe_conq_spawned_otter
+		clr_global_flag = ateoe_conq_cooldown
+		set_global_flag = ateoe_conq_ready
+		if = {
+			limit = { any_playable_ruler = { ai = yes ateoe_conq_otter_candidate_trigger = yes } }
+			set_global_flag = ateoe_conq_active
+			random_playable_ruler = {
+				limit = { ai = yes ateoe_conq_otter_candidate_trigger = yes }
+				capital_scope = { save_event_target_as = ateoe_conq_seed_prov }
+				character_event = { id = ateoe_conq_otter.1 }
+			}
+			event_target:ateoe_conq_otter_scourge = { any_player = { narrative_event = { id = ateoe_conq.62 } } }
+		}
+	}
+}
+
+# Direct launcher: "event ateoe_conq.66" raises the Northern Expedition from zero (atomic Tick-0 lock).
+character_event = {
+	id = ateoe_conq.66
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { ateoe_conq_type_live_sanmin = yes }
+		NOT = { has_global_flag = ateoe_conq_legacy_sanmin }
+	}
+
+	immediate = {
+		clr_global_flag = ateoe_conq_spawned_sanmin
+		clr_global_flag = ateoe_conq_cooldown
+		set_global_flag = ateoe_conq_ready
+		if = {
+			limit = { any_province = { ateoe_conq_seed_prov_sanmin = yes } }
+			set_global_flag = ateoe_conq_active
+			ateoe_conq_seed_sanmin_effect = yes
+			if = {
+				limit = { has_global_flag = ateoe_conq_dev_silent }
+				event_target:ateoe_conq_seed_hero = { character_event = { id = ateoe_conq_sanmin.1 days = 2 } }
+			}
+			else = {
+				event_target:ateoe_conq_seed_hero = { character_event = { id = ateoe_conq_sanmin.1 days = 1 } }
+			}
+			event_target:ateoe_conq_seed_hero = { any_player = { narrative_event = { id = ateoe_conq.62 } } }
+		}
+	}
+}
+
+# Direct launcher: "event ateoe_conq.67" raises the White Canoes from zero (atomic Tick-0 lock).
+character_event = {
+	id = ateoe_conq.67
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { ateoe_conq_type_live_canoe = yes }
+		NOT = { has_global_flag = ateoe_conq_legacy_canoe }
+	}
+
+	immediate = {
+		clr_global_flag = ateoe_conq_spawned_canoe
+		clr_global_flag = ateoe_conq_cooldown
+		set_global_flag = ateoe_conq_ready
+		if = {
+			limit = { any_province = { ateoe_conq_seed_prov_canoe = yes } }
+			set_global_flag = ateoe_conq_active
+			ateoe_conq_seed_canoe_effect = yes
+			if = {
+				limit = { has_global_flag = ateoe_conq_dev_silent }
+				event_target:ateoe_conq_seed_hero = { character_event = { id = ateoe_conq_canoe.1 days = 3 } }
+			}
+			else = {
+				event_target:ateoe_conq_seed_hero = { character_event = { id = ateoe_conq_canoe.1 days = 1 } }
+			}
+			event_target:ateoe_conq_seed_hero = { any_player = { narrative_event = { id = ateoe_conq.62 } } }
+		}
+	}
+}
+
+# Direct launcher: "event ateoe_conq.68" raises Kelly (Australia -> Indonesia) from zero (atomic Tick-0 lock).
+character_event = {
+	id = ateoe_conq.68
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { ateoe_conq_type_live_kelly = yes }
+		NOT = { has_global_flag = ateoe_conq_legacy_kelly }
+	}
+
+	immediate = {
+		clr_global_flag = ateoe_conq_spawned_kelly
+		clr_global_flag = ateoe_conq_cooldown
+		set_global_flag = ateoe_conq_ready
+		if = {
+			limit = { any_province = { ateoe_conq_seed_prov_kelly = yes } }
+			set_global_flag = ateoe_conq_active
+			ateoe_conq_seed_kelly_effect = yes
+			if = {
+				limit = { has_global_flag = ateoe_conq_dev_silent }
+				event_target:ateoe_conq_seed_hero = { character_event = { id = ateoe_conq_kelly.1 days = 4 } }
+			}
+			else = {
+				event_target:ateoe_conq_seed_hero = { character_event = { id = ateoe_conq_kelly.1 days = 1 } }
+			}
+			event_target:ateoe_conq_seed_hero = { any_player = { narrative_event = { id = ateoe_conq.62 } } }
+		}
+	}
+}
+
+# Direct launcher: "event ateoe_conq.69" raises the White Stag (Kazakhstan -> Sea) from zero (atomic Tick-0 lock).
+character_event = {
+	id = ateoe_conq.69
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { ateoe_conq_type_live_deer = yes }
+		NOT = { has_global_flag = ateoe_conq_legacy_deer }
+	}
+
+	immediate = {
+		clr_global_flag = ateoe_conq_spawned_deer
+		clr_global_flag = ateoe_conq_cooldown
+		set_global_flag = ateoe_conq_ready
+		if = {
+			limit = { any_province = { ateoe_conq_seed_prov_deer = yes } }
+			set_global_flag = ateoe_conq_active
+			ateoe_conq_seed_deer_effect = yes
+			if = {
+				limit = { has_global_flag = ateoe_conq_dev_silent }
+				event_target:ateoe_conq_seed_hero = { character_event = { id = ateoe_conq_deer.1 days = 5 } }
+			}
+			else = {
+				event_target:ateoe_conq_seed_hero = { character_event = { id = ateoe_conq_deer.1 days = 1 } }
+			}
+			event_target:ateoe_conq_seed_hero = { any_player = { narrative_event = { id = ateoe_conq.62 } } }
+		}
+	}
+}
+
+# Direct launcher: "event ateoe_conq.71" raises Madan (Nepal -> Tibet & India) from zero (atomic Tick-0 lock).
+character_event = {
+	id = ateoe_conq.71
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { ateoe_conq_type_live_madan = yes }
+		NOT = { has_global_flag = ateoe_conq_legacy_madan }
+	}
+
+	immediate = {
+		clr_global_flag = ateoe_conq_spawned_madan
+		clr_global_flag = ateoe_conq_cooldown
+		set_global_flag = ateoe_conq_ready
+		if = {
+			limit = { any_province = { ateoe_conq_seed_prov_madan = yes } }
+			set_global_flag = ateoe_conq_active
+			ateoe_conq_seed_madan_effect = yes
+			if = {
+				limit = { has_global_flag = ateoe_conq_dev_silent }
+				event_target:ateoe_conq_seed_hero = { character_event = { id = ateoe_conq_madan.1 days = 6 } }
+			}
+			else = {
+				event_target:ateoe_conq_seed_hero = { character_event = { id = ateoe_conq_madan.1 days = 1 } }
+			}
+			event_target:ateoe_conq_seed_hero = { any_player = { narrative_event = { id = ateoe_conq.62 } } }
+		}
+	}
+}
+
+# Direct launcher: "event ateoe_conq.72" raises Parma (Russian Siberia -> Eurasia) from zero (atomic Tick-0 lock).
+character_event = {
+	id = ateoe_conq.72
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { ateoe_conq_type_live_parma = yes }
+		NOT = { has_global_flag = ateoe_conq_legacy_parma }
+	}
+
+	immediate = {
+		clr_global_flag = ateoe_conq_spawned_parma
+		clr_global_flag = ateoe_conq_cooldown
+		set_global_flag = ateoe_conq_ready
+		if = {
+			limit = {
+				any_province = {
+					OR = {
+						ateoe_conq_seed_prov_parma = yes
+						ateoe_conq_seed_prov_parma_fallback = yes
+					}
+				}
+			}
+			set_global_flag = ateoe_conq_active
+			ateoe_conq_seed_parma_effect = yes
+			if = {
+				limit = { has_global_flag = ateoe_conq_dev_silent }
+				event_target:ateoe_conq_seed_hero = { character_event = { id = ateoe_conq_parma.1 days = 7 } }
+			}
+			else = {
+				event_target:ateoe_conq_seed_hero = { character_event = { id = ateoe_conq_parma.1 days = 1 } }
+			}
+			event_target:ateoe_conq_seed_hero = { any_player = { narrative_event = { id = ateoe_conq.62 } } }
+		}
+	}
+}
+
+# Direct launcher: "event ateoe_conq.75" raises all 4 NEW Scourges (Kelly, Deer, Madan, Parma) at once.
+character_event = {
+	id = ateoe_conq.75
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		character_event = { id = ateoe_conq.68 }
+		character_event = { id = ateoe_conq.69 }
+		character_event = { id = ateoe_conq.71 }
+		character_event = { id = ateoe_conq.72 }
+	}
+}
+
+# Dev launcher: "event ateoe_conq.76" launches ALL 8 Great Conquerors at once (atomic Tick-0 lock, Chapter 1 staggered Days 0-7)
+# and schedules a Day-12 live integrity audit (ateoe_conq.77) once Chapter 1 has fired on all 8.
+narrative_event = {
+	id = ateoe_conq.76
+	title = EVTNAME_ateoe_conq_76
+	desc = {
+		text = EVTDESC_ateoe_conq_76_OK
+		trigger = {
+			ateoe_conq_type_live_kim = yes
+			ateoe_conq_type_live_otter = yes
+			ateoe_conq_type_live_sanmin = yes
+			ateoe_conq_type_live_canoe = yes
+			ateoe_conq_type_live_kelly = yes
+			ateoe_conq_type_live_deer = yes
+			ateoe_conq_type_live_madan = yes
+			ateoe_conq_type_live_parma = yes
+		}
+	}
+	desc = {
+		text = EVTDESC_ateoe_conq_76_WARN
+		trigger = {
+			NAND = {
+				ateoe_conq_type_live_kim = yes
+				ateoe_conq_type_live_otter = yes
+				ateoe_conq_type_live_sanmin = yes
+				ateoe_conq_type_live_canoe = yes
+				ateoe_conq_type_live_kelly = yes
+				ateoe_conq_type_live_deer = yes
+				ateoe_conq_type_live_madan = yes
+				ateoe_conq_type_live_parma = yes
+			}
+		}
+	}
+	picture = GFX_evt_war_planning
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+
+	immediate = {
+		ateoe_conq_dedup_effect = yes
+		set_global_flag = ateoe_conq_dev_silent
+		character_event = { id = ateoe_conq.64 }
+		character_event = { id = ateoe_conq.65 }
+		character_event = { id = ateoe_conq.66 }
+		character_event = { id = ateoe_conq.67 }
+		character_event = { id = ateoe_conq.68 }
+		character_event = { id = ateoe_conq.69 }
+		character_event = { id = ateoe_conq.71 }
+		character_event = { id = ateoe_conq.72 }
+		clr_global_flag = ateoe_conq_dev_silent
+		narrative_event = { id = ateoe_conq.77 days = 12 }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_conq_76
+		if = { limit = { ateoe_conq_type_live_kim = yes } custom_tooltip = { text = TT_ateoe_conq_dev_kim_ok } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_dev_kim_fail } }
+		if = { limit = { ateoe_conq_type_live_otter = yes } custom_tooltip = { text = TT_ateoe_conq_dev_otter_ok } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_dev_otter_fail } }
+		if = { limit = { ateoe_conq_type_live_sanmin = yes } custom_tooltip = { text = TT_ateoe_conq_dev_sanmin_ok } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_dev_sanmin_fail } }
+		if = { limit = { ateoe_conq_type_live_canoe = yes } custom_tooltip = { text = TT_ateoe_conq_dev_canoe_ok } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_dev_canoe_fail } }
+		if = { limit = { ateoe_conq_type_live_kelly = yes } custom_tooltip = { text = TT_ateoe_conq_dev_kelly_ok } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_dev_kelly_fail } }
+		if = { limit = { ateoe_conq_type_live_deer = yes } custom_tooltip = { text = TT_ateoe_conq_dev_deer_ok } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_dev_deer_fail } }
+		if = { limit = { ateoe_conq_type_live_madan = yes } custom_tooltip = { text = TT_ateoe_conq_dev_madan_ok } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_dev_madan_fail } }
+		if = { limit = { ateoe_conq_type_live_parma = yes } custom_tooltip = { text = TT_ateoe_conq_dev_parma_ok } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_dev_parma_fail } }
+	}
+}
+
+# Dev Day-35 Live Audit: automatically verifies all 8 Conquerors are alive, landed, noble, shielded, and running the 30d watchdog.
+narrative_event = {
+	id = ateoe_conq.77
+	title = EVTNAME_ateoe_conq_77
+	desc = {
+		text = EVTDESC_ateoe_conq_77_OK
+		trigger = {
+			any_playable_ruler = { has_character_flag = ateoe_conq_kim is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } }
+			any_playable_ruler = { has_character_flag = ateoe_conq_otter is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } }
+			any_playable_ruler = { has_character_flag = ateoe_conq_sanmin is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } }
+			any_playable_ruler = { has_character_flag = ateoe_conq_canoe is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } }
+			any_playable_ruler = { has_character_flag = ateoe_conq_kelly is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } }
+			any_playable_ruler = { has_character_flag = ateoe_conq_deer is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } }
+			any_playable_ruler = { has_character_flag = ateoe_conq_madan is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } }
+			any_playable_ruler = { has_character_flag = ateoe_conq_parma is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } }
+		}
+	}
+	desc = {
+		text = EVTDESC_ateoe_conq_77_WARN
+		trigger = {
+			NAND = {
+				any_playable_ruler = { has_character_flag = ateoe_conq_kim is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } }
+				any_playable_ruler = { has_character_flag = ateoe_conq_otter is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } }
+				any_playable_ruler = { has_character_flag = ateoe_conq_sanmin is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } }
+				any_playable_ruler = { has_character_flag = ateoe_conq_canoe is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } }
+				any_playable_ruler = { has_character_flag = ateoe_conq_kelly is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } }
+				any_playable_ruler = { has_character_flag = ateoe_conq_deer is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } }
+				any_playable_ruler = { has_character_flag = ateoe_conq_madan is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } }
+				any_playable_ruler = { has_character_flag = ateoe_conq_parma is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } }
+			}
+		}
+	}
+	picture = GFX_evt_war_planning
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_conq_77
+		if = { limit = { any_playable_ruler = { has_character_flag = ateoe_conq_kim is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } } } custom_tooltip = { text = TT_ateoe_conq_live_kim_ok } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_live_kim_fail } }
+		if = { limit = { any_playable_ruler = { has_character_flag = ateoe_conq_otter is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } } } custom_tooltip = { text = TT_ateoe_conq_live_otter_ok } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_live_otter_fail } }
+		if = { limit = { any_playable_ruler = { has_character_flag = ateoe_conq_sanmin is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } } } custom_tooltip = { text = TT_ateoe_conq_live_sanmin_ok } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_live_sanmin_fail } }
+		if = { limit = { any_playable_ruler = { has_character_flag = ateoe_conq_canoe is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } } } custom_tooltip = { text = TT_ateoe_conq_live_canoe_ok } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_live_canoe_fail } }
+		if = { limit = { any_playable_ruler = { has_character_flag = ateoe_conq_kelly is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } } } custom_tooltip = { text = TT_ateoe_conq_live_kelly_ok } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_live_kelly_fail } }
+		if = { limit = { any_playable_ruler = { has_character_flag = ateoe_conq_deer is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } } } custom_tooltip = { text = TT_ateoe_conq_live_deer_ok } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_live_deer_fail } }
+		if = { limit = { any_playable_ruler = { has_character_flag = ateoe_conq_madan is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } } } custom_tooltip = { text = TT_ateoe_conq_live_madan_ok } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_live_madan_fail } }
+		if = { limit = { any_playable_ruler = { has_character_flag = ateoe_conq_parma is_alive = yes is_landed = yes trait = ateoe_conq_destiny has_character_flag = ateoe_conq_wd_on NOT = { dynasty = none } } } custom_tooltip = { text = TT_ateoe_conq_live_parma_ok } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_live_parma_fail } }
+	}
+}
+
+# Dev Shatter World: "event ateoe_conq.78" destroys every landed Empire and Kingdom title on the map
+# so only independent Duchies and Counties remain. Strictly dev-only (is_triggered_only = yes, zero callers).
+narrative_event = {
+	id = ateoe_conq.78
+	title = EVTNAME_ateoe_conq_78
+	desc = {
+		text = EVTDESC_ateoe_conq_78_OK
+		trigger = {
+			NOT = {
+				any_landed_title = {
+					has_holder = yes
+					OR = {
+						tier = EMPEROR
+						tier = KING
+					}
+					is_landless_type_title = no
+					controls_religion = no
+					holy_order = no
+					mercenary = no
+					rebel = no
+				}
+			}
+		}
+	}
+	desc = {
+		text = EVTDESC_ateoe_conq_78_WARN
+		trigger = {
+			any_landed_title = {
+				has_holder = yes
+				OR = {
+					tier = EMPEROR
+					tier = KING
+				}
+				is_landless_type_title = no
+				controls_religion = no
+				holy_order = no
+				mercenary = no
+				rebel = no
+			}
+		}
+	}
+	picture = GFX_evt_ateoe_conq_empty_horizon
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+
+	immediate = {
+		# 1. Release all Duke and Count vassals from every King and Emperor first
+		any_playable_ruler = {
+			limit = { higher_real_tier_than = DUKE }
+			any_vassal = {
+				limit = {
+					higher_tier_than = BARON
+					NOT = { higher_real_tier_than = DUKE }
+				}
+				set_defacto_liege = THIS
+			}
+		}
+		# 2. Destroy every landed Empire and Kingdom title (preserving landless/offmap/religious heads/holy orders/mercs)
+		any_landed_title = {
+			limit = {
+				has_holder = yes
+				OR = {
+					tier = EMPEROR
+					tier = KING
+				}
+				is_landless_type_title = no
+				temporary = no
+				controls_religion = no
+				holy_order = no
+				mercenary = no
+				rebel = no
+				holder_scope = {
+					any_demesne_title = { lower_tier_than = KING }
+				}
+			}
+			destroy_landed_title = THIS
+		}
+		# 3. Final sweep: ensure no Duke or Count remains under any surviving King/Emperor-tier title
+		any_playable_ruler = {
+			limit = {
+				OR = {
+					tier = DUKE
+					tier = COUNT
+				}
+				independent = no
+				liege = { higher_real_tier_than = DUKE }
+			}
+			set_defacto_liege = THIS
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_conq_78
+	}
+}
+
+
+# Dev Chain Inspector & Self-Repair: "event ateoe_conq.79".
+# Strictly dev-only (is_triggered_only = yes, zero callers). Deduplicates clones, backfills older saves,
+# grants missing titular Empires, refreshes localisation targets, and shows live Act I / Crowned / Legacy status for all 8.
+# Option B lets the developer force-advance the next unplayed chapter immediately on all living Conquerors.
+narrative_event = {
+	id = ateoe_conq.79
+	title = EVTNAME_ateoe_conq_79
+	desc = EVTDESC_ateoe_conq_79
+	picture = GFX_evt_war_planning
+	border = GFX_event_narrative_frame_war
+	is_triggered_only = yes
+
+	immediate = {
+		ateoe_conq_dedup_effect = yes
+		any_playable_ruler = {
+			limit = { ateoe_conq_story_char_live = yes }
+			set_global_flag = ateoe_conq_active
+			ateoe_conq_vitality_cleanse_effect = yes
+			ateoe_conq_story_watchdog_effect = yes
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_conq_79
+		if = { limit = { any_playable_ruler = { has_character_flag = ateoe_conq_kim ateoe_conq_is_active_scourge = yes } } custom_tooltip = { text = TT_ateoe_conq_insp_kim_crown } }
+		else_if = { limit = { ateoe_conq_type_live_kim = yes } custom_tooltip = { text = TT_ateoe_conq_insp_kim_act1 } }
+		else_if = { limit = { has_global_flag = ateoe_conq_legacy_kim } custom_tooltip = { text = TT_ateoe_conq_insp_kim_done } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_insp_kim_none } }
+
+		if = { limit = { any_playable_ruler = { has_character_flag = ateoe_conq_otter ateoe_conq_is_active_scourge = yes } } custom_tooltip = { text = TT_ateoe_conq_insp_otter_crown } }
+		else_if = { limit = { ateoe_conq_type_live_otter = yes } custom_tooltip = { text = TT_ateoe_conq_insp_otter_act1 } }
+		else_if = { limit = { has_global_flag = ateoe_conq_legacy_otter } custom_tooltip = { text = TT_ateoe_conq_insp_otter_done } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_insp_otter_none } }
+
+		if = { limit = { any_playable_ruler = { has_character_flag = ateoe_conq_sanmin ateoe_conq_is_active_scourge = yes } } custom_tooltip = { text = TT_ateoe_conq_insp_sanmin_crown } }
+		else_if = { limit = { ateoe_conq_type_live_sanmin = yes } custom_tooltip = { text = TT_ateoe_conq_insp_sanmin_act1 } }
+		else_if = { limit = { has_global_flag = ateoe_conq_legacy_sanmin } custom_tooltip = { text = TT_ateoe_conq_insp_sanmin_done } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_insp_sanmin_none } }
+
+		if = { limit = { any_playable_ruler = { has_character_flag = ateoe_conq_canoe ateoe_conq_is_active_scourge = yes } } custom_tooltip = { text = TT_ateoe_conq_insp_canoe_crown } }
+		else_if = { limit = { ateoe_conq_type_live_canoe = yes } custom_tooltip = { text = TT_ateoe_conq_insp_canoe_act1 } }
+		else_if = { limit = { has_global_flag = ateoe_conq_legacy_canoe } custom_tooltip = { text = TT_ateoe_conq_insp_canoe_done } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_insp_canoe_none } }
+
+		if = { limit = { any_playable_ruler = { has_character_flag = ateoe_conq_kelly ateoe_conq_is_active_scourge = yes } } custom_tooltip = { text = TT_ateoe_conq_insp_kelly_crown } }
+		else_if = { limit = { ateoe_conq_type_live_kelly = yes } custom_tooltip = { text = TT_ateoe_conq_insp_kelly_act1 } }
+		else_if = { limit = { has_global_flag = ateoe_conq_legacy_kelly } custom_tooltip = { text = TT_ateoe_conq_insp_kelly_done } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_insp_kelly_none } }
+
+		if = { limit = { any_playable_ruler = { has_character_flag = ateoe_conq_deer ateoe_conq_is_active_scourge = yes } } custom_tooltip = { text = TT_ateoe_conq_insp_deer_crown } }
+		else_if = { limit = { ateoe_conq_type_live_deer = yes } custom_tooltip = { text = TT_ateoe_conq_insp_deer_act1 } }
+		else_if = { limit = { has_global_flag = ateoe_conq_legacy_deer } custom_tooltip = { text = TT_ateoe_conq_insp_deer_done } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_insp_deer_none } }
+
+		if = { limit = { any_playable_ruler = { has_character_flag = ateoe_conq_madan ateoe_conq_is_active_scourge = yes } } custom_tooltip = { text = TT_ateoe_conq_insp_madan_crown } }
+		else_if = { limit = { ateoe_conq_type_live_madan = yes } custom_tooltip = { text = TT_ateoe_conq_insp_madan_act1 } }
+		else_if = { limit = { has_global_flag = ateoe_conq_legacy_madan } custom_tooltip = { text = TT_ateoe_conq_insp_madan_done } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_insp_madan_none } }
+
+		if = { limit = { any_playable_ruler = { has_character_flag = ateoe_conq_parma ateoe_conq_is_active_scourge = yes } } custom_tooltip = { text = TT_ateoe_conq_insp_parma_crown } }
+		else_if = { limit = { ateoe_conq_type_live_parma = yes } custom_tooltip = { text = TT_ateoe_conq_insp_parma_act1 } }
+		else_if = { limit = { has_global_flag = ateoe_conq_legacy_parma } custom_tooltip = { text = TT_ateoe_conq_insp_parma_done } }
+		else = { custom_tooltip = { text = TT_ateoe_conq_insp_parma_none } }
+	}
+
+	option = {
+		name = EVTOPTB_ateoe_conq_79
+		trigger = {
+			any_playable_ruler = { ateoe_conq_story_char_live = yes }
+		}
+		custom_tooltip = { text = TT_ateoe_conq_insp_force }
+		hidden_tooltip = {
+			any_playable_ruler = {
+				limit = { ateoe_conq_story_char_live = yes }
+				ateoe_conq_dispatch_next_stage_effect = yes
+			}
+		}
+	}
+}

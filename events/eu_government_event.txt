@@ -1,0 +1,428 @@
+###########################################
+#										 #
+# Government Events						 #
+#										 #
+# 										 #
+#										 #
+###########################################
+
+namespace = gov
+
+#add diet member status
+character_event = {
+	id = gov.001
+	is_triggered_only = yes # R5: dead vanilla MTTH neutralized
+	only_playable = yes
+	hide_window = yes
+	
+	
+	trigger = {
+		always = no # ATEOE_REPLACED_BY_EXP_COUNCIL
+		OR = {
+			liege = { government = confederation_government }
+			liege = { government = malaysian_confederacy }
+		}
+		NOT = { has_minor_title = title_confederation_diet_member }
+		has_regent = no
+		#is_councillor = no
+		higher_real_tier_than = BARON
+		#NOT = { has_minor_title = title_regent }
+		#NOT = { has_minor_title = title_councilmember_king }
+		#NOT = { has_minor_title = title_councilmember_emperor }
+	}
+	
+	immediate = {
+		give_minor_title = title_confederation_diet_member
+	}
+}
+
+#remove diet member status
+character_event = {
+	id = gov.002
+	is_triggered_only = yes # R6: dead MTTH neutralized (gov.001 & allowed_to_grant are always = no)
+	hide_window = yes
+	
+	trigger = {
+		has_minor_title = title_confederation_diet_member
+		OR = {
+			NOR = {
+				liege = { government = confederation_government }
+				liege = { government = malaysian_confederacy }
+			}
+			has_regent = yes
+			NOT = { higher_real_tier_than = BARON }
+		}
+	}
+	
+	immediate = {
+		remove_title = title_confederation_diet_member
+	}
+}
+
+#set succession law (confederation & malaysia)
+character_event = {
+	id = gov.003
+	hide_window = yes
+	only_rulers = yes
+	
+	mean_time_to_happen = {
+		days = 15
+	}
+	
+	trigger = {
+		OR = {
+			government = confederation_government
+			government = malaysian_confederacy
+		}
+		primary_title = {
+			NOR = {
+				has_law = succ_confederation_elective
+				has_law = succ_giliran_rotational
+			}
+		}
+	}
+	
+	immediate = {
+		if = {
+			limit = { government = confederation_government }
+			primary_title = { add_law = { law = succ_confederation_elective opinion_effect = no } }
+		}
+		if = {
+			limit = { government = malaysian_confederacy }
+			primary_title = { add_law = { law = succ_confederation_elective opinion_effect = no } }
+		}
+	}
+}
+
+#become bureaucratic if liege is (liege)
+character_event = {
+	id = gov.004
+	hide_window = yes
+	only_rulers = yes
+	
+	mean_time_to_happen = {
+		months = 6
+	}
+	
+	trigger = {
+		government = sinic_bureaucracy_government
+		any_vassal = {
+			government = feudal_government
+			is_government_potential = sinic_bureaucracy_government
+			NOT = { has_character_flag = refused_bureaucratic }
+			has_regent = no
+			war = no
+		}
+	}
+	
+	immediate = {
+		random_vassal = {
+			limit = {
+				government = feudal_government
+				is_government_potential = sinic_bureaucracy_government
+				NOT = { has_character_flag = refused_bureaucratic }
+				has_regent = no
+				war = no
+			}
+			character_event = { id = gov.005 }
+		}
+	}
+}
+
+#become bureaucratic if liege is (vassal)
+character_event = {
+	id = gov.005
+	picture = GFX_evt_chinese_emissary
+	desc = EVTDESCgov.005
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = EVTOPTAgov.005
+		trigger = {
+			is_government_potential = sinic_bureaucracy_government
+			NOT = { has_character_flag = refused_bureaucratic }
+		}
+		ai_chance = { factor = 0.5 }
+		set_government_type = sinic_bureaucracy_government
+		FROM = {
+			opinion = {
+				modifier = opinion_grateful
+				who = ROOT
+			} 
+		}
+	}
+	option = {
+		name = EVTOPTBgov.005
+		ai_chance = { factor = 0.5 }
+		set_character_flag = refused_bureaucratic
+		FROM = {
+			opinion = {
+				modifier = opinion_refused_bureaucracy
+				who = ROOT
+			} 
+		}
+	}
+}
+
+#automatic feudal->pirate
+character_event = {
+	id = gov.006
+	hide_window = yes
+	only_rulers = yes
+	
+	trigger = {
+		liege = { government = pirate_government }
+		government = feudal_government
+		higher_tier_than = COUNT
+		OR = {
+			is_republic = yes
+			capital_holding = { holding_type = city }
+		}
+		is_government_potential = pirate_government
+		capital_holding_shipyard_trigger = yes
+	}
+	
+	mean_time_to_happen = { days = 15 }
+
+	immediate = {
+		set_government_type = pirate_government
+	}
+}
+
+#automatic pirate->feudal
+character_event = {
+	id = gov.007
+	hide_window = yes
+	only_rulers = yes
+	
+	trigger = {
+		liege = { government = feudal_government }
+		government = pirate_government
+		is_patrician = no
+		is_government_potential = feudal_government
+	}
+	
+	mean_time_to_happen = { days = 15 }
+
+	immediate = {
+		set_government_type = feudal_government
+	}
+}
+
+#Remove Ghazi Elective if you are no longer Muslim (handled by govt.1; kept triggered-only to avoid daily duplication)
+character_event = {
+	id = gov.008
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { religion_group = muslim }
+				has_law = succ_ghazi_elective
+			}
+			primary_title = { add_law = { law = succ_gavelkind opinion_effect = no } }
+		}
+	}
+}
+
+#automatic pirate->bureaucratic muslim government
+character_event = {
+	id = gov.009
+	hide_window = yes
+	only_rulers = yes
+	
+	trigger = {
+		liege = { government = diwan_government }
+		government = pirate_government
+		is_patrician = no
+		is_government_potential = diwan_government
+	}
+	
+	mean_time_to_happen = { days = 15 }
+
+	immediate = {
+		set_government_type = diwan_government
+	}
+}
+
+#Fate of FROM
+character_event = {
+	id = gov.010
+	title = EVTgov.010
+	desc = EVTDESCgov.010
+	picture = GFX_evt_prisoner_hf
+	border = GFX_event_normal_frame_intrigue
+	
+	is_triggered_only = yes
+
+	option = { #Castrate
+		name = EVTOPTAgov.010
+		trigger = {
+			FROM = {
+				is_female = no
+				NOT = { trait = eunuch }
+			}
+		}
+		FROM = {
+			add_trait = eunuch
+			if = {
+				limit = { 
+					has_game_rule = {
+						name = punishment_release_prisoner
+						value = on
+					}
+				}
+				prisoner = no
+			}
+		}
+	}
+	option = { #Blind
+		name = EVTOPTBgov.010
+		trigger = {
+			FROM = { NOT = { trait = blinded } }
+		}
+		FROM = {
+			if = {
+				limit = {
+					trait = one_eyed
+				}
+				remove_trait = one_eyed
+			}
+			add_trait = blinded
+			if = {
+				limit = { 
+					has_game_rule = {
+						name = punishment_release_prisoner
+						value = on
+					}
+				}
+				prisoner = no
+			}
+		}
+	}
+	option = { #Mutilate
+		name = EVTOPTCgov.010
+		trigger = {
+			NAND = {
+				OR = {
+					trait = one_eyed
+					trait = blinded
+				}
+				trait = one_handed
+				trait = one_legged
+				trait = disfigured
+			}
+		}
+		FROM = {
+			random_list = {
+				10 = {
+					modifier = {
+						factor = 0
+						trait = one_eyed
+					}
+					add_trait = one_eyed
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						trait = one_handed
+					}
+					add_trait = one_handed
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						trait = one_legged
+					}
+					add_trait = one_legged
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						trait = disfigured
+					}
+					add_trait = disfigured
+				}
+			}
+			jailor_mutilate_effect = yes
+			if = {
+				limit = { 
+					has_game_rule = {
+						name = punishment_release_prisoner
+						value = on
+					}
+				}
+				prisoner = no
+			}
+		}
+	}
+	option = { #Humiliate
+		name = EVTOPTDgov.010
+		trigger = {
+		}
+		FROM = {
+			jailor_humiliation_effect = yes
+			if = {
+				limit = { 
+					has_game_rule = {
+						name = punishment_release_prisoner
+						value = on
+					}
+				}
+				prisoner = no
+			}
+		}
+	}
+	
+	after = {
+		prestige = 100
+		FROM = { prestige = -500 }
+		if = {
+			limit = { NOT = { trait = cruel } }
+			custom_tooltip = {
+				text = cruel_imprisoner_trait_chance_TT
+				random = {
+					chance = 25
+					add_trait = cruel
+				}
+			}
+		}
+		piety = -10
+		FROM = {
+			clr_character_flag = fate_being_decided
+			opinion = {
+				modifier = opinion_decided_fate
+				who = ROOT
+			}
+		}
+	}
+}
+#IF NOT ELIGIBLE FOR GHAZI/DIWAN ANYMORE DEFAULT BACK TO CORRECT FEUDAL GOVERNMENT
+character_event = {
+	id = gov.014
+	hide_window = yes
+	only_rulers = yes
+	
+	mean_time_to_happen = {
+		days = 15
+	}
+	
+	trigger = {
+		OR = {
+			government = diwan_government
+			government = ghazi_government
+		}
+		NOT = { is_government_potential = ghazi_government }
+		NOT = { is_government_potential = diwan_government }
+	}
+	
+	immediate = {
+		set_correct_feudal_government_type_effect = yes
+		if = {
+			limit = { primary_title = { has_law = succ_ghazi_elective } }
+			primary_title = { add_law = { law = succ_gavelkind opinion_effect = no } }
+		}
+	}
+}

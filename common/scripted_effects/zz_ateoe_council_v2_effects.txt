@@ -1,0 +1,375 @@
+# ============================================================================
+# A World Unmade-- Conclave Council V2 Scripted Effects
+# Real Conclave tally engine (uses any_courtier_or_vassal only), bill payload,
+# veto defiance crisis dispatcher, regime cleanup, and impeachment reforms.
+# ============================================================================
+
+# --- 1. Real Conclave Council Tally Engine ---
+# Expects one bill flag on ROOT:
+#   ateoe_bill_fiscal | ateoe_bill_martial | ateoe_bill_purge | ateoe_bill_reform
+# Outputs on ROOT:
+#   ateoe_votes_for, ateoe_votes_against, ateoe_votes_net
+#   event_target:ateoe_swing_voter (if ateoe_swing_voter_found flag is set)
+ateoe_run_council_tally_effect = {
+	set_variable = { which = ateoe_votes_for value = 0 }
+	set_variable = { which = ateoe_votes_against value = 0 }
+	set_variable = { which = ateoe_votes_net value = 0 }
+	clr_character_flag = ateoe_swing_voter_found
+
+	any_courtier_or_vassal = {
+		limit = {
+			is_voter = yes
+			prisoner = no
+			NOT = { trait = incapable }
+		}
+		# Determine institutional vote weight (2 for Roju-on-duty or domain chair)
+		set_variable = { which = ateoe_v_weight value = 1 }
+		if = {
+			limit = {
+				OR = {
+					has_character_modifier = ateoe_roju_duty_month
+					AND = {
+						ateoe_is_syahbandar_trigger = yes
+						ROOT = { has_character_flag = ateoe_bill_fiscal }
+					}
+					AND = {
+						ateoe_is_collector_trigger = yes
+						ROOT = { has_character_flag = ateoe_bill_fiscal }
+					}
+					AND = {
+						OR = {
+							ateoe_is_censor_trigger = yes
+							ateoe_is_kampaku_trigger = yes
+							ateoe_is_fono_speaker_trigger = yes
+						}
+						ROOT = { has_character_flag = ateoe_bill_reform }
+					}
+					AND = {
+						ateoe_is_commissar_trigger = yes
+						ROOT = { has_character_flag = ateoe_bill_purge }
+					}
+					AND = {
+						ateoe_is_starshyna_judge_trigger = yes
+						ROOT = { has_character_flag = ateoe_bill_martial }
+					}
+				}
+			}
+			set_variable = { which = ateoe_v_weight value = 2 }
+		}
+
+		# 1. Conclave Favor owed to liege overrides stance -> YES
+		if = {
+			limit = { owes_favor_to = ROOT }
+			if = {
+				limit = { check_variable = { which = ateoe_v_weight value = 2 } }
+				ROOT = { change_variable = { which = ateoe_votes_for value = 2 } }
+			}
+			else = {
+				ROOT = { change_variable = { which = ateoe_votes_for value = 1 } }
+			}
+		}
+		# 2. Liege owes favor to dissatisfied councillor -> NO
+		else_if = {
+			limit = {
+				ROOT = { owes_favor_to = PREV }
+				NOT = { opinion = { who = ROOT value = 20 } }
+			}
+			if = {
+				limit = { check_variable = { which = ateoe_v_weight value = 2 } }
+				ROOT = { change_variable = { which = ateoe_votes_against value = 2 } }
+			}
+			else = {
+				ROOT = { change_variable = { which = ateoe_votes_against value = 1 } }
+			}
+		}
+		# 3. Loyalist -> YES
+		else_if = {
+			limit = { has_position = loyalist }
+			if = {
+				limit = { check_variable = { which = ateoe_v_weight value = 2 } }
+				ROOT = { change_variable = { which = ateoe_votes_for value = 2 } }
+			}
+			else = {
+				ROOT = { change_variable = { which = ateoe_votes_for value = 1 } }
+			}
+		}
+		# 4. Malcontent -> NO (candidate swing voter if not rival and opinion >= -35)
+		else_if = {
+			limit = { has_position = malcontent }
+			if = {
+				limit = { check_variable = { which = ateoe_v_weight value = 2 } }
+				ROOT = { change_variable = { which = ateoe_votes_against value = 2 } }
+			}
+			else = {
+				ROOT = { change_variable = { which = ateoe_votes_against value = 1 } }
+			}
+			if = {
+				limit = {
+					NOT = { is_rival = ROOT }
+					opinion = { who = ROOT value = -35 }
+					ROOT = { NOT = { has_character_flag = ateoe_swing_voter_found } }
+				}
+				save_event_target_as = ateoe_swing_voter
+				ROOT = { set_character_flag = ateoe_swing_voter_found }
+			}
+		}
+		# 5. Stance + Bill Alignment (Pragmatist / Glory Hound / Zealot)
+		else_if = {
+			limit = {
+				OR = {
+					AND = {
+						has_position = pragmatist
+						ROOT = {
+							OR = {
+								has_character_flag = ateoe_bill_fiscal
+								has_character_flag = ateoe_bill_reform
+							}
+						}
+						opinion = { who = ROOT value = -10 }
+					}
+					AND = {
+						has_position = glory_hound
+						ROOT = { has_character_flag = ateoe_bill_martial }
+						opinion = { who = ROOT value = -10 }
+					}
+					AND = {
+						has_position = zealot
+						ROOT = { has_character_flag = ateoe_bill_purge }
+						opinion = { who = ROOT value = -10 }
+					}
+					opinion = { who = ROOT value = 35 }
+				}
+			}
+			if = {
+				limit = { check_variable = { which = ateoe_v_weight value = 2 } }
+				ROOT = { change_variable = { which = ateoe_votes_for value = 2 } }
+			}
+			else = {
+				ROOT = { change_variable = { which = ateoe_votes_for value = 1 } }
+			}
+		}
+		# 6. Otherwise -> NO (prime swing voter candidate)
+		else = {
+			if = {
+				limit = { check_variable = { which = ateoe_v_weight value = 2 } }
+				ROOT = { change_variable = { which = ateoe_votes_against value = 2 } }
+			}
+			else = {
+				ROOT = { change_variable = { which = ateoe_votes_against value = 1 } }
+			}
+			if = {
+				limit = { ROOT = { NOT = { has_character_flag = ateoe_swing_voter_found } } }
+				save_event_target_as = ateoe_swing_voter
+				ROOT = { set_character_flag = ateoe_swing_voter_found }
+			}
+		}
+		set_variable = { which = ateoe_v_weight value = 0 }
+	}
+
+	# Compute net margin (votes_for - votes_against)
+	set_variable = { which = ateoe_votes_net which = ateoe_votes_for }
+	subtract_variable = { which = ateoe_votes_net which = ateoe_votes_against }
+}
+
+# --- 2. Clear Temporary Bill Flags & Variables ---
+ateoe_clear_bill_flags_effect = {
+	clr_character_flag = ateoe_bill_fiscal
+	clr_character_flag = ateoe_bill_martial
+	clr_character_flag = ateoe_bill_purge
+	clr_character_flag = ateoe_bill_reform
+	clr_character_flag = ateoe_swing_voter_found
+	set_variable = { which = ateoe_votes_for value = 0 }
+	set_variable = { which = ateoe_votes_against value = 0 }
+	set_variable = { which = ateoe_votes_net value = 0 }
+}
+
+# --- 3. Execute Approved/Decreed Bill Payload ---
+ateoe_execute_bill_payload_effect = {
+	if = {
+		limit = { has_character_flag = ateoe_bill_fiscal }
+		add_character_modifier = { name = ateoe_budget_endorsed_mod duration = 1825 }
+		scaled_wealth = { value = 0.25 min = 35 max = 180 }
+	}
+	else_if = {
+		limit = { has_character_flag = ateoe_bill_martial }
+		add_character_modifier = { name = ateoe_council_martial_mandate_mod duration = 1825 }
+		prestige = 120
+	}
+	else_if = {
+		limit = { has_character_flag = ateoe_bill_reform }
+		add_character_modifier = { name = ateoe_council_reform_mandate_mod duration = 1825 }
+		prestige = 100
+		piety = 50
+	}
+	else_if = {
+		limit = { has_character_flag = ateoe_bill_purge }
+		add_character_modifier = { name = ateoe_council_purge_mandate_mod duration = 1825 }
+		prestige = 75
+	}
+}
+
+# --- 4. Apply Veto Defiance Consequences (+45% Immediate Council Crisis) ---
+ateoe_apply_veto_defiance_effect = {
+	set_character_flag = ateoe_veto_defied_flag
+	add_character_modifier = { name = ateoe_council_crisis_mod duration = 1095 }
+	any_vassal = {
+		opinion = { who = ROOT modifier = opinion_tyrant years = 5 }
+	}
+	any_courtier_or_vassal = {
+		limit = { is_voter = yes }
+		opinion = { who = ROOT modifier = opinion_ateoe_veto_bypassed years = 5 }
+	}
+	hidden_tooltip = {
+		if = {
+			limit = { NOT = { has_character_modifier = ateoe_cncl_crisis_cd } }
+			random = {
+				chance = 45
+				character_event = { id = ateoe_cncl.503 days = 5 }
+			}
+		}
+	}
+}
+
+# --- 5. Cleanup Stale Council Modifiers on Government Switch / Succession ---
+ateoe_cleanup_council_state_effect = {
+	if = {
+		limit = { NOT = { ateoe_cncl_gov_bakuhan = yes } }
+		any_courtier_or_vassal = {
+			limit = { has_character_modifier = ateoe_roju_duty_month }
+			remove_character_modifier = ateoe_roju_duty_month
+		}
+	}
+	if = {
+		limit = {
+			has_character_modifier = ateoe_red_tape_paralysis
+			NOT = { ateoe_cncl_gov_sarkari = yes }
+		}
+		remove_character_modifier = ateoe_red_tape_paralysis
+	}
+	if = {
+		limit = {
+			has_character_modifier = ateoe_kurultai_boycott
+			NOT = { ateoe_cncl_gov_steppe = yes }
+		}
+		remove_character_modifier = ateoe_kurultai_boycott
+	}
+	if = {
+		limit = {
+			has_character_modifier = ateoe_figurehead_monarch
+			NOT = {
+				any_courtier_or_vassal = {
+					has_character_modifier = ateoe_shadow_regent
+					prisoner = no
+					is_alive = yes
+				}
+			}
+		}
+		remove_character_modifier = ateoe_figurehead_monarch
+	}
+}
+
+# --- 6. Escalate Council Power into Row 5 & Row 6 ---
+ateoe_council_power_escalate_v2_effect = {
+	primary_title = {
+		if = {
+			limit = { has_law = law_voting_power_0 }
+			add_law_w_cooldown = law_voting_power_1
+		}
+		else_if = {
+			limit = { has_law = treasury_voting_power_0 }
+			add_law_w_cooldown = treasury_voting_power_1
+		}
+		else_if = {
+			limit = { has_law = office_voting_power_0 }
+			add_law_w_cooldown = office_voting_power_1
+		}
+		else_if = {
+			limit = { has_law = sinic_junjichu_privy_1 }
+			add_law_w_cooldown = sinic_junjichu_privy_0
+		}
+		else_if = {
+			limit = { has_law = vanguard_politburo_quorum_0 }
+			add_law_w_cooldown = vanguard_politburo_quorum_1
+		}
+		else_if = {
+			limit = { has_law = bakuhan_roju_rotation_0 }
+			add_law_w_cooldown = bakuhan_roju_rotation_1
+		}
+		else_if = {
+			limit = { has_law = ritsuryo_kanpaku_seal_0 }
+			add_law_w_cooldown = ritsuryo_kanpaku_seal_1
+		}
+		else_if = {
+			limit = { has_law = five_yuan_impeachment_0 }
+			add_law_w_cooldown = five_yuan_impeachment_1
+		}
+		else_if = {
+			limit = { has_law = frontier_confidence_motion_0 }
+			add_law_w_cooldown = frontier_confidence_motion_1
+		}
+		else_if = {
+			limit = { has_law = voisko_krug_recall_0 }
+			add_law_w_cooldown = voisko_krug_recall_1
+		}
+		else_if = {
+			limit = { has_law = nusantara_audiencia_residencia_0 }
+			add_law_w_cooldown = nusantara_audiencia_residencia_1
+		}
+		else_if = {
+			limit = { has_law = sarkari_gazette_countersign_0 }
+			add_law_w_cooldown = sarkari_gazette_countersign_1
+		}
+		else_if = {
+			limit = { has_law = raj_durbar_precedence_0 }
+			add_law_w_cooldown = raj_durbar_precedence_1
+		}
+		else_if = {
+			limit = { has_law = syndicate_quota_board_0 }
+			add_law_w_cooldown = syndicate_quota_board_1
+		}
+		else_if = {
+			limit = { has_law = mandala_kashag_synod_0 }
+			add_law_w_cooldown = mandala_kashag_synod_1
+		}
+		else_if = {
+			limit = { has_law = islamic_diwan_vizier_0 }
+			add_law_w_cooldown = islamic_diwan_vizier_1
+		}
+		else_if = {
+			limit = { has_law = steppe_kurultai_felt_0 }
+			add_law_w_cooldown = steppe_kurultai_felt_1
+		}
+	}
+}
+
+# --- 7. Enact Constitutional Impeachment Reforms ---
+ateoe_enact_impeachment_reforms_effect = {
+	remove_character_modifier = ateoe_council_crisis_mod
+	clr_character_flag = ateoe_veto_defied_flag
+	primary_title = {
+		if = {
+			limit = { has_law = law_voting_power_0 }
+			add_law = law_voting_power_1
+		}
+		if = {
+			limit = { has_law = treasury_voting_power_0 }
+			add_law = treasury_voting_power_1
+		}
+		if = {
+			limit = { has_law = office_voting_power_0 }
+			add_law = office_voting_power_1
+		}
+		if = {
+			limit = { has_law = sinic_junjichu_privy_1 }
+			add_law = sinic_junjichu_privy_0
+		}
+		if = {
+			limit = { has_law = vanguard_politburo_quorum_0 }
+			add_law = vanguard_politburo_quorum_1
+		}
+		if = {
+			limit = { has_law = vanguard_rectification_veto_0 }
+			add_law = vanguard_rectification_veto_1
+		}
+	}
+}

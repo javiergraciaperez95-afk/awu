@@ -1,0 +1,2559 @@
+# =============================================================================
+# H29 Shard 'is' - Events (Religions .1-.42, Cultures .50-.77)
+# =============================================================================
+namespace = ateoe_h29_is
+
+# -----------------------------------------------------------------------------
+# 1. NAQSHBANDI (.1 -> .2 -> .3 | .4)
+# -----------------------------------------------------------------------------
+
+# TP3: Bukharan Ishan of silent dhikr refuses to bless war-levy tallies
+character_event = {
+	id = ateoe_h29_is.1
+	title = EVTTITLE_ATEOE_H29_IS_1
+	desc = EVTDESC_ATEOE_H29_IS_1
+	picture = GFX_evt_council_arabic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_1
+		set_character_flag = h29_is_naqsh_yielded_early
+		wealth = -35
+		piety = 40
+		if = { limit = { uses_decadence = yes } decadence = -8 }
+		character_event = { id = ateoe_h29_is.2 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_1
+		set_character_flag = h29_is_naqsh_pressed_tax
+		wealth = 45
+		piety = -35
+		character_event = { id = ateoe_h29_is.2 days = 35 random = 10 }
+	}
+}
+
+# TP4: Bazaar weavers close shutters behind the Ishan's khanqah
+character_event = {
+	id = ateoe_h29_is.2
+	title = EVTTITLE_ATEOE_H29_IS_2
+	desc = {
+		trigger = { has_character_flag = h29_is_naqsh_yielded_early }
+		text = EVTDESC_ATEOE_H29_IS_2_A
+	}
+	desc = {
+		trigger = { NOT = { has_character_flag = h29_is_naqsh_yielded_early } }
+		text = EVTDESC_ATEOE_H29_IS_2_B
+	}
+	picture = GFX_evt_market_arabic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_2
+		set_character_flag = h29_is_naqsh_open_books
+		scaled_wealth = { value = -0.15 min = -25 max = -100 }
+		character_event = { id = ateoe_h29_is.3 days = 30 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_2
+		set_character_flag = h29_is_naqsh_rival_khoja
+		wealth = -30
+		piety = -40
+		character_event = { id = ateoe_h29_is.3 days = 30 random = 10 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_2
+		set_character_flag = h29_is_naqsh_raid_khanqah
+		piety = -75
+		wealth = 65
+		character_event = { id = ateoe_h29_is.3 days = 30 random = 10 }
+	}
+}
+
+# TP5: Resolution of the silent dhikr confrontation
+character_event = {
+	id = ateoe_h29_is.3
+	title = EVTTITLE_ATEOE_H29_IS_3
+	desc = {
+		trigger = { has_character_flag = h29_is_naqsh_open_books }
+		text = EVTDESC_ATEOE_H29_IS_3_A
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_naqsh_rival_khoja }
+		text = EVTDESC_ATEOE_H29_IS_3_B
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_naqsh_raid_khanqah }
+		text = EVTDESC_ATEOE_H29_IS_3_C
+	}
+	picture = GFX_evt_awu_10_temple_islamic_dome
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_3
+		trigger = { has_character_flag = h29_is_naqsh_open_books }
+		piety = 75
+		if = { limit = { uses_decadence = yes } decadence = -15 }
+		add_character_modifier = { name = ateoe_h29_is_dm_naqsh_just_ledger years = 8 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_is_art_naqsh_tasbih } }
+			add_artifact = ateoe_h29_is_art_naqsh_tasbih
+		}
+		clr_character_flag = h29_is_naqsh_yielded_early
+		clr_character_flag = h29_is_naqsh_pressed_tax
+		clr_character_flag = h29_is_naqsh_open_books
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_3
+		trigger = { has_character_flag = h29_is_naqsh_rival_khoja }
+		if = { limit = { uses_decadence = yes } decadence = 6 }
+		add_character_modifier = { name = ateoe_h29_is_dm_naqsh_bought_fatwa years = 7 }
+		clr_character_flag = h29_is_naqsh_yielded_early
+		clr_character_flag = h29_is_naqsh_pressed_tax
+		clr_character_flag = h29_is_naqsh_rival_khoja
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_3
+		trigger = { has_character_flag = h29_is_naqsh_raid_khanqah }
+		prestige = -50
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_is_pm_naqsh_shuttered_bazaar years = 5 }
+		}
+		clr_character_flag = h29_is_naqsh_yielded_early
+		clr_character_flag = h29_is_naqsh_pressed_tax
+		clr_character_flag = h29_is_naqsh_raid_khanqah
+	}
+}
+
+# 1B. Naqshbandi Targetted: Khoja steward placed in vassal's mahalla
+character_event = {
+	id = ateoe_h29_is.4
+	title = EVTTITLE_ATEOE_H29_IS_4
+	desc = EVTDESC_ATEOE_H29_IS_4
+	picture = GFX_evt_emissary_arabic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_4
+		if = {
+			limit = {
+				event_target:h29_is_naqsh_vassal = {
+					is_alive = yes
+					OR = { trait = greedy trait = arbitrary trait = deceitful trait = decadent }
+				}
+			}
+			wealth = 45
+			if = { limit = { uses_decadence = yes } decadence = -6 }
+			add_character_modifier = { name = ateoe_h29_is_dm_naqsh_mahalla_net years = 6 }
+			event_target:h29_is_naqsh_vassal = {
+				wealth = -45
+				opinion = { modifier = ateoe_h29_is_op_naqsh_resented who = ROOT years = 8 }
+			}
+		}
+		else_if = {
+			limit = { event_target:h29_is_naqsh_vassal = { is_alive = yes } }
+			piety = 35
+			add_character_modifier = { name = ateoe_h29_is_dm_naqsh_mahalla_net years = 7 }
+			event_target:h29_is_naqsh_vassal = {
+				piety = 25
+				opinion = { modifier = ateoe_h29_is_op_naqsh_mahalla_ally who = ROOT years = 10 }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_4
+		wealth = -20
+		if = {
+			limit = { event_target:h29_is_naqsh_vassal = { is_alive = yes } }
+			event_target:h29_is_naqsh_vassal = {
+				wealth = 20
+				opinion = { modifier = ateoe_h29_is_op_naqsh_mahalla_ally who = ROOT years = 10 }
+			}
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 2. DEOBANDI (.5 -> .6 | .7 -> .8 | .9)
+# -----------------------------------------------------------------------------
+
+# 2A. Barefoot Tablighi preachers set off along frontier passes
+character_event = {
+	id = ateoe_h29_is.5
+	title = EVTTITLE_ATEOE_H29_IS_5
+	desc = EVTDESC_ATEOE_H29_IS_5
+	picture = GFX_evt_pilgrims_epic_journey_desert
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_5
+		set_character_flag = h29_is_deo_strict_mandate
+		piety = 35
+		character_event = { id = ateoe_h29_is.6 days = 35 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_5
+		wealth = -25
+		prestige = 20
+		character_event = { id = ateoe_h29_is.6 days = 35 random = 15 }
+	}
+}
+
+# 2A Follow-up: Preachers clash with a tribal malik's wedding drummers
+character_event = {
+	id = ateoe_h29_is.6
+	title = EVTTITLE_ATEOE_H29_IS_6
+	desc = EVTDESC_ATEOE_H29_IS_6
+	picture = GFX_evt_quarrel
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_6
+		piety = 65
+		if = { limit = { uses_decadence = yes } decadence = -12 }
+		add_character_modifier = { name = ateoe_h29_is_dm_deobandi_austerity years = 7 }
+		random_vassal = {
+			limit = { is_adult = yes NOT = { trait = zealous } }
+			opinion = { modifier = ateoe_h29_is_op_deobandi_penance who = ROOT years = 6 }
+		}
+		clr_character_flag = h29_is_deo_strict_mandate
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_6
+		wealth = -30
+		prestige = 35
+		piety = -30
+		clr_character_flag = h29_is_deo_strict_mandate
+	}
+}
+
+# 2B. Targetted: Darul Ifta soot-ink inquiry against vassal
+character_event = {
+	id = ateoe_h29_is.7
+	title = EVTTITLE_ATEOE_H29_IS_7
+	desc = EVTDESC_ATEOE_H29_IS_7
+	picture = GFX_evt_bishop_muslim
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_7
+		set_character_flag = h29_is_deo_fatwa_harsh
+		character_event = { id = ateoe_h29_is.8 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_7
+		set_character_flag = h29_is_deo_fatwa_penance
+		character_event = { id = ateoe_h29_is.8 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_7
+		set_character_flag = h29_is_deo_fatwa_hush
+		character_event = { id = ateoe_h29_is.8 days = 35 random = 10 }
+	}
+}
+
+# 2B Follow-up: Fatwa enforcement or hushed bribe scandal
+character_event = {
+	id = ateoe_h29_is.8
+	title = EVTTITLE_ATEOE_H29_IS_8
+	desc = {
+		trigger = { has_character_flag = h29_is_deo_fatwa_harsh }
+		text = EVTDESC_ATEOE_H29_IS_8_A
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_deo_fatwa_penance }
+		text = EVTDESC_ATEOE_H29_IS_8_B
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_deo_fatwa_hush }
+		text = EVTDESC_ATEOE_H29_IS_8_C
+	}
+	picture = GFX_evt_throne_room_arabic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_8
+		trigger = { has_character_flag = h29_is_deo_fatwa_harsh }
+		piety = 75
+		wealth = 55
+		if = { limit = { uses_decadence = yes } decadence = -10 }
+		if = {
+			limit = { event_target:h29_is_fatwa_target = { is_alive = yes } }
+			event_target:h29_is_fatwa_target = {
+				wealth = -55
+				prestige = -80
+				opinion = { modifier = ateoe_h29_is_op_deobandi_fatwa_target who = ROOT years = 10 }
+			}
+		}
+		clr_character_flag = h29_is_deo_fatwa_harsh
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_8
+		trigger = { has_character_flag = h29_is_deo_fatwa_penance }
+		piety = 50
+		if = { limit = { uses_decadence = yes } decadence = -6 }
+		if = {
+			limit = { event_target:h29_is_fatwa_target = { is_alive = yes } }
+			event_target:h29_is_fatwa_target = {
+				piety = -30
+				opinion = { modifier = ateoe_h29_is_op_deobandi_penance who = ROOT years = 6 }
+			}
+		}
+		clr_character_flag = h29_is_deo_fatwa_penance
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_8
+		trigger = { has_character_flag = h29_is_deo_fatwa_hush }
+		wealth = 70
+		piety = -65
+		if = {
+			limit = { event_target:h29_is_fatwa_target = { is_alive = yes } }
+			event_target:h29_is_fatwa_target = {
+				wealth = -70
+				opinion = { modifier = ateoe_h29_is_op_deobandi_secret_debt who = ROOT years = 8 }
+			}
+		}
+		random_list = {
+			55 = {
+				add_character_modifier = { name = ateoe_h29_is_dm_deobandi_bribe_stain years = 6 }
+			}
+			45 = {
+				prestige = 15
+			}
+		}
+		clr_character_flag = h29_is_deo_fatwa_hush
+	}
+}
+
+# 2C. Settlement: Dars-i-Nizami madrasa courtyard stripped of shrine drapes
+character_event = {
+	id = ateoe_h29_is.9
+	title = EVTTITLE_ATEOE_H29_IS_9
+	desc = EVTDESC_ATEOE_H29_IS_9
+	picture = GFX_evt_cathedral_muslim
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_9
+		piety = 55
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_deobandi_seminary years = 12 }
+		}
+		create_character = {
+			name = "Mirwais"
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 39
+			religion = deobandi
+			culture = ROOT
+			attributes = { learning = 15 stewardship = 7 diplomacy = 6 martial = 5 intrigue = 4 }
+			trait = mastermind_theologian
+			trait = zealous
+			trait = temperate
+			trait = stubborn
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_9
+		wealth = 30
+		piety = -25
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_deobandi_seminary years = 6 }
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 3. KUBRAWI (.10 -> .11 | .12)
+# -----------------------------------------------------------------------------
+
+# 3A. Entering the forty-day mud-brick chilla cell
+character_event = {
+	id = ateoe_h29_is.10
+	title = EVTTITLE_ATEOE_H29_IS_10
+	desc = EVTDESC_ATEOE_H29_IS_10
+	picture = GFX_evt_monk_muslim
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_10
+		set_character_flag = h29_is_kubra_strict_fast
+		character_event = { id = ateoe_h29_is.11 days = 40 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_10
+		character_event = { id = ateoe_h29_is.11 days = 40 }
+	}
+}
+
+# 3A Follow-up: Day 40 - raiders hit a border village while sealed inside
+character_event = {
+	id = ateoe_h29_is.11
+	title = EVTTITLE_ATEOE_H29_IS_11
+	desc = EVTDESC_ATEOE_H29_IS_11
+	picture = GFX_evt_desert
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_11
+		wealth = -45
+		piety = 85
+		if = { limit = { uses_decadence = yes } decadence = -10 }
+		add_character_modifier = { name = ateoe_h29_is_dm_kubrawi_lataif_sight years = 8 }
+		random_list = {
+			65 = {
+				if = {
+					limit = { NOT = { has_artifact = ateoe_h29_is_art_kubrawi_khirqa } }
+					add_artifact = ateoe_h29_is_art_kubrawi_khirqa
+				}
+			}
+			35 = {
+				if = { limit = { NOT = { trait = stressed } } add_trait = stressed }
+			}
+		}
+		clr_character_flag = h29_is_kubra_strict_fast
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_11
+		piety = -40
+		prestige = 40
+		wealth = 20
+		clr_character_flag = h29_is_kubra_strict_fast
+	}
+}
+
+# 3B. Title: Fortify Oasis Ribat of Najm al-Din Kubra
+character_event = {
+	id = ateoe_h29_is.12
+	title = EVTTITLE_ATEOE_H29_IS_12
+	desc = EVTDESC_ATEOE_H29_IS_12
+	picture = GFX_evt_awu_40_caravan_leaving_oasis
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_12
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_kubrawi_ribat years = 12 }
+		}
+		piety = 35
+		spawn_unit = {
+			province = event_target:h29_is_target_prov
+			home = event_target:h29_is_target_prov
+			owner = ROOT
+			earmark = ateoe_h29_is_kubrawi_murids
+			reinforces = no
+			cannot_inherit = yes
+			troops = {
+				light_cavalry = { 180 180 }
+				archers = { 140 140 }
+			}
+		}
+		wealth = -30
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_12
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_kubrawi_ribat years = 12 }
+		}
+		piety = 25
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 4. RAZAVI (.13 -> .14 -> .15 | .16)
+# -----------------------------------------------------------------------------
+
+# TP3: Opening the brass-bound grain ledger of Astan Quds Razavi
+character_event = {
+	id = ateoe_h29_is.13
+	title = EVTTITLE_ATEOE_H29_IS_13
+	desc = EVTDESC_ATEOE_H29_IS_13
+	picture = GFX_evt_awu_10_temple_islamic_dome
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_13
+		set_character_flag = h29_is_raz_sealed_mills
+		character_event = { id = ateoe_h29_is.14 days = 40 random = 12 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_13
+		set_character_flag = h29_is_raz_private_summons
+		character_event = { id = ateoe_h29_is.14 days = 40 random = 12 }
+	}
+}
+
+# TP4: Mutawalli locks the free pilgrims' clinic and stirs up the bazaar
+character_event = {
+	id = ateoe_h29_is.14
+	title = EVTTITLE_ATEOE_H29_IS_14
+	desc = EVTDESC_ATEOE_H29_IS_14
+	picture = GFX_evt_market_arabic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_14
+		set_character_flag = h29_is_raz_break_silos
+		piety = -55
+		character_event = { id = ateoe_h29_is.15 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_14
+		set_character_flag = h29_is_raz_tax_split
+		character_event = { id = ateoe_h29_is.15 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_14
+		set_character_flag = h29_is_raz_return_keys
+		wealth = -55
+		character_event = { id = ateoe_h29_is.15 days = 35 random = 10 }
+	}
+}
+
+# TP5: Resolution of the Astan Quds grain audit
+character_event = {
+	id = ateoe_h29_is.15
+	title = EVTTITLE_ATEOE_H29_IS_15
+	desc = {
+		trigger = { has_character_flag = h29_is_raz_break_silos }
+		text = EVTDESC_ATEOE_H29_IS_15_A
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_raz_tax_split }
+		text = EVTDESC_ATEOE_H29_IS_15_B
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_raz_return_keys }
+		text = EVTDESC_ATEOE_H29_IS_15_C
+	}
+	picture = GFX_evt_throne_room_arabic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_15
+		trigger = { has_character_flag = h29_is_raz_break_silos }
+		wealth = 85
+		prestige = 60
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_is_pm_razavi_open_silos years = 8 }
+		}
+		clr_character_flag = h29_is_raz_sealed_mills
+		clr_character_flag = h29_is_raz_private_summons
+		clr_character_flag = h29_is_raz_break_silos
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_15
+		trigger = { has_character_flag = h29_is_raz_tax_split }
+		wealth = 45
+		piety = -25
+		add_character_modifier = { name = ateoe_h29_is_dm_razavi_waqf_compact years = 8 }
+		clr_character_flag = h29_is_raz_sealed_mills
+		clr_character_flag = h29_is_raz_private_summons
+		clr_character_flag = h29_is_raz_tax_split
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_15
+		trigger = { has_character_flag = h29_is_raz_return_keys }
+		piety = 95
+		if = { limit = { uses_decadence = yes } decadence = -10 }
+		add_character_modifier = { name = ateoe_h29_is_dm_razavi_imam_patron years = 8 }
+		clr_character_flag = h29_is_raz_sealed_mills
+		clr_character_flag = h29_is_raz_private_summons
+		clr_character_flag = h29_is_raz_return_keys
+	}
+}
+
+# 4B. Title: Ashura Ta'ziyeh & Alam procession clashes with rival merchants
+character_event = {
+	id = ateoe_h29_is.16
+	title = EVTTITLE_ATEOE_H29_IS_16
+	desc = EVTDESC_ATEOE_H29_IS_16
+	picture = GFX_evt_cathedral_muslim
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_16
+		prestige = -35
+		wealth = -25
+		piety = 45
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_razavi_ashura_order years = 10 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_16
+		piety = 75
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_razavi_ashura_rift years = 8 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_16
+		wealth = 40
+		piety = -55
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 5. QALANDARI (.17 -> .18 | .19)
+# -----------------------------------------------------------------------------
+
+# 5A. Crimson malang snatches a proud noble's turban and yells treason rhyme
+character_event = {
+	id = ateoe_h29_is.17
+	title = EVTTITLE_ATEOE_H29_IS_17
+	desc = EVTDESC_ATEOE_H29_IS_17
+	picture = GFX_evt_feast_arabic
+	is_triggered_only = yes
+
+	immediate = {
+		random_vassal = {
+			limit = { is_adult = yes prisoner = no }
+			save_event_target_as = h29_is_qal_noble
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_17
+		set_character_flag = h29_is_qal_let_sing
+		if = {
+			limit = { event_target:h29_is_qal_noble = { is_alive = yes } }
+			event_target:h29_is_qal_noble = {
+				opinion = { modifier = ateoe_h29_is_op_qalandari_humiliated who = ROOT years = 8 }
+			}
+		}
+		character_event = { id = ateoe_h29_is.18 days = 30 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_17
+		piety = -40
+		prestige = 30
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_is_pm_qalandari_cursed_gate years = 5 }
+		}
+	}
+}
+
+# 5A Follow-up: Spies check the malang's rhyme - real plot or bitter innocent
+character_event = {
+	id = ateoe_h29_is.18
+	title = EVTTITLE_ATEOE_H29_IS_18
+	desc = EVTDESC_ATEOE_H29_IS_18
+	picture = GFX_evt_whispers
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_18
+		random_list = {
+			65 = {
+				modifier = { factor = 1.4 intrigue = 12 }
+				wealth = 65
+				piety = 40
+				add_character_modifier = { name = ateoe_h29_is_dm_qalandari_malang_ear years = 8 }
+				if = {
+					limit = { NOT = { has_artifact = ateoe_h29_is_art_qalandari_kashkul } }
+					add_artifact = ateoe_h29_is_art_qalandari_kashkul
+				}
+			}
+			35 = {
+				prestige = -55
+				wealth = -30
+			}
+		}
+		clr_character_flag = h29_is_qal_let_sing
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_18
+		piety = 30
+		add_character_modifier = { name = ateoe_h29_is_dm_qalandari_malang_ear years = 5 }
+		clr_character_flag = h29_is_qal_let_sing
+	}
+}
+
+# 5B. Targetted: Crimson-cloth panah asylum granted
+character_event = {
+	id = ateoe_h29_is.19
+	title = EVTTITLE_ATEOE_H29_IS_19
+	desc = EVTDESC_ATEOE_H29_IS_19
+	picture = GFX_evt_awu_10_temple_islamic_dome
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_19
+		piety = 65
+		add_character_modifier = { name = ateoe_h29_is_dm_qalandari_panah_keeper years = 8 }
+		if = {
+			limit = { event_target:h29_is_panah_guest = { is_alive = yes } }
+			event_target:h29_is_panah_guest = {
+				if = { limit = { prisoner = yes host = { character = ROOT } } imprison = no }
+				opinion = { modifier = ateoe_h29_is_op_qalandari_panah_debt who = ROOT years = 12 }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_19
+		wealth = 40
+		piety = 20
+		if = {
+			limit = { event_target:h29_is_panah_guest = { is_alive = yes } }
+			event_target:h29_is_panah_guest = {
+				if = { limit = { prisoner = yes host = { character = ROOT } } imprison = no }
+				opinion = { modifier = ateoe_h29_is_op_qalandari_panah_debt who = ROOT years = 12 }
+			}
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 6. BARELVI (.20 -> .21 | .22)
+# -----------------------------------------------------------------------------
+
+# 6A. Green banners of Milad-un-Nabi interrupted by a Deobandi rigorist
+character_event = {
+	id = ateoe_h29_is.20
+	title = EVTTITLE_ATEOE_H29_IS_20
+	desc = EVTDESC_ATEOE_H29_IS_20
+	picture = GFX_evt_awu_49_festival_indian_grove
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_20
+		set_character_flag = h29_is_bar_munazara
+		wealth = -20
+		character_event = { id = ateoe_h29_is.21 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_20
+		set_character_flag = h29_is_bar_jailed_critic
+		piety = 25
+		character_event = { id = ateoe_h29_is.21 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_20
+		piety = -35
+		wealth = 20
+	}
+}
+
+# 6A Follow-up: Public munazara disputation & naat anthology
+character_event = {
+	id = ateoe_h29_is.21
+	title = EVTTITLE_ATEOE_H29_IS_21
+	desc = {
+		trigger = { has_character_flag = h29_is_bar_munazara }
+		text = EVTDESC_ATEOE_H29_IS_21_A
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_bar_jailed_critic }
+		text = EVTDESC_ATEOE_H29_IS_21_B
+	}
+	picture = GFX_evt_awu_28_scholar_indian_manuscript
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_21
+		trigger = { has_character_flag = h29_is_bar_munazara }
+		piety = 70
+		add_character_modifier = { name = ateoe_h29_is_dm_barelvi_naat_patron years = 8 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_is_art_barelvi_naat_diwan } }
+			add_artifact = ateoe_h29_is_art_barelvi_naat_diwan
+		}
+		create_character = {
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 34
+			religion = barelvi
+			culture = ROOT
+			attributes = { diplomacy = 12 learning = 14 stewardship = 6 martial = 4 intrigue = 6 }
+			trait = scholarly_theologian
+			trait = poet
+			trait = gregarious
+			trait = zealous
+		}
+		clr_character_flag = h29_is_bar_munazara
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_21
+		trigger = { has_character_flag = h29_is_bar_jailed_critic }
+		prestige = 45
+		piety = 20
+		add_character_modifier = { name = ateoe_h29_is_dm_barelvi_naat_patron years = 6 }
+		clr_character_flag = h29_is_bar_jailed_critic
+	}
+}
+
+# 6B. Targetted: Invest a Sajjada Nashin; rival kin contests tomb dues
+character_event = {
+	id = ateoe_h29_is.22
+	title = EVTTITLE_ATEOE_H29_IS_22
+	desc = EVTDESC_ATEOE_H29_IS_22
+	picture = GFX_evt_bishop_muslim
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_22
+		wealth = -35
+		piety = 45
+		if = {
+			limit = { event_target:h29_is_sajjada_nominee = { is_alive = yes } }
+			event_target:h29_is_sajjada_nominee = {
+				piety = 60
+				opinion = { modifier = ateoe_h29_is_op_barelvi_sajjada_invested who = ROOT years = 12 }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_22
+		prestige = 30
+		if = {
+			limit = { event_target:h29_is_sajjada_nominee = { is_alive = yes } }
+			event_target:h29_is_sajjada_nominee = {
+				piety = 40
+				opinion = { modifier = ateoe_h29_is_op_barelvi_sajjada_invested who = ROOT years = 12 }
+			}
+		}
+		random_vassal = {
+			limit = { is_adult = yes NOT = { character = event_target:h29_is_sajjada_nominee } }
+			opinion = { modifier = ateoe_h29_is_op_barelvi_passed_over who = ROOT years = 8 }
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 7. ISMAILI NIZARI (.23 -> .24 | .25)
+# -----------------------------------------------------------------------------
+
+# 7A. Chiragh-i Rawshan lamp vigil under the Pamiri chorkhona
+character_event = {
+	id = ateoe_h29_is.23
+	title = EVTTITLE_ATEOE_H29_IS_23
+	desc = EVTDESC_ATEOE_H29_IS_23
+	picture = GFX_evt_moonlit_mountains_hf
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_23
+		set_character_flag = h29_is_niz_khoja_bills
+		wealth = -35
+		character_event = { id = ateoe_h29_is.24 days = 45 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_23
+		set_character_flag = h29_is_niz_wakhan_cache
+		character_event = { id = ateoe_h29_is.24 days = 45 random = 15 }
+	}
+}
+
+# 7A Follow-up: Indus hundi payout or Wakhan pass ambush
+character_event = {
+	id = ateoe_h29_is.24
+	title = EVTTITLE_ATEOE_H29_IS_24
+	desc = {
+		trigger = { has_character_flag = h29_is_niz_khoja_bills }
+		text = EVTDESC_ATEOE_H29_IS_24_A
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_niz_wakhan_cache }
+		text = EVTDESC_ATEOE_H29_IS_24_B
+	}
+	picture = GFX_evt_merchant_caravan
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_24
+		trigger = { has_character_flag = h29_is_niz_khoja_bills }
+		wealth = 95
+		piety = 30
+		add_character_modifier = { name = ateoe_h29_is_dm_nizari_khoja_ledger years = 8 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_is_art_nizari_chiragh } }
+			add_artifact = ateoe_h29_is_art_nizari_chiragh
+		}
+		clr_character_flag = h29_is_niz_khoja_bills
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_24
+		trigger = { has_character_flag = h29_is_niz_wakhan_cache }
+		piety = 65
+		prestige = 40
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_is_pm_nizari_eyrie years = 7 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_is_art_nizari_chiragh } }
+			add_artifact = ateoe_h29_is_art_nizari_chiragh
+		}
+		clr_character_flag = h29_is_niz_wakhan_cache
+	}
+}
+
+# 7B. Settlement: Pamir watch-tower and hidden Jama'atkhana
+character_event = {
+	id = ateoe_h29_is.25
+	title = EVTTITLE_ATEOE_H29_IS_25
+	desc = EVTDESC_ATEOE_H29_IS_25
+	picture = GFX_evt_mountaintop_castle_hf
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_25
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_nizari_eyrie years = 12 }
+		}
+		create_character = {
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 36
+			religion = ismaili_nizari
+			culture = ROOT
+			attributes = { learning = 13 intrigue = 11 stewardship = 9 martial = 6 diplomacy = 8 }
+			trait = elusive_shadow
+			trait = patient
+			trait = temperate
+			trait = erudite
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_25
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_nizari_eyrie years = 12 }
+		}
+		spawn_unit = {
+			province = event_target:h29_is_target_prov
+			home = event_target:h29_is_target_prov
+			owner = ROOT
+			earmark = ateoe_h29_is_pamir_watch
+			reinforces = no
+			cannot_inherit = yes
+			troops = {
+				light_infantry = { 220 220 }
+				archers = { 160 160 }
+			}
+		}
+		wealth = -25
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 8. IBADI (.26 -> .27 -> .28 | .29)
+# -----------------------------------------------------------------------------
+
+# TP3: Laying the signet before the whitewashed Ibadi shura
+character_event = {
+	id = ateoe_h29_is.26
+	title = EVTTITLE_ATEOE_H29_IS_26
+	desc = EVTDESC_ATEOE_H29_IS_26
+	picture = GFX_evt_council_arabic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_26
+		set_character_flag = h29_is_iba_prosecute
+		character_event = { id = ateoe_h29_is.27 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_26
+		set_character_flag = h29_is_iba_shield
+		character_event = { id = ateoe_h29_is.27 days = 35 random = 10 }
+	}
+}
+
+# TP4: Captains threaten to sail for Hormuz vs jurists threatening bara'a
+character_event = {
+	id = ateoe_h29_is.27
+	title = EVTTITLE_ATEOE_H29_IS_27
+	desc = {
+		trigger = { has_character_flag = h29_is_iba_prosecute }
+		text = EVTDESC_ATEOE_H29_IS_27_A
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_iba_shield }
+		text = EVTDESC_ATEOE_H29_IS_27_B
+	}
+	picture = GFX_evt_awu_12_maritime_port_merchants
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_27
+		set_character_flag = h29_is_iba_strict_law
+		scaled_wealth = { value = -0.15 min = -30 max = -110 }
+		character_event = { id = ateoe_h29_is.28 days = 40 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_27
+		set_character_flag = h29_is_iba_defy_shura
+		wealth = 55
+		piety = -70
+		character_event = { id = ateoe_h29_is.28 days = 40 random = 10 }
+	}
+}
+
+# TP5: Final shura verdict - Sandalwood Charter Chest or Bara'a censure
+character_event = {
+	id = ateoe_h29_is.28
+	title = EVTTITLE_ATEOE_H29_IS_28
+	desc = {
+		trigger = { has_character_flag = h29_is_iba_strict_law }
+		text = EVTDESC_ATEOE_H29_IS_28_A
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_iba_defy_shura }
+		text = EVTDESC_ATEOE_H29_IS_28_B
+	}
+	picture = GFX_evt_throne_room_arabic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_28
+		trigger = { has_character_flag = h29_is_iba_strict_law }
+		piety = 90
+		if = { limit = { uses_decadence = yes } decadence = -15 }
+		add_character_modifier = { name = ateoe_h29_is_dm_ibadi_just_imam years = 10 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_is_art_ibadi_contract_box } }
+			add_artifact = ateoe_h29_is_art_ibadi_contract_box
+		}
+		clr_character_flag = h29_is_iba_prosecute
+		clr_character_flag = h29_is_iba_shield
+		clr_character_flag = h29_is_iba_strict_law
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_28
+		trigger = { has_character_flag = h29_is_iba_defy_shura }
+		prestige = -60
+		add_character_modifier = { name = ateoe_h29_is_dm_ibadi_baraa_censure years = 7 }
+		clr_character_flag = h29_is_iba_prosecute
+		clr_character_flag = h29_is_iba_shield
+		clr_character_flag = h29_is_iba_defy_shura
+	}
+}
+
+# 8B. Targetted: Salah maritime & blood accord
+character_event = {
+	id = ateoe_h29_is.29
+	title = EVTTITLE_ATEOE_H29_IS_29
+	desc = EVTDESC_ATEOE_H29_IS_29
+	picture = GFX_evt_awu_11_maritime_southern_ships
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_29
+		random_list = {
+			70 = {
+				modifier = { factor = 1.4 diplomacy = 12 }
+				piety = 35
+				capital_scope = {
+					add_province_modifier = { name = ateoe_h29_is_pm_ibadi_contract_port years = 8 }
+				}
+				if = {
+					limit = { event_target:h29_is_salah_partner = { is_alive = yes } }
+					event_target:h29_is_salah_partner = {
+						opinion = { modifier = ateoe_h29_is_op_ibadi_salah_pact who = ROOT years = 12 }
+						reverse_opinion = { modifier = ateoe_h29_is_op_ibadi_salah_pact who = ROOT years = 12 }
+					}
+				}
+			}
+			30 = {
+				prestige = -35
+				if = {
+					limit = { event_target:h29_is_salah_partner = { is_alive = yes } }
+					event_target:h29_is_salah_partner = {
+						opinion = { modifier = ateoe_h29_is_op_ibadi_salah_scorned who = ROOT years = 8 }
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_29
+		wealth = 40
+		piety = -20
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 9. CHISHTI (.30 -> .31 | .32)
+# -----------------------------------------------------------------------------
+
+# 9A. Blind Sajjada Nashin refuses royal gold at the copper deg
+character_event = {
+	id = ateoe_h29_is.30
+	title = EVTTITLE_ATEOE_H29_IS_30
+	desc = EVTDESC_ATEOE_H29_IS_30
+	picture = GFX_evt_awu_02_imperial_indian_pavilion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_30
+		set_character_flag = h29_is_chi_forgave_debt
+		wealth = -40
+		character_event = { id = ateoe_h29_is.31 days = 40 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_30
+		set_character_flag = h29_is_chi_stayed_qawwali
+		prestige = -25
+		character_event = { id = ateoe_h29_is.31 days = 40 random = 10 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_30
+		set_character_flag = h29_is_chi_forced_deg
+		piety = -60
+		character_event = { id = ateoe_h29_is.31 days = 40 random = 10 }
+	}
+}
+
+# 9A Follow-up: Aftermath at the Chishti dargah
+character_event = {
+	id = ateoe_h29_is.31
+	title = EVTTITLE_ATEOE_H29_IS_31
+	desc = {
+		trigger = { has_character_flag = h29_is_chi_forgave_debt }
+		text = EVTDESC_ATEOE_H29_IS_31_A
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_chi_stayed_qawwali }
+		text = EVTDESC_ATEOE_H29_IS_31_B
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_chi_forced_deg }
+		text = EVTDESC_ATEOE_H29_IS_31_C
+	}
+	picture = GFX_evt_feast_arabic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_31
+		trigger = { has_character_flag = h29_is_chi_forgave_debt }
+		piety = 85
+		add_character_modifier = { name = ateoe_h29_is_dm_chishti_barefoot_ruler years = 8 }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_is_pm_chishti_langar_peace years = 10 }
+		}
+		clr_character_flag = h29_is_chi_forgave_debt
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_31
+		trigger = { has_character_flag = h29_is_chi_stayed_qawwali }
+		if = { limit = { trait = stressed } remove_trait = stressed }
+		if = { limit = { trait = depressed } remove_trait = depressed }
+		piety = 50
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_is_art_chishti_sama_book } }
+			add_artifact = ateoe_h29_is_art_chishti_sama_book
+		}
+		clr_character_flag = h29_is_chi_stayed_qawwali
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_31
+		trigger = { has_character_flag = h29_is_chi_forced_deg }
+		wealth = 45
+		prestige = -45
+		clr_character_flag = h29_is_chi_forced_deg
+	}
+}
+
+# 9B. Targetted: Newly appointed Chishti Khalifa rebukes your flatterers
+character_event = {
+	id = ateoe_h29_is.32
+	title = EVTTITLE_ATEOE_H29_IS_32
+	desc = EVTDESC_ATEOE_H29_IS_32
+	picture = GFX_evt_council_arabic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_32
+		piety = 55
+		wealth = -20
+		if = {
+			limit = { event_target:h29_is_chishti_khalifa = { is_alive = yes } }
+			event_target:h29_is_chishti_khalifa = {
+				piety = 50
+				opinion = { modifier = ateoe_h29_is_op_chishti_khalifa_bond who = ROOT years = 12 }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_32
+		prestige = 35
+		piety = -30
+		if = {
+			limit = { event_target:h29_is_chishti_khalifa = { is_alive = yes } }
+			event_target:h29_is_chishti_khalifa = {
+				opinion = { modifier = ateoe_h29_is_op_chishti_muzzled who = ROOT years = 8 }
+			}
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 10. DAMALI (.33 -> .34 | .35)
+# -----------------------------------------------------------------------------
+
+# 10A. Gwati-e-Leb beach night; Gwati-e-Mat healer names the dead sailor's grudge
+character_event = {
+	id = ateoe_h29_is.33
+	title = EVTTITLE_ATEOE_H29_IS_33
+	desc = EVTDESC_ATEOE_H29_IS_33
+	picture = GFX_evt_secret_ceremony
+	is_triggered_only = yes
+
+	immediate = {
+		create_character = {
+			name = "Halima"
+			random_traits = no
+			dynasty = none
+			female = yes
+			age = 44
+			religion = damali
+			culture = makrani
+			attributes = { learning = 13 diplomacy = 11 intrigue = 8 stewardship = 5 martial = 4 }
+			trait = mystic
+			trait = charismatic_negotiator
+			trait = patient
+			trait = brave
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_33
+		set_character_flag = h29_is_dam_pay_widow
+		wealth = -35
+		character_event = { id = ateoe_h29_is.34 days = 30 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_33
+		set_character_flag = h29_is_dam_scatter_crowd
+		piety = -40
+		character_event = { id = ateoe_h29_is.34 days = 30 random = 10 }
+	}
+}
+
+# 10A Follow-up: The gwat wind lifts or lingers
+character_event = {
+	id = ateoe_h29_is.34
+	title = EVTTITLE_ATEOE_H29_IS_34
+	desc = {
+		trigger = { has_character_flag = h29_is_dam_pay_widow }
+		text = EVTDESC_ATEOE_H29_IS_34_A
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_dam_scatter_crowd }
+		text = EVTDESC_ATEOE_H29_IS_34_B
+	}
+	picture = GFX_evt_awu_21_monsoon_ocean_storm
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_34
+		trigger = { has_character_flag = h29_is_dam_pay_widow }
+		if = { limit = { trait = stressed } remove_trait = stressed }
+		if = { limit = { trait = depressed } remove_trait = depressed }
+		piety = 55
+		add_character_modifier = { name = ateoe_h29_is_dm_damali_wind_calmed years = 8 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_is_art_damali_drum } }
+			add_artifact = ateoe_h29_is_art_damali_drum
+		}
+		clr_character_flag = h29_is_dam_pay_widow
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_34
+		trigger = { has_character_flag = h29_is_dam_scatter_crowd }
+		wealth = 40
+		prestige = -20
+		clr_character_flag = h29_is_dam_scatter_crowd
+	}
+}
+
+# 10B. Settlement: Crimson Damali quay shrine shelters storm-driven Muscat dhow
+character_event = {
+	id = ateoe_h29_is.35
+	title = EVTTITLE_ATEOE_H29_IS_35
+	desc = EVTDESC_ATEOE_H29_IS_35
+	picture = GFX_evt_busy_trading_dock_republic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_35
+		piety = 40
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_damali_quay years = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_35
+		wealth = 55
+		piety = -30
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_damali_quay years = 6 }
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 11. SIBIR ISLAM (.36 -> .37 | .38)
+# -----------------------------------------------------------------------------
+
+# 11A. Birch-grove adat cattle court; fur-factor accused of buying stolen mares
+character_event = {
+	id = ateoe_h29_is.36
+	title = EVTTITLE_ATEOE_H29_IS_36
+	desc = EVTDESC_ATEOE_H29_IS_36
+	picture = GFX_evt_awu_54_siberia_taiga_winter
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_36
+		set_character_flag = h29_is_sib_adat_pay
+		wealth = -40
+		character_event = { id = ateoe_h29_is.37 days = 40 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_36
+		set_character_flag = h29_is_sib_shield_factor
+		wealth = 45
+		character_event = { id = ateoe_h29_is.37 days = 40 random = 10 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_36
+		set_character_flag = h29_is_sib_river_patrol
+		prestige = -35
+		character_event = { id = ateoe_h29_is.37 days = 40 random = 10 }
+	}
+}
+
+# 11A Follow-up: Adat judgment on the Irtysh
+character_event = {
+	id = ateoe_h29_is.37
+	title = EVTTITLE_ATEOE_H29_IS_37
+	desc = {
+		trigger = { has_character_flag = h29_is_sib_adat_pay }
+		text = EVTDESC_ATEOE_H29_IS_37_A
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_sib_shield_factor }
+		text = EVTDESC_ATEOE_H29_IS_37_B
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_sib_river_patrol }
+		text = EVTDESC_ATEOE_H29_IS_37_C
+	}
+	picture = GFX_evt_awu_55_siberia_steppe_nomads
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_37
+		trigger = { has_character_flag = h29_is_sib_adat_pay }
+		piety = 65
+		add_character_modifier = { name = ateoe_h29_is_dm_sibir_adat_respect years = 8 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_is_art_sibir_tumar } }
+			add_artifact = ateoe_h29_is_art_sibir_tumar
+		}
+		clr_character_flag = h29_is_sib_adat_pay
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_37
+		trigger = { has_character_flag = h29_is_sib_shield_factor }
+		piety = -45
+		prestige = -30
+		clr_character_flag = h29_is_sib_shield_factor
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_37
+		trigger = { has_character_flag = h29_is_sib_river_patrol }
+		capital_scope = { save_event_target_as = h29_is_spawn_prov }
+		spawn_unit = {
+			province = event_target:h29_is_spawn_prov
+			home = event_target:h29_is_spawn_prov
+			owner = ROOT
+			earmark = ateoe_h29_is_yurta_riders
+			reinforces = no
+			cannot_inherit = yes
+			troops = {
+				light_cavalry = { 160 160 }
+				horse_archers = { 120 120 }
+			}
+		}
+		clr_character_flag = h29_is_sib_river_patrol
+	}
+}
+
+# 11B. Title: Cedar-fenced Astana mound & pagan hunters bringing sable pelts
+character_event = {
+	id = ateoe_h29_is.38
+	title = EVTTITLE_ATEOE_H29_IS_38
+	desc = EVTDESC_ATEOE_H29_IS_38
+	picture = GFX_evt_tribal_shrine
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_38
+		wealth = 35
+		piety = 25
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_sibir_astana years = 12 }
+		}
+		create_character = {
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 46
+			religion = sibir_islam
+			culture = ROOT
+			attributes = { learning = 12 diplomacy = 11 stewardship = 8 martial = 5 intrigue = 5 }
+			trait = martial_cleric
+			trait = just
+			trait = patient
+			trait = humble
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_38
+		piety = 60
+		prestige = -20
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_sibir_astana years = 10 }
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# 12. ZIKRI (.39 -> .40 -> .41 | .42)
+# -----------------------------------------------------------------------------
+
+# TP3: 27th Ramadan march to Koh-e-Murad blocked at the stony wadi wellhead
+character_event = {
+	id = ateoe_h29_is.39
+	title = EVTTITLE_ATEOE_H29_IS_39
+	desc = EVTDESC_ATEOE_H29_IS_39
+	picture = GFX_evt_pilgrims_epic_journey_desert
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_39
+		set_character_flag = h29_is_zik_stand_ground
+		character_event = { id = ateoe_h29_is.40 days = 30 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_39
+		set_character_flag = h29_is_zik_parley_well
+		character_event = { id = ateoe_h29_is.40 days = 30 random = 10 }
+	}
+}
+
+# TP4: Mullas refuse to turn back; date-planters grip old matchlocks
+character_event = {
+	id = ateoe_h29_is.40
+	title = EVTTITLE_ATEOE_H29_IS_40
+	desc = EVTDESC_ATEOE_H29_IS_40
+	picture = GFX_evt_sand_desert
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_40
+		set_character_flag = h29_is_zik_force_wadi
+		character_event = { id = ateoe_h29_is.41 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_40
+		set_character_flag = h29_is_zik_chogaan_truce
+		character_event = { id = ateoe_h29_is.41 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_40
+		set_character_flag = h29_is_zik_pay_toll
+		wealth = -45
+		character_event = { id = ateoe_h29_is.41 days = 35 random = 10 }
+	}
+}
+
+# TP5: Resolution at Koh-e-Murad
+character_event = {
+	id = ateoe_h29_is.41
+	title = EVTTITLE_ATEOE_H29_IS_41
+	desc = {
+		trigger = { has_character_flag = h29_is_zik_force_wadi }
+		text = EVTDESC_ATEOE_H29_IS_41_A
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_zik_chogaan_truce }
+		text = EVTDESC_ATEOE_H29_IS_41_B
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_zik_pay_toll }
+		text = EVTDESC_ATEOE_H29_IS_41_C
+	}
+	picture = GFX_evt_awu_32_warrior_cairo_skirmish
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_41
+		trigger = { has_character_flag = h29_is_zik_force_wadi }
+		piety = 70
+		prestige = 55
+		add_character_modifier = { name = ateoe_h29_is_dm_zikri_defiant_pilgrims years = 8 }
+		capital_scope = { save_event_target_as = h29_is_spawn_prov }
+		spawn_unit = {
+			province = event_target:h29_is_spawn_prov
+			home = event_target:h29_is_spawn_prov
+			owner = ROOT
+			earmark = ateoe_h29_is_zikri_oasis_guard
+			reinforces = no
+			cannot_inherit = yes
+			troops = {
+				light_infantry = { 200 200 }
+				archers = { 140 140 }
+			}
+		}
+		clr_character_flag = h29_is_zik_stand_ground
+		clr_character_flag = h29_is_zik_parley_well
+		clr_character_flag = h29_is_zik_force_wadi
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_41
+		trigger = { has_character_flag = h29_is_zik_chogaan_truce }
+		random_list = {
+			65 = {
+				modifier = { factor = 1.4 diplomacy = 11 }
+				piety = 65
+				add_character_modifier = { name = ateoe_h29_is_dm_zikri_oasis_truce years = 9 }
+			}
+			35 = {
+				prestige = -45
+				piety = 25
+			}
+		}
+		clr_character_flag = h29_is_zik_stand_ground
+		clr_character_flag = h29_is_zik_parley_well
+		clr_character_flag = h29_is_zik_chogaan_truce
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_41
+		trigger = { has_character_flag = h29_is_zik_pay_toll }
+		piety = 55
+		prestige = -35
+		clr_character_flag = h29_is_zik_stand_ground
+		clr_character_flag = h29_is_zik_parley_well
+		clr_character_flag = h29_is_zik_pay_toll
+	}
+}
+
+# 12B. Settlement: Circular Zikrkhana & widowed date-pickers' tithe
+character_event = {
+	id = ateoe_h29_is.42
+	title = EVTTITLE_ATEOE_H29_IS_42
+	desc = EVTDESC_ATEOE_H29_IS_42
+	picture = GFX_evt_awu_40_caravan_leaving_oasis
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_42
+		wealth = -25
+		piety = 60
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_zikri_zikrkhana years = 12 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_is_art_zikri_chogaan } }
+			add_artifact = ateoe_h29_is_art_zikri_chogaan
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_42
+		piety = 15
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_zikri_zikrkhana years = 8 }
+		}
+	}
+}
+
+# =============================================================================
+# PART II - CULTURAL EVENT CHAINS (.50 - .77)
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# C1. TAJIK (.50 -> .51) - Hashar & Mirob Water-Court
+# -----------------------------------------------------------------------------
+
+character_event = {
+	id = ateoe_h29_is.50
+	title = EVTTITLE_ATEOE_H29_IS_50
+	desc = EVTDESC_ATEOE_H29_IS_50
+	picture = GFX_evt_awu_35_nature_kashmir_valley
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_50
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_tajik_hashar_arik years = 10 }
+		}
+		character_event = { id = ateoe_h29_is.51 days = 45 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_50
+		prestige = 25
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_tajik_hashar_arik years = 7 }
+		}
+		character_event = { id = ateoe_h29_is.51 days = 45 random = 15 }
+	}
+}
+
+# Follow-up: Two avlod accuse the mirob of taking suzani silk bribes at the night sluice
+character_event = {
+	id = ateoe_h29_is.51
+	title = EVTTITLE_ATEOE_H29_IS_51
+	desc = EVTDESC_ATEOE_H29_IS_51
+	picture = GFX_evt_quarrel
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_51
+		wealth = -30
+		prestige = 45
+		create_character = {
+			name = "Firdavs"
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 41
+			religion = ROOT
+			culture = tajik
+			attributes = { stewardship = 15 diplomacy = 9 learning = 10 martial = 4 intrigue = 6 }
+			trait = fortune_builder
+			trait = just
+			trait = diligent
+			trait = patient
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_51
+		wealth = 45
+		prestige = -30
+	}
+}
+
+# -----------------------------------------------------------------------------
+# C2. PASHTUN (.52 -> .53 | .54) - Nanawatai Asylum & Spin Giray Jirga
+# -----------------------------------------------------------------------------
+
+# C2A. Targetted: Sacred Nanawatai threshold granted
+character_event = {
+	id = ateoe_h29_is.52
+	title = EVTTITLE_ATEOE_H29_IS_52
+	desc = EVTDESC_ATEOE_H29_IS_52
+	picture = GFX_evt_awu_50_siege_kangra_fortress
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_52
+		if = {
+			limit = { event_target:h29_is_nanawatai_guest = { is_alive = yes } }
+			event_target:h29_is_nanawatai_guest = {
+				if = { limit = { prisoner = yes host = { character = ROOT } } imprison = no }
+				if = { limit = { is_rival = ROOT } remove_rival = ROOT }
+				opinion = { modifier = ateoe_h29_is_op_pashtun_nanawatai_bond who = ROOT years = 15 }
+			}
+		}
+		character_event = { id = ateoe_h29_is.53 days = 40 random = 10 }
+	}
+}
+
+# C2A Follow-up: Rival spin giray arrive at the qalat mud-wall demanding diyat or blood
+character_event = {
+	id = ateoe_h29_is.53
+	title = EVTTITLE_ATEOE_H29_IS_53
+	desc = EVTDESC_ATEOE_H29_IS_53
+	picture = GFX_evt_emissary_arabic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_53
+		scaled_wealth = { value = -0.18 min = -35 max = -130 }
+		prestige = 95
+		add_character_modifier = { name = ateoe_h29_is_dm_pashtun_honor_kept years = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_53
+		prestige = 65
+		add_character_modifier = { name = ateoe_h29_is_dm_pashtun_honor_kept years = 7 }
+		random_list = {
+			55 = {
+				modifier = { factor = 1.4 martial = 12 }
+				prestige = 40
+			}
+			45 = {
+				wealth = -45
+				prestige = -20
+			}
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_53
+		wealth = 40
+		prestige = -120
+		add_character_modifier = { name = ateoe_h29_is_dm_pashtun_broken_word years = 8 }
+		if = {
+			limit = { event_target:h29_is_nanawatai_guest = { is_alive = yes } }
+			event_target:h29_is_nanawatai_guest = {
+				remove_opinion = { who = ROOT modifier = ateoe_h29_is_op_pashtun_nanawatai_bond }
+				opinion = { modifier = ateoe_h29_is_op_pashtun_betrayed who = ROOT years = 15 }
+				add_rival = ROOT
+			}
+		}
+	}
+}
+
+# C2B. Menu 06: Spin Giray Jirga, Tigah truce & women's biting landay verse
+character_event = {
+	id = ateoe_h29_is.54
+	title = EVTTITLE_ATEOE_H29_IS_54
+	desc = EVTDESC_ATEOE_H29_IS_54
+	picture = GFX_evt_council_arabic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_54
+		prestige = 55
+		add_character_modifier = { name = ateoe_h29_is_dm_pashtun_tigah_peace years = 8 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_54
+		wealth = -30
+		capital_scope = { save_event_target_as = h29_is_spawn_prov }
+		spawn_unit = {
+			province = event_target:h29_is_spawn_prov
+			home = event_target:h29_is_spawn_prov
+			owner = ROOT
+			earmark = ateoe_h29_is_darra_marksmen
+			reinforces = no
+			cannot_inherit = yes
+			troops = {
+				archers = { 260 260 }
+				light_infantry = { 160 160 }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_54
+		wealth = -20
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_is_art_pashtun_jezail } }
+			add_artifact = ateoe_h29_is_art_pashtun_jezail
+		}
+		else = {
+			prestige = 45
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# C3. BALOCH (.55 -> .56) - Sardari Diwan & Registan Escort Compact
+# -----------------------------------------------------------------------------
+
+character_event = {
+	id = ateoe_h29_is.55
+	title = EVTTITLE_ATEOE_H29_IS_55
+	desc = EVTDESC_ATEOE_H29_IS_55
+	picture = GFX_evt_awu_40_caravan_leaving_oasis
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_55
+		set_character_flag = h29_is_bal_granted_tolls
+		character_event = { id = ateoe_h29_is.56 days = 45 random = 12 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_55
+		set_character_flag = h29_is_bal_fixed_tariff
+		character_event = { id = ateoe_h29_is.56 days = 45 random = 12 }
+	}
+}
+
+# Follow-up: Sardar's young riders strip a lowland camel train to their sandals
+character_event = {
+	id = ateoe_h29_is.56
+	title = EVTTITLE_ATEOE_H29_IS_56
+	desc = EVTDESC_ATEOE_H29_IS_56
+	picture = GFX_evt_merchant_caravan
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_56
+		prestige = 50
+		wealth = -20
+		capital_scope = { save_event_target_as = h29_is_spawn_prov }
+		spawn_unit = {
+			province = event_target:h29_is_spawn_prov
+			home = event_target:h29_is_spawn_prov
+			owner = ROOT
+			earmark = ateoe_h29_is_baloch_camels
+			reinforces = no
+			cannot_inherit = yes
+			troops = {
+				camel_cavalry = { 220 220 }
+				light_cavalry = { 140 140 }
+			}
+		}
+		random_vassal = {
+			limit = { is_adult = yes culture = baloch }
+			opinion = { modifier = ateoe_h29_is_op_baloch_sardar_loyal who = ROOT years = 10 }
+		}
+		clr_character_flag = h29_is_bal_granted_tolls
+		clr_character_flag = h29_is_bal_fixed_tariff
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_56
+		wealth = 65
+		prestige = -25
+		add_character_modifier = { name = ateoe_h29_is_dm_baloch_desert_pass years = 8 }
+		clr_character_flag = h29_is_bal_granted_tolls
+		clr_character_flag = h29_is_bal_fixed_tariff
+	}
+}
+
+# -----------------------------------------------------------------------------
+# C4. KHORASANI (.57 -> .58) - Zurkhaneh & Qaenat Saffron Seals
+# -----------------------------------------------------------------------------
+
+character_event = {
+	id = ateoe_h29_is.57
+	title = EVTTITLE_ATEOE_H29_IS_57
+	desc = EVTDESC_ATEOE_H29_IS_57
+	picture = GFX_evt_feast_arabic
+	is_triggered_only = yes
+
+	immediate = {
+		create_character = {
+			name = "Gholamreza"
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 29
+			religion = ROOT
+			culture = khorasani
+			attributes = { martial = 16 diplomacy = 8 stewardship = 5 intrigue = 4 learning = 6 }
+			trait = brilliant_strategist
+			trait = robust
+			trait = honest
+			trait = brave
+			trait = wroth
+		}
+		new_character = {
+			save_event_target_as = h29_is_khorasani_pahlavan
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_57
+		add_character_modifier = { name = ateoe_h29_is_dm_khorasani_javanmardi years = 8 }
+		character_event = { id = ateoe_h29_is.58 days = 50 random = 15 }
+	}
+}
+
+# Follow-up: Pahlavan beats your crooked tax-bailiff in the saffron bazaar
+character_event = {
+	id = ateoe_h29_is.58
+	title = EVTTITLE_ATEOE_H29_IS_58
+	desc = EVTDESC_ATEOE_H29_IS_58
+	picture = GFX_evt_market_arabic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_58
+		wealth = -35
+		prestige = 55
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_is_pm_khorasani_saffron_guild years = 10 }
+		}
+		if = {
+			limit = { event_target:h29_is_khorasani_pahlavan = { is_alive = yes } }
+			event_target:h29_is_khorasani_pahlavan = {
+				opinion = { modifier = ateoe_h29_is_op_khorasani_ring_respect who = ROOT years = 10 }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_58
+		random_list = {
+			55 = {
+				modifier = { factor = 1.5 martial = 12 }
+				prestige = 80
+				capital_scope = {
+					add_province_modifier = { name = ateoe_h29_is_pm_khorasani_saffron_guild years = 8 }
+				}
+				if = {
+					limit = { event_target:h29_is_khorasani_pahlavan = { is_alive = yes } }
+					event_target:h29_is_khorasani_pahlavan = {
+						opinion = { modifier = ateoe_h29_is_op_khorasani_ring_respect who = ROOT years = 10 }
+					}
+				}
+			}
+			45 = {
+				prestige = -30
+				if = { limit = { NOT = { trait = wounded } } add_trait = wounded }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_58
+		wealth = 50
+		prestige = -45
+		remove_character_modifier = ateoe_h29_is_dm_khorasani_javanmardi
+	}
+}
+
+# -----------------------------------------------------------------------------
+# C5. SISTANI (.59 -> .60 -> .61) - Bad-e Sad-o-Bist Ruz (Hamun Crisis)
+# -----------------------------------------------------------------------------
+
+# TP3: 120-Day Wind strips Lake Hamun; reed-cutters beg silver to cut upstream dykes
+character_event = {
+	id = ateoe_h29_is.59
+	title = EVTTITLE_ATEOE_H29_IS_59
+	desc = EVTDESC_ATEOE_H29_IS_59
+	picture = GFX_evt_sand_desert
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_59
+		set_character_flag = h29_is_sis_night_cutters
+		wealth = -25
+		character_event = { id = ateoe_h29_is.60 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_59
+		set_character_flag = h29_is_sis_envoys_sent
+		character_event = { id = ateoe_h29_is.60 days = 35 random = 10 }
+	}
+}
+
+# TP4: Upstream guards burn two reed skiffs; alkali drifts choke date groves
+character_event = {
+	id = ateoe_h29_is.60
+	title = EVTTITLE_ATEOE_H29_IS_60
+	desc = {
+		trigger = { has_character_flag = h29_is_sis_night_cutters }
+		text = EVTDESC_ATEOE_H29_IS_60_A
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_sis_envoys_sent }
+		text = EVTDESC_ATEOE_H29_IS_60_B
+	}
+	picture = GFX_evt_desert
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_60
+		set_character_flag = h29_is_sis_buy_flow
+		scaled_wealth = { value = -0.20 min = -45 max = -150 }
+		character_event = { id = ateoe_h29_is.61 days = 45 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_60
+		set_character_flag = h29_is_sis_cistern_walls
+		wealth = -40
+		character_event = { id = ateoe_h29_is.61 days = 45 random = 10 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_60
+		set_character_flag = h29_is_sis_marsh_levy
+		character_event = { id = ateoe_h29_is.61 days = 45 random = 10 }
+	}
+}
+
+# TP5: Verdict of the 120-Day Wind
+character_event = {
+	id = ateoe_h29_is.61
+	title = EVTTITLE_ATEOE_H29_IS_61
+	desc = {
+		trigger = { has_character_flag = h29_is_sis_buy_flow }
+		text = EVTDESC_ATEOE_H29_IS_61_A
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_sis_cistern_walls }
+		text = EVTDESC_ATEOE_H29_IS_61_B
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_sis_marsh_levy }
+		text = EVTDESC_ATEOE_H29_IS_61_C
+	}
+	picture = GFX_evt_awu_40_caravan_leaving_oasis
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_61
+		trigger = { has_character_flag = h29_is_sis_buy_flow }
+		prestige = 65
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_is_pm_sistani_hamun_reeds years = 12 }
+		}
+		clr_character_flag = h29_is_sis_night_cutters
+		clr_character_flag = h29_is_sis_envoys_sent
+		clr_character_flag = h29_is_sis_buy_flow
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_61
+		trigger = { has_character_flag = h29_is_sis_cistern_walls }
+		prestige = 40
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_is_pm_sistani_wind_cisterns years = 12 }
+		}
+		clr_character_flag = h29_is_sis_night_cutters
+		clr_character_flag = h29_is_sis_envoys_sent
+		clr_character_flag = h29_is_sis_cistern_walls
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_61
+		trigger = { has_character_flag = h29_is_sis_marsh_levy }
+		capital_scope = {
+			save_event_target_as = h29_is_spawn_prov
+			add_province_modifier = { name = ateoe_h29_is_pm_sistani_marsh_exodus years = 7 }
+		}
+		spawn_unit = {
+			province = event_target:h29_is_spawn_prov
+			home = event_target:h29_is_spawn_prov
+			owner = ROOT
+			earmark = ateoe_h29_is_hamun_spearmen
+			reinforces = no
+			cannot_inherit = yes
+			troops = {
+				pikemen = { 180 180 }
+				archers = { 180 180 }
+			}
+		}
+		clr_character_flag = h29_is_sis_night_cutters
+		clr_character_flag = h29_is_sis_envoys_sent
+		clr_character_flag = h29_is_sis_marsh_levy
+	}
+}
+
+# -----------------------------------------------------------------------------
+# C6. AIMAQ (.62 -> .63) - Black Khirgah of the Chahar Aimaq
+# -----------------------------------------------------------------------------
+
+character_event = {
+	id = ateoe_h29_is.62
+	title = EVTTITLE_ATEOE_H29_IS_62
+	desc = EVTDESC_ATEOE_H29_IS_62
+	picture = GFX_evt_steppe_mercenaries
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_62
+		set_character_flag = h29_is_aim_muster_riders
+		capital_scope = { save_event_target_as = h29_is_spawn_prov }
+		spawn_unit = {
+			province = event_target:h29_is_spawn_prov
+			home = event_target:h29_is_spawn_prov
+			owner = ROOT
+			earmark = ateoe_h29_is_aimaq_riders
+			reinforces = no
+			cannot_inherit = yes
+			troops = {
+				horse_archers = { 170 170 }
+				light_cavalry = { 170 170 }
+			}
+		}
+		character_event = { id = ateoe_h29_is.63 days = 45 random = 12 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_62
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_is_pm_aimaq_pistachio_ridges years = 10 }
+		}
+		character_event = { id = ateoe_h29_is.63 days = 45 random = 12 }
+	}
+}
+
+# Follow-up: Taimani elder brings a bloodied sheep-pelt from a poisoned ridge spring
+character_event = {
+	id = ateoe_h29_is.63
+	title = EVTTITLE_ATEOE_H29_IS_63
+	desc = EVTDESC_ATEOE_H29_IS_63
+	picture = GFX_evt_awu_16_steppe_horse_stable_white
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_63
+		wealth = -35
+		prestige = 55
+		add_character_modifier = { name = ateoe_h29_is_dm_aimaq_four_clans years = 8 }
+		clr_character_flag = h29_is_aim_muster_riders
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_63
+		piety = -30
+		add_character_modifier = { name = ateoe_h29_is_dm_aimaq_four_clans years = 8 }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_is_pm_aimaq_valley_grudge years = 6 }
+		}
+		clr_character_flag = h29_is_aim_muster_riders
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_63
+		wealth = 45
+		prestige = -45
+		clr_character_flag = h29_is_aim_muster_riders
+	}
+}
+
+# -----------------------------------------------------------------------------
+# C7. HAZARA (.64 -> .65 -> .66) - High-Pass Winter Compact
+# -----------------------------------------------------------------------------
+
+# TP3: Early blizzard traps forty rival drovers & 300 sheep at Bamiyan snow-gate
+character_event = {
+	id = ateoe_h29_is.64
+	title = EVTTITLE_ATEOE_H29_IS_64
+	desc = EVTDESC_ATEOE_H29_IS_64
+	picture = GFX_evt_awu_36_nature_cloudy_mountains
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_64
+		set_character_flag = h29_is_haz_opened_gate
+		character_event = { id = ateoe_h29_is.65 days = 40 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_64
+		set_character_flag = h29_is_haz_held_gate
+		character_event = { id = ateoe_h29_is.65 days = 40 random = 10 }
+	}
+}
+
+# TP4: Village elders warn seed-potato pits will run dry by February
+character_event = {
+	id = ateoe_h29_is.65
+	title = EVTTITLE_ATEOE_H29_IS_65
+	desc = EVTDESC_ATEOE_H29_IS_65
+	picture = GFX_evt_moonlit_mountains_hf
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_65
+		set_character_flag = h29_is_haz_split_cellars
+		wealth = -40
+		character_event = { id = ateoe_h29_is.66 days = 45 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_65
+		set_character_flag = h29_is_haz_half_price_sheep
+		wealth = -20
+		character_event = { id = ateoe_h29_is.66 days = 45 random = 10 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_65
+		set_character_flag = h29_is_haz_seize_tolls
+		wealth = 55
+		piety = -45
+		character_event = { id = ateoe_h29_is.66 days = 45 random = 10 }
+	}
+}
+
+# TP5: Spring thaw in Hazarajat
+character_event = {
+	id = ateoe_h29_is.66
+	title = EVTTITLE_ATEOE_H29_IS_66
+	desc = {
+		trigger = { has_character_flag = h29_is_haz_split_cellars }
+		text = EVTDESC_ATEOE_H29_IS_66_A
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_haz_half_price_sheep }
+		text = EVTDESC_ATEOE_H29_IS_66_B
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_haz_seize_tolls }
+		text = EVTDESC_ATEOE_H29_IS_66_C
+	}
+	picture = GFX_evt_awu_35_nature_kashmir_valley
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_66
+		trigger = { has_character_flag = h29_is_haz_split_cellars }
+		prestige = 75
+		piety = 40
+		add_character_modifier = { name = ateoe_h29_is_dm_hazara_pass_pact years = 10 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_is_art_hazara_dambura } }
+			add_artifact = ateoe_h29_is_art_hazara_dambura
+		}
+		clr_character_flag = h29_is_haz_opened_gate
+		clr_character_flag = h29_is_haz_held_gate
+		clr_character_flag = h29_is_haz_split_cellars
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_66
+		trigger = { has_character_flag = h29_is_haz_half_price_sheep }
+		wealth = 40
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_is_pm_hazara_stocked_cellars years = 10 }
+		}
+		clr_character_flag = h29_is_haz_opened_gate
+		clr_character_flag = h29_is_haz_held_gate
+		clr_character_flag = h29_is_haz_half_price_sheep
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_66
+		trigger = { has_character_flag = h29_is_haz_seize_tolls }
+		prestige = -45
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_is_pm_hazara_stocked_cellars years = 6 }
+		}
+		clr_character_flag = h29_is_haz_opened_gate
+		clr_character_flag = h29_is_haz_held_gate
+		clr_character_flag = h29_is_haz_seize_tolls
+	}
+}
+
+# -----------------------------------------------------------------------------
+# C8. MAKRANI (.67 -> .68) - Settlement: Dhow Yards & Lewa Mariners
+# -----------------------------------------------------------------------------
+
+character_event = {
+	id = ateoe_h29_is.67
+	title = EVTTITLE_ATEOE_H29_IS_67
+	desc = EVTDESC_ATEOE_H29_IS_67
+	picture = GFX_evt_awu_11_maritime_southern_ships
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_67
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_makrani_dhow_yard years = 12 }
+		}
+		spawn_fleet = {
+			province = closest
+			owner = ROOT
+			earmark = ateoe_h29_is_makrani_dhows
+			cannot_inherit = yes
+			troops = {
+				galleys = { 10 10 }
+			}
+		}
+		character_event = { id = ateoe_h29_is.68 days = 50 random = 15 }
+	}
+}
+
+# Follow-up: Cracked lateen spar off Muscat; mahigir crew demands full salvage share
+character_event = {
+	id = ateoe_h29_is.68
+	title = EVTTITLE_ATEOE_H29_IS_68
+	desc = EVTDESC_ATEOE_H29_IS_68
+	picture = GFX_evt_ship_voyage_hf
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_68
+		wealth = -30
+		prestige = 45
+		add_character_modifier = { name = ateoe_h29_is_dm_makrani_nakhuda_trust years = 9 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_68
+		wealth = 55
+		prestige = -25
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_68
+		wealth = 85
+		piety = -40
+		add_character_modifier = { name = ateoe_h29_is_dm_makrani_nakhuda_trust years = 5 }
+	}
+}
+
+# -----------------------------------------------------------------------------
+# C9. HERATI (.69 -> .70) - Kitabkhana Atelier of Herat
+# -----------------------------------------------------------------------------
+
+character_event = {
+	id = ateoe_h29_is.69
+	title = EVTTITLE_ATEOE_H29_IS_69
+	desc = EVTDESC_ATEOE_H29_IS_69
+	picture = GFX_evt_library
+	is_triggered_only = yes
+
+	immediate = {
+		create_character = {
+			name = "Behzad"
+			random_traits = no
+			dynasty = none
+			female = no
+			age = 35
+			religion = ROOT
+			culture = herati
+			attributes = { learning = 16 diplomacy = 12 stewardship = 7 intrigue = 9 martial = 3 }
+			trait = mastermind_theologian
+			trait = poet
+			trait = diligent
+			trait = cynical
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_69
+		character_event = { id = ateoe_h29_is.70 days = 55 random = 15 }
+	}
+}
+
+# Follow-up: Nastaliq marginalia mocking your vizier as a Shahnameh jackal leak into tea-houses
+character_event = {
+	id = ateoe_h29_is.70
+	title = EVTTITLE_ATEOE_H29_IS_70
+	desc = EVTDESC_ATEOE_H29_IS_70
+	picture = GFX_evt_awu_05_imperial_palace_garden
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_70
+		prestige = 75
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_is_art_herati_diwan } }
+			add_artifact = ateoe_h29_is_art_herati_diwan
+		}
+		random_vassal = {
+			limit = { is_adult = yes }
+			opinion = { modifier = ateoe_h29_is_op_herati_mocked_vizier who = ROOT years = 6 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_70
+		wealth = 40
+		prestige = -35
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_70
+		prestige = 30
+		wealth = 20
+		piety = -20
+	}
+}
+
+# -----------------------------------------------------------------------------
+# C10. KERMANI (.71 -> .72) - Title: Muqanni Guild (Qanat & Yakhchal)
+# -----------------------------------------------------------------------------
+
+character_event = {
+	id = ateoe_h29_is.71
+	title = EVTTITLE_ATEOE_H29_IS_71
+	desc = EVTDESC_ATEOE_H29_IS_71
+	picture = GFX_evt_castle_construction
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_71
+		character_event = { id = ateoe_h29_is.72 days = 40 random = 12 }
+	}
+}
+
+# Follow-up: Dry tremor collapses shaft three with four muqanni buried below
+character_event = {
+	id = ateoe_h29_is.72
+	title = EVTTITLE_ATEOE_H29_IS_72
+	desc = EVTDESC_ATEOE_H29_IS_72
+	picture = GFX_evt_desert
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_72
+		wealth = -45
+		prestige = 55
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_kermani_qanat_yakhchal years = 14 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_is_art_kermani_fanjan } }
+			add_artifact = ateoe_h29_is_art_kermani_fanjan
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_72
+		piety = -40
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_kermani_qanat_yakhchal years = 10 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_72
+		prestige = -45
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_kermani_sealed_shaft years = 8 }
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# C11. KHORASANI KURD (.73 -> .74 -> .75) - Kopet Dag Winter Passes
+# -----------------------------------------------------------------------------
+
+# TP3: Young Kurdish sardar rides into Quchan with twelve stolen Turkmen mares
+character_event = {
+	id = ateoe_h29_is.73
+	title = EVTTITLE_ATEOE_H29_IS_73
+	desc = EVTDESC_ATEOE_H29_IS_73
+	picture = GFX_evt_awu_18_steppe_kamo_horse_race
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_73
+		set_character_flag = h29_is_kk_hid_horses
+		character_event = { id = ateoe_h29_is.74 days = 35 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_73
+		set_character_flag = h29_is_kk_sent_envoys
+		character_event = { id = ateoe_h29_is.74 days = 35 random = 10 }
+	}
+}
+
+# TP4: Raided Turkmen clan gathers at border cairn; your riders pack saddlebags
+character_event = {
+	id = ateoe_h29_is.74
+	title = EVTTITLE_ATEOE_H29_IS_74
+	desc = EVTDESC_ATEOE_H29_IS_74
+	picture = GFX_evt_awu_36_nature_cloudy_mountains
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_74
+		set_character_flag = h29_is_kk_back_raiders
+		character_event = { id = ateoe_h29_is.75 days = 45 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_74
+		set_character_flag = h29_is_kk_pay_salt_silver
+		wealth = -45
+		character_event = { id = ateoe_h29_is.75 days = 45 random = 10 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_74
+		set_character_flag = h29_is_kk_ridge_feast
+		wealth = -25
+		character_event = { id = ateoe_h29_is.75 days = 45 random = 10 }
+	}
+}
+
+# TP5: Resolution along the Kopet Dag ridges
+character_event = {
+	id = ateoe_h29_is.75
+	title = EVTTITLE_ATEOE_H29_IS_75
+	desc = {
+		trigger = { has_character_flag = h29_is_kk_back_raiders }
+		text = EVTDESC_ATEOE_H29_IS_75_A
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_kk_pay_salt_silver }
+		text = EVTDESC_ATEOE_H29_IS_75_B
+	}
+	desc = {
+		trigger = { has_character_flag = h29_is_kk_ridge_feast }
+		text = EVTDESC_ATEOE_H29_IS_75_C
+	}
+	picture = GFX_evt_steppe_mercenaries
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_75
+		trigger = { has_character_flag = h29_is_kk_back_raiders }
+		prestige = 65
+		add_character_modifier = { name = ateoe_h29_is_dm_kkurd_border_wolves years = 9 }
+		capital_scope = { save_event_target_as = h29_is_spawn_prov }
+		spawn_unit = {
+			province = event_target:h29_is_spawn_prov
+			home = event_target:h29_is_spawn_prov
+			owner = ROOT
+			earmark = ateoe_h29_is_kopet_riders
+			reinforces = no
+			cannot_inherit = yes
+			troops = {
+				horse_archers = { 160 160 }
+				light_cavalry = { 180 180 }
+			}
+		}
+		clr_character_flag = h29_is_kk_hid_horses
+		clr_character_flag = h29_is_kk_sent_envoys
+		clr_character_flag = h29_is_kk_back_raiders
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_75
+		trigger = { has_character_flag = h29_is_kk_pay_salt_silver }
+		prestige = -25
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_is_pm_kkurd_pass_tolls years = 10 }
+		}
+		clr_character_flag = h29_is_kk_hid_horses
+		clr_character_flag = h29_is_kk_sent_envoys
+		clr_character_flag = h29_is_kk_pay_salt_silver
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_IS_75
+		trigger = { has_character_flag = h29_is_kk_ridge_feast }
+		random_list = {
+			65 = {
+				modifier = { factor = 1.4 diplomacy = 11 }
+				prestige = 55
+				add_character_modifier = { name = ateoe_h29_is_dm_kkurd_border_wolves years = 6 }
+				capital_scope = {
+					add_province_modifier = { name = ateoe_h29_is_pm_kkurd_pass_tolls years = 10 }
+				}
+			}
+			35 = {
+				prestige = -40
+				wealth = -20
+			}
+		}
+		clr_character_flag = h29_is_kk_hid_horses
+		clr_character_flag = h29_is_kk_sent_envoys
+		clr_character_flag = h29_is_kk_ridge_feast
+	}
+}
+
+# -----------------------------------------------------------------------------
+# C12. OMANI (.76 -> .77) - Title: Excavate & Auction Aflaj Water-Shares
+# -----------------------------------------------------------------------------
+
+character_event = {
+	id = ateoe_h29_is.76
+	title = EVTTITLE_ATEOE_H29_IS_76
+	desc = EVTDESC_ATEOE_H29_IS_76
+	picture = GFX_evt_awu_40_caravan_leaving_oasis
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_76
+		character_event = { id = ateoe_h29_is.77 days = 45 random = 12 }
+	}
+}
+
+# Follow-up: Wealthy Sur dhow captains try to corner every athar share at the palm auction
+character_event = {
+	id = ateoe_h29_is.77
+	title = EVTTITLE_ATEOE_H29_IS_77
+	desc = EVTDESC_ATEOE_H29_IS_77
+	picture = GFX_evt_awu_12_maritime_port_merchants
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_IS_77
+		piety = 50
+		prestige = 30
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_omani_aflaj_commons years = 14 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_IS_77
+		wealth = 75
+		piety = -35
+		event_target:h29_is_target_prov = {
+			add_province_modifier = { name = ateoe_h29_is_pm_omani_aflaj_estates years = 12 }
+		}
+	}
+}

@@ -1,0 +1,2635 @@
+# ATEO Expanded - Cao Dai rework: the Third Amnesty of the Ruins (zz_ateoe_cao_dai_*).
+# Complements cd_pilgrim (pilgrimage and seance saints) and ateoe_faith2.80-82 (Five Branches).
+#
+#   1-3    Consult the Eye (decision ateoe_cd_consult_eye)
+#   10-12  The Weeping Eye (random, or from Consult the Eye; ruler controlling Tay Ninh)
+#   20-22  The Voice in the Dead Tower (random, or A-lan Tu-ring at a Grand Co But Session)
+#   30-32  The Distorted Saint (random, or Sac-lo at a Grand Co But Session)
+#   40-42  The Heresy of the Lesser Eyes (random)
+#   50-52  The Broken Eye (random)
+#   60-62  The Council of the Final Amnesty (decision ateoe_cd_final_amnesty)
+#   70-72  The Ho Phap and the Giao Tong (random; ruler with a Ho Phap at court)
+#   80-82  The Hoa Hao (random)
+#   85-86  The False Pope (random)
+#   90-91  The Harmony of the Three Teachings (decision ateoe_cd_harmony_three_teachings)
+#   100-107 Grand Co But Session (decision ateoe_cd_grand_co_but)
+#   110    Canonize a Saint of Steel (decision)          -> bloodline ateoe_cd_saint_of_steel
+#   130    Purify the Holy See (decision)                -> bloodline ateoe_cd_lineage_tay_ninh
+#   140-141 Ho Phap merit (battles, Cao Dai CBs)         -> bloodline ateoe_cd_blood_ho_phap
+#   150    Conversion push after Unify the Three Teachings (hidden province event)
+#
+# Random entry events (10 20 30 40 50 70 80 85) fire from the ateoe_caodai_pulse list in
+# common/on_actions/zz_ateoe_cao_dai_on_actions.txt. They set a hidden 5-year cooldown
+# (ateoe_cd_event_cd) and respect the faith cooldowns (ateoe_faith_event_cd, ateoe_f2_event_cd).
+# Events 10, 20 and 30 can also be summoned by a decision chain: the character flag
+# ateoe_cd_summoned lets them bypass the random-event cooldowns once.
+
+namespace = ateoe_caodai
+
+#################################################################
+# CONSULT THE EYE
+#################################################################
+
+# Dispatcher (from ateoe_cd_consult_eye)
+character_event = {
+	id = ateoe_caodai.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			40 = {
+				character_event = { id = ateoe_caodai.2 days = 3 }
+			}
+			30 = {
+				character_event = { id = ateoe_caodai.3 days = 3 }
+			}
+			30 = {
+				trigger = {
+					NOT = { has_character_flag = ateoe_cd_weeping_seen }
+					c_tay_ninh = {
+						holder_scope = {
+							OR = {
+								character = ROOT
+								is_vassal_or_below = ROOT
+							}
+						}
+					}
+				}
+				set_character_flag = ateoe_cd_summoned
+				character_event = { id = ateoe_caodai.10 days = 3 }
+			}
+		}
+	}
+}
+
+# The Eye sees clearly
+character_event = {
+	id = ateoe_caodai.2
+	desc = ateoe_cd_2_desc
+	picture = GFX_evt_ateoe_c2_faith_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_cd_2_a
+		piety = 25
+		remove_character_modifier = ateoe_cd_clear_sight
+		add_character_modifier = { name = ateoe_cd_clear_sight years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cd_2_b
+		trigger = {
+			NOT = { trait = ateoe_cd_medium }
+			NOT = { trait = ateoe_cd_broken_eye }
+		}
+		random = {
+			chance = 50
+			add_trait = ateoe_cd_medium
+		}
+		piety = 10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+}
+
+# Dust on the Eye
+character_event = {
+	id = ateoe_caodai.3
+	desc = ateoe_cd_3_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_cd_3_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 80 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -80 }
+		piety = 30
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cd_3_b
+		remove_character_modifier = ateoe_cd_dust_on_the_eye
+		add_character_modifier = { name = ateoe_cd_dust_on_the_eye years = 3 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = cynical }
+		}
+	}
+}
+
+#################################################################
+# THE WEEPING EYE
+#################################################################
+
+# The Divine Eye at Tay Ninh weeps black oil
+character_event = {
+	id = ateoe_caodai.10
+	desc = ateoe_cd_10_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = cao_dai
+		OR = {
+			has_character_flag = ateoe_cd_summoned
+			NOR = {
+				has_character_modifier = ateoe_cd_event_cd
+				has_character_modifier = ateoe_f2_event_cd
+				has_character_modifier = ateoe_faith_event_cd
+			}
+		}
+		NOT = { has_character_flag = ateoe_cd_weeping_seen }
+		c_tay_ninh = {
+			holder_scope = {
+				OR = {
+					character = ROOT
+					is_vassal_or_below = ROOT
+				}
+			}
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		clr_character_flag = ateoe_cd_summoned
+		set_character_flag = ateoe_cd_weeping_seen
+		remove_character_modifier = ateoe_cd_event_cd
+		add_character_modifier = { name = ateoe_cd_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		c_tay_ninh = {
+			location = { save_event_target_as = ateoe_cd_see }
+		}
+	}
+
+	option = {
+		name = ateoe_cd_10_a
+		scaled_wealth = { value = 0.5 min = 30 max = 300 }
+		piety = -50
+		remove_character_modifier = ateoe_cd_holy_oil_trade
+		add_character_modifier = { name = ateoe_cd_holy_oil_trade years = 5 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = greedy }
+			modifier = { factor = 0.2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_cd_10_b
+		piety = 100
+		remove_character_modifier = ateoe_cd_weeping_warning
+		add_character_modifier = { name = ateoe_cd_weeping_warning years = 10 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_cd_10_c
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 120 }
+			event_target:ateoe_cd_see = {
+				NOT = { has_province_modifier = ateoe_cd_black_spring }
+			}
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -120 }
+		custom_tooltip = { text = ateoe_cd_10_c_tt }
+		hidden_tooltip = {
+			random_list = {
+				60 = {
+					modifier = { factor = 1.5 stewardship = 12 }
+					modifier = { factor = 1.5 learning = 12 }
+					character_event = { id = ateoe_caodai.11 days = 60 random = 30 }
+				}
+				40 = {
+					character_event = { id = ateoe_caodai.12 days = 60 random = 30 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = ambitious }
+			modifier = { factor = 0.5 trait = content }
+		}
+	}
+}
+
+# The Black Spring: an old-world oil well under the Holy See
+character_event = {
+	id = ateoe_caodai.11
+	desc = ateoe_cd_11_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:ateoe_cd_see = {
+			NOT = { has_province_modifier = ateoe_cd_black_spring }
+		}
+	}
+
+	option = {
+		name = ateoe_cd_11_a
+		event_target:ateoe_cd_see = {
+			add_province_modifier = { name = ateoe_cd_black_spring duration = -1 }
+		}
+		piety = -50
+		if = {
+			limit = { NOT = { trait = ateoe_cd_guardian_of_steel } }
+			add_trait = ateoe_cd_guardian_of_steel
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 0.5 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_cd_11_b
+		piety = 150
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+}
+
+# The galleries under the temple collapse
+character_event = {
+	id = ateoe_caodai.12
+	desc = ateoe_cd_12_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_cd_12_a
+		piety = 25
+		event_target:ateoe_cd_see = {
+			remove_province_modifier = ateoe_cd_collapsed_galleries
+			add_province_modifier = { name = ateoe_cd_collapsed_galleries years = 5 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cd_12_b
+		trigger = { trait = ateoe_cd_medium }
+		prestige = 20
+		piety = 10
+		ai_chance = { factor = 2 }
+	}
+}
+
+#################################################################
+# THE VOICE IN THE DEAD TOWER
+#################################################################
+
+# A-lan Tu-ring asks that a circuit be protected
+character_event = {
+	id = ateoe_caodai.20
+	desc = ateoe_cd_20_desc
+	picture = GFX_evt_ateoe_c2_faith_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = cao_dai
+		OR = {
+			has_character_flag = ateoe_cd_summoned
+			NOR = {
+				has_character_modifier = ateoe_cd_event_cd
+				has_character_modifier = ateoe_f2_event_cd
+				has_character_modifier = ateoe_faith_event_cd
+			}
+		}
+		NOT = { has_character_flag = ateoe_cd_tower_seen }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		clr_character_flag = ateoe_cd_summoned
+		set_character_flag = ateoe_cd_tower_seen
+		remove_character_modifier = ateoe_cd_event_cd
+		add_character_modifier = { name = ateoe_cd_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		capital_scope = { save_event_target_as = ateoe_cd_cap }
+	}
+
+	option = {
+		name = ateoe_cd_20_a
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		event_target:ateoe_cd_cap = {
+			remove_province_modifier = ateoe_cd_humming_circuit
+			add_province_modifier = { name = ateoe_cd_humming_circuit years = 20 }
+		}
+		custom_tooltip = { text = ateoe_cd_20_a_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_caodai.21 days = 365 random = 180 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 learning = 12 }
+		}
+	}
+	option = {
+		name = ateoe_cd_20_b
+		scaled_wealth = { value = 0.2 min = 15 max = 120 }
+		piety = -40
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+	option = {
+		name = ateoe_cd_20_c
+		custom_tooltip = { text = ateoe_cd_20_c_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_caodai.22 days = 3 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0 NOT = { learning = 10 } }
+		}
+	}
+}
+
+# The thought is finished
+character_event = {
+	id = ateoe_caodai.21
+	desc = ateoe_cd_21_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		religion = cao_dai
+	}
+
+	option = {
+		name = ateoe_cd_21_a
+		if = {
+			limit = { NOT = { trait = ateoe_cd_guardian_of_steel } }
+			add_trait = ateoe_cd_guardian_of_steel
+		}
+		remove_character_modifier = ateoe_cd_codebreaker_blessing
+		add_character_modifier = { name = ateoe_cd_codebreaker_blessing years = 10 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd_21_b
+		piety = 150
+		prestige = 50
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = humble }
+		}
+	}
+}
+
+# The codebreaker's riddle
+character_event = {
+	id = ateoe_caodai.22
+	desc = ateoe_cd_22_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_cd_22_a
+		trigger = { learning = 12 }
+		prestige = 50
+		remove_character_modifier = ateoe_cd_codebreaker_blessing
+		add_character_modifier = { name = ateoe_cd_codebreaker_blessing years = 10 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd_22_b
+		prestige = -10
+		remove_character_modifier = ateoe_cd_riddle_failed
+		add_character_modifier = { name = ateoe_cd_riddle_failed years = 3 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+#################################################################
+# THE DISTORTED SAINT
+#################################################################
+
+# Sac-lo, Lord of Laughter, comes through the planchette
+character_event = {
+	id = ateoe_caodai.30
+	desc = ateoe_cd_30_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = cao_dai
+		OR = {
+			has_character_flag = ateoe_cd_summoned
+			NOR = {
+				has_character_modifier = ateoe_cd_event_cd
+				has_character_modifier = ateoe_f2_event_cd
+				has_character_modifier = ateoe_faith_event_cd
+			}
+		}
+		NOT = { has_character_flag = ateoe_cd_sac_lo_seen }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		clr_character_flag = ateoe_cd_summoned
+		set_character_flag = ateoe_cd_sac_lo_seen
+		remove_character_modifier = ateoe_cd_event_cd
+		add_character_modifier = { name = ateoe_cd_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_cd_30_a
+		piety = -25
+		remove_character_modifier = ateoe_cd_lord_of_laughter
+		add_character_modifier = { name = ateoe_cd_lord_of_laughter years = 10 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = gregarious }
+			modifier = { factor = 0.2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_cd_30_b
+		piety = 50
+		remove_character_modifier = ateoe_cd_altar_ashes
+		add_character_modifier = { name = ateoe_cd_altar_ashes years = 5 }
+		hidden_tooltip = {
+			random = {
+				chance = 35
+				character_event = { id = ateoe_caodai.32 days = 30 random = 30 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_cd_30_c
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 10 max = 80 }
+		}
+		scaled_wealth = { value = -0.1 min = -10 max = -80 }
+		custom_tooltip = { text = ateoe_cd_30_c_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_caodai.31 days = 60 random = 30 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 diplomacy = 12 }
+		}
+	}
+}
+
+# The Silent Festival
+character_event = {
+	id = ateoe_caodai.31
+	desc = ateoe_cd_31_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_cd_31_a
+		prestige = 50
+		remove_character_modifier = ateoe_cd_silent_festival
+		add_character_modifier = { name = ateoe_cd_silent_festival years = 10 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd_31_b
+		prestige = 25
+		piety = 25
+		ai_chance = { factor = 1 }
+	}
+}
+
+# The saint's revenge
+character_event = {
+	id = ateoe_caodai.32
+	desc = ateoe_cd_32_desc
+	picture = GFX_evt_ateoe_c2_faith_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_modifier = ateoe_cd_altar_ashes
+	}
+
+	option = {
+		name = ateoe_cd_32_a
+		remove_character_modifier = ateoe_cd_altar_ashes
+		remove_character_modifier = ateoe_cd_lord_of_laughter
+		add_character_modifier = { name = ateoe_cd_lord_of_laughter years = 10 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cd_32_b
+		piety = 25
+		remove_character_modifier = ateoe_cd_custard_pie
+		add_character_modifier = { name = ateoe_cd_custard_pie years = 3 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+}
+
+#################################################################
+# THE HERESY OF THE LESSER EYES
+#################################################################
+
+# Engineers worship the satellites still blinking in orbit
+character_event = {
+	id = ateoe_caodai.40
+	desc = ateoe_cd_40_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = cao_dai
+		NOR = {
+			has_character_modifier = ateoe_cd_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+			has_character_flag = ateoe_cd_lesser_eyes_seen
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		set_character_flag = ateoe_cd_lesser_eyes_seen
+		remove_character_modifier = ateoe_cd_event_cd
+		add_character_modifier = { name = ateoe_cd_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		capital_scope = { save_event_target_as = ateoe_cd_cap }
+	}
+
+	option = {
+		name = ateoe_cd_40_a
+		piety = -25
+		remove_character_modifier = ateoe_cd_lesser_eyes_tolerated
+		add_character_modifier = { name = ateoe_cd_lesser_eyes_tolerated years = 10 }
+		hidden_tooltip = {
+			random = {
+				chance = 50
+				character_event = { id = ateoe_caodai.41 days = 365 random = 730 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 learning = 12 }
+			modifier = { factor = 0.2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_cd_40_b
+		piety = 75
+		event_target:ateoe_cd_cap = {
+			remove_province_modifier = ateoe_cd_star_cult_suppressed
+			add_province_modifier = { name = ateoe_cd_star_cult_suppressed years = 5 }
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_caodai.42 days = 120 random = 60 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_cd_40_c
+		trigger = { learning = 8 }
+		remove_character_modifier = ateoe_cd_star_charts
+		add_character_modifier = { name = ateoe_cd_star_charts years = 10 }
+		hidden_tooltip = {
+			random = {
+				chance = 30
+				character_event = { id = ateoe_caodai.41 days = 365 random = 730 }
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = scholar }
+		}
+	}
+}
+
+# A Lesser Eye falls
+character_event = {
+	id = ateoe_caodai.41
+	desc = ateoe_cd_41_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		religion = cao_dai
+	}
+
+	option = {
+		name = ateoe_cd_41_a
+		piety = 25
+		remove_character_modifier = ateoe_cd_fallen_eye
+		add_character_modifier = { name = ateoe_cd_fallen_eye years = 20 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cd_41_b
+		prestige = 25
+		if = {
+			limit = { NOT = { trait = ateoe_cd_guardian_of_steel } }
+			add_trait = ateoe_cd_guardian_of_steel
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 learning = 12 }
+		}
+	}
+}
+
+# The engineers' petition
+character_event = {
+	id = ateoe_caodai.42
+	desc = ateoe_cd_42_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_cd_42_a
+		piety = -10
+		remove_character_modifier = ateoe_cd_star_charts
+		add_character_modifier = { name = ateoe_cd_star_charts years = 10 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 learning = 12 }
+		}
+	}
+	option = {
+		name = ateoe_cd_42_b
+		piety = 25
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+}
+
+#################################################################
+# THE BROKEN EYE
+#################################################################
+
+# A preacher of the Broken Eye
+character_event = {
+	id = ateoe_caodai.50
+	desc = ateoe_cd_50_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = cao_dai
+		NOR = {
+			has_character_modifier = ateoe_cd_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+			trait = ateoe_cd_broken_eye
+			has_character_flag = ateoe_cd_broken_eye_seen
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		set_character_flag = ateoe_cd_broken_eye_seen
+		remove_character_modifier = ateoe_cd_event_cd
+		add_character_modifier = { name = ateoe_cd_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		capital_scope = { save_event_target_as = ateoe_cd_cap }
+	}
+
+	option = {
+		name = ateoe_cd_50_a
+		trigger = {
+			NOT = { trait = ateoe_cd_medium }
+		}
+		add_trait = ateoe_cd_broken_eye
+		piety = -50
+		hidden_tooltip = {
+			character_event = { id = ateoe_caodai.51 days = 730 random = 730 }
+		}
+		ai_chance = {
+			factor = 0.5
+			modifier = { factor = 2 trait = cynical }
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_cd_50_b
+		piety = 50
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_cd_50_c
+		custom_tooltip = { text = ateoe_cd_50_c_tt }
+		if = {
+			limit = { learning = 12 }
+			prestige = 50
+			piety = 50
+		}
+		else = {
+			prestige = -30
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0 NOT = { learning = 12 } }
+		}
+	}
+}
+
+# A shard of the Eye
+character_event = {
+	id = ateoe_caodai.51
+	desc = ateoe_cd_51_desc
+	picture = GFX_evt_ateoe_c2_faith_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		trait = ateoe_cd_broken_eye
+	}
+
+	option = {
+		name = ateoe_cd_51_a
+		trigger = {
+			scaled_wealth = { value = 0.3 min = 20 max = 200 }
+		}
+		scaled_wealth = { value = -0.3 min = -20 max = -200 }
+		remove_character_modifier = ateoe_cd_shard_assembled
+		add_character_modifier = { name = ateoe_cd_shard_assembled years = 10 }
+		hidden_tooltip = {
+			character_event = { id = ateoe_caodai.52 days = 365 random = 180 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cd_51_b
+		piety = 75
+		ai_chance = { factor = 1 }
+	}
+}
+
+# The Thay tu demand a recantation
+character_event = {
+	id = ateoe_caodai.52
+	desc = ateoe_cd_52_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		trait = ateoe_cd_broken_eye
+	}
+
+	option = {
+		name = ateoe_cd_52_a
+		remove_trait = ateoe_cd_broken_eye
+		piety = 50
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = humble }
+		}
+	}
+	option = {
+		name = ateoe_cd_52_b
+		prestige = 25
+		remove_character_modifier = ateoe_cd_broken_eye_scandal
+		add_character_modifier = { name = ateoe_cd_broken_eye_scandal years = 5 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = stubborn }
+		}
+	}
+}
+
+#################################################################
+# THE COUNCIL OF THE FINAL AMNESTY
+#################################################################
+
+# The council convenes (from ateoe_cd_final_amnesty)
+character_event = {
+	id = ateoe_caodai.60
+	desc = ateoe_cd_60_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_cd_60_a
+		custom_tooltip = { text = ateoe_cd_60_a_tt }
+		hidden_tooltip = {
+			random_list = {
+				40 = {
+					modifier = { factor = 1.5 learning = 15 }
+					modifier = { factor = 1.5 diplomacy = 15 }
+					modifier = { factor = 1.5 piety = 2500 }
+					modifier = { factor = 1.5 trait = ateoe_cd_medium }
+					modifier = {
+						factor = 1.5
+						c_tay_ninh = {
+							holder_scope = {
+								OR = {
+									character = ROOT
+									is_vassal_or_below = ROOT
+								}
+							}
+						}
+					}
+					character_event = { id = ateoe_caodai.61 days = 7 }
+				}
+				60 = {
+					modifier = { factor = 1.5 trait = ateoe_cd_broken_eye }
+					modifier = { factor = 1.5 has_character_modifier = ateoe_cd_lord_of_laughter }
+					character_event = { id = ateoe_caodai.62 days = 7 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+			modifier = { factor = 0.5 trait = craven }
+		}
+	}
+	option = {
+		name = ateoe_cd_60_b
+		piety = 100
+		remove_character_modifier = ateoe_cd_lesser_amnesty
+		add_character_modifier = { name = ateoe_cd_lesser_amnesty years = 10 }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd_60_c
+		prestige = -50
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+# The Final Amnesty is accepted
+character_event = {
+	id = ateoe_caodai.61
+	desc = ateoe_cd_61_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_cd_61_a
+		piety = 300
+		prestige = 200
+		remove_character_modifier = ateoe_cd_herald_amnesty
+		add_character_modifier = { name = ateoe_cd_herald_amnesty years = 30 }
+		set_global_flag = ateoe_cd_final_amnesty_proclaimed
+		custom_tooltip = {
+			text = ateoe_cd_61_a_tt
+			any_vassal = {
+				limit = { religion = cao_dai }
+				opinion = { modifier = opinion_grateful who = ROOT years = 10 }
+			}
+		}
+	}
+}
+
+# The proclamation is mocked
+character_event = {
+	id = ateoe_caodai.62
+	desc = ateoe_cd_62_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_cd_62_a
+		prestige = -100
+		remove_character_modifier = ateoe_cd_failed_amnesty
+		add_character_modifier = { name = ateoe_cd_failed_amnesty years = 10 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+	option = {
+		name = ateoe_cd_62_b
+		piety = -200
+		prestige = -50
+		remove_character_modifier = ateoe_cd_failed_amnesty
+		add_character_modifier = { name = ateoe_cd_failed_amnesty years = 5 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+#################################################################
+# THE HO PHAP AND THE GIAO TONG
+#################################################################
+
+# The Ho Phap demands command of the temple garrisons
+character_event = {
+	id = ateoe_caodai.70
+	desc = ateoe_cd_70_desc
+	picture = GFX_evt_ateoe_c2_faith_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = cao_dai
+		NOR = {
+			has_character_modifier = ateoe_cd_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+		any_courtier = {
+			has_minor_title = title_ateoe_ho_phap
+		}
+		d_rel_cao_dai = {
+			has_holder = yes
+			holder_scope = {
+				NOT = { character = ROOT }
+				NOT = { has_minor_title = title_ateoe_ho_phap }
+			}
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_cd_event_cd
+		add_character_modifier = { name = ateoe_cd_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		random_courtier = {
+			limit = { has_minor_title = title_ateoe_ho_phap }
+			save_event_target_as = ateoe_cd_hophap
+		}
+		d_rel_cao_dai = {
+			holder_scope = { save_event_target_as = ateoe_cd_giaotong }
+		}
+	}
+
+	option = {
+		name = ateoe_cd_70_a
+		piety = -50
+		remove_character_modifier = ateoe_cd_garrisons_ceded
+		add_character_modifier = { name = ateoe_cd_garrisons_ceded years = 10 }
+		event_target:ateoe_cd_hophap = {
+			remove_character_modifier = ateoe_cd_keys_of_garrison
+			add_character_modifier = { name = ateoe_cd_keys_of_garrison years = 10 }
+			opinion = { modifier = opinion_grateful who = ROOT years = 10 }
+		}
+		event_target:ateoe_cd_giaotong = {
+			opinion = { modifier = opinion_angry who = ROOT years = 5 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 martial = 12 }
+		}
+	}
+	option = {
+		name = ateoe_cd_70_b
+		piety = 50
+		event_target:ateoe_cd_giaotong = {
+			opinion = { modifier = opinion_grateful who = ROOT years = 10 }
+		}
+		event_target:ateoe_cd_hophap = {
+			opinion = { modifier = opinion_angry who = ROOT years = 5 }
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_caodai.72 days = 90 random = 90 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_cd_70_c
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 20 max = 150 }
+		}
+		scaled_wealth = { value = -0.25 min = -20 max = -150 }
+		custom_tooltip = { text = ateoe_cd_70_c_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_caodai.71 days = 30 random = 15 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 diplomacy = 12 }
+		}
+	}
+}
+
+# The Council of the Double Key
+character_event = {
+	id = ateoe_caodai.71
+	desc = ateoe_cd_71_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:ateoe_cd_hophap = {
+			is_alive = yes
+			has_minor_title = title_ateoe_ho_phap
+		}
+		event_target:ateoe_cd_giaotong = {
+			is_alive = yes
+		}
+	}
+
+	option = {
+		name = ateoe_cd_71_a
+		custom_tooltip = { text = ateoe_cd_71_a_tt }
+		random_list = {
+			50 = {
+				modifier = { factor = 2 diplomacy = 12 }
+				modifier = { factor = 1.5 learning = 12 }
+				piety = 50
+				remove_character_modifier = ateoe_cd_double_key
+				add_character_modifier = { name = ateoe_cd_double_key years = 10 }
+				event_target:ateoe_cd_hophap = {
+					opinion = { modifier = opinion_glad who = ROOT years = 10 }
+				}
+				event_target:ateoe_cd_giaotong = {
+					opinion = { modifier = opinion_glad who = ROOT years = 10 }
+				}
+			}
+			50 = {
+				modifier = { factor = 0.5 diplomacy = 12 }
+				prestige = -25
+				event_target:ateoe_cd_hophap = {
+					opinion = { modifier = opinion_upset who = ROOT years = 5 }
+				}
+				event_target:ateoe_cd_giaotong = {
+					opinion = { modifier = opinion_upset who = ROOT years = 5 }
+				}
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd_71_b
+		piety = 25
+		event_target:ateoe_cd_giaotong = {
+			opinion = { modifier = opinion_pleased who = ROOT years = 5 }
+		}
+		event_target:ateoe_cd_hophap = {
+			opinion = { modifier = opinion_annoyed who = ROOT years = 5 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# The Ho Phap broods
+character_event = {
+	id = ateoe_caodai.72
+	desc = ateoe_cd_72_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:ateoe_cd_hophap = {
+			is_alive = yes
+			has_minor_title = title_ateoe_ho_phap
+		}
+	}
+
+	option = {
+		name = ateoe_cd_72_a
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		event_target:ateoe_cd_hophap = {
+			opinion = { modifier = opinion_glad who = ROOT years = 10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cd_72_b
+		event_target:ateoe_cd_hophap = {
+			remove_title = title_ateoe_ho_phap
+			opinion = { modifier = opinion_furious who = ROOT years = 10 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = wroth }
+		}
+	}
+	option = {
+		name = ateoe_cd_72_c
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+#################################################################
+# NEIGHBOURS: THE HOA HAO
+#################################################################
+
+# An invitation to the Hoa Hao
+character_event = {
+	id = ateoe_caodai.80
+	desc = ateoe_cd_80_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = cao_dai
+		NOR = {
+			has_character_modifier = ateoe_cd_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+		OR = {
+			any_vassal = {
+				religion = hoa_hao
+				ai = yes
+			}
+			any_neighbor_independent_ruler = {
+				religion = hoa_hao
+				ai = yes
+			}
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_cd_event_cd
+		add_character_modifier = { name = ateoe_cd_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		if = {
+			limit = {
+				any_vassal = {
+					religion = hoa_hao
+					ai = yes
+				}
+			}
+			random_vassal = {
+				limit = {
+					religion = hoa_hao
+					ai = yes
+				}
+				save_event_target_as = ateoe_cd_hoahao
+			}
+		}
+		else = {
+			random_neighbor_independent_ruler = {
+				limit = {
+					religion = hoa_hao
+					ai = yes
+				}
+				save_event_target_as = ateoe_cd_hoahao
+			}
+		}
+	}
+
+	option = {
+		name = ateoe_cd_80_a
+		custom_tooltip = { text = ateoe_cd_80_a_tt }
+		hidden_tooltip = {
+			random_list = {
+				40 = {
+					modifier = { factor = 1.5 diplomacy = 12 }
+					modifier = { factor = 1.5 learning = 12 }
+					modifier = {
+						factor = 1.5
+						event_target:ateoe_cd_hoahao = {
+							opinion = { who = ROOT value = 25 }
+						}
+					}
+					character_event = { id = ateoe_caodai.81 days = 20 random = 10 }
+				}
+				60 = {
+					modifier = {
+						factor = 1.5
+						event_target:ateoe_cd_hoahao = {
+							trait = zealous
+						}
+					}
+					character_event = { id = ateoe_caodai.82 days = 20 random = 10 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 diplomacy = 12 }
+		}
+	}
+	option = {
+		name = ateoe_cd_80_b
+		remove_character_modifier = ateoe_cd_hoa_hao_brothers
+		add_character_modifier = { name = ateoe_cd_hoa_hao_brothers years = 10 }
+		event_target:ateoe_cd_hoahao = {
+			opinion = { modifier = opinion_glad who = ROOT years = 10 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_cd_80_c
+		piety = 50
+		event_target:ateoe_cd_hoahao = {
+			opinion = { modifier = opinion_insulted who = ROOT years = 10 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+}
+
+# The Hoa Hao accept the Great Way
+character_event = {
+	id = ateoe_caodai.81
+	desc = ateoe_cd_81_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		religion = cao_dai
+		event_target:ateoe_cd_hoahao = {
+			is_alive = yes
+			religion = hoa_hao
+		}
+	}
+
+	option = {
+		name = ateoe_cd_81_a
+		piety = 100
+		event_target:ateoe_cd_hoahao = {
+			religion = cao_dai
+			opinion = { modifier = opinion_glad who = ROOT years = 10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# The Hoa Hao refuse
+character_event = {
+	id = ateoe_caodai.82
+	desc = ateoe_cd_82_desc
+	picture = GFX_evt_ateoe_c2_faith_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:ateoe_cd_hoahao = {
+			is_alive = yes
+		}
+	}
+
+	option = {
+		name = ateoe_cd_82_a
+		prestige = -25
+		event_target:ateoe_cd_hoahao = {
+			opinion = { modifier = opinion_upset who = ROOT years = 5 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cd_82_b
+		piety = 25
+		remove_character_modifier = ateoe_cd_hoa_hao_brothers
+		add_character_modifier = { name = ateoe_cd_hoa_hao_brothers years = 10 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+#################################################################
+# NEIGHBOURS: THE FALSE POPE
+#################################################################
+
+# The Archprimate denounces the "false pope" of Tay Ninh
+character_event = {
+	id = ateoe_caodai.85
+	desc = ateoe_cd_85_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		religion = cao_dai
+		NOR = {
+			has_character_modifier = ateoe_cd_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+		d_awu_catholic_primacy = {
+			has_holder = yes
+		}
+		OR = {
+			any_vassal = { religion = catholic }
+			any_neighbor_independent_ruler = { religion = catholic }
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_cd_event_cd
+		add_character_modifier = { name = ateoe_cd_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		d_awu_catholic_primacy = {
+			holder_scope = { save_event_target_as = ateoe_cd_archprimate }
+		}
+		clr_character_flag = ateoe_cd_burner_saved
+		random_neighbor_independent_ruler = {
+			limit = { religion = catholic }
+			save_event_target_as = ateoe_cd_shrine_burner
+			ROOT = { set_character_flag = ateoe_cd_burner_saved }
+		}
+	}
+
+	option = {
+		name = ateoe_cd_85_a
+		piety = 50
+		remove_character_modifier = ateoe_cd_false_pope_retort
+		add_character_modifier = { name = ateoe_cd_false_pope_retort years = 5 }
+		custom_tooltip = {
+			text = ateoe_cd_85_a_tt
+			any_vassal = {
+				limit = { religion = catholic }
+				opinion = { modifier = opinion_upset who = ROOT years = 5 }
+			}
+		}
+		hidden_tooltip = {
+			if = {
+				limit = {
+					has_character_flag = ateoe_cd_burner_saved
+				}
+				random = {
+					chance = 40
+					character_event = { id = ateoe_caodai.86 days = 60 random = 60 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_cd_85_b
+		prestige = -10
+		custom_tooltip = {
+			text = ateoe_cd_85_b_tt
+			any_vassal = {
+				limit = { religion = catholic }
+				opinion = { modifier = opinion_pleased who = ROOT years = 5 }
+			}
+		}
+		event_target:ateoe_cd_archprimate = {
+			opinion = { modifier = opinion_pleased who = ROOT years = 5 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_cd_85_c
+		prestige = 30
+		event_target:ateoe_cd_archprimate = {
+			opinion = { modifier = opinion_insulted who = ROOT years = 10 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = proud }
+		}
+	}
+}
+
+# A shrine of the Eye is burned across the border
+character_event = {
+	id = ateoe_caodai.86
+	desc = ateoe_cd_86_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		religion = cao_dai
+		event_target:ateoe_cd_shrine_burner = {
+			is_alive = yes
+			NOT = { religion = cao_dai }
+			NOT = { same_realm = ROOT }
+		}
+	}
+
+	option = {
+		name = ateoe_cd_86_a
+		piety = 25
+		event_target:ateoe_cd_shrine_burner = {
+			remove_character_modifier = ateoe_cd_desecrator
+			add_character_modifier = { name = ateoe_cd_desecrator years = 20 }
+		}
+		custom_tooltip = { text = ateoe_cd_86_a_tt }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = wroth }
+		}
+	}
+	option = {
+		name = ateoe_cd_86_b
+		piety = 75
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+}
+
+#################################################################
+# NEIGHBOURS: THE HARMONY OF THE THREE TEACHINGS
+#################################################################
+
+# Three sages in the garden (from ateoe_cd_harmony_three_teachings)
+character_event = {
+	id = ateoe_caodai.90
+	desc = ateoe_cd_90_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_cd_90_a
+		remove_character_modifier = ateoe_cd_harmony_patron
+		add_character_modifier = { name = ateoe_cd_harmony_patron years = 10 }
+		custom_tooltip = {
+			text = ateoe_cd_90_a_tt
+			any_vassal = {
+				limit = { religion_group = buddhist_group }
+				opinion = { modifier = opinion_glad who = ROOT years = 5 }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cd_90_b
+		remove_character_modifier = ateoe_cd_harmony_patron
+		add_character_modifier = { name = ateoe_cd_harmony_patron years = 10 }
+		custom_tooltip = {
+			text = ateoe_cd_90_b_tt
+			any_vassal = {
+				limit = {
+					OR = {
+						religion = taoist
+						religion = quanzhen
+					}
+				}
+				opinion = { modifier = opinion_glad who = ROOT years = 5 }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cd_90_c
+		remove_character_modifier = ateoe_cd_harmony_patron
+		add_character_modifier = { name = ateoe_cd_harmony_patron years = 10 }
+		custom_tooltip = {
+			text = ateoe_cd_90_c_tt
+			any_vassal = {
+				limit = { religion = ruist }
+				opinion = { modifier = opinion_glad who = ROOT years = 5 }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cd_90_d
+		custom_tooltip = { text = ateoe_cd_90_d_tt }
+		hidden_tooltip = {
+			character_event = { id = ateoe_caodai.91 days = 3 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0 NOT = { learning = 14 } }
+		}
+	}
+}
+
+# All three speak at once
+character_event = {
+	id = ateoe_caodai.91
+	desc = ateoe_cd_91_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_cd_91_a
+		trigger = { learning = 14 }
+		prestige = 100
+		piety = 50
+		remove_character_modifier = ateoe_cd_harmony_patron
+		add_character_modifier = { name = ateoe_cd_harmony_patron years = 15 }
+		custom_tooltip = {
+			text = ateoe_cd_91_a_tt
+			any_vassal = {
+				limit = {
+					OR = {
+						religion_group = buddhist_group
+						religion = taoist
+						religion = quanzhen
+						religion = ruist
+					}
+				}
+				opinion = { modifier = opinion_glad who = ROOT years = 10 }
+			}
+		}
+	}
+	option = {
+		name = ateoe_cd_91_b
+		trigger = {
+			NOT = { learning = 14 }
+		}
+		prestige = -10
+		remove_character_modifier = ateoe_cd_harmony_patron
+		add_character_modifier = { name = ateoe_cd_harmony_patron years = 5 }
+	}
+}
+
+#################################################################
+# GRAND CO BUT SESSION
+#################################################################
+
+# Dispatcher (from ateoe_cd_grand_co_but): which saint answers?
+character_event = {
+	id = ateoe_caodai.100
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			15 = {
+				character_event = { id = ateoe_caodai.101 }
+			}
+			15 = {
+				character_event = { id = ateoe_caodai.102 }
+			}
+			15 = {
+				character_event = { id = ateoe_caodai.103 }
+			}
+			12 = {
+				trigger = {
+					NOT = { has_character_flag = ateoe_cd_tower_seen }
+				}
+				set_character_flag = ateoe_cd_summoned
+				character_event = { id = ateoe_caodai.20 }
+			}
+			12 = {
+				character_event = { id = ateoe_caodai.105 }
+			}
+			12 = {
+				trigger = {
+					NOT = { has_character_flag = ateoe_cd_sac_lo_seen }
+				}
+				set_character_flag = ateoe_cd_summoned
+				character_event = { id = ateoe_caodai.30 }
+			}
+			12 = {
+				character_event = { id = ateoe_caodai.107 }
+			}
+		}
+	}
+}
+
+# Ho Go, the Poet of Shadows
+character_event = {
+	id = ateoe_caodai.101
+	desc = ateoe_cd_101_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_cd_101_a
+		remove_character_modifier = ateoe_cd_ho_go_verse
+		add_character_modifier = { name = ateoe_cd_ho_go_verse years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cd_101_b
+		piety = 50
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Ton Dat-sen, the Broken Unifier
+character_event = {
+	id = ateoe_caodai.102
+	desc = ateoe_cd_102_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_cd_102_a
+		remove_character_modifier = ateoe_cd_broken_unifier
+		add_character_modifier = { name = ateoe_cd_broken_unifier years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cd_102_b
+		prestige = 25
+		piety = 25
+		ai_chance = { factor = 1 }
+	}
+}
+
+# The Seer who foretold the silence
+character_event = {
+	id = ateoe_caodai.103
+	desc = ateoe_cd_103_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_cd_103_a
+		trigger = { piety = 25 }
+		piety = -25
+		remove_character_modifier = ateoe_cd_seer_warning
+		add_character_modifier = { name = ateoe_cd_seer_warning years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cd_103_b
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cd_103_c
+		trigger = {
+			NOT = { trait = ateoe_cd_medium }
+			NOT = { trait = ateoe_cd_broken_eye }
+		}
+		random = {
+			chance = 40
+			add_trait = ateoe_cd_medium
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+}
+
+# Ma-ri Cu-ri, Lady of the Invisible Light
+character_event = {
+	id = ateoe_caodai.105
+	desc = ateoe_cd_105_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_cd_105_a
+		remove_character_modifier = ateoe_cd_invisible_light
+		add_character_modifier = { name = ateoe_cd_invisible_light years = 5 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 learning = 12 }
+		}
+	}
+	option = {
+		name = ateoe_cd_105_b
+		piety = 50
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Dai Vong, the Celestial Net
+character_event = {
+	id = ateoe_caodai.107
+	desc = ateoe_cd_107_desc
+	picture = GFX_evt_ateoe_c2_faith_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_cd_107_a
+		remove_character_modifier = ateoe_cd_celestial_net
+		add_character_modifier = { name = ateoe_cd_celestial_net years = 5 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 intrigue = 12 }
+		}
+	}
+	option = {
+		name = ateoe_cd_107_b
+		piety = 50
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+}
+
+#################################################################
+# BLOODLINES
+#################################################################
+
+# Canonized a Saint of Steel (from ateoe_cd_canonize_saint_of_steel)
+character_event = {
+	id = ateoe_caodai.110
+	desc = ateoe_cd_110_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	immediate = {
+		capital_scope = { save_event_target_as = ateoe_cd_cap }
+	}
+
+	option = {
+		name = ateoe_cd_110_a
+		prestige = 100
+		if = {
+			limit = {
+				has_dlc = "Holy Fury"
+				NOT = {
+					any_owned_bloodline = {
+						has_bloodline_flag = ateoe_cd_saint_of_steel_bl
+					}
+				}
+			}
+			if = {
+				limit = { is_female = yes }
+				create_bloodline = {
+					type = ateoe_cd_saint_of_steel
+					inheritance = matrilineal
+				}
+			}
+			else = {
+				create_bloodline = {
+					type = ateoe_cd_saint_of_steel
+				}
+			}
+		}
+	}
+}
+
+# Purify the Holy See (from ateoe_cd_purify_holy_see)
+character_event = {
+	id = ateoe_caodai.130
+	desc = ateoe_cd_130_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_cd_130_a
+		trigger = {
+			has_dlc = "Holy Fury"
+			NOT = { has_global_flag = ateoe_cd_lineage_founded }
+			NOT = {
+				any_owned_bloodline = {
+					has_bloodline_flag = ateoe_cd_lineage_tay_ninh_bl
+				}
+			}
+		}
+		piety = 100
+		set_global_flag = ateoe_cd_lineage_founded
+		if = {
+			limit = { is_female = yes }
+			create_bloodline = {
+				type = ateoe_cd_lineage_tay_ninh
+				inheritance = matrilineal
+			}
+		}
+		else = {
+			create_bloodline = {
+				type = ateoe_cd_lineage_tay_ninh
+			}
+		}
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = ateoe_cd_130_b
+		piety = 200
+		prestige = 50
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Ho Phap merit counter (on_major_battle_won_leader: ROOT won, FROM led the losing army)
+character_event = {
+	id = ateoe_caodai.140
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_minor_title = title_ateoe_ho_phap
+		religion = cao_dai
+		FROM = {
+			NOT = { religion = cao_dai }
+		}
+	}
+
+	immediate = {
+		change_variable = { which = ateoe_cd_ho_phap_merit value = 1 }
+		character_event = { id = ateoe_caodai.141 days = 7 }
+	}
+}
+
+# Blood of the Ho Phap
+character_event = {
+	id = ateoe_caodai.141
+	desc = ateoe_cd_141_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		has_dlc = "Holy Fury"
+		has_minor_title = title_ateoe_ho_phap
+		religion = cao_dai
+		check_variable = { which = ateoe_cd_ho_phap_merit value = 6 }
+		NOT = { has_character_flag = ateoe_cd_ho_phap_blood_done }
+		NOT = {
+			any_owned_bloodline = {
+				has_bloodline_flag = ateoe_cd_blood_ho_phap_bl
+			}
+		}
+	}
+
+	immediate = {
+		set_character_flag = ateoe_cd_ho_phap_blood_done
+	}
+
+	option = {
+		name = ateoe_cd_141_a
+		prestige = 100
+		if = {
+			limit = { is_female = yes }
+			create_bloodline = {
+				type = ateoe_cd_blood_ho_phap
+				inheritance = matrilineal
+			}
+		}
+		else = {
+			create_bloodline = {
+				type = ateoe_cd_blood_ho_phap
+			}
+		}
+	}
+}
+
+#################################################################
+# UNIFY THE THREE TEACHINGS: conversion push (hidden)
+#################################################################
+
+# Fired from the CB ateoe_cd_three_teachings a few years after the conquest
+province_event = {
+	id = ateoe_caodai.150
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { religion = cao_dai }
+		has_province_modifier = ateoe_cd_three_teachings_harmony
+		owner = { religion = cao_dai }
+	}
+
+	immediate = {
+		random = {
+			chance = 50
+			religion = cao_dai
+		}
+	}
+}
+
+# The Legion of the Divine Eye musters (from the decision)
+character_event = {
+	id = ateoe_caodai.160
+	desc = EVTDESC_ateoe_caodai_160
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTA_ateoe_caodai_160
+	}
+}
+
+# ATEO Expanded - Cao Dai depth pack (cd2).
+
+character_event = {
+	id = ateoe_caodai.201
+	title = ateoe_cd2_201_t
+	desc = ateoe_cd2_201_desc
+	picture = GFX_evt_ateoe_fuy3_hall
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	option = {
+		name = ateoe_cd2_201_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_caodai.202 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_201_b
+		piety = -5
+		clr_character_flag = ateoe_cd2_college_done
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_caodai.202
+	title = ateoe_cd2_202_t
+	desc = ateoe_cd2_202_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	immediate = {
+		random_list = {
+			30 = { set_character_flag = ateoe_cd2_wrong_hat }
+			70 = { clr_character_flag = ateoe_cd2_wrong_hat }
+			}
+	}
+	option = {
+		name = ateoe_cd2_202_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_cd2_wrong_hat }
+		}
+		piety = 15
+		prestige = 5
+		add_character_modifier = { name = ateoe_cd2_the_three_hats years = 15 }
+		any_vassal = {
+				limit = { religion = cao_dai }
+				opinion = { who = ROOT modifier = ateoe_cd2_op_the_three_hats }
+				}
+		clr_character_flag = ateoe_cd2_wrong_hat
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_202_b
+		trigger = { has_character_flag = ateoe_cd2_wrong_hat }
+		piety = 10
+		prestige = 5
+		add_character_modifier = { name = ateoe_cd2_the_wrong_hat years = 10 }
+		clr_character_flag = ateoe_cd2_wrong_hat
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_caodai.211
+	title = ateoe_cd2_211_t
+	desc = ateoe_cd2_211_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	option = {
+		name = ateoe_cd2_211_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_caodai.212 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_211_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_caodai.212
+	title = ateoe_cd2_212_t
+	desc = ateoe_cd2_212_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	immediate = {
+		random_list = {
+			30 = { set_character_flag = ateoe_cd2_returned_pair }
+			70 = { clr_character_flag = ateoe_cd2_returned_pair }
+			}
+	}
+	option = {
+		name = ateoe_cd2_212_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_cd2_returned_pair }
+		}
+		piety = 15
+		add_character_modifier = { name = ateoe_cd2_the_dispatched_pairs years = 10 }
+		clr_character_flag = ateoe_cd2_returned_pair
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_212_b
+		trigger = { has_character_flag = ateoe_cd2_returned_pair }
+		piety = 10
+		add_character_modifier = { name = ateoe_cd2_the_returned_pair years = 10 }
+		clr_character_flag = ateoe_cd2_returned_pair
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_caodai.221
+	title = ateoe_cd2_221_t
+	desc = ateoe_cd2_221_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	option = {
+		name = ateoe_cd2_221_a
+		piety = 15
+		hidden_tooltip = { character_event = { id = ateoe_caodai.222 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_221_b
+		piety = -5
+		clr_character_flag = ateoe_cd2_canon_done
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_caodai.222
+	title = ateoe_cd2_222_t
+	desc = ateoe_cd2_222_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	immediate = {
+		random_list = {
+			30 = { set_character_flag = ateoe_cd2_illegible_message }
+			70 = { clr_character_flag = ateoe_cd2_illegible_message }
+			}
+	}
+	option = {
+		name = ateoe_cd2_222_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_cd2_illegible_message }
+		}
+		piety = 25
+		prestige = 5
+		add_character_modifier = { name = ateoe_cd2_the_spirit_pen_canon years = 15 }
+		clr_character_flag = ateoe_cd2_illegible_message
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_222_b
+		trigger = { has_character_flag = ateoe_cd2_illegible_message }
+		piety = 10
+		add_character_modifier = { name = ateoe_cd2_the_illegible_message years = 10 }
+		clr_character_flag = ateoe_cd2_illegible_message
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_caodai.231
+	title = ateoe_cd2_231_t
+	desc = ateoe_cd2_231_desc
+	picture = GFX_evt_ateoe_fuy3_supper
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	option = {
+		name = ateoe_cd2_231_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_caodai.232 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_231_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_caodai.232
+	title = ateoe_cd2_232_t
+	desc = ateoe_cd2_232_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	immediate = {
+		random_list = {
+			25 = { set_character_flag = ateoe_cd2_butcher_complaint }
+			75 = { clr_character_flag = ateoe_cd2_butcher_complaint }
+			}
+	}
+	option = {
+		name = ateoe_cd2_232_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_cd2_butcher_complaint }
+		}
+		piety = 15
+		add_character_modifier = { name = ateoe_cd2_the_vegetarian_kitchens years = 10 }
+		any_vassal = {
+				limit = { religion = cao_dai }
+				opinion = { who = ROOT modifier = ateoe_cd2_op_the_vegetarian_kitchens }
+				}
+		clr_character_flag = ateoe_cd2_butcher_complaint
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_232_b
+		trigger = { has_character_flag = ateoe_cd2_butcher_complaint }
+		piety = 10
+		add_character_modifier = { name = ateoe_cd2_the_butcher_complaint years = 10 }
+		clr_character_flag = ateoe_cd2_butcher_complaint
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_caodai.241
+	title = ateoe_cd2_241_t
+	desc = ateoe_cd2_241_desc
+	picture = GFX_evt_ateoe_cath3_convent
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	option = {
+		name = ateoe_cd2_241_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_caodai.242 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_241_b
+		piety = -5
+		clr_character_flag = ateoe_cd2_orphanage_run
+		set_dynasty_flag = ateoe_cd2_orphanage_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_caodai.242
+	title = ateoe_cd2_242_t
+	desc = ateoe_cd2_242_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	immediate = {
+		random_list = {
+			30 = { set_character_flag = ateoe_cd2_drummer_foundling }
+			70 = { clr_character_flag = ateoe_cd2_drummer_foundling }
+			}
+	}
+	option = {
+		name = ateoe_cd2_242_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_cd2_drummer_foundling }
+		}
+		piety = 20
+		prestige = 5
+		set_dynasty_flag = ateoe_cd2_orphanage_dyn
+		add_character_modifier = { name = ateoe_cd2_the_faiths_orphanage years = 15 }
+		any_vassal = {
+				limit = { religion = cao_dai }
+				opinion = { who = ROOT modifier = ateoe_cd2_op_the_faiths_orphanage }
+				}
+		clr_character_flag = ateoe_cd2_drummer_foundling
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_242_b
+		trigger = { has_character_flag = ateoe_cd2_drummer_foundling }
+		piety = 10
+		prestige = 5
+		set_dynasty_flag = ateoe_cd2_orphanage_dyn
+		add_character_modifier = { name = ateoe_cd2_the_drummer_foundling years = 10 }
+		clr_character_flag = ateoe_cd2_drummer_foundling
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_caodai.251
+	title = ateoe_cd2_251_t
+	desc = ateoe_cd2_251_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	option = {
+		name = ateoe_cd2_251_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_caodai.252 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_251_b
+		piety = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_caodai.252
+	title = ateoe_cd2_252_t
+	desc = ateoe_cd2_252_desc
+	picture = GFX_evt_ateoe_cath3_procession
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	immediate = {
+		random_list = {
+			30 = { set_character_flag = ateoe_cd2_out_of_step }
+			70 = { clr_character_flag = ateoe_cd2_out_of_step }
+			}
+	}
+	option = {
+		name = ateoe_cd2_252_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_cd2_out_of_step }
+		}
+		piety = 15
+		add_character_modifier = { name = ateoe_cd2_the_calendar_of_rites years = 10 }
+		clr_character_flag = ateoe_cd2_out_of_step
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_252_b
+		trigger = { has_character_flag = ateoe_cd2_out_of_step }
+		piety = 10
+		add_character_modifier = { name = ateoe_cd2_the_out_of_step years = 10 }
+		clr_character_flag = ateoe_cd2_out_of_step
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_caodai.261
+	title = ateoe_cd2_261_t
+	desc = ateoe_cd2_261_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	option = {
+		name = ateoe_cd2_261_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_caodai.262 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_261_b
+		piety = -5
+		clr_character_flag = ateoe_cd2_guard_done
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_caodai.262
+	title = ateoe_cd2_262_t
+	desc = ateoe_cd2_262_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	immediate = {
+		random_list = {
+			30 = { set_character_flag = ateoe_cd2_dropped_halberd }
+			70 = { clr_character_flag = ateoe_cd2_dropped_halberd }
+			}
+	}
+	option = {
+		name = ateoe_cd2_262_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_cd2_dropped_halberd }
+		}
+		piety = 15
+		prestige = 5
+		add_character_modifier = { name = ateoe_cd2_the_honor_guard years = 10 }
+		clr_character_flag = ateoe_cd2_dropped_halberd
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_262_b
+		trigger = { has_character_flag = ateoe_cd2_dropped_halberd }
+		piety = 10
+		prestige = 5
+		add_character_modifier = { name = ateoe_cd2_the_dropped_halberd years = 5 }
+		clr_character_flag = ateoe_cd2_dropped_halberd
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_caodai.271
+	title = ateoe_cd2_271_t
+	desc = ateoe_cd2_271_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	option = {
+		name = ateoe_cd2_271_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_caodai.272 days = 14 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_271_b
+		piety = -5
+		clr_character_flag = ateoe_cd2_seals_run
+		set_dynasty_flag = ateoe_cd2_seals_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_caodai.272
+	title = ateoe_cd2_272_t
+	desc = ateoe_cd2_272_desc
+	picture = GFX_evt_ateoe_c2_lantern_archive
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	immediate = {
+		random_list = {
+			30 = { set_character_flag = ateoe_cd2_absent_lord }
+			70 = { clr_character_flag = ateoe_cd2_absent_lord }
+			}
+	}
+	option = {
+		name = ateoe_cd2_272_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_cd2_absent_lord }
+		}
+		piety = 15
+		set_dynasty_flag = ateoe_cd2_seals_dyn
+		add_character_modifier = { name = ateoe_cd2_the_balanced_seals years = 15 }
+		clr_character_flag = ateoe_cd2_absent_lord
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_272_b
+		trigger = { has_character_flag = ateoe_cd2_absent_lord }
+		piety = 10
+		set_dynasty_flag = ateoe_cd2_seals_dyn
+		add_character_modifier = { name = ateoe_cd2_the_absent_lord years = 10 }
+		clr_character_flag = ateoe_cd2_absent_lord
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_caodai.281
+	title = ateoe_cd2_281_t
+	desc = ateoe_cd2_281_desc
+	picture = GFX_evt_ateoe_cath3_ruins
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	option = {
+		name = ateoe_cd2_281_a
+		piety = 15
+		hidden_tooltip = { character_event = { id = ateoe_caodai.282 days = 60 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_281_b
+		piety = -5
+		clr_character_flag = ateoe_cd2_cathedral_run
+		set_dynasty_flag = ateoe_cd2_cathedral_dyn
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_caodai.282
+	title = ateoe_cd2_282_t
+	desc = ateoe_cd2_282_desc
+	picture = GFX_evt_ateoe_c2_ruins_columns
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	immediate = {
+		random_list = {
+			30 = { set_character_flag = ateoe_cd2_winking_eye }
+			70 = { clr_character_flag = ateoe_cd2_winking_eye }
+			}
+	}
+	option = {
+		name = ateoe_cd2_282_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_cd2_winking_eye }
+		}
+		piety = 30
+		prestige = 20
+		set_dynasty_flag = ateoe_cd2_cathedral_dyn
+		add_character_modifier = { name = ateoe_cd2_the_cathedral_of_the_eye years = 15 }
+		any_vassal = {
+				limit = { religion = cao_dai }
+				opinion = { who = ROOT modifier = ateoe_cd2_op_the_cathedral_of_the_eye }
+				}
+		clr_character_flag = ateoe_cd2_winking_eye
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_282_b
+		trigger = { has_character_flag = ateoe_cd2_winking_eye }
+		piety = 20
+		prestige = 10
+		set_dynasty_flag = ateoe_cd2_cathedral_dyn
+		add_character_modifier = { name = ateoe_cd2_the_winking_eye years = 10 }
+		clr_character_flag = ateoe_cd2_winking_eye
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_caodai.291
+	title = ateoe_cd2_291_t
+	desc = ateoe_cd2_291_desc
+	picture = GFX_evt_ateoe_c2_faith_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	option = {
+		name = ateoe_cd2_291_a
+		piety = 10
+		hidden_tooltip = { character_event = { id = ateoe_caodai.292 days = 30 } }
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_291_b
+		piety = -5
+		clr_character_flag = ateoe_cd2_concordat_done
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_caodai.292
+	title = ateoe_cd2_292_t
+	desc = ateoe_cd2_292_desc
+	picture = GFX_evt_ateoe_c2_powers_embassy
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		religion = cao_dai
+	}
+	immediate = {
+		random_list = {
+			30 = { set_character_flag = ateoe_cd2_growing_partner }
+			70 = { clr_character_flag = ateoe_cd2_growing_partner }
+			}
+	}
+	option = {
+		name = ateoe_cd2_292_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_cd2_growing_partner }
+		}
+		piety = 15
+		prestige = 5
+		add_character_modifier = { name = ateoe_cd2_the_signed_concordat years = 15 }
+		clr_character_flag = ateoe_cd2_growing_partner
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = ateoe_cd2_292_b
+		trigger = { has_character_flag = ateoe_cd2_growing_partner }
+		piety = 10
+		prestige = 5
+		add_character_modifier = { name = ateoe_cd2_the_growing_partner years = 10 }
+		clr_character_flag = ateoe_cd2_growing_partner
+		ai_chance = { factor = 1 }
+	}
+}

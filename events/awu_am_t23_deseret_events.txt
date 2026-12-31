@@ -1,0 +1,751 @@
+# A World Unmade (AWU) - Union de Deseret 1-Year Reactive Collapse Engine (3000.1 - 3001.1)
+# Strictly event-driven: on_startup -> chained province_event days -> on_yearly_pulse safety net.
+# ZERO decisions, ZERO mean_time_to_happen, ZERO any_character, ZERO check_all_titles.
+
+namespace = awu_deseret
+
+# ============================================================================
+# SETUP (3000.1) - Initialize Union de Deseret state, charter & schedule Wave 1
+# ============================================================================
+character_event = {
+	id = awu_deseret.100
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_independent = yes
+	only_playable = yes
+
+	trigger = {
+		has_landed_title = e_awu_deseret_union
+		NOT = { has_global_flag = awu_deseret_initialized }
+	}
+
+	immediate = {
+		set_global_flag = awu_deseret_initialized
+		5139 = {
+			set_variable = { which = awu_deseret_cohesion value = 35 }
+		}
+		add_character_modifier = {
+			name = awu_deseret_federal_charter
+			duration = -1
+		}
+		# Schedule Wave 1 (Quiebra Portuaria de Honolulu y Catalina) in 75 days
+		5139 = {
+			province_event = { id = awu_deseret.200 days = 75 }
+		}
+		# Startup intro narrative disabled per user request
+	}
+}
+
+# ============================================================================
+# SAN FRANCISCO BAY MERCHANT REPUBLIC STARTUP (3000.1)
+# ============================================================================
+character_event = {
+	id = awu_deseret.105
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		has_landed_title = d_awu_a_bahia_sf
+		NOT = { has_global_flag = awu_sf_mr_initialized }
+	}
+
+	immediate = {
+		set_global_flag = awu_sf_mr_initialized
+		if = {
+			limit = { is_merchant_republic = yes }
+			b_awu_sf_house_alarcon = {
+				add_building = fp_mansion_1
+				add_building = fp_mansion_2
+				add_building = fp_warehouse_1
+				add_building = fp_warehouse_2
+				add_building = fp_shipyard_1
+				add_building = fp_shipyard_2
+				add_building = fp_barracks_1
+				add_building = fp_vault_1
+				holder_scope = { wealth = 500 prestige = 300 }
+			}
+			b_awu_sf_house_montgomery = {
+				add_building = fp_mansion_1
+				add_building = fp_mansion_2
+				add_building = fp_warehouse_1
+				add_building = fp_warehouse_2
+				add_building = fp_shipyard_1
+				add_building = fp_shipyard_2
+				add_building = fp_barracks_1
+				add_building = fp_vault_1
+				holder_scope = { wealth = 240 prestige = 150 }
+			}
+			b_awu_sf_house_chin = {
+				add_building = fp_mansion_1
+				add_building = fp_mansion_2
+				add_building = fp_warehouse_1
+				add_building = fp_warehouse_2
+				add_building = fp_shipyard_1
+				add_building = fp_shipyard_2
+				add_building = fp_barracks_1
+				add_building = fp_vault_1
+				holder_scope = { wealth = 240 prestige = 150 }
+			}
+			b_awu_sf_house_vallejo = {
+				add_building = fp_mansion_1
+				add_building = fp_mansion_2
+				add_building = fp_warehouse_1
+				add_building = fp_warehouse_2
+				add_building = fp_shipyard_1
+				add_building = fp_shipyard_2
+				add_building = fp_barracks_1
+				add_building = fp_vault_1
+				holder_scope = { wealth = 240 prestige = 150 }
+			}
+			b_awu_sf_house_sutro = {
+				add_building = fp_mansion_1
+				add_building = fp_mansion_2
+				add_building = fp_warehouse_1
+				add_building = fp_warehouse_2
+				add_building = fp_shipyard_1
+				add_building = fp_shipyard_2
+				add_building = fp_barracks_1
+				add_building = fp_vault_1
+				holder_scope = { wealth = 240 prestige = 150 }
+			}
+		}
+	}
+}
+
+# ============================================================================
+# INTRO REACTIVE DILEMMA FOR HUMAN PRESIDENT OF DESERET (3000.1.3)
+# ============================================================================
+narrative_event = {
+	id = awu_deseret.101
+	title = EVTNAME_awu_deseret_101
+	desc = EVTDESC_awu_deseret_101
+	picture = GFX_evt_ateoe_gov_aus_parliament
+	is_triggered_only = yes
+
+	# Option A: Pledge Temple reserves to back the coastal rail and canal bonds (+12 Cohesion)
+	option = {
+		name = EVTOPTA_awu_deseret_101
+		wealth = -200
+		prestige = -100
+		5139 = {
+			change_variable = { which = awu_deseret_cohesion value = 12 }
+		}
+		custom_tooltip = { text = AWU_DESERET_COHESION_PLUS_12 }
+	}
+
+	# Option B: Summon the stake presidents and hold the middle ground (+5 Cohesion)
+	option = {
+		name = EVTOPTB_awu_deseret_101
+		piety = -75
+		5139 = {
+			change_variable = { which = awu_deseret_cohesion value = 5 }
+		}
+		custom_tooltip = { text = AWU_DESERET_COHESION_PLUS_5 }
+	}
+
+	# Option C: Tax the Pacific ports to fill Salt Lake's granaries (+150 wealth, -8 Cohesion)
+	option = {
+		name = EVTOPTC_awu_deseret_101
+		wealth = 150
+		5139 = {
+			change_variable = { which = awu_deseret_cohesion value = -8 }
+		}
+		custom_tooltip = { text = AWU_DESERET_COHESION_MINUS_8 }
+	}
+}
+
+# ============================================================================
+# CROSS-PACIFIC SHOCK HOOK - Great Yong Collapse hits Deseret if still alive
+# ============================================================================
+narrative_event = {
+	id = awu_deseret.150
+	title = EVTNAME_awu_deseret_150
+	desc = EVTDESC_awu_deseret_150
+	picture = GFX_evt_ateoe_c2_tide_storm
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = e_awu_deseret_union
+		NOT = { has_global_flag = awu_deseret_shattered }
+		NOT = { has_global_flag = awu_deseret_survived }
+		NOT = { has_global_flag = awu_deseret_yong_shock }
+	}
+
+	immediate = {
+		set_global_flag = awu_deseret_yong_shock
+	}
+
+	# Option A: Open emergency Salt Lake bullion lines to cover Asian freight defaults
+	option = {
+		name = EVTOPTA_awu_deseret_150
+		ai_chance = {
+			factor = 0
+		}
+		wealth = -250
+		prestige = -100
+		5139 = {
+			change_variable = { which = awu_deseret_cohesion value = -3 }
+		}
+		custom_tooltip = { text = AWU_DESERET_COHESION_MINUS_3 }
+	}
+
+	# Option B: Let the coastal factors default and seal the mountain passes
+	option = {
+		name = EVTOPTB_awu_deseret_150
+		ai_chance = {
+			factor = 100
+		}
+		5139 = {
+			change_variable = { which = awu_deseret_cohesion value = -10 }
+		}
+		custom_tooltip = { text = AWU_DESERET_COHESION_MINUS_10 }
+	}
+}
+
+# ============================================================================
+# WAVE 1 (~3000.3) - Quiebra Portuaria de Honolulu y Catalina (6 red-line duchies)
+# ============================================================================
+province_event = {
+	id = awu_deseret.200
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		e_awu_deseret_union = {
+			if = {
+				limit = {
+					has_holder = yes
+					NOT = { has_global_flag = awu_deseret_wave1_done }
+					NOT = { has_global_flag = awu_deseret_shattered }
+					NOT = { has_global_flag = awu_deseret_survived }
+				}
+				holder_scope = {
+					narrative_event = { id = awu_deseret.201 }
+				}
+			}
+		}
+	}
+}
+
+narrative_event = {
+	id = awu_deseret.201
+	title = EVTNAME_awu_deseret_201
+	desc = EVTDESC_awu_deseret_201
+	picture = GFX_evt_ateoe_c2_tide_storm
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = e_awu_deseret_union
+		NOT = { has_global_flag = awu_deseret_wave1_done }
+		NOT = { has_global_flag = awu_deseret_shattered }
+		NOT = { has_global_flag = awu_deseret_survived }
+	}
+
+	immediate = {
+		set_global_flag = awu_deseret_wave1_done
+		# Schedule Wave 2 in 110 days regardless of outcome
+		5139 = {
+			province_event = { id = awu_deseret.250 days = 110 }
+		}
+	}
+
+	# Option A: Emergency Bailout of Los Angeles, San Diego and Baja Customs (Human survival path)
+	option = {
+		name = EVTOPTA_awu_deseret_201
+		ai_chance = {
+			factor = 0
+		}
+		wealth = -350
+		prestige = -200
+		add_character_modifier = {
+			name = awu_deseret_port_bailout
+			years = 2
+		}
+		5139 = {
+			change_variable = { which = awu_deseret_cohesion value = 15 }
+		}
+		custom_tooltip = { text = AWU_DESERET_COHESION_PLUS_15 }
+		if = {
+			limit = {
+				5139 = {
+					NOT = { check_variable = { which = awu_deseret_cohesion value = 48 } }
+				}
+			}
+			# Cohesion still too low: the 6 coastal red-line duchies break away
+			any_vassal = {
+				limit = {
+					OR = {
+						has_landed_title = d_awu_w_tulare
+						has_landed_title = d_awu_w_santa_barbara_ventura
+						has_landed_title = d_awu_a_la_norte
+						has_landed_title = d_awu_a_san_diego_tijuana
+						has_landed_title = d_awu_califo_guadalupe
+						has_landed_title = d_awu_g_baja_norte
+					}
+				}
+				set_defacto_liege = THIS
+				set_character_flag = awu_deseret_successor
+				wealth = 150
+				prestige = 150
+				add_character_modifier = {
+					name = awu_deseret_frontier_fervor
+					years = 12
+				}
+			}
+			set_global_flag = awu_deseret_coast_lost
+			any_playable_ruler = {
+				limit = {
+					ai = no
+					NOT = { character = ROOT }
+					capital_scope = {
+						OR = {
+							region = world_california
+							region = world_baja_sonora
+							region = world_deseret_southwest
+							region = world_cascadia
+							region = world_polynesia
+						}
+					}
+				}
+				character_event = { id = awu_deseret.202 days = 3 }
+			}
+		}
+	}
+
+	# Option B: Abandon the Pacific ports to their debts (6 Southern California & Baja Norte duchies secede)
+	option = {
+		name = EVTOPTB_awu_deseret_201
+		ai_chance = {
+			factor = 100
+		}
+		5139 = {
+			change_variable = { which = awu_deseret_cohesion value = -10 }
+		}
+		custom_tooltip = { text = AWU_DESERET_COHESION_MINUS_10 }
+		any_vassal = {
+			limit = {
+				OR = {
+					has_landed_title = d_awu_w_tulare
+					has_landed_title = d_awu_w_santa_barbara_ventura
+					has_landed_title = d_awu_a_la_norte
+					has_landed_title = d_awu_a_san_diego_tijuana
+					has_landed_title = d_awu_califo_guadalupe
+					has_landed_title = d_awu_g_baja_norte
+				}
+			}
+			set_defacto_liege = THIS
+			set_character_flag = awu_deseret_successor
+			wealth = 150
+			prestige = 150
+			add_character_modifier = {
+				name = awu_deseret_frontier_fervor
+				years = 12
+			}
+		}
+		set_global_flag = awu_deseret_coast_lost
+		any_playable_ruler = {
+			limit = {
+				ai = no
+				NOT = { character = ROOT }
+				capital_scope = {
+					OR = {
+						region = world_california
+						region = world_baja_sonora
+						region = world_deseret_southwest
+						region = world_cascadia
+						region = world_polynesia
+					}
+				}
+			}
+			character_event = { id = awu_deseret.202 days = 3 }
+		}
+	}
+}
+
+character_event = {
+	id = awu_deseret.202
+	desc = EVTDESC_awu_deseret_202
+	picture = GFX_evt_ateoe_c2_tide_storm
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_deseret_202
+	}
+}
+
+# ============================================================================
+# WAVE 2 (~3000.7) - Sublevacion de las Montanas y Frontera (Idaho, Front Range, NM)
+# ============================================================================
+province_event = {
+	id = awu_deseret.250
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		e_awu_deseret_union = {
+			if = {
+				limit = {
+					has_holder = yes
+					NOT = { has_global_flag = awu_deseret_wave2_done }
+					NOT = { has_global_flag = awu_deseret_shattered }
+					NOT = { has_global_flag = awu_deseret_survived }
+				}
+				holder_scope = {
+					narrative_event = { id = awu_deseret.251 }
+				}
+			}
+		}
+	}
+}
+
+narrative_event = {
+	id = awu_deseret.251
+	title = EVTNAME_awu_deseret_251
+	desc = EVTDESC_awu_deseret_251
+	picture = GFX_evt_ateoe_c2_dis_fire
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = e_awu_deseret_union
+		NOT = { has_global_flag = awu_deseret_wave2_done }
+		NOT = { has_global_flag = awu_deseret_shattered }
+		NOT = { has_global_flag = awu_deseret_survived }
+	}
+
+	immediate = {
+		set_global_flag = awu_deseret_wave2_done
+		# Schedule Wave 3 Final Reckoning in 120 days
+		5139 = {
+			province_event = { id = awu_deseret.300 days = 120 }
+		}
+	}
+
+	# Option A: Grant Mountain Autonomy Charter and buy off the passes (Human survival path)
+	option = {
+		name = EVTOPTA_awu_deseret_251
+		ai_chance = {
+			factor = 0
+		}
+		wealth = -350
+		prestige = -200
+		piety = -150
+		5139 = {
+			change_variable = { which = awu_deseret_cohesion value = 15 }
+		}
+		custom_tooltip = { text = AWU_DESERET_COHESION_PLUS_15 }
+		if = {
+			limit = {
+				5139 = {
+					NOT = { check_variable = { which = awu_deseret_cohesion value = 55 } }
+				}
+			}
+			any_vassal = {
+				limit = {
+					OR = {
+						has_landed_title = d_awu_g_boise_snake
+						has_landed_title = d_awu_g_idaho_alto
+						has_landed_title = d_awu_idaho_dover
+						has_landed_title = d_awu_idaho_idaho_falls
+						has_landed_title = d_awu_idaho_orofino
+						has_landed_title = d_awu_idaho_wallace
+						has_landed_title = d_awu_a_cheyenne_pikes
+						has_landed_title = d_awu_a_gran_denver
+						has_landed_title = d_awu_a_norte_colorado
+						has_landed_title = d_awu_a_estepa_pecos
+						has_landed_title = d_awu_a_sierra_santa_fe
+						has_landed_title = d_awu_g_nuevo_mexico_o
+					}
+				}
+				set_defacto_liege = THIS
+				set_character_flag = awu_deseret_successor
+				wealth = 150
+				prestige = 150
+				add_character_modifier = {
+					name = awu_deseret_frontier_fervor
+					years = 12
+				}
+			}
+			set_global_flag = awu_deseret_mountains_lost
+			any_playable_ruler = {
+				limit = {
+					ai = no
+					NOT = { character = ROOT }
+					capital_scope = {
+						OR = {
+							region = world_california
+							region = world_baja_sonora
+							region = world_deseret_southwest
+							region = world_cascadia
+							region = world_alberta_rockies
+						}
+					}
+				}
+				character_event = { id = awu_deseret.252 days = 3 }
+			}
+		}
+	}
+
+	# Option B: Pull the militias back to the Great Basin (12 Idaho, Colorado & New Mexico duchies secede)
+	option = {
+		name = EVTOPTB_awu_deseret_251
+		ai_chance = {
+			factor = 100
+		}
+		5139 = {
+			change_variable = { which = awu_deseret_cohesion value = -10 }
+		}
+		custom_tooltip = { text = AWU_DESERET_COHESION_MINUS_10 }
+		any_vassal = {
+			limit = {
+				OR = {
+					has_landed_title = d_awu_g_boise_snake
+					has_landed_title = d_awu_g_idaho_alto
+					has_landed_title = d_awu_idaho_dover
+					has_landed_title = d_awu_idaho_idaho_falls
+					has_landed_title = d_awu_idaho_orofino
+					has_landed_title = d_awu_idaho_wallace
+					has_landed_title = d_awu_a_cheyenne_pikes
+					has_landed_title = d_awu_a_gran_denver
+					has_landed_title = d_awu_a_norte_colorado
+					has_landed_title = d_awu_a_estepa_pecos
+					has_landed_title = d_awu_a_sierra_santa_fe
+					has_landed_title = d_awu_g_nuevo_mexico_o
+				}
+			}
+			set_defacto_liege = THIS
+			set_character_flag = awu_deseret_successor
+			wealth = 150
+			prestige = 150
+			add_character_modifier = {
+				name = awu_deseret_frontier_fervor
+				years = 12
+			}
+		}
+		set_global_flag = awu_deseret_mountains_lost
+		any_playable_ruler = {
+			limit = {
+				ai = no
+				NOT = { character = ROOT }
+				capital_scope = {
+					OR = {
+						region = world_california
+						region = world_baja_sonora
+						region = world_deseret_southwest
+						region = world_cascadia
+						region = world_alberta_rockies
+					}
+				}
+			}
+			character_event = { id = awu_deseret.252 days = 3 }
+		}
+	}
+}
+
+character_event = {
+	id = awu_deseret.252
+	desc = EVTDESC_awu_deseret_252
+	picture = GFX_evt_ateoe_c2_dis_fire
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_deseret_252
+	}
+}
+
+# ============================================================================
+# WAVE 3 (~3000.11) - Estallido del Desierto OR Human Survival Victory
+# ============================================================================
+province_event = {
+	id = awu_deseret.300
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		e_awu_deseret_union = {
+			if = {
+				limit = {
+					has_holder = yes
+					NOT = { has_global_flag = awu_deseret_shattered }
+					NOT = { has_global_flag = awu_deseret_survived }
+				}
+				holder_scope = {
+					if = {
+						limit = {
+							ai = no
+							5139 = {
+								check_variable = { which = awu_deseret_cohesion value = 60 }
+							}
+						}
+						narrative_event = { id = awu_deseret.400 }
+					}
+					else = {
+						narrative_event = { id = awu_deseret.301 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Final Collapse: All remaining vassals outside Salt Lake break free & e_awu_deseret_union dissolves
+narrative_event = {
+	id = awu_deseret.301
+	title = EVTNAME_awu_deseret_301
+	desc = EVTDESC_awu_deseret_301
+	picture = GFX_evt_ateoe_c2_dis_fire
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = e_awu_deseret_union
+		NOT = { has_global_flag = awu_deseret_shattered }
+		NOT = { has_global_flag = awu_deseret_survived }
+	}
+
+	immediate = {
+		set_global_flag = awu_deseret_shattered
+		remove_character_modifier = awu_deseret_federal_charter
+		remove_character_modifier = awu_honolulu_panic
+		remove_character_modifier = awu_honolulu_panic_mild
+
+		# Release ALL remaining non-Salt-Lake vassals independently
+		any_vassal = {
+			limit = {
+				higher_tier_than = BARON
+				NOT = {
+					capital_scope = {
+						duchy = { title = d_awu_a_gran_salt_lake }
+					}
+				}
+			}
+			set_defacto_liege = THIS
+			set_character_flag = awu_deseret_successor
+			wealth = 150
+			prestige = 150
+			add_character_modifier = {
+				name = awu_deseret_frontier_fervor
+				years = 12
+			}
+		}
+
+		# Destroy the Union de Deseret empire title; Salt Lake (d_awu_a_gran_salt_lake) remains as rump state
+		e_awu_deseret_union = {
+			destroy_landed_title = THIS
+		}
+
+		# Notify human players across Western North America
+		any_playable_ruler = {
+			limit = {
+				ai = no
+				NOT = { character = ROOT }
+				capital_scope = {
+					OR = {
+						region = world_california
+						region = world_baja_sonora
+						region = world_deseret_southwest
+						region = world_cascadia
+						region = world_alberta_rockies
+					}
+				}
+			}
+			narrative_event = { id = awu_deseret.302 days = 3 }
+		}
+
+		# Cross-Pacific echo to human players in Hawaii & East Asia
+		any_playable_ruler = {
+			limit = {
+				ai = no
+				NOT = { character = ROOT }
+				OR = {
+					has_landed_title = c_awu_oahu
+					has_landed_title = e_awu_yong
+					capital_scope = {
+						OR = {
+							region = world_polynesia
+							region = world_china
+							region = world_japan
+						}
+					}
+				}
+			}
+			character_event = { id = awu_honolulu.210 days = 6 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_awu_deseret_301
+	}
+}
+
+narrative_event = {
+	id = awu_deseret.302
+	title = EVTNAME_awu_deseret_302
+	desc = EVTDESC_awu_deseret_302
+	picture = GFX_evt_ateoe_c2_dis_fire
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_deseret_302
+	}
+}
+
+# ============================================================================
+# HUMAN SURVIVAL VICTORY (Cohesion >= 60 at Wave 3)
+# ============================================================================
+narrative_event = {
+	id = awu_deseret.400
+	title = EVTNAME_awu_deseret_400
+	desc = EVTDESC_awu_deseret_400
+	picture = GFX_evt_ateoe_gov_aus_parliament
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = e_awu_deseret_union
+		NOT = { has_global_flag = awu_deseret_shattered }
+		NOT = { has_global_flag = awu_deseret_survived }
+	}
+
+	immediate = {
+		set_global_flag = awu_deseret_survived
+		remove_character_modifier = awu_deseret_federal_charter
+		remove_character_modifier = awu_honolulu_panic
+		remove_character_modifier = awu_honolulu_panic_mild
+		add_character_modifier = {
+			name = awu_deseret_union_preserved
+			duration = -1
+		}
+		prestige = 1000
+		piety = 500
+	}
+
+	option = {
+		name = EVTOPTA_awu_deseret_400
+	}
+}
+
+# ============================================================================
+# YEARLY PULSE SAFETY NET (Guarantees AI Deseret shatters by 3002 even on edge loads)
+# ============================================================================
+character_event = {
+	id = awu_deseret.490
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_independent = yes
+	only_playable = yes
+
+	ai = yes
+	trigger = {
+		ai = yes
+		has_landed_title = e_awu_deseret_union
+		year = 3002
+		NOT = { has_global_flag = awu_deseret_shattered }
+		NOT = { has_global_flag = awu_deseret_survived }
+	}
+
+	immediate = {
+		narrative_event = { id = awu_deseret.301 }
+	}
+}

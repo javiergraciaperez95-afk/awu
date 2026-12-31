@@ -1,0 +1,444 @@
+# ATEO Expanded - Epidemics & Public Health Overhaul v2
+# Pillar 1: 3-Stage Zoonotic Vector Investigation ("Find Patient Zero") (ateoe_epi.100 - 116)
+# v2 Upgrades: 18 ecological vectors (incl. Anopheles, Camp Lice, Pig-Bats, Monkey Ticks),
+#              sanitary_law_2 (learning >= 10), Rangaku Tekijuku Academy & physician school precision hooks!
+
+namespace = ateoe_epi
+
+# Stage 1: Choose Who Leads the Epidemiological Inquiry
+character_event = {
+	id = ateoe_epi.100
+	desc = ateoe_epi_100_desc
+	picture = GFX_evt_ateoe_epi_rat_lab
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	immediate = {
+		random_demesne_province = {
+			limit = {
+				has_disease = yes
+				NOT = { has_province_modifier = ateoe_epi_vector_countered }
+			}
+			preferred_limit = { is_capital = yes }
+			if = {
+				limit = { ateoe_epi_has_any_vector_flag_trigger = no }
+				province_event = { id = ateoe_epi.1 }
+			}
+			save_event_target_as = ateoe_inq_prov
+		}
+		clr_character_flag = ateoe_inq_high_skill
+		clr_character_flag = ateoe_inq_red_herring
+		# Rangaku Tekijuku Academy or Wu Lien-teh Doctrine (learning >= 10) guarantees high analytical precision!
+		if = {
+			limit = {
+				OR = {
+					any_demesne_province = { hospital_has_building = ateoe_hosp_rangaku_tekijuku_1 }
+					AND = {
+						primary_title = { has_law = sanitary_law_2 }
+						learning = 10
+					}
+				}
+			}
+			set_character_flag = ateoe_inq_high_skill
+		}
+	}
+
+	option = { # Dispatch Court Physician / Court Weizza
+		name = ateoe_epi_100_a
+		trigger = { ateoe_has_assigned_healer_trigger = yes }
+		random_courtier_or_vassal = {
+			limit = { ateoe_is_court_healer_trigger = yes }
+			if = {
+				limit = {
+					OR = {
+						learning = 14
+						has_character_flag = ateoe_school_kampo
+						has_character_flag = ateoe_school_tcm
+						has_character_flag = ateoe_school_empirical
+					}
+				}
+				ROOT = { set_character_flag = ateoe_inq_high_skill }
+			}
+			if = {
+				limit = {
+					NOT = { ateoe_epi_has_visible_immunity_trigger = yes }
+					NOT = { has_artifact = ateoe_ruins_gas_mask }
+				}
+				random = { chance = 18 add_trait = fever }
+			}
+		}
+		character_event = { id = ateoe_epi.105 days = 14 random = 8 }
+	}
+
+	option = { # Lead the Field Inquiry Personally (Safe if Immune; bonus Prestige & Bloodline progress)
+		name = ateoe_epi_100_b
+		prestige = 40
+		if = {
+			limit = { OR = { learning = 14 stewardship = 14 trait = physician ateoe_epi_has_pharmacopoeia_trigger = yes } }
+			set_character_flag = ateoe_inq_high_skill
+		}
+		if = {
+			limit = {
+				ateoe_epi_has_visible_immunity_trigger = no
+				NOT = { has_artifact = ateoe_ruins_gas_mask }
+				NOT = { has_character_modifier = ateoe_thread_inoculation }
+			}
+			random = { chance = 22 add_trait = fever }
+		}
+		character_event = { id = ateoe_epi.105 days = 16 random = 8 }
+	}
+
+	option = { # Petition White Thread / Lantern Archive / Casa Surgeon
+		name = ateoe_epi_100_c
+		trigger = {
+			OR = {
+				society_member_of = ateoe_white_thread
+				society_member_of = ateoe_lantern_archive
+				has_artifact = ateoe_epi_manual
+				ateoe_epi_has_pharmacopoeia_trigger = yes
+				has_assigned_minor_title = title_ateoe_sanitary_warden
+			}
+		}
+		wealth = -25
+		set_character_flag = ateoe_inq_high_skill
+		character_event = { id = ateoe_epi.105 days = 12 random = 6 }
+	}
+
+	option = { # Assign Steward & Spymaster to audit trade ledgers
+		name = ateoe_epi_100_d
+		if = {
+			limit = {
+				OR = {
+					job_treasurer = { stewardship = 14 }
+					job_spymaster = { intrigue = 14 }
+				}
+			}
+			set_character_flag = ateoe_inq_high_skill
+		}
+		character_event = { id = ateoe_epi.105 days = 18 random = 10 }
+	}
+}
+
+# Stage 2: Clue Report (vector-specific ecological clues; red herring if low skill and no Pharmacopoeia)
+character_event = {
+	id = ateoe_epi.105
+	picture = GFX_evt_ateoe_epi_marmot
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	desc = {
+		text = ateoe_epi_105_marmot
+		trigger = {
+			event_target:ateoe_inq_prov = {
+				OR = {
+					has_province_flag = ateoe_epi_vec_marmot_pelts
+					has_province_flag = ateoe_epi_vec_thawed_carcasses
+					has_province_flag = ateoe_epi_vec_field_mice
+					has_province_flag = ateoe_epi_vec_camp_lice
+				}
+			}
+		}
+	}
+	desc = {
+		text = ateoe_epi_105_water
+		trigger = {
+			event_target:ateoe_inq_prov = {
+				OR = {
+					has_province_flag = ateoe_epi_vec_flooded_wells
+					has_province_flag = ateoe_epi_vec_river_snails
+					has_province_flag = ateoe_epi_vec_paddy_mosquitoes
+					has_province_flag = ateoe_epi_vec_anopheles_swamp
+				}
+			}
+		}
+	}
+	desc = {
+		text = ateoe_epi_105_maritime
+		trigger = {
+			event_target:ateoe_inq_prov = {
+				OR = {
+					has_province_flag = ateoe_epi_vec_foreign_ships
+					has_province_flag = ateoe_epi_vec_polished_rice
+				}
+			}
+		}
+	}
+	desc = {
+		text = ateoe_epi_105_wilderness
+		trigger = {
+			event_target:ateoe_inq_prov = {
+				OR = {
+					has_province_flag = ateoe_epi_vec_bat_palm_sap
+					has_province_flag = ateoe_epi_vec_ruin_scrub
+					has_province_flag = ateoe_epi_vec_taiga_ticks
+					has_province_flag = ateoe_epi_vec_caravanserai_ticks
+					has_province_flag = ateoe_epi_vec_sandfly_huts
+					has_province_flag = ateoe_epi_vec_humid_contact
+					has_province_flag = ateoe_epi_vec_pig_bats
+					has_province_flag = ateoe_epi_vec_monkey_ticks
+				}
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_character_flag = ateoe_inq_high_skill }
+				ateoe_epi_has_pharmacopoeia_trigger = no
+				NOT = { society_member_of = ateoe_lantern_archive }
+			}
+			set_character_flag = ateoe_inq_red_herring
+		}
+	}
+
+	option = { # Proceed immediately to decree targeted countermeasure
+		name = ateoe_epi_105_a
+		character_event = { id = ateoe_epi.110 days = 4 }
+	}
+
+	option = { # Pay extra gold for a second laboratory verification (clears red herring)
+		name = ateoe_epi_105_b
+		trigger = { has_character_flag = ateoe_inq_red_herring wealth = 35 }
+		wealth = -35
+		clr_character_flag = ateoe_inq_red_herring
+		set_character_flag = ateoe_inq_high_skill
+		character_event = { id = ateoe_epi.110 days = 6 }
+	}
+}
+
+# Stage 3: Enact Targeted Countermeasure (Choose the true ecological class vs 3 decoys!)
+character_event = {
+	id = ateoe_epi.110
+	desc = {
+		text = ateoe_epi_110_clear
+		trigger = { NOT = { has_character_flag = ateoe_inq_red_herring } }
+	}
+	desc = {
+		text = ateoe_epi_110_murky
+		trigger = { has_character_flag = ateoe_inq_red_herring }
+	}
+	picture = GFX_evt_ateoe_epi_kaitai
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Vector Group A: Fur-Market Seizure, Mask Edict, Delousing & Carcass/Granary Culls
+		name = ateoe_epi_110_a
+		wealth = -25
+		if = {
+			limit = {
+				event_target:ateoe_inq_prov = {
+					OR = {
+						has_province_flag = ateoe_epi_vec_marmot_pelts
+						has_province_flag = ateoe_epi_vec_thawed_carcasses
+						has_province_flag = ateoe_epi_vec_field_mice
+						has_province_flag = ateoe_epi_vec_camp_lice
+					}
+				}
+			}
+			character_event = { id = ateoe_epi.115 days = 5 }
+		}
+		else = {
+			character_event = { id = ateoe_epi.116 days = 5 }
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 8
+				has_character_flag = ateoe_inq_high_skill
+				event_target:ateoe_inq_prov = {
+					OR = {
+						has_province_flag = ateoe_epi_vec_marmot_pelts
+						has_province_flag = ateoe_epi_vec_thawed_carcasses
+						has_province_flag = ateoe_epi_vec_field_mice
+						has_province_flag = ateoe_epi_vec_camp_lice
+					}
+				}
+			}
+		}
+	}
+
+	option = { # Vector Group B: Well-Boiling, Canal Drainage, Swamp Oiling, Pigsty Zoning & Mugwort Fires
+		name = ateoe_epi_110_b
+		wealth = -25
+		if = {
+			limit = {
+				event_target:ateoe_inq_prov = {
+					OR = {
+						has_province_flag = ateoe_epi_vec_flooded_wells
+						has_province_flag = ateoe_epi_vec_river_snails
+						has_province_flag = ateoe_epi_vec_paddy_mosquitoes
+						has_province_flag = ateoe_epi_vec_anopheles_swamp
+					}
+				}
+			}
+			character_event = { id = ateoe_epi.115 days = 5 }
+		}
+		else = {
+			character_event = { id = ateoe_epi.116 days = 5 }
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 8
+				has_character_flag = ateoe_inq_high_skill
+				event_target:ateoe_inq_prov = {
+					OR = {
+						has_province_flag = ateoe_epi_vec_flooded_wells
+						has_province_flag = ateoe_epi_vec_river_snails
+						has_province_flag = ateoe_epi_vec_paddy_mosquitoes
+						has_province_flag = ateoe_epi_vec_anopheles_swamp
+					}
+				}
+			}
+		}
+	}
+
+	option = { # Vector Group C: 40-Day Harbor Fumigation & Compulsory Barley-Bean Rations
+		name = ateoe_epi_110_c
+		wealth = -25
+		if = {
+			limit = {
+				event_target:ateoe_inq_prov = {
+					OR = {
+						has_province_flag = ateoe_epi_vec_foreign_ships
+						has_province_flag = ateoe_epi_vec_polished_rice
+					}
+				}
+			}
+			character_event = { id = ateoe_epi.115 days = 5 }
+		}
+		else = {
+			character_event = { id = ateoe_epi.116 days = 5 }
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 8
+				has_character_flag = ateoe_inq_high_skill
+				event_target:ateoe_inq_prov = {
+					OR = {
+						has_province_flag = ateoe_epi_vec_foreign_ships
+						has_province_flag = ateoe_epi_vec_polished_rice
+					}
+				}
+			}
+		}
+	}
+
+	option = { # Vector Group D: Scrub-Burn, Caravanserai Whitewash, Bat/Palm-Sap Ban, Tick Clearing & Site-Shifting
+		name = ateoe_epi_110_d
+		wealth = -25
+		if = {
+			limit = {
+				event_target:ateoe_inq_prov = {
+					OR = {
+						has_province_flag = ateoe_epi_vec_bat_palm_sap
+						has_province_flag = ateoe_epi_vec_ruin_scrub
+						has_province_flag = ateoe_epi_vec_taiga_ticks
+						has_province_flag = ateoe_epi_vec_caravanserai_ticks
+						has_province_flag = ateoe_epi_vec_sandfly_huts
+						has_province_flag = ateoe_epi_vec_humid_contact
+						has_province_flag = ateoe_epi_vec_pig_bats
+						has_province_flag = ateoe_epi_vec_monkey_ticks
+					}
+				}
+			}
+			character_event = { id = ateoe_epi.115 days = 5 }
+		}
+		else = {
+			character_event = { id = ateoe_epi.116 days = 5 }
+		}
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 8
+				has_character_flag = ateoe_inq_high_skill
+				event_target:ateoe_inq_prov = {
+					OR = {
+						has_province_flag = ateoe_epi_vec_bat_palm_sap
+						has_province_flag = ateoe_epi_vec_ruin_scrub
+						has_province_flag = ateoe_epi_vec_taiga_ticks
+						has_province_flag = ateoe_epi_vec_caravanserai_ticks
+						has_province_flag = ateoe_epi_vec_sandfly_huts
+						has_province_flag = ateoe_epi_vec_humid_contact
+						has_province_flag = ateoe_epi_vec_pig_bats
+						has_province_flag = ateoe_epi_vec_monkey_ticks
+					}
+				}
+			}
+		}
+	}
+}
+
+# Stage 3A: Correct Vector Identified! Slashes outbreak duration, awards Case Notes & Bloodline progress
+character_event = {
+	id = ateoe_epi.115
+	desc = ateoe_epi_115_desc
+	picture = GFX_evt_ateoe_epi_mukden
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = ateoe_epi_inquiry_active
+		set_character_flag = ateoe_epi_solved_vector
+		change_variable = { which = ateoe_epi_case_notes value = 1 }
+	}
+
+	option = {
+		name = ateoe_epi_115_a
+		prestige = 100
+		change_learning = 1
+		ateoe_epi_add_reformer_point_effect = yes
+		any_demesne_province = {
+			limit = { has_disease = yes }
+			reduce_disease = 0.45
+			add_province_modifier = { name = ateoe_epi_vector_countered years = 3 }
+			if = {
+				limit = { has_province_modifier = ateoe_thread_quarantine_bell }
+				reduce_disease = 0.20 # White Thread bell synergy!
+			}
+		}
+		if = {
+			limit = { event_target:ateoe_inq_prov = { has_province_flag = ateoe_epi_vec_polished_rice } }
+			event_target:ateoe_inq_prov = { add_province_modifier = { name = ateoe_epi_barley_rations years = 5 } }
+		}
+		else_if = {
+			limit = { event_target:ateoe_inq_prov = { OR = { has_province_flag = ateoe_epi_vec_ruin_scrub has_province_flag = ateoe_epi_vec_monkey_ticks } } }
+			event_target:ateoe_inq_prov = { add_province_modifier = { name = ateoe_epi_scrub_cleared years = 5 } }
+		}
+		else_if = {
+			limit = { event_target:ateoe_inq_prov = { has_province_flag = ateoe_epi_vec_caravanserai_ticks } }
+			event_target:ateoe_inq_prov = { add_province_modifier = { name = ateoe_epi_caravanserai_clean years = 5 } }
+		}
+		else_if = {
+			limit = { event_target:ateoe_inq_prov = { has_province_flag = ateoe_epi_vec_sandfly_huts } }
+			event_target:ateoe_inq_prov = { add_province_modifier = { name = ateoe_epi_site_shifted years = 5 } }
+		}
+		else_if = {
+			limit = { event_target:ateoe_inq_prov = { OR = { has_province_flag = ateoe_epi_vec_paddy_mosquitoes has_province_flag = ateoe_epi_vec_anopheles_swamp } } }
+			event_target:ateoe_inq_prov = { add_province_modifier = { name = ateoe_epi_pigsty_zoning years = 5 } }
+		}
+	}
+}
+
+# Stage 3B: Wrong Vector! Blundering Edict sparks unrest and panicking flight
+character_event = {
+	id = ateoe_epi.116
+	desc = ateoe_epi_116_desc
+	picture = GFX_evt_ateoe_epi_plague_house
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = ateoe_epi_inquiry_active
+	}
+
+	option = {
+		name = ateoe_epi_116_a
+		prestige = -50
+		event_target:ateoe_inq_prov = {
+			add_province_modifier = { name = ateoe_epi_blundering_edict years = 2 }
+		}
+	}
+}

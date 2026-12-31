@@ -1,0 +1,1408 @@
+# ATEO AWU - Trade Network v2 Engine & Narrative Events
+# Namespace: ateoe_trade
+# O(1) offmap/province engine without global character scans, 100% medieval trade lore.
+
+namespace = ateoe_trade
+
+# ==============================================================================
+# ENGINE EVENTS (ateoe_trade.1 - ateoe_trade.5)
+# ==============================================================================
+
+# 1: One-time startup initialization (chokepoint flags, initial season, 24-route calc)
+character_event = {
+	id = ateoe_trade.1
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+
+	trigger = {
+		NOT = { has_global_flag = ateoe_trade_v2_initialized }
+	}
+
+	immediate = {
+		set_global_flag = ateoe_trade_v2_initialized
+		ateoe_trade_flag_all_chokepoints_effect = yes
+		# Detect initial monsoon/Zimnik season (month 4..9 = May..Oct = SW Monsoon / Boreal Summer)
+		if = {
+			limit = {
+				month = 4
+				NOT = { month = 10 }
+			}
+			set_global_flag = ateoe_monsoon_sw_summer
+			clr_global_flag = ateoe_monsoon_ne_winter
+		}
+		else = {
+			set_global_flag = ateoe_monsoon_ne_winter
+			clr_global_flag = ateoe_monsoon_sw_summer
+		}
+		1923 = { set_variable = { which = ateoe_trade_smug_cycle value = 0 } }
+		ateoe_trade_recalc_all_routes_effect = yes
+	}
+}
+
+# 2: Immediate O(1) recalculation on Casa de Contratacion policy or status change
+character_event = {
+	id = ateoe_trade.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { is_offmap_tag = offmap_china }
+	}
+
+	immediate = {
+		ateoe_trade_recalc_all_routes_effect = yes
+	}
+}
+
+# 3: O(1) Monthly offmap pulse -> fires biannual monsoon/Zimnik shift in May (4) & Nov (10)
+character_event = {
+	id = ateoe_trade.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { is_offmap_tag = offmap_china }
+		OR = {
+			AND = {
+				month = 4
+				NOT = { month = 5 }
+			}
+			AND = {
+				month = 10
+				NOT = { month = 11 }
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				month = 4
+				NOT = { month = 5 }
+			}
+			set_global_flag = ateoe_monsoon_sw_summer
+			clr_global_flag = ateoe_monsoon_ne_winter
+		}
+		else = {
+			set_global_flag = ateoe_monsoon_ne_winter
+			clr_global_flag = ateoe_monsoon_sw_summer
+		}
+		# Decay global smuggling flags every 16 biannual pulses (~8 years)
+		1923 = {
+			change_variable = { which = ateoe_trade_smug_cycle value = 1 }
+			if = {
+				limit = { check_variable = { which = ateoe_trade_smug_cycle value = 16 } }
+				set_variable = { which = ateoe_trade_smug_cycle value = 0 }
+				ateoe_trade_clear_expired_flags_effect = yes
+			}
+		}
+		ateoe_trade_recalc_all_routes_effect = yes
+	}
+}
+
+# 4: Trade post sacked during siege -> mark hub raided & recalc if chokepoint
+character_event = {
+	id = ateoe_trade.4
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		FROM = {
+			if = {
+				limit = { ateoe_is_on_any_trade_route_trigger = yes }
+				add_province_modifier = { name = ateoe_trade_raided_hub years = 2 }
+				if = {
+					limit = { ateoe_is_trade_chokepoint_trigger = yes }
+					ateoe_trade_recalc_all_routes_effect = yes
+				}
+			}
+		}
+	}
+}
+
+# 5: Province looted -> mark raided chokepoint & recalc
+character_event = {
+	id = ateoe_trade.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		FROM = {
+			if = {
+				limit = { ateoe_is_trade_chokepoint_trigger = yes }
+				add_province_modifier = { name = ateoe_trade_raided_hub years = 2 }
+				ateoe_trade_recalc_all_routes_effect = yes
+			}
+		}
+	}
+}
+
+# ==============================================================================
+# DECISION MENUS & INTERACTIVE CHAINS (ateoe_trade.10 - 39, 150 - 152, 305)
+# ==============================================================================
+
+# 10: Decree Realm Tariff Policy (4 Regimes)
+character_event = {
+	id = ateoe_trade.10
+	desc = EVTDESC_ateoe_trade_10
+	picture = GFX_evt_ateoe_casa_charter
+	is_triggered_only = yes
+
+	# A: Free Port Policy
+	option = {
+		name = EVTOPTA_ateoe_trade_10
+		ateoe_trade_clear_tariff_policy_effect = yes
+		add_character_modifier = { name = ateoe_tariff_free_port duration = -1 }
+		any_demesne_province = {
+			limit = { ateoe_is_on_any_trade_route_trigger = yes }
+			add_province_modifier = { name = ateoe_prov_tariff_free years = 10 }
+		}
+		hidden_effect = { ateoe_trade_recalc_all_routes_effect = yes }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2.5 OR = { government = merchant_republic_government government = barangay_thalassocracy_government } }
+			modifier = { factor = 1.5 stewardship = 14 }
+		}
+	}
+
+	# B: Moderate Balanced Tariff
+	option = {
+		name = EVTOPTB_ateoe_trade_10
+		ateoe_trade_clear_tariff_policy_effect = yes
+		add_character_modifier = { name = ateoe_tariff_moderate duration = -1 }
+		hidden_effect = { ateoe_trade_recalc_all_routes_effect = yes }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 1.5 trait = just }
+		}
+	}
+
+	# C: Extractive Tolls
+	option = {
+		name = EVTOPTC_ateoe_trade_10
+		ateoe_trade_clear_tariff_policy_effect = yes
+		add_character_modifier = { name = ateoe_tariff_extractive duration = -1 }
+		any_demesne_province = {
+			limit = { ateoe_is_on_any_trade_route_trigger = yes }
+			add_province_modifier = { name = ateoe_prov_tariff_extractive years = 10 }
+		}
+		hidden_effect = { ateoe_trade_recalc_all_routes_effect = yes }
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 3.0 trait = greedy }
+			modifier = { factor = 2.0 trait = arbitrary }
+		}
+	}
+
+	# D: Haijin / Sakoku Closure
+	option = {
+		name = EVTOPTD_ateoe_trade_10
+		ateoe_trade_clear_tariff_policy_effect = yes
+		add_character_modifier = { name = ateoe_tariff_closed duration = -1 }
+		any_demesne_province = {
+			limit = { ateoe_is_on_any_trade_route_trigger = yes }
+			add_province_modifier = { name = ateoe_prov_tariff_closed years = 10 }
+		}
+		hidden_effect = { ateoe_trade_recalc_all_routes_effect = yes }
+		ai_chance = {
+			factor = 10
+			modifier = { factor = 4.0 trait = paranoid }
+			modifier = { factor = 3.0 any_demesne_province = { has_disease = yes } }
+		}
+	}
+}
+
+# 15: Regional Route Monopoly Charter Proclaimed
+character_event = {
+	id = ateoe_trade.15
+	desc = EVTDESC_ateoe_trade_15
+	picture = GFX_evt_ateoe_casa_ledger
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_trade_15
+		prestige = 150
+	}
+}
+
+# 20: Maritime Anti-Piracy Armada vs Letter of Marque
+character_event = {
+	id = ateoe_trade.20
+	desc = EVTDESC_ateoe_trade_20
+	picture = GFX_evt_ateoe_casa_fleet
+	is_triggered_only = yes
+
+	# A: Anti-Piracy Patrol Armada
+	option = {
+		name = EVTOPTA_ateoe_trade_20
+		add_character_modifier = { name = ateoe_trade_anti_pirate_char years = 5 }
+		add_offmap_currency = { offmap = offmap_china value = 15 }
+		any_realm_province = {
+			limit = { ateoe_is_maritime_trade_route_trigger = yes }
+			remove_province_modifier = ateoe_trade_pirate_infested
+		}
+		random_realm_province = {
+			limit = { ateoe_is_maritime_trade_route_trigger = yes }
+			add_province_modifier = { name = ateoe_trade_patrol_secured years = 5 }
+		}
+		hidden_effect = { ateoe_trade_recalc_all_routes_effect = yes }
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 3.0 any_realm_province = { has_province_modifier = ateoe_trade_pirate_infested } }
+			modifier = { factor = 0.2 government = pirate_government }
+		}
+	}
+
+	# B: Issue Letters of Marque (Privateers)
+	option = {
+		name = EVTOPTB_ateoe_trade_20
+		add_character_modifier = { name = ateoe_trade_privateer_char years = 5 }
+		wealth = 90
+		if = {
+			limit = { any_realm_province = { ateoe_is_tier_sa_trade_route_trigger = yes } }
+			add_character_modifier = { name = ateoe_casa_hostile_waters years = 5 }
+			add_offmap_currency = { offmap = offmap_china value = -35 }
+		}
+		random_neighbor_independent_ruler = {
+			limit = { any_realm_province = { ateoe_is_maritime_trade_route_trigger = yes } }
+			opinion = { who = ROOT modifier = opinion_ateoe_trade_pirate_victim years = 10 }
+			random_realm_province = {
+				limit = { ateoe_is_maritime_trade_route_trigger = yes }
+				add_province_modifier = { name = ateoe_trade_pirate_infested years = 3 }
+			}
+		}
+		hidden_effect = { ateoe_trade_recalc_all_routes_effect = yes }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 4.0 government = pirate_government }
+			modifier = { factor = 2.5 society_member_of = ateoe_tide_compact }
+			modifier = { factor = 2.0 trait = greedy }
+		}
+	}
+}
+
+# 30: Grand Commercial Expedition Dispatcher (Stage 1 - 4 Regional Variants)
+character_event = {
+	id = ateoe_trade.30
+	desc = EVTDESC_ateoe_trade_30
+	picture = GFX_evt_busy_trading_dock_republic
+	is_triggered_only = yes
+
+	# Variant 1: Manila-Sevilla Silver Nao (Pacific / East Asian maritime)
+	option = {
+		name = EVTOPTA_ateoe_trade_30
+		trigger = {
+			OR = {
+				any_realm_province = {
+					OR = {
+						trade_route = ateoe_manila_galleon_trade
+						trade_route = maritime_silk_trade
+						trade_route = ateoe_fujian_nanyang_trade
+						trade_route = saikaido_trade
+						trade_route = tokaido_trade
+						trade_route = higashimawari_trade
+						trade_route = ateoe_east_sea_trade
+						trade_route = ateoe_grand_canal_trade
+						trade_route = ateoe_yangtze_porcelain_trade
+					}
+				}
+				NOT = {
+					any_realm_province = {
+						OR = {
+							trade_route = ateoe_tea_horse_road
+							trade_route = ateoe_silk_road_trade
+							trade_route = ateoe_southern_silk_road
+							trade_route = ateoe_jade_irrawaddy_trade
+							trade_route = ateoe_bengal_himalaya_trade
+							trade_route = ateoe_bay_of_bengal_trade
+							trade_route = royal_thai_road_trade
+							trade_route = mekong_river_trade
+							trade_route = dragon_road_trade
+							trade_route = nutmeg_trade
+							trade_route = ateoe_java_sunda_pepper_trade
+							trade_route = ateoe_borneo_sulu_trade
+							trade_route = ateoe_torres_trepang_kula_trade
+							trade_route = ateoe_siberian_river_trade
+							trade_route = ateoe_amur_kyakhta_tea_trade
+						}
+					}
+				}
+			}
+		}
+		set_character_flag = ateoe_exp_silver_nao
+		character_event = { id = ateoe_trade.31 days = 45 random = 30 }
+	}
+
+	# Variant 2: Tea-Horse & Jade Caravan (Himalaya / Silk Road / India / Indochina)
+	option = {
+		name = EVTOPTB_ateoe_trade_30
+		trigger = {
+			any_realm_province = {
+				OR = {
+					trade_route = ateoe_tea_horse_road
+					trade_route = ateoe_silk_road_trade
+					trade_route = ateoe_southern_silk_road
+					trade_route = ateoe_jade_irrawaddy_trade
+					trade_route = ateoe_bengal_himalaya_trade
+					trade_route = royal_thai_road_trade
+					trade_route = mekong_river_trade
+					trade_route = dragon_road_trade
+				}
+			}
+		}
+		set_character_flag = ateoe_exp_tea_horse
+		character_event = { id = ateoe_trade.32 days = 45 random = 30 }
+	}
+
+	# Variant 3: Bugis Trepang & Spice Fleet (Nusantara / Bay of Bengal / Australasia)
+	option = {
+		name = EVTOPTC_ateoe_trade_30
+		trigger = {
+			any_realm_province = {
+				OR = {
+					trade_route = nutmeg_trade
+					trade_route = ateoe_java_sunda_pepper_trade
+					trade_route = ateoe_borneo_sulu_trade
+					trade_route = ateoe_torres_trepang_kula_trade
+					trade_route = ateoe_bay_of_bengal_trade
+				}
+			}
+		}
+		set_character_flag = ateoe_exp_trepang_fleet
+		character_event = { id = ateoe_trade.33 days = 45 random = 30 }
+	}
+
+	# Variant 4: Siberian Zimnik Fur & Kyakhta Tea Convoy
+	option = {
+		name = EVTOPTD_ateoe_trade_30
+		trigger = {
+			any_realm_province = {
+				OR = {
+					trade_route = ateoe_siberian_river_trade
+					trade_route = ateoe_amur_kyakhta_tea_trade
+				}
+			}
+		}
+		set_character_flag = ateoe_exp_siberian_fur
+		character_event = { id = ateoe_trade.34 days = 45 random = 30 }
+	}
+}
+
+# 31: Stage 2 - Silver Nao Faces Typhoon & Corsair Sails
+character_event = {
+	id = ateoe_trade.31
+	desc = EVTDESC_ateoe_trade_31
+	picture = GFX_evt_merchant_ship_at_sea_republic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_trade_31 # Drive straight through the squall for maximum silver profit
+		random_list = {
+			55 = {
+				modifier = { factor = 1.4 stewardship = 15 }
+				character_event = { id = ateoe_trade.35 days = 40 }
+			}
+			25 = { character_event = { id = ateoe_trade.36 days = 40 } }
+			20 = { character_event = { id = ateoe_trade.37 days = 40 } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ateoe_trade_31 # Pay pilot guilds for a sheltered island passage
+		wealth = -45
+		random_list = {
+			40 = { character_event = { id = ateoe_trade.35 days = 40 } }
+			55 = { character_event = { id = ateoe_trade.36 days = 40 } }
+			5 = { character_event = { id = ateoe_trade.37 days = 40 } }
+		}
+	}
+}
+
+# 32: Stage 2 - Tea-Horse Caravan Faces High-Pass Snow & Raiders
+character_event = {
+	id = ateoe_trade.32
+	desc = EVTDESC_ateoe_trade_32
+	picture = GFX_evt_steppe_mercenaries
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_trade_32 # Push the mule train over the glacier ridge before winter closes
+		random_list = {
+			55 = {
+				modifier = { factor = 1.4 martial = 14 }
+				character_event = { id = ateoe_trade.35 days = 40 }
+			}
+			25 = { character_event = { id = ateoe_trade.36 days = 40 } }
+			20 = { character_event = { id = ateoe_trade.37 days = 40 } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ateoe_trade_32 # Hire local monastery guides and outriders
+		wealth = -45
+		random_list = {
+			40 = { character_event = { id = ateoe_trade.35 days = 40 } }
+			55 = { character_event = { id = ateoe_trade.36 days = 40 } }
+			5 = { character_event = { id = ateoe_trade.37 days = 40 } }
+		}
+	}
+}
+
+# 33: Stage 2 - Bugis Trepang Fleet Enters Torres Shoals
+character_event = {
+	id = ateoe_trade.33
+	desc = EVTDESC_ateoe_trade_33
+	picture = GFX_evt_ateoe_casa_fleet
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_trade_33 # Sail deep to the richest Arnhem trepang banks
+		random_list = {
+			55 = {
+				modifier = { factor = 1.4 diplomacy = 14 }
+				character_event = { id = ateoe_trade.35 days = 40 }
+			}
+			25 = { character_event = { id = ateoe_trade.36 days = 40 } }
+			20 = { character_event = { id = ateoe_trade.37 days = 40 } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ateoe_trade_33 # Exchange iron knives and cloth for local reef pilots
+		wealth = -45
+		random_list = {
+			40 = { character_event = { id = ateoe_trade.35 days = 40 } }
+			55 = { character_event = { id = ateoe_trade.36 days = 40 } }
+			5 = { character_event = { id = ateoe_trade.37 days = 40 } }
+		}
+	}
+}
+
+# 34: Stage 2 - Siberian Fur Convoy Crosses the Frozen Lena
+character_event = {
+	id = ateoe_trade.34
+	desc = EVTDESC_ateoe_trade_34
+	picture = GFX_evt_trade_post_republic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_trade_34 # Race the sledges across the Zimnik river ice before thaw
+		random_list = {
+			55 = {
+				modifier = { factor = 1.4 stewardship = 14 }
+				character_event = { id = ateoe_trade.35 days = 40 }
+			}
+			25 = { character_event = { id = ateoe_trade.36 days = 40 } }
+			20 = { character_event = { id = ateoe_trade.37 days = 40 } }
+		}
+	}
+	option = {
+		name = EVTOPTB_ateoe_trade_34 # Stock extra provisions and reindeer teams at every ostrog
+		wealth = -45
+		random_list = {
+			40 = { character_event = { id = ateoe_trade.35 days = 40 } }
+			55 = { character_event = { id = ateoe_trade.36 days = 40 } }
+			5 = { character_event = { id = ateoe_trade.37 days = 40 } }
+		}
+	}
+}
+
+# 35: Stage 3 - Grand Commercial Expedition Triumphant Return (Jackpot)
+character_event = {
+	id = ateoe_trade.35
+	desc = EVTDESC_ateoe_trade_35
+	picture = GFX_evt_ateoe_casa_treasure
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_trade_35
+		wealth = 420
+		prestige = 200
+		add_character_modifier = { name = ateoe_trade_expedition_glory years = 5 }
+		if = {
+			limit = { has_character_flag = ateoe_exp_silver_nao }
+			add_offmap_currency = { offmap = offmap_china value = 50 }
+		}
+		clr_character_flag = ateoe_exp_silver_nao
+		clr_character_flag = ateoe_exp_tea_horse
+		clr_character_flag = ateoe_exp_trepang_fleet
+		clr_character_flag = ateoe_exp_siberian_fur
+	}
+}
+
+# 36: Stage 3 - Commercial Expedition Solid Profit
+character_event = {
+	id = ateoe_trade.36
+	desc = EVTDESC_ateoe_trade_36
+	picture = GFX_evt_busy_trading_dock_republic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_trade_36
+		wealth = 280
+		prestige = 100
+		if = {
+			limit = { has_character_flag = ateoe_exp_silver_nao }
+			add_offmap_currency = { offmap = offmap_china value = 20 }
+		}
+		clr_character_flag = ateoe_exp_silver_nao
+		clr_character_flag = ateoe_exp_tea_horse
+		clr_character_flag = ateoe_exp_trepang_fleet
+		clr_character_flag = ateoe_exp_siberian_fur
+	}
+}
+
+# 37: Stage 3 - Commercial Expedition Partial Salvage
+character_event = {
+	id = ateoe_trade.37
+	desc = EVTDESC_ateoe_trade_37
+	picture = GFX_evt_bad_news
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_trade_37
+		wealth = 75
+		prestige = -50
+		clr_character_flag = ateoe_exp_silver_nao
+		clr_character_flag = ateoe_exp_tea_horse
+		clr_character_flag = ateoe_exp_trepang_fleet
+		clr_character_flag = ateoe_exp_siberian_fur
+	}
+}
+
+# 150: Chokepoint Blockade Ultimatum Received by Target Ruler
+character_event = {
+	id = ateoe_trade.150
+	desc = EVTDESC_ateoe_trade_150
+	picture = GFX_evt_bad_news
+	is_triggered_only = yes
+
+	# A: Pay Commercial Tribute to Lift Blockade
+	option = {
+		name = EVTOPTA_ateoe_trade_150
+		wealth = -150
+		prestige = -100
+		opinion = { who = FROM modifier = opinion_ateoe_trade_tribute_extorted years = 8 }
+		FROM = { character_event = { id = ateoe_trade.151 days = 5 } }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2.5 trait = craven }
+			modifier = { factor = 0.2 trait = proud }
+		}
+	}
+
+	# B: Defy the Blockade & Denounce Rival
+	option = {
+		name = EVTOPTB_ateoe_trade_150
+		prestige = 75
+		FROM = {
+			opinion = { who = ROOT modifier = opinion_ateoe_trade_blockaded years = 10 }
+			character_event = { id = ateoe_trade.152 days = 5 }
+		}
+		ai_chance = {
+			factor = 45
+			modifier = { factor = 2.0 trait = brave }
+		}
+	}
+
+	# C: Secretly Fund Corsairs & Smugglers Against Blockader
+	option = {
+		name = EVTOPTC_ateoe_trade_150
+		wealth = -80
+		FROM = {
+			random_realm_province = {
+				limit = { ateoe_is_on_any_trade_route_trigger = yes }
+				add_province_modifier = { name = ateoe_trade_pirate_infested years = 3 }
+			}
+			character_event = { id = ateoe_trade.152 days = 5 }
+		}
+		hidden_effect = { ateoe_trade_recalc_all_routes_effect = yes }
+		ai_chance = {
+			factor = 25
+			modifier = { factor = 3.0 intrigue = 12 }
+			modifier = { factor = 2.0 trait = deceitful }
+		}
+	}
+}
+
+# 151: Blockader Receives Commercial Tribute & Lifts Blockade
+character_event = {
+	id = ateoe_trade.151
+	desc = EVTDESC_ateoe_trade_151
+	picture = GFX_evt_ateoe_casa_treasure
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_trade_151
+		wealth = 150
+		prestige = 100
+		any_realm_province = {
+			remove_province_modifier = ateoe_trade_chokepoint_blockade
+		}
+		hidden_effect = { ateoe_trade_recalc_all_routes_effect = yes }
+	}
+}
+
+# 152: Blockader Informed of Defiance / Retaliation
+character_event = {
+	id = ateoe_trade.152
+	desc = EVTDESC_ateoe_trade_152
+	picture = GFX_evt_ateoe_casa_corsair
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_trade_152
+		prestige = 25
+	}
+}
+
+# 305: Customs Inspection Threatens Clandestine Night Bazaar Channel
+character_event = {
+	id = ateoe_trade.305
+	desc = EVTDESC_ateoe_trade_305
+	picture = GFX_evt_ateoe_casa_quay
+	is_triggered_only = yes
+
+	trigger = {
+		has_character_modifier = ateoe_trade_smuggling_char
+	}
+
+	# A: Bribe the Customs Oidores
+	option = {
+		name = EVTOPTA_ateoe_trade_305
+		wealth = -100
+		ai_chance = { factor = 40 }
+	}
+
+	# B: Burn the Manifests & Misdirect Inspectors (Intrigue / Night Bazaar)
+	option = {
+		name = EVTOPTB_ateoe_trade_305
+		trigger = {
+			OR = {
+				intrigue = 15
+				society_member_of = ateoe_night_bazaar
+			}
+		}
+		prestige = 50
+		ai_chance = { factor = 50 }
+	}
+
+	# C: Accept Seizure of the Cargo
+	option = {
+		name = EVTOPTC_ateoe_trade_305
+		remove_character_modifier = ateoe_trade_smuggling_char
+		remove_character_modifier = ateoe_casa_contraband_profit
+		prestige = -100
+		add_offmap_currency = { offmap = offmap_china value = -50 }
+		ai_chance = { factor = 10 }
+	}
+}
+
+# ==============================================================================
+# NARRATIVE CHAIN A: MONOPOLY WARS & CARTELS (ateoe_trade.100 - 102)
+# ==============================================================================
+
+# 100: Maluku Spice Cartel Crisis
+character_event = {
+	id = ateoe_trade.100
+	only_playable = yes
+	desc = EVTDESC_ateoe_trade_100
+	picture = GFX_evt_ateoe_casa_treasure
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_trade_flavor_cd }
+		any_realm_province = {
+			OR = {
+				trade_route = nutmeg_trade
+				trade_route = ateoe_java_sunda_pepper_trade
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_trade_flavor_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_trade_100 # Broker a joint Maluku-Java spice cartel
+		prestige = 75
+		add_character_modifier = { name = ateoe_trade_cartel_truce years = 5 }
+		random_neighbor_independent_ruler = {
+			limit = { any_realm_province = { OR = { trade_route = nutmeg_trade trade_route = ateoe_java_sunda_pepper_trade } } }
+			opinion = { who = ROOT modifier = opinion_ateoe_trade_cartel_partner years = 10 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ateoe_trade_100 # Bribe Sevilla navigators to bypass rival islands
+		wealth = -80
+		add_offmap_currency = { offmap = offmap_china value = 40 }
+		prestige = 50
+	}
+	option = {
+		name = EVTOPTC_ateoe_trade_100 # Torch rival clove warehouses under cover of monsoon
+		wealth = 120
+		random_neighbor_independent_ruler = {
+			limit = { any_realm_province = { OR = { trade_route = nutmeg_trade trade_route = ateoe_java_sunda_pepper_trade } } }
+			opinion = { who = ROOT modifier = opinion_ateoe_trade_monopoly_rival years = 10 }
+		}
+	}
+}
+
+# 101: Co-hong Silver Dispute in Canton & Hong Kong
+character_event = {
+	id = ateoe_trade.101
+	only_playable = yes
+	desc = EVTDESC_ateoe_trade_101
+	picture = GFX_evt_ateoe_casa_ledger
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_trade_flavor_cd }
+		any_realm_province = {
+			OR = {
+				trade_route = ateoe_fujian_nanyang_trade
+				trade_route = maritime_silk_trade
+				trade_route = ateoe_manila_galleon_trade
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_trade_flavor_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_trade_101 # Charter the Huiguan Co-hong guild to fix silver rates
+		random_realm_province = {
+			limit = { OR = { trade_route = ateoe_fujian_nanyang_trade trade_route = maritime_silk_trade trade_route = ateoe_manila_galleon_trade } }
+			add_province_modifier = { name = ateoe_trade_cohong_cartel years = 5 }
+		}
+		wealth = 100
+	}
+	option = {
+		name = EVTOPTB_ateoe_trade_101 # Side with Sevilla factors for open bullion auctions
+		add_offmap_currency = { offmap = offmap_china value = 45 }
+		prestige = 60
+	}
+	option = {
+		name = EVTOPTC_ateoe_trade_101 # Impose strict imperial weights and assays
+		change_stewardship = 1
+		prestige = 50
+	}
+}
+
+# 102: Kaolin Clay Shortage in Jingdezhen & Yangtze Kilns
+character_event = {
+	id = ateoe_trade.102
+	only_playable = yes
+	desc = EVTDESC_ateoe_trade_102
+	picture = GFX_evt_trade_post_republic
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_trade_flavor_cd }
+		any_realm_province = {
+			trade_route = ateoe_yangtze_porcelain_trade
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_trade_flavor_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_trade_102 # Subsidize upriver clay barges to keep kilns firing
+		wealth = -90
+		prestige = 120
+		culture_techpoints = 35
+	}
+	option = {
+		name = EVTOPTB_ateoe_trade_102 # Buy up remaining kiln stocks and profit from scarcity
+		wealth = 160
+		random_realm_province = {
+			limit = { trade_route = ateoe_yangtze_porcelain_trade }
+			add_province_modifier = { name = ateoe_trade_kaolin_shortage years = 3 }
+		}
+	}
+}
+
+# ==============================================================================
+# NARRATIVE CHAIN B: PIRACY, CORSAIRS & CARAVAN BANDITS (ateoe_trade.200 - 203)
+# ==============================================================================
+
+# 200: Wokou Raiders along Fujian, Taiwan & Ryukyu
+character_event = {
+	id = ateoe_trade.200
+	only_playable = yes
+	desc = EVTDESC_ateoe_trade_200
+	picture = GFX_evt_ateoe_casa_corsair
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_trade_flavor_cd }
+		any_realm_province = {
+			OR = {
+				trade_route = ateoe_fujian_nanyang_trade
+				trade_route = saikaido_trade
+				trade_route = higashimawari_trade
+				trade_route = ateoe_east_sea_trade
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_trade_flavor_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_trade_200 # Muster patrol junks armed with heavy crossbows and boarding pikes
+		wealth = -100
+		prestige = 100
+		random_realm_province = {
+			limit = { OR = { trade_route = ateoe_fujian_nanyang_trade trade_route = saikaido_trade trade_route = higashimawari_trade trade_route = ateoe_east_sea_trade } }
+			add_province_modifier = { name = ateoe_trade_patrol_secured years = 4 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ateoe_trade_200 # Quietly license Wokou smugglers for a cut of their silk
+		wealth = 110
+		random_realm_province = {
+			limit = { OR = { trade_route = ateoe_fujian_nanyang_trade trade_route = saikaido_trade trade_route = higashimawari_trade trade_route = ateoe_east_sea_trade } }
+			add_province_modifier = { name = ateoe_trade_smuggler_cove years = 4 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ateoe_trade_200 # Fortify only the citadel and leave coastal villages exposed
+		random_realm_province = {
+			limit = { OR = { trade_route = ateoe_fujian_nanyang_trade trade_route = saikaido_trade trade_route = higashimawari_trade trade_route = ateoe_east_sea_trade } }
+			add_province_modifier = { name = ateoe_trade_pirate_infested years = 3 }
+		}
+		hidden_effect = { ateoe_trade_recalc_all_routes_effect = yes }
+	}
+}
+
+# 201: Iranun & Balanguingui Corsairs of Sulu & Celebes
+character_event = {
+	id = ateoe_trade.201
+	only_playable = yes
+	desc = EVTDESC_ateoe_trade_201
+	picture = GFX_evt_ateoe_casa_corsair
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_trade_flavor_cd }
+		any_realm_province = {
+			OR = {
+				trade_route = ateoe_borneo_sulu_trade
+				trade_route = ateoe_manila_galleon_trade
+				trade_route = ateoe_torres_trepang_kula_trade
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_trade_flavor_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_trade_201 # Broker a Tide Compact tribute pact with the lanong captains
+		trigger = {
+			OR = {
+				government = pirate_government
+				government = barangay_thalassocracy_government
+				society_member_of = ateoe_tide_compact
+				diplomacy = 14
+			}
+		}
+		wealth = 90
+		prestige = 80
+	}
+	option = {
+		name = EVTOPTB_ateoe_trade_201 # Dispatch fast war prahus and guard galleys to hunt them
+		wealth = -95
+		prestige = 90
+		add_offmap_currency = { offmap = offmap_china value = 25 }
+	}
+	option = {
+		name = EVTOPTC_ateoe_trade_201 # Endure their raids along the outer anchorages
+		random_realm_province = {
+			limit = { OR = { trade_route = ateoe_borneo_sulu_trade trade_route = ateoe_manila_galleon_trade trade_route = ateoe_torres_trepang_kula_trade } }
+			add_province_modifier = { name = ateoe_trade_pirate_infested years = 3 }
+		}
+		hidden_effect = { ateoe_trade_recalc_all_routes_effect = yes }
+	}
+}
+
+# 202: Orang Laut Sea Nomads of the Malacca Strait
+character_event = {
+	id = ateoe_trade.202
+	only_playable = yes
+	desc = EVTDESC_ateoe_trade_202
+	picture = GFX_evt_ateoe_casa_fleet
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_trade_flavor_cd }
+		any_realm_province = {
+			OR = {
+				trade_route = maritime_silk_trade
+				trade_route = ateoe_bay_of_bengal_trade
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_trade_flavor_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_trade_202 # Enlist the Orang Laut as hereditary sea-wardens exempt from tolls
+		prestige = 60
+		random_realm_province = {
+			limit = { OR = { trade_route = maritime_silk_trade trade_route = ateoe_bay_of_bengal_trade } }
+			remove_province_modifier = ateoe_trade_pirate_infested
+			add_province_modifier = { name = ateoe_trade_orang_laut_compact years = 8 }
+		}
+		hidden_effect = { ateoe_trade_recalc_all_routes_effect = yes }
+	}
+	option = {
+		name = EVTOPTB_ateoe_trade_202 # Drive their boat-clans from the strait by force of spears
+		wealth = -110
+		prestige = 110
+		military_techpoints = 25
+	}
+}
+
+# 203: Khampa Horsemen & Steppe Caravan Bandits
+character_event = {
+	id = ateoe_trade.203
+	only_playable = yes
+	desc = EVTDESC_ateoe_trade_203
+	picture = GFX_evt_steppe_mercenaries
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_trade_flavor_cd }
+		any_realm_province = {
+			OR = {
+				trade_route = ateoe_tea_horse_road
+				trade_route = ateoe_silk_road_trade
+				trade_route = ateoe_southern_silk_road
+				trade_route = ateoe_siberian_river_trade
+				trade_route = ateoe_amur_kyakhta_tea_trade
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_trade_flavor_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_trade_203 # Reinforce caravanserai escorts with mounted archers and lancers
+		wealth = -85
+		prestige = 80
+		random_realm_province = {
+			limit = { OR = { trade_route = ateoe_tea_horse_road trade_route = ateoe_silk_road_trade trade_route = ateoe_southern_silk_road trade_route = ateoe_siberian_river_trade trade_route = ateoe_amur_kyakhta_tea_trade } }
+			add_province_modifier = { name = ateoe_trade_patrol_secured years = 4 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ateoe_trade_203 # Pay safe-conduct silver to the clan chiefs
+		wealth = -50
+		change_diplomacy = 1
+	}
+	option = {
+		name = EVTOPTC_ateoe_trade_203 # Let merchants guard their own mules
+		random_realm_province = {
+			limit = { OR = { trade_route = ateoe_tea_horse_road trade_route = ateoe_silk_road_trade trade_route = ateoe_southern_silk_road trade_route = ateoe_siberian_river_trade trade_route = ateoe_amur_kyakhta_tea_trade } }
+			add_province_modifier = { name = ateoe_trade_raided_hub years = 2 }
+		}
+		hidden_effect = { ateoe_trade_recalc_all_routes_effect = yes }
+	}
+}
+
+# ==============================================================================
+# NARRATIVE CHAIN C: SMUGGLING & CUSTOMS CORRUPTION (ateoe_trade.300 - 301)
+# ==============================================================================
+
+# 300: The Ghost Galleon of Cavite
+character_event = {
+	id = ateoe_trade.300
+	only_playable = yes
+	desc = EVTDESC_ateoe_trade_300
+	picture = GFX_evt_ateoe_casa_quay
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_trade_flavor_cd }
+		any_realm_province = {
+			OR = {
+				trade_route = ateoe_manila_galleon_trade
+				trade_route = maritime_silk_trade
+				trade_route = ateoe_fujian_nanyang_trade
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_trade_flavor_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_trade_300 # Seize the unregistered silver for the Casa de Contratacion
+		add_offmap_currency = { offmap = offmap_china value = 75 }
+		prestige = 120
+	}
+	option = {
+		name = EVTOPTB_ateoe_trade_300 # Quietly unload the silver chests into our own treasury
+		wealth = 220
+		add_offmap_currency = { offmap = offmap_china value = -40 }
+	}
+	option = {
+		name = EVTOPTC_ateoe_trade_300 # Share the manifests with the Night Bazaar to open a permanent cove
+		trigger = {
+			OR = {
+				society_member_of = ateoe_night_bazaar
+				intrigue = 12
+			}
+		}
+		wealth = 120
+		add_character_modifier = { name = ateoe_casa_contraband_profit years = 5 }
+		random_realm_province = {
+			limit = { OR = { trade_route = ateoe_manila_galleon_trade trade_route = maritime_silk_trade trade_route = ateoe_fujian_nanyang_trade } }
+			add_province_modifier = { name = ateoe_trade_smuggler_cove years = 6 }
+		}
+	}
+}
+
+# 301: Bribery at the Shibosi Customs House
+character_event = {
+	id = ateoe_trade.301
+	only_playable = yes
+	desc = EVTDESC_ateoe_trade_301
+	picture = GFX_evt_ateoe_casa_ledger
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_trade_flavor_cd }
+		any_realm_province = { ateoe_is_on_any_trade_route_trigger = yes }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_trade_flavor_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_trade_301 # Purge the corrupt customs superintendents
+		prestige = 80
+		random_realm_province = {
+			limit = { ateoe_is_on_any_trade_route_trigger = yes }
+			add_province_modifier = { name = ateoe_trade_customs_purged years = 2 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ateoe_trade_301 # Demand a discreet personal share of the diverted silk
+		wealth = 140
+		add_character_modifier = { name = ateoe_trade_corrupt_customs years = 4 }
+		if = {
+			limit = { NOT = { trait = greedy } }
+			random = { chance = 30 add_trait = greedy }
+		}
+	}
+	option = {
+		name = EVTOPTC_ateoe_trade_301 # Commission independent Banking Society auditors
+		trigger = {
+			OR = {
+				society_member_of = banking_society
+				stewardship = 15
+			}
+		}
+		wealth = 80
+		economy_techpoints = 30
+	}
+}
+
+# ==============================================================================
+# NARRATIVE CHAIN D: SUPPLY SHOCKS, BOOMS & REROUTING (ateoe_trade.400 - 403)
+# ==============================================================================
+
+# 400: Hpakant Imperial Jade Rush
+character_event = {
+	id = ateoe_trade.400
+	only_playable = yes
+	desc = EVTDESC_ateoe_trade_400
+	picture = GFX_evt_ateoe_casa_treasure
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_trade_flavor_cd }
+		any_realm_province = { trade_route = ateoe_jade_irrawaddy_trade }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_trade_flavor_cd years = 5 hidden = yes }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_trade_400 # Open the new imperial jadeite vein to licensed carvers
+		random_realm_province = {
+			limit = { trade_route = ateoe_jade_irrawaddy_trade }
+			add_province_modifier = { name = ateoe_trade_jade_rush years = 5 }
+		}
+		wealth = 120
+		hidden_effect = { ateoe_trade_recalc_all_routes_effect = yes }
+	}
+	option = {
+		name = EVTOPTB_ateoe_trade_400 # Reserve the finest emerald-green boulder for the royal court
+		prestige = 200
+		piety = 50
+	}
+}
+
+# 401: Yellow River Sluice Breach on the Grand Canal
+character_event = {
+	id = ateoe_trade.401
+	only_playable = yes
+	desc = EVTDESC_ateoe_trade_401
+	picture = GFX_evt_burning_house
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_trade_flavor_cd }
+		any_realm_province = { trade_route = ateoe_grand_canal_trade }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_trade_flavor_cd years = 5 hidden = yes }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_trade_401 # Invest 250 gold to rebuild the stone-and-timber canal locks
+		trigger = { wealth = 250 }
+		wealth = -250
+		prestige = 150
+		economy_techpoints = 40
+	}
+	option = {
+		name = EVTOPTB_ateoe_trade_401 # Divert grain barges down the coast while silt clears
+		random_realm_province = {
+			limit = { trade_route = ateoe_grand_canal_trade }
+			add_province_modifier = { name = ateoe_trade_canal_breach years = 4 }
+		}
+		hidden_effect = { ateoe_trade_recalc_all_routes_effect = yes }
+	}
+}
+
+# 402: Malacca Rerouting Windfall in Sunda & Kra Ports
+character_event = {
+	id = ateoe_trade.402
+	only_playable = yes
+	desc = EVTDESC_ateoe_trade_402
+	picture = GFX_evt_busy_trading_dock_republic
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_trade_flavor_cd }
+		has_global_flag = ateoe_disrupt_malacca
+		any_realm_province = {
+			OR = {
+				trade_route = ateoe_java_sunda_pepper_trade
+				trade_route = royal_thai_road_trade
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_trade_flavor_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_trade_402 # Welcome the diverted spice junks and expand our anchorages
+		wealth = 150
+		prestige = 75
+		random_realm_province = {
+			limit = { OR = { trade_route = ateoe_java_sunda_pepper_trade trade_route = royal_thai_road_trade } }
+			add_province_modifier = { name = ateoe_trade_sunda_windfall years = 4 }
+		}
+	}
+}
+
+# 403: Atlantic Silver Deflation & Jiaozi Promissory Notes
+character_event = {
+	id = ateoe_trade.403
+	only_playable = yes
+	desc = EVTDESC_ateoe_trade_403
+	picture = GFX_evt_ateoe_casa_iberia
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_trade_flavor_cd }
+		any_realm_province = { ateoe_is_tier_sa_trade_route_trigger = yes }
+		offmap_china = {
+			OR = {
+				has_policy = china_isolationist
+				has_status = china_civil_war
+				has_status = china_plague
+				has_status = china_famine
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_trade_flavor_cd years = 4 hidden = yes }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_trade_403 # Issue treasury-backed Jiaozi promissory notes
+		trigger = {
+			OR = {
+				society_member_of = banking_society
+				stewardship = 16
+			}
+		}
+		prestige = 100
+		random_realm_province = {
+			limit = { ateoe_is_tier_sa_trade_route_trigger = yes }
+			add_province_modifier = { name = ateoe_trade_jiaozi_notes years = 5 }
+		}
+		hidden_effect = { ateoe_trade_recalc_all_routes_effect = yes }
+	}
+	option = {
+		name = EVTOPTB_ateoe_trade_403 # Strike emergency bronze cash coins to keep markets moving
+		wealth = -80
+		prestige = 40
+	}
+	option = {
+		name = EVTOPTC_ateoe_trade_403 # Let silver prices fall until Sevilla recovers
+		random_realm_province = {
+			limit = { ateoe_is_tier_sa_trade_route_trigger = yes }
+			add_province_modifier = { name = ateoe_trade_silver_deflation years = 3 }
+		}
+		hidden_effect = { ateoe_trade_recalc_all_routes_effect = yes }
+	}
+}
+
+# ==============================================================================
+# NARRATIVE CHAIN E: CASA FACTORS, LEAGUE CONSULS & FRONTIER CARAVANS (500 - 501)
+# ==============================================================================
+
+# 500: Arrival of a Casa de Contratacion Factor / Continental Trade Consul
+character_event = {
+	id = ateoe_trade.500
+	only_playable = yes
+	desc = EVTDESC_ateoe_trade_500
+	picture = GFX_evt_emissary
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_trade_flavor_cd }
+		any_realm_province = { ateoe_is_on_any_trade_route_trigger = yes }
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_trade_flavor_cd years = 5 hidden = yes }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_trade_500 # Grant a formal consular trading charter in our emporium
+		add_character_modifier = { name = ateoe_trade_envoy_charter years = 5 }
+		if = {
+			limit = { any_realm_province = { ateoe_is_tier_sa_trade_route_trigger = yes } }
+			add_offmap_currency = { offmap = offmap_china value = 30 }
+		}
+		prestige = 60
+	}
+	option = {
+		name = EVTOPTB_ateoe_trade_500 # Exchange navigational charts, weight standards, and ledgers
+		economy_techpoints = 35
+		culture_techpoints = 25
+	}
+	option = {
+		name = EVTOPTC_ateoe_trade_500 # Collect a handsome entrance gift in silver and fine cloth
+		wealth = 110
+	}
+}
+
+# 501: Grand Oasis, Jade, Trepang & Fur Frontier Caravan
+character_event = {
+	id = ateoe_trade.501
+	only_playable = yes
+	desc = EVTDESC_ateoe_trade_501
+	picture = GFX_evt_trade_post_republic
+	is_triggered_only = yes
+
+	trigger = {
+		is_playable = yes
+		is_adult = yes
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_trade_flavor_cd }
+		any_realm_province = {
+			OR = {
+				trade_route = ateoe_southern_silk_road
+				trade_route = ateoe_jade_irrawaddy_trade
+				trade_route = ateoe_torres_trepang_kula_trade
+				trade_route = ateoe_siberian_river_trade
+				trade_route = ateoe_tea_horse_road
+				trade_route = ateoe_amur_kyakhta_tea_trade
+			}
+		}
+	}
+
+	immediate = {
+		add_character_modifier = { name = ateoe_trade_flavor_cd years = 5 hidden = yes }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_trade_501 # Host a three-day frontier market fair under royal protection
+		wealth = 135
+		prestige = 75
+	}
+	option = {
+		name = EVTOPTB_ateoe_trade_501 # Purchase rare nephrite, sables, and mother-of-pearl for our court
+		wealth = -60
+		prestige = 180
+		culture_techpoints = 30
+	}
+}

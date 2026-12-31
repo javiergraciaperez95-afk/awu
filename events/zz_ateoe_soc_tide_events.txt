@@ -1,0 +1,1477 @@
+# ATEO Expanded - The Compact of the Tides (zz_ateoe_soc_tide_*). Society ateoe_tide_compact.
+#   1 join rite  2 welcome  3 rank-up dispatcher (50-52)  4 seeding of the current save  5 quest tombola  6 quest check
+#   10-16 powers (smuggle, hullmates, marque, toll, convoy, black flag, Season of Sails)  71-73 Season notices  18-19 flag clears
+#   20-25 quest completions  30-35 quest offers  40-46 chronicle  60-70 member flavour (random list on_society_bi_yearly_pulse)
+
+namespace = ateoe_soc_tide
+
+character_event = {
+	id = ateoe_soc_tide.1
+	title = ateoe_soc_tide_1_t
+	desc = ateoe_soc_tide_1_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		is_in_society = no
+		FROM = { is_society = ateoe_tide_compact }
+	}
+	immediate = {
+		set_character_flag = society_join_block
+	}
+	option = {
+		name = ateoe_soc_tide_1_a
+		join_society = FROM
+		clr_character_flag = society_join_block
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_1_b
+		clr_character_flag = society_join_block
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.2
+	title = ateoe_soc_tide_2_t
+	desc = ateoe_soc_tide_2_desc
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		has_game_started = yes
+		society_member_of = ateoe_tide_compact
+	}
+	option = {
+		name = ateoe_soc_tide_2_a
+		change_society_currency = 50
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.3
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		society_member_of = ateoe_tide_compact
+	}
+	immediate = {
+			if = { limit = { society_rank == 2 } character_event = { id = ateoe_soc_tide.50 } }
+			if = { limit = { society_rank == 3 } character_event = { id = ateoe_soc_tide.51 } }
+			if = { limit = { society_rank == 4 } character_event = { id = ateoe_soc_tide.52 } }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.7
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		FROM = { is_society = ateoe_tide_compact }
+	}
+	immediate = {
+		clr_character_flag = ateoe_soc_tide_charter
+		clr_character_flag = ateoe_soc_tide_blackflag
+		remove_character_modifier = ateoe_soc_tide_marque
+		remove_character_modifier = ateoe_soc_tide_black_flag
+		remove_character_modifier = ateoe_soc_tide_blackflag_infamy
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.4
+	only_rulers = yes
+	hide_window = yes
+	is_triggered_only = yes
+	ai = yes
+	trigger = {
+		NOT = { has_global_flag = ateoe_soc_tide_seeded }
+		ai = yes
+		is_ruler = yes
+	}
+	immediate = {
+		set_global_flag = ateoe_soc_tide_seeded
+		random_playable_ruler = {
+			limit = {
+				ai = yes
+				age = 16
+				is_in_society = no
+				controls_religion = no
+				prisoner = no
+				mercenary = no
+				NOT = { trait = incapable }
+				stewardship = 12
+				is_landed = yes
+				capital_scope = { is_coastal = yes }
+			}
+			join_society = ateoe_tide_compact
+			if = {
+				limit = { society = { NOT = { any_society_member = { society_rank == 4 } } } }
+				set_society_grandmaster = yes
+				change_society_currency = 150
+			}
+		}
+		while = {
+			count = 10
+			limit = { always = yes }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					controls_religion = no
+					prisoner = no
+					mercenary = no
+					NOT = { trait = incapable }
+					is_landed = yes
+					capital_scope = { is_coastal = yes }
+				}
+				join_society = ateoe_tide_compact
+				if = {
+					limit = { society = { NOT = { any_society_member = { society_rank == 4 } } } }
+					set_society_grandmaster = yes
+					change_society_currency = 150
+				}
+			}
+		}
+		while = {
+			count = 10
+			limit = { always = yes }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					controls_religion = no
+					prisoner = no
+					mercenary = no
+					NOT = { trait = incapable }
+					OR = {
+						stewardship = 10
+						is_patrician = yes
+						trait = greedy
+						trait = ambitious
+						trait = strategist
+						trait = administrator
+						AND = { is_landed = yes capital_scope = { is_coastal = yes } }
+					}
+				}
+				join_society = ateoe_tide_compact
+				if = {
+					limit = { society = { NOT = { any_society_member = { society_rank == 4 } } } }
+					set_society_grandmaster = yes
+					change_society_currency = 150
+				}
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.5
+	hide_window = yes
+	is_triggered_only = yes
+	ai = no
+	prisoner = no
+	min_age = 16
+	trigger = {
+			society_member_of = ateoe_tide_compact
+			ai = no
+			has_any_quest = no
+			prisoner = no
+			age = 16
+			NOT = { trait = incapable }
+			NOT = { has_character_modifier = ateoe_soc_tide_quest_cd }
+	}
+	immediate = {
+			random_list = {
+				30 = { character_event = { id = ateoe_soc_tide.30 } }
+				30 = { character_event = { id = ateoe_soc_tide.31 } }
+				25 = {
+					trigger = { society_rank >= 2 }
+					character_event = { id = ateoe_soc_tide.32 }
+				}
+				25 = {
+					trigger = { society_rank >= 2 }
+					character_event = { id = ateoe_soc_tide.33 }
+				}
+				25 = {
+					trigger = { is_landed = yes }
+					character_event = { id = ateoe_soc_tide.34 }
+				}
+				20 = {
+					trigger = { society_rank >= 3 }
+					character_event = { id = ateoe_soc_tide.35 }
+				}
+			}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.6
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+			society_member_of = ateoe_tide_compact
+			OR = {
+				AND = { society_rank >= 2 has_character_modifier = ateoe_mercs_privateer_cd }
+				has_quest = quest_ateoe_tide_salt
+				has_quest = quest_ateoe_tide_coasts
+			}
+	}
+	immediate = {
+			if = {
+				limit = { society_rank >= 2 has_character_modifier = ateoe_mercs_privateer_cd }
+				remove_character_modifier = ateoe_mercs_privateer_cd
+			}
+			if = {
+				limit = { has_quest = quest_ateoe_tide_salt wealth = 250 }
+				character_event = { id = ateoe_soc_tide.20 }
+			}
+			if = {
+				limit = {
+					has_quest = quest_ateoe_tide_coasts
+					any_realm_province = { count = 3 is_coastal = yes }
+				}
+				character_event = { id = ateoe_soc_tide.24 }
+			}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.10
+	title = ateoe_soc_tide_10_t
+	desc = ateoe_soc_tide_10_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_tide_10_a
+			random_list = {
+				55 = { wealth = 72 prestige = 10 }
+				30 = { wealth = 36 }
+				15 = { wealth = -50 prestige = -20 }
+			}
+			if = {
+				limit = { is_landed = yes capital_scope = { is_coastal = yes } }
+				wealth = 15
+			}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_10_b
+		wealth = 36
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.11
+	title = ateoe_soc_tide_11_t
+	desc = ateoe_soc_tide_11_desc
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_tide_11_a
+		prestige = 9
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.12
+	title = ateoe_soc_tide_12_t
+	desc = ateoe_soc_tide_12_desc
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_tide_12_a
+		if = {
+			limit = { has_character_flag = ateoe_soc_tide_blackflag }
+			change_society_currency = -50
+			prestige = -20
+		}
+		set_character_flag = ateoe_soc_tide_charter
+		clr_character_flag = ateoe_soc_tide_blackflag
+		remove_character_modifier = ateoe_soc_tide_black_flag
+		remove_character_modifier = ateoe_soc_tide_blackflag_infamy
+		remove_character_modifier = ateoe_soc_tide_marque
+		add_character_modifier = { name = ateoe_soc_tide_marque years = 5 }
+		prestige = 24
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_12_b
+		wealth = 48
+		prestige = 6
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.13
+	title = ateoe_soc_tide_13_t
+	desc = ateoe_soc_tide_13_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_tide_13_a
+			wealth = -50
+			prestige = 15
+			remove_character_modifier = ateoe_soc_tide_drowned_blessing
+			add_character_modifier = { name = ateoe_soc_tide_drowned_blessing years = 5 }
+			if = {
+				limit = { is_landed = yes capital_scope = { is_coastal = yes } }
+				capital_scope = { add_province_modifier = { name = ateoe_soc_tide_tolled_waters duration = 1825 } }
+			}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_13_b
+		wealth = -50
+		change_society_currency = 40
+		prestige = 6
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.14
+	title = ateoe_soc_tide_14_t
+	desc = ateoe_soc_tide_14_desc
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_tide_14_a
+			wealth = 150
+			prestige = 30
+			any_realm_province = {
+				limit = { is_coastal = yes }
+				add_province_modifier = { name = ateoe_soc_tide_convoy_port duration = 1825 }
+			}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_14_b
+			random_list = {
+				50 = { wealth = 270 prestige = 30 }
+				50 = { wealth = -75 prestige = -10 }
+			}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.15
+	title = ateoe_soc_tide_15_t
+	desc = ateoe_soc_tide_15_desc
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_tide_15_a
+		if = {
+			limit = { has_character_flag = ateoe_soc_tide_charter }
+			change_society_currency = -50
+			prestige = -25
+			add_character_modifier = { name = ateoe_soc_tide_blackflag_infamy years = 3 }
+		}
+		set_character_flag = ateoe_soc_tide_blackflag
+		clr_character_flag = ateoe_soc_tide_charter
+		remove_character_modifier = ateoe_soc_tide_marque
+		remove_character_modifier = ateoe_soc_tide_black_flag
+		add_character_modifier = { name = ateoe_soc_tide_black_flag years = 5 }
+		prestige = -10
+		random_independent_ruler = {
+			limit = {
+				NOT = { society_member_of = ateoe_tide_compact }
+				NOT = { character = ROOT }
+				capital_scope = { is_coastal = yes }
+				is_within_diplo_range = ROOT
+				wealth = 60
+			}
+			wealth = -60
+			opinion = { who = ROOT modifier = opinion_insulted months = 60 }
+			ROOT = { wealth = 60 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_15_b
+		if = {
+			limit = { has_character_flag = ateoe_soc_tide_charter }
+			change_society_currency = -50
+			prestige = -25
+			add_character_modifier = { name = ateoe_soc_tide_blackflag_infamy years = 3 }
+		}
+		set_character_flag = ateoe_soc_tide_blackflag
+		clr_character_flag = ateoe_soc_tide_charter
+		remove_character_modifier = ateoe_soc_tide_marque
+		remove_character_modifier = ateoe_soc_tide_black_flag
+		add_character_modifier = { name = ateoe_soc_tide_black_flag years = 5 }
+		prestige = 9
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.16
+	title = ateoe_soc_tide_16_t
+	desc = ateoe_soc_tide_16_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_tide_16_a
+		trigger = {
+			NOT = { has_character_flag = ateoe_soc_tide_blackflag }
+		}
+		prestige = 100
+		wealth = 120
+		add_character_modifier = { name = ateoe_soc_tide_sails_boom years = 10 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_tide_drowned_compass } }
+			add_artifact = ateoe_art_tide_drowned_compass
+		}
+		hidden_tooltip = {
+			set_global_flag = ateoe_soc_tide_sails_on
+			set_global_flag = ateoe_soc_tide_sails_convoy
+			set_global_flag = ateoe_soc_tide_sails_cd
+			random_realm_province = {
+				limit = { is_coastal = yes NOT = { has_province_modifier = ateoe_soc_tide_convoy_port } }
+				add_province_modifier = { name = ateoe_soc_tide_convoy_port duration = 3650 }
+			}
+			random_realm_province = {
+				limit = { is_coastal = yes NOT = { has_province_modifier = ateoe_soc_tide_convoy_port } }
+				add_province_modifier = { name = ateoe_soc_tide_convoy_port duration = 3650 }
+			}
+			random_realm_province = {
+				limit = { is_coastal = yes NOT = { has_province_modifier = ateoe_soc_tide_convoy_port } }
+				add_province_modifier = { name = ateoe_soc_tide_convoy_port duration = 3650 }
+			}
+			any_playable_ruler = {
+				limit = { ai = no NOT = { character = ROOT } capital_scope = { is_coastal = yes } }
+				character_event = { id = ateoe_soc_tide.71 days = 2 }
+			}
+			character_event = { id = ateoe_soc_tide.18 days = 1825 }
+			character_event = { id = ateoe_soc_tide.19 days = 7300 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_16_b
+		trigger = {
+			NOT = { has_character_flag = ateoe_soc_tide_blackflag }
+		}
+		prestige = 75
+		wealth = 200
+		add_character_modifier = { name = ateoe_soc_tide_sails_member years = 10 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_tide_drowned_compass } }
+			add_artifact = ateoe_art_tide_drowned_compass
+		}
+		hidden_tooltip = {
+			set_global_flag = ateoe_soc_tide_sails_on
+			set_global_flag = ateoe_soc_tide_sails_tax
+			set_global_flag = ateoe_soc_tide_sails_cd
+			capital_scope = {
+				if = {
+					limit = { is_coastal = yes }
+					add_province_modifier = { name = ateoe_soc_tide_convoy_port duration = 3650 }
+				}
+			}
+			any_playable_ruler = {
+				limit = { ai = no NOT = { character = ROOT } capital_scope = { is_coastal = yes } }
+				character_event = { id = ateoe_soc_tide.71 days = 2 }
+			}
+			character_event = { id = ateoe_soc_tide.18 days = 1825 }
+			character_event = { id = ateoe_soc_tide.19 days = 7300 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_16_c
+		trigger = {
+			has_character_flag = ateoe_soc_tide_blackflag
+		}
+		prestige = 100
+		wealth = 180
+		add_character_modifier = { name = ateoe_soc_tide_sails_raiders years = 10 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_tide_drowned_compass } }
+			add_artifact = ateoe_art_tide_drowned_compass
+		}
+		hidden_tooltip = {
+			set_global_flag = ateoe_soc_tide_sails_on
+			set_global_flag = ateoe_soc_tide_sails_black
+			set_global_flag = ateoe_soc_tide_sails_cd
+			if = {
+				limit = {
+					any_independent_ruler = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_tide_compact }
+						OR = {
+							war_with = ROOT
+							is_rival = ROOT
+						}
+						capital_scope = { is_coastal = yes }
+					}
+				}
+				random_independent_ruler = {
+					limit = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_tide_compact }
+						OR = {
+							war_with = ROOT
+							is_rival = ROOT
+						}
+						capital_scope = { is_coastal = yes }
+					}
+					add_character_modifier = { name = ateoe_soc_tide_sails_raided years = 5 }
+					if = {
+						limit = { ai = no }
+						character_event = { id = ateoe_soc_tide.73 }
+					}
+				}
+			}
+			else = {
+				wealth = 80
+				prestige = 30
+			}
+			any_playable_ruler = {
+				limit = { ai = no NOT = { character = ROOT } capital_scope = { is_coastal = yes } }
+				character_event = { id = ateoe_soc_tide.72 days = 2 }
+			}
+			character_event = { id = ateoe_soc_tide.18 days = 1825 }
+			character_event = { id = ateoe_soc_tide.19 days = 7300 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Harbor Deal (.17): Offer Compact Escort or Extort Harbor Tribute
+character_event = {
+	id = ateoe_soc_tide.17
+	title = ateoe_soc_tide_17_t
+	desc = ateoe_soc_tide_17_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_tide_17_a
+		trigger = { wealth = 30 }
+		wealth = -30
+		prestige = 25
+		change_society_currency = 50
+		if = {
+			limit = { event_target:tide_harbor_target = { is_alive = yes } }
+			event_target:tide_harbor_target = {
+				capital_scope = {
+					add_province_modifier = { name = ateoe_soc_tide_escort_port duration = 1825 }
+				}
+				opinion = { who = ROOT modifier = opinion_ateoe_tide_escort_pact years = 10 }
+			}
+			opinion = { who = event_target:tide_harbor_target modifier = opinion_ateoe_tide_escort_pact years = 10 }
+			if = {
+				limit = { is_landed = yes capital_scope = { is_coastal = yes } }
+				capital_scope = {
+					add_province_modifier = { name = ateoe_soc_tide_escort_port duration = 1825 }
+				}
+			}
+		}
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 2 has_character_flag = ateoe_soc_tide_charter }
+		}
+	}
+	option = {
+		name = ateoe_soc_tide_17_b
+		if = {
+			limit = { event_target:tide_harbor_target = { is_alive = yes } }
+			event_target:tide_harbor_target = {
+				opinion = { who = ROOT modifier = opinion_ateoe_tide_tribute_extorted years = 10 }
+			}
+			random_list = {
+				65 = {
+					modifier = { factor = 1.3 martial = 12 }
+					modifier = { factor = 1.2 has_character_flag = ateoe_soc_tide_blackflag }
+					event_target:tide_harbor_target = {
+						if = {
+							limit = { wealth = 50 }
+							wealth = -50
+							ROOT = { wealth = 80 }
+						}
+						else = {
+							ROOT = { wealth = 35 }
+						}
+					}
+					change_society_currency = 40
+					prestige = 15
+				}
+				35 = {
+					add_trait = wounded
+					prestige = -20
+				}
+			}
+		}
+		ai_chance = {
+			factor = 35
+			modifier = { factor = 2 has_character_flag = ateoe_soc_tide_blackflag }
+			modifier = { factor = 1.5 trait = greedy }
+		}
+	}
+	option = {
+		name = ateoe_soc_tide_17_c
+		change_society_currency = 40
+		ai_chance = { factor = 5 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.18
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		clr_global_flag = ateoe_soc_tide_sails_on
+		clr_global_flag = ateoe_soc_tide_sails_convoy
+		clr_global_flag = ateoe_soc_tide_sails_tax
+		clr_global_flag = ateoe_soc_tide_sails_black
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.19
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		clr_global_flag = ateoe_soc_tide_sails_cd
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.20
+	title = ateoe_soc_tide_20_t
+	desc = ateoe_soc_tide_20_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		has_quest = quest_ateoe_tide_salt
+	}
+	immediate = {
+		clr_quest = quest_ateoe_tide_salt
+	}
+	option = {
+		name = ateoe_soc_tide_20_a
+		wealth = -25
+		change_society_currency = 100
+		prestige = 12
+		add_character_modifier = { name = ateoe_soc_tide_quest_cd years = 3 hidden = yes }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.21
+	title = ateoe_soc_tide_21_t
+	desc = ateoe_soc_tide_21_desc
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		has_quest = quest_ateoe_tide_blockade
+	}
+	immediate = {
+		clr_quest = quest_ateoe_tide_blockade
+	}
+	option = {
+		name = ateoe_soc_tide_21_a
+		change_society_currency = 140
+		prestige = 15
+		add_character_modifier = { name = ateoe_soc_tide_quest_cd years = 3 hidden = yes }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.22
+	title = ateoe_soc_tide_22_t
+	desc = ateoe_soc_tide_22_desc
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		has_quest = quest_ateoe_tide_marque
+	}
+	immediate = {
+		clr_quest = quest_ateoe_tide_marque
+	}
+	option = {
+		name = ateoe_soc_tide_22_a
+		change_society_currency = 220
+		prestige = 15
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_tide_marlinspike } }
+			add_artifact = ateoe_art_tide_marlinspike
+		}
+		add_character_modifier = { name = ateoe_soc_tide_quest_cd years = 3 hidden = yes }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.23
+	title = ateoe_soc_tide_23_t
+	desc = ateoe_soc_tide_23_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		has_quest = quest_ateoe_tide_drowned
+	}
+	immediate = {
+		clr_quest = quest_ateoe_tide_drowned
+	}
+	option = {
+		name = ateoe_soc_tide_23_a
+		change_society_currency = 170
+		prestige = 15
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_tide_drowned_compass } }
+			add_artifact = ateoe_art_tide_drowned_compass
+		}
+		add_character_modifier = { name = ateoe_soc_tide_quest_cd years = 3 hidden = yes }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.24
+	title = ateoe_soc_tide_24_t
+	desc = ateoe_soc_tide_24_desc
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		has_quest = quest_ateoe_tide_coasts
+	}
+	immediate = {
+		clr_quest = quest_ateoe_tide_coasts
+	}
+	option = {
+		name = ateoe_soc_tide_24_a
+		change_society_currency = 150
+		prestige = 15
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_tide_marlinspike } }
+			add_artifact = ateoe_art_tide_marlinspike
+		}
+		add_character_modifier = { name = ateoe_soc_tide_quest_cd years = 3 hidden = yes }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.25
+	title = ateoe_soc_tide_25_t
+	desc = ateoe_soc_tide_25_desc
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		has_quest = quest_ateoe_tide_convoy
+	}
+	immediate = {
+		clr_quest = quest_ateoe_tide_convoy
+	}
+	option = {
+		name = ateoe_soc_tide_25_a
+		change_society_currency = 340
+		prestige = 20
+		add_character_modifier = { name = ateoe_soc_tide_quest_cd years = 3 hidden = yes }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.30
+	title = ateoe_soc_tide_30_t
+	desc = ateoe_soc_tide_30_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_tide_30_a
+		set_quest = quest_ateoe_tide_salt
+		hidden_effect = { character_event = { id = ateoe_soc_tide.6 days = 30 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_30_b
+		add_character_modifier = { name = ateoe_soc_tide_quest_cd years = 1 hidden = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.31
+	title = ateoe_soc_tide_31_t
+	desc = ateoe_soc_tide_31_desc
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_tide_31_a
+		set_quest = quest_ateoe_tide_blockade
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_31_b
+		add_character_modifier = { name = ateoe_soc_tide_quest_cd years = 1 hidden = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.32
+	title = ateoe_soc_tide_32_t
+	desc = ateoe_soc_tide_32_desc
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_tide_32_a
+		set_quest = quest_ateoe_tide_marque
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_32_b
+		add_character_modifier = { name = ateoe_soc_tide_quest_cd years = 1 hidden = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.33
+	title = ateoe_soc_tide_33_t
+	desc = ateoe_soc_tide_33_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_tide_33_a
+		set_quest = quest_ateoe_tide_drowned
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_33_b
+		add_character_modifier = { name = ateoe_soc_tide_quest_cd years = 1 hidden = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.34
+	title = ateoe_soc_tide_34_t
+	desc = ateoe_soc_tide_34_desc
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_tide_34_a
+		set_quest = quest_ateoe_tide_coasts
+		hidden_effect = { character_event = { id = ateoe_soc_tide.6 days = 30 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_34_b
+		add_character_modifier = { name = ateoe_soc_tide_quest_cd years = 1 hidden = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.35
+	title = ateoe_soc_tide_35_t
+	desc = ateoe_soc_tide_35_desc
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_tide_35_a
+		set_quest = quest_ateoe_tide_convoy
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_35_b
+		add_character_modifier = { name = ateoe_soc_tide_quest_cd years = 1 hidden = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.40
+	title = ateoe_soc_tide_40_t
+	desc = ateoe_soc_tide_40_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_tide_40_a
+		character_event = { id = ateoe_soc_tide.41 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.41
+	title = ateoe_soc_tide_41_t
+	desc = ateoe_soc_tide_41_desc
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_tide_41_a
+		character_event = { id = ateoe_soc_tide.42 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.42
+	title = ateoe_soc_tide_42_t
+	desc = ateoe_soc_tide_42_desc
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_tide_42_a
+		character_event = { id = ateoe_soc_tide.43 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.43
+	title = ateoe_soc_tide_43_t
+	desc = ateoe_soc_tide_43_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_tide_43_a
+		character_event = { id = ateoe_soc_tide.44 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.44
+	title = ateoe_soc_tide_44_t
+	desc = ateoe_soc_tide_44_desc
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_tide_44_a
+		character_event = { id = ateoe_soc_tide.45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.45
+	title = ateoe_soc_tide_45_t
+	desc = ateoe_soc_tide_45_desc
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_tide_45_a
+		character_event = { id = ateoe_soc_tide.46 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.46
+	title = ateoe_soc_tide_46_t
+	desc = ateoe_soc_tide_46_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_tide_46_a
+		prestige = 12
+		change_society_currency = 40
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_tide_salt_plate } }
+			add_artifact = ateoe_art_tide_salt_plate
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.50
+	title = ateoe_soc_tide_50_t
+	desc = ateoe_soc_tide_50_desc
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+	}
+	option = {
+		name = ateoe_soc_tide_50_a
+		prestige = 15
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.51
+	title = ateoe_soc_tide_51_t
+	desc = ateoe_soc_tide_51_desc
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+	}
+	option = {
+		name = ateoe_soc_tide_51_a
+		prestige = 30
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.52
+	title = ateoe_soc_tide_52_t
+	desc = ateoe_soc_tide_52_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+	}
+	option = {
+		name = ateoe_soc_tide_52_a
+		prestige = 60
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.60
+	title = ateoe_soc_tide_60_t
+	desc = ateoe_soc_tide_60_desc
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		society_member_of = ateoe_tide_compact
+	}
+	option = {
+		name = ateoe_soc_tide_60_a
+			random_list = {
+				50 = { prestige = 24 change_society_currency = 40 }
+				35 = { prestige = -15 wealth = -30 }
+				15 = { add_trait = wounded }
+			}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_60_b
+		trigger = {
+			diplomacy = 10
+		}
+		prestige = 15
+		change_society_currency = 30
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_60_c
+		wealth = -40
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.61
+	title = ateoe_soc_tide_61_t
+	desc = ateoe_soc_tide_61_desc
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		society_member_of = ateoe_tide_compact
+	}
+	option = {
+		name = ateoe_soc_tide_61_a
+		wealth = -30
+		prestige = 12
+		change_society_currency = 40
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_61_b
+		wealth = 36
+		change_society_currency = -30
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_61_c
+		prestige = -30
+		change_society_currency = -60
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.62
+	title = ateoe_soc_tide_62_t
+	desc = ateoe_soc_tide_62_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		society_member_of = ateoe_tide_compact
+	}
+	option = {
+		name = ateoe_soc_tide_62_a
+		prestige = 6
+		change_society_currency = 30
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_62_b
+		wealth = 24
+		add_character_modifier = { name = ateoe_soc_tide_drowned_curse years = 3 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.63
+	title = ateoe_soc_tide_63_t
+	desc = ateoe_soc_tide_63_desc
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		society_member_of = ateoe_tide_compact
+	}
+	option = {
+		name = ateoe_soc_tide_63_a
+		if = {
+			limit = { has_character_flag = ateoe_soc_tide_blackflag }
+			change_society_currency = -30
+			prestige = -15
+			remove_character_modifier = ateoe_soc_tide_black_flag
+			remove_character_modifier = ateoe_soc_tide_blackflag_infamy
+		}
+		set_character_flag = ateoe_soc_tide_charter
+		clr_character_flag = ateoe_soc_tide_blackflag
+		prestige = 12
+		change_society_currency = 30
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_63_b
+		if = {
+			limit = { has_character_flag = ateoe_soc_tide_charter }
+			change_society_currency = -30
+			prestige = -20
+			remove_character_modifier = ateoe_soc_tide_marque
+			add_character_modifier = { name = ateoe_soc_tide_blackflag_infamy years = 3 }
+		}
+		set_character_flag = ateoe_soc_tide_blackflag
+		clr_character_flag = ateoe_soc_tide_charter
+		wealth = 48
+		change_society_currency = 20
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_63_c
+		wealth = 18
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.64
+	title = ateoe_soc_tide_64_t
+	desc = ateoe_soc_tide_64_desc
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		society_member_of = ateoe_tide_compact
+	}
+	option = {
+		name = ateoe_soc_tide_64_a
+		change_society_currency = 40
+		prestige = 9
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_64_b
+		wealth = 42
+		prestige = -10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.65
+	title = ateoe_soc_tide_65_t
+	desc = ateoe_soc_tide_65_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		society_member_of = ateoe_tide_compact
+	}
+	option = {
+		name = ateoe_soc_tide_65_a
+		wealth = -40
+		prestige = 12
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_65_b
+		wealth = 30
+		random = {
+			chance = 35
+			add_trait = ill
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.66
+	title = ateoe_soc_tide_66_t
+	desc = ateoe_soc_tide_66_desc
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		society_member_of = ateoe_tide_compact
+	}
+	option = {
+		name = ateoe_soc_tide_66_a
+		change_society_currency = 30
+		prestige = 6
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_66_b
+		wealth = 90
+		prestige = -20
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.67
+	title = ateoe_soc_tide_67_t
+	desc = ateoe_soc_tide_67_desc
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		society_member_of = ateoe_tide_compact
+	}
+	option = {
+		name = ateoe_soc_tide_67_a
+			random_list = {
+				50 = { prestige = 24 change_society_currency = 40 }
+				50 = { wealth = -100 prestige = -10 }
+			}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_67_b
+		wealth = -80
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_67_c
+		random = {
+			chance = 60
+			prestige = 9
+		}
+		wealth = -20
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.68
+	title = ateoe_soc_tide_68_t
+	desc = ateoe_soc_tide_68_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		society_member_of = ateoe_tide_compact
+	}
+	option = {
+		name = ateoe_soc_tide_68_a
+		wealth = -10
+		prestige = 9
+		change_society_currency = 20
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_68_b
+		prestige = -5
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.69
+	title = ateoe_soc_tide_69_t
+	desc = ateoe_soc_tide_69_desc
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		society_member_of = ateoe_tide_compact
+	}
+	option = {
+		name = ateoe_soc_tide_69_a
+			random_list = {
+				60 = { prestige = 18 change_society_currency = 40 }
+				40 = { wealth = -80 }
+			}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_69_b
+		wealth = -30
+		prestige = 6
+		change_society_currency = 20
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.70
+	title = ateoe_soc_tide_70_t
+	desc = ateoe_soc_tide_70_desc
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		society_member_of = ateoe_tide_compact
+	}
+	option = {
+		name = ateoe_soc_tide_70_a
+		change_society_currency = 60
+		prestige = 18
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_tide_70_b
+		wealth = 90
+		change_society_currency = -40
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.71
+	title = ateoe_soc_tide_71_t
+	desc = ateoe_soc_tide_71_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	immediate = {
+		character_event = { id = ateoe_soc_tide.18 days = 1825 }
+		character_event = { id = ateoe_soc_tide.19 days = 7300 }
+	}
+	option = {
+		name = ateoe_soc_tide_71_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.72
+	title = ateoe_soc_tide_72_t
+	desc = ateoe_soc_tide_72_desc
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	immediate = {
+		character_event = { id = ateoe_soc_tide.18 days = 1825 }
+		character_event = { id = ateoe_soc_tide.19 days = 7300 }
+	}
+	option = {
+		name = ateoe_soc_tide_72_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_tide.73
+	title = ateoe_soc_tide_73_t
+	desc = ateoe_soc_tide_73_desc
+	picture = GFX_evt_ateoe_c2_tide_chart
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_tide_73_a
+		ai_chance = { factor = 1 }
+	}
+}

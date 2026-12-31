@@ -1,0 +1,2442 @@
+# ============================================================================
+# A World Unmade- H29 Shard 'su' Events
+# Namespace: ateoe_h29_su
+# Part 1 (1-43): 5 Religions (abur_permian, chasovennye_ural, ural_batyr,
+#                kalasha, north_flare)
+# Part 2 (101-262): 17 Cultures (turkmen through tara_tatar)
+# Strict cp1252 (pure ASCII)
+# ============================================================================
+
+namespace = ateoe_h29_su
+
+# ============================================================================
+# RELIGION 1: ABUR PERMIAN (1-5)
+# ============================================================================
+
+# 1: TP3 - Birch-Bark Abur Psalter: Scribe demands pure soot ink & old parchment
+character_event = {
+	id = ateoe_h29_su.1
+	title = EVTTITLE_ATEOE_H29_SU_1
+	desc = EVTDESC_ATEOE_H29_SU_1
+	picture = GFX_evt_ateoe_stock_parma_pines
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_1
+		# Buy virgin inner bark and pure alder soot
+		scaled_wealth = { value = -0.10 min = -15 max = -60 }
+		piety = 20
+		set_character_flag = h29_su_abur_pure
+		character_event = { id = ateoe_h29_su.2 days = 35 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_1
+		# Cut up the secular tax-treaty chest to line the quires
+		prestige = -20
+		piety = 10
+		set_character_flag = h29_su_abur_gloss
+		character_event = { id = ateoe_h29_su.2 days = 35 random = 15 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_SU_1
+		# Mix Cyrillic loan-letters to save wax and time
+		wealth = 15
+		piety = -15
+		set_character_flag = h29_su_abur_mixed
+		character_event = { id = ateoe_h29_su.2 days = 30 random = 10 }
+	}
+}
+
+# 2: TP4 - Setback: Cellar thaw damp ruins quires; rival deacon cries pagan pas-charms
+character_event = {
+	id = ateoe_h29_su.2
+	title = EVTTITLE_ATEOE_H29_SU_2
+	desc = EVTDESC_ATEOE_H29_SU_2
+	picture = GFX_evt_library
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_2
+		# Burn the damp sheets and pay to sew fresh quires over hot stones
+		scaled_wealth = { value = -0.12 min = -18 max = -70 }
+		piety = 25
+		set_character_flag = h29_su_abur_rebuilt
+		character_event = { id = ateoe_h29_su.3 days = 40 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_2
+		# Defend the forest pas-glosses as St. Stephen's bridge to the Parma
+		piety = -20
+		add_character_modifier = { name = ateoe_h29_su_dm_abur_glosses years = 8 }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_su_pm_abur_parma_harmony years = 10 }
+		}
+		character_event = { id = ateoe_h29_su.3 days = 40 random = 15 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_SU_2
+		# Silence the deacon with a cellar lock and keep copying
+		prestige = 15
+		piety = -15
+		random_vassal = {
+			limit = { is_adult = yes religion = abur_permian }
+			opinion = { modifier = ateoe_h29_su_op_abur_shamed who = ROOT years = 6 }
+		}
+		character_event = { id = ateoe_h29_su.3 days = 35 random = 15 }
+	}
+}
+
+# 3: TP5 - Climax: The smoked elk-hide Abur Psalter is bound
+character_event = {
+	id = ateoe_h29_su.3
+	title = EVTTITLE_ATEOE_H29_SU_3
+	desc = EVTDESC_ATEOE_H29_SU_3
+	picture = GFX_evt_monk
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_3
+		# Keep the Psalter in your court and invite the copyist
+		piety = 40
+		prestige = 30
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_su_art_abur_psalter } }
+			add_artifact = ateoe_h29_su_art_abur_psalter
+		}
+		if = {
+			limit = { has_character_flag = h29_su_abur_rebuilt }
+			create_character = {
+				name = "Kudym"
+				female = no
+				age = 31
+				culture = komi_permyak
+				religion = abur_permian
+				dynasty = none
+				random_traits = yes
+				attributes = { learning = 13 diplomacy = 7 stewardship = 8 }
+				trait = scholarly_theologian
+				trait = erudite
+			}
+		}
+		clr_character_flag = h29_su_abur_pure
+		clr_character_flag = h29_su_abur_gloss
+		clr_character_flag = h29_su_abur_mixed
+		clr_character_flag = h29_su_abur_rebuilt
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_3
+		# Donate the finished quires to the river parishes of the Parma
+		piety = 85
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_su_pm_abur_parma_harmony years = 12 }
+		}
+		clr_character_flag = h29_su_abur_pure
+		clr_character_flag = h29_su_abur_gloss
+		clr_character_flag = h29_su_abur_mixed
+		clr_character_flag = h29_su_abur_rebuilt
+	}
+}
+
+# 4: Targetted - Test examinee in reading Old Abur script on birch bark
+character_event = {
+	id = ateoe_h29_su.4
+	title = EVTTITLE_ATEOE_H29_SU_4
+	desc = EVTDESC_ATEOE_H29_SU_4
+	picture = GFX_evt_council
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_4
+		# Hold them strictly to the old angular letters
+		random_list = {
+			55 = {
+				modifier = { factor = 2.0 event_target:h29_su_abur_examinee = { learning = 10 } }
+				modifier = { factor = 1.5 event_target:h29_su_abur_examinee = { OR = { culture = komi_permyak culture = komi_zyrian } } }
+				piety = 35
+				event_target:h29_su_abur_examinee = {
+					change_learning = 1
+					opinion = { modifier = ateoe_h29_su_op_abur_lettered who = ROOT years = 8 }
+					if = {
+						limit = { prisoner = yes host = { character = ROOT } }
+						imprison = no
+					}
+				}
+			}
+			45 = {
+				modifier = { factor = 1.6 event_target:h29_su_abur_examinee = { NOT = { learning = 7 } } }
+				prestige = 20
+				wealth = 20
+				event_target:h29_su_abur_examinee = {
+					prestige = -25
+					opinion = { modifier = ateoe_h29_su_op_abur_shamed who = ROOT years = 6 }
+				}
+				character_event = { id = ateoe_h29_su.5 days = 25 random = 15 }
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_4
+		# Quietly slide them a phonetic birch crib and take a tally-favor
+		wealth = 25
+		piety = -15
+		event_target:h29_su_abur_examinee = {
+			opinion = { modifier = ateoe_h29_su_op_abur_lettered who = ROOT years = 8 }
+		}
+	}
+}
+
+# 5: Follow-up when examinee fails the Abur ordeal and nurses a grievance
+character_event = {
+	id = ateoe_h29_su.5
+	title = EVTTITLE_ATEOE_H29_SU_5
+	desc = EVTDESC_ATEOE_H29_SU_5
+	picture = GFX_evt_library
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_5
+		# Assign a parish reader to drill them through winter
+		wealth = -15
+		piety = 20
+		if = {
+			limit = { event_target:h29_su_abur_examinee = { is_alive = yes } }
+			event_target:h29_su_abur_examinee = {
+				remove_opinion = { who = ROOT modifier = ateoe_h29_su_op_abur_shamed }
+				change_learning = 1
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_5
+		# Let them pay the wax fine and stay bitter
+		wealth = 15
+		prestige = 15
+	}
+}
+
+# ============================================================================
+# RELIGION 2: CHASOVENNYE URAL (10-13)
+# ============================================================================
+
+# 10: TP3 - Dispatch bailiff with unpolished malachite slabs to register hidden skity
+character_event = {
+	id = ateoe_h29_su.10
+	title = EVTTITLE_ATEOE_H29_SU_10
+	desc = EVTDESC_ATEOE_H29_SU_10
+	picture = GFX_evt_stone_church
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_10
+		# Send your sternest tax-bailiff with ledgers and wax seals
+		prestige = 15
+		set_character_flag = h29_su_chasov_strict
+		character_event = { id = ateoe_h29_su.11 days = 40 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_10
+		# Send an Old Believer blacksmith with leather lestovka rosaries as mediator
+		wealth = -15
+		piety = 15
+		set_character_flag = h29_su_chasov_humble
+		character_event = { id = ateoe_h29_su.11 days = 40 random = 15 }
+	}
+}
+
+# 11: TP4 - Setback: Priestless nastavnik smashes bailiff's mug (mirskaya posuda) and excommunicates him
+character_event = {
+	id = ateoe_h29_su.11
+	title = EVTTITLE_ATEOE_H29_SU_11
+	desc = EVTDESC_ATEOE_H29_SU_11
+	picture = GFX_evt_heretic
+	is_triggered_only = yes
+
+	immediate = {
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_su_pm_skit_boycott years = 5 }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_11
+		# Ride out unguarded, eat from separate birch bowls, accept two-finger penance
+		prestige = -35
+		wealth = -25
+		piety = 35
+		set_character_flag = h29_su_chasov_reconcile
+		character_event = { id = ateoe_h29_su.12 days = 45 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_11
+		# Seize their brass crucibles and clap the elder's nephews in irons
+		wealth = 55
+		piety = -40
+		set_character_flag = h29_su_chasov_crackdown
+		random_vassal = {
+			limit = { is_adult = yes religion = chasovennye_ural }
+			opinion = { modifier = ateoe_h29_su_op_defiled_chapel who = ROOT years = 10 }
+		}
+		character_event = { id = ateoe_h29_su.12 days = 45 random = 15 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_SU_11
+		# Back a rival Nevyansk foundry-chapel elder with an icon-casting charter
+		wealth = -20
+		random_list = {
+			60 = {
+				modifier = { factor = 1.6 stewardship = 11 }
+				modifier = { factor = 1.5 has_character_flag = h29_su_chasov_humble }
+				set_character_flag = h29_su_chasov_reconcile
+			}
+			40 = {
+				set_character_flag = h29_su_chasov_crackdown
+			}
+		}
+		character_event = { id = ateoe_h29_su.12 days = 50 random = 15 }
+	}
+}
+
+# 12: TP5 - Climax: Settlement of the Malachite Chapel Synod
+character_event = {
+	id = ateoe_h29_su.12
+	title = EVTTITLE_ATEOE_H29_SU_12
+	desc = {
+		trigger = { has_character_flag = h29_su_chasov_reconcile }
+		text = EVTDESC_ATEOE_H29_SU_12_A
+	}
+	desc = {
+		trigger = { NOT = { has_character_flag = h29_su_chasov_reconcile } }
+		text = EVTDESC_ATEOE_H29_SU_12_B
+	}
+	picture = GFX_evt_bishop
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_12
+		trigger = { has_character_flag = h29_su_chasov_reconcile }
+		capital_scope = {
+			remove_province_modifier = ateoe_h29_su_pm_skit_boycott
+		}
+		add_character_modifier = { name = ateoe_h29_su_dm_two_finger_accord years = 10 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_su_art_nevyansk_brass_icon } }
+			add_artifact = ateoe_h29_su_art_nevyansk_brass_icon
+		}
+		create_character = {
+			name = "Yevstigney"
+			female = no
+			age = 48
+			culture = gorzavodskoy
+			religion = chasovennye_ural
+			dynasty = none
+			random_traits = yes
+			attributes = { stewardship = 11 learning = 12 diplomacy = 8 }
+			trait = mastermind_theologian
+			trait = temperate
+		}
+		clr_character_flag = h29_su_chasov_strict
+		clr_character_flag = h29_su_chasov_humble
+		clr_character_flag = h29_su_chasov_reconcile
+		clr_character_flag = h29_su_chasov_crackdown
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_12
+		trigger = { NOT = { has_character_flag = h29_su_chasov_reconcile } }
+		prestige = 30
+		wealth = 30
+		piety = -25
+		clr_character_flag = h29_su_chasov_strict
+		clr_character_flag = h29_su_chasov_humble
+		clr_character_flag = h29_su_chasov_reconcile
+		clr_character_flag = h29_su_chasov_crackdown
+	}
+}
+
+# 13: Settlement Decision - Sanctify a Nevyansk Cast-Brass Icon Foundry
+character_event = {
+	id = ateoe_h29_su.13
+	title = EVTTITLE_ATEOE_H29_SU_13
+	desc = EVTDESC_ATEOE_H29_SU_13
+	picture = GFX_evt_castle_construction
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_13
+		# Strict bespopovtsy rule: sell only to chapel kin
+		piety = 40
+		event_target:h29_su_foundry_prov = {
+			add_province_modifier = { name = ateoe_h29_su_pm_malachite_icons years = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_13
+		# Ship cast icons downriver to Tobolsk fairs for higher coin
+		random_list = {
+			65 = {
+				wealth = 55
+				event_target:h29_su_foundry_prov = {
+					add_province_modifier = { name = ateoe_h29_su_pm_malachite_icons years = 10 }
+				}
+			}
+			35 = {
+				wealth = 20
+				piety = -30
+				event_target:h29_su_foundry_prov = {
+					add_province_modifier = { name = ateoe_h29_su_pm_skit_boycott years = 4 }
+				}
+			}
+		}
+	}
+}
+
+# ============================================================================
+# RELIGION 3: URAL BATYR (+ REFORMED) (20-22)
+# ============================================================================
+
+# 20: Spring Oath of Ural-Batyr at the mountain spring
+character_event = {
+	id = ateoe_h29_su.20
+	title = EVTTITLE_ATEOE_H29_SU_20
+	desc = EVTDESC_ATEOE_H29_SU_20
+	picture = GFX_evt_awu_54_siberia_taiga_winter
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_20
+		# Spare the high pine watershed from charcoal axes
+		scaled_wealth = { value = -0.12 min = -15 max = -60 }
+		piety = 35
+		set_character_flag = h29_su_ural_grove_vow
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_su_pm_living_spring years = 10 }
+		}
+		character_event = { id = ateoe_h29_su.21 days = 45 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_20
+		# Sing the war-stanzas of Ural-Batyr and muster mountain riders
+		prestige = 25
+		piety = 15
+		set_character_flag = h29_su_ural_war_vow
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					earmark = ateoe_h29_su_ural_riders
+					maintenance_multiplier = 0.5
+					reinforces = no
+					cannot_inherit = yes
+					troops = {
+						light_cavalry = { 220 220 }
+						horse_archers = { 140 140 }
+					}
+				}
+			}
+		}
+		character_event = { id = ateoe_h29_su.21 days = 45 random = 15 }
+	}
+}
+
+# 21: Follow-up: Smelters test your Living Water vow
+character_event = {
+	id = ateoe_h29_su.21
+	title = EVTTITLE_ATEOE_H29_SU_21
+	desc = EVTDESC_ATEOE_H29_SU_21
+	picture = GFX_evt_tribal_shrine
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_21
+		# Refuse the charcoal bribe and turn their carts down the ridge
+		wealth = -20
+		piety = 50
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_su_art_shulgan_kurai } }
+			add_artifact = ateoe_h29_su_art_shulgan_kurai
+		}
+		any_vassal = {
+			limit = {
+				OR = { religion = ural_batyr religion = ural_batyr_reformed }
+			}
+			opinion = { modifier = ateoe_h29_su_op_kept_ural_vow who = ROOT years = 8 }
+		}
+		clr_character_flag = h29_su_ural_grove_vow
+		clr_character_flag = h29_su_ural_war_vow
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_21
+		# Quietly sell felling-tallies for the back ridge
+		wealth = 70
+		piety = -55
+		add_character_modifier = { name = ateoe_h29_su_dm_broken_water_oath years = 6 }
+		clr_character_flag = h29_su_ural_grove_vow
+		clr_character_flag = h29_su_ural_war_vow
+	}
+}
+
+# 22: Targetted - Wild-Honey Pine Covenant (Bortnichestvo)
+character_event = {
+	id = ateoe_h29_su.22
+	title = EVTTITLE_ATEOE_H29_SU_22
+	desc = EVTDESC_ATEOE_H29_SU_22
+	picture = GFX_evt_mysterious_forest
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_22
+		# Split the dark linden-and-pine combs evenly with matching tamgas
+		add_character_modifier = { name = ateoe_h29_su_dm_wild_bort_honey years = 7 }
+		event_target:h29_su_bort_partner = {
+			add_character_modifier = { name = ateoe_h29_su_dm_wild_bort_honey years = 7 }
+			opinion = { modifier = ateoe_h29_su_op_honey_kin who = ROOT years = 10 }
+		}
+		opinion = { modifier = ateoe_h29_su_op_honey_kin who = event_target:h29_su_bort_partner years = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_22
+		# Claim the queen-comb for your lordly table alone
+		wealth = 35
+		prestige = 25
+		event_target:h29_su_bort_partner = {
+			opinion = { modifier = ateoe_h29_su_op_stolen_comb who = ROOT years = 8 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_SU_22
+		# Leave half the combs untouched for the mountain bears
+		piety = 45
+		if = {
+			limit = { trait = stressed }
+			remove_trait = stressed
+		}
+		random = {
+			chance = 40
+			create_character = {
+				name = "Aydar"
+				female = no
+				age = 34
+				culture = bashkir
+				religion = ROOT
+				dynasty = none
+				random_traits = yes
+				attributes = { diplomacy = 12 learning = 10 }
+				trait = poet
+			}
+		}
+	}
+}
+
+# ============================================================================
+# RELIGION 4: KALASHA (+ REFORMED) (30-33)
+# ============================================================================
+
+# 30: TP3 - Chaumos Solstice Torches: Onjesta purity border at snowbound pass
+character_event = {
+	id = ateoe_h29_su.30
+	title = EVTTITLE_ATEOE_H29_SU_30
+	desc = EVTDESC_ATEOE_H29_SU_30
+	picture = GFX_evt_midwinter_blot_oldgods
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_30
+		# Bar lowland traders below the bridge for all seven purification nights
+		piety = 25
+		wealth = -15
+		set_character_flag = h29_su_kalasha_strict
+		character_event = { id = ateoe_h29_su.31 days = 25 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_30
+		# Let the salt-mules shelter in the lower barn for heavy toll
+		wealth = 25
+		piety = -15
+		set_character_flag = h29_su_kalasha_lax
+		character_event = { id = ateoe_h29_su.31 days = 25 random = 10 }
+	}
+}
+
+# 31: TP4 - Setback: Dehar collapses in juniper smoke, cries pragata stain as avalanche falls
+character_event = {
+	id = ateoe_h29_su.31
+	title = EVTTITLE_ATEOE_H29_SU_31
+	desc = EVTDESC_ATEOE_H29_SU_31
+	picture = GFX_evt_secret_ceremony
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_31
+		# Force the accused notable through freezing river-washing and a seven-goat fine
+		piety = 40
+		set_character_flag = h29_su_kalasha_purged
+		random_vassal = {
+			limit = { is_adult = yes }
+			opinion = { modifier = ateoe_h29_su_op_chaumos_shamed who = ROOT years = 6 }
+		}
+		character_event = { id = ateoe_h29_su.32 days = 30 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_31
+		# Step into the firelight and sacrifice your own silver torque and wine jars to Balumain
+		scaled_wealth = { value = -0.15 min = -20 max = -75 }
+		prestige = -20
+		piety = 55
+		set_character_flag = h29_su_kalasha_purged
+		character_event = { id = ateoe_h29_su.32 days = 30 random = 10 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_SU_31
+		# Call the Dehar fever-mad and clear the goat-track with spades
+		piety = -35
+		add_character_modifier = { name = ateoe_h29_su_dm_pragata_shadow years = 5 }
+		set_character_flag = h29_su_kalasha_defied
+		character_event = { id = ateoe_h29_su.32 days = 30 random = 10 }
+	}
+}
+
+# 32: TP5 - Climax: Seventh-night dawn over the snowy ridges
+character_event = {
+	id = ateoe_h29_su.32
+	title = EVTTITLE_ATEOE_H29_SU_32
+	desc = {
+		trigger = { has_character_flag = h29_su_kalasha_purged }
+		text = EVTDESC_ATEOE_H29_SU_32_A
+	}
+	desc = {
+		trigger = { NOT = { has_character_flag = h29_su_kalasha_purged } }
+		text = EVTDESC_ATEOE_H29_SU_32_B
+	}
+	picture = GFX_evt_moonlit_mountains_hf
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_32
+		trigger = { has_character_flag = h29_su_kalasha_purged }
+		add_character_modifier = { name = ateoe_h29_su_dm_onjesta_blessing years = 8 }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_su_pm_chaumos_vigil years = 8 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_su_art_dehar_juniper_censer } }
+			add_artifact = ateoe_h29_su_art_dehar_juniper_censer
+		}
+		random = {
+			chance = 45
+			create_character = {
+				name = "Dewan"
+				female = no
+				age = 36
+				culture = kalasha
+				religion = ROOT
+				dynasty = none
+				random_traits = yes
+				attributes = { learning = 13 martial = 8 }
+				trait = mystic
+				trait = zealous
+			}
+		}
+		clr_character_flag = h29_su_kalasha_strict
+		clr_character_flag = h29_su_kalasha_lax
+		clr_character_flag = h29_su_kalasha_purged
+		clr_character_flag = h29_su_kalasha_defied
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_32
+		trigger = { NOT = { has_character_flag = h29_su_kalasha_purged } }
+		prestige = 20
+		clr_character_flag = h29_su_kalasha_strict
+		clr_character_flag = h29_su_kalasha_lax
+		clr_character_flag = h29_su_kalasha_purged
+		clr_character_flag = h29_su_kalasha_defied
+	}
+}
+
+# 33: Title Decision - Raise a Cedar Jestak Sanctuary
+character_event = {
+	id = ateoe_h29_su.33
+	title = EVTTITLE_ATEOE_H29_SU_33
+	desc = EVTDESC_ATEOE_H29_SU_33
+	picture = GFX_evt_awu_35_nature_kashmir_valley
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_33
+		# Hire master Nuristani axe-carvers for twin cedar horse-heads
+		wealth = -25
+		prestige = 45
+		event_target:h29_su_jestak_prov = {
+			add_province_modifier = { name = ateoe_h29_su_pm_jestak_sanctuary years = 14 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_33
+		# Build from valley walnut timber under local Dehar smoke
+		piety = 40
+		event_target:h29_su_jestak_prov = {
+			add_province_modifier = { name = ateoe_h29_su_pm_jestak_sanctuary years = 10 }
+		}
+	}
+}
+
+# ============================================================================
+# RELIGION 5: NORTH FLARE (40-43)
+# ============================================================================
+
+# 40: TP3 - Sign the Night Shift Logbook before the sixty-below valve walk
+character_event = {
+	id = ateoe_h29_su.40
+	title = EVTTITLE_ATEOE_H29_SU_40
+	desc = EVTDESC_ATEOE_H29_SU_40
+	picture = GFX_evt_ateoe_stock_kim_heavy_snow
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_40
+		# Sign your own name and walk the forty-mile elevated pipe yourself
+		piety = 30
+		prestige = 25
+		set_character_flag = h29_su_flare_personal
+		character_event = { id = ateoe_h29_su.41 days = 30 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_40
+		# Double the seal-oil tins and send your toughest pump-sergeant
+		wealth = -20
+		piety = 15
+		set_character_flag = h29_su_flare_sergeant
+		character_event = { id = ateoe_h29_su.41 days = 30 random = 15 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_SU_40
+		# Bolt the bunkhouse door and let the outer valve freeze till thaw
+		piety = -40
+		prestige = -25
+		add_character_modifier = { name = ateoe_h29_su_dm_rusted_flange years = 6 }
+	}
+}
+
+# 41: TP4 - Setback: Whiteout gale cracks a flange; slush-oil threatens flameout
+character_event = {
+	id = ateoe_h29_su.41
+	title = EVTTITLE_ATEOE_H29_SU_41
+	desc = EVTDESC_ATEOE_H29_SU_41
+	picture = GFX_evt_ateoe_stock_kim_snow_river
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_41
+		# Pack oakum and wire into the weeping steel seam with bare numbed hands
+		piety = 45
+		set_character_flag = h29_su_flare_held
+		random_list = {
+			65 = {
+				change_martial = 1
+			}
+			35 = {
+				add_trait = wounded
+			}
+		}
+		character_event = { id = ateoe_h29_su.42 days = 35 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_41
+		# Burn the reserve barrel of whale blubber to keep the pilot stack roaring
+		scaled_wealth = { value = -0.15 min = -20 max = -70 }
+		piety = 25
+		set_character_flag = h29_su_flare_held
+		character_event = { id = ateoe_h29_su.42 days = 35 random = 15 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_SU_41
+		# Abandon the outer pump-shack and retreat to Deadhorse
+		piety = -35
+		add_character_modifier = { name = ateoe_h29_su_dm_rusted_flange years = 5 }
+		character_event = { id = ateoe_h29_su.42 days = 35 random = 15 }
+	}
+}
+
+# 42: TP5 - Climax: Orange flame cuts the polar black; survivors sign in soot-ink
+character_event = {
+	id = ateoe_h29_su.42
+	title = EVTTITLE_ATEOE_H29_SU_42
+	desc = {
+		trigger = { has_character_flag = h29_su_flare_held }
+		text = EVTDESC_ATEOE_H29_SU_42_A
+	}
+	desc = {
+		trigger = { NOT = { has_character_flag = h29_su_flare_held } }
+		text = EVTDESC_ATEOE_H29_SU_42_B
+	}
+	picture = GFX_evt_awu_58_cataclysm_overgrown_ruins
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_42
+		trigger = { has_character_flag = h29_su_flare_held }
+		add_character_modifier = { name = ateoe_h29_su_dm_welded_heart years = 10 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_su_art_mile_zero_logbook } }
+			add_artifact = ateoe_h29_su_art_mile_zero_logbook
+		}
+		create_character = {
+			female = no
+			age = 39
+			culture = ROOT
+			religion = north_flare
+			dynasty = none
+			random_traits = yes
+			attributes = { martial = 11 stewardship = 11 }
+			trait = tough_soldier
+			trait = diligent
+		}
+		clr_character_flag = h29_su_flare_personal
+		clr_character_flag = h29_su_flare_sergeant
+		clr_character_flag = h29_su_flare_held
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_42
+		trigger = { NOT = { has_character_flag = h29_su_flare_held } }
+		prestige = -15
+		clr_character_flag = h29_su_flare_personal
+		clr_character_flag = h29_su_flare_sergeant
+		clr_character_flag = h29_su_flare_held
+	}
+}
+
+# 43: Settlement Decision - Relight a Pump-Station Flare Stack
+character_event = {
+	id = ateoe_h29_su.43
+	title = EVTTITLE_ATEOE_H29_SU_43
+	desc = EVTDESC_ATEOE_H29_SU_43
+	picture = GFX_evt_castle_construction
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_43
+		# Feed tallow and coal-oil to keep a tall orange stack-flame visible across the tundra
+		wealth = -20
+		piety = 45
+		event_target:h29_su_flare_prov = {
+			add_province_modifier = { name = ateoe_h29_su_pm_flare_tower years = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_43
+		# Weld salvaged pipe-trusses onto the barrack walls first and burn a low pilot flame
+		prestige = 30
+		event_target:h29_su_flare_prov = {
+			add_province_modifier = { name = ateoe_h29_su_pm_flare_tower years = 10 }
+		}
+	}
+}
+
+# ============================================================================
+# CULTURE 1: TURKMEN (101-102)
+# ============================================================================
+
+# 101: Targetted - Broker an Akhal-Teke Stallion from realm breeder
+character_event = {
+	id = ateoe_h29_su.101
+	title = EVTTITLE_ATEOE_H29_SU_101
+	desc = EVTDESC_ATEOE_H29_SU_101
+	picture = GFX_evt_awu_16_steppe_horse_stable_white
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_101
+		# Pay full silver and red gol carpets for the shajara pedigree colt
+		scaled_wealth = { value = -0.20 min = -30 max = -120 }
+		set_character_flag = h29_su_akhal_paid
+		if = {
+			limit = { event_target:h29_su_turkmen_breeder = { is_alive = yes } }
+			event_target:h29_su_turkmen_breeder = {
+				wealth = 30
+				opinion = { modifier = ateoe_h29_su_op_akhal_gift who = ROOT years = 10 }
+			}
+		}
+		character_event = { id = ateoe_h29_su.102 days = 30 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_101
+		# Seize the golden-sheen stallion by lordly writ
+		prestige = -20
+		set_character_flag = h29_su_akhal_seized
+		if = {
+			limit = { event_target:h29_su_turkmen_breeder = { is_alive = yes } }
+			event_target:h29_su_turkmen_breeder = {
+				opinion = { modifier = ateoe_h29_su_op_seized_stallion who = ROOT years = 10 }
+			}
+		}
+		character_event = { id = ateoe_h29_su.102 days = 30 random = 15 }
+	}
+}
+
+# 102: Follow-up - Karakum desert endurance gallop
+character_event = {
+	id = ateoe_h29_su.102
+	title = EVTTITLE_ATEOE_H29_SU_102
+	desc = EVTDESC_ATEOE_H29_SU_102
+	picture = GFX_evt_awu_18_steppe_kamo_horse_race
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_102
+		# Push the metallic-bay stallion hard across the dry salt flats
+		random_list = {
+			65 = {
+				modifier = { factor = 1.5 has_character_flag = h29_su_akhal_paid }
+				modifier = { factor = 1.4 martial = 10 }
+				prestige = 55
+				add_character_modifier = { name = ateoe_h29_su_dm_akhal_teke_mount years = 10 }
+				if = {
+					limit = { NOT = { has_artifact = ateoe_h29_su_art_akhal_teke_bridle } }
+					add_artifact = ateoe_h29_su_art_akhal_teke_bridle
+				}
+				capital_scope = {
+					ROOT = {
+						spawn_unit = {
+							province = PREV
+							home = PREV
+							owner = ROOT
+							earmark = ateoe_h29_su_teke_outriders
+							maintenance_multiplier = 0.5
+							reinforces = no
+							cannot_inherit = yes
+							troops = {
+								light_cavalry = { 240 240 }
+							}
+						}
+					}
+				}
+			}
+			35 = {
+				# Horse throws a shoe on alkali crust
+				prestige = -25
+				wealth = -20
+			}
+		}
+		clr_character_flag = h29_su_akhal_paid
+		clr_character_flag = h29_su_akhal_seized
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_102
+		# Spare the colt's legs and keep him as a breeding sire
+		prestige = 30
+		add_character_modifier = { name = ateoe_h29_su_dm_akhal_teke_mount years = 8 }
+		clr_character_flag = h29_su_akhal_paid
+		clr_character_flag = h29_su_akhal_seized
+	}
+}
+
+# ============================================================================
+# CULTURE 2: KISHI KAZAKH (110-112)
+# ============================================================================
+
+# 110: TP3 - Dispatch Shalkarteniz Salt-Camel Train north toward Saryarka
+character_event = {
+	id = ateoe_h29_su.110
+	title = EVTTITLE_ATEOE_H29_SU_110
+	desc = EVTDESC_ATEOE_H29_SU_110
+	picture = GFX_evt_awu_40_caravan_leaving_oasis
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_110
+		# Hire Alimuly bow-riders as armed flankers
+		wealth = -20
+		set_character_flag = h29_su_kishi_escort
+		character_event = { id = ateoe_h29_su.111 days = 35 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_110
+		# Load extra salt-cakes and shubat skins instead of paying guards
+		set_character_flag = h29_su_kishi_heavy
+		character_event = { id = ateoe_h29_su.111 days = 35 random = 15 }
+	}
+}
+
+# 111: TP4 - Setback: Saryarkan pit-guards block the Mugodzhary brackish well
+character_event = {
+	id = ateoe_h29_su.111
+	title = EVTTITLE_ATEOE_H29_SU_111
+	desc = EVTDESC_ATEOE_H29_SU_111
+	picture = GFX_evt_battle_altaic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_111
+		# Invoke tamyr kinship and hand three heavy zerger bracelets to the pit-foreman
+		wealth = -25
+		prestige = -15
+		set_character_flag = h29_su_kishi_deal
+		character_event = { id = ateoe_h29_su.112 days = 40 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_111
+		# Ride a dusk barymta circle around their slag-wagons and drive off their draft-horses
+		random_list = {
+			60 = {
+				modifier = { factor = 1.7 has_character_flag = h29_su_kishi_escort }
+				modifier = { factor = 1.4 martial = 11 }
+				prestige = 45
+				set_character_flag = h29_su_kishi_raid_won
+			}
+			40 = {
+				prestige = -20
+				wealth = -25
+				set_character_flag = h29_su_kishi_raid_lost
+			}
+		}
+		character_event = { id = ateoe_h29_su.112 days = 40 random = 15 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_SU_111
+		# Detour east over waterless alkali crust
+		set_character_flag = h29_su_kishi_dry
+		character_event = { id = ateoe_h29_su.112 days = 45 random = 15 }
+	}
+}
+
+# 112: TP5 - Climax: Return to Shalqar
+character_event = {
+	id = ateoe_h29_su.112
+	title = EVTTITLE_ATEOE_H29_SU_112
+	desc = {
+		trigger = { OR = { has_character_flag = h29_su_kishi_deal has_character_flag = h29_su_kishi_raid_won } }
+		text = EVTDESC_ATEOE_H29_SU_112_A
+	}
+	desc = {
+		trigger = { NOR = { has_character_flag = h29_su_kishi_deal has_character_flag = h29_su_kishi_raid_won } }
+		text = EVTDESC_ATEOE_H29_SU_112_B
+	}
+	picture = GFX_evt_market_altaic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_112
+		trigger = { OR = { has_character_flag = h29_su_kishi_deal has_character_flag = h29_su_kishi_raid_won } }
+		scaled_wealth = { value = 0.35 min = 45 max = 220 }
+		add_character_modifier = { name = ateoe_h29_su_dm_zerger_trade years = 8 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_su_art_zerger_torc } }
+			add_artifact = ateoe_h29_su_art_zerger_torc
+		}
+		if = {
+			limit = { has_character_flag = h29_su_kishi_raid_won }
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						earmark = ateoe_h29_su_alimuly_riders
+						maintenance_multiplier = 0.5
+						reinforces = no
+						cannot_inherit = yes
+						troops = {
+							light_cavalry = { 180 180 }
+							horse_archers = { 120 120 }
+						}
+					}
+				}
+			}
+		}
+		clr_character_flag = h29_su_kishi_escort
+		clr_character_flag = h29_su_kishi_heavy
+		clr_character_flag = h29_su_kishi_deal
+		clr_character_flag = h29_su_kishi_raid_won
+		clr_character_flag = h29_su_kishi_raid_lost
+		clr_character_flag = h29_su_kishi_dry
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_112
+		trigger = { NOR = { has_character_flag = h29_su_kishi_deal has_character_flag = h29_su_kishi_raid_won } }
+		wealth = 20
+		prestige = -15
+		clr_character_flag = h29_su_kishi_escort
+		clr_character_flag = h29_su_kishi_heavy
+		clr_character_flag = h29_su_kishi_deal
+		clr_character_flag = h29_su_kishi_raid_won
+		clr_character_flag = h29_su_kishi_raid_lost
+		clr_character_flag = h29_su_kishi_dry
+	}
+}
+
+# ============================================================================
+# CULTURE 3: SART (120-121)
+# ============================================================================
+
+# 120: Settlement - Charter for a Canal-Side Choyxona & Sarai
+character_event = {
+	id = ateoe_h29_su.120
+	title = EVTTITLE_ATEOE_H29_SU_120
+	desc = EVTDESC_ATEOE_H29_SU_120
+	picture = GFX_evt_market_arabic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_120
+		# Grant the mulberry tapchan court to mahalla oqsoqols and ikat gap-circles
+		set_character_flag = h29_su_sart_mahalla
+		prestige = 20
+		character_event = { id = ateoe_h29_su.121 days = 40 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_120
+		# Lease the brick sarai stalls to caravan brokers by camel-load
+		wealth = 25
+		set_character_flag = h29_su_sart_brokers
+		character_event = { id = ateoe_h29_su.121 days = 40 random = 15 }
+	}
+}
+
+# 121: Follow-up - Choyxona whisper exposes bribed mirob water-master
+character_event = {
+	id = ateoe_h29_su.121
+	title = EVTTITLE_ATEOE_H29_SU_121
+	desc = EVTDESC_ATEOE_H29_SU_121
+	picture = GFX_evt_feast_arabic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_121
+		# Hold a public qozon-osh reckoning and strip the bribed mirob of his sluice-key
+		prestige = 30
+		event_target:h29_su_sart_prov = {
+			add_province_modifier = { name = ateoe_h29_su_pm_sart_choyxona years = 12 }
+		}
+		any_vassal = {
+			limit = { culture = sart }
+			opinion = { modifier = ateoe_h29_su_op_fair_mirob who = ROOT years = 8 }
+		}
+		clr_character_flag = h29_su_sart_mahalla
+		clr_character_flag = h29_su_sart_brokers
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_121
+		# Blackmail the silk-guild conspirators quietly over green tea
+		scaled_wealth = { value = 0.25 min = 35 max = 140 }
+		event_target:h29_su_sart_prov = {
+			add_province_modifier = { name = ateoe_h29_su_pm_sart_choyxona years = 8 }
+		}
+		clr_character_flag = h29_su_sart_mahalla
+		clr_character_flag = h29_su_sart_brokers
+	}
+}
+
+# ============================================================================
+# CULTURE 4: SARYARKA (130-131)
+# ============================================================================
+
+# 130: Rally the Slag-Town Buran Brigades
+character_event = {
+	id = ateoe_h29_su.130
+	title = EVTTITLE_ATEOE_H29_SU_130
+	desc = EVTDESC_ATEOE_H29_SU_130
+	picture = GFX_evt_awu_55_siberia_steppe_nomads
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_130
+		# Pair courtyard boiler-hands with mounted steppe scouts on rescue sleds
+		prestige = 20
+		character_event = { id = ateoe_h29_su.131 days = 40 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_130
+		# Issue heavy iron pry-bars and tell the crews to clear rail-cuts first
+		wealth = -15
+		character_event = { id = ateoe_h29_su.131 days = 35 random = 15 }
+	}
+}
+
+# 131: Follow-up - Collision with Kishi Juz drovers burning rail-ties in a boiler-house
+character_event = {
+	id = ateoe_h29_su.131
+	title = EVTTITLE_ATEOE_H29_SU_131
+	desc = EVTDESC_ATEOE_H29_SU_131
+	picture = GFX_evt_steppe_mercenaries
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_131
+		# Share mutton broth and coal-clinker, drafting their riders as winter scouts
+		wealth = -20
+		add_character_modifier = { name = ateoe_h29_su_dm_buran_solidarity years = 10 }
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					earmark = ateoe_h29_su_buran_patrol
+					maintenance_multiplier = 0.5
+					reinforces = no
+					cannot_inherit = yes
+					troops = {
+						light_cavalry = { 160 160 }
+						light_infantry = { 180 180 }
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_131
+		# Drive them out into the wind at crowbar-point to save the timber for Temirtau
+		prestige = 30
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_su_pm_boiler_hearths years = 10 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_SU_131
+		# Barter scrap boiler-plate for ten steppe mares
+		wealth = 35
+		add_character_modifier = { name = ateoe_h29_su_dm_buran_solidarity years = 6 }
+	}
+}
+
+# ============================================================================
+# CULTURE 5: BASHKIR (140-141)
+# ============================================================================
+
+# 140: Hold the Sabantuy & Yiyen Assembly
+character_event = {
+	id = ateoe_h29_su.140
+	title = EVTTITLE_ATEOE_H29_SU_140
+	desc = EVTDESC_ATEOE_H29_SU_140
+	picture = GFX_evt_melee
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_140
+		# Tie on a woven kuresh sash and step into the dust ring yourself
+		set_character_flag = h29_su_bashkir_wrestle
+		character_event = { id = ateoe_h29_su.141 days = 20 random = 10 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_140
+		# Unroll the birch shezhir genealogies and arbitrate the timber-slope borders
+		set_character_flag = h29_su_bashkir_shezhir
+		character_event = { id = ateoe_h29_su.141 days = 20 random = 10 }
+	}
+}
+
+# 141: Follow-up - Resolution of Sabantuy wrestling & Yiyen allotment
+character_event = {
+	id = ateoe_h29_su.141
+	title = EVTTITLE_ATEOE_H29_SU_141
+	desc = EVTDESC_ATEOE_H29_SU_141
+	picture = GFX_evt_feast
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_141
+		trigger = { has_character_flag = h29_su_bashkir_wrestle }
+		random_list = {
+			65 = {
+				modifier = { factor = 1.6 martial = 11 }
+				modifier = { factor = 1.4 trait = strong }
+				prestige = 60
+				any_vassal = {
+					limit = { culture = bashkir }
+					opinion = { modifier = ateoe_h29_su_op_kuresh_champion who = ROOT years = 6 }
+				}
+			}
+			35 = {
+				prestige = -15
+				add_trait = wounded
+			}
+		}
+		create_character = {
+			name = "Salavat"
+			female = no
+			age = 27
+			culture = bashkir
+			religion = ROOT
+			dynasty = none
+			random_traits = yes
+			attributes = { martial = 13 diplomacy = 7 }
+			trait = strong
+			trait = tough_soldier
+		}
+		clr_character_flag = h29_su_bashkir_wrestle
+		clr_character_flag = h29_su_bashkir_shezhir
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_141
+		# Seal the wild-honey pine borders under yiyen law
+		prestige = 30
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_su_pm_bashkir_bort_forest years = 12 }
+		}
+		clr_character_flag = h29_su_bashkir_wrestle
+		clr_character_flag = h29_su_bashkir_shezhir
+	}
+}
+
+# ============================================================================
+# CULTURE 6: KARAKALPAK (150-151)
+# ============================================================================
+
+# 150: Title Decision - Scour the Brine Canals of the Old Aral
+character_event = {
+	id = ateoe_h29_su.150
+	title = EVTTITLE_ATEOE_H29_SU_150
+	desc = EVTDESC_ATEOE_H29_SU_150
+	picture = GFX_evt_sand_desert
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_150
+		# Haul riveted iron hull-plates from Muynak trawlers for proper sluice-gates
+		wealth = -55
+		set_character_flag = h29_su_aral_iron
+		character_event = { id = ateoe_h29_su.151 days = 50 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_150
+		# Levy reed-cutters to scrape the alkali salt-cake by hand
+		wealth = -20
+		set_character_flag = h29_su_aral_clay
+		character_event = { id = ateoe_h29_su.151 days = 50 random = 15 }
+	}
+}
+
+# 151: Follow-up - Spring snowmelt meets the Aralkum salt-gale
+character_event = {
+	id = ateoe_h29_su.151
+	title = EVTTITLE_ATEOE_H29_SU_151
+	desc = EVTDESC_ATEOE_H29_SU_151
+	picture = GFX_evt_awu_58_cataclysm_overgrown_ruins
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_151
+		# Hold the sluice-berm and open the meltwater surge
+		random_list = {
+			65 = {
+				modifier = { factor = 2.0 has_character_flag = h29_su_aral_iron }
+				modifier = { factor = 1.4 stewardship = 10 }
+				prestige = 40
+				event_target:h29_su_aral_prov = {
+					remove_province_modifier = ateoe_h29_su_pm_salt_crust_blight
+					add_province_modifier = { name = ateoe_h29_su_pm_flushed_aral_dykes years = 12 }
+				}
+				if = {
+					limit = { NOT = { has_artifact = ateoe_h29_su_art_muynak_qobyz } }
+					add_artifact = ateoe_h29_su_art_muynak_qobyz
+				}
+			}
+			35 = {
+				# Clay berm slumps under saline silt
+				event_target:h29_su_aral_prov = {
+					add_province_modifier = { name = ateoe_h29_su_pm_salt_crust_blight years = 5 }
+				}
+				prestige = -20
+			}
+		}
+		clr_character_flag = h29_su_aral_iron
+		clr_character_flag = h29_su_aral_clay
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_151
+		# Abandon the lower paddies and haul salvaged trawler-steel back to the armory
+		wealth = 30
+		prestige = 15
+		event_target:h29_su_aral_prov = {
+			add_province_modifier = { name = ateoe_h29_su_pm_salt_crust_blight years = 4 }
+		}
+		clr_character_flag = h29_su_aral_iron
+		clr_character_flag = h29_su_aral_clay
+	}
+}
+
+# ============================================================================
+# CULTURE 7: GORZAVODSKOY (160-162)
+# ============================================================================
+
+# 160: TP3 - Refire an Old Hydraulic Blast Furnace behind the prud dam
+character_event = {
+	id = ateoe_h29_su.160
+	title = EVTTITLE_ATEOE_H29_SU_160
+	desc = EVTDESC_ATEOE_H29_SU_160
+	picture = GFX_evt_castle_construction
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_160
+		# Charge the stack for wrought-iron plate and Zlatoust blade-blanks
+		set_character_flag = h29_su_furnace_arms
+		character_event = { id = ateoe_h29_su.161 days = 35 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_160
+		# Cast Kasli filigree ironwork, pans, and river-bridge bolts
+		set_character_flag = h29_su_furnace_trade
+		character_event = { id = ateoe_h29_su.161 days = 35 random = 15 }
+	}
+}
+
+# 161: TP4 - Setback: Wet bog-ore blows slag; masterovye guild rings stoppage bell
+character_event = {
+	id = ateoe_h29_su.161
+	title = EVTTITLE_ATEOE_H29_SU_161
+	desc = EVTDESC_ATEOE_H29_SU_161
+	picture = GFX_evt_burning_castle_hf
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_161
+		# Pay full artel injury shares and put senior masterovoy Prokopiy in charge
+		scaled_wealth = { value = -0.18 min = -25 max = -90 }
+		prestige = -15
+		set_character_flag = h29_su_furnace_guild
+		character_event = { id = ateoe_h29_su.162 days = 40 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_161
+		# March guards into the yard to force the pour before the iron freezes cold
+		prestige = 20
+		set_character_flag = h29_su_furnace_forced
+		event_target:h29_su_gorzavod_prov = {
+			add_province_modifier = { name = ateoe_h29_su_pm_furnace_unrest years = 6 }
+		}
+		random_vassal = {
+			limit = { culture = gorzavodskoy }
+			opinion = { modifier = ateoe_h29_su_op_blood_slag who = ROOT years = 8 }
+		}
+		character_event = { id = ateoe_h29_su.162 days = 40 random = 15 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_SU_161
+		# Drop the dam sluice, let the hearth cool, and salvage the pig-iron
+		wealth = 20
+		prestige = -20
+		clr_character_flag = h29_su_furnace_arms
+		clr_character_flag = h29_su_furnace_trade
+	}
+}
+
+# 162: TP5 - Climax: First clean tap from the Ural blast furnace
+character_event = {
+	id = ateoe_h29_su.162
+	title = EVTTITLE_ATEOE_H29_SU_162
+	desc = {
+		trigger = { has_character_flag = h29_su_furnace_guild }
+		text = EVTDESC_ATEOE_H29_SU_162_A
+	}
+	desc = {
+		trigger = { NOT = { has_character_flag = h29_su_furnace_guild } }
+		text = EVTDESC_ATEOE_H29_SU_162_B
+	}
+	picture = GFX_evt_magnificent_castle
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_162
+		trigger = { has_character_flag = h29_su_furnace_guild }
+		prestige = 45
+		event_target:h29_su_gorzavod_prov = {
+			add_province_modifier = { name = ateoe_h29_su_pm_ural_blast_furnace years = 15 }
+		}
+		if = {
+			limit = { has_character_flag = h29_su_furnace_arms NOT = { has_artifact = ateoe_h29_su_art_zlatoust_etched_blade } }
+			add_artifact = ateoe_h29_su_art_zlatoust_etched_blade
+		}
+		if = {
+			limit = { has_character_flag = h29_su_furnace_trade }
+			scaled_wealth = { value = 0.25 min = 35 max = 140 }
+		}
+		create_character = {
+			name = "Prokopiy"
+			female = no
+			age = 43
+			culture = gorzavodskoy
+			religion = ROOT
+			dynasty = none
+			random_traits = yes
+			attributes = { stewardship = 12 martial = 10 }
+			trait = fortune_builder
+			trait = diligent
+		}
+		clr_character_flag = h29_su_furnace_arms
+		clr_character_flag = h29_su_furnace_trade
+		clr_character_flag = h29_su_furnace_guild
+		clr_character_flag = h29_su_furnace_forced
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_162
+		trigger = { NOT = { has_character_flag = h29_su_furnace_guild } }
+		wealth = 45
+		event_target:h29_su_gorzavod_prov = {
+			add_province_modifier = { name = ateoe_h29_su_pm_ural_blast_furnace years = 10 }
+		}
+		clr_character_flag = h29_su_furnace_arms
+		clr_character_flag = h29_su_furnace_trade
+		clr_character_flag = h29_su_furnace_guild
+		clr_character_flag = h29_su_furnace_forced
+	}
+}
+
+# ============================================================================
+# CULTURE 8: KUZBASS (170-172)
+# ============================================================================
+
+# 170: TP3 - Drive a deep bituminous coking-coal gallery
+character_event = {
+	id = ateoe_h29_su.170
+	title = EVTTITLE_ATEOE_H29_SU_170
+	desc = EVTDESC_ATEOE_H29_SU_170
+	picture = GFX_evt_awu_58_cataclysm_overgrown_ruins
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_170
+		# Double the shifts and skimp on larch roof-props to beat winter
+		wealth = -25
+		set_character_flag = h29_su_kuzbass_rushed
+		character_event = { id = ateoe_h29_su.171 days = 35 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_170
+		# Pay for heavy larch timbering, canary cages, and short shifts
+		wealth = -60
+		set_character_flag = h29_su_kuzbass_shored
+		character_event = { id = ateoe_h29_su.171 days = 45 random = 15 }
+	}
+}
+
+# 171: TP4 - Setback: Firedamp mine fire traps twelve pitmen in Gallery Four
+character_event = {
+	id = ateoe_h29_su.171
+	title = EVTTITLE_ATEOE_H29_SU_171
+	desc = EVTDESC_ATEOE_H29_SU_171
+	picture = GFX_evt_burning_castle_hf
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_171
+		# Flood the upper drift immediately to save the coal seam - sealing the men inside
+		piety = -50
+		set_character_flag = h29_su_kuzbass_sealed
+		any_vassal = {
+			limit = { culture = kuzbass }
+			opinion = { modifier = ateoe_h29_su_op_sealed_the_pit who = ROOT years = 10 }
+		}
+		character_event = { id = ateoe_h29_su.172 days = 40 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_171
+		# Send volunteer rescue shifts with wet wool rags to haul them out first
+		wealth = -35
+		prestige = 30
+		set_character_flag = h29_su_kuzbass_rescued
+		any_vassal = {
+			limit = { culture = kuzbass }
+			opinion = { modifier = ateoe_h29_su_op_pit_brotherhood who = ROOT years = 8 }
+		}
+		character_event = { id = ateoe_h29_su.172 days = 45 random = 15 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_SU_171
+		# Crank hand-bellows to vent gas and dig straight through the hot face
+		random_list = {
+			55 = {
+				modifier = { factor = 1.8 has_character_flag = h29_su_kuzbass_shored }
+				set_character_flag = h29_su_kuzbass_rescued
+				prestige = 40
+			}
+			45 = {
+				modifier = { factor = 1.6 has_character_flag = h29_su_kuzbass_rushed }
+				set_character_flag = h29_su_kuzbass_blew
+				add_trait = wounded
+			}
+		}
+		character_event = { id = ateoe_h29_su.172 days = 40 random = 15 }
+	}
+}
+
+# 172: TP5 - Climax: Smoke clears over the black slag-cone
+character_event = {
+	id = ateoe_h29_su.172
+	title = EVTTITLE_ATEOE_H29_SU_172
+	desc = {
+		trigger = { NOT = { has_character_flag = h29_su_kuzbass_blew } }
+		text = EVTDESC_ATEOE_H29_SU_172_A
+	}
+	desc = {
+		trigger = { has_character_flag = h29_su_kuzbass_blew }
+		text = EVTDESC_ATEOE_H29_SU_172_B
+	}
+	picture = GFX_evt_council_quarrelling
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_172
+		trigger = { NOT = { has_character_flag = h29_su_kuzbass_blew } }
+		event_target:h29_su_kuzbass_prov = {
+			remove_province_modifier = ateoe_h29_su_pm_smoldering_seam
+			add_province_modifier = { name = ateoe_h29_su_pm_kuzbass_coking_pit years = 14 }
+		}
+		if = {
+			limit = { has_character_flag = h29_su_kuzbass_rescued NOT = { has_artifact = ateoe_h29_su_art_kuzbass_safety_lamp } }
+			add_artifact = ateoe_h29_su_art_kuzbass_safety_lamp
+		}
+		if = {
+			limit = { has_character_flag = h29_su_kuzbass_sealed }
+			wealth = 50
+		}
+		clr_character_flag = h29_su_kuzbass_rushed
+		clr_character_flag = h29_su_kuzbass_shored
+		clr_character_flag = h29_su_kuzbass_sealed
+		clr_character_flag = h29_su_kuzbass_rescued
+		clr_character_flag = h29_su_kuzbass_blew
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_172
+		trigger = { has_character_flag = h29_su_kuzbass_blew }
+		event_target:h29_su_kuzbass_prov = {
+			add_province_modifier = { name = ateoe_h29_su_pm_smoldering_seam years = 6 }
+		}
+		clr_character_flag = h29_su_kuzbass_rushed
+		clr_character_flag = h29_su_kuzbass_shored
+		clr_character_flag = h29_su_kuzbass_sealed
+		clr_character_flag = h29_su_kuzbass_rescued
+		clr_character_flag = h29_su_kuzbass_blew
+	}
+}
+
+# ============================================================================
+# CULTURE 9: TSELINNY (180-181)
+# ============================================================================
+
+# 180: Title Decision - Break Virgin Steppe Sod (chernozem vs dust storm)
+character_event = {
+	id = ateoe_h29_su.180
+	title = EVTTITLE_ATEOE_H29_SU_180
+	desc = EVTDESC_ATEOE_H29_SU_180
+	picture = GFX_evt_tribal_lands
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_180
+		# Rip every flat acre under steel gang-plows before rain stops
+		wealth = -25
+		set_character_flag = h29_su_tselinny_deep
+		character_event = { id = ateoe_h29_su.181 days = 55 random = 20 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_180
+		# Leave alternating sod-strips and plant birch shelterbelts
+		wealth = -55
+		set_character_flag = h29_su_tselinny_belts
+		character_event = { id = ateoe_h29_su.181 days = 60 random = 20 }
+	}
+}
+
+# 181: Follow-up - June dry wind from Turgay: Chernaya Burya dust storm or bumper wheat
+character_event = {
+	id = ateoe_h29_su.181
+	title = EVTTITLE_ATEOE_H29_SU_181
+	desc = EVTDESC_ATEOE_H29_SU_181
+	picture = GFX_evt_desert
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_181
+		# Wait out the dry wind and gauge the soil
+		random_list = {
+			60 = {
+				modifier = { factor = 2.2 has_character_flag = h29_su_tselinny_belts }
+				modifier = { factor = 1.4 stewardship = 10 }
+				scaled_wealth = { value = 0.25 min = 35 max = 140 }
+				prestige = 30
+				event_target:h29_su_tselinny_prov = {
+					remove_province_modifier = ateoe_h29_su_pm_dust_bowl_scour
+					add_province_modifier = { name = ateoe_h29_su_pm_virgin_granary years = 12 }
+				}
+			}
+			40 = {
+				modifier = { factor = 1.8 has_character_flag = h29_su_tselinny_deep }
+				event_target:h29_su_tselinny_prov = {
+					add_province_modifier = { name = ateoe_h29_su_pm_dust_bowl_scour years = 5 }
+				}
+				prestige = -20
+			}
+		}
+		clr_character_flag = h29_su_tselinny_deep
+		clr_character_flag = h29_su_tselinny_belts
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_181
+		# Open your reserve silos now to keep the blinded hamlets fed and planted
+		wealth = -35
+		prestige = 20
+		event_target:h29_su_tselinny_prov = {
+			remove_province_modifier = ateoe_h29_su_pm_dust_bowl_scour
+			add_province_modifier = { name = ateoe_h29_su_pm_virgin_granary years = 8 }
+		}
+		clr_character_flag = h29_su_tselinny_deep
+		clr_character_flag = h29_su_tselinny_belts
+	}
+}
+
+# ============================================================================
+# CULTURE 10: YAIK COSSACK (190-191)
+# ============================================================================
+
+# 190: Targetted - Summon the Yaik Krug circle to judge accused vassal/commander
+character_event = {
+	id = ateoe_h29_su.190
+	title = EVTTITLE_ATEOE_H29_SU_190
+	desc = EVTDESC_ATEOE_H29_SU_190
+	picture = GFX_evt_elder_council
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_190
+		# Back the elders: strip their sturgeon pay-share and fine them in silver
+		wealth = 35
+		add_character_modifier = { name = ateoe_h29_su_dm_krug_authority years = 8 }
+		if = {
+			limit = { event_target:h29_su_krug_accused = { is_alive = yes } }
+			event_target:h29_su_krug_accused = {
+				prestige = -35
+				opinion = { modifier = ateoe_h29_su_op_krug_fined who = ROOT years = 8 }
+				if = {
+					limit = { prisoner = yes host = { character = ROOT } }
+					imprison = no
+				}
+			}
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_190
+		# Vouch for their patrol courage and ask the Krug to acquit by shouting vote
+		set_character_flag = h29_su_krug_vouch
+		character_event = { id = ateoe_h29_su.191 days = 15 random = 5 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_SU_190
+		# Put them to the bagrenye winter ice-hole sturgeon ordeal
+		set_character_flag = h29_su_krug_ordeal
+		character_event = { id = ateoe_h29_su.191 days = 15 random = 5 }
+	}
+}
+
+# 191: Follow-up - Shouting vote or Bagrenye winter ice-hook ordeal on the frozen Yaik
+character_event = {
+	id = ateoe_h29_su.191
+	title = EVTTITLE_ATEOE_H29_SU_191
+	desc = {
+		trigger = { has_character_flag = h29_su_krug_vouch }
+		text = EVTDESC_ATEOE_H29_SU_191_A
+	}
+	desc = {
+		trigger = { NOT = { has_character_flag = h29_su_krug_vouch } }
+		text = EVTDESC_ATEOE_H29_SU_191_B
+	}
+	picture = GFX_evt_ateoe_stock_kim_snow_river
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_191
+		trigger = { has_character_flag = h29_su_krug_vouch }
+		random_list = {
+			65 = {
+				modifier = { factor = 1.6 diplomacy = 10 }
+				prestige = 30
+				if = {
+					limit = { event_target:h29_su_krug_accused = { is_alive = yes } }
+					event_target:h29_su_krug_accused = {
+						change_martial = 1
+						opinion = { modifier = ateoe_h29_su_op_krug_acquitted who = ROOT years = 10 }
+						if = {
+							limit = { prisoner = yes host = { character = ROOT } }
+							imprison = no
+						}
+					}
+				}
+			}
+			35 = {
+				# Elders shout you down for playing favorites
+				prestige = -40
+			}
+		}
+		clr_character_flag = h29_su_krug_vouch
+		clr_character_flag = h29_su_krug_ordeal
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_191
+		trigger = { NOT = { has_character_flag = h29_su_krug_vouch } }
+		random_list = {
+			60 = {
+				modifier = { factor = 1.5 event_target:h29_su_krug_accused = { martial = 10 } }
+				prestige = 45
+				add_character_modifier = { name = ateoe_h29_su_dm_krug_authority years = 8 }
+				if = {
+					limit = { event_target:h29_su_krug_accused = { is_alive = yes } }
+					event_target:h29_su_krug_accused = {
+						opinion = { modifier = ateoe_h29_su_op_krug_acquitted who = ROOT years = 10 }
+						if = {
+							limit = { prisoner = yes host = { character = ROOT } }
+							imprison = no
+						}
+					}
+				}
+				capital_scope = {
+					ROOT = {
+						spawn_unit = {
+							province = PREV
+							home = PREV
+							owner = ROOT
+							earmark = ateoe_h29_su_yaik_riders
+							maintenance_multiplier = 0.5
+							reinforces = no
+							cannot_inherit = yes
+							troops = {
+								light_cavalry = { 220 220 }
+							}
+						}
+					}
+				}
+			}
+			40 = {
+				# Plunges through rotten river-ice
+				if = {
+					limit = { event_target:h29_su_krug_accused = { is_alive = yes } }
+					event_target:h29_su_krug_accused = {
+						add_trait = wounded
+						opinion = { modifier = ateoe_h29_su_op_krug_fined who = ROOT years = 8 }
+					}
+				}
+				prestige = -15
+			}
+		}
+		clr_character_flag = h29_su_krug_vouch
+		clr_character_flag = h29_su_krug_ordeal
+	}
+}
+
+# ============================================================================
+# CULTURE 11: KOMI PERMYAK (200-201)
+# ============================================================================
+
+# 200: Title Decision - Carve geometric Pas boundary-marks on Parma spruce trunks
+character_event = {
+	id = ateoe_h29_su.200
+	title = EVTTITLE_ATEOE_H29_SU_200
+	desc = EVTDESC_ATEOE_H29_SU_200
+	picture = GFX_evt_ateoe_stock_parma_pines
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_200
+		# Ratify communal kotyr trap-line rotation
+		set_character_flag = h29_su_permyak_kotyr
+		event_target:h29_su_permyak_prov = {
+			add_province_modifier = { name = ateoe_h29_su_pm_parma_pas_trails years = 12 }
+		}
+		character_event = { id = ateoe_h29_su.201 days = 35 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_200
+		# Reserve the prime marten creeks strictly for your own foresters
+		wealth = 30
+		set_character_flag = h29_su_permyak_lord
+		event_target:h29_su_permyak_prov = {
+			add_province_modifier = { name = ateoe_h29_su_pm_parma_pas_trails years = 8 }
+		}
+		character_event = { id = ateoe_h29_su.201 days = 35 random = 15 }
+	}
+}
+
+# 201: Follow-up - Outsider trapper caught scraping your pas blaze off a pine
+character_event = {
+	id = ateoe_h29_su.201
+	title = EVTTITLE_ATEOE_H29_SU_201
+	desc = EVTDESC_ATEOE_H29_SU_201
+	picture = GFX_evt_mysterious_forest
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_201
+		# Break his skis and seize his marten pelts
+		wealth = 35
+		prestige = 20
+		clr_character_flag = h29_su_permyak_kotyr
+		clr_character_flag = h29_su_permyak_lord
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_201
+		# Fine him three birch-bark tuyes of salted mushrooms and recruit him as trail-guide
+		prestige = 15
+		create_character = {
+			name = "Inva"
+			female = no
+			age = 32
+			culture = komi_permyak
+			religion = ROOT
+			dynasty = none
+			random_traits = yes
+			attributes = { martial = 11 intrigue = 10 }
+			trait = hunter
+		}
+		clr_character_flag = h29_su_permyak_kotyr
+		clr_character_flag = h29_su_permyak_lord
+	}
+}
+
+# ============================================================================
+# CULTURE 12: KOMI ZYRIAN (210-211)
+# ============================================================================
+
+# 210: Dispatch the Permafrost Balok Reindeer Sled-Convoy from Vorkuta
+character_event = {
+	id = ateoe_h29_su.210
+	title = EVTTITLE_ATEOE_H29_SU_210
+	desc = EVTDESC_ATEOE_H29_SU_210
+	picture = GFX_evt_ateoe_stock_deer_march
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_210
+		# Pack Vorkuta coal-sacks and smoked pimy boots for maximum river-post silver
+		set_character_flag = h29_su_zyrian_coal
+		character_event = { id = ateoe_h29_su.211 days = 40 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_210
+		# Load dried venison, birch firewood, and stove-pipes for border garrisons
+		set_character_flag = h29_su_zyrian_supply
+		character_event = { id = ateoe_h29_su.211 days = 40 random = 15 }
+	}
+}
+
+# 211: Follow-up - Whiteout splits the sleds near a frozen creek
+character_event = {
+	id = ateoe_h29_su.211
+	title = EVTTITLE_ATEOE_H29_SU_211
+	desc = EVTDESC_ATEOE_H29_SU_211
+	picture = GFX_evt_ateoe_stock_kim_heavy_snow
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_211
+		# Trust the izhemtsy herders to rope the stray bucks with tynzyan lassos
+		random_list = {
+			65 = {
+				modifier = { factor = 1.5 has_character_flag = h29_su_zyrian_supply }
+				add_character_modifier = { name = ateoe_h29_su_dm_balok_logistics years = 10 }
+				if = {
+					limit = { has_character_flag = h29_su_zyrian_coal }
+					scaled_wealth = { value = 0.30 min = 40 max = 160 }
+				}
+				if = {
+					limit = { has_character_flag = h29_su_zyrian_supply }
+					capital_scope = {
+						ROOT = {
+							spawn_unit = {
+								province = PREV
+								home = PREV
+								owner = ROOT
+								earmark = ateoe_h29_su_zyrian_scouts
+								maintenance_multiplier = 0.5
+								reinforces = no
+								cannot_inherit = yes
+								troops = {
+									light_infantry = { 220 220 }
+									archers = { 120 120 }
+								}
+							}
+						}
+					}
+				}
+			}
+			35 = {
+				# Wolves scatter a coal-sled; compensate the herders
+				wealth = -25
+				prestige = -15
+			}
+		}
+		clr_character_flag = h29_su_zyrian_coal
+		clr_character_flag = h29_su_zyrian_supply
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_211
+		# Cut the trailing coal-sled loose so the lead stove-balok makes camp safely
+		add_character_modifier = { name = ateoe_h29_su_dm_balok_logistics years = 6 }
+		prestige = 15
+		clr_character_flag = h29_su_zyrian_coal
+		clr_character_flag = h29_su_zyrian_supply
+	}
+}
+
+# ============================================================================
+# CULTURE 13: KALASHA (SECULAR) (220-221)
+# ============================================================================
+
+# 220: Press the Valley Walnut & Grape Vintage
+character_event = {
+	id = ateoe_h29_su.220
+	title = EVTTITLE_ATEOE_H29_SU_220
+	desc = EVTDESC_ATEOE_H29_SU_220
+	picture = GFX_evt_awu_35_nature_kashmir_valley
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_220
+		# Seal pitched goat-skins of mountain grape-must for trade across the bridge
+		set_character_flag = h29_su_vintage_trade
+		character_event = { id = ateoe_h29_su.221 days = 30 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_220
+		# Press sweet walnut-oil and keep the wine-skins for winter valley halls
+		add_character_modifier = { name = ateoe_h29_su_dm_chitral_vintage years = 8 }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_su_pm_terrace_vintners years = 10 }
+		}
+	}
+}
+
+# 221: Follow-up - Lowland toll-collectors try to seize wine-skins at the river bridge
+character_event = {
+	id = ateoe_h29_su.221
+	title = EVTTITLE_ATEOE_H29_SU_221
+	desc = EVTDESC_ATEOE_H29_SU_221
+	picture = GFX_evt_merchant_caravan
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_221
+		# Smuggle the skins along the high goat-ledges at night
+		random_list = {
+			60 = {
+				modifier = { factor = 1.5 intrigue = 9 }
+				scaled_wealth = { value = 0.32 min = 45 max = 160 }
+				capital_scope = {
+					add_province_modifier = { name = ateoe_h29_su_pm_terrace_vintners years = 10 }
+				}
+			}
+			40 = {
+				# A mule slips on shale and bursts four wine-skins
+				prestige = -20
+				wealth = 10
+			}
+		}
+		clr_character_flag = h29_su_vintage_trade
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_221
+		# Turn the mules back up-valley and pour the whole vintage for your own clans
+		add_character_modifier = { name = ateoe_h29_su_dm_chitral_vintage years = 8 }
+		any_vassal = {
+			limit = { is_adult = yes }
+			opinion = { modifier = ateoe_h29_su_op_generous_vintage who = ROOT years = 6 }
+		}
+		clr_character_flag = h29_su_vintage_trade
+	}
+}
+
+# ============================================================================
+# CULTURE 14: NURISTANI (230-231)
+# ============================================================================
+
+# 230: Settlement - Bolt a Cantilevered Deodar Gorge-Redoubt
+character_event = {
+	id = ateoe_h29_su.230
+	title = EVTTITLE_ATEOE_H29_SU_230
+	desc = EVTDESC_ATEOE_H29_SU_230
+	picture = GFX_evt_mountaintop_castle_hf
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_230
+		# Interlock nail-free deodar beams and stone boulder-chutes over the mule-track
+		event_target:h29_su_nuristani_prov = {
+			add_province_modifier = { name = ateoe_h29_su_pm_deodar_redoubt years = 14 }
+		}
+		character_event = { id = ateoe_h29_su.231 days = 35 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_230
+		# Cut concealed arrow-slits along the cliff stair and muster gorge-bowmen
+		event_target:h29_su_nuristani_prov = {
+			add_province_modifier = { name = ateoe_h29_su_pm_deodar_redoubt years = 10 }
+		}
+		event_target:h29_su_nuristani_prov = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					home = PREV
+					owner = ROOT
+					earmark = ateoe_h29_su_kunar_bowmen
+					maintenance_multiplier = 0.5
+					reinforces = no
+					cannot_inherit = yes
+					troops = {
+						archers = { 220 220 }
+						light_infantry = { 120 120 }
+					}
+				}
+			}
+		}
+		character_event = { id = ateoe_h29_su.231 days = 35 random = 15 }
+	}
+}
+
+# 231: Follow-up - Neighboring headman blocks the log-chute over watershed cedar
+character_event = {
+	id = ateoe_h29_su.231
+	title = EVTTITLE_ATEOE_H29_SU_231
+	desc = EVTDESC_ATEOE_H29_SU_231
+	picture = GFX_evt_awu_50_siege_kangra_fortress
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_231
+		# Pay him in salt-blocks and carved horn-backed chairs
+		wealth = -25
+		prestige = 20
+		any_vassal = {
+			limit = { culture = nuristani }
+			opinion = { modifier = ateoe_h29_su_op_watershed_pact who = ROOT years = 8 }
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_231
+		# Dare him to climb your new cedar stairs under bow-range
+		prestige = 45
+		random_vassal = {
+			limit = { is_adult = yes }
+			opinion = { modifier = ateoe_h29_su_op_gorge_feud who = ROOT years = 8 }
+		}
+	}
+}
+
+# ============================================================================
+# CULTURE 15: SHINA (240-242)
+# ============================================================================
+
+# 240: TP3 - Call the Rajaki Glacier-Channel & Pass Watch
+character_event = {
+	id = ateoe_h29_su.240
+	title = EVTTITLE_ATEOE_H29_SU_240
+	desc = EVTDESC_ATEOE_H29_SU_240
+	picture = GFX_evt_awu_36_nature_cloudy_mountains
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_240
+		# Put every village household on the hanging kuhl channels before full melt
+		prestige = 15
+		set_character_flag = h29_su_shina_full_gang
+		character_event = { id = ateoe_h29_su.241 days = 35 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_240
+		# Post matchlock scouts on the high scree-pass first and repair flumes after
+		set_character_flag = h29_su_shina_scouts
+		character_event = { id = ateoe_h29_su.241 days = 35 random = 15 }
+	}
+}
+
+# 241: TP4 - Setback: Glacial-lake outburst flood (GLOF) smashes the wooden flume
+character_event = {
+	id = ateoe_h29_su.241
+	title = EVTTITLE_ATEOE_H29_SU_241
+	desc = EVTDESC_ATEOE_H29_SU_241
+	picture = GFX_evt_awu_22_monsoon_deluge_clouds
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_241
+		# Strip your own granary cedar beams and wade into the gravel with the rajaki crews
+		scaled_wealth = { value = -0.15 min = -20 max = -80 }
+		set_character_flag = h29_su_shina_saved
+		random = {
+			chance = 25
+			add_trait = stressed
+		}
+		character_event = { id = ateoe_h29_su.242 days = 40 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_241
+		# Divert the one intact rock-trough to your fort orchards and leave outer terraces dry
+		wealth = 20
+		set_character_flag = h29_su_shina_dry
+		capital_scope = {
+			add_province_modifier = { name = ateoe_h29_su_pm_broken_kuhl years = 5 }
+		}
+		character_event = { id = ateoe_h29_su.242 days = 40 random = 15 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_SU_241
+		# Send matchlock scouts up the scree to lever open a rock spill-trench
+		random_list = {
+			60 = {
+				modifier = { factor = 1.6 has_character_flag = h29_su_shina_scouts }
+				modifier = { factor = 1.4 martial = 10 }
+				set_character_flag = h29_su_shina_saved
+				prestige = 30
+			}
+			40 = {
+				set_character_flag = h29_su_shina_dry
+				capital_scope = {
+					add_province_modifier = { name = ateoe_h29_su_pm_broken_kuhl years = 5 }
+				}
+			}
+		}
+		character_event = { id = ateoe_h29_su.242 days = 40 random = 15 }
+	}
+}
+
+# 242: TP5 - Climax: High-pass polo & Gilgit matchlock salute
+character_event = {
+	id = ateoe_h29_su.242
+	title = EVTTITLE_ATEOE_H29_SU_242
+	desc = {
+		trigger = { has_character_flag = h29_su_shina_saved }
+		text = EVTDESC_ATEOE_H29_SU_242_A
+	}
+	desc = {
+		trigger = { NOT = { has_character_flag = h29_su_shina_saved } }
+		text = EVTDESC_ATEOE_H29_SU_242_B
+	}
+	picture = GFX_evt_awu_18_steppe_kamo_horse_race
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_242
+		trigger = { has_character_flag = h29_su_shina_saved }
+		prestige = 45
+		capital_scope = {
+			remove_province_modifier = ateoe_h29_su_pm_broken_kuhl
+			add_province_modifier = { name = ateoe_h29_su_pm_shina_kuhl_watch years = 12 }
+		}
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_su_art_gilgit_matchlock } }
+			add_artifact = ateoe_h29_su_art_gilgit_matchlock
+		}
+		clr_character_flag = h29_su_shina_full_gang
+		clr_character_flag = h29_su_shina_scouts
+		clr_character_flag = h29_su_shina_saved
+		clr_character_flag = h29_su_shina_dry
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_242
+		trigger = { NOT = { has_character_flag = h29_su_shina_saved } }
+		prestige = -20
+		clr_character_flag = h29_su_shina_full_gang
+		clr_character_flag = h29_su_shina_scouts
+		clr_character_flag = h29_su_shina_saved
+		clr_character_flag = h29_su_shina_dry
+	}
+}
+
+# ============================================================================
+# CULTURE 16: DUNGAN (250-251)
+# ============================================================================
+
+# 250: Settlement - Charter a Bilingual Dungan Bazaar & Lagman Noodle-Row
+character_event = {
+	id = ateoe_h29_su.250
+	title = EVTTITLE_ATEOE_H29_SU_250
+	desc = EVTDESC_ATEOE_H29_SU_250
+	picture = GFX_evt_market
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_250
+		# Rent stalls along the canal to lagman noodle-pullers and chili-dryers
+		prestige = 15
+		character_event = { id = ateoe_h29_su.251 days = 35 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_250
+		# Set up Cyrillic-Shaanxi exchange tables right inside the gate
+		wealth = 20
+		character_event = { id = ateoe_h29_su.251 days = 35 random = 15 }
+	}
+}
+
+# 251: Follow-up - Steelyard brawl over two sets of bilingual account-books
+character_event = {
+	id = ateoe_h29_su.251
+	title = EVTTITLE_ATEOE_H29_SU_251
+	desc = EVTDESC_ATEOE_H29_SU_251
+	picture = GFX_evt_courtiers_talking
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_251
+		# Hang one stamped iron weight-beam over the gate and swear bilingual clerks
+		event_target:h29_su_dungan_prov = {
+			add_province_modifier = { name = ateoe_h29_su_pm_dungan_bazaar years = 12 }
+		}
+		create_character = {
+			name = "Alimjan"
+			female = no
+			age = 35
+			culture = dungan
+			religion = ROOT
+			dynasty = none
+			random_traits = yes
+			attributes = { stewardship = 13 diplomacy = 10 }
+			trait = thrifty_clerk
+			trait = just
+		}
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_251
+		# Pocket the factor's hush-silver and leave the brass steelyard alone
+		scaled_wealth = { value = 0.25 min = 35 max = 120 }
+		event_target:h29_su_dungan_prov = {
+			add_province_modifier = { name = ateoe_h29_su_pm_rigged_steelyard years = 8 }
+		}
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_SU_251
+		# Sit both crews down over cold ashlyanfu noodles and waive a week's rent
+		wealth = -15
+		prestige = 25
+		event_target:h29_su_dungan_prov = {
+			add_province_modifier = { name = ateoe_h29_su_pm_dungan_bazaar years = 10 }
+		}
+		any_vassal = {
+			limit = { is_adult = yes }
+			opinion = { modifier = ateoe_h29_su_op_dungan_table who = ROOT years = 6 }
+		}
+	}
+}
+
+# ============================================================================
+# CULTURE 17: TARA TATAR (260-262)
+# ============================================================================
+
+# 260: TP3 - Launch the Irtysh Winter Fur-Hunt into the cedar swamps
+character_event = {
+	id = ateoe_h29_su.260
+	title = EVTTITLE_ATEOE_H29_SU_260
+	desc = EVTDESC_ATEOE_H29_SU_260
+	picture = GFX_evt_awu_54_siberia_taiga_winter
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_260
+		# Share pelts under yurt adat custom with village ski-hunters
+		set_character_flag = h29_su_tara_adat
+		prestige = 15
+		character_event = { id = ateoe_h29_su.261 days = 30 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_260
+		# Contract Bukharan fur-factors for iron spring-traps and a heavier cut
+		wealth = -20
+		set_character_flag = h29_su_tara_factors
+		character_event = { id = ateoe_h29_su.261 days = 30 random = 15 }
+	}
+}
+
+# 261: TP4 - Setback: Looted zimovye hut and snare-thieves on the frozen bend
+character_event = {
+	id = ateoe_h29_su.261
+	title = EVTTITLE_ATEOE_H29_SU_261
+	desc = EVTDESC_ATEOE_H29_SU_261
+	picture = GFX_evt_hunting_scene
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_261
+		# Track the snare-thieves on cedar skis and demand adat restitution at bowpoint
+		random_list = {
+			60 = {
+				modifier = { factor = 1.5 martial = 10 }
+				set_character_flag = h29_su_tara_rich
+				prestige = 35
+			}
+			40 = {
+				set_character_flag = h29_su_tara_lean
+				add_trait = wounded
+			}
+		}
+		character_event = { id = ateoe_h29_su.262 days = 35 random = 15 }
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_261
+		# Leave dry salt and rye-biscuit by the smashed hut and swing wide around the ice-heave
+		piety = 30
+		set_character_flag = h29_su_tara_lean
+		character_event = { id = ateoe_h29_su.262 days = 35 random = 15 }
+	}
+	option = {
+		name = EVTOPTC_ATEOE_H29_SU_261
+		# Buy the rival band's entire sable sled with silver clasps on the spot
+		scaled_wealth = { value = -0.15 min = -25 max = -85 }
+		set_character_flag = h29_su_tara_rich
+		set_character_flag = h29_su_tara_tracker
+		character_event = { id = ateoe_h29_su.262 days = 35 random = 15 }
+	}
+}
+
+# 262: TP5 - Climax: Sleds creak back through Tara's timber gates
+character_event = {
+	id = ateoe_h29_su.262
+	title = EVTTITLE_ATEOE_H29_SU_262
+	desc = {
+		trigger = { has_character_flag = h29_su_tara_rich }
+		text = EVTDESC_ATEOE_H29_SU_262_A
+	}
+	desc = {
+		trigger = { NOT = { has_character_flag = h29_su_tara_rich } }
+		text = EVTDESC_ATEOE_H29_SU_262_B
+	}
+	picture = GFX_evt_awu_19_steppe_korea_hunting
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ATEOE_H29_SU_262
+		trigger = { has_character_flag = h29_su_tara_rich }
+		scaled_wealth = { value = 0.35 min = 45 max = 190 }
+		add_character_modifier = { name = ateoe_h29_su_dm_tara_fur_factor years = 8 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_h29_su_art_tara_sable_tulup } }
+			add_artifact = ateoe_h29_su_art_tara_sable_tulup
+		}
+		if = {
+			limit = { has_character_flag = h29_su_tara_tracker }
+			create_character = {
+				name = "Bukhar"
+				female = no
+				age = 33
+				culture = tara_tatar
+				religion = ROOT
+				dynasty = none
+				random_traits = yes
+				attributes = { martial = 12 intrigue = 10 stewardship = 9 }
+				trait = hunter
+			}
+		}
+		clr_character_flag = h29_su_tara_adat
+		clr_character_flag = h29_su_tara_factors
+		clr_character_flag = h29_su_tara_rich
+		clr_character_flag = h29_su_tara_lean
+		clr_character_flag = h29_su_tara_tracker
+	}
+	option = {
+		name = EVTOPTB_ATEOE_H29_SU_262
+		trigger = { NOT = { has_character_flag = h29_su_tara_rich } }
+		wealth = 25
+		prestige = 15
+		clr_character_flag = h29_su_tara_adat
+		clr_character_flag = h29_su_tara_factors
+		clr_character_flag = h29_su_tara_rich
+		clr_character_flag = h29_su_tara_lean
+		clr_character_flag = h29_su_tara_tracker
+	}
+}

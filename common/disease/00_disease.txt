@@ -1,0 +1,6722 @@
+# Clean-room CK2 Vanilla + submod edits (disease/00_disease.txt) for A World Unmade
+
+bubonic_plague = {
+	contagiousness = 0.52
+	outbreak_chance = 0.01
+	effect = {
+		city_tax_modifier = -0.80
+		supply_limit = -4
+		max_attrition = 0.06
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 4
+	tooltip = BUBONIC_PLAGUE_INFO
+	months = 28
+	trait = has_bubonic_plague
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_bubonic_plague
+					has_character_modifier = ateoe_epi_immune_plague
+					trait = has_bubonic_plague
+				}
+			}
+			random_list = {
+				28 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 0.70
+						location = {
+							hospital_has_building = ateoe_hosp_mask_workshop_1
+						}
+					}
+					modifier = {
+						factor = 0.72
+						OR = {
+							primary_title = {
+								has_law = sanitary_law_2
+							}
+							top_liege = {
+								primary_title = {
+									has_law = sanitary_law_2
+								}
+							}
+						}
+					}
+					modifier = {
+						factor = 0.80
+						has_character_modifier = ateoe_epi_congress_masks
+					}
+					modifier = {
+						factor = 1.50
+						has_global_flag = ateoe_tarbagan_pneumonic_wave
+						ateoe_epi_has_respiratory_mask_trigger = no
+					}
+					modifier = {
+						factor = 0.72
+						has_global_flag = ateoe_tarbagan_pneumonic_wave
+						location = {
+							hospital_has_building = ateoe_hosp_mask_workshop_1
+						}
+					}
+					modifier = {
+						factor = 0.76
+						has_global_flag = ateoe_tarbagan_pneumonic_wave
+						OR = {
+							primary_title = {
+								has_law = sanitary_law_2
+							}
+							top_liege = {
+								primary_title = {
+									has_law = sanitary_law_2
+								}
+							}
+						}
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_bubonic_plague
+					set_character_flag = developing_illness
+					character_event = {
+						id = RIP.5012
+					}
+				}
+				72 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		if = {
+			limit = {
+				NOT = {
+					has_global_flag = black_death_happened
+				}
+			}
+			set_global_flag = black_death_happened
+			set_global_flag = ateoe_tarbagan_wave1_started
+		}
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = RIP.10000
+		}
+		province_event = {
+			id = RIP.10005
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = yes
+	color = { 40 35 45 }
+	major = yes
+	disease_gfx = disease_gfx_bubonic_plague
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3345.1.1
+		outbreak_chance = 0.008
+		can_outbreak = {
+			has_game_rule = {
+				name = epidemics
+				value = dynamic
+			}
+			total_years_played = 120
+			NOT = {
+				has_global_flag = black_death_happened
+			}
+		}
+		months = 72
+		province_infection_duration = 30
+		min_nb_province = 2
+		max_nb_province = 18
+		one_only = yes
+		outbreak_scenario = {
+			chance = 0.35
+			start_provinces = { 1457 2029 }
+			excluded_regions = { custom_historical_plague_free_zone }
+		}
+		outbreak_scenario = {
+			chance = 0.25
+			start_provinces = { 2023 2027 }
+			excluded_regions = { custom_historical_plague_free_zone custom_tibet }
+		}
+		outbreak_scenario = {
+			chance = 0.25
+			start_provinces = { 1035 983 }
+			excluded_regions = { custom_historical_plague_free_zone custom_arctic_siberia }
+		}
+		outbreak_scenario = {
+			chance = 0.15
+			start_provinces = { 869 1457 }
+			excluded_regions = { custom_historical_plague_free_zone custom_papua_melanesia }
+		}
+	}
+	timeperiod = {
+		start_date = 3095.1.1
+		end_date = 3345.1.1
+		outbreak_chance = 0.009
+		can_outbreak = {
+			has_game_rule = {
+				name = epidemics
+				value = delayed_dynamic
+			}
+			total_years_played = 25
+			NOT = {
+				has_global_flag = black_death_happened
+			}
+		}
+		months = 72
+		province_infection_duration = 30
+		min_nb_province = 2
+		max_nb_province = 18
+		one_only = yes
+		outbreak_scenario = {
+			chance = 0.35
+			start_provinces = { 1457 2029 }
+			excluded_regions = { custom_historical_plague_free_zone }
+		}
+		outbreak_scenario = {
+			chance = 0.25
+			start_provinces = { 2023 2027 }
+			excluded_regions = { custom_historical_plague_free_zone custom_tibet }
+		}
+		outbreak_scenario = {
+			chance = 0.25
+			start_provinces = { 1035 983 }
+			excluded_regions = { custom_historical_plague_free_zone custom_arctic_siberia }
+		}
+		outbreak_scenario = {
+			chance = 0.15
+			start_provinces = { 869 1457 }
+			excluded_regions = { custom_historical_plague_free_zone custom_papua_melanesia }
+		}
+	}
+	timeperiod = {
+		start_date = 3130.1.1
+		end_date = 3394.1.1
+		outbreak_chance = 1
+		can_outbreak = {
+			has_game_rule = {
+				name = epidemics
+				value = historical
+			}
+			NOT = {
+				has_global_flag = black_death_happened
+			}
+		}
+		months = 72
+		province_infection_duration = 32
+		min_nb_province = 2
+		max_nb_province = 20
+		one_only = yes
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 1457 2029 }
+			excluded_regions = { custom_historical_plague_free_zone }
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.25
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = epidemics
+					value = off
+				}
+			}
+			has_game_rule = {
+				name = ateoe_pandemic_waves
+				value = multiwave
+			}
+			has_global_flag = ateoe_tarbagan_pneumonic_wave
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				month = 10
+				NOT = {
+					month = 2
+				}
+			}
+		}
+		months = 16
+		province_infection_duration = 16
+		max_total_provinces = 85
+		min_nb_province = 2
+		max_nb_province = 10
+		one_only = yes
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 1457 869 2029 2023 }
+			excluded_regions = {
+				custom_historical_plague_free_zone
+				custom_australasia_tropics
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3045.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0018
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = epidemics
+					value = off
+				}
+			}
+			had_global_flag = {
+				flag = black_death_happened
+				days = 16425
+			}
+		}
+		months = 22
+		province_infection_duration = 24
+		max_total_provinces = 42
+		min_nb_province = 1
+		max_nb_province = 8
+		one_only = no
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0012
+		can_outbreak = {
+			has_game_rule = {
+				name = epidemics
+				value = deadly
+			}
+			total_years_played = 15
+		}
+		months = 42
+		province_infection_duration = 30
+		min_nb_province = 2
+		max_nb_province = 16
+		one_only = no
+	}
+}
+
+great_pacific_grippe = {
+	contagiousness = 0.56
+	outbreak_chance = 0.008
+	effect = {
+		city_tax_modifier = -0.65
+		local_tax_modifier = -0.35
+		supply_limit = -3
+		max_attrition = 0.06
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 5
+	tooltip = GREAT_PACIFIC_GRIPPE_INFO
+	months = 24
+	trait = ateoe_has_pacific_grippe
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_pacific_grippe
+					has_character_modifier = ateoe_epi_immune_grippe
+					trait = ateoe_has_pacific_grippe
+				}
+			}
+			random_list = {
+				26 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 0.70
+						location = {
+							hospital_has_building = ateoe_hosp_mask_workshop_1
+						}
+					}
+					modifier = {
+						factor = 0.72
+						OR = {
+							primary_title = {
+								has_law = sanitary_law_2
+							}
+							top_liege = {
+								primary_title = {
+									has_law = sanitary_law_2
+								}
+							}
+						}
+					}
+					modifier = {
+						factor = 0.80
+						has_character_modifier = ateoe_epi_congress_masks
+					}
+					modifier = {
+						factor = 2.0
+						has_game_rule = {
+							name = ateoe_virgin_soil_pacific
+							value = historical
+						}
+						ateoe_epi_is_virgin_soil_culture_trigger = yes
+						location = {
+							has_province_flag = ateoe_virgin_soil_zone
+						}
+					}
+					modifier = {
+						factor = 1.45
+						has_global_flag = ateoe_grippe_autumn_wave
+						age = 16
+						NOT = {
+							age = 41
+						}
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_pacific_grippe
+					set_character_flag = developing_illness
+					character_event = {
+						id = ateoe_epi.20
+					}
+				}
+				74 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+		province_event = {
+			id = ateoe_epi.2
+		}
+	}
+	always_get_message = yes
+	color = { 178 216 232 }
+	major = yes
+	disease_gfx = disease_gfx_measles
+	timeperiod = {
+		start_date = 3155.1.1
+		end_date = 3375.1.1
+		outbreak_chance = 0.008
+		can_outbreak = {
+			OR = {
+				has_game_rule = {
+					name = epidemics
+					value = dynamic
+				}
+				has_game_rule = {
+					name = epidemics
+					value = delayed_dynamic
+				}
+			}
+			had_global_flag = {
+				flag = black_death_happened
+				days = 21900
+			}
+			NOT = {
+				has_global_flag = ateoe_epi_grippe_happened
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 2
+					NOT = {
+						month = 5
+					}
+				}
+			}
+		}
+		months = 72
+		province_infection_duration = 20
+		spread_through_water = yes
+		min_nb_province = 2
+		max_nb_province = 18
+		one_only = yes
+		outbreak_scenario = {
+			chance = 0.35
+			start_provinces = { 2358 389 }
+		}
+		outbreak_scenario = {
+			chance = 0.35
+			start_provinces = { 1013 202 }
+		}
+		outbreak_scenario = {
+			chance = 0.30
+			start_provinces = { 121 1081 }
+		}
+	}
+	timeperiod = {
+		start_date = 3235.1.1
+		end_date = 3394.1.1
+		outbreak_chance = 1
+		can_outbreak = {
+			has_game_rule = {
+				name = epidemics
+				value = historical
+			}
+			NOT = {
+				has_global_flag = ateoe_epi_grippe_happened
+			}
+		}
+		months = 72
+		province_infection_duration = 22
+		spread_through_water = yes
+		min_nb_province = 2
+		max_nb_province = 20
+		one_only = yes
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2358 389 1013 }
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.25
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = epidemics
+					value = off
+				}
+			}
+			has_game_rule = {
+				name = ateoe_pandemic_waves
+				value = multiwave
+			}
+			has_global_flag = ateoe_grippe_autumn_wave
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				month = 9
+				NOT = {
+					month = 2
+				}
+			}
+		}
+		months = 16
+		province_infection_duration = 16
+		max_total_provinces = 90
+		spread_through_water = yes
+		min_nb_province = 2
+		max_nb_province = 12
+		one_only = yes
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 389 121 202 1081 973 }
+		}
+	}
+	timeperiod = {
+		start_date = 3030.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.001
+		can_outbreak = {
+			has_game_rule = {
+				name = epidemics
+				value = deadly
+			}
+			total_years_played = 30
+		}
+		months = 36
+		province_infection_duration = 24
+		spread_through_water = yes
+		min_nb_province = 2
+		max_nb_province = 15
+		one_only = no
+	}
+}
+
+ganges_great_cholera = {
+	contagiousness = 0.50
+	outbreak_chance = 0.008
+	effect = {
+		city_tax_modifier = -0.65
+		local_tax_modifier = -0.35
+		supply_limit = -4
+		max_attrition = 0.07
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 2
+	tooltip = GANGES_GREAT_CHOLERA_INFO
+	months = 22
+	trait = ateoe_has_ganges_cholera
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_ganges_cholera
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = ateoe_has_ganges_cholera
+				}
+			}
+			random_list = {
+				25 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 1.35
+						location = {
+							OR = {
+								has_province_modifier = ateoe_ds_flood
+								has_province_modifier = typhoon_flooded_farmland
+							}
+						}
+					}
+					modifier = {
+						factor = 0.70
+						location = {
+							has_province_modifier = ateoe_epi_pilgrim_screening
+						}
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_ganges_cholera
+					set_character_flag = developing_illness
+					character_event = {
+						id = ateoe_epi.500
+					}
+				}
+				75 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+		province_event = {
+			id = ateoe_epi.4
+		}
+	}
+	always_get_message = yes
+	color = { 34 128 148 }
+	major = yes
+	disease_gfx = disease_gfx_typhoid_fever
+	timeperiod = {
+		start_date = 3050.1.1
+		end_date = 3355.1.1
+		outbreak_chance = 0.009
+		can_outbreak = {
+			OR = {
+				has_game_rule = {
+					name = epidemics
+					value = dynamic
+				}
+				has_game_rule = {
+					name = epidemics
+					value = delayed_dynamic
+				}
+			}
+			total_years_played = 55
+			NOT = {
+				has_global_flag = ateoe_epi_ganges_happened
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 10
+					}
+					has_global_flag = ateoe_clim_strong_monsoon
+				}
+			}
+		}
+		months = 72
+		province_infection_duration = 24
+		spread_through_water = yes
+		min_nb_province = 2
+		max_nb_province = 16
+		one_only = yes
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2358 2362 1278 2367 2365 }
+			excluded_regions = { custom_siberia_far_east custom_arctic_siberia custom_tibet }
+		}
+	}
+	timeperiod = {
+		start_date = 3080.1.1
+		end_date = 3394.1.1
+		outbreak_chance = 1
+		can_outbreak = {
+			has_game_rule = {
+				name = epidemics
+				value = historical
+			}
+			NOT = {
+				has_global_flag = ateoe_epi_ganges_happened
+			}
+		}
+		months = 72
+		province_infection_duration = 26
+		spread_through_water = yes
+		min_nb_province = 2
+		max_nb_province = 18
+		one_only = yes
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2358 2362 1278 }
+			excluded_regions = { custom_siberia_far_east custom_arctic_siberia custom_tibet }
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.25
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = epidemics
+					value = off
+				}
+			}
+			has_game_rule = {
+				name = ateoe_pandemic_waves
+				value = multiwave
+			}
+			has_global_flag = ateoe_ganges_maritime_wave
+		}
+		months = 16
+		province_infection_duration = 16
+		max_total_provinces = 75
+		spread_through_water = yes
+		min_nb_province = 2
+		max_nb_province = 10
+		one_only = yes
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 389 445 202 983 121 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3065.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0016
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = epidemics
+					value = off
+				}
+			}
+			had_global_flag = {
+				flag = ateoe_epi_ganges_happened
+				days = 16425
+			}
+		}
+		months = 18
+		province_infection_duration = 20
+		max_total_provinces = 38
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 6
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2358 2362 1278 389 }
+			excluded_regions = { custom_siberia_far_east custom_arctic_siberia custom_tibet }
+		}
+	}
+	timeperiod = {
+		start_date = 3015.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.001
+		can_outbreak = {
+			has_game_rule = {
+				name = epidemics
+				value = deadly
+			}
+			total_years_played = 20
+		}
+		months = 30
+		province_infection_duration = 24
+		spread_through_water = yes
+		min_nb_province = 2
+		max_nb_province = 14
+		one_only = no
+	}
+}
+
+tuberculosis = {
+	contagiousness = 0.23
+	outbreak_chance = 0.0028
+	effect = {
+		local_tax_modifier = -0.25
+		supply_limit = -2
+		max_attrition = 0.05
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 1
+	tooltip = TUBERCULOSIS_INFO
+	months = 28
+	trait = has_tuberculosis
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_tuberculosis
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = has_tuberculosis
+				}
+			}
+			random_list = {
+				11 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 0.70
+						location = {
+							hospital_has_building = ateoe_hosp_mask_workshop_1
+						}
+					}
+					modifier = {
+						factor = 0.72
+						OR = {
+							primary_title = {
+								has_law = sanitary_law_2
+							}
+							top_liege = {
+								primary_title = {
+									has_law = sanitary_law_2
+								}
+							}
+						}
+					}
+					modifier = {
+						factor = 0.80
+						has_character_modifier = ateoe_epi_congress_masks
+					}
+					modifier = {
+						factor = 1.6
+						location = {
+							OR = {
+								has_province_modifier = ateoe_ash_plague
+								has_province_modifier = ateoe_ash_famine
+							}
+						}
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_tuberculosis
+					set_character_flag = developing_illness
+					character_event = {
+						id = RIP.5015
+					}
+				}
+				89 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 84 171 176 }
+	disease_gfx = disease_gfx_tuberculosis
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0035
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+		}
+		max_total_provinces = 7
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 1779 1923 53 88 758 445 }
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0028
+		max_total_provinces = 24
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 1779 1923 53 88 758 445 }
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00182
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+		}
+		max_total_provinces = 24
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 1779 1923 53 88 758 445 }
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0012
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+		}
+		max_total_provinces = 52
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 1779 1923 53 88 758 445 }
+		}
+	}
+}
+
+typhoid_fever = {
+	contagiousness = 0.27
+	outbreak_chance = 0.003
+	effect = {
+		local_tax_modifier = -0.30
+		supply_limit = -3
+		max_attrition = 0.05
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 2
+	tooltip = TYPHOID_FEVER_INFO
+	months = 22
+	trait = has_typhoid_fever
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_typhoid_fever
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = has_typhoid_fever
+				}
+			}
+			random_list = {
+				11 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 1.35
+						location = {
+							OR = {
+								has_province_modifier = ateoe_ds_flood
+								has_province_modifier = typhoon_flooded_farmland
+							}
+						}
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_typhoid_fever
+					set_character_flag = developing_illness
+					character_event = {
+						id = RIP.5016
+					}
+				}
+				89 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 45 148 118 }
+	disease_gfx = disease_gfx_typhoid_fever
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0038
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 8
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				2362
+				2358
+				1278
+				193
+				778
+				136
+				910
+			}
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.003
+		can_outbreak = {
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 26
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				2362
+				2358
+				1278
+				193
+				778
+				136
+				910
+			}
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00195
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 26
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				2362
+				2358
+				1278
+				193
+				778
+				136
+				910
+			}
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0013
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 56
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				2362
+				2358
+				1278
+				193
+				778
+				136
+				910
+			}
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00345
+		can_outbreak = {
+			has_game_rule = {
+				name = ateoe_epidemic_seasonality
+				value = realistic
+			}
+			has_global_flag = ateoe_clim_strong_monsoon
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 56
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				2362
+				2358
+				1278
+				193
+				778
+				136
+				910
+			}
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+			}
+		}
+	}
+}
+
+typhus = {
+	contagiousness = 0.26
+	outbreak_chance = 0.0028
+	effect = {
+		city_tax_modifier = -0.35
+		local_tax_modifier = -0.25
+		supply_limit = -2
+		max_attrition = 0.06
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 3
+	tooltip = TYPHUS_INFO
+	months = 20
+	trait = has_typhus
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_typhus
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = has_typhus
+				}
+			}
+			random_list = {
+				11 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 1.35
+						location = {
+							OR = {
+								port = yes
+								has_trade_post = yes
+							}
+						}
+					}
+					modifier = {
+						factor = 1.25
+						has_global_flag = ateoe_clim_el_nino
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_typhus
+					set_character_flag = developing_illness
+					character_event = {
+						id = RIP.5017
+					}
+				}
+				89 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 204 112 42 }
+	disease_gfx = disease_gfx_typhus
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0036
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 4
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 8
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 202 389 445 462 606 672 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_hokkaido
+				custom_dongbei
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0028
+		can_outbreak = {
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 4
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 26
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 202 389 445 462 606 672 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_hokkaido
+				custom_dongbei
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00182
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 4
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 26
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 202 389 445 462 606 672 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_hokkaido
+				custom_dongbei
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0012
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 4
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 54
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 202 389 445 462 606 672 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_hokkaido
+				custom_dongbei
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00322
+		can_outbreak = {
+			has_game_rule = {
+				name = ateoe_epidemic_seasonality
+				value = realistic
+			}
+			has_global_flag = ateoe_clim_el_nino
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 4
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 54
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 202 389 445 462 606 672 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_hokkaido
+				custom_dongbei
+			}
+		}
+	}
+}
+
+measles = {
+	contagiousness = 0.26
+	outbreak_chance = 0.0026
+	effect = {
+		local_tax_modifier = -0.20
+		supply_limit = -2
+		max_attrition = 0.04
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 5
+	tooltip = MEASLES_INFO
+	months = 20
+	trait = has_measles
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_measles
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = has_measles
+				}
+			}
+			random_list = {
+				11 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 0.70
+						location = {
+							hospital_has_building = ateoe_hosp_mask_workshop_1
+						}
+					}
+					modifier = {
+						factor = 0.72
+						OR = {
+							primary_title = {
+								has_law = sanitary_law_2
+							}
+							top_liege = {
+								primary_title = {
+									has_law = sanitary_law_2
+								}
+							}
+						}
+					}
+					modifier = {
+						factor = 0.80
+						has_character_modifier = ateoe_epi_congress_masks
+					}
+					modifier = {
+						factor = 2.0
+						has_game_rule = {
+							name = ateoe_virgin_soil_pacific
+							value = historical
+						}
+						ateoe_epi_is_virgin_soil_culture_trigger = yes
+						location = {
+							has_province_flag = ateoe_virgin_soil_zone
+						}
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_measles
+					set_character_flag = developing_illness
+					character_event = {
+						id = RIP.5018
+					}
+				}
+				89 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 214 68 96 }
+	disease_gfx = disease_gfx_measles
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0034
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+		}
+		max_total_provinces = 7
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 121 989 775 983 235 }
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0026
+		max_total_provinces = 24
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 121 989 775 983 235 }
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00169
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+		}
+		max_total_provinces = 24
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 121 989 775 983 235 }
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0011
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+		}
+		max_total_provinces = 50
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 121 989 775 983 235 }
+		}
+	}
+}
+
+small_pox = {
+	contagiousness = 0.26
+	outbreak_chance = 0.0026
+	effect = {
+		city_tax_modifier = -0.35
+		supply_limit = -3
+		max_attrition = 0.05
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 6
+	tooltip = SMALL_POX_INFO
+	months = 22
+	trait = has_small_pox
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_small_pox
+					has_character_modifier = ateoe_epi_immune_pox
+					trait = has_small_pox
+					has_character_flag = immune_smallpox
+					trait = ateoe_variolated
+				}
+			}
+			random_list = {
+				11 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 0.70
+						location = {
+							hospital_has_building = ateoe_hosp_mask_workshop_1
+						}
+					}
+					modifier = {
+						factor = 0.72
+						OR = {
+							primary_title = {
+								has_law = sanitary_law_2
+							}
+							top_liege = {
+								primary_title = {
+									has_law = sanitary_law_2
+								}
+							}
+						}
+					}
+					modifier = {
+						factor = 0.80
+						has_character_modifier = ateoe_epi_congress_masks
+					}
+					modifier = {
+						factor = 2.0
+						has_game_rule = {
+							name = ateoe_virgin_soil_pacific
+							value = historical
+						}
+						ateoe_epi_is_virgin_soil_culture_trigger = yes
+						location = {
+							has_province_flag = ateoe_virgin_soil_zone
+						}
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_smallpox
+					set_character_flag = developing_illness
+					character_event = {
+						id = RIP.5019
+					}
+				}
+				89 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 186 150 54 }
+	disease_gfx = disease_gfx_small_pox
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0032
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+		}
+		max_total_provinces = 8
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 989 1013 389 445 202 121 }
+			excluded_regions = { custom_tibet custom_siberia_far_east }
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0026
+		max_total_provinces = 26
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 989 1013 389 445 202 121 }
+			excluded_regions = { custom_tibet custom_siberia_far_east }
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00169
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+		}
+		max_total_provinces = 26
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 989 1013 389 445 202 121 }
+			excluded_regions = { custom_tibet custom_siberia_far_east }
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0012
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+		}
+		max_total_provinces = 54
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 989 1013 389 445 202 121 }
+			excluded_regions = { custom_tibet custom_siberia_far_east }
+		}
+	}
+}
+
+syphilis = {
+	contagiousness = 0.2
+	outbreak_chance = 0.0018
+	effect = {
+		city_tax_modifier = -0.25
+		supply_limit = -2
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 6
+	tooltip = SYPHILIS_INFO
+	months = 24
+	trait = has_aztec_disease
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_aztec_disease
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = has_aztec_disease
+				}
+			}
+			random_list = {
+				11 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_aztec_disease
+					set_character_flag = developing_illness
+					character_event = {
+						id = RIP.5019
+					}
+				}
+				89 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 145 52 128 }
+	disease_gfx = disease_gfx_syphilis
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0022
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			year = 3015
+		}
+		max_total_provinces = 6
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 202 989 389 121 445 }
+			excluded_regions = {
+				custom_tibet
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0018
+		can_outbreak = {
+			year = 3015
+		}
+		max_total_provinces = 18
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 202 989 389 121 445 }
+			excluded_regions = {
+				custom_tibet
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00117
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+			year = 3015
+		}
+		max_total_provinces = 18
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 202 989 389 121 445 }
+			excluded_regions = {
+				custom_tibet
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0008
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			year = 3015
+		}
+		max_total_provinces = 36
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 202 989 389 121 445 }
+			excluded_regions = {
+				custom_tibet
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+			}
+		}
+	}
+}
+
+dancing_plague = {
+	contagiousness = 0.03
+	outbreak_chance = 0.0005
+	effect = {
+		local_tax_modifier = -0.15
+		local_revolt_risk = 0.02
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = { }
+	icon = 7
+	tooltip = DANCING_PLAGUE_INFO
+	months = 14
+	trait = dancing_plague
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOT = {
+					trait = dancing_plague
+				}
+				NOT = {
+					has_character_flag = immune_dancing_plague
+				}
+			}
+			random_list = {
+				6 = {
+					character_event = {
+						id = RIP.4002
+					}
+				}
+				94 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.4000
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = yes
+	color = { 242 186 48 }
+	disease_gfx = disease_gfx_dancing_plague
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0005
+		can_outbreak = {
+			has_dlc = "Reapers"
+		}
+		max_total_provinces = 8
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			excluded_regions = { custom_siberia_far_east custom_steppe_inner_asia }
+		}
+	}
+}
+
+monsoon_malaria = {
+	contagiousness = 0.25
+	outbreak_chance = 0.0028
+	effect = {
+		local_tax_modifier = -0.18
+		supply_limit = -4
+		max_attrition = 0.09
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 2
+	tooltip = MONSOON_MALARIA_INFO
+	months = 24
+	trait = ateoe_has_monsoon_malaria
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_monsoon_malaria
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = ateoe_has_monsoon_malaria
+				}
+			}
+			random_list = {
+				13 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 0.45
+						trait = ateoe_malarial_spleen
+					}
+					modifier = {
+						factor = 0.50
+						location = {
+							has_province_modifier = ateoe_epi_cinchona_estates
+						}
+					}
+					modifier = {
+						factor = 0.70
+						OR = {
+							culture_group = indo_aryan_group
+							culture_group = dravidian_group
+							culture_group = burmic
+							culture_group = malayan
+							culture_group = nusantaran
+							culture_group = papuan
+							culture_group = melanesian
+						}
+					}
+					modifier = {
+						factor = 1.50
+						OR = {
+							culture_group = siberian
+							culture_group = sibero_turkic
+							culture_group = dal_nevostochnyy
+							culture_group = mongol
+							culture_group = tungusic
+							culture_group = tibetan
+							culture_group = japonic
+							culture_group = korean
+						}
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_monsoon_malaria
+					set_character_flag = developing_illness
+					character_event = {
+						id = ateoe_epi.501
+					}
+				}
+				87 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 108 156 58 }
+	disease_gfx = disease_gfx_typhus
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0034
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 11
+					}
+				}
+			}
+		}
+		max_total_provinces = 8
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				2348
+				2351
+				944
+				606
+				1081
+				672
+				2365
+			}
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_hokkaido
+				custom_dongbei
+				custom_korea
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0028
+		can_outbreak = {
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 11
+					}
+				}
+			}
+		}
+		max_total_provinces = 26
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				2348
+				2351
+				944
+				606
+				1081
+				672
+				2365
+			}
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_hokkaido
+				custom_dongbei
+				custom_korea
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00182
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 11
+					}
+				}
+			}
+		}
+		max_total_provinces = 26
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				2348
+				2351
+				944
+				606
+				1081
+				672
+				2365
+			}
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_hokkaido
+				custom_dongbei
+				custom_korea
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0012
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 11
+					}
+				}
+			}
+		}
+		max_total_provinces = 48
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				2348
+				2351
+				944
+				606
+				1081
+				672
+				2365
+			}
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_hokkaido
+				custom_dongbei
+				custom_korea
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00322
+		can_outbreak = {
+			has_game_rule = {
+				name = ateoe_epidemic_seasonality
+				value = realistic
+			}
+			has_global_flag = ateoe_clim_strong_monsoon
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 11
+					}
+				}
+			}
+		}
+		max_total_provinces = 48
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				2348
+				2351
+				944
+				606
+				1081
+				672
+				2365
+			}
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_hokkaido
+				custom_dongbei
+				custom_korea
+			}
+		}
+	}
+}
+
+siberian_louse_typhus = {
+	contagiousness = 0.24
+	outbreak_chance = 0.0026
+	effect = {
+		local_tax_modifier = -0.30
+		supply_limit = -4
+		max_attrition = 0.08
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 3
+	tooltip = SIBERIAN_LOUSE_TYPHUS_INFO
+	months = 18
+	trait = ateoe_has_siberian_typhus
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_siberian_typhus
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = ateoe_has_siberian_typhus
+				}
+			}
+			random_list = {
+				13 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 1.40
+						location = {
+							OR = {
+								is_winter = yes
+								has_siege = yes
+								has_province_modifier = ateoe_ash_famine
+								has_province_modifier = depopulated_1
+								has_province_modifier = depopulated_2
+							}
+						}
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_siberian_typhus
+					set_character_flag = developing_illness
+					character_event = {
+						id = ateoe_epi.502
+					}
+				}
+				87 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 164 176 196 }
+	disease_gfx = disease_gfx_typhus
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0032
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				month = 10
+				NOT = {
+					month = 3
+				}
+			}
+		}
+		max_total_provinces = 20
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				2167
+				2072
+				1457
+				869
+				2345
+				2023
+				1973
+				2114
+			}
+			excluded_regions = {
+				custom_maritime_nusantara
+				custom_australasia_tropics
+				custom_pacific_micronesia
+				world_the_philippines
+				world_indochina
+				custom_eastern_india_full
+				ateoe_epi_reg_south_china
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0038
+		can_outbreak = {
+			has_game_rule = {
+				name = ateoe_epidemic_seasonality
+				value = realistic
+			}
+			has_global_flag = ateoe_clim_harsh_winter
+			OR = {
+				month = 10
+				NOT = {
+					month = 3
+				}
+			}
+		}
+		max_total_provinces = 38
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				2167
+				2072
+				1457
+				869
+				2345
+				2023
+				1973
+				2114
+			}
+			excluded_regions = {
+				custom_maritime_nusantara
+				custom_australasia_tropics
+				custom_pacific_micronesia
+				world_the_philippines
+				world_indochina
+				custom_eastern_india_full
+				ateoe_epi_reg_south_china
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0019
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				month = 10
+				NOT = {
+					month = 3
+				}
+			}
+		}
+		max_total_provinces = 24
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				2167
+				2072
+				1457
+				869
+				2345
+				2023
+				1973
+				2114
+			}
+			excluded_regions = {
+				custom_maritime_nusantara
+				custom_australasia_tropics
+				custom_pacific_micronesia
+				world_the_philippines
+				world_indochina
+				custom_eastern_india_full
+				ateoe_epi_reg_south_china
+			}
+		}
+	}
+}
+
+nipah_bat_fever = {
+	contagiousness = 0.16
+	outbreak_chance = 0.0020
+	effect = {
+		local_tax_modifier = -0.30
+		local_revolt_risk = 0.03
+		supply_limit = -2
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 7
+	tooltip = NIPAH_BAT_FEVER_INFO
+	months = 16
+	trait = ateoe_has_nipah
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_nipah
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = ateoe_has_nipah
+				}
+			}
+			random_list = {
+				9 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 1.40
+						location = {
+							has_province_modifier = ateoe_ds_drought
+						}
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_nipah
+					set_character_flag = developing_illness
+					character_event = {
+						id = ateoe_epi.503
+					}
+				}
+				91 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 96 36 86 }
+	disease_gfx = disease_gfx_smoke
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0022
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					NOT = {
+						month = 5
+					}
+				}
+			}
+		}
+		max_total_provinces = 5
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2358 2362 354 389 606 445 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.002
+		can_outbreak = {
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					NOT = {
+						month = 5
+					}
+				}
+			}
+		}
+		max_total_provinces = 14
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2358 2362 354 389 606 445 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0013
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					NOT = {
+						month = 5
+					}
+				}
+			}
+		}
+		max_total_provinces = 14
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2358 2362 354 389 606 445 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0009
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					NOT = {
+						month = 5
+					}
+				}
+			}
+		}
+		max_total_provinces = 24
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2358 2362 354 389 606 445 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0023
+		can_outbreak = {
+			has_game_rule = {
+				name = ateoe_epidemic_seasonality
+				value = realistic
+			}
+			has_global_flag = ateoe_clim_el_nino
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					NOT = {
+						month = 5
+					}
+				}
+			}
+		}
+		max_total_provinces = 24
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2358 2362 354 389 606 445 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+			}
+		}
+	}
+}
+
+kyasanur_forest_fever = {
+	contagiousness = 0.18
+	outbreak_chance = 0.0020
+	effect = {
+		local_tax_modifier = -0.25
+		supply_limit = -3
+		max_attrition = 0.07
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 4
+	tooltip = KYASANUR_FOREST_FEVER_INFO
+	months = 18
+	trait = ateoe_has_kyasanur
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_kyasanur
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = ateoe_has_kyasanur
+				}
+			}
+			random_list = {
+				11 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 1.40
+						location = {
+							terrain = jungle
+						}
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_kyasanur
+					set_character_flag = developing_illness
+					character_event = {
+						id = ateoe_epi.504
+					}
+				}
+				89 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 172 56 44 }
+	disease_gfx = disease_gfx_bubonic_plague
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0024
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					NOT = {
+						month = 5
+					}
+				}
+			}
+		}
+		max_total_provinces = 5
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2365 2348 2351 2350 944 1278 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+				custom_pacific_micronesia
+				custom_northern_australia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.002
+		can_outbreak = {
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					NOT = {
+						month = 5
+					}
+				}
+			}
+		}
+		max_total_provinces = 16
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2365 2348 2351 2350 944 1278 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+				custom_pacific_micronesia
+				custom_northern_australia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0013
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					NOT = {
+						month = 5
+					}
+				}
+			}
+		}
+		max_total_provinces = 16
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2365 2348 2351 2350 944 1278 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+				custom_pacific_micronesia
+				custom_northern_australia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0009
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					NOT = {
+						month = 5
+					}
+				}
+			}
+		}
+		max_total_provinces = 26
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2365 2348 2351 2350 944 1278 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+				custom_pacific_micronesia
+				custom_northern_australia
+			}
+		}
+	}
+}
+
+siberian_anthrax = {
+	contagiousness = 0.2
+	outbreak_chance = 0.0024
+	effect = {
+		local_tax_modifier = -0.35
+		supply_limit = -4
+		max_attrition = 0.08
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 3
+	tooltip = SIBERIAN_ANTHRAX_INFO
+	months = 18
+	trait = ateoe_has_siberian_anthrax
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_siberian_anthrax
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = ateoe_has_siberian_anthrax
+				}
+			}
+			random_list = {
+				13 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_siberian_anthrax
+					set_character_flag = developing_illness
+					character_event = {
+						id = ateoe_epi.21
+					}
+				}
+				87 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 138 42 42 }
+	disease_gfx = disease_gfx_typhus
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0032
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 8
+					}
+				}
+			}
+		}
+		max_total_provinces = 6
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				2330
+				2167
+				2325
+				2328
+				2317
+				2318
+				2333
+			}
+			excluded_regions = {
+				world_old_japan
+				custom_korea
+				world_indochina
+				custom_maritime_nusantara
+				world_the_philippines
+				custom_eastern_india_full
+				custom_australasia_tropics
+				ateoe_epi_reg_south_china
+				custom_pacific_micronesia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0028
+		can_outbreak = {
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 8
+					}
+				}
+			}
+		}
+		max_total_provinces = 16
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				2330
+				2167
+				2325
+				2328
+				2317
+				2318
+				2333
+			}
+			excluded_regions = {
+				world_old_japan
+				custom_korea
+				world_indochina
+				custom_maritime_nusantara
+				world_the_philippines
+				custom_eastern_india_full
+				custom_australasia_tropics
+				ateoe_epi_reg_south_china
+				custom_pacific_micronesia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00182
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 8
+					}
+				}
+			}
+		}
+		max_total_provinces = 16
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				2330
+				2167
+				2325
+				2328
+				2317
+				2318
+				2333
+			}
+			excluded_regions = {
+				world_old_japan
+				custom_korea
+				world_indochina
+				custom_maritime_nusantara
+				world_the_philippines
+				custom_eastern_india_full
+				custom_australasia_tropics
+				ateoe_epi_reg_south_china
+				custom_pacific_micronesia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0012
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 8
+					}
+				}
+			}
+		}
+		max_total_provinces = 28
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				2330
+				2167
+				2325
+				2328
+				2317
+				2318
+				2333
+			}
+			excluded_regions = {
+				world_old_japan
+				custom_korea
+				world_indochina
+				custom_maritime_nusantara
+				world_the_philippines
+				custom_eastern_india_full
+				custom_australasia_tropics
+				ateoe_epi_reg_south_china
+				custom_pacific_micronesia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00322
+		can_outbreak = {
+			has_game_rule = {
+				name = ateoe_epidemic_seasonality
+				value = realistic
+			}
+			has_global_flag = ateoe_clim_arctic_thaw
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 8
+					}
+				}
+			}
+		}
+		max_total_provinces = 28
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				2330
+				2167
+				2325
+				2328
+				2317
+				2318
+				2333
+			}
+			excluded_regions = {
+				world_old_japan
+				custom_korea
+				world_indochina
+				custom_maritime_nusantara
+				world_the_philippines
+				custom_eastern_india_full
+				custom_australasia_tropics
+				ateoe_epi_reg_south_china
+				custom_pacific_micronesia
+			}
+		}
+	}
+}
+
+taiga_encephalitis = {
+	contagiousness = 0.19
+	outbreak_chance = 0.0022
+	effect = {
+		local_tax_modifier = -0.25
+		supply_limit = -3
+		max_attrition = 0.06
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 7
+	tooltip = TAIGA_ENCEPHALITIS_INFO
+	months = 16
+	trait = ateoe_has_taiga_encephalitis
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_taiga_encephalitis
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = ateoe_has_taiga_encephalitis
+				}
+			}
+			random_list = {
+				11 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_taiga_encephalitis
+					set_character_flag = developing_illness
+					character_event = {
+						id = ateoe_epi.22
+					}
+				}
+				89 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 68 118 82 }
+	disease_gfx = disease_gfx_smoke
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.003
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 3
+					NOT = {
+						month = 7
+					}
+				}
+			}
+		}
+		max_total_provinces = 6
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2072 643 2123 2188 2132 }
+			excluded_regions = {
+				world_indochina
+				custom_maritime_nusantara
+				world_the_philippines
+				custom_eastern_india_full
+				custom_australasia_tropics
+				ateoe_epi_reg_south_china
+				custom_pacific_micronesia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0025
+		can_outbreak = {
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 3
+					NOT = {
+						month = 7
+					}
+				}
+			}
+		}
+		max_total_provinces = 16
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2072 643 2123 2188 2132 }
+			excluded_regions = {
+				world_indochina
+				custom_maritime_nusantara
+				world_the_philippines
+				custom_eastern_india_full
+				custom_australasia_tropics
+				ateoe_epi_reg_south_china
+				custom_pacific_micronesia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00163
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 3
+					NOT = {
+						month = 7
+					}
+				}
+			}
+		}
+		max_total_provinces = 16
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2072 643 2123 2188 2132 }
+			excluded_regions = {
+				world_indochina
+				custom_maritime_nusantara
+				world_the_philippines
+				custom_eastern_india_full
+				custom_australasia_tropics
+				ateoe_epi_reg_south_china
+				custom_pacific_micronesia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.001
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 3
+					NOT = {
+						month = 7
+					}
+				}
+			}
+		}
+		max_total_provinces = 28
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2072 643 2123 2188 2132 }
+			excluded_regions = {
+				world_indochina
+				custom_maritime_nusantara
+				world_the_philippines
+				custom_eastern_india_full
+				custom_australasia_tropics
+				ateoe_epi_reg_south_china
+				custom_pacific_micronesia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00287
+		can_outbreak = {
+			has_game_rule = {
+				name = ateoe_epidemic_seasonality
+				value = realistic
+			}
+			has_global_flag = ateoe_clim_arctic_thaw
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 3
+					NOT = {
+						month = 7
+					}
+				}
+			}
+		}
+		max_total_provinces = 28
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2072 643 2123 2188 2132 }
+			excluded_regions = {
+				world_indochina
+				custom_maritime_nusantara
+				world_the_philippines
+				custom_eastern_india_full
+				custom_australasia_tropics
+				ateoe_epi_reg_south_china
+				custom_pacific_micronesia
+			}
+		}
+	}
+}
+
+kala_azar = {
+	contagiousness = 0.22
+	outbreak_chance = 0.0024
+	effect = {
+		local_tax_modifier = -0.40
+		levy_size = -0.25
+		supply_limit = -2
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 2
+	tooltip = KALA_AZAR_INFO
+	months = 26
+	trait = ateoe_has_kala_azar
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_kala_azar
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = ateoe_has_kala_azar
+				}
+			}
+			random_list = {
+				12 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_kala_azar
+					set_character_flag = developing_illness
+					character_event = {
+						id = ateoe_epi.23
+					}
+				}
+				88 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 76 58 102 }
+	disease_gfx = disease_gfx_typhoid_fever
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.003
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 7
+					NOT = {
+						month = 11
+					}
+				}
+			}
+		}
+		max_total_provinces = 6
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2348 2351 2353 2350 2378 2376 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+				world_the_philippines
+				custom_australasia_tropics
+				custom_pacific_micronesia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0026
+		can_outbreak = {
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 7
+					NOT = {
+						month = 11
+					}
+				}
+			}
+		}
+		max_total_provinces = 18
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2348 2351 2353 2350 2378 2376 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+				world_the_philippines
+				custom_australasia_tropics
+				custom_pacific_micronesia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00169
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 7
+					NOT = {
+						month = 11
+					}
+				}
+			}
+		}
+		max_total_provinces = 18
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2348 2351 2353 2350 2378 2376 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+				world_the_philippines
+				custom_australasia_tropics
+				custom_pacific_micronesia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0011
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 7
+					NOT = {
+						month = 11
+					}
+				}
+			}
+		}
+		max_total_provinces = 32
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 2348 2351 2353 2350 2378 2376 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+				world_the_philippines
+				custom_australasia_tropics
+				custom_pacific_micronesia
+			}
+		}
+	}
+}
+
+snail_fever = {
+	contagiousness = 0.22
+	outbreak_chance = 0.0024
+	effect = {
+		local_tax_modifier = -0.25
+		levy_size = -0.25
+		supply_limit = -2
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 1
+	tooltip = SNAIL_FEVER_INFO
+	months = 28
+	trait = ateoe_has_snail_fever
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_snail_fever
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = ateoe_has_snail_fever
+				}
+			}
+			random_list = {
+				10 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_snail_fever
+					set_character_flag = developing_illness
+					character_event = {
+						id = ateoe_epi.24
+					}
+				}
+				90 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 112 146 68 }
+	disease_gfx = disease_gfx_tuberculosis
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.003
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 3
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 7
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				1662
+				1636
+				1675
+				1701
+				63
+				110
+				240
+				237
+			}
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_australasia_tropics
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0024
+		can_outbreak = {
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 3
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 22
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				1662
+				1636
+				1675
+				1701
+				63
+				110
+				240
+				237
+			}
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_australasia_tropics
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00156
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 3
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 22
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				1662
+				1636
+				1675
+				1701
+				63
+				110
+				240
+				237
+			}
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_australasia_tropics
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.001
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 3
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 40
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				1662
+				1636
+				1675
+				1701
+				63
+				110
+				240
+				237
+			}
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_australasia_tropics
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00276
+		can_outbreak = {
+			has_game_rule = {
+				name = ateoe_epidemic_seasonality
+				value = realistic
+			}
+			has_global_flag = ateoe_clim_strong_monsoon
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 3
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 40
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				1662
+				1636
+				1675
+				1701
+				63
+				110
+				240
+				237
+			}
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_australasia_tropics
+			}
+		}
+	}
+}
+
+scrub_typhus = {
+	contagiousness = 0.22
+	outbreak_chance = 0.0024
+	effect = {
+		local_tax_modifier = -0.20
+		supply_limit = -3
+		max_attrition = 0.08
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 3
+	tooltip = SCRUB_TYPHUS_INFO
+	months = 20
+	trait = ateoe_has_scrub_typhus
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_scrub_typhus
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = ateoe_has_scrub_typhus
+				}
+			}
+			random_list = {
+				11 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 1.8
+						location = {
+							OR = {
+								has_province_modifier = ateoe_ruins_site
+								has_province_modifier = ateoe_ruins_miasma
+							}
+						}
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_scrub_typhus
+					set_character_flag = developing_illness
+					character_event = {
+						id = ateoe_epi.25
+					}
+				}
+				89 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 174 134 52 }
+	disease_gfx = disease_gfx_typhus
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.003
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 11
+					}
+				}
+			}
+		}
+		max_total_provinces = 6
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 56 24 27 682 678 606 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0026
+		can_outbreak = {
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 11
+					}
+				}
+			}
+		}
+		max_total_provinces = 20
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 56 24 27 682 678 606 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00169
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 11
+					}
+				}
+			}
+		}
+		max_total_provinces = 20
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 56 24 27 682 678 606 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0011
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 11
+					}
+				}
+			}
+		}
+		max_total_provinces = 36
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 56 24 27 682 678 606 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+			}
+		}
+	}
+}
+
+autumn_harvest_fever = {
+	contagiousness = 0.23
+	outbreak_chance = 0.0022
+	effect = {
+		local_tax_modifier = -0.25
+		supply_limit = -3
+		max_attrition = 0.08
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 4
+	tooltip = AUTUMN_HARVEST_FEVER_INFO
+	months = 18
+	trait = ateoe_has_harvest_fever
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_harvest_fever
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = ateoe_has_harvest_fever
+				}
+			}
+			random_list = {
+				12 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_harvest_fever
+					set_character_flag = developing_illness
+					character_event = {
+						id = ateoe_epi.26
+					}
+				}
+				88 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 168 48 64 }
+	disease_gfx = disease_gfx_bubonic_plague
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.003
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 8
+					NOT = {
+						month = 11
+					}
+				}
+			}
+		}
+		max_total_provinces = 6
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 761 754 758 741 869 848 }
+			excluded_regions = {
+				world_indochina
+				custom_maritime_nusantara
+				world_the_philippines
+				custom_eastern_india_full
+				custom_australasia_tropics
+				custom_tibet
+				custom_pacific_micronesia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0026
+		can_outbreak = {
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 8
+					NOT = {
+						month = 11
+					}
+				}
+			}
+		}
+		max_total_provinces = 18
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 761 754 758 741 869 848 }
+			excluded_regions = {
+				world_indochina
+				custom_maritime_nusantara
+				world_the_philippines
+				custom_eastern_india_full
+				custom_australasia_tropics
+				custom_tibet
+				custom_pacific_micronesia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00169
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 8
+					NOT = {
+						month = 11
+					}
+				}
+			}
+		}
+		max_total_provinces = 18
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 761 754 758 741 869 848 }
+			excluded_regions = {
+				world_indochina
+				custom_maritime_nusantara
+				world_the_philippines
+				custom_eastern_india_full
+				custom_australasia_tropics
+				custom_tibet
+				custom_pacific_micronesia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0011
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 8
+					NOT = {
+						month = 11
+					}
+				}
+			}
+		}
+		max_total_provinces = 32
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 761 754 758 741 869 848 }
+			excluded_regions = {
+				world_indochina
+				custom_maritime_nusantara
+				world_the_philippines
+				custom_eastern_india_full
+				custom_australasia_tropics
+				custom_tibet
+				custom_pacific_micronesia
+			}
+		}
+	}
+}
+
+kakke_beriberi = {
+	contagiousness = 0.18
+	outbreak_chance = 0.002
+	effect = {
+		city_tax_modifier = -0.30
+		levy_size = -0.20
+		max_attrition = 0.05
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 1
+	tooltip = KAKKE_BERIBERI_INFO
+	months = 22
+	trait = ateoe_has_kakke
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_kakke
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = ateoe_has_kakke
+				}
+			}
+			random_list = {
+				10 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_kakke
+					set_character_flag = developing_illness
+					character_event = {
+						id = ateoe_epi.27
+					}
+				}
+				90 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 218 198 118 }
+	disease_gfx = disease_gfx_tuberculosis
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0028
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 4
+					NOT = {
+						month = 9
+					}
+				}
+			}
+		}
+		max_total_provinces = 5
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 53 88 121 114 758 1779 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_australasia_tropics
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0024
+		can_outbreak = {
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 4
+					NOT = {
+						month = 9
+					}
+				}
+			}
+		}
+		max_total_provinces = 16
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 53 88 121 114 758 1779 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_australasia_tropics
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00156
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 4
+					NOT = {
+						month = 9
+					}
+				}
+			}
+		}
+		max_total_provinces = 16
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 53 88 121 114 758 1779 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_australasia_tropics
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.001
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 4
+					NOT = {
+						month = 9
+					}
+				}
+			}
+		}
+		max_total_provinces = 28
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 53 88 121 114 758 1779 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_australasia_tropics
+			}
+		}
+	}
+}
+
+monsoon_melioidosis = {
+	contagiousness = 0.22
+	outbreak_chance = 0.0024
+	effect = {
+		local_tax_modifier = -0.30
+		supply_limit = -3
+		max_attrition = 0.08
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 2
+	tooltip = MONSOON_MELIOIDOSIS_INFO
+	months = 20
+	trait = ateoe_has_melioidosis
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_melioidosis
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = ateoe_has_melioidosis
+				}
+			}
+			random_list = {
+				12 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 1.50
+						location = {
+							OR = {
+								has_province_modifier = ateoe_ds_flood
+								has_province_modifier = typhoon_flooded_farmland
+								has_province_modifier = ateoe_ds_tsunami
+							}
+						}
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_melioidosis
+					set_character_flag = developing_illness
+					character_event = {
+						id = ateoe_epi.28
+					}
+				}
+				88 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 82 108 134 }
+	disease_gfx = disease_gfx_typhoid_fever
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.003
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 6
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 1081 672 628 202 389 2362 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0026
+		can_outbreak = {
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 20
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 1081 672 628 202 389 2362 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00169
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 20
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 1081 672 628 202 389 2362 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0011
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 36
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 1081 672 628 202 389 2362 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00299
+		can_outbreak = {
+			has_game_rule = {
+				name = ateoe_epidemic_seasonality
+				value = realistic
+			}
+			has_global_flag = ateoe_clim_strong_monsoon
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 10
+					}
+				}
+			}
+		}
+		max_total_provinces = 36
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 1081 672 628 202 389 2362 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+			}
+		}
+	}
+}
+
+miana_caravanserai_fever = {
+	contagiousness = 0.21
+	outbreak_chance = 0.0022
+	effect = {
+		local_tax_modifier = -0.25
+		supply_limit = -3
+		max_attrition = 0.06
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 3
+	tooltip = MIANA_CARAVANSERAI_FEVER_INFO
+	months = 20
+	trait = ateoe_has_miana_fever
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_miana_fever
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = ateoe_has_miana_fever
+				}
+			}
+			random_list = {
+				11 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_miana_fever
+					set_character_flag = developing_illness
+					character_event = {
+						id = ateoe_epi.29
+					}
+				}
+				89 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 196 146 92 }
+	disease_gfx = disease_gfx_typhus
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0028
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 3
+					NOT = {
+						month = 9
+					}
+				}
+			}
+		}
+		max_total_provinces = 6
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				1331
+				1304
+				1318
+				2457
+				2345
+				1973
+				2023
+			}
+			excluded_regions = {
+				world_old_japan
+				custom_korea
+				custom_maritime_nusantara
+				world_the_philippines
+				custom_australasia_tropics
+				ateoe_epi_reg_south_china
+				custom_pacific_micronesia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0024
+		can_outbreak = {
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 3
+					NOT = {
+						month = 9
+					}
+				}
+			}
+		}
+		max_total_provinces = 18
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				1331
+				1304
+				1318
+				2457
+				2345
+				1973
+				2023
+			}
+			excluded_regions = {
+				world_old_japan
+				custom_korea
+				custom_maritime_nusantara
+				world_the_philippines
+				custom_australasia_tropics
+				ateoe_epi_reg_south_china
+				custom_pacific_micronesia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00156
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 3
+					NOT = {
+						month = 9
+					}
+				}
+			}
+		}
+		max_total_provinces = 18
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				1331
+				1304
+				1318
+				2457
+				2345
+				1973
+				2023
+			}
+			excluded_regions = {
+				world_old_japan
+				custom_korea
+				custom_maritime_nusantara
+				world_the_philippines
+				custom_australasia_tropics
+				ateoe_epi_reg_south_china
+				custom_pacific_micronesia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.001
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 3
+					NOT = {
+						month = 9
+					}
+				}
+			}
+		}
+		max_total_provinces = 30
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				1331
+				1304
+				1318
+				2457
+				2345
+				1973
+				2023
+			}
+			excluded_regions = {
+				world_old_japan
+				custom_korea
+				custom_maritime_nusantara
+				world_the_philippines
+				custom_australasia_tropics
+				ateoe_epi_reg_south_china
+				custom_pacific_micronesia
+			}
+		}
+	}
+}
+
+yaws_frambesia = {
+	contagiousness = 0.19
+	outbreak_chance = 0.0022
+	effect = {
+		local_tax_modifier = -0.20
+		levy_size = -0.20
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 6
+	tooltip = YAWS_FRAMBESIA_INFO
+	months = 28
+	trait = ateoe_has_yaws
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_yaws
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = ateoe_has_yaws
+				}
+			}
+			random_list = {
+				9 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_yaws
+					set_character_flag = developing_illness
+					character_event = {
+						id = ateoe_epi.30
+					}
+				}
+				91 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 158 112 76 }
+	disease_gfx = disease_gfx_syphilis
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0026
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+		}
+		max_total_provinces = 6
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				704
+				721
+				672
+				546
+				531
+				474
+				606
+			}
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+				ateoe_epi_reg_south_china
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0022
+		max_total_provinces = 18
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				704
+				721
+				672
+				546
+				531
+				474
+				606
+			}
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+				ateoe_epi_reg_south_china
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00143
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+		}
+		max_total_provinces = 18
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				704
+				721
+				672
+				546
+				531
+				474
+				606
+			}
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+				ateoe_epi_reg_south_china
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0009
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+		}
+		max_total_provinces = 32
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = {
+				704
+				721
+				672
+				546
+				531
+				474
+				606
+			}
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				world_old_japan
+				custom_korea
+				ateoe_epi_reg_north_china
+				ateoe_epi_reg_south_china
+			}
+		}
+	}
+}
+
+paddy_encephalitis = {
+	contagiousness = 0.23
+	outbreak_chance = 0.0024
+	effect = {
+		local_tax_modifier = -0.25
+		supply_limit = -2
+		max_attrition = 0.05
+		disease_defence = 0.2
+	}
+	yearly_province_pulse = {
+		ateoe_epi_province_depop_pulse_effect = yes
+	}
+	icon = 7
+	tooltip = PADDY_ENCEPHALITIS_INFO
+	months = 18
+	trait = ateoe_has_paddy_encephalitis
+	character_infection_chances = {
+		months = 3
+	}
+	on_character_infection = {
+		if = {
+			limit = {
+				ateoe_epi_can_be_infected_base_trigger = yes
+				NOR = {
+					has_character_flag = immune_paddy_encephalitis
+					has_character_modifier = ateoe_epi_immune_regional
+					trait = ateoe_has_paddy_encephalitis
+				}
+			}
+			random_list = {
+				11 = {
+					modifier = {
+						factor = 0.1
+						is_nomadic = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.5
+						is_tribal = yes
+						NOT = {
+							is_unimportant_trigger = yes
+						}
+					}
+					modifier = {
+						factor = 0.65
+						has_artifact = ateoe_ruins_gas_mask
+					}
+					modifier = {
+						factor = 0.80
+						has_artifact = ateoe_ruins_medkit
+					}
+					modifier = {
+						factor = 0.55
+						has_character_modifier = ateoe_thread_inoculation
+					}
+					modifier = {
+						factor = 0.75
+						any_owned_bloodline = {
+							has_bloodline_flag = ateoe_plague_breaker_bl
+						}
+					}
+					modifier = {
+						factor = 0.65
+						trait = ateoe_plague_hardened
+					}
+					modifier = {
+						factor = 40
+						is_unimportant_trigger = yes
+					}
+					clr_character_flag = disease_not_serious
+					set_character_flag = got_paddy_encephalitis
+					set_character_flag = developing_illness
+					character_event = {
+						id = ateoe_epi.31
+					}
+				}
+				89 = { }
+			}
+		}
+	}
+	on_province_infection = {
+		province_event = {
+			id = RIP.11703
+		}
+		province_event = {
+			id = ateoe_epi.1
+		}
+	}
+	always_get_message = no
+	color = { 138 184 94 }
+	disease_gfx = disease_gfx_smoke
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.003
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 9
+					}
+				}
+			}
+		}
+		max_total_provinces = 6
+		spread_through_water = no
+		min_nb_province = 1
+		max_nb_province = 1
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 1609 114 88 778 136 313 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_northern_australia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0026
+		can_outbreak = {
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 9
+					}
+				}
+			}
+		}
+		max_total_provinces = 20
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 1609 114 88 778 136 313 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_northern_australia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00169
+		can_outbreak = {
+			has_game_rule = {
+				name = minor_epidemics
+				value = more
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 9
+					}
+				}
+			}
+		}
+		max_total_provinces = 20
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 2
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 1609 114 88 778 136 313 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_northern_australia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.0011
+		can_outbreak = {
+			NOT = {
+				has_game_rule = {
+					name = minor_epidemics
+					value = fewer
+				}
+			}
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 9
+					}
+				}
+			}
+		}
+		max_total_provinces = 36
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 1609 114 88 778 136 313 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_northern_australia
+			}
+		}
+	}
+	timeperiod = {
+		start_date = 3000.1.1
+		end_date = 3395.1.1
+		outbreak_chance = 0.00299
+		can_outbreak = {
+			has_game_rule = {
+				name = ateoe_epidemic_seasonality
+				value = realistic
+			}
+			has_global_flag = ateoe_clim_strong_monsoon
+			OR = {
+				has_game_rule = {
+					name = ateoe_epidemic_seasonality
+					value = unrestricted
+				}
+				AND = {
+					month = 5
+					NOT = {
+						month = 9
+					}
+				}
+			}
+		}
+		max_total_provinces = 36
+		spread_through_water = yes
+		min_nb_province = 1
+		max_nb_province = 3
+		one_only = no
+		outbreak_scenario = {
+			chance = 1
+			start_provinces = { 1609 114 88 778 136 313 }
+			excluded_regions = {
+				custom_siberia_far_east
+				custom_steppe_inner_asia
+				custom_tibet
+				custom_northern_australia
+			}
+		}
+	}
+}

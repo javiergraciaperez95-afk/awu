@@ -1,0 +1,5138 @@
+# ============================================================================
+# A World Unmade - C4 Council & Minor Titles (Overhaul V2)
+# 33 Religion-Specific Special Council Voter Seats (is_voter = yes)
+# 54 Unique Non-Voter Religious Minor Titles (2 per main religion, no Zeus req)
+# 7 Regional Cultural Minor Titles (all 31 new cultures, no Zeus req)
+# Covers ALL 27 main religions + 3 reformed + 7 heresies + jerusalemite = 38
+# ============================================================================
+
+# ============================================================================
+# SECTION 1: 33 SPECIAL EXPANDED COUNCIL SEATS (is_voter = yes, has_dlc = Zeus)
+# ============================================================================
+
+# Sanggunian General Secretary (restorationist, inc_defenders)
+title_c4_cncl_inc_sanggunian = {
+	is_high_prio = yes
+	dignity = 0.25
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.12
+	monthly_prestige = 0.65
+	monthly_piety = 0.35
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		OR = {
+			religion = restorationist
+			religion = inc_defenders
+		}
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_inc_sanggunian
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_inc_sanggunian_mod
+		add_character_modifier = { name = c4_cncl_inc_sanggunian_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_inc_sanggunian_liege_mod
+			add_character_modifier = { name = c4_cncl_inc_sanggunian_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_inc_sanggunian_mod
+		FROM = { remove_character_modifier = c4_cncl_inc_sanggunian_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_inc_sanggunian_mod
+		FROM = { remove_character_modifier = c4_cncl_inc_sanggunian_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_inc_sanggunian_mod
+		FROM = { remove_character_modifier = c4_cncl_inc_sanggunian_liege_mod }
+	}
+	message = yes
+}
+
+# District Minister (restorationist, inc_defenders)
+title_c4_cncl_inc_district_min = {
+	is_high_prio = yes
+	dignity = 0.22
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 16
+	monthly_salary = 0.10
+	monthly_prestige = 0.55
+	monthly_piety = 0.30
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		OR = {
+			religion = restorationist
+			religion = inc_defenders
+		}
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_inc_district_min
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_inc_district_min_mod
+		add_character_modifier = { name = c4_cncl_inc_district_min_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_inc_district_min_liege_mod
+			add_character_modifier = { name = c4_cncl_inc_district_min_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_inc_district_min_mod
+		FROM = { remove_character_modifier = c4_cncl_inc_district_min_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_inc_district_min_mod
+		FROM = { remove_character_modifier = c4_cncl_inc_district_min_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_inc_district_min_mod
+		FROM = { remove_character_modifier = c4_cncl_inc_district_min_liege_mod }
+	}
+	message = yes
+}
+
+# Vicar-General of the IFI (aglipayan, fonacierist)
+title_c4_cncl_aglip_vicar = {
+	is_high_prio = yes
+	dignity = 0.24
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.11
+	monthly_prestige = 0.60
+	monthly_piety = 0.35
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		OR = {
+			religion = aglipayan
+			religion = fonacierist
+		}
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_aglip_vicar
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_aglip_vicar_mod
+		add_character_modifier = { name = c4_cncl_aglip_vicar_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_aglip_vicar_liege_mod
+			add_character_modifier = { name = c4_cncl_aglip_vicar_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_aglip_vicar_mod
+		FROM = { remove_character_modifier = c4_cncl_aglip_vicar_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_aglip_vicar_mod
+		FROM = { remove_character_modifier = c4_cncl_aglip_vicar_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_aglip_vicar_mod
+		FROM = { remove_character_modifier = c4_cncl_aglip_vicar_liege_mod }
+	}
+	message = yes
+}
+
+# Suprema Council Keeper (rizalista, colorum)
+title_c4_cncl_rizal_suprema = {
+	is_high_prio = yes
+	dignity = 0.24
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.10
+	monthly_prestige = 0.60
+	monthly_piety = 0.40
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		OR = {
+			religion = rizalista
+			religion = colorum
+		}
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_rizal_suprema
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_rizal_suprema_mod
+		add_character_modifier = { name = c4_cncl_rizal_suprema_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_rizal_suprema_liege_mod
+			add_character_modifier = { name = c4_cncl_rizal_suprema_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_rizal_suprema_mod
+		FROM = { remove_character_modifier = c4_cncl_rizal_suprema_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_rizal_suprema_mod
+		FROM = { remove_character_modifier = c4_cncl_rizal_suprema_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_rizal_suprema_mod
+		FROM = { remove_character_modifier = c4_cncl_rizal_suprema_liege_mod }
+	}
+	message = yes
+}
+
+# Banahaw Guardian (rizalista, colorum)
+title_c4_cncl_rizal_banahaw = {
+	is_high_prio = yes
+	dignity = 0.22
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 16
+	monthly_salary = 0.09
+	monthly_prestige = 0.50
+	monthly_piety = 0.30
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		OR = {
+			religion = rizalista
+			religion = colorum
+		}
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_rizal_banahaw
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_rizal_banahaw_mod
+		add_character_modifier = { name = c4_cncl_rizal_banahaw_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_rizal_banahaw_liege_mod
+			add_character_modifier = { name = c4_cncl_rizal_banahaw_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_rizal_banahaw_mod
+		FROM = { remove_character_modifier = c4_cncl_rizal_banahaw_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_rizal_banahaw_mod
+		FROM = { remove_character_modifier = c4_cncl_rizal_banahaw_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_rizal_banahaw_mod
+		FROM = { remove_character_modifier = c4_cncl_rizal_banahaw_liege_mod }
+	}
+	message = yes
+}
+
+# High Mumbaki of the Council (baki)
+title_c4_cncl_baki_mumbaki = {
+	is_high_prio = yes
+	dignity = 0.24
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.09
+	monthly_prestige = 0.55
+	monthly_piety = 0.35
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = baki
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_baki_mumbaki
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_baki_mumbaki_mod
+		add_character_modifier = { name = c4_cncl_baki_mumbaki_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_baki_mumbaki_liege_mod
+			add_character_modifier = { name = c4_cncl_baki_mumbaki_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_baki_mumbaki_mod
+		FROM = { remove_character_modifier = c4_cncl_baki_mumbaki_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_baki_mumbaki_mod
+		FROM = { remove_character_modifier = c4_cncl_baki_mumbaki_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_baki_mumbaki_mod
+		FROM = { remove_character_modifier = c4_cncl_baki_mumbaki_liege_mod }
+	}
+	message = yes
+}
+
+# Bodong Peace-Keeper (baki)
+title_c4_cncl_baki_bodong = {
+	is_high_prio = yes
+	dignity = 0.22
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 16
+	monthly_salary = 0.08
+	monthly_prestige = 0.50
+	monthly_piety = 0.20
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = baki
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_baki_bodong
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_baki_bodong_mod
+		add_character_modifier = { name = c4_cncl_baki_bodong_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_baki_bodong_liege_mod
+			add_character_modifier = { name = c4_cncl_baki_bodong_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_baki_bodong_mod
+		FROM = { remove_character_modifier = c4_cncl_baki_bodong_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_baki_bodong_mod
+		FROM = { remove_character_modifier = c4_cncl_baki_bodong_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_baki_bodong_mod
+		FROM = { remove_character_modifier = c4_cncl_baki_bodong_liege_mod }
+	}
+	message = yes
+}
+
+# Grand Sendatsu (shugendo)
+title_c4_cncl_shug_sendatsu = {
+	is_high_prio = yes
+	dignity = 0.24
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.10
+	monthly_prestige = 0.60
+	monthly_piety = 0.35
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = shugendo
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_shug_sendatsu
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_shug_sendatsu_mod
+		add_character_modifier = { name = c4_cncl_shug_sendatsu_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_shug_sendatsu_liege_mod
+			add_character_modifier = { name = c4_cncl_shug_sendatsu_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_shug_sendatsu_mod
+		FROM = { remove_character_modifier = c4_cncl_shug_sendatsu_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_shug_sendatsu_mod
+		FROM = { remove_character_modifier = c4_cncl_shug_sendatsu_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_shug_sendatsu_mod
+		FROM = { remove_character_modifier = c4_cncl_shug_sendatsu_liege_mod }
+	}
+	message = yes
+}
+
+# Jinaicho Magistrate (jodo_shinshu)
+title_c4_cncl_jodo_jinaicho = {
+	is_high_prio = yes
+	dignity = 0.24
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.11
+	monthly_prestige = 0.60
+	monthly_piety = 0.25
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = jodo_shinshu
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_jodo_jinaicho
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_jodo_jinaicho_mod
+		add_character_modifier = { name = c4_cncl_jodo_jinaicho_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_jodo_jinaicho_liege_mod
+			add_character_modifier = { name = c4_cncl_jodo_jinaicho_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_jodo_jinaicho_mod
+		FROM = { remove_character_modifier = c4_cncl_jodo_jinaicho_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_jodo_jinaicho_mod
+		FROM = { remove_character_modifier = c4_cncl_jodo_jinaicho_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_jodo_jinaicho_mod
+		FROM = { remove_character_modifier = c4_cncl_jodo_jinaicho_liege_mod }
+	}
+	message = yes
+}
+
+# Ikko-Ikki Captain (jodo_shinshu)
+title_c4_cncl_jodo_ikko_capt = {
+	is_high_prio = yes
+	dignity = 0.22
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 16
+	monthly_salary = 0.10
+	monthly_prestige = 0.55
+	monthly_piety = 0.25
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = jodo_shinshu
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_jodo_ikko_capt
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_jodo_ikko_capt_mod
+		add_character_modifier = { name = c4_cncl_jodo_ikko_capt_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_jodo_ikko_capt_liege_mod
+			add_character_modifier = { name = c4_cncl_jodo_ikko_capt_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_jodo_ikko_capt_mod
+		FROM = { remove_character_modifier = c4_cncl_jodo_ikko_capt_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_jodo_ikko_capt_mod
+		FROM = { remove_character_modifier = c4_cncl_jodo_ikko_capt_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_jodo_ikko_capt_mod
+		FROM = { remove_character_modifier = c4_cncl_jodo_ikko_capt_liege_mod }
+	}
+	message = yes
+}
+
+# Chokata Calendar Master (kakure_kirishitan)
+title_c4_cncl_kakure_chokata = {
+	is_high_prio = yes
+	dignity = 0.23
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.09
+	monthly_prestige = 0.50
+	monthly_piety = 0.35
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = kakure_kirishitan
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_kakure_chokata
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_kakure_chokata_mod
+		add_character_modifier = { name = c4_cncl_kakure_chokata_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_kakure_chokata_liege_mod
+			add_character_modifier = { name = c4_cncl_kakure_chokata_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_kakure_chokata_mod
+		FROM = { remove_character_modifier = c4_cncl_kakure_chokata_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_kakure_chokata_mod
+		FROM = { remove_character_modifier = c4_cncl_kakure_chokata_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_kakure_chokata_mod
+		FROM = { remove_character_modifier = c4_cncl_kakure_chokata_liege_mod }
+	}
+	message = yes
+}
+
+# Temple Guild Director (mazuist)
+title_c4_cncl_mazu_director = {
+	is_high_prio = yes
+	dignity = 0.24
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.12
+	monthly_prestige = 0.65
+	monthly_piety = 0.30
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = mazuist
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_mazu_director
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_mazu_director_mod
+		add_character_modifier = { name = c4_cncl_mazu_director_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_mazu_director_liege_mod
+			add_character_modifier = { name = c4_cncl_mazu_director_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_mazu_director_mod
+		FROM = { remove_character_modifier = c4_cncl_mazu_director_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_mazu_director_mod
+		FROM = { remove_character_modifier = c4_cncl_mazu_director_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_mazu_director_mod
+		FROM = { remove_character_modifier = c4_cncl_mazu_director_liege_mod }
+	}
+	message = yes
+}
+
+# Lead Tonggong Elder (jiating, jerusalemite)
+title_c4_cncl_jiat_tonggong = {
+	is_high_prio = yes
+	dignity = 0.23
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.11
+	monthly_prestige = 0.55
+	monthly_piety = 0.35
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		OR = {
+			religion = jiating
+			religion = jerusalemite
+		}
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_jiat_tonggong
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_jiat_tonggong_mod
+		add_character_modifier = { name = c4_cncl_jiat_tonggong_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_jiat_tonggong_liege_mod
+			add_character_modifier = { name = c4_cncl_jiat_tonggong_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_jiat_tonggong_mod
+		FROM = { remove_character_modifier = c4_cncl_jiat_tonggong_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_jiat_tonggong_mod
+		FROM = { remove_character_modifier = c4_cncl_jiat_tonggong_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_jiat_tonggong_mod
+		FROM = { remove_character_modifier = c4_cncl_jiat_tonggong_liege_mod }
+	}
+	message = yes
+}
+
+# Grand Dongba Archivist (dongba, dongba_reformed)
+title_c4_cncl_dongba_archivist = {
+	is_high_prio = yes
+	dignity = 0.23
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.09
+	monthly_prestige = 0.55
+	monthly_piety = 0.35
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		OR = {
+			religion = dongba
+			religion = dongba_reformed
+		}
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_dongba_archivist
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_dongba_archivist_mod
+		add_character_modifier = { name = c4_cncl_dongba_archivist_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_dongba_archivist_liege_mod
+			add_character_modifier = { name = c4_cncl_dongba_archivist_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_dongba_archivist_mod
+		FROM = { remove_character_modifier = c4_cncl_dongba_archivist_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_dongba_archivist_mod
+		FROM = { remove_character_modifier = c4_cncl_dongba_archivist_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_dongba_archivist_mod
+		FROM = { remove_character_modifier = c4_cncl_dongba_archivist_liege_mod }
+	}
+	message = yes
+}
+
+# Reef Watch Elder (sentinelese_pagan)
+title_c4_cncl_sent_reef_elder = {
+	is_high_prio = yes
+	dignity = 0.24
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 20
+	monthly_salary = 0.05
+	monthly_prestige = 0.55
+	monthly_piety = 0.30
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = sentinelese_pagan
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_sent_reef_elder
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_sent_reef_elder_mod
+		add_character_modifier = { name = c4_cncl_sent_reef_elder_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_sent_reef_elder_liege_mod
+			add_character_modifier = { name = c4_cncl_sent_reef_elder_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_sent_reef_elder_mod
+		FROM = { remove_character_modifier = c4_cncl_sent_reef_elder_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_sent_reef_elder_mod
+		FROM = { remove_character_modifier = c4_cncl_sent_reef_elder_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_sent_reef_elder_mod
+		FROM = { remove_character_modifier = c4_cncl_sent_reef_elder_liege_mod }
+	}
+	message = yes
+}
+
+# High Rato of the Megaliths (marapu, marapu_reformed)
+title_c4_cncl_marapu_rato = {
+	is_high_prio = yes
+	dignity = 0.23
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.09
+	monthly_prestige = 0.55
+	monthly_piety = 0.35
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		OR = {
+			religion = marapu
+			religion = marapu_reformed
+		}
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_marapu_rato
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_marapu_rato_mod
+		add_character_modifier = { name = c4_cncl_marapu_rato_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_marapu_rato_liege_mod
+			add_character_modifier = { name = c4_cncl_marapu_rato_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_marapu_rato_mod
+		FROM = { remove_character_modifier = c4_cncl_marapu_rato_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_marapu_rato_mod
+		FROM = { remove_character_modifier = c4_cncl_marapu_rato_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_marapu_rato_mod
+		FROM = { remove_character_modifier = c4_cncl_marapu_rato_liege_mod }
+	}
+	message = yes
+}
+
+# Grand Kyai of Bayan (wetu_telu)
+title_c4_cncl_wetu_kyai = {
+	is_high_prio = yes
+	dignity = 0.23
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.09
+	monthly_prestige = 0.55
+	monthly_piety = 0.35
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = wetu_telu
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_wetu_kyai
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_wetu_kyai_mod
+		add_character_modifier = { name = c4_cncl_wetu_kyai_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_wetu_kyai_liege_mod
+			add_character_modifier = { name = c4_cncl_wetu_kyai_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_wetu_kyai_mod
+		FROM = { remove_character_modifier = c4_cncl_wetu_kyai_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_wetu_kyai_mod
+		FROM = { remove_character_modifier = c4_cncl_wetu_kyai_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_wetu_kyai_mod
+		FROM = { remove_character_modifier = c4_cncl_wetu_kyai_liege_mod }
+	}
+	message = yes
+}
+
+# Supreme Lia-Na'in (lulik)
+title_c4_cncl_lulik_lianain = {
+	is_high_prio = yes
+	dignity = 0.23
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.09
+	monthly_prestige = 0.55
+	monthly_piety = 0.35
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = lulik
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_lulik_lianain
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_lulik_lianain_mod
+		add_character_modifier = { name = c4_cncl_lulik_lianain_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_lulik_lianain_liege_mod
+			add_character_modifier = { name = c4_cncl_lulik_lianain_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_lulik_lianain_mod
+		FROM = { remove_character_modifier = c4_cncl_lulik_lianain_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_lulik_lianain_mod
+		FROM = { remove_character_modifier = c4_cncl_lulik_lianain_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_lulik_lianain_mod
+		FROM = { remove_character_modifier = c4_cncl_lulik_lianain_liege_mod }
+	}
+	message = yes
+}
+
+# High Konor Prophet (koreri, koreri_reformed, vailala)
+title_c4_cncl_koreri_konor = {
+	is_high_prio = yes
+	dignity = 0.23
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.09
+	monthly_prestige = 0.55
+	monthly_piety = 0.35
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		OR = {
+			religion = koreri
+			religion = koreri_reformed
+			religion = vailala
+		}
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_koreri_konor
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_koreri_konor_mod
+		add_character_modifier = { name = c4_cncl_koreri_konor_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_koreri_konor_liege_mod
+			add_character_modifier = { name = c4_cncl_koreri_konor_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_koreri_konor_mod
+		FROM = { remove_character_modifier = c4_cncl_koreri_konor_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_koreri_konor_mod
+		FROM = { remove_character_modifier = c4_cncl_koreri_konor_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_koreri_konor_mod
+		FROM = { remove_character_modifier = c4_cncl_koreri_konor_liege_mod }
+	}
+	message = yes
+}
+
+# Senior Deacon of the Assembly (hanguk_bokum, minjung_christian)
+title_c4_cncl_hanguk_deacon = {
+	is_high_prio = yes
+	dignity = 0.24
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.11
+	monthly_prestige = 0.60
+	monthly_piety = 0.35
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		OR = {
+			religion = hanguk_bokum
+			religion = minjung_christian
+		}
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_hanguk_deacon
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_hanguk_deacon_mod
+		add_character_modifier = { name = c4_cncl_hanguk_deacon_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_hanguk_deacon_liege_mod
+			add_character_modifier = { name = c4_cncl_hanguk_deacon_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_hanguk_deacon_mod
+		FROM = { remove_character_modifier = c4_cncl_hanguk_deacon_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_hanguk_deacon_mod
+		FROM = { remove_character_modifier = c4_cncl_hanguk_deacon_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_hanguk_deacon_mod
+		FROM = { remove_character_modifier = c4_cncl_hanguk_deacon_liege_mod }
+	}
+	message = yes
+}
+
+# Revivalist Board Pastor (hanguk_bokum, minjung_christian)
+title_c4_cncl_hanguk_chaplain = {
+	is_high_prio = yes
+	dignity = 0.22
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 16
+	monthly_salary = 0.10
+	monthly_prestige = 0.55
+	monthly_piety = 0.35
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		OR = {
+			religion = hanguk_bokum
+			religion = minjung_christian
+		}
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_hanguk_chaplain
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_hanguk_chaplain_mod
+		add_character_modifier = { name = c4_cncl_hanguk_chaplain_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_hanguk_chaplain_liege_mod
+			add_character_modifier = { name = c4_cncl_hanguk_chaplain_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_hanguk_chaplain_mod
+		FROM = { remove_character_modifier = c4_cncl_hanguk_chaplain_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_hanguk_chaplain_mod
+		FROM = { remove_character_modifier = c4_cncl_hanguk_chaplain_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_hanguk_chaplain_mod
+		FROM = { remove_character_modifier = c4_cncl_hanguk_chaplain_liege_mod }
+	}
+	message = yes
+}
+
+# Menri Khenpo Abbot (ligmincha)
+title_c4_cncl_bon_khenpo = {
+	is_high_prio = yes
+	dignity = 0.24
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.10
+	monthly_prestige = 0.60
+	monthly_piety = 0.40
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = ligmincha
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_bon_khenpo
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_bon_khenpo_mod
+		add_character_modifier = { name = c4_cncl_bon_khenpo_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_bon_khenpo_liege_mod
+			add_character_modifier = { name = c4_cncl_bon_khenpo_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_bon_khenpo_mod
+		FROM = { remove_character_modifier = c4_cncl_bon_khenpo_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_bon_khenpo_mod
+		FROM = { remove_character_modifier = c4_cncl_bon_khenpo_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_bon_khenpo_mod
+		FROM = { remove_character_modifier = c4_cncl_bon_khenpo_liege_mod }
+	}
+	message = yes
+}
+
+# Jathedar of the Akal Takht (sikh, ramraiya, udasi)
+title_c4_cncl_sikh_jathedar = {
+	is_high_prio = yes
+	dignity = 0.25
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.11
+	monthly_prestige = 0.65
+	monthly_piety = 0.35
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		OR = {
+			religion = sikh
+			religion = ramraiya
+			religion = udasi
+		}
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_sikh_jathedar
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_sikh_jathedar_mod
+		add_character_modifier = { name = c4_cncl_sikh_jathedar_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_sikh_jathedar_liege_mod
+			add_character_modifier = { name = c4_cncl_sikh_jathedar_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_sikh_jathedar_mod
+		FROM = { remove_character_modifier = c4_cncl_sikh_jathedar_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_sikh_jathedar_mod
+		FROM = { remove_character_modifier = c4_cncl_sikh_jathedar_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_sikh_jathedar_mod
+		FROM = { remove_character_modifier = c4_cncl_sikh_jathedar_liege_mod }
+	}
+	message = yes
+}
+
+# Nihang Dal Commander (sikh, ramraiya, udasi)
+title_c4_cncl_sikh_nihang = {
+	is_high_prio = yes
+	dignity = 0.23
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 16
+	monthly_salary = 0.10
+	monthly_prestige = 0.60
+	monthly_piety = 0.25
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		OR = {
+			religion = sikh
+			religion = ramraiya
+			religion = udasi
+		}
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_sikh_nihang
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_sikh_nihang_mod
+		add_character_modifier = { name = c4_cncl_sikh_nihang_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_sikh_nihang_liege_mod
+			add_character_modifier = { name = c4_cncl_sikh_nihang_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_sikh_nihang_mod
+		FROM = { remove_character_modifier = c4_cncl_sikh_nihang_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_sikh_nihang_mod
+		FROM = { remove_character_modifier = c4_cncl_sikh_nihang_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_sikh_nihang_mod
+		FROM = { remove_character_modifier = c4_cncl_sikh_nihang_liege_mod }
+	}
+	message = yes
+}
+
+# Sakhshy of the Turf-Oath (altin_khanjar)
+title_c4_cncl_altin_sakhshy = {
+	is_high_prio = yes
+	dignity = 0.23
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.09
+	monthly_prestige = 0.55
+	monthly_piety = 0.30
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = altin_khanjar
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_altin_sakhshy
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_altin_sakhshy_mod
+		add_character_modifier = { name = c4_cncl_altin_sakhshy_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_altin_sakhshy_liege_mod
+			add_character_modifier = { name = c4_cncl_altin_sakhshy_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_altin_sakhshy_mod
+		FROM = { remove_character_modifier = c4_cncl_altin_sakhshy_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_altin_sakhshy_mod
+		FROM = { remove_character_modifier = c4_cncl_altin_sakhshy_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_altin_sakhshy_mod
+		FROM = { remove_character_modifier = c4_cncl_altin_sakhshy_liege_mod }
+	}
+	message = yes
+}
+
+# Chief Beacon Warden (kogane_no_yaiba)
+title_c4_cncl_kogane_todai = {
+	is_high_prio = yes
+	dignity = 0.23
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.10
+	monthly_prestige = 0.55
+	monthly_piety = 0.30
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = kogane_no_yaiba
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_kogane_todai
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_kogane_todai_mod
+		add_character_modifier = { name = c4_cncl_kogane_todai_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_kogane_todai_liege_mod
+			add_character_modifier = { name = c4_cncl_kogane_todai_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_kogane_todai_mod
+		FROM = { remove_character_modifier = c4_cncl_kogane_todai_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_kogane_todai_mod
+		FROM = { remove_character_modifier = c4_cncl_kogane_todai_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_kogane_todai_mod
+		FROM = { remove_character_modifier = c4_cncl_kogane_todai_liege_mod }
+	}
+	message = yes
+}
+
+# Pass-Master of the Phurba (ser_phurba)
+title_c4_cncl_phurba_lasrung = {
+	is_high_prio = yes
+	dignity = 0.23
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.09
+	monthly_prestige = 0.55
+	monthly_piety = 0.35
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = ser_phurba
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_phurba_lasrung
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_phurba_lasrung_mod
+		add_character_modifier = { name = c4_cncl_phurba_lasrung_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_phurba_lasrung_liege_mod
+			add_character_modifier = { name = c4_cncl_phurba_lasrung_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_phurba_lasrung_mod
+		FROM = { remove_character_modifier = c4_cncl_phurba_lasrung_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_phurba_lasrung_mod
+		FROM = { remove_character_modifier = c4_cncl_phurba_lasrung_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_phurba_lasrung_mod
+		FROM = { remove_character_modifier = c4_cncl_phurba_lasrung_liege_mod }
+	}
+	message = yes
+}
+
+# Taiga Hearth Elder (zolotoy_kinzhal)
+title_c4_cncl_zolotoy_starosta = {
+	is_high_prio = yes
+	dignity = 0.23
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.09
+	monthly_prestige = 0.50
+	monthly_piety = 0.30
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = zolotoy_kinzhal
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_zolotoy_starosta
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_zolotoy_starosta_mod
+		add_character_modifier = { name = c4_cncl_zolotoy_starosta_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_zolotoy_starosta_liege_mod
+			add_character_modifier = { name = c4_cncl_zolotoy_starosta_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_zolotoy_starosta_mod
+		FROM = { remove_character_modifier = c4_cncl_zolotoy_starosta_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_zolotoy_starosta_mod
+		FROM = { remove_character_modifier = c4_cncl_zolotoy_starosta_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_zolotoy_starosta_mod
+		FROM = { remove_character_modifier = c4_cncl_zolotoy_starosta_liege_mod }
+	}
+	message = yes
+}
+
+# Coral-Channel Pilot (bintang_belati)
+title_c4_cncl_bintang_pilot = {
+	is_high_prio = yes
+	dignity = 0.23
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.10
+	monthly_prestige = 0.55
+	monthly_piety = 0.25
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = bintang_belati
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_bintang_pilot
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_bintang_pilot_mod
+		add_character_modifier = { name = c4_cncl_bintang_pilot_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_bintang_pilot_liege_mod
+			add_character_modifier = { name = c4_cncl_bintang_pilot_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_bintang_pilot_mod
+		FROM = { remove_character_modifier = c4_cncl_bintang_pilot_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_bintang_pilot_mod
+		FROM = { remove_character_modifier = c4_cncl_bintang_pilot_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_bintang_pilot_mod
+		FROM = { remove_character_modifier = c4_cncl_bintang_pilot_liege_mod }
+	}
+	message = yes
+}
+
+# Mursyid of the Golden Keris (tarekat_keris_emas)
+title_c4_cncl_keris_mursyid = {
+	is_high_prio = yes
+	dignity = 0.24
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.10
+	monthly_prestige = 0.60
+	monthly_piety = 0.35
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = tarekat_keris_emas
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_keris_mursyid
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_keris_mursyid_mod
+		add_character_modifier = { name = c4_cncl_keris_mursyid_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_keris_mursyid_liege_mod
+			add_character_modifier = { name = c4_cncl_keris_mursyid_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_keris_mursyid_mod
+		FROM = { remove_character_modifier = c4_cncl_keris_mursyid_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_keris_mursyid_mod
+		FROM = { remove_character_modifier = c4_cncl_keris_mursyid_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_keris_mursyid_mod
+		FROM = { remove_character_modifier = c4_cncl_keris_mursyid_liege_mod }
+	}
+	message = yes
+}
+
+# Chief Fashi of the Bridges (jinbi_dao)
+title_c4_cncl_jinbi_fashi = {
+	is_high_prio = yes
+	dignity = 0.23
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.10
+	monthly_prestige = 0.55
+	monthly_piety = 0.35
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = jinbi_dao
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_jinbi_fashi
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_jinbi_fashi_mod
+		add_character_modifier = { name = c4_cncl_jinbi_fashi_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_jinbi_fashi_liege_mod
+			add_character_modifier = { name = c4_cncl_jinbi_fashi_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_jinbi_fashi_mod
+		FROM = { remove_character_modifier = c4_cncl_jinbi_fashi_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_jinbi_fashi_mod
+		FROM = { remove_character_modifier = c4_cncl_jinbi_fashi_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_jinbi_fashi_mod
+		FROM = { remove_character_modifier = c4_cncl_jinbi_fashi_liege_mod }
+	}
+	message = yes
+}
+
+# Duotou of the River Guild (huangjin_bishou)
+title_c4_cncl_huangjin_duotou = {
+	is_high_prio = yes
+	dignity = 0.23
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.10
+	monthly_prestige = 0.55
+	monthly_piety = 0.30
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = huangjin_bishou
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_huangjin_duotou
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_huangjin_duotou_mod
+		add_character_modifier = { name = c4_cncl_huangjin_duotou_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_huangjin_duotou_liege_mod
+			add_character_modifier = { name = c4_cncl_huangjin_duotou_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_huangjin_duotou_mod
+		FROM = { remove_character_modifier = c4_cncl_huangjin_duotou_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_huangjin_duotou_mod
+		FROM = { remove_character_modifier = c4_cncl_huangjin_duotou_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_huangjin_duotou_mod
+		FROM = { remove_character_modifier = c4_cncl_huangjin_duotou_liege_mod }
+	}
+	message = yes
+}
+
+# High Chumaxian of the Passes (jinren_shenjiao)
+title_c4_cncl_jinren_chumaxian = {
+	is_high_prio = yes
+	dignity = 0.23
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 18
+	monthly_salary = 0.09
+	monthly_prestige = 0.55
+	monthly_piety = 0.35
+	is_unique = yes
+	is_voter = yes
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		has_dlc = "Zeus"
+		religion = jinren_shenjiao
+	}
+	allowed_to_hold = {
+		ateoe_can_hold_cncl_seat_base = yes
+		OR = {
+			has_minor_title = title_c4_cncl_jinren_chumaxian
+			is_voter = no
+		}
+	}
+	revoke_trigger = {
+		FROM = {
+			NOT = { primary_title = { has_law = succession_voting_power_1 } }
+		}
+	}
+	gain_effect = {
+		remove_character_modifier = c4_cncl_jinren_chumaxian_mod
+		add_character_modifier = { name = c4_cncl_jinren_chumaxian_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_cncl_jinren_chumaxian_liege_mod
+			add_character_modifier = { name = c4_cncl_jinren_chumaxian_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_cncl_jinren_chumaxian_mod
+		FROM = { remove_character_modifier = c4_cncl_jinren_chumaxian_liege_mod }
+		if = {
+			limit = {
+				is_alive = yes
+				prisoner = no
+				NOT = { trait = incapable }
+				NOT = { has_character_flag = ateoe_censured_removal }
+				FROM = {
+					NOT = { has_character_flag = swapping_councillors }
+					primary_title = { has_law = office_voting_power_1 }
+				}
+			}
+			FROM = {
+				any_courtier_or_vassal = {
+					limit = { is_voter = yes }
+					opinion = { who = PREV modifier = opinion_ateoe_office_usurped years = 5 }
+				}
+			}
+		}
+	}
+	retire_effect = {
+		remove_character_modifier = c4_cncl_jinren_chumaxian_mod
+		FROM = { remove_character_modifier = c4_cncl_jinren_chumaxian_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_cncl_jinren_chumaxian_mod
+		FROM = { remove_character_modifier = c4_cncl_jinren_chumaxian_liege_mod }
+	}
+	message = yes
+}
+
+# ============================================================================
+# SECTION 2: 54 UNIQUE RELIGIOUS MINOR TITLES (NO CONCLAVE DLC REQUIRED)
+# ============================================================================
+
+# Tiwalag Auditor (restorationist, inc_defenders)
+title_c4_mt_inc_tiwalag = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			religion = restorationist
+			religion = inc_defenders
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+		is_female = no
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_inc_tiwalag_mod
+		add_character_modifier = { name = c4_mt_inc_tiwalag_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_inc_tiwalag_liege_mod
+			add_character_modifier = { name = c4_mt_inc_tiwalag_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_inc_tiwalag_mod
+		FROM = { remove_character_modifier = c4_mt_inc_tiwalag_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_inc_tiwalag_mod
+		FROM = { remove_character_modifier = c4_mt_inc_tiwalag_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_inc_tiwalag_mod
+		FROM = { remove_character_modifier = c4_mt_inc_tiwalag_liege_mod }
+	}
+	message = yes
+}
+
+# Katiwala Overseer (restorationist, inc_defenders)
+title_c4_mt_inc_katiwala = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			religion = restorationist
+			religion = inc_defenders
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_inc_katiwala_mod
+		add_character_modifier = { name = c4_mt_inc_katiwala_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_inc_katiwala_liege_mod
+			add_character_modifier = { name = c4_mt_inc_katiwala_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_inc_katiwala_mod
+		FROM = { remove_character_modifier = c4_mt_inc_katiwala_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_inc_katiwala_mod
+		FROM = { remove_character_modifier = c4_mt_inc_katiwala_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_inc_katiwala_mod
+		FROM = { remove_character_modifier = c4_mt_inc_katiwala_liege_mod }
+	}
+	message = yes
+}
+
+# Auxiliary Obispo (aglipayan, fonacierist)
+title_c4_mt_aglip_obispo = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			religion = aglipayan
+			religion = fonacierist
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+		is_female = no
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_aglip_obispo_mod
+		add_character_modifier = { name = c4_mt_aglip_obispo_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_aglip_obispo_liege_mod
+			add_character_modifier = { name = c4_mt_aglip_obispo_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_aglip_obispo_mod
+		FROM = { remove_character_modifier = c4_mt_aglip_obispo_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_aglip_obispo_mod
+		FROM = { remove_character_modifier = c4_mt_aglip_obispo_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_aglip_obispo_mod
+		FROM = { remove_character_modifier = c4_mt_aglip_obispo_liege_mod }
+	}
+	message = yes
+}
+
+# Patriot Sacristan (aglipayan, fonacierist)
+title_c4_mt_aglip_sacristan = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			religion = aglipayan
+			religion = fonacierist
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_aglip_sacristan_mod
+		add_character_modifier = { name = c4_mt_aglip_sacristan_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_aglip_sacristan_liege_mod
+			add_character_modifier = { name = c4_mt_aglip_sacristan_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_aglip_sacristan_mod
+		FROM = { remove_character_modifier = c4_mt_aglip_sacristan_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_aglip_sacristan_mod
+		FROM = { remove_character_modifier = c4_mt_aglip_sacristan_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_aglip_sacristan_mod
+		FROM = { remove_character_modifier = c4_mt_aglip_sacristan_liege_mod }
+	}
+	message = yes
+}
+
+# Suprema of the Altar (rizalista, colorum)
+title_c4_mt_rizal_suprema = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			religion = rizalista
+			religion = colorum
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+		is_female = yes
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_rizal_suprema_mod
+		add_character_modifier = { name = c4_mt_rizal_suprema_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_rizal_suprema_liege_mod
+			add_character_modifier = { name = c4_mt_rizal_suprema_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_rizal_suprema_mod
+		FROM = { remove_character_modifier = c4_mt_rizal_suprema_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_rizal_suprema_mod
+		FROM = { remove_character_modifier = c4_mt_rizal_suprema_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_rizal_suprema_mod
+		FROM = { remove_character_modifier = c4_mt_rizal_suprema_liege_mod }
+	}
+	message = yes
+}
+
+# Puesto Keeper (rizalista, colorum)
+title_c4_mt_rizal_puesto = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			religion = rizalista
+			religion = colorum
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_rizal_puesto_mod
+		add_character_modifier = { name = c4_mt_rizal_puesto_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_rizal_puesto_liege_mod
+			add_character_modifier = { name = c4_mt_rizal_puesto_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_rizal_puesto_mod
+		FROM = { remove_character_modifier = c4_mt_rizal_puesto_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_rizal_puesto_mod
+		FROM = { remove_character_modifier = c4_mt_rizal_puesto_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_rizal_puesto_mod
+		FROM = { remove_character_modifier = c4_mt_rizal_puesto_liege_mod }
+	}
+	message = yes
+}
+
+# Bulul Granary Keeper (baki)
+title_c4_mt_baki_bulul = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = baki
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_baki_bulul_mod
+		add_character_modifier = { name = c4_mt_baki_bulul_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_baki_bulul_liege_mod
+			add_character_modifier = { name = c4_mt_baki_bulul_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_baki_bulul_mod
+		FROM = { remove_character_modifier = c4_mt_baki_bulul_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_baki_bulul_mod
+		FROM = { remove_character_modifier = c4_mt_baki_bulul_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_baki_bulul_mod
+		FROM = { remove_character_modifier = c4_mt_baki_bulul_liege_mod }
+	}
+	message = yes
+}
+
+# Mambunong Chanter (baki)
+title_c4_mt_baki_mambunong = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = baki
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_baki_mambunong_mod
+		add_character_modifier = { name = c4_mt_baki_mambunong_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_baki_mambunong_liege_mod
+			add_character_modifier = { name = c4_mt_baki_mambunong_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_baki_mambunong_mod
+		FROM = { remove_character_modifier = c4_mt_baki_mambunong_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_baki_mambunong_mod
+		FROM = { remove_character_modifier = c4_mt_baki_mambunong_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_baki_mambunong_mod
+		FROM = { remove_character_modifier = c4_mt_baki_mambunong_liege_mod }
+	}
+	message = yes
+}
+
+# Horagai Conch-Blower (shugendo)
+title_c4_mt_shug_horagai = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = shugendo
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_shug_horagai_mod
+		add_character_modifier = { name = c4_mt_shug_horagai_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_shug_horagai_liege_mod
+			add_character_modifier = { name = c4_mt_shug_horagai_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_shug_horagai_mod
+		FROM = { remove_character_modifier = c4_mt_shug_horagai_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_shug_horagai_mod
+		FROM = { remove_character_modifier = c4_mt_shug_horagai_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_shug_horagai_mod
+		FROM = { remove_character_modifier = c4_mt_shug_horagai_liege_mod }
+	}
+	message = yes
+}
+
+# Takigyo Ascetic (shugendo)
+title_c4_mt_shug_gyoja = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = shugendo
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+		is_female = no
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_shug_gyoja_mod
+		add_character_modifier = { name = c4_mt_shug_gyoja_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_shug_gyoja_liege_mod
+			add_character_modifier = { name = c4_mt_shug_gyoja_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_shug_gyoja_mod
+		FROM = { remove_character_modifier = c4_mt_shug_gyoja_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_shug_gyoja_mod
+		FROM = { remove_character_modifier = c4_mt_shug_gyoja_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_shug_gyoja_mod
+		FROM = { remove_character_modifier = c4_mt_shug_gyoja_liege_mod }
+	}
+	message = yes
+}
+
+# Gobo Hall Warden (jodo_shinshu)
+title_c4_mt_jodo_monshu_ward = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = jodo_shinshu
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_jodo_monshu_ward_mod
+		add_character_modifier = { name = c4_mt_jodo_monshu_ward_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_jodo_monshu_ward_liege_mod
+			add_character_modifier = { name = c4_mt_jodo_monshu_ward_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_jodo_monshu_ward_mod
+		FROM = { remove_character_modifier = c4_mt_jodo_monshu_ward_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_jodo_monshu_ward_mod
+		FROM = { remove_character_modifier = c4_mt_jodo_monshu_ward_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_jodo_monshu_ward_mod
+		FROM = { remove_character_modifier = c4_mt_jodo_monshu_ward_liege_mod }
+	}
+	message = yes
+}
+
+# Dobo Guild Speaker (jodo_shinshu)
+title_c4_mt_jodo_dobo = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = jodo_shinshu
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_jodo_dobo_mod
+		add_character_modifier = { name = c4_mt_jodo_dobo_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_jodo_dobo_liege_mod
+			add_character_modifier = { name = c4_mt_jodo_dobo_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_jodo_dobo_mod
+		FROM = { remove_character_modifier = c4_mt_jodo_dobo_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_jodo_dobo_mod
+		FROM = { remove_character_modifier = c4_mt_jodo_dobo_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_jodo_dobo_mod
+		FROM = { remove_character_modifier = c4_mt_jodo_dobo_liege_mod }
+	}
+	message = yes
+}
+
+# Mizukata Baptizer (kakure_kirishitan)
+title_c4_mt_kakure_mizukata = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = kakure_kirishitan
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_kakure_mizukata_mod
+		add_character_modifier = { name = c4_mt_kakure_mizukata_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_kakure_mizukata_liege_mod
+			add_character_modifier = { name = c4_mt_kakure_mizukata_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_kakure_mizukata_mod
+		FROM = { remove_character_modifier = c4_mt_kakure_mizukata_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_kakure_mizukata_mod
+		FROM = { remove_character_modifier = c4_mt_kakure_mizukata_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_kakure_mizukata_mod
+		FROM = { remove_character_modifier = c4_mt_kakure_mizukata_liege_mod }
+	}
+	message = yes
+}
+
+# Kikiyaku Whisper-Messenger (kakure_kirishitan)
+title_c4_mt_kakure_kikiyaku = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = kakure_kirishitan
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_kakure_kikiyaku_mod
+		add_character_modifier = { name = c4_mt_kakure_kikiyaku_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_kakure_kikiyaku_liege_mod
+			add_character_modifier = { name = c4_mt_kakure_kikiyaku_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_kakure_kikiyaku_mod
+		FROM = { remove_character_modifier = c4_mt_kakure_kikiyaku_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_kakure_kikiyaku_mod
+		FROM = { remove_character_modifier = c4_mt_kakure_kikiyaku_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_kakure_kikiyaku_mod
+		FROM = { remove_character_modifier = c4_mt_kakure_kikiyaku_liege_mod }
+	}
+	message = yes
+}
+
+# Pilgrimage Lantern-Bearer (mazuist)
+title_c4_mt_mazu_lantern = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = mazuist
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_mazu_lantern_mod
+		add_character_modifier = { name = c4_mt_mazu_lantern_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_mazu_lantern_liege_mod
+			add_character_modifier = { name = c4_mt_mazu_lantern_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_mazu_lantern_mod
+		FROM = { remove_character_modifier = c4_mt_mazu_lantern_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_mazu_lantern_mod
+		FROM = { remove_character_modifier = c4_mt_mazu_lantern_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_mazu_lantern_mod
+		FROM = { remove_character_modifier = c4_mt_mazu_lantern_liege_mod }
+	}
+	message = yes
+}
+
+# Tongji Wave-Medium (mazuist)
+title_c4_mt_mazu_tongji = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = mazuist
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_mazu_tongji_mod
+		add_character_modifier = { name = c4_mt_mazu_tongji_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_mazu_tongji_liege_mod
+			add_character_modifier = { name = c4_mt_mazu_tongji_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_mazu_tongji_mod
+		FROM = { remove_character_modifier = c4_mt_mazu_tongji_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_mazu_tongji_mod
+		FROM = { remove_character_modifier = c4_mt_mazu_tongji_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_mazu_tongji_mod
+		FROM = { remove_character_modifier = c4_mt_mazu_tongji_liege_mod }
+	}
+	message = yes
+}
+
+# House-Church Treasurer (jiating, jerusalemite)
+title_c4_mt_jiat_deacon = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			religion = jiating
+			religion = jerusalemite
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_jiat_deacon_mod
+		add_character_modifier = { name = c4_mt_jiat_deacon_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_jiat_deacon_liege_mod
+			add_character_modifier = { name = c4_mt_jiat_deacon_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_jiat_deacon_mod
+		FROM = { remove_character_modifier = c4_mt_jiat_deacon_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_jiat_deacon_mod
+		FROM = { remove_character_modifier = c4_mt_jiat_deacon_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_jiat_deacon_mod
+		FROM = { remove_character_modifier = c4_mt_jiat_deacon_liege_mod }
+	}
+	message = yes
+}
+
+# Secret Press Keeper (jiating, jerusalemite)
+title_c4_mt_jiat_printer = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			religion = jiating
+			religion = jerusalemite
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_jiat_printer_mod
+		add_character_modifier = { name = c4_mt_jiat_printer_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_jiat_printer_liege_mod
+			add_character_modifier = { name = c4_mt_jiat_printer_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_jiat_printer_mod
+		FROM = { remove_character_modifier = c4_mt_jiat_printer_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_jiat_printer_mod
+		FROM = { remove_character_modifier = c4_mt_jiat_printer_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_jiat_printer_mod
+		FROM = { remove_character_modifier = c4_mt_jiat_printer_liege_mod }
+	}
+	message = yes
+}
+
+# Pictograph Scribe (dongba, dongba_reformed)
+title_c4_mt_dongba_scribe = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			religion = dongba
+			religion = dongba_reformed
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_dongba_scribe_mod
+		add_character_modifier = { name = c4_mt_dongba_scribe_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_dongba_scribe_liege_mod
+			add_character_modifier = { name = c4_mt_dongba_scribe_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_dongba_scribe_mod
+		FROM = { remove_character_modifier = c4_mt_dongba_scribe_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_dongba_scribe_mod
+		FROM = { remove_character_modifier = c4_mt_dongba_scribe_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_dongba_scribe_mod
+		FROM = { remove_character_modifier = c4_mt_dongba_scribe_liege_mod }
+	}
+	message = yes
+}
+
+# Shu Forest-Warden (dongba, dongba_reformed)
+title_c4_mt_dongba_shu = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			religion = dongba
+			religion = dongba_reformed
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_dongba_shu_mod
+		add_character_modifier = { name = c4_mt_dongba_shu_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_dongba_shu_liege_mod
+			add_character_modifier = { name = c4_mt_dongba_shu_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_dongba_shu_mod
+		FROM = { remove_character_modifier = c4_mt_dongba_shu_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_dongba_shu_mod
+		FROM = { remove_character_modifier = c4_mt_dongba_shu_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_dongba_shu_mod
+		FROM = { remove_character_modifier = c4_mt_dongba_shu_liege_mod }
+	}
+	message = yes
+}
+
+# Wreck-Iron Forger (sentinelese_pagan)
+title_c4_mt_sent_forger = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = sentinelese_pagan
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_sent_forger_mod
+		add_character_modifier = { name = c4_mt_sent_forger_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_sent_forger_liege_mod
+			add_character_modifier = { name = c4_mt_sent_forger_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_sent_forger_mod
+		FROM = { remove_character_modifier = c4_mt_sent_forger_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_sent_forger_mod
+		FROM = { remove_character_modifier = c4_mt_sent_forger_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_sent_forger_mod
+		FROM = { remove_character_modifier = c4_mt_sent_forger_liege_mod }
+	}
+	message = yes
+}
+
+# Mangrove Watch-Archer (sentinelese_pagan)
+title_c4_mt_sent_archer = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = sentinelese_pagan
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_sent_archer_mod
+		add_character_modifier = { name = c4_mt_sent_archer_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_sent_archer_liege_mod
+			add_character_modifier = { name = c4_mt_sent_archer_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_sent_archer_mod
+		FROM = { remove_character_modifier = c4_mt_sent_archer_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_sent_archer_mod
+		FROM = { remove_character_modifier = c4_mt_sent_archer_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_sent_archer_mod
+		FROM = { remove_character_modifier = c4_mt_sent_archer_liege_mod }
+	}
+	message = yes
+}
+
+# Pasola Lance-Captain (marapu, marapu_reformed)
+title_c4_mt_marapu_pasola = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			religion = marapu
+			religion = marapu_reformed
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_marapu_pasola_mod
+		add_character_modifier = { name = c4_mt_marapu_pasola_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_marapu_pasola_liege_mod
+			add_character_modifier = { name = c4_mt_marapu_pasola_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_marapu_pasola_mod
+		FROM = { remove_character_modifier = c4_mt_marapu_pasola_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_marapu_pasola_mod
+		FROM = { remove_character_modifier = c4_mt_marapu_pasola_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_marapu_pasola_mod
+		FROM = { remove_character_modifier = c4_mt_marapu_pasola_liege_mod }
+	}
+	message = yes
+}
+
+# Hinggi Weaver-Keeper (marapu, marapu_reformed)
+title_c4_mt_marapu_hinggi = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			religion = marapu
+			religion = marapu_reformed
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_marapu_hinggi_mod
+		add_character_modifier = { name = c4_mt_marapu_hinggi_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_marapu_hinggi_liege_mod
+			add_character_modifier = { name = c4_mt_marapu_hinggi_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_marapu_hinggi_mod
+		FROM = { remove_character_modifier = c4_mt_marapu_hinggi_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_marapu_hinggi_mod
+		FROM = { remove_character_modifier = c4_mt_marapu_hinggi_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_marapu_hinggi_mod
+		FROM = { remove_character_modifier = c4_mt_marapu_hinggi_liege_mod }
+	}
+	message = yes
+}
+
+# Pemangku Shrine-Keeper (wetu_telu)
+title_c4_mt_wetu_pemangku = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = wetu_telu
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_wetu_pemangku_mod
+		add_character_modifier = { name = c4_mt_wetu_pemangku_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_wetu_pemangku_liege_mod
+			add_character_modifier = { name = c4_mt_wetu_pemangku_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_wetu_pemangku_mod
+		FROM = { remove_character_modifier = c4_mt_wetu_pemangku_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_wetu_pemangku_mod
+		FROM = { remove_character_modifier = c4_mt_wetu_pemangku_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_wetu_pemangku_mod
+		FROM = { remove_character_modifier = c4_mt_wetu_pemangku_liege_mod }
+	}
+	message = yes
+}
+
+# Penghulu Rice-Arbiter (wetu_telu)
+title_c4_mt_wetu_penghulu = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = wetu_telu
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_wetu_penghulu_mod
+		add_character_modifier = { name = c4_mt_wetu_penghulu_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_wetu_penghulu_liege_mod
+			add_character_modifier = { name = c4_mt_wetu_penghulu_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_wetu_penghulu_mod
+		FROM = { remove_character_modifier = c4_mt_wetu_penghulu_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_wetu_penghulu_mod
+		FROM = { remove_character_modifier = c4_mt_wetu_penghulu_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_wetu_penghulu_mod
+		FROM = { remove_character_modifier = c4_mt_wetu_penghulu_liege_mod }
+	}
+	message = yes
+}
+
+# Tara Bandu Enforcer (lulik)
+title_c4_mt_lulik_tara = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = lulik
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_lulik_tara_mod
+		add_character_modifier = { name = c4_mt_lulik_tara_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_lulik_tara_liege_mod
+			add_character_modifier = { name = c4_mt_lulik_tara_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_lulik_tara_mod
+		FROM = { remove_character_modifier = c4_mt_lulik_tara_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_lulik_tara_mod
+		FROM = { remove_character_modifier = c4_mt_lulik_tara_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_lulik_tara_mod
+		FROM = { remove_character_modifier = c4_mt_lulik_tara_liege_mod }
+	}
+	message = yes
+}
+
+# Uma Lulik Custodian (lulik)
+title_c4_mt_lulik_umalulik = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = lulik
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_lulik_umalulik_mod
+		add_character_modifier = { name = c4_mt_lulik_umalulik_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_lulik_umalulik_liege_mod
+			add_character_modifier = { name = c4_mt_lulik_umalulik_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_lulik_umalulik_mod
+		FROM = { remove_character_modifier = c4_mt_lulik_umalulik_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_lulik_umalulik_mod
+		FROM = { remove_character_modifier = c4_mt_lulik_umalulik_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_lulik_umalulik_mod
+		FROM = { remove_character_modifier = c4_mt_lulik_umalulik_liege_mod }
+	}
+	message = yes
+}
+
+# Wor Song-Leader (koreri, koreri_reformed, vailala)
+title_c4_mt_koreri_wor = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			religion = koreri
+			religion = koreri_reformed
+			religion = vailala
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_koreri_wor_mod
+		add_character_modifier = { name = c4_mt_koreri_wor_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_koreri_wor_liege_mod
+			add_character_modifier = { name = c4_mt_koreri_wor_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_koreri_wor_mod
+		FROM = { remove_character_modifier = c4_mt_koreri_wor_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_koreri_wor_mod
+		FROM = { remove_character_modifier = c4_mt_koreri_wor_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_koreri_wor_mod
+		FROM = { remove_character_modifier = c4_mt_koreri_wor_liege_mod }
+	}
+	message = yes
+}
+
+# Star-Pennant Navigator (koreri, koreri_reformed, vailala)
+title_c4_mt_koreri_star = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			religion = koreri
+			religion = koreri_reformed
+			religion = vailala
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_koreri_star_mod
+		add_character_modifier = { name = c4_mt_koreri_star_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_koreri_star_liege_mod
+			add_character_modifier = { name = c4_mt_koreri_star_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_koreri_star_mod
+		FROM = { remove_character_modifier = c4_mt_koreri_star_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_koreri_star_mod
+		FROM = { remove_character_modifier = c4_mt_koreri_star_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_koreri_star_mod
+		FROM = { remove_character_modifier = c4_mt_koreri_star_liege_mod }
+	}
+	message = yes
+}
+
+# Jangno Elder (hanguk_bokum, minjung_christian)
+title_c4_mt_hanguk_jangno = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			religion = hanguk_bokum
+			religion = minjung_christian
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_hanguk_jangno_mod
+		add_character_modifier = { name = c4_mt_hanguk_jangno_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_hanguk_jangno_liege_mod
+			add_character_modifier = { name = c4_mt_hanguk_jangno_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_hanguk_jangno_mod
+		FROM = { remove_character_modifier = c4_mt_hanguk_jangno_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_hanguk_jangno_mod
+		FROM = { remove_character_modifier = c4_mt_hanguk_jangno_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_hanguk_jangno_mod
+		FROM = { remove_character_modifier = c4_mt_hanguk_jangno_liege_mod }
+	}
+	message = yes
+}
+
+# Gidowon Prayer-Captain (hanguk_bokum, minjung_christian)
+title_c4_mt_hanguk_gidowon = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			religion = hanguk_bokum
+			religion = minjung_christian
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_hanguk_gidowon_mod
+		add_character_modifier = { name = c4_mt_hanguk_gidowon_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_hanguk_gidowon_liege_mod
+			add_character_modifier = { name = c4_mt_hanguk_gidowon_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_hanguk_gidowon_mod
+		FROM = { remove_character_modifier = c4_mt_hanguk_gidowon_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_hanguk_gidowon_mod
+		FROM = { remove_character_modifier = c4_mt_hanguk_gidowon_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_hanguk_gidowon_mod
+		FROM = { remove_character_modifier = c4_mt_hanguk_gidowon_liege_mod }
+	}
+	message = yes
+}
+
+# Zan-tag Diviner (ligmincha)
+title_c4_mt_bon_zantag = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = ligmincha
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_bon_zantag_mod
+		add_character_modifier = { name = c4_mt_bon_zantag_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_bon_zantag_liege_mod
+			add_character_modifier = { name = c4_mt_bon_zantag_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_bon_zantag_mod
+		FROM = { remove_character_modifier = c4_mt_bon_zantag_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_bon_zantag_mod
+		FROM = { remove_character_modifier = c4_mt_bon_zantag_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_bon_zantag_mod
+		FROM = { remove_character_modifier = c4_mt_bon_zantag_liege_mod }
+	}
+	message = yes
+}
+
+# La-gug Soul-Caller (ligmincha)
+title_c4_mt_bon_lagug = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = ligmincha
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_bon_lagug_mod
+		add_character_modifier = { name = c4_mt_bon_lagug_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_bon_lagug_liege_mod
+			add_character_modifier = { name = c4_mt_bon_lagug_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_bon_lagug_mod
+		FROM = { remove_character_modifier = c4_mt_bon_lagug_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_bon_lagug_mod
+		FROM = { remove_character_modifier = c4_mt_bon_lagug_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_bon_lagug_mod
+		FROM = { remove_character_modifier = c4_mt_bon_lagug_liege_mod }
+	}
+	message = yes
+}
+
+# Langar Sewadar (sikh, ramraiya, udasi)
+title_c4_mt_sikh_langar = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			religion = sikh
+			religion = ramraiya
+			religion = udasi
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_sikh_langar_mod
+		add_character_modifier = { name = c4_mt_sikh_langar_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_sikh_langar_liege_mod
+			add_character_modifier = { name = c4_mt_sikh_langar_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_sikh_langar_mod
+		FROM = { remove_character_modifier = c4_mt_sikh_langar_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_sikh_langar_mod
+		FROM = { remove_character_modifier = c4_mt_sikh_langar_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_sikh_langar_mod
+		FROM = { remove_character_modifier = c4_mt_sikh_langar_liege_mod }
+	}
+	message = yes
+}
+
+# Granthi Scripture-Reader (sikh, ramraiya, udasi)
+title_c4_mt_sikh_granthi = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			religion = sikh
+			religion = ramraiya
+			religion = udasi
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_sikh_granthi_mod
+		add_character_modifier = { name = c4_mt_sikh_granthi_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_sikh_granthi_liege_mod
+			add_character_modifier = { name = c4_mt_sikh_granthi_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_sikh_granthi_mod
+		FROM = { remove_character_modifier = c4_mt_sikh_granthi_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_sikh_granthi_mod
+		FROM = { remove_character_modifier = c4_mt_sikh_granthi_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_sikh_granthi_mod
+		FROM = { remove_character_modifier = c4_mt_sikh_granthi_liege_mod }
+	}
+	message = yes
+}
+
+# Steppe Well-Keeper (altin_khanjar)
+title_c4_mt_altin_well = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = altin_khanjar
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_altin_well_mod
+		add_character_modifier = { name = c4_mt_altin_well_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_altin_well_liege_mod
+			add_character_modifier = { name = c4_mt_altin_well_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_altin_well_mod
+		FROM = { remove_character_modifier = c4_mt_altin_well_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_altin_well_mod
+		FROM = { remove_character_modifier = c4_mt_altin_well_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_altin_well_mod
+		FROM = { remove_character_modifier = c4_mt_altin_well_liege_mod }
+	}
+	message = yes
+}
+
+# Turf-Blade Oath-Bearer (altin_khanjar)
+title_c4_mt_altin_oath = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = altin_khanjar
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_altin_oath_mod
+		add_character_modifier = { name = c4_mt_altin_oath_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_altin_oath_liege_mod
+			add_character_modifier = { name = c4_mt_altin_oath_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_altin_oath_mod
+		FROM = { remove_character_modifier = c4_mt_altin_oath_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_altin_oath_mod
+		FROM = { remove_character_modifier = c4_mt_altin_oath_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_altin_oath_mod
+		FROM = { remove_character_modifier = c4_mt_altin_oath_liege_mod }
+	}
+	message = yes
+}
+
+# Fog-Lamp Keeper (kogane_no_yaiba)
+title_c4_mt_kogane_lamp = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = kogane_no_yaiba
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_kogane_lamp_mod
+		add_character_modifier = { name = c4_mt_kogane_lamp_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_kogane_lamp_liege_mod
+			add_character_modifier = { name = c4_mt_kogane_lamp_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_kogane_lamp_mod
+		FROM = { remove_character_modifier = c4_mt_kogane_lamp_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_kogane_lamp_mod
+		FROM = { remove_character_modifier = c4_mt_kogane_lamp_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_kogane_lamp_mod
+		FROM = { remove_character_modifier = c4_mt_kogane_lamp_liege_mod }
+	}
+	message = yes
+}
+
+# Wreck-Log Chronicler (kogane_no_yaiba)
+title_c4_mt_kogane_wreck = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = kogane_no_yaiba
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_kogane_wreck_mod
+		add_character_modifier = { name = c4_mt_kogane_wreck_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_kogane_wreck_liege_mod
+			add_character_modifier = { name = c4_mt_kogane_wreck_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_kogane_wreck_mod
+		FROM = { remove_character_modifier = c4_mt_kogane_wreck_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_kogane_wreck_mod
+		FROM = { remove_character_modifier = c4_mt_kogane_wreck_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_kogane_wreck_mod
+		FROM = { remove_character_modifier = c4_mt_kogane_wreck_liege_mod }
+	}
+	message = yes
+}
+
+# Yak-Rope Cairn-Keeper (ser_phurba)
+title_c4_mt_phurba_cairn = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = ser_phurba
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_phurba_cairn_mod
+		add_character_modifier = { name = c4_mt_phurba_cairn_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_phurba_cairn_liege_mod
+			add_character_modifier = { name = c4_mt_phurba_cairn_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_phurba_cairn_mod
+		FROM = { remove_character_modifier = c4_mt_phurba_cairn_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_phurba_cairn_mod
+		FROM = { remove_character_modifier = c4_mt_phurba_cairn_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_phurba_cairn_mod
+		FROM = { remove_character_modifier = c4_mt_phurba_cairn_liege_mod }
+	}
+	message = yes
+}
+
+# Butter-Tea Refuge Steward (ser_phurba)
+title_c4_mt_phurba_tea = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = ser_phurba
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_phurba_tea_mod
+		add_character_modifier = { name = c4_mt_phurba_tea_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_phurba_tea_liege_mod
+			add_character_modifier = { name = c4_mt_phurba_tea_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_phurba_tea_mod
+		FROM = { remove_character_modifier = c4_mt_phurba_tea_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_phurba_tea_mod
+		FROM = { remove_character_modifier = c4_mt_phurba_tea_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_phurba_tea_mod
+		FROM = { remove_character_modifier = c4_mt_phurba_tea_liege_mod }
+	}
+	message = yes
+}
+
+# Stove-Vigil Keeper (zolotoy_kinzhal)
+title_c4_mt_zolotoy_stove = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = zolotoy_kinzhal
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_zolotoy_stove_mod
+		add_character_modifier = { name = c4_mt_zolotoy_stove_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_zolotoy_stove_liege_mod
+			add_character_modifier = { name = c4_mt_zolotoy_stove_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_zolotoy_stove_mod
+		FROM = { remove_character_modifier = c4_mt_zolotoy_stove_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_zolotoy_stove_mod
+		FROM = { remove_character_modifier = c4_mt_zolotoy_stove_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_zolotoy_stove_mod
+		FROM = { remove_character_modifier = c4_mt_zolotoy_stove_liege_mod }
+	}
+	message = yes
+}
+
+# Birch-Stick Tallyman (zolotoy_kinzhal)
+title_c4_mt_zolotoy_tally = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = zolotoy_kinzhal
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_zolotoy_tally_mod
+		add_character_modifier = { name = c4_mt_zolotoy_tally_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_zolotoy_tally_liege_mod
+			add_character_modifier = { name = c4_mt_zolotoy_tally_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_zolotoy_tally_mod
+		FROM = { remove_character_modifier = c4_mt_zolotoy_tally_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_zolotoy_tally_mod
+		FROM = { remove_character_modifier = c4_mt_zolotoy_tally_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_zolotoy_tally_mod
+		FROM = { remove_character_modifier = c4_mt_zolotoy_tally_liege_mod }
+	}
+	message = yes
+}
+
+# Pearl-Channel Diver (bintang_belati)
+title_c4_mt_bintang_diver = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = bintang_belati
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_bintang_diver_mod
+		add_character_modifier = { name = c4_mt_bintang_diver_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_bintang_diver_liege_mod
+			add_character_modifier = { name = c4_mt_bintang_diver_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_bintang_diver_mod
+		FROM = { remove_character_modifier = c4_mt_bintang_diver_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_bintang_diver_mod
+		FROM = { remove_character_modifier = c4_mt_bintang_diver_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_bintang_diver_mod
+		FROM = { remove_character_modifier = c4_mt_bintang_diver_liege_mod }
+	}
+	message = yes
+}
+
+# Widow-Catch Arbiter (bintang_belati)
+title_c4_mt_bintang_bantay = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = bintang_belati
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_bintang_bantay_mod
+		add_character_modifier = { name = c4_mt_bintang_bantay_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_bintang_bantay_liege_mod
+			add_character_modifier = { name = c4_mt_bintang_bantay_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_bintang_bantay_mod
+		FROM = { remove_character_modifier = c4_mt_bintang_bantay_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_bintang_bantay_mod
+		FROM = { remove_character_modifier = c4_mt_bintang_bantay_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_bintang_bantay_mod
+		FROM = { remove_character_modifier = c4_mt_bintang_bantay_liege_mod }
+	}
+	message = yes
+}
+
+# Empu Blade-Forger (tarekat_keris_emas)
+title_c4_mt_keris_empu = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = tarekat_keris_emas
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_keris_empu_mod
+		add_character_modifier = { name = c4_mt_keris_empu_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_keris_empu_liege_mod
+			add_character_modifier = { name = c4_mt_keris_empu_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_keris_empu_mod
+		FROM = { remove_character_modifier = c4_mt_keris_empu_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_keris_empu_mod
+		FROM = { remove_character_modifier = c4_mt_keris_empu_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_keris_empu_mod
+		FROM = { remove_character_modifier = c4_mt_keris_empu_liege_mod }
+	}
+	message = yes
+}
+
+# Maritime Dhikr Reader (tarekat_keris_emas)
+title_c4_mt_keris_dhikr = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = tarekat_keris_emas
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_keris_dhikr_mod
+		add_character_modifier = { name = c4_mt_keris_dhikr_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_keris_dhikr_liege_mod
+			add_character_modifier = { name = c4_mt_keris_dhikr_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_keris_dhikr_mod
+		FROM = { remove_character_modifier = c4_mt_keris_dhikr_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_keris_dhikr_mod
+		FROM = { remove_character_modifier = c4_mt_keris_dhikr_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_keris_dhikr_mod
+		FROM = { remove_character_modifier = c4_mt_keris_dhikr_liege_mod }
+	}
+	message = yes
+}
+
+# Cinnabar Bridge-Sealer (jinbi_dao)
+title_c4_mt_jinbi_bridge = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = jinbi_dao
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_jinbi_bridge_mod
+		add_character_modifier = { name = c4_mt_jinbi_bridge_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_jinbi_bridge_liege_mod
+			add_character_modifier = { name = c4_mt_jinbi_bridge_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_jinbi_bridge_mod
+		FROM = { remove_character_modifier = c4_mt_jinbi_bridge_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_jinbi_bridge_mod
+		FROM = { remove_character_modifier = c4_mt_jinbi_bridge_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_jinbi_bridge_mod
+		FROM = { remove_character_modifier = c4_mt_jinbi_bridge_liege_mod }
+	}
+	message = yes
+}
+
+# Seven-Star Night-Watch (jinbi_dao)
+title_c4_mt_jinbi_night = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = jinbi_dao
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_jinbi_night_mod
+		add_character_modifier = { name = c4_mt_jinbi_night_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_jinbi_night_liege_mod
+			add_character_modifier = { name = c4_mt_jinbi_night_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_jinbi_night_mod
+		FROM = { remove_character_modifier = c4_mt_jinbi_night_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_jinbi_night_mod
+		FROM = { remove_character_modifier = c4_mt_jinbi_night_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_jinbi_night_mod
+		FROM = { remove_character_modifier = c4_mt_jinbi_night_liege_mod }
+	}
+	message = yes
+}
+
+# Gorge Tracker-Boss (huangjin_bishou)
+title_c4_mt_huangjin_tracker = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = huangjin_bishou
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_huangjin_tracker_mod
+		add_character_modifier = { name = c4_mt_huangjin_tracker_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_huangjin_tracker_liege_mod
+			add_character_modifier = { name = c4_mt_huangjin_tracker_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_huangjin_tracker_mod
+		FROM = { remove_character_modifier = c4_mt_huangjin_tracker_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_huangjin_tracker_mod
+		FROM = { remove_character_modifier = c4_mt_huangjin_tracker_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_huangjin_tracker_mod
+		FROM = { remove_character_modifier = c4_mt_huangjin_tracker_liege_mod }
+	}
+	message = yes
+}
+
+# White-Lotus Granary Steward (huangjin_bishou)
+title_c4_mt_huangjin_granary = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = huangjin_bishou
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_huangjin_granary_mod
+		add_character_modifier = { name = c4_mt_huangjin_granary_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_huangjin_granary_liege_mod
+			add_character_modifier = { name = c4_mt_huangjin_granary_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_huangjin_granary_mod
+		FROM = { remove_character_modifier = c4_mt_huangjin_granary_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_huangjin_granary_mod
+		FROM = { remove_character_modifier = c4_mt_huangjin_granary_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_huangjin_granary_mod
+		FROM = { remove_character_modifier = c4_mt_huangjin_granary_liege_mod }
+	}
+	message = yes
+}
+
+# Goat-Drum Caller (jinren_shenjiao)
+title_c4_mt_jinren_drummer = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = jinren_shenjiao
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_jinren_drummer_mod
+		add_character_modifier = { name = c4_mt_jinren_drummer_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_jinren_drummer_liege_mod
+			add_character_modifier = { name = c4_mt_jinren_drummer_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_jinren_drummer_mod
+		FROM = { remove_character_modifier = c4_mt_jinren_drummer_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_jinren_drummer_mod
+		FROM = { remove_character_modifier = c4_mt_jinren_drummer_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_jinren_drummer_mod
+		FROM = { remove_character_modifier = c4_mt_jinren_drummer_liege_mod }
+	}
+	message = yes
+}
+
+# Snow-Pass Watchman (jinren_shenjiao)
+title_c4_mt_jinren_pass = {
+	dignity = 0.18
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 15
+	monthly_salary = 0.05
+	monthly_prestige = 0.30
+	monthly_piety = 0.25
+
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		religion = jinren_shenjiao
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_mt_jinren_pass_mod
+		add_character_modifier = { name = c4_mt_jinren_pass_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_mt_jinren_pass_liege_mod
+			add_character_modifier = { name = c4_mt_jinren_pass_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_mt_jinren_pass_mod
+		FROM = { remove_character_modifier = c4_mt_jinren_pass_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_mt_jinren_pass_mod
+		FROM = { remove_character_modifier = c4_mt_jinren_pass_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_mt_jinren_pass_mod
+		FROM = { remove_character_modifier = c4_mt_jinren_pass_liege_mod }
+	}
+	message = yes
+}
+
+# ============================================================================
+# SECTION 3: 7 REGIONAL CULTURAL MINOR TITLES (ALL 31 NEW CULTURES)
+# ============================================================================
+
+title_c4_tnalak_weaver = {
+	dignity = 0.16
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 14
+	monthly_salary = 0.04
+	monthly_prestige = 0.25
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			culture = maguindanaon
+			culture = tboli
+			culture = boholano
+			culture = tagbanwa
+			culture = ede
+			culture = bru
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_tnalak_weaver_mod
+		add_character_modifier = { name = c4_tnalak_weaver_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_tnalak_weaver_liege_mod
+			add_character_modifier = { name = c4_tnalak_weaver_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_tnalak_weaver_mod
+		FROM = { remove_character_modifier = c4_tnalak_weaver_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_tnalak_weaver_mod
+		FROM = { remove_character_modifier = c4_tnalak_weaver_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_tnalak_weaver_mod
+		FROM = { remove_character_modifier = c4_tnalak_weaver_liege_mod }
+	}
+	message = yes
+}
+
+title_c4_moko_keeper = {
+	dignity = 0.16
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 14
+	monthly_salary = 0.04
+	monthly_prestige = 0.25
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			culture = samawa
+			culture = lamaholot
+			culture = alor_pantar
+			culture = tenggerese
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_moko_keeper_mod
+		add_character_modifier = { name = c4_moko_keeper_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_moko_keeper_liege_mod
+			add_character_modifier = { name = c4_moko_keeper_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_moko_keeper_mod
+		FROM = { remove_character_modifier = c4_moko_keeper_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_moko_keeper_mod
+		FROM = { remove_character_modifier = c4_moko_keeper_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_moko_keeper_mod
+		FROM = { remove_character_modifier = c4_moko_keeper_liege_mod }
+	}
+	message = yes
+}
+
+title_c4_kabang_navigator = {
+	dignity = 0.16
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 14
+	monthly_salary = 0.04
+	monthly_prestige = 0.25
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			culture = moken
+			culture = hainanese
+			culture = tokai
+			culture = tsugaru
+			culture = amami
+			culture = paiwan
+			culture = atayal
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_kabang_navigator_mod
+		add_character_modifier = { name = c4_kabang_navigator_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_kabang_navigator_liege_mod
+			add_character_modifier = { name = c4_kabang_navigator_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_kabang_navigator_mod
+		FROM = { remove_character_modifier = c4_kabang_navigator_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_kabang_navigator_mod
+		FROM = { remove_character_modifier = c4_kabang_navigator_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_kabang_navigator_mod
+		FROM = { remove_character_modifier = c4_kabang_navigator_liege_mod }
+	}
+	message = yes
+}
+
+title_c4_tuhet_captain = {
+	dignity = 0.16
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 14
+	monthly_salary = 0.04
+	monthly_prestige = 0.25
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			culture = nicobarese
+			culture = sentinelese
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_tuhet_captain_mod
+		add_character_modifier = { name = c4_tuhet_captain_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_tuhet_captain_liege_mod
+			add_character_modifier = { name = c4_tuhet_captain_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_tuhet_captain_mod
+		FROM = { remove_character_modifier = c4_tuhet_captain_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_tuhet_captain_mod
+		FROM = { remove_character_modifier = c4_tuhet_captain_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_tuhet_captain_mod
+		FROM = { remove_character_modifier = c4_tuhet_captain_liege_mod }
+	}
+	message = yes
+}
+
+title_c4_tabu_treasurer = {
+	dignity = 0.16
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 14
+	monthly_salary = 0.04
+	monthly_prestige = 0.25
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		culture = tolai
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_tabu_treasurer_mod
+		add_character_modifier = { name = c4_tabu_treasurer_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_tabu_treasurer_liege_mod
+			add_character_modifier = { name = c4_tabu_treasurer_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_tabu_treasurer_mod
+		FROM = { remove_character_modifier = c4_tabu_treasurer_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_tabu_treasurer_mod
+		FROM = { remove_character_modifier = c4_tabu_treasurer_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_tabu_treasurer_mod
+		FROM = { remove_character_modifier = c4_tabu_treasurer_liege_mod }
+	}
+	message = yes
+}
+
+title_c4_shuishu_scribe = {
+	dignity = 0.16
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 14
+	monthly_salary = 0.04
+	monthly_prestige = 0.25
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			culture = gelao
+			culture = shui
+			culture = lahu
+			culture = dulong
+			culture = salar
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_shuishu_scribe_mod
+		add_character_modifier = { name = c4_shuishu_scribe_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_shuishu_scribe_liege_mod
+			add_character_modifier = { name = c4_shuishu_scribe_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_shuishu_scribe_mod
+		FROM = { remove_character_modifier = c4_shuishu_scribe_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_shuishu_scribe_mod
+		FROM = { remove_character_modifier = c4_shuishu_scribe_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_shuishu_scribe_mod
+		FROM = { remove_character_modifier = c4_shuishu_scribe_liege_mod }
+	}
+	message = yes
+}
+
+title_c4_frontier_guide = {
+	dignity = 0.16
+	realm_in_name = yes
+	grant_limit = 1
+	opinion_effect = 14
+	monthly_salary = 0.04
+	monthly_prestige = 0.25
+	allowed_to_grant = {
+		is_ruler = yes
+		higher_tier_than = BARON
+		OR = {
+			culture = oraon
+			culture = koch_rajbongshi
+			culture = dogra
+			culture = lepcha
+			culture = ket
+			culture = selkup
+		}
+	}
+	allowed_to_hold = {
+		is_adult = yes
+		prisoner = no
+		NOT = { trait = incapable }
+	}
+	gain_effect = {
+		remove_character_modifier = c4_frontier_guide_mod
+		add_character_modifier = { name = c4_frontier_guide_mod duration = -1 }
+		FROM = {
+			remove_character_modifier = c4_frontier_guide_liege_mod
+			add_character_modifier = { name = c4_frontier_guide_liege_mod duration = -1 }
+		}
+	}
+	lose_effect = {
+		remove_character_modifier = c4_frontier_guide_mod
+		FROM = { remove_character_modifier = c4_frontier_guide_liege_mod }
+	}
+	retire_effect = {
+		remove_character_modifier = c4_frontier_guide_mod
+		FROM = { remove_character_modifier = c4_frontier_guide_liege_mod }
+	}
+	death_effect = {
+		remove_character_modifier = c4_frontier_guide_mod
+		FROM = { remove_character_modifier = c4_frontier_guide_liege_mod }
+	}
+	message = yes
+}
+

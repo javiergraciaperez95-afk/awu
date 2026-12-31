@@ -1,0 +1,603 @@
+# A World Unmade - Philippines Option 1: Rome of the East & Four Christs
+# 100% Event-Driven via on_actions & CBs (ZERO new decisions, ZERO MTTH, ZERO mortal-char timers).
+
+namespace = awu_ph
+
+# ============================================================================
+# FRONT 1: WAR OF THE FOUR CHRISTS IN LUZON (.100, .110, .120, .130 - .135)
+# ============================================================================
+# .100 - Synod of Intramuros vs Aglipayan North (on_five_year_pulse)
+character_event = {
+	id = awu_ph.100
+	title = EVTNAME_awu_ph_100
+	desc = EVTDESC_awu_ph_100
+	picture = GFX_evt_ateoe_c2_faith_church
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	religion = catholic
+	trigger = {
+		has_landed_title = k_mah_katagalugan
+		religion = catholic
+		NOT = { has_character_modifier = awu_ph_intramuros_anathema }
+		NOT = { has_character_modifier = awu_ph_vernacular_concord }
+		k_mah_luzon_norte = { has_holder = yes holder_scope = { independent = yes religion = aglipayan } }
+	}
+
+	# Option A: Proclaim the Intramuros Anathema against the Aglipayan North
+	option = {
+		name = EVTOPTA_awu_ph_100
+		ai_chance = { factor = 65 }
+		piety = 150
+		prestige = 100
+		add_character_modifier = {
+			name = awu_ph_intramuros_anathema
+			years = 6
+		}
+		k_mah_luzon_norte = {
+			holder_scope = {
+				opinion = { modifier = opinion_awu_luzon_anathema who = ROOT }
+				reverse_opinion = { modifier = opinion_awu_luzon_anathema who = ROOT }
+			}
+		}
+	}
+
+	# Option B: Allow vernacular hymns to calm rival Filipino Christianities
+	option = {
+		name = EVTOPTB_awu_ph_100
+		ai_chance = { factor = 35 }
+		wealth = 100
+		piety = -50
+		add_character_modifier = {
+			name = awu_ph_vernacular_concord
+			years = 6
+		}
+		any_vassal = {
+			limit = {
+				OR = {
+					religion = restorationist
+					religion = rizalista
+					religion = aglipayan
+				}
+			}
+			opinion = { modifier = opinion_awu_intramuros_concord who = ROOT }
+		}
+	}
+}
+
+# .110 - Quezon City & Mount Banahaw Internal Friction inside Katagalugan (on_five_year_pulse)
+character_event = {
+	id = awu_ph.110
+	title = EVTNAME_awu_ph_110
+	desc = EVTDESC_awu_ph_110
+	picture = GFX_evt_awu_07_temple_misty_mountain
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	religion = catholic
+	trigger = {
+		has_landed_title = k_mah_katagalugan
+		religion = catholic
+		NOT = { has_character_modifier = awu_ph_intramuros_tithe }
+		NOT = { has_character_modifier = awu_ph_banahaw_truce }
+		any_vassal = {
+			OR = {
+				religion = restorationist
+				religion = rizalista
+			}
+		}
+	}
+
+	# Option A: Enforce the Intramuros Episcopal Tithe on dissident chapels
+	option = {
+		name = EVTOPTA_awu_ph_110
+		ai_chance = {
+			factor = 55
+			modifier = { factor = 1.5 trait = zealous }
+		}
+		wealth = -80
+		piety = 140
+		add_character_modifier = {
+			name = awu_ph_intramuros_tithe
+			years = 6
+		}
+		any_vassal = {
+			limit = {
+				OR = {
+					religion = restorationist
+					religion = rizalista
+				}
+			}
+			opinion = { modifier = opinion_awu_luzon_anathema who = ROOT }
+		}
+	}
+
+	# Option B: Respect the Banahaw shrines and chapel charters in return for peace
+	option = {
+		name = EVTOPTB_awu_ph_110
+		ai_chance = { factor = 45 }
+		wealth = 90
+		add_character_modifier = {
+			name = awu_ph_banahaw_truce
+			years = 6
+		}
+		any_vassal = {
+			limit = {
+				OR = {
+					religion = restorationist
+					religion = rizalista
+				}
+			}
+			opinion = { modifier = opinion_awu_intramuros_concord who = ROOT }
+		}
+	}
+}
+
+# .120 - Obispo Maximo Vernacular Call in Northern Luzon (on_five_year_pulse)
+character_event = {
+	id = awu_ph.120
+	title = EVTNAME_awu_ph_120
+	desc = EVTDESC_awu_ph_120
+	picture = GFX_evt_ateoe_c2_faith_church
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	religion = aglipayan
+	trigger = {
+		has_landed_title = k_mah_luzon_norte
+		religion = aglipayan
+		NOT = { has_character_modifier = awu_ph_aglipayan_crusade_fervor }
+		NOT = { has_character_modifier = awu_ph_cordillera_terraces_trade }
+	}
+
+	# Option A: Rally Ilocano and Pangasinan banners against Manila's Roman yoke
+	option = {
+		name = EVTOPTA_awu_ph_120
+		ai_chance = { factor = 65 }
+		piety = 120
+		prestige = 120
+		add_character_modifier = {
+			name = awu_ph_aglipayan_crusade_fervor
+			years = 6
+		}
+	}
+
+	# Option B: Broker rice and silver agreements with the Igorot terraces of Cordillera
+	option = {
+		name = EVTOPTB_awu_ph_120
+		ai_chance = { factor = 35 }
+		wealth = 120
+		add_character_modifier = {
+			name = awu_ph_cordillera_terraces_trade
+			years = 6
+		}
+	}
+}
+
+# .130 - Detect Fall of Intramuros (c_manila) to Non-Catholic Ruler (on_new_holder / usurpation)
+character_event = {
+	id = awu_ph.130
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { title = c_manila }
+		top_liege = { NOT = { religion = catholic } }
+		NOT = { has_global_flag = awu_manila_fallen }
+	}
+
+	immediate = {
+		set_global_flag = awu_manila_fallen
+		any_player = {
+			limit = { capital_scope = { empire = { title = e_awu_maharlika } } }
+			narrative_event = { id = awu_ph.132 days = 2 }
+		}
+		# Rally Catholic kingdoms of Cebu, Bicol and Davao into a rescue pact
+		if = {
+			limit = { k_mah_west_central_visayas = { has_holder = yes holder_scope = { religion = catholic independent = yes } } }
+			k_mah_west_central_visayas = {
+				holder_scope = {
+					add_character_modifier = { name = awu_ph_manila_rescue_crusade years = 10 }
+				}
+			}
+		}
+		if = {
+			limit = { k_mah_east_visayas = { has_holder = yes holder_scope = { religion = catholic independent = yes } } }
+			k_mah_east_visayas = {
+				holder_scope = {
+					add_character_modifier = { name = awu_ph_manila_rescue_crusade years = 10 }
+				}
+			}
+		}
+		if = {
+			limit = { k_mah_davao_caraga = { has_holder = yes holder_scope = { religion = catholic independent = yes } } }
+			k_mah_davao_caraga = {
+				holder_scope = {
+					add_character_modifier = { name = awu_ph_manila_rescue_crusade years = 10 }
+				}
+			}
+		}
+		if = {
+			limit = {
+				k_mah_west_central_visayas = { has_holder = yes holder_scope = { religion = catholic independent = yes } }
+				k_mah_east_visayas = { has_holder = yes holder_scope = { religion = catholic independent = yes } }
+			}
+			k_mah_west_central_visayas = {
+				holder_scope = {
+					k_mah_east_visayas = {
+						holder_scope = {
+							opinion = { modifier = opinion_awu_manila_rescue_pact who = PREVPREV origin_description = opinion_awu_manila_rescue_pact }
+							reverse_opinion = { modifier = opinion_awu_manila_rescue_pact who = PREVPREV origin_description = opinion_awu_manila_rescue_pact }
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# .131 - Yearly safety-net check for Fall / Liberation of Manila (c_manila)
+character_event = {
+	id = awu_ph.131
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_playable = yes
+
+	trigger = {
+		has_landed_title = c_manila
+		OR = {
+			AND = {
+				top_liege = { NOT = { religion = catholic } }
+				NOT = { has_global_flag = awu_manila_fallen }
+			}
+			AND = {
+				top_liege = { religion = catholic }
+				has_global_flag = awu_manila_fallen
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				top_liege = { NOT = { religion = catholic } }
+				NOT = { has_global_flag = awu_manila_fallen }
+			}
+			set_global_flag = awu_manila_fallen
+			any_player = {
+				limit = { capital_scope = { empire = { title = e_awu_maharlika } } }
+				narrative_event = { id = awu_ph.132 days = 2 }
+			}
+		}
+		else_if = {
+			limit = {
+				top_liege = { religion = catholic }
+				has_global_flag = awu_manila_fallen
+			}
+			clr_global_flag = awu_manila_fallen
+			top_liege = {
+				character_event = { id = awu_ph.135 days = 2 }
+			}
+		}
+	}
+}
+
+# .132 - Narrative Alert: Intramuros Has Fallen!
+narrative_event = {
+	id = awu_ph.132
+	title = EVTNAME_awu_ph_132
+	desc = EVTDESC_awu_ph_132
+	picture = GFX_evt_ateoe_cath3_storm
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_ph_132
+	}
+}
+
+# .135 - Catholic Liberation of Intramuros
+character_event = {
+	id = awu_ph.135
+	title = EVTNAME_awu_ph_135
+	desc = EVTDESC_awu_ph_135
+	picture = GFX_evt_ateoe_c2_faith_church
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_awu_ph_135
+		prestige = 400
+		piety = 400
+		add_character_modifier = {
+			name = awu_ph_restorer_of_intramuros
+			years = 15
+		}
+	}
+}
+
+# ============================================================================
+# FRONT 2: VISAYAN INLAND SEA HINGE (.200 Cebu League, .210 Bicol Typhoon)
+# ============================================================================
+character_event = {
+	id = awu_ph.200
+	title = EVTNAME_awu_ph_200
+	desc = EVTDESC_awu_ph_200
+	picture = GFX_evt_ateoe_conq_parma_council
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	religion = catholic
+	trigger = {
+		has_landed_title = k_mah_west_central_visayas
+		religion = catholic
+		NOT = { has_character_modifier = awu_ph_visayan_maritime_league }
+	}
+
+	# Option A: Seal the Visayan Sea League with Bicol and uphold Manila's see
+	option = {
+		name = EVTOPTA_awu_ph_200
+		ai_chance = { factor = 65 }
+		piety = 100
+		prestige = 100
+		add_character_modifier = {
+			name = awu_ph_visayan_maritime_league
+			years = 6
+		}
+		if = {
+			limit = { k_mah_east_visayas = { has_holder = yes holder_scope = { religion = catholic independent = yes NOT = { war_with = ROOT } } } }
+			k_mah_east_visayas = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_visayan_league who = ROOT origin_description = opinion_awu_visayan_league }
+					reverse_opinion = { modifier = opinion_awu_visayan_league who = ROOT origin_description = opinion_awu_visayan_league }
+				}
+			}
+		}
+	}
+
+	# Option B: Keep Cebu's strait tolls in our own coffers
+	option = {
+		name = EVTOPTB_awu_ph_200
+		ai_chance = { factor = 35 }
+		wealth = 140
+	}
+}
+
+# .210 - Typhoon of San Bernardino Strait (Immortal had_global_flag 10-year cooldown)
+character_event = {
+	id = awu_ph.210
+	title = EVTNAME_awu_ph_210
+	desc = EVTDESC_awu_ph_210
+	picture = GFX_evt_ateoe_c2_tide_storm
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		has_landed_title = k_mah_east_visayas
+		OR = {
+			NOT = { has_global_flag = awu_ph_typhoon_cd }
+			had_global_flag = { flag = awu_ph_typhoon_cd days = 3650 }
+		}
+		any_realm_province = { is_coastal = yes }
+	}
+
+	immediate = {
+		clr_global_flag = awu_ph_typhoon_cd
+		set_global_flag = awu_ph_typhoon_cd
+		random_realm_province = {
+			limit = { is_coastal = yes }
+			add_province_modifier = { name = awu_ph_typhoon_scar years = 3 }
+		}
+	}
+
+	# Option A: Fund coastal harbor repairs across Bicol and Samar
+	option = {
+		name = EVTOPTA_awu_ph_210
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 0.2 NOT = { wealth = 90 } }
+		}
+		wealth = -90
+		piety = 100
+		prestige = 120
+	}
+
+	# Option B: Levy emergency salvage dues on the surviving junks
+	option = {
+		name = EVTOPTB_awu_ph_210
+		ai_chance = { factor = 40 }
+		wealth = 80
+		prestige = -60
+	}
+}
+
+# ============================================================================
+# FRONT 3: SULU & PALAWAN NAVAL RAIDS (.300 Sulu Praos, .310 Coron Reefs)
+# ============================================================================
+character_event = {
+	id = awu_ph.300
+	title = EVTNAME_awu_ph_300
+	desc = EVTDESC_awu_ph_300
+	picture = GFX_evt_ateoe_conq_canoe_sulu_storm
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		has_landed_title = k_mah_zamboanga_sulu
+		OR = {
+			religion = renewalist
+			religion = shafii_suluk
+		}
+		NOT = { has_character_modifier = awu_ph_sulu_prao_armada }
+	}
+
+	# Option A: Launch the Jolo war praos northward toward the Visayas
+	option = {
+		name = EVTOPTA_awu_ph_300
+		ai_chance = { factor = 70 }
+		prestige = 140
+		add_character_modifier = {
+			name = awu_ph_sulu_prao_armada
+			years = 6
+		}
+		if = {
+			limit = { k_mah_west_central_visayas = { has_holder = yes holder_scope = { NOT = { character = ROOT } } } }
+			k_mah_west_central_visayas = {
+				holder_scope = {
+					opinion = { modifier = opinion_awu_sulu_corsair_feud who = ROOT }
+					reverse_opinion = { modifier = opinion_awu_sulu_corsair_feud who = ROOT }
+				}
+			}
+		}
+	}
+
+	# Option B: Collect pearl and spice customs across the Sulu Sea
+	option = {
+		name = EVTOPTB_awu_ph_300
+		ai_chance = { factor = 30 }
+		wealth = 130
+	}
+}
+
+character_event = {
+	id = awu_ph.310
+	title = EVTNAME_awu_ph_310
+	desc = EVTDESC_awu_ph_310
+	picture = GFX_evt_ateoe_c2_restore_harbor
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	trigger = {
+		has_landed_title = k_mah_mimaro_palawan
+		NOT = { has_character_modifier = awu_ph_coron_reef_corsairs }
+	}
+
+	# Option A: Outfit fast reef boats from Coron and Mindoro to raid rich neighbors
+	option = {
+		name = EVTOPTA_awu_ph_310
+		ai_chance = { factor = 60 }
+		prestige = 120
+		add_character_modifier = {
+			name = awu_ph_coron_reef_corsairs
+			years = 6
+		}
+	}
+
+	# Option B: Guide Borneo and Canton merchant junks through the Palawan shoals for silver
+	option = {
+		name = EVTOPTB_awu_ph_310
+		ai_chance = { factor = 40 }
+		wealth = 130
+	}
+}
+
+# ============================================================================
+# FRONT 4: MINDANAO FRONTIER (.400 Cotabato Ambush, .410 Davao March)
+# ============================================================================
+# .400 - Bukidnon Lumad Ambush Defense when Cotabato is invaded (on_war_started)
+# ROOT = Defender (Cotabato), FROM = Attacker (Davao or Sulu)
+character_event = {
+	id = awu_ph.400
+	title = EVTNAME_awu_ph_400
+	desc = EVTDESC_awu_ph_400
+	picture = GFX_evt_awu_07_temple_misty_mountain
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = k_mah_cotabato
+		religion = diwata
+		NOT = { has_character_modifier = awu_ph_bukidnon_ambush }
+		FROM = {
+			OR = {
+				has_landed_title = k_mah_davao_caraga
+				has_landed_title = k_mah_zamboanga_sulu
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_awu_ph_400
+		prestige = 100
+		add_character_modifier = {
+			name = awu_ph_bukidnon_ambush
+			years = 4
+		}
+		spawn_unit = {
+			province = capital_scope
+			home = capital_scope
+			owner = ROOT
+			earmark = awu_ph_lumad_ambush_militia
+			troops = {
+				archers = { 900 900 }
+				light_infantry = { 800 800 }
+				pikemen = { 400 400 }
+			}
+			attrition = 0.5
+			maintenance_multiplier = 0
+			disband_on_peace = yes
+			cannot_inherit = yes
+		}
+	}
+}
+
+# .410 - Catholic Frontier March of Davao (on_five_year_pulse)
+character_event = {
+	id = awu_ph.410
+	title = EVTNAME_awu_ph_410
+	desc = EVTDESC_awu_ph_410
+	picture = GFX_evt_ateoe_c2_powers_fleet
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_independent = yes
+
+	religion = catholic
+	trigger = {
+		has_landed_title = k_mah_davao_caraga
+		religion = catholic
+		NOT = { has_character_modifier = awu_ph_davao_march_forts }
+	}
+
+	# Option A: Reinforce the Davao and Sarangani frontier garrisons
+	option = {
+		name = EVTOPTA_awu_ph_410
+		ai_chance = { factor = 65 }
+		prestige = 120
+		piety = 80
+		add_character_modifier = {
+			name = awu_ph_davao_march_forts
+			years = 6
+		}
+	}
+
+	# Option B: Export timber and abaca hemp across the Davao Gulf
+	option = {
+		name = EVTOPTB_awu_ph_410
+		ai_chance = { factor = 35 }
+		wealth = 130
+	}
+}

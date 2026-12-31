@@ -1,0 +1,2685 @@
+# A World Unmade (AWU) - Americas Societies Events (Strictly Zero-MTTH, namespace = awu_amsoc)
+# 100-162: Hermandad de los Pilotos del Canal y el Caribe (awu_pilotos_canal_caribe)
+# 200-262: Circulo Penitente de la Luz Clara (awu_circulo_luz_clara)
+# 300-362: Vigias de la Cordillera y el Sol (awu_vigias_cordillera)
+
+namespace = awu_amsoc
+
+###############################################################################
+# 1. HERMANDAD DE LOS PILOTOS DEL CANAL Y EL CARIBE (100 - 162)
+###############################################################################
+
+# 100 - One-shot AI seeding fallback (on_yearly_pulse)
+character_event = {
+	id = awu_amsoc.100
+	only_rulers = yes
+	hide_window = yes
+	is_triggered_only = yes
+	ai = yes
+
+	trigger = {
+		NOT = { has_global_flag = awu_amsoc_pilotos_seeded }
+		ai = yes
+		is_ruler = yes
+	}
+
+	immediate = {
+		set_global_flag = awu_amsoc_pilotos_seeded
+		random_playable_ruler = {
+			limit = {
+				ai = yes
+				age = 16
+				is_in_society = no
+				controls_religion = no
+				prisoner = no
+				mercenary = no
+				holy_order = no
+				NOT = { trait = incapable }
+				is_landed = yes
+				capital_scope = {
+					is_coastal = yes
+					OR = {
+						region = world_central_america
+						region = awu_region_antillas_occidente
+						region = awu_region_atl_caribbean
+						region = awu_region_atl_caribe_sur
+					}
+				}
+			}
+			join_society = awu_pilotos_canal_caribe
+			if = {
+				limit = { society = { NOT = { any_society_member = { society_rank == 4 } } } }
+				set_society_grandmaster = yes
+				change_society_currency = 200
+			}
+		}
+		while = {
+			count = 14
+			limit = { always = yes }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					controls_religion = no
+					prisoner = no
+					mercenary = no
+					holy_order = no
+					NOT = { trait = incapable }
+					is_landed = yes
+					capital_scope = {
+						is_coastal = yes
+						OR = {
+							region = world_central_america
+							region = world_mexico_caribbean
+							region = world_american_south
+							region = awu_region_atl_caribbean
+							region = awu_region_atl_caribe_sur
+							region = awu_region_atl_guianas
+							region = awu_region_atl_us_east
+							region = awu_region_atl_brazil_ne
+						}
+					}
+				}
+				join_society = awu_pilotos_canal_caribe
+				if = {
+					limit = { society = { NOT = { any_society_member = { society_rank == 4 } } } }
+					set_society_grandmaster = yes
+					change_society_currency = 200
+				}
+			}
+		}
+	}
+}
+
+# 101 - Join rite (on_character_ask_to_join_society)
+character_event = {
+	id = awu_amsoc.101
+	title = awu_amsoc_101_t
+	desc = awu_amsoc_101_desc
+	picture = GFX_evt_awu_amsoc_panama_locks
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_in_society = no
+		FROM = { is_society = awu_pilotos_canal_caribe }
+	}
+
+	immediate = {
+		set_character_flag = society_join_block
+	}
+
+	option = {
+		name = awu_amsoc_101_a
+		join_society = FROM
+		clr_character_flag = society_join_block
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = awu_amsoc_101_b
+		clr_character_flag = society_join_block
+		ai_chance = { factor = 0 }
+	}
+}
+
+# 102 - Welcome event (on_character_join_society)
+character_event = {
+	id = awu_amsoc.102
+	title = awu_amsoc_102_t
+	desc = awu_amsoc_102_desc
+	picture = GFX_evt_awu_amsoc_caribbean_port
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		has_game_started = yes
+		society_member_of = awu_pilotos_canal_caribe
+	}
+
+	option = {
+		name = awu_amsoc_102_a
+		change_society_currency = 50
+		prestige = 25
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 103 - Rank-up dispatcher (on_character_society_rank_up)
+character_event = {
+	id = awu_amsoc.103
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		society_member_of = awu_pilotos_canal_caribe
+	}
+
+	immediate = {
+		if = { limit = { society_rank == 2 } character_event = { id = awu_amsoc.150 } }
+		if = { limit = { society_rank == 3 } character_event = { id = awu_amsoc.151 } }
+		if = { limit = { society_rank == 4 } character_event = { id = awu_amsoc.152 } }
+	}
+}
+
+# 104 - Leave cleanup (on_character_leave_society)
+character_event = {
+	id = awu_amsoc.104
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { is_society = awu_pilotos_canal_caribe }
+	}
+
+	immediate = {
+		remove_character_modifier = awu_amsoc_pilotos_charted_currents
+		remove_character_modifier = awu_amsoc_pilotos_hurricane_route
+		remove_character_modifier = awu_amsoc_pilotos_grand_convoy_mod
+	}
+}
+
+# 105 - Bi-yearly quest tombola (on_society_bi_yearly_pulse)
+character_event = {
+	id = awu_amsoc.105
+	hide_window = yes
+	is_triggered_only = yes
+
+	ai = no
+	prisoner = no
+	min_age = 16
+	trigger = {
+		society_member_of = awu_pilotos_canal_caribe
+		ai = no
+		has_any_quest = no
+		prisoner = no
+		age = 16
+		NOT = { trait = incapable }
+		NOT = { has_character_modifier = awu_amsoc_pilotos_quest_cd }
+	}
+
+	immediate = {
+		random_list = {
+			30 = { character_event = { id = awu_amsoc.130 } }
+			35 = { character_event = { id = awu_amsoc.131 } }
+			25 = {
+				trigger = {
+					society_rank >= 2
+					is_landed = yes
+					any_demesne_province = { is_coastal = yes }
+				}
+				character_event = { id = awu_amsoc.132 }
+			}
+			25 = {
+				trigger = {
+					society_rank >= 3
+					is_landed = yes
+					any_demesne_province = { is_coastal = yes }
+				}
+				character_event = { id = awu_amsoc.133 }
+			}
+		}
+	}
+}
+
+# 106 - Passive quest completion check (on_society_bi_yearly_pulse)
+character_event = {
+	id = awu_amsoc.106
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		society_member_of = awu_pilotos_canal_caribe
+		has_quest = quest_awu_pilotos_treasury
+		wealth = 300
+	}
+
+	immediate = {
+		character_event = { id = awu_amsoc.120 }
+	}
+}
+
+# 110 - Power: Chart Trade Currents
+character_event = {
+	id = awu_amsoc.110
+	title = awu_amsoc_110_t
+	desc = awu_amsoc_110_desc
+	picture = GFX_evt_awu_amsoc_panama_locks
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_110_a
+		remove_character_modifier = awu_amsoc_pilotos_charted_currents
+		add_character_modifier = { name = awu_amsoc_pilotos_charted_currents years = 5 }
+		economy_techpoints = 25
+		prestige = 25
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = awu_amsoc_110_b
+		random_list = {
+			65 = {
+				modifier = { factor = 1.4 stewardship = 14 }
+				remove_character_modifier = awu_amsoc_pilotos_hurricane_route
+				add_character_modifier = { name = awu_amsoc_pilotos_hurricane_route years = 5 }
+				wealth = 85
+				prestige = 40
+				economy_techpoints = 35
+			}
+			35 = {
+				wealth = -45
+				prestige = -15
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+# 111 - Power: Recruit Maritime Navigator
+character_event = {
+	id = awu_amsoc.111
+	title = awu_amsoc_111_t
+	desc = awu_amsoc_111_desc
+	picture = GFX_evt_awu_atl_carib_schooner
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_111_a
+		random_list = {
+			50 = {
+				create_character = {
+					random_traits = yes
+					dynasty = none
+					female = no
+					age = 31
+					religion = ROOT
+					culture = ROOT
+					attributes = {
+						stewardship = 11
+						diplomacy = 9
+					}
+				}
+				new_character = {
+					remove_trait = slothful
+					remove_trait = imbecile
+					remove_trait = slow
+					add_trait = fortune_builder
+					add_trait = diligent
+					add_trait = shrewd
+					join_society = awu_pilotos_canal_caribe
+					opinion = { who = ROOT modifier = opinion_grateful years = 15 }
+				}
+			}
+			50 = {
+				create_character = {
+					random_traits = yes
+					dynasty = none
+					female = yes
+					age = 29
+					religion = ROOT
+					culture = ROOT
+					attributes = {
+						stewardship = 11
+						diplomacy = 9
+					}
+				}
+				new_character = {
+					remove_trait = slothful
+					remove_trait = imbecile
+					remove_trait = slow
+					add_trait = fortune_builder
+					add_trait = diligent
+					add_trait = shrewd
+					join_society = awu_pilotos_canal_caribe
+					opinion = { who = ROOT modifier = opinion_grateful years = 15 }
+				}
+			}
+		}
+		prestige = 20
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 112 - Power: Host Caribbean Port Fair
+character_event = {
+	id = awu_amsoc.112
+	title = awu_amsoc_112_t
+	desc = awu_amsoc_112_desc
+	picture = GFX_evt_awu_amsoc_caribbean_port
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_112_a
+		wealth = 95
+		prestige = 50
+		if = {
+			limit = { capital_scope = { is_coastal = yes } }
+			capital_scope = {
+				add_province_modifier = { name = awu_amsoc_pilotos_port_fair years = 5 }
+			}
+		}
+		else = {
+			random_demesne_province = {
+				limit = { is_coastal = yes }
+				add_province_modifier = { name = awu_amsoc_pilotos_port_fair years = 5 }
+			}
+		}
+		ai_chance = { factor = 60 }
+	}
+
+	option = {
+		name = awu_amsoc_112_b
+		prestige = 80
+		change_society_currency = 45
+		economy_techpoints = 30
+		if = {
+			limit = { capital_scope = { is_coastal = yes } }
+			capital_scope = {
+				add_province_modifier = { name = awu_amsoc_pilotos_port_fair years = 5 }
+			}
+		}
+		else = {
+			random_demesne_province = {
+				limit = { is_coastal = yes }
+				add_province_modifier = { name = awu_amsoc_pilotos_port_fair years = 5 }
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+}
+
+# 113 - Targeted Power: Seal Maritime Transit Accord
+character_event = {
+	id = awu_amsoc.113
+	title = awu_amsoc_113_t
+	desc = awu_amsoc_113_desc
+	picture = GFX_evt_awu_asf_cartagena
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_113_a
+		prestige = 40
+		change_society_currency = 35
+		if = {
+			limit = { event_target:awu_pilotos_pact_target = { is_alive = yes } }
+			event_target:awu_pilotos_pact_target = {
+				opinion = { who = ROOT modifier = opinion_improved_relations years = 10 }
+				capital_scope = {
+					if = {
+						limit = { is_coastal = yes }
+						add_province_modifier = { name = awu_amsoc_pilotos_transit_port years = 5 }
+					}
+				}
+			}
+			opinion = { who = event_target:awu_pilotos_pact_target modifier = opinion_improved_relations years = 10 }
+		}
+		if = {
+			limit = { is_landed = yes capital_scope = { is_coastal = yes } }
+			capital_scope = {
+				add_province_modifier = { name = awu_amsoc_pilotos_transit_port years = 5 }
+			}
+		}
+		ai_chance = { factor = 65 }
+	}
+
+	option = {
+		name = awu_amsoc_113_b
+		wealth = 75
+		prestige = 20
+		if = {
+			limit = { event_target:awu_pilotos_pact_target = { is_alive = yes } }
+			event_target:awu_pilotos_pact_target = {
+				opinion = { who = ROOT modifier = opinion_grateful years = 8 }
+			}
+		}
+		ai_chance = { factor = 35 }
+	}
+}
+
+# 114 - Power: Strengthen Coastal Holdings
+character_event = {
+	id = awu_amsoc.114
+	title = awu_amsoc_114_t
+	desc = awu_amsoc_114_desc
+	picture = GFX_evt_awu_anf_el_morro
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_114_a
+		prestige = 60
+		economy_techpoints = 35
+		if = {
+			limit = {
+				capital_scope = {
+					is_coastal = yes
+					NOT = { has_province_modifier = awu_amsoc_pilotos_coastal_works }
+				}
+			}
+			capital_scope = {
+				add_province_modifier = { name = awu_amsoc_pilotos_coastal_works years = 10 }
+			}
+		}
+		else_if = {
+			limit = {
+				any_demesne_province = {
+					is_coastal = yes
+					NOT = { has_province_modifier = awu_amsoc_pilotos_coastal_works }
+				}
+			}
+			random_demesne_province = {
+				limit = {
+					is_coastal = yes
+					NOT = { has_province_modifier = awu_amsoc_pilotos_coastal_works }
+				}
+				add_province_modifier = { name = awu_amsoc_pilotos_coastal_works years = 10 }
+			}
+		}
+		else = {
+			random_demesne_province = {
+				limit = { is_coastal = yes }
+				add_province_modifier = { name = awu_amsoc_pilotos_coastal_works years = 10 }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 115 - Rank 4 Power: Proclaim the Grand Isthmus Convoy
+character_event = {
+	id = awu_amsoc.115
+	title = awu_amsoc_115_t
+	desc = awu_amsoc_115_desc
+	picture = GFX_evt_awu_amsoc_panama_locks
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_115_a
+		wealth = 220
+		prestige = 180
+		economy_techpoints = 60
+		remove_character_modifier = awu_amsoc_pilotos_grand_convoy_mod
+		add_character_modifier = { name = awu_amsoc_pilotos_grand_convoy_mod years = 10 }
+		random_realm_province = {
+			limit = { is_coastal = yes NOT = { has_province_modifier = awu_amsoc_pilotos_convoy_hub } }
+			add_province_modifier = { name = awu_amsoc_pilotos_convoy_hub years = 10 }
+		}
+		random_realm_province = {
+			limit = { is_coastal = yes NOT = { has_province_modifier = awu_amsoc_pilotos_convoy_hub } }
+			add_province_modifier = { name = awu_amsoc_pilotos_convoy_hub years = 10 }
+		}
+		random_realm_province = {
+			limit = { is_coastal = yes NOT = { has_province_modifier = awu_amsoc_pilotos_convoy_hub } }
+			add_province_modifier = { name = awu_amsoc_pilotos_convoy_hub years = 10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 120-123 - Pilotos Quest Completions
+character_event = {
+	id = awu_amsoc.120
+	title = awu_amsoc_120_t
+	desc = awu_amsoc_120_desc
+	picture = GFX_evt_awu_amsoc_caribbean_port
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { has_quest = quest_awu_pilotos_treasury }
+	immediate = { clr_quest = quest_awu_pilotos_treasury }
+
+	option = {
+		name = awu_amsoc_120_a
+		wealth = -30
+		change_society_currency = 140
+		prestige = 30
+		add_character_modifier = { name = awu_amsoc_pilotos_quest_cd years = 3 hidden = yes }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.121
+	title = awu_amsoc_121_t
+	desc = awu_amsoc_121_desc
+	picture = GFX_evt_awu_amsoc_panama_locks
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { has_quest = quest_awu_pilotos_currents }
+	immediate = { clr_quest = quest_awu_pilotos_currents }
+
+	option = {
+		name = awu_amsoc_121_a
+		change_society_currency = 150
+		economy_techpoints = 20
+		prestige = 25
+		add_character_modifier = { name = awu_amsoc_pilotos_quest_cd years = 3 hidden = yes }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.122
+	title = awu_amsoc_122_t
+	desc = awu_amsoc_122_desc
+	picture = GFX_evt_awu_asf_cartagena
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { has_quest = quest_awu_pilotos_port_fair }
+	immediate = { clr_quest = quest_awu_pilotos_port_fair }
+
+	option = {
+		name = awu_amsoc_122_a
+		change_society_currency = 190
+		wealth = 40
+		prestige = 40
+		add_character_modifier = { name = awu_amsoc_pilotos_quest_cd years = 3 hidden = yes }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.123
+	title = awu_amsoc_123_t
+	desc = awu_amsoc_123_desc
+	picture = GFX_evt_awu_anf_el_morro
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { has_quest = quest_awu_pilotos_coastal_works }
+	immediate = { clr_quest = quest_awu_pilotos_coastal_works }
+
+	option = {
+		name = awu_amsoc_123_a
+		change_society_currency = 260
+		prestige = 60
+		add_character_modifier = { name = awu_amsoc_pilotos_quest_cd years = 3 hidden = yes }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 130-133 - Pilotos Quest Offers
+character_event = {
+	id = awu_amsoc.130
+	title = awu_amsoc_130_t
+	desc = awu_amsoc_130_desc
+	picture = GFX_evt_awu_amsoc_caribbean_port
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { ai = no has_any_quest = no }
+
+	option = {
+		name = awu_amsoc_quest_accept
+		set_quest = quest_awu_pilotos_treasury
+		hidden_tooltip = { character_event = { id = awu_amsoc.106 days = 30 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = awu_amsoc_quest_decline
+		add_character_modifier = { name = awu_amsoc_pilotos_quest_cd years = 1 hidden = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.131
+	title = awu_amsoc_131_t
+	desc = awu_amsoc_131_desc
+	picture = GFX_evt_awu_amsoc_panama_locks
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { ai = no has_any_quest = no }
+
+	option = {
+		name = awu_amsoc_quest_accept
+		set_quest = quest_awu_pilotos_currents
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = awu_amsoc_quest_decline
+		add_character_modifier = { name = awu_amsoc_pilotos_quest_cd years = 1 hidden = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.132
+	title = awu_amsoc_132_t
+	desc = awu_amsoc_132_desc
+	picture = GFX_evt_awu_asf_cartagena
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { ai = no has_any_quest = no }
+
+	option = {
+		name = awu_amsoc_quest_accept
+		set_quest = quest_awu_pilotos_port_fair
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = awu_amsoc_quest_decline
+		add_character_modifier = { name = awu_amsoc_pilotos_quest_cd years = 1 hidden = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.133
+	title = awu_amsoc_133_t
+	desc = awu_amsoc_133_desc
+	picture = GFX_evt_awu_anf_el_morro
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { ai = no has_any_quest = no }
+
+	option = {
+		name = awu_amsoc_quest_accept
+		set_quest = quest_awu_pilotos_coastal_works
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = awu_amsoc_quest_decline
+		add_character_modifier = { name = awu_amsoc_pilotos_quest_cd years = 1 hidden = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+# 140-142 - Pilotos 3-Chapter Chronicle (Canal Logbook)
+character_event = {
+	id = awu_amsoc.140
+	title = awu_amsoc_140_t
+	desc = awu_amsoc_140_desc
+	picture = GFX_evt_awu_amsoc_panama_locks
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_140_a
+		character_event = { id = awu_amsoc.141 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.141
+	title = awu_amsoc_141_t
+	desc = awu_amsoc_141_desc
+	picture = GFX_evt_awu_amsoc_caribbean_port
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_141_a
+		character_event = { id = awu_amsoc.142 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.142
+	title = awu_amsoc_142_t
+	desc = awu_amsoc_142_desc
+	picture = GFX_evt_awu_atl_carib_schooner
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_142_a
+		prestige = 30
+		change_society_currency = 45
+		economy_techpoints = 15
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 150-152 - Pilotos Rank-Up Events
+character_event = {
+	id = awu_amsoc.150
+	title = awu_amsoc_150_t
+	desc = awu_amsoc_150_desc
+	picture = GFX_evt_awu_atl_carib_schooner
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { ai = no }
+	option = {
+		name = awu_amsoc_150_a
+		prestige = 30
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.151
+	title = awu_amsoc_151_t
+	desc = awu_amsoc_151_desc
+	picture = GFX_evt_awu_amsoc_caribbean_port
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { ai = no }
+	option = {
+		name = awu_amsoc_151_a
+		prestige = 60
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.152
+	title = awu_amsoc_152_t
+	desc = awu_amsoc_152_desc
+	picture = GFX_evt_awu_amsoc_panama_locks
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+
+	trigger = { ai = no }
+	option = {
+		name = awu_amsoc_152_a
+		prestige = 120
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 160-162 - Pilotos Bi-Yearly Flavour Events
+character_event = {
+	id = awu_amsoc.160
+	title = awu_amsoc_160_t
+	desc = awu_amsoc_160_desc
+	picture = GFX_evt_awu_atl_carib_schooner
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		society_member_of = awu_pilotos_canal_caribe
+	}
+
+	option = {
+		name = awu_amsoc_160_a
+		wealth = -25
+		change_society_currency = 55
+		prestige = 25
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = awu_amsoc_160_b
+		wealth = 55
+		prestige = -10
+		ai_chance = { factor = 45 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.161
+	title = awu_amsoc_161_t
+	desc = awu_amsoc_161_desc
+	picture = GFX_evt_awu_amsoc_panama_locks
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		society_member_of = awu_pilotos_canal_caribe
+	}
+
+	option = {
+		name = awu_amsoc_161_a
+		trigger = { diplomacy = 10 }
+		change_society_currency = 60
+		prestige = 35
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = awu_amsoc_161_b
+		wealth = 45
+		change_society_currency = 25
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.162
+	title = awu_amsoc_162_t
+	desc = awu_amsoc_162_desc
+	picture = GFX_evt_awu_amsoc_caribbean_port
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		society_member_of = awu_pilotos_canal_caribe
+	}
+
+	option = {
+		name = awu_amsoc_162_a
+		wealth = -35
+		economy_techpoints = 30
+		change_society_currency = 50
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = awu_amsoc_162_b
+		prestige = 20
+		change_society_currency = 20
+		ai_chance = { factor = 45 }
+	}
+}
+
+###############################################################################
+# 2. CIRCULO PENITENTE DE LA LUZ CLARA (200 - 262)
+###############################################################################
+
+# 200 - One-shot AI seeding fallback (on_yearly_pulse)
+character_event = {
+	id = awu_amsoc.200
+	only_rulers = yes
+	hide_window = yes
+	is_triggered_only = yes
+	ai = yes
+
+	trigger = {
+		NOT = { has_global_flag = awu_amsoc_luz_seeded }
+		ai = yes
+		is_ruler = yes
+	}
+
+	immediate = {
+		set_global_flag = awu_amsoc_luz_seeded
+		random_playable_ruler = {
+			limit = {
+				ai = yes
+				age = 16
+				is_in_society = no
+				controls_religion = no
+				prisoner = no
+				mercenary = no
+				holy_order = no
+				NOT = { trait = incapable }
+				NOT = { trait = cynical }
+				religion = revuelta_de_santos
+			}
+			join_society = awu_circulo_luz_clara
+			if = {
+				limit = { society = { NOT = { any_society_member = { society_rank == 4 } } } }
+				set_society_grandmaster = yes
+				change_society_currency = 200
+			}
+		}
+		while = {
+			count = 6
+			limit = { always = yes }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					controls_religion = no
+					prisoner = no
+					mercenary = no
+					holy_order = no
+					NOT = { trait = incapable }
+					NOT = { trait = cynical }
+					religion = revuelta_de_santos
+				}
+				join_society = awu_circulo_luz_clara
+				if = {
+					limit = { society = { NOT = { any_society_member = { society_rank == 4 } } } }
+					set_society_grandmaster = yes
+					change_society_currency = 200
+				}
+			}
+		}
+		while = {
+			count = 10
+			limit = { always = yes }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					controls_religion = no
+					prisoner = no
+					mercenary = no
+					holy_order = no
+					NOT = { trait = incapable }
+					NOT = { trait = cynical }
+					religion_group = christian
+					is_landed = yes
+					capital_scope = {
+						OR = {
+							region = awu_region_antillas_occidente
+							region = awu_region_atl_caribbean
+							region = awu_region_florida_estrecho
+							region = world_american_south
+							region = awu_region_atl_us_east
+							region = awu_region_anahuac
+						}
+					}
+				}
+				join_society = awu_circulo_luz_clara
+				if = {
+					limit = { society = { NOT = { any_society_member = { society_rank == 4 } } } }
+					set_society_grandmaster = yes
+					change_society_currency = 200
+				}
+			}
+		}
+	}
+}
+
+# 201 - Join rite (on_character_ask_to_join_society)
+character_event = {
+	id = awu_amsoc.201
+	title = awu_amsoc_201_t
+	desc = awu_amsoc_201_desc
+	picture = GFX_evt_awu_amsoc_dawn_vigil
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		is_in_society = no
+		FROM = { is_society = awu_circulo_luz_clara }
+	}
+
+	immediate = {
+		set_character_flag = society_join_block
+	}
+
+	option = {
+		name = awu_amsoc_201_a
+		join_society = FROM
+		clr_character_flag = society_join_block
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = awu_amsoc_201_b
+		clr_character_flag = society_join_block
+		ai_chance = { factor = 0 }
+	}
+}
+
+# 202 - Welcome event (on_character_join_society)
+character_event = {
+	id = awu_amsoc.202
+	title = awu_amsoc_202_t
+	desc = awu_amsoc_202_desc
+	picture = GFX_evt_awu_amsoc_havana_cathedral
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		has_game_started = yes
+		society_member_of = awu_circulo_luz_clara
+	}
+
+	option = {
+		name = awu_amsoc_202_a
+		change_society_currency = 50
+		piety = 35
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 203 - Rank-up dispatcher (on_character_society_rank_up)
+character_event = {
+	id = awu_amsoc.203
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		society_member_of = awu_circulo_luz_clara
+	}
+
+	immediate = {
+		if = { limit = { society_rank == 2 } character_event = { id = awu_amsoc.250 } }
+		if = { limit = { society_rank == 3 } character_event = { id = awu_amsoc.251 } }
+		if = { limit = { society_rank == 4 } character_event = { id = awu_amsoc.252 } }
+	}
+}
+
+# 204 - Leave cleanup (on_character_leave_society)
+character_event = {
+	id = awu_amsoc.204
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { is_society = awu_circulo_luz_clara }
+	}
+
+	immediate = {
+		remove_character_modifier = awu_amsoc_luz_forged_spirit
+		remove_character_modifier = awu_amsoc_luz_dawn_zeal
+		remove_character_modifier = awu_amsoc_luz_pious_levies
+		remove_character_modifier = awu_amsoc_luz_awakening_mod
+	}
+}
+
+# 205 - Bi-yearly quest tombola (on_society_bi_yearly_pulse)
+character_event = {
+	id = awu_amsoc.205
+	hide_window = yes
+	is_triggered_only = yes
+
+	ai = no
+	prisoner = no
+	min_age = 16
+	trigger = {
+		society_member_of = awu_circulo_luz_clara
+		ai = no
+		has_any_quest = no
+		prisoner = no
+		age = 16
+		NOT = { trait = incapable }
+		NOT = { has_character_modifier = awu_amsoc_luz_quest_cd }
+	}
+
+	immediate = {
+		random_list = {
+			35 = { character_event = { id = awu_amsoc.230 } }
+			25 = {
+				trigger = { society_rank >= 2 is_landed = yes }
+				character_event = { id = awu_amsoc.231 }
+			}
+			30 = { character_event = { id = awu_amsoc.232 } }
+			25 = {
+				trigger = { society_rank >= 2 }
+				character_event = { id = awu_amsoc.233 }
+			}
+		}
+	}
+}
+
+# 206 - Passive quest completion check (on_society_bi_yearly_pulse)
+character_event = {
+	id = awu_amsoc.206
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		society_member_of = awu_circulo_luz_clara
+		has_quest = quest_awu_luz_piety
+		piety = 350
+	}
+
+	immediate = {
+		character_event = { id = awu_amsoc.222 }
+	}
+}
+
+# 210 - Power: Undergo Inner Forging (strips sinful trait or forges virtue)
+character_event = {
+	id = awu_amsoc.210
+	title = awu_amsoc_210_t
+	desc = awu_amsoc_210_desc
+	picture = GFX_evt_awu_amsoc_dawn_vigil
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_210_a
+		piety = 50
+		remove_character_modifier = awu_amsoc_luz_forged_spirit
+		add_character_modifier = { name = awu_amsoc_luz_forged_spirit years = 5 }
+		if = {
+			limit = { trait = gluttonous }
+			remove_trait = gluttonous
+			add_trait = temperate
+		}
+		else_if = {
+			limit = { trait = greedy }
+			remove_trait = greedy
+			add_trait = charitable
+		}
+		else_if = {
+			limit = { trait = slothful }
+			remove_trait = slothful
+			add_trait = diligent
+		}
+		else_if = {
+			limit = { trait = arbitrary }
+			remove_trait = arbitrary
+			add_trait = just
+		}
+		else_if = {
+			limit = { trait = lustful }
+			remove_trait = lustful
+			add_trait = chaste
+		}
+		else_if = {
+			limit = { trait = wroth }
+			remove_trait = wroth
+			add_trait = patient
+		}
+		else_if = {
+			limit = { trait = proud }
+			remove_trait = proud
+			add_trait = humble
+		}
+		else_if = {
+			limit = { trait = drunkard }
+			remove_trait = drunkard
+			add_trait = temperate
+		}
+		else_if = {
+			limit = { trait = deceitful }
+			remove_trait = deceitful
+			add_trait = honest
+		}
+		else_if = {
+			limit = { trait = cruel }
+			remove_trait = cruel
+			add_trait = kind
+		}
+		else_if = {
+			limit = { trait = envious }
+			remove_trait = envious
+			add_trait = kind
+		}
+		else_if = {
+			limit = { trait = hedonist }
+			remove_trait = hedonist
+			add_trait = temperate
+		}
+		else_if = {
+			limit = { NOT = { trait = diligent } }
+			add_trait = diligent
+		}
+		else_if = {
+			limit = { NOT = { trait = temperate } }
+			add_trait = temperate
+		}
+		else_if = {
+			limit = { NOT = { trait = just } }
+			add_trait = just
+		}
+		else_if = {
+			limit = { NOT = { trait = zealous } }
+			add_trait = zealous
+		}
+		else = {
+			piety = 75
+		}
+		if = {
+			limit = { religion = revuelta_de_santos trait = stressed }
+			remove_trait = stressed
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 211 - Power: Lead a Dawn Procession
+character_event = {
+	id = awu_amsoc.211
+	title = awu_amsoc_211_t
+	desc = awu_amsoc_211_desc
+	picture = GFX_evt_awu_amsoc_havana_cathedral
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_211_a
+		piety = 80
+		prestige = 35
+		remove_character_modifier = awu_amsoc_luz_dawn_zeal
+		add_character_modifier = { name = awu_amsoc_luz_dawn_zeal years = 5 }
+		capital_scope = {
+			add_province_modifier = { name = awu_amsoc_luz_dawn_procession_prov years = 5 }
+		}
+		ai_chance = { factor = 55 }
+	}
+
+	option = {
+		name = awu_amsoc_211_b
+		piety = 60
+		change_society_currency = 30
+		capital_scope = {
+			add_province_modifier = { name = awu_amsoc_luz_dawn_procession_prov years = 5 }
+		}
+		if = {
+			limit = { any_demesne_province = { NOT = { religion = ROOT } } }
+			random = {
+				chance = 45
+				random_demesne_province = {
+					limit = { NOT = { religion = ROOT } }
+					religion = ROOT
+				}
+			}
+		}
+		else = {
+			piety = 45
+		}
+		ai_chance = { factor = 45 }
+	}
+}
+
+# 212 - Targeted Power: Public Moral Reckoning (reforms vices into virtues + converts zeal)
+character_event = {
+	id = awu_amsoc.212
+	title = awu_amsoc_212_t
+	desc = awu_amsoc_212_desc
+	picture = GFX_evt_awu_atl_carib_altagracia
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_212_a
+		piety = 65
+		change_society_currency = 40
+		if = {
+			limit = { event_target:awu_luz_reckoning_target = { is_alive = yes } }
+			event_target:awu_luz_reckoning_target = {
+				if = {
+					limit = { trait = gluttonous }
+					remove_trait = gluttonous
+					add_trait = temperate
+				}
+				if = {
+					limit = { trait = greedy }
+					remove_trait = greedy
+					add_trait = charitable
+				}
+				if = {
+					limit = { trait = slothful }
+					remove_trait = slothful
+					add_trait = diligent
+				}
+				if = {
+					limit = { trait = arbitrary }
+					remove_trait = arbitrary
+					add_trait = just
+				}
+				if = {
+					limit = { trait = drunkard }
+					remove_trait = drunkard
+					add_trait = temperate
+				}
+				if = {
+					limit = { trait = lustful }
+					remove_trait = lustful
+					add_trait = chaste
+				}
+				if = {
+					limit = { trait = proud }
+					remove_trait = proud
+					add_trait = humble
+				}
+				if = {
+					limit = { trait = wroth }
+					remove_trait = wroth
+					add_trait = patient
+				}
+				if = {
+					limit = { trait = deceitful }
+					remove_trait = deceitful
+					add_trait = honest
+				}
+				if = {
+					limit = { trait = cruel }
+					remove_trait = cruel
+					add_trait = kind
+				}
+				if = {
+					limit = { trait = envious }
+					remove_trait = envious
+					add_trait = kind
+				}
+				if = {
+					limit = { trait = hedonist }
+					remove_trait = hedonist
+					add_trait = temperate
+				}
+				if = {
+					limit = { NOT = { trait = zealous } NOT = { trait = cynical } }
+					random = { chance = 50 add_trait = zealous }
+				}
+				if = {
+					limit = { NOT = { religion = ROOT } }
+					religion = ROOT
+				}
+				opinion = { who = ROOT modifier = opinion_grateful years = 8 }
+			}
+		}
+		ai_chance = { factor = 70 }
+	}
+
+	option = {
+		name = awu_amsoc_212_b
+		piety = 90
+		prestige = 30
+		if = {
+			limit = { event_target:awu_luz_reckoning_target = { is_alive = yes } }
+			event_target:awu_luz_reckoning_target = {
+				remove_trait = gluttonous
+				remove_trait = greedy
+				remove_trait = slothful
+				remove_trait = drunkard
+				remove_trait = hedonist
+				if = { limit = { NOT = { religion = ROOT } } religion = ROOT }
+				if = { limit = { NOT = { trait = zealous } } remove_trait = cynical add_trait = zealous }
+				opinion = { who = ROOT modifier = opinion_insulted years = 5 }
+			}
+		}
+		ai_chance = { factor = 30 }
+	}
+}
+
+# 213 - Power: Inspire Pious Levies
+character_event = {
+	id = awu_amsoc.213
+	title = awu_amsoc_213_t
+	desc = awu_amsoc_213_desc
+	picture = GFX_evt_awu_atl_carib_sanjuan
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_213_a
+		prestige = 45
+		remove_character_modifier = awu_amsoc_luz_pious_levies
+		add_character_modifier = { name = awu_amsoc_luz_pious_levies years = 5 }
+		if = {
+			limit = {
+				war = yes
+				capital_scope = { is_occupied = no }
+			}
+			capital_scope = {
+				ROOT = {
+					spawn_unit = {
+						province = PREV
+						home = PREV
+						owner = ROOT
+						troops = {
+							light_infantry = { 450 450 }
+							heavy_infantry = { 300 300 }
+							archers = { 150 150 }
+						}
+						earmark = awu_amsoc_luz_levies
+						attrition = 1
+						disband_on_peace = yes
+						maintenance_multiplier = 0
+						reinforces = no
+					}
+				}
+			}
+		}
+		else = {
+			military_techpoints = 35
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 214 - Power: Purify Wayward Province
+character_event = {
+	id = awu_amsoc.214
+	title = awu_amsoc_214_t
+	desc = awu_amsoc_214_desc
+	picture = GFX_evt_awu_amsoc_havana_cathedral
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_214_a
+		piety = 100
+		if = {
+			limit = { any_demesne_province = { NOT = { religion = ROOT } } }
+			random_demesne_province = {
+				limit = { NOT = { religion = ROOT } }
+				religion = ROOT
+				add_province_modifier = { name = awu_amsoc_luz_sanctified_parish years = 10 }
+			}
+		}
+		else = {
+			capital_scope = {
+				add_province_modifier = { name = awu_amsoc_luz_sanctified_parish years = 10 }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 215 - Rank 4 Power: Proclaim the Great Dawn Awakening
+character_event = {
+	id = awu_amsoc.215
+	title = awu_amsoc_215_t
+	desc = awu_amsoc_215_desc
+	picture = GFX_evt_awu_amsoc_dawn_vigil
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_215_a
+		piety = 250
+		prestige = 150
+		remove_character_modifier = awu_amsoc_luz_awakening_mod
+		add_character_modifier = { name = awu_amsoc_luz_awakening_mod years = 10 }
+		remove_trait = gluttonous
+		remove_trait = greedy
+		remove_trait = slothful
+		remove_trait = proud
+		remove_trait = drunkard
+		remove_trait = cynical
+		if = { limit = { NOT = { trait = zealous } } add_trait = zealous }
+		if = { limit = { NOT = { trait = just } } add_trait = just }
+		random_realm_province = {
+			limit = { NOT = { religion = ROOT } }
+			religion = ROOT
+			add_province_modifier = { name = awu_amsoc_luz_sanctified_parish years = 10 }
+		}
+		random_realm_province = {
+			limit = { NOT = { religion = ROOT } }
+			religion = ROOT
+			add_province_modifier = { name = awu_amsoc_luz_sanctified_parish years = 10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 220-223 - Luz Clara Quest Completions
+character_event = {
+	id = awu_amsoc.220
+	title = awu_amsoc_220_t
+	desc = awu_amsoc_220_desc
+	picture = GFX_evt_awu_amsoc_dawn_vigil
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { has_quest = quest_awu_luz_inner_forging }
+	immediate = { clr_quest = quest_awu_luz_inner_forging }
+
+	option = {
+		name = awu_amsoc_220_a
+		change_society_currency = 150
+		piety = 50
+		add_character_modifier = { name = awu_amsoc_luz_quest_cd years = 3 hidden = yes }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.221
+	title = awu_amsoc_221_t
+	desc = awu_amsoc_221_desc
+	picture = GFX_evt_awu_amsoc_havana_cathedral
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { has_quest = quest_awu_luz_procession }
+	immediate = { clr_quest = quest_awu_luz_procession }
+
+	option = {
+		name = awu_amsoc_221_a
+		change_society_currency = 180
+		piety = 75
+		add_character_modifier = { name = awu_amsoc_luz_quest_cd years = 3 hidden = yes }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.222
+	title = awu_amsoc_222_t
+	desc = awu_amsoc_222_desc
+	picture = GFX_evt_awu_atl_carib_altagracia
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { has_quest = quest_awu_luz_piety }
+	immediate = { clr_quest = quest_awu_luz_piety }
+
+	option = {
+		name = awu_amsoc_222_a
+		change_society_currency = 150
+		piety = 40
+		add_character_modifier = { name = awu_amsoc_luz_quest_cd years = 3 hidden = yes }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.223
+	title = awu_amsoc_223_t
+	desc = awu_amsoc_223_desc
+	picture = GFX_evt_awu_atl_carib_sanjuan
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { has_quest = quest_awu_luz_reckoning }
+	immediate = { clr_quest = quest_awu_luz_reckoning }
+
+	option = {
+		name = awu_amsoc_223_a
+		change_society_currency = 210
+		piety = 80
+		add_character_modifier = { name = awu_amsoc_luz_quest_cd years = 3 hidden = yes }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 230-233 - Luz Clara Quest Offers
+character_event = {
+	id = awu_amsoc.230
+	title = awu_amsoc_230_t
+	desc = awu_amsoc_230_desc
+	picture = GFX_evt_awu_amsoc_dawn_vigil
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { ai = no has_any_quest = no }
+
+	option = {
+		name = awu_amsoc_quest_accept
+		set_quest = quest_awu_luz_inner_forging
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = awu_amsoc_quest_decline
+		add_character_modifier = { name = awu_amsoc_luz_quest_cd years = 1 hidden = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.231
+	title = awu_amsoc_231_t
+	desc = awu_amsoc_231_desc
+	picture = GFX_evt_awu_amsoc_havana_cathedral
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { ai = no has_any_quest = no }
+
+	option = {
+		name = awu_amsoc_quest_accept
+		set_quest = quest_awu_luz_procession
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = awu_amsoc_quest_decline
+		add_character_modifier = { name = awu_amsoc_luz_quest_cd years = 1 hidden = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.232
+	title = awu_amsoc_232_t
+	desc = awu_amsoc_232_desc
+	picture = GFX_evt_awu_atl_carib_altagracia
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { ai = no has_any_quest = no }
+
+	option = {
+		name = awu_amsoc_quest_accept
+		set_quest = quest_awu_luz_piety
+		hidden_tooltip = { character_event = { id = awu_amsoc.206 days = 30 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = awu_amsoc_quest_decline
+		add_character_modifier = { name = awu_amsoc_luz_quest_cd years = 1 hidden = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.233
+	title = awu_amsoc_233_t
+	desc = awu_amsoc_233_desc
+	picture = GFX_evt_awu_atl_carib_sanjuan
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { ai = no has_any_quest = no }
+
+	option = {
+		name = awu_amsoc_quest_accept
+		set_quest = quest_awu_luz_reckoning
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = awu_amsoc_quest_decline
+		add_character_modifier = { name = awu_amsoc_luz_quest_cd years = 1 hidden = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+# 240-242 - Luz Clara 3-Chapter Chronicle (The Dawn Rule)
+character_event = {
+	id = awu_amsoc.240
+	title = awu_amsoc_240_t
+	desc = awu_amsoc_240_desc
+	picture = GFX_evt_awu_amsoc_havana_cathedral
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_240_a
+		character_event = { id = awu_amsoc.241 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.241
+	title = awu_amsoc_241_t
+	desc = awu_amsoc_241_desc
+	picture = GFX_evt_awu_amsoc_dawn_vigil
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_241_a
+		character_event = { id = awu_amsoc.242 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.242
+	title = awu_amsoc_242_t
+	desc = awu_amsoc_242_desc
+	picture = GFX_evt_awu_atl_carib_altagracia
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_242_a
+		piety = 50
+		change_society_currency = 45
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 250-252 - Luz Clara Rank-Up Events
+character_event = {
+	id = awu_amsoc.250
+	title = awu_amsoc_250_t
+	desc = awu_amsoc_250_desc
+	picture = GFX_evt_awu_amsoc_dawn_vigil
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { ai = no }
+	option = {
+		name = awu_amsoc_250_a
+		piety = 40
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.251
+	title = awu_amsoc_251_t
+	desc = awu_amsoc_251_desc
+	picture = GFX_evt_awu_amsoc_havana_cathedral
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { ai = no }
+	option = {
+		name = awu_amsoc_251_a
+		piety = 80
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.252
+	title = awu_amsoc_252_t
+	desc = awu_amsoc_252_desc
+	picture = GFX_evt_awu_atl_carib_altagracia
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	trigger = { ai = no }
+	option = {
+		name = awu_amsoc_252_a
+		piety = 150
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 260-262 - Luz Clara Bi-Yearly Flavour Events
+character_event = {
+	id = awu_amsoc.260
+	title = awu_amsoc_260_t
+	desc = awu_amsoc_260_desc
+	picture = GFX_evt_awu_amsoc_dawn_vigil
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		society_member_of = awu_circulo_luz_clara
+	}
+
+	option = {
+		name = awu_amsoc_260_a
+		piety = 50
+		change_society_currency = 45
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = awu_amsoc_260_b
+		wealth = 50
+		piety = -20
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.261
+	title = awu_amsoc_261_t
+	desc = awu_amsoc_261_desc
+	picture = GFX_evt_awu_amsoc_havana_cathedral
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		society_member_of = awu_circulo_luz_clara
+	}
+
+	option = {
+		name = awu_amsoc_261_a
+		wealth = -20
+		piety = 60
+		change_society_currency = 50
+		ai_chance = { factor = 65 }
+	}
+	option = {
+		name = awu_amsoc_261_b
+		prestige = 25
+		change_society_currency = 20
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.262
+	title = awu_amsoc_262_t
+	desc = awu_amsoc_262_desc
+	picture = GFX_evt_awu_atl_carib_altagracia
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		society_member_of = awu_circulo_luz_clara
+	}
+
+	option = {
+		name = awu_amsoc_262_a
+		trigger = { learning = 10 }
+		piety = 65
+		change_society_currency = 55
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = awu_amsoc_262_b
+		piety = 35
+		change_society_currency = 25
+		ai_chance = { factor = 40 }
+	}
+}
+
+###############################################################################
+# 3. VIGIAS DE LA CORDILLERA Y EL SOL (300 - 362)
+###############################################################################
+
+# 300 - One-shot AI seeding fallback (on_yearly_pulse)
+character_event = {
+	id = awu_amsoc.300
+	only_rulers = yes
+	hide_window = yes
+	is_triggered_only = yes
+	ai = yes
+
+	trigger = {
+		NOT = { has_global_flag = awu_amsoc_vigias_seeded }
+		ai = yes
+		is_ruler = yes
+	}
+
+	immediate = {
+		set_global_flag = awu_amsoc_vigias_seeded
+		random_playable_ruler = {
+			limit = {
+				ai = yes
+				age = 16
+				is_in_society = no
+				controls_religion = no
+				prisoner = no
+				mercenary = no
+				holy_order = no
+				NOT = { trait = incapable }
+				is_landed = yes
+				capital_scope = {
+					OR = {
+						region = world_northern_andes
+						region = awu_region_atl_andes
+						region = awu_empire_atl_tawantinsuyu
+						region = awu_region_anahuac
+						region = world_deseret_southwest
+						region = world_california
+					}
+				}
+			}
+			join_society = awu_vigias_cordillera
+			if = {
+				limit = { society = { NOT = { any_society_member = { society_rank == 4 } } } }
+				set_society_grandmaster = yes
+				change_society_currency = 200
+			}
+		}
+		while = {
+			count = 14
+			limit = { always = yes }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					controls_religion = no
+					prisoner = no
+					mercenary = no
+					holy_order = no
+					NOT = { trait = incapable }
+					is_landed = yes
+					capital_scope = {
+						OR = {
+							region = world_northern_andes
+							region = awu_region_atl_andes
+							region = awu_empire_atl_tawantinsuyu
+							region = awu_empire_atl_gran_colombia
+							region = awu_region_anahuac
+							region = world_central_america
+							region = world_deseret_southwest
+							region = world_california
+							region = world_alberta_rockies
+							region = awu_region_rocosas_orientales
+						}
+					}
+				}
+				join_society = awu_vigias_cordillera
+				if = {
+					limit = { society = { NOT = { any_society_member = { society_rank == 4 } } } }
+					set_society_grandmaster = yes
+					change_society_currency = 200
+				}
+			}
+		}
+	}
+}
+
+# 301 - Join rite (on_character_ask_to_join_society)
+character_event = {
+	id = awu_amsoc.301
+	title = awu_amsoc_301_t
+	desc = awu_amsoc_301_desc
+	picture = GFX_evt_awu_amsoc_cordillera_peaks
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		is_in_society = no
+		FROM = { is_society = awu_vigias_cordillera }
+	}
+
+	immediate = {
+		set_character_flag = society_join_block
+	}
+
+	option = {
+		name = awu_amsoc_301_a
+		join_society = FROM
+		clr_character_flag = society_join_block
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = awu_amsoc_301_b
+		clr_character_flag = society_join_block
+		ai_chance = { factor = 0 }
+	}
+}
+
+# 302 - Welcome event (on_character_join_society)
+character_event = {
+	id = awu_amsoc.302
+	title = awu_amsoc_302_t
+	desc = awu_amsoc_302_desc
+	picture = GFX_evt_awu_amsoc_caracol_obs
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		has_game_started = yes
+		society_member_of = awu_vigias_cordillera
+	}
+
+	option = {
+		name = awu_amsoc_302_a
+		change_society_currency = 50
+		culture_techpoints = 15
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 303 - Rank-up dispatcher (on_character_society_rank_up)
+character_event = {
+	id = awu_amsoc.303
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		society_member_of = awu_vigias_cordillera
+	}
+
+	immediate = {
+		if = { limit = { society_rank == 2 } character_event = { id = awu_amsoc.350 } }
+		if = { limit = { society_rank == 3 } character_event = { id = awu_amsoc.351 } }
+		if = { limit = { society_rank == 4 } character_event = { id = awu_amsoc.352 } }
+	}
+}
+
+# 304 - Leave cleanup (on_character_leave_society)
+character_event = {
+	id = awu_amsoc.304
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { is_society = awu_vigias_cordillera }
+	}
+
+	immediate = {
+		remove_character_modifier = awu_amsoc_vigias_salvaged_blueprints
+		remove_character_modifier = awu_amsoc_vigias_salvaged_codex
+		remove_character_modifier = awu_amsoc_vigias_auspicious_stars
+		remove_character_modifier = awu_amsoc_vigias_martial_comet
+		remove_character_modifier = awu_amsoc_vigias_scholar_zenith
+		remove_character_modifier = awu_amsoc_vigias_solar_conclave_mod
+	}
+}
+
+# 305 - Bi-yearly quest tombola (on_society_bi_yearly_pulse)
+character_event = {
+	id = awu_amsoc.305
+	hide_window = yes
+	is_triggered_only = yes
+
+	ai = no
+	prisoner = no
+	min_age = 16
+	trigger = {
+		society_member_of = awu_vigias_cordillera
+		ai = no
+		has_any_quest = no
+		prisoner = no
+		age = 16
+		NOT = { trait = incapable }
+		NOT = { has_character_modifier = awu_amsoc_vigias_quest_cd }
+	}
+
+	immediate = {
+		random_list = {
+			35 = { character_event = { id = awu_amsoc.330 } }
+			25 = {
+				trigger = { society_rank >= 2 }
+				character_event = { id = awu_amsoc.331 }
+			}
+			25 = {
+				trigger = { society_rank >= 3 is_landed = yes }
+				character_event = { id = awu_amsoc.332 }
+			}
+			30 = { character_event = { id = awu_amsoc.333 } }
+		}
+	}
+}
+
+# 306 - Passive quest completion check (on_society_bi_yearly_pulse)
+character_event = {
+	id = awu_amsoc.306
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		society_member_of = awu_vigias_cordillera
+		has_quest = quest_awu_vigias_learning
+		OR = {
+			learning = 14
+			AND = { prestige = 200 wealth = 100 }
+		}
+	}
+
+	immediate = {
+		character_event = { id = awu_amsoc.323 }
+	}
+}
+
+# 310 - Power: Salvage Pre-Collapse Technical Texts
+character_event = {
+	id = awu_amsoc.310
+	title = awu_amsoc_310_t
+	desc = awu_amsoc_310_desc
+	picture = GFX_evt_awu_asf_cusco
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_310_a
+		economy_techpoints = 40
+		remove_character_modifier = awu_amsoc_vigias_salvaged_blueprints
+		add_character_modifier = { name = awu_amsoc_vigias_salvaged_blueprints years = 5 }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = awu_amsoc_310_b
+		culture_techpoints = 40
+		remove_character_modifier = awu_amsoc_vigias_salvaged_codex
+		add_character_modifier = { name = awu_amsoc_vigias_salvaged_codex years = 5 }
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = awu_amsoc_310_c
+		change_intrigue = 1
+		change_society_currency = 45
+		prestige = 25
+		ai_chance = { factor = 20 }
+	}
+}
+
+# 311 - Power: Cast Star-Chart Divination
+character_event = {
+	id = awu_amsoc.311
+	title = awu_amsoc_311_t
+	desc = awu_amsoc_311_desc
+	picture = GFX_evt_awu_amsoc_cordillera_stars
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_311_a
+		remove_character_modifier = awu_amsoc_vigias_auspicious_stars
+		remove_character_modifier = awu_amsoc_vigias_martial_comet
+		remove_character_modifier = awu_amsoc_vigias_scholar_zenith
+		add_character_modifier = { name = awu_amsoc_vigias_auspicious_stars years = 5 }
+		if = { limit = { trait = stressed } remove_trait = stressed }
+		prestige = 30
+		ai_chance = { factor = 40 }
+	}
+
+	option = {
+		name = awu_amsoc_311_b
+		remove_character_modifier = awu_amsoc_vigias_auspicious_stars
+		remove_character_modifier = awu_amsoc_vigias_martial_comet
+		remove_character_modifier = awu_amsoc_vigias_scholar_zenith
+		add_character_modifier = { name = awu_amsoc_vigias_martial_comet years = 5 }
+		military_techpoints = 30
+		ai_chance = { factor = 30 }
+	}
+
+	option = {
+		name = awu_amsoc_311_c
+		remove_character_modifier = awu_amsoc_vigias_auspicious_stars
+		remove_character_modifier = awu_amsoc_vigias_martial_comet
+		remove_character_modifier = awu_amsoc_vigias_scholar_zenith
+		add_character_modifier = { name = awu_amsoc_vigias_scholar_zenith years = 5 }
+		culture_techpoints = 35
+		ai_chance = { factor = 30 }
+	}
+}
+
+# 312 - Targeted Power: Tutor Heir at the Summit Observatory
+character_event = {
+	id = awu_amsoc.312
+	title = awu_amsoc_312_t
+	desc = awu_amsoc_312_desc
+	picture = GFX_evt_awu_amsoc_caracol_obs
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_312_a
+		prestige = 30
+		if = {
+			limit = { event_target:awu_vigias_pupil_target = { is_alive = yes } }
+			event_target:awu_vigias_pupil_target = {
+				change_learning = 2
+				change_stewardship = 1
+				change_intrigue = 1
+				add_character_modifier = { name = awu_amsoc_vigias_summit_pupil years = 10 }
+				random_list = {
+					30 = {
+						if = { limit = { NOT = { trait = diligent } } remove_trait = slothful add_trait = diligent }
+					}
+					30 = {
+						if = { limit = { NOT = { trait = erudite } } add_trait = erudite }
+					}
+					25 = {
+						if = { limit = { NOT = { trait = patient } } remove_trait = wroth add_trait = patient }
+					}
+					15 = {
+						if = { limit = { NOT = { trait = shrewd } NOT = { trait = genius } NOT = { trait = quick } } add_trait = shrewd }
+					}
+				}
+				opinion = { who = ROOT modifier = opinion_very_grateful years = 15 }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 313 - Power: Mountain Pass Engineering
+character_event = {
+	id = awu_amsoc.313
+	title = awu_amsoc_313_t
+	desc = awu_amsoc_313_desc
+	picture = GFX_evt_awu_amsoc_cordillera_peaks
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_313_a
+		prestige = 60
+		economy_techpoints = 35
+		military_techpoints = 35
+		if = {
+			limit = {
+				any_demesne_province = {
+					OR = { terrain = mountain terrain = hills }
+					NOT = { has_province_modifier = awu_amsoc_vigias_engineered_pass }
+				}
+			}
+			random_demesne_province = {
+				limit = {
+					OR = { terrain = mountain terrain = hills }
+					NOT = { has_province_modifier = awu_amsoc_vigias_engineered_pass }
+				}
+				add_province_modifier = { name = awu_amsoc_vigias_engineered_pass years = 10 }
+			}
+		}
+		else = {
+			capital_scope = {
+				add_province_modifier = { name = awu_amsoc_vigias_engineered_pass years = 10 }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 314 - Power: Summon Cordillera Archivist
+character_event = {
+	id = awu_amsoc.314
+	title = awu_amsoc_314_t
+	desc = awu_amsoc_314_desc
+	picture = GFX_evt_awu_atl_andes_coricancha
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_314_a
+		random_list = {
+			50 = {
+				create_character = {
+					random_traits = yes
+					dynasty = none
+					female = no
+					age = 34
+					religion = ROOT
+					culture = ROOT
+					attributes = {
+						learning = 12
+						intrigue = 9
+						stewardship = 8
+					}
+				}
+				new_character = {
+					remove_trait = slothful
+					remove_trait = imbecile
+					remove_trait = slow
+					add_trait = mastermind_theologian
+					add_trait = scholar
+					add_trait = erudite
+					join_society = awu_vigias_cordillera
+					opinion = { who = ROOT modifier = opinion_grateful years = 15 }
+				}
+			}
+			50 = {
+				create_character = {
+					random_traits = yes
+					dynasty = none
+					female = yes
+					age = 30
+					religion = ROOT
+					culture = ROOT
+					attributes = {
+						learning = 12
+						intrigue = 9
+						stewardship = 8
+					}
+				}
+				new_character = {
+					remove_trait = slothful
+					remove_trait = imbecile
+					remove_trait = slow
+					add_trait = mastermind_theologian
+					add_trait = scholar
+					add_trait = erudite
+					join_society = awu_vigias_cordillera
+					opinion = { who = ROOT modifier = opinion_grateful years = 15 }
+				}
+			}
+		}
+		prestige = 25
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 315 - Rank 4 Power: Convene the Grand Solar Conclave
+character_event = {
+	id = awu_amsoc.315
+	title = awu_amsoc_315_t
+	desc = awu_amsoc_315_desc
+	picture = GFX_evt_awu_amsoc_cordillera_stars
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_315_a
+		prestige = 200
+		culture_techpoints = 60
+		economy_techpoints = 60
+		military_techpoints = 60
+		remove_character_modifier = awu_amsoc_vigias_solar_conclave_mod
+		add_character_modifier = { name = awu_amsoc_vigias_solar_conclave_mod years = 10 }
+		capital_scope = {
+			add_province_modifier = { name = awu_amsoc_vigias_great_observatory years = 10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 320-323 - Vigias Quest Completions
+character_event = {
+	id = awu_amsoc.320
+	title = awu_amsoc_320_t
+	desc = awu_amsoc_320_desc
+	picture = GFX_evt_awu_asf_cusco
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { has_quest = quest_awu_vigias_salvage }
+	immediate = { clr_quest = quest_awu_vigias_salvage }
+
+	option = {
+		name = awu_amsoc_320_a
+		change_society_currency = 150
+		culture_techpoints = 25
+		add_character_modifier = { name = awu_amsoc_vigias_quest_cd years = 3 hidden = yes }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.321
+	title = awu_amsoc_321_t
+	desc = awu_amsoc_321_desc
+	picture = GFX_evt_awu_amsoc_cordillera_stars
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { has_quest = quest_awu_vigias_stars }
+	immediate = { clr_quest = quest_awu_vigias_stars }
+
+	option = {
+		name = awu_amsoc_321_a
+		change_society_currency = 185
+		culture_techpoints = 30
+		add_character_modifier = { name = awu_amsoc_vigias_quest_cd years = 3 hidden = yes }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.322
+	title = awu_amsoc_322_t
+	desc = awu_amsoc_322_desc
+	picture = GFX_evt_awu_amsoc_cordillera_peaks
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { has_quest = quest_awu_vigias_passes }
+	immediate = { clr_quest = quest_awu_vigias_passes }
+
+	option = {
+		name = awu_amsoc_322_a
+		change_society_currency = 250
+		economy_techpoints = 35
+		add_character_modifier = { name = awu_amsoc_vigias_quest_cd years = 3 hidden = yes }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.323
+	title = awu_amsoc_323_t
+	desc = awu_amsoc_323_desc
+	picture = GFX_evt_awu_amsoc_caracol_obs
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { has_quest = quest_awu_vigias_learning }
+	immediate = { clr_quest = quest_awu_vigias_learning }
+
+	option = {
+		name = awu_amsoc_323_a
+		change_society_currency = 160
+		prestige = 40
+		add_character_modifier = { name = awu_amsoc_vigias_quest_cd years = 3 hidden = yes }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 330-333 - Vigias Quest Offers
+character_event = {
+	id = awu_amsoc.330
+	title = awu_amsoc_330_t
+	desc = awu_amsoc_330_desc
+	picture = GFX_evt_awu_asf_cusco
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { ai = no has_any_quest = no }
+
+	option = {
+		name = awu_amsoc_quest_accept
+		set_quest = quest_awu_vigias_salvage
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = awu_amsoc_quest_decline
+		add_character_modifier = { name = awu_amsoc_vigias_quest_cd years = 1 hidden = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.331
+	title = awu_amsoc_331_t
+	desc = awu_amsoc_331_desc
+	picture = GFX_evt_awu_amsoc_cordillera_stars
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { ai = no has_any_quest = no }
+
+	option = {
+		name = awu_amsoc_quest_accept
+		set_quest = quest_awu_vigias_stars
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = awu_amsoc_quest_decline
+		add_character_modifier = { name = awu_amsoc_vigias_quest_cd years = 1 hidden = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.332
+	title = awu_amsoc_332_t
+	desc = awu_amsoc_332_desc
+	picture = GFX_evt_awu_amsoc_cordillera_peaks
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { ai = no has_any_quest = no }
+
+	option = {
+		name = awu_amsoc_quest_accept
+		set_quest = quest_awu_vigias_passes
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = awu_amsoc_quest_decline
+		add_character_modifier = { name = awu_amsoc_vigias_quest_cd years = 1 hidden = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.333
+	title = awu_amsoc_333_t
+	desc = awu_amsoc_333_desc
+	picture = GFX_evt_awu_amsoc_caracol_obs
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { ai = no has_any_quest = no }
+
+	option = {
+		name = awu_amsoc_quest_accept
+		set_quest = quest_awu_vigias_learning
+		hidden_tooltip = { character_event = { id = awu_amsoc.306 days = 30 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = awu_amsoc_quest_decline
+		add_character_modifier = { name = awu_amsoc_vigias_quest_cd years = 1 hidden = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+# 340-342 - Vigias 3-Chapter Chronicle (The Cordillera Codex)
+character_event = {
+	id = awu_amsoc.340
+	title = awu_amsoc_340_t
+	desc = awu_amsoc_340_desc
+	picture = GFX_evt_awu_amsoc_cordillera_peaks
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_340_a
+		character_event = { id = awu_amsoc.341 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.341
+	title = awu_amsoc_341_t
+	desc = awu_amsoc_341_desc
+	picture = GFX_evt_awu_amsoc_caracol_obs
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_341_a
+		character_event = { id = awu_amsoc.342 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.342
+	title = awu_amsoc_342_t
+	desc = awu_amsoc_342_desc
+	picture = GFX_evt_awu_amsoc_cordillera_stars
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+
+	option = {
+		name = awu_amsoc_342_a
+		culture_techpoints = 25
+		change_society_currency = 45
+		prestige = 25
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 350-352 - Vigias Rank-Up Events
+character_event = {
+	id = awu_amsoc.350
+	title = awu_amsoc_350_t
+	desc = awu_amsoc_350_desc
+	picture = GFX_evt_awu_asf_cusco
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { ai = no }
+	option = {
+		name = awu_amsoc_350_a
+		prestige = 30
+		culture_techpoints = 15
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.351
+	title = awu_amsoc_351_t
+	desc = awu_amsoc_351_desc
+	picture = GFX_evt_awu_amsoc_caracol_obs
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { ai = no }
+	option = {
+		name = awu_amsoc_351_a
+		prestige = 60
+		culture_techpoints = 25
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.352
+	title = awu_amsoc_352_t
+	desc = awu_amsoc_352_desc
+	picture = GFX_evt_awu_amsoc_cordillera_stars
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+
+	trigger = { ai = no }
+	option = {
+		name = awu_amsoc_352_a
+		prestige = 120
+		culture_techpoints = 40
+		ai_chance = { factor = 1 }
+	}
+}
+
+# 360-362 - Vigias Bi-Yearly Flavour Events
+character_event = {
+	id = awu_amsoc.360
+	title = awu_amsoc_360_t
+	desc = awu_amsoc_360_desc
+	picture = GFX_evt_awu_amsoc_cordillera_peaks
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		society_member_of = awu_vigias_cordillera
+	}
+
+	option = {
+		name = awu_amsoc_360_a
+		wealth = -30
+		economy_techpoints = 35
+		change_society_currency = 50
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = awu_amsoc_360_b
+		wealth = 50
+		prestige = -10
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.361
+	title = awu_amsoc_361_t
+	desc = awu_amsoc_361_desc
+	picture = GFX_evt_awu_amsoc_cordillera_stars
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		society_member_of = awu_vigias_cordillera
+	}
+
+	option = {
+		name = awu_amsoc_361_a
+		culture_techpoints = 30
+		change_society_currency = 50
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = awu_amsoc_361_b
+		prestige = 35
+		change_society_currency = 25
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = awu_amsoc.362
+	title = awu_amsoc_362_t
+	desc = awu_amsoc_362_desc
+	picture = GFX_evt_awu_atl_andes_coricancha
+	border = GFX_event_normal_frame_intrigue
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		society_member_of = awu_vigias_cordillera
+	}
+
+	option = {
+		name = awu_amsoc_362_a
+		trigger = { intrigue = 10 }
+		change_society_currency = 65
+		culture_techpoints = 25
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = awu_amsoc_362_b
+		wealth = -20
+		change_society_currency = 40
+		prestige = 20
+		ai_chance = { factor = 40 }
+	}
+}

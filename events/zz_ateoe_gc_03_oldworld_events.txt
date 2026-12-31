@@ -1,0 +1,415 @@
+# Block 3 Modern Old World & Corporate - Asymmetric Loops & Active Office Events
+namespace = ateoe_govc
+
+# 3010: VANGUARD - Politburo Paranoia & Revisionist Whisper (Bi-yearly)
+character_event = {
+	id = ateoe_govc.3010
+	desc = EVTDESC_ateoe_govc_3010
+	picture = GFX_evt_council
+	is_triggered_only = yes
+
+	trigger = {
+		government = vanguard_party_government
+		any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_vanguard_cadre }
+		OR = {
+			has_character_flag = ateoe_vanguard_recent_purge
+			any_courtier_or_vassal = {
+				has_minor_title = title_ateoe_gc_vanguard_cadre
+				NOT = { opinion = { who = ROOT value = 0 } }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_govc_3010
+		clr_character_flag = ateoe_vanguard_recent_purge
+		remove_character_modifier = ateoe_gcl_vanguard_unity
+		add_character_modifier = { name = ateoe_gcl_vanguard_orthodoxy years = 5 }
+		prestige = 40
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_3010
+		clr_character_flag = ateoe_vanguard_recent_purge
+		prestige = -75
+		remove_character_modifier = ateoe_gcl_vanguard_orthodoxy
+		add_character_modifier = { name = ateoe_gcl_vanguard_unity years = 5 }
+		ai_chance = { factor = 45 }
+	}
+}
+
+# 3011: VANGUARD - Rectification Purge Confirmed
+character_event = {
+	id = ateoe_govc.3011
+	desc = EVTDESC_ateoe_govc_3011
+	picture = GFX_evt_heretic
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_3011
+		wealth = 60
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_3011
+		event_target:gc_target = { imprison = ROOT }
+		prestige = 40
+		ai_chance = { factor = 40 }
+	}
+}
+
+# 3012: VANGUARD - Cell Commissar Struggle Session
+character_event = {
+	id = ateoe_govc.3012
+	desc = EVTDESC_ateoe_govc_3012
+	picture = GFX_evt_council
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_3012
+		add_character_modifier = { name = ateoe_gcl_vanguard_struggle_order years = 5 }
+		if = {
+			limit = { event_target:gc_officer = { intrigue = 13 } }
+			wealth = 90
+		}
+	}
+}
+
+# 3020: INDUSTRIAL SYNDICATE - General Factory Strike Crisis (Bi-yearly)
+character_event = {
+	id = ateoe_govc.3020
+	desc = EVTDESC_ateoe_govc_3020
+	picture = GFX_evt_peasants
+	is_triggered_only = yes
+
+	trigger = {
+		government = industrial_syndicate_government
+		NOT = { has_character_modifier = ateoe_gcl_syndicate_accord }
+		NOT = { has_character_modifier = ateoe_gcl_syndicate_strike }
+		OR = {
+			any_courtier_or_vassal = {
+				has_minor_title = title_ateoe_gc_syndicate_steward
+				NOT = { opinion = { who = ROOT value = 10 } }
+			}
+			capital_scope = { has_province_modifier = ateoe_gcl_syndicate_shock }
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_govc_3020
+		wealth = -80
+		add_character_modifier = { name = ateoe_gcl_syndicate_accord years = 5 }
+		ai_chance = { factor = 60 modifier = { factor = 0.2 NOT = { wealth = 80 } } }
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_3020
+		add_character_modifier = { name = ateoe_gcl_syndicate_strike years = 4 }
+		prestige = 30
+		ai_chance = { factor = 40 }
+	}
+}
+
+# 3021: INDUSTRIAL SYNDICATE - Boiler Master Shock-Work Choice
+character_event = {
+	id = ateoe_govc.3021
+	desc = EVTDESC_ateoe_govc_3021
+	picture = GFX_evt_castle_construction
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_3021
+		capital_scope = { add_province_modifier = { name = ateoe_gcl_syndicate_shock years = 5 } }
+		military_techpoints = 30
+		economy_techpoints = 30
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_3021
+		add_character_modifier = { name = ateoe_gcl_syndicate_accord years = 5 }
+		economy_techpoints = 20
+		ai_chance = { factor = 40 }
+	}
+}
+
+# 3030: RAILWAY CORRIDOR - Sacred Timetable Yearly Check (All 3 Staffed = Express; Any Vacant = Derailment!)
+character_event = {
+	id = ateoe_govc.3030
+	only_playable = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		government = railway_corridor_government
+		is_playable = yes
+		higher_tier_than = BARON
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_rail_dispatcher }
+				any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_rail_superintendent count = 2 }
+			}
+			remove_character_modifier = ateoe_gcl_rail_derail
+			add_character_modifier = { name = ateoe_gcl_rail_express days = 400 }
+		}
+		else = {
+			remove_character_modifier = ateoe_gcl_rail_express
+			add_character_modifier = { name = ateoe_gcl_rail_derail days = 400 }
+		}
+	}
+}
+
+# 3031: RAILWAY CORRIDOR - Deploy Armored Train Shock Unit!
+character_event = {
+	id = ateoe_govc.3031
+	desc = EVTDESC_ateoe_govc_3031
+	picture = GFX_evt_battle
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_3031
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					owner = ROOT
+					troops = {
+						heavy_infantry = { 550 550 }
+						pikemen = { 250 250 }
+						archers = { 250 250 }
+					}
+					attrition = 1.0
+					disband_on_peace = yes
+					maintenance_multiplier = 0.25
+				}
+			}
+		}
+	}
+}
+
+# 3040: CORPORATE ZAIBATSU - Quarterly Balance Audit (Yearly: Solvent = Dividend Boom; Insolvent = Bailout Crisis!)
+character_event = {
+	id = ateoe_govc.3040
+	only_playable = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		government = corporate_zaibatsu_government
+		is_playable = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				wealth = 300
+				any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_hong_banto }
+			}
+			remove_character_modifier = ateoe_gcl_hong_credit_crunch
+			add_character_modifier = { name = ateoe_gcl_hong_dividend days = 400 }
+		}
+		else_if = {
+			limit = {
+				NOT = { wealth = 50 }
+				NOT = { has_character_modifier = ateoe_gcl_hong_receivership }
+				NOT = { has_character_modifier = ateoe_gcl_hong_credit_crunch }
+				any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_hong_shareholder }
+			}
+			character_event = { id = ateoe_govc.3043 days = 5 }
+		}
+	}
+}
+
+# 3041: CORPORATE ZAIBATSU - Scrip Broker Liquidity vs Dividend
+character_event = {
+	id = ateoe_govc.3041
+	desc = EVTDESC_ateoe_govc_3041
+	picture = GFX_evt_market
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_3041
+		wealth = 200
+		add_character_modifier = { name = ateoe_gcl_hong_scrip_drag years = 4 }
+		ai_chance = { factor = 55 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_3041
+		trigger = { wealth = 100 }
+		wealth = -100
+		add_character_modifier = { name = ateoe_gcl_hong_dividend years = 5 }
+		prestige = 100
+		ai_chance = { factor = 45 }
+	}
+}
+
+# 3042: CORPORATE ZAIBATSU - Hostile Acquisition Operation
+character_event = {
+	id = ateoe_govc.3042
+	desc = EVTDESC_ateoe_govc_3042
+	picture = GFX_evt_emissary
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_3042
+		if = {
+			limit = { event_target:gc_officer = { intrigue = 15 } }
+			wealth = 190
+			prestige = 75
+		}
+		else_if = {
+			limit = { event_target:gc_officer = { intrigue = 11 } }
+			wealth = 115
+			prestige = 35
+		}
+		else = {
+			wealth = 60
+		}
+	}
+}
+
+# 3043: CORPORATE ZAIBATSU - Insolvent Board Receivership Crisis!
+character_event = {
+	id = ateoe_govc.3043
+	desc = EVTDESC_ateoe_govc_3043
+	picture = GFX_evt_council
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_3043
+		wealth = 160
+		prestige = -120
+		add_character_modifier = { name = ateoe_gcl_hong_receivership years = 5 }
+		ai_chance = { factor = 65 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_3043
+		add_character_modifier = { name = ateoe_gcl_hong_credit_crunch years = 4 }
+		ai_chance = { factor = 35 }
+	}
+}
+
+# 3050: PEOPLE'S COMMUNE - Anti-Elitist Collective Walkout (Bi-yearly if ruler is greedy/cruel/arbitrary!)
+character_event = {
+	id = ateoe_govc.3050
+	desc = EVTDESC_ateoe_govc_3050
+	picture = GFX_evt_peasants
+	is_triggered_only = yes
+
+	trigger = {
+		government = communal_government
+		any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_commune_delegate }
+		NOT = { has_character_modifier = ateoe_gcl_commune_boycott }
+		OR = {
+			trait = greedy
+			trait = cruel
+			trait = arbitrary
+			trait = proud
+		}
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_govc_3050
+		wealth = -85
+		if = { limit = { trait = greedy } remove_trait = greedy }
+		add_character_modifier = { name = ateoe_gcl_commune_solidarity years = 5 }
+		ai_chance = { factor = 65 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_3050
+		add_character_modifier = { name = ateoe_gcl_commune_boycott years = 4 }
+		ai_chance = { factor = 35 }
+	}
+}
+
+# 3060: CIVIC REPUBLIC - Tribune vs Treasury Syndic Budget Clash (Bi-yearly)
+character_event = {
+	id = ateoe_govc.3060
+	desc = EVTDESC_ateoe_govc_3060
+	picture = GFX_evt_council
+	is_triggered_only = yes
+
+	trigger = {
+		government = civic_republic_government
+		any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_civic_tribune }
+		any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_civic_syndic }
+	}
+
+	option = {
+		name = EVTOPTA_ateoe_govc_3060
+		remove_character_modifier = ateoe_gcl_civic_sound_treasury
+		add_character_modifier = { name = ateoe_gcl_civic_relief years = 5 }
+		prestige = 50
+		ai_chance = { factor = 50 }
+	}
+	option = {
+		name = EVTOPTB_ateoe_govc_3060
+		remove_character_modifier = ateoe_gcl_civic_relief
+		add_character_modifier = { name = ateoe_gcl_civic_sound_treasury years = 5 }
+		wealth = 75
+		ai_chance = { factor = 50 }
+	}
+}
+
+# 3061: CIVIC REPUBLIC - Raise Citizen Militia
+character_event = {
+	id = ateoe_govc.3061
+	desc = EVTDESC_ateoe_govc_3061
+	picture = GFX_evt_battle
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_ateoe_govc_3061
+		capital_scope = {
+			ROOT = {
+				spawn_unit = {
+					province = PREV
+					owner = ROOT
+					troops = {
+						pikemen = { 450 450 }
+						light_infantry = { 350 350 }
+						archers = { 200 200 }
+					}
+					attrition = 1.0
+					disband_on_peace = yes
+					maintenance_multiplier = 0.25
+				}
+			}
+		}
+	}
+}
+
+# 3070: FRONTIER ASSEMBLY - Fono Unanimous Consensus vs Filibuster (Yearly!)
+character_event = {
+	id = ateoe_govc.3070
+	only_playable = yes
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		government = frontier_assembly_government
+		is_playable = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				any_courtier_or_vassal = {
+					has_minor_title = title_ateoe_gc_frontier_rep
+					NOT = { opinion = { who = ROOT value = -10 } }
+				}
+			}
+			remove_character_modifier = ateoe_gcl_frontier_consensus
+			add_character_modifier = { name = ateoe_gcl_frontier_filibuster days = 400 }
+		}
+		else_if = {
+			limit = {
+				any_courtier_or_vassal = { has_minor_title = title_ateoe_fono_speaker }
+				any_courtier_or_vassal = { has_minor_title = title_ateoe_gc_frontier_rep count = 2 }
+			}
+			remove_character_modifier = ateoe_gcl_frontier_filibuster
+			add_character_modifier = { name = ateoe_gcl_frontier_consensus days = 400 }
+		}
+	}
+}

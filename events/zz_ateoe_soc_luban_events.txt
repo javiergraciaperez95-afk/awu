@@ -1,0 +1,1217 @@
+# ATEO Expanded - Plan 07: The Plumb & Wedge events (namespace ateoe_soc_luban) - Mechanical Siegecraft
+namespace = ateoe_soc_luban
+
+character_event = {
+	id = ateoe_soc_luban.4
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		is_in_society = no
+		FROM = { is_society = ateoe_plumb_wedge }
+	}
+	immediate = {
+		set_character_flag = ateoe_luban_via_ask
+		character_event = { id = ateoe_soc_luban.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.3
+	title = ateoe_soc_luban_3_t
+	desc = ateoe_soc_luban_3_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		is_in_society = no
+		prisoner = no
+		can_join_society = ateoe_plumb_wedge
+	}
+	fail_trigger_effect = {
+		clr_character_flag = ateoe_luban_invite_sent
+		clr_character_flag = ateoe_luban_via_ask
+	}
+	immediate = {
+		set_character_flag = society_join_block
+	}
+	option = {
+		name = ateoe_soc_luban_3_a
+		join_society = ateoe_plumb_wedge
+		clr_character_flag = society_join_block
+		clr_character_flag = ateoe_luban_invite_sent
+		clr_character_flag = ateoe_luban_via_ask
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_luban_3_b
+		clr_character_flag = society_join_block
+		clr_character_flag = ateoe_luban_invite_sent
+		clr_character_flag = ateoe_luban_via_ask
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.2
+	title = ateoe_soc_luban_2_t
+	desc = ateoe_soc_luban_2_d
+	picture = GFX_evt_ateoe_gov_hwaseong
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		has_game_started = yes
+		society_member_of = ateoe_plumb_wedge
+	}
+	option = {
+		name = ateoe_soc_luban_2_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.5
+	title = ateoe_soc_luban_5_t
+	desc = {
+		trigger = { society_rank == 2 }
+		text = ateoe_soc_luban_5_d0
+	}
+	desc = {
+		trigger = { society_rank == 3 }
+		text = ateoe_soc_luban_5_d1
+	}
+	desc = {
+		trigger = { society_rank == 4 }
+		text = ateoe_soc_luban_5_d2
+	}
+	picture = GFX_evt_ateoe_c2_oldworld_bridge
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		society_member_of = ateoe_plumb_wedge
+	}
+	option = {
+		name = ateoe_soc_luban_5_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+
+# Power 1: Blessed Beam (.10)
+character_event = {
+	id = ateoe_soc_luban.10
+	title = ateoe_soc_luban_10_t
+	desc = ateoe_soc_luban_10_d
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	immediate = {
+		random_demesne_province = {
+			limit = { NOT = { has_province_modifier = ateoe_luban_blessed_timber } }
+			save_event_target_as = luban_beam_prov
+		}
+	}
+	option = {
+		name = ateoe_soc_luban_10_a
+		event_target:luban_beam_prov = {
+			add_province_modifier = { name = ateoe_luban_blessed_timber years = 10 }
+		}
+		if = {
+			limit = { has_quest = quest_ateoe_luban_beam }
+			clr_quest = quest_ateoe_luban_beam
+			character_event = { id = ateoe_soc_luban.411 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Power 1b: Mohist Siege Draft (.20)
+character_event = {
+	id = ateoe_soc_luban.20
+	title = ateoe_soc_luban_20_t
+	desc = ateoe_soc_luban_20_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_luban_20_a
+		military_techpoints = 25
+		add_character_modifier = { name = ateoe_luban_siegecraft years = 5 }
+		if = { limit = { NOT = { trait = siege_leader } } random = { chance = 30 add_trait = siege_leader } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Power 2: Malicious Yansheng Curse Wedge (.30-.31)
+character_event = {
+	id = ateoe_soc_luban.30
+	title = ateoe_soc_luban_30_t
+	desc = ateoe_soc_luban_30_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_luban_30_a
+		event_target:luban_curse_target = {
+			capital_scope = {
+				add_province_modifier = { name = ateoe_luban_cursed_walls years = 7 }
+			}
+			prestige = -100
+			random = { chance = 35 add_trait = stressed }
+			opinion = { who = ROOT modifier = opinion_ateoe_luban_cursed_me years = 8 }
+			character_event = { id = ateoe_soc_luban.31 days = 5 }
+		}
+		if = {
+			limit = {
+				has_quest = quest_ateoe_luban_curse
+				event_target:luban_curse_target = { is_quest_target_of = ROOT }
+			}
+			clr_quest = quest_ateoe_luban_curse
+			character_event = { id = ateoe_soc_luban.413 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.31
+	title = ateoe_soc_luban_31_t
+	desc = ateoe_soc_luban_31_d
+	picture = GFX_evt_ateoe_c2_bazaar_alley
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_luban_31_a
+		custom_tooltip = { text = ateoe_soc_luban_31_a_tt }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Power 2b: Fortify March (.40)
+character_event = {
+	id = ateoe_soc_luban.40
+	title = ateoe_soc_luban_40_t
+	desc = ateoe_soc_luban_40_d
+	picture = GFX_evt_ateoe_gov_hwaseong
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	immediate = {
+		random_demesne_province = {
+			limit = { NOT = { has_province_modifier = ateoe_luban_mohist_bastion } }
+			save_event_target_as = luban_fort_prov
+		}
+	}
+	option = {
+		name = ateoe_soc_luban_40_a
+		event_target:luban_fort_prov = {
+			add_province_modifier = { name = ateoe_luban_mohist_bastion years = 15 }
+		}
+		if = {
+			limit = { has_quest = quest_ateoe_luban_fortify }
+			clr_quest = quest_ateoe_luban_fortify
+			character_event = { id = ateoe_soc_luban.412 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Power 3: Sap Enemy Fort (Mohist Timber-Prop Sapping) (.50-.51)
+character_event = {
+	id = ateoe_soc_luban.50
+	title = ateoe_soc_luban_50_t
+	desc = ateoe_soc_luban_50_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	immediate = {
+		event_target:luban_sap_target = {
+			random_realm_province = {
+				limit = { any_province_holding = { has_siege = yes } }
+				save_event_target_as = luban_sap_prov
+			}
+			if = {
+				limit = { NOT = { event_target:luban_sap_prov = { always = yes } } }
+				capital_scope = { save_event_target_as = luban_sap_prov }
+			}
+		}
+	}
+	option = {
+		name = ateoe_soc_luban_50_a
+		if = {
+			limit = {
+				event_target:luban_sap_prov = { has_province_modifier = ateoe_luban_listening_jars }
+			}
+			custom_tooltip = { text = ateoe_soc_luban_50_foiled_tt }
+			prestige = -40
+			random = { chance = 30 add_trait = wounded }
+			event_target:luban_sap_target = {
+				character_event = { id = ateoe_soc_luban.52 days = 2 }
+			}
+		}
+		else = {
+			event_target:luban_sap_prov = {
+				add_province_modifier = { name = ateoe_luban_breached_foundations years = 3 }
+			}
+			event_target:luban_sap_target = {
+				character_event = { id = ateoe_soc_luban.51 days = 2 }
+			}
+			if = {
+				limit = { has_quest = quest_ateoe_luban_siege }
+				clr_quest = quest_ateoe_luban_siege
+				character_event = { id = ateoe_soc_luban.414 days = 2 }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.51
+	title = ateoe_soc_luban_51_t
+	desc = ateoe_soc_luban_51_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_luban_51_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.52
+	title = ateoe_soc_luban_52_t
+	desc = ateoe_soc_luban_52_d
+	picture = GFX_evt_ateoe_gov_hwaseong
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_luban_52_a
+		prestige = 50
+		military_techpoints = 20
+		if = { limit = { NOT = { trait = siege_leader } } random = { chance = 35 add_trait = siege_leader } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Power 3b: Accelerate Great Works / Wonders (.60)
+character_event = {
+	id = ateoe_soc_luban.60
+	title = ateoe_soc_luban_60_t
+	desc = ateoe_soc_luban_60_d
+	picture = GFX_evt_ateoe_c2_oldworld_bridge
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_luban_60_a
+		add_character_modifier = { name = ateoe_luban_grand_works years = 5 }
+		if = {
+			limit = { any_realm_wonder = { always = yes } }
+			wealth = 120
+		}
+		if = {
+			limit = { has_quest = quest_ateoe_luban_build }
+			clr_quest = quest_ateoe_luban_build
+			character_event = { id = ateoe_soc_luban.416 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Power 4: Lu Ban's Masterpiece (.70)
+character_event = {
+	id = ateoe_soc_luban.70
+	title = ateoe_soc_luban_70_t
+	desc = ateoe_soc_luban_70_d
+	picture = GFX_evt_ateoe_gov_hwaseong
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_luban_70_a
+		capital_scope = { add_province_modifier = { name = ateoe_luban_eternal_citadel years = 50 } }
+		if = { limit = { NOT = { trait = architect } } add_trait = architect }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_luban_secret_classic } }
+			add_artifact = ateoe_art_luban_secret_classic
+		}
+		else = {
+			wealth = 120
+			prestige = 60
+			economy_techpoints = 30
+		}
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ateoe_soc_luban_70_b
+		capital_scope = { add_province_modifier = { name = ateoe_luban_eternal_citadel years = 50 } }
+		if = { limit = { NOT = { trait = architect } } add_trait = architect }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_luban_mohist_plans } }
+			add_artifact = ateoe_art_luban_mohist_plans
+		}
+		else = {
+			wealth = 120
+			prestige = 60
+		}
+		military_techpoints = 50
+		ai_chance = { factor = 40 }
+	}
+}
+
+# Listening Jars & Smoke Bellows Counter-Sapping (.80)
+character_event = {
+	id = ateoe_soc_luban.80
+	title = ateoe_soc_luban_80_t
+	desc = ateoe_soc_luban_80_d
+	picture = GFX_evt_ateoe_gov_hwaseong
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	immediate = {
+		random_realm_province = {
+			limit = { any_province_holding = { has_siege = yes } }
+			save_event_target_as = luban_jars_prov
+		}
+		if = {
+			limit = { NOT = { event_target:luban_jars_prov = { always = yes } } }
+			capital_scope = { save_event_target_as = luban_jars_prov }
+		}
+	}
+	option = {
+		name = ateoe_soc_luban_80_a
+		event_target:luban_jars_prov = {
+			add_province_modifier = { name = ateoe_luban_listening_jars years = 4 }
+		}
+		military_techpoints = 20
+		if = { limit = { NOT = { trait = siege_leader } } random = { chance = 30 add_trait = siege_leader } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Targeted Power: Exorcise Cursed Beam (.85)
+character_event = {
+	id = ateoe_soc_luban.85
+	title = ateoe_soc_luban_85_t
+	desc = ateoe_soc_luban_85_d
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_luban_85_a
+		event_target:luban_exorcise_target = {
+			any_realm_province = {
+				limit = { has_province_modifier = ateoe_luban_cursed_walls }
+				remove_province_modifier = ateoe_luban_cursed_walls
+				add_province_modifier = { name = ateoe_luban_exorcised_hall years = 8 }
+			}
+			capital_scope = {
+				if = {
+					limit = { NOT = { has_province_modifier = ateoe_luban_exorcised_hall } }
+					add_province_modifier = { name = ateoe_luban_exorcised_hall years = 6 }
+				}
+			}
+			opinion = { who = ROOT modifier = opinion_ateoe_luban_exorcised years = 12 }
+		}
+		wealth = 65
+		prestige = 45
+		if = {
+			limit = { has_quest = quest_ateoe_luban_exorcise }
+			clr_quest = quest_ateoe_luban_exorcise
+			character_event = { id = ateoe_soc_luban.415 days = 2 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+
+character_event = {
+	id = ateoe_soc_luban.200
+	title = ateoe_soc_luban_200_t
+	desc = ateoe_soc_luban_200_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_plumb_wedge
+	}
+	option = {
+		name = ateoe_soc_luban_200_a
+		trigger = {
+			society_currency >= 80
+			NOT = { has_character_flag = ateoe_luban_forced_censure }
+		}
+		change_society_currency = -80
+		prestige = 15
+		ai_chance = { factor = 70 }
+	}
+	option = {
+		name = ateoe_soc_luban_200_b
+		clr_character_flag = ateoe_luban_forced_censure
+		prestige = -45
+		add_character_modifier = { name = ateoe_luban_censure years = 4 }
+		ai_chance = { factor = 30 }
+	}
+}
+
+
+character_event = {
+	id = ateoe_soc_luban.300
+	title = ateoe_soc_luban_300_t
+	desc = ateoe_soc_luban_300_d
+	picture = GFX_evt_ateoe_gov_hwaseong
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_luban_300_a
+		character_event = { id = ateoe_soc_luban.301 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.301
+	title = ateoe_soc_luban_301_t
+	desc = ateoe_soc_luban_301_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_luban_301_a
+		character_event = { id = ateoe_soc_luban.302 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.302
+	title = ateoe_soc_luban_302_t
+	desc = ateoe_soc_luban_302_d
+	picture = GFX_evt_ateoe_gov_hwaseong
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_luban_302_a
+		character_event = { id = ateoe_soc_luban.303 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.303
+	title = ateoe_soc_luban_303_t
+	desc = ateoe_soc_luban_303_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_luban_303_a
+		character_event = { id = ateoe_soc_luban.304 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.304
+	title = ateoe_soc_luban_304_t
+	desc = ateoe_soc_luban_304_d
+	picture = GFX_evt_ateoe_gov_hwaseong
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	option = {
+		# Branch A: Earthquake Joinery
+		name = ateoe_soc_luban_304_a
+		change_society_currency = 45
+		economy_techpoints = 20
+		add_character_modifier = { name = ateoe_luban_true_plumb years = 4 }
+		add_character_modifier = { name = ateoe_luban_treatise_earthquake years = 6 }
+		if = { limit = { NOT = { has_artifact = ateoe_art_luban_ruler } } add_artifact = ateoe_art_luban_ruler }
+		ai_chance = { factor = 40 }
+	}
+	option = {
+		# Branch B: Mohist Engines
+		name = ateoe_soc_luban_304_b
+		change_society_currency = 45
+		military_techpoints = 25
+		add_character_modifier = { name = ateoe_luban_treatise_mohist years = 6 }
+		if = { limit = { NOT = { has_artifact = ateoe_art_luban_ruler } } add_artifact = ateoe_art_luban_ruler }
+		ai_chance = { factor = 35 }
+	}
+	option = {
+		# Branch C: Forbidden Yansheng
+		name = ateoe_soc_luban_304_c
+		change_society_currency = 65
+		add_character_modifier = { name = ateoe_luban_treatise_yansheng years = 6 }
+		if = { limit = { NOT = { has_artifact = ateoe_art_luban_ruler } } add_artifact = ateoe_art_luban_ruler }
+		ai_chance = { factor = 25 }
+	}
+}
+
+
+society_quest_event = {
+	id = ateoe_soc_luban.401
+	title = ateoe_soc_luban_401_t
+	desc = ateoe_soc_luban_401_d
+	border = GFX_event_letter_frame_war
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_plumb_wedge
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_luban_401_a
+		set_quest = quest_ateoe_luban_beam
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_luban_401_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_luban.402
+	title = ateoe_soc_luban_402_t
+	desc = ateoe_soc_luban_402_d
+	border = GFX_event_letter_frame_war
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_plumb_wedge
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_luban_402_a
+		set_quest = quest_ateoe_luban_fortify
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_luban_402_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_luban.403
+	title = ateoe_soc_luban_403_t
+	desc = ateoe_soc_luban_403_d
+	border = GFX_event_letter_frame_war
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_plumb_wedge
+		has_any_quest = no
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_luban_qtarget = { is_alive = yes } } }
+			random_playable_ruler = {
+				limit = {
+					is_within_diplo_range = ROOT
+					NOT = { character = ROOT }
+					NOT = { society_member_of = ateoe_plumb_wedge }
+					is_adult = yes
+					prisoner = no
+				}
+				save_event_target_as = ateoe_luban_qtarget
+			}
+		}
+	}
+	option = {
+		name = ateoe_soc_luban_403_a
+		event_target:ateoe_luban_qtarget = {
+			set_quest_target = { id = quest_ateoe_luban_curse holder = ROOT society = ateoe_plumb_wedge }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_luban_403_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_luban.404
+	title = ateoe_soc_luban_404_t
+	desc = ateoe_soc_luban_404_d
+	border = GFX_event_letter_frame_war
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_plumb_wedge
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_luban_404_a
+		set_quest = quest_ateoe_luban_siege
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_luban_404_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_luban.405
+	title = ateoe_soc_luban_405_t
+	desc = ateoe_soc_luban_405_d
+	border = GFX_event_letter_frame_war
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_plumb_wedge
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_luban_405_a
+		set_quest = quest_ateoe_luban_exorcise
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_luban_405_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_luban.406
+	title = ateoe_soc_luban_406_t
+	desc = ateoe_soc_luban_406_d
+	border = GFX_event_letter_frame_war
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_plumb_wedge
+		has_any_quest = no
+	}
+	option = {
+		name = ateoe_soc_luban_406_a
+		set_quest = quest_ateoe_luban_build
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_luban_406_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 800 }
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.398
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_1 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_1
+				society_quest_event = { id = ateoe_soc_luban.401 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_2 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_2
+				society_quest_event = { id = ateoe_soc_luban.402 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_3 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_3
+				society_quest_event = { id = ateoe_soc_luban.403 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_4 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_4
+				society_quest_event = { id = ateoe_soc_luban.404 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_5 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_5
+				society_quest_event = { id = ateoe_soc_luban.405 days = 5 random = 10 }
+			}
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_6 } }
+			FROM = {
+				clr_character_flag = ateoe_qpick_6
+				society_quest_event = { id = ateoe_soc_luban.406 days = 5 random = 10 }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.399
+	hide_window = yes
+	is_triggered_only = yes
+	capable_only = yes
+	ai = no
+	prisoner = no
+	trigger = {
+		ai = no
+		society_member_of = ateoe_plumb_wedge
+		has_any_quest = no
+		NOT = { has_character_modifier = quest_cooldown_timer }
+		is_inaccessible_trigger = no
+		prisoner = no
+	}
+	immediate = {
+		if = {
+			limit = { society = { any_society_member = { is_society_grandmaster = yes NOT = { character = ROOT } } } }
+			society = { random_society_member = { limit = { is_society_grandmaster = yes NOT = { character = ROOT } } save_event_target_as = ateoe_soc_sender } }
+		}
+		else_if = {
+			limit = { society = { any_society_member = { NOT = { character = ROOT } } } }
+			society = { random_society_member = { limit = { NOT = { character = ROOT } } save_event_target_as = ateoe_soc_sender } }
+		}
+		else = {
+			save_event_target_as = ateoe_soc_sender
+		}
+		random_list = {
+			20 = {
+				trigger = { society_rank >= 1 }
+				set_character_flag = ateoe_qpick_1 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_luban.398 } }
+			}
+			20 = {
+				trigger = { society_rank >= 2 }
+				set_character_flag = ateoe_qpick_2 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_luban.398 } }
+			}
+			15 = {
+				trigger = {
+					society_rank >= 2
+					any_playable_ruler = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_plumb_wedge }
+						is_adult = yes
+						prisoner = no
+					}
+				}
+				random_playable_ruler = {
+					limit = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						NOT = { society_member_of = ateoe_plumb_wedge }
+						is_adult = yes
+						prisoner = no
+					}
+					save_event_target_as = ateoe_luban_qtarget
+				}
+				set_character_flag = ateoe_qpick_3 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_luban.398 } }
+			}
+			20 = {
+				trigger = { society_rank >= 3 }
+				set_character_flag = ateoe_qpick_4 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_luban.398 } }
+			}
+			20 = {
+				trigger = { society_rank >= 1 }
+				set_character_flag = ateoe_qpick_5 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_luban.398 } }
+			}
+			20 = {
+				trigger = { society_rank >= 1 }
+				set_character_flag = ateoe_qpick_6 event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_luban.398 } }
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.411
+	title = ateoe_soc_luban_411_t
+	desc = ateoe_soc_luban_411_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_plumb_wedge
+	}
+	immediate = {
+		change_society_currency = 120
+		economy_techpoints = 15
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_luban_411_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.412
+	title = ateoe_soc_luban_412_t
+	desc = ateoe_soc_luban_412_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_plumb_wedge
+	}
+	immediate = {
+		change_society_currency = 170
+		military_techpoints = 20
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_luban_412_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.413
+	title = ateoe_soc_luban_413_t
+	desc = ateoe_soc_luban_413_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_plumb_wedge
+	}
+	immediate = {
+		change_society_currency = 190
+		prestige = 40
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_luban_413_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.414
+	title = ateoe_soc_luban_414_t
+	desc = ateoe_soc_luban_414_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_plumb_wedge
+	}
+	immediate = {
+		change_society_currency = 210
+		military_techpoints = 25
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_luban_414_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.415
+	title = ateoe_soc_luban_415_t
+	desc = ateoe_soc_luban_415_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_plumb_wedge
+	}
+	immediate = {
+		change_society_currency = 150
+		wealth = 80
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_luban_415_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.416
+	title = ateoe_soc_luban_416_t
+	desc = ateoe_soc_luban_416_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_plumb_wedge
+	}
+	immediate = {
+		change_society_currency = 140
+		prestige = 40
+		add_character_modifier = { name = quest_cooldown_timer hidden = yes days = 365 }
+	}
+	option = {
+		name = ateoe_soc_luban_416_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.490
+	hide_window = yes
+	is_triggered_only = yes
+	ai = no
+	trigger = {
+		ai = no
+		society_member_of = ateoe_plumb_wedge
+		has_any_quest = yes
+	}
+	immediate = {
+		if = {
+			limit = {
+				has_quest = quest_ateoe_luban_curse
+				NOT = { quest_target = { is_alive = yes } }
+			}
+			clr_quest = { id = quest_ateoe_luban_curse failure = yes }
+		}
+	}
+}
+
+# Bi-yearly narrative events (.500-.509)
+character_event = {
+	id = ateoe_soc_luban.500
+	title = ateoe_soc_luban_500_t
+	desc = ateoe_soc_luban_500_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_plumb_wedge prisoner = no NOT = { has_character_modifier = ateoe_luban_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_luban_event_cd years = 3 hidden = yes } }
+	option = {
+		name = ateoe_soc_luban_500_a
+		wealth = 80
+		prestige = 40
+		ai_chance = { factor = 65 }
+	}
+	option = {
+		name = ateoe_soc_luban_500_b
+		change_society_currency = 75
+		ai_chance = { factor = 35 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.501
+	title = ateoe_soc_luban_501_t
+	desc = ateoe_soc_luban_501_d
+	picture = GFX_evt_ateoe_c2_oldworld_bridge
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_plumb_wedge prisoner = no NOT = { has_character_modifier = ateoe_luban_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_luban_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_luban_501_a military_techpoints = 25 change_society_currency = 40 ai_chance = { factor = 55 } }
+	option = { name = ateoe_soc_luban_501_b economy_techpoints = 25 wealth = 40 ai_chance = { factor = 45 } }
+}
+
+character_event = {
+	id = ateoe_soc_luban.502
+	title = ateoe_soc_luban_502_t
+	desc = ateoe_soc_luban_502_d
+	picture = GFX_evt_ateoe_gov_hwaseong
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_plumb_wedge prisoner = no NOT = { has_character_modifier = ateoe_luban_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_luban_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_luban_502_a add_character_modifier = { name = ateoe_luban_true_plumb years = 5 } ai_chance = { factor = 60 } }
+	option = { name = ateoe_soc_luban_502_b change_society_currency = 55 ai_chance = { factor = 40 } }
+}
+
+character_event = {
+	id = ateoe_soc_luban.503
+	title = ateoe_soc_luban_503_t
+	desc = ateoe_soc_luban_503_d
+	picture = GFX_evt_ateoe_c2_restore_city
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_plumb_wedge prisoner = no NOT = { has_character_modifier = ateoe_luban_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_luban_event_cd years = 3 hidden = yes } }
+	option = {
+		name = ateoe_soc_luban_503_a
+		trigger = { wealth >= 30 }
+		wealth = -30
+		change_society_currency = 75
+		ai_chance = { factor = 60 }
+	}
+	option = { name = ateoe_soc_luban_503_b prestige = 30 ai_chance = { factor = 40 } }
+}
+
+character_event = {
+	id = ateoe_soc_luban.504
+	title = ateoe_soc_luban_504_t
+	desc = ateoe_soc_luban_504_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_plumb_wedge prisoner = no NOT = { has_character_modifier = ateoe_luban_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_luban_event_cd years = 3 hidden = yes } }
+	option = {
+		name = ateoe_soc_luban_504_a
+		trigger = { wealth >= 80 }
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_luban_mohist_plans } society_rank >= 2 }
+			wealth = -80
+			add_artifact = ateoe_art_luban_mohist_plans
+		}
+		change_society_currency = 45
+		ai_chance = { factor = 55 }
+	}
+	option = { name = ateoe_soc_luban_504_b prestige = 40 ai_chance = { factor = 45 } }
+}
+
+character_event = {
+	id = ateoe_soc_luban.505
+	title = ateoe_soc_luban_505_t
+	desc = ateoe_soc_luban_505_d
+	picture = GFX_evt_ateoe_c2_restore_dam
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_plumb_wedge prisoner = no NOT = { has_character_modifier = ateoe_luban_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_luban_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_luban_505_a wealth = 65 ai_chance = { factor = 55 } }
+	option = { name = ateoe_soc_luban_505_b change_society_currency = 60 ai_chance = { factor = 45 } }
+}
+
+character_event = {
+	id = ateoe_soc_luban.506
+	title = ateoe_soc_luban_506_t
+	desc = ateoe_soc_luban_506_d
+	picture = GFX_evt_ateoe_gov_hwaseong
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_plumb_wedge prisoner = no NOT = { has_character_modifier = ateoe_luban_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_luban_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_luban_506_a add_character_modifier = { name = ateoe_luban_siegecraft years = 4 } ai_chance = { factor = 60 } }
+	option = { name = ateoe_soc_luban_506_b prestige = 35 ai_chance = { factor = 40 } }
+}
+
+character_event = {
+	id = ateoe_soc_luban.507
+	title = ateoe_soc_luban_507_t
+	desc = ateoe_soc_luban_507_d
+	picture = GFX_evt_ateoe_c2_oldworld_bridge
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_plumb_wedge prisoner = no NOT = { has_character_modifier = ateoe_luban_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_luban_event_cd years = 3 hidden = yes } }
+	option = {
+		name = ateoe_soc_luban_507_a
+		trigger = { wealth >= 35 }
+		wealth = -35
+		change_society_currency = 80
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = ateoe_soc_luban_507_b
+		set_character_flag = ateoe_luban_forced_censure
+		character_event = { id = ateoe_soc_luban.200 days = 5 }
+		ai_chance = { factor = 40 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_luban.508
+	title = ateoe_soc_luban_508_t
+	desc = ateoe_soc_luban_508_d
+	picture = GFX_evt_ateoe_c2_powers_fortress
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_plumb_wedge prisoner = no NOT = { has_character_modifier = ateoe_luban_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_luban_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_luban_508_a military_techpoints = 30 ai_chance = { factor = 55 } }
+	option = { name = ateoe_soc_luban_508_b change_society_currency = 55 ai_chance = { factor = 45 } }
+}
+
+character_event = {
+	id = ateoe_soc_luban.509
+	title = ateoe_soc_luban_509_t
+	desc = ateoe_soc_luban_509_d
+	picture = GFX_evt_ateoe_gov_hwaseong
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = { society_member_of = ateoe_plumb_wedge prisoner = no NOT = { has_character_modifier = ateoe_luban_event_cd } }
+	immediate = { add_character_modifier = { name = ateoe_luban_event_cd years = 3 hidden = yes } }
+	option = { name = ateoe_soc_luban_509_a prestige = 45 change_society_currency = 45 ai_chance = { factor = 60 } }
+	option = { name = ateoe_soc_luban_509_b wealth = 60 ai_chance = { factor = 40 } }
+}
+
+
+character_event = {
+	id = ateoe_soc_luban.900
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+	ai = yes
+	trigger = {
+		NOT = { has_global_flag = ateoe_soc_luban_seeded }
+		ai = yes
+	}
+	immediate = {
+		set_global_flag = ateoe_soc_luban_seeded
+		random_playable_ruler = {
+			limit = {
+				ai = yes
+				age = 16
+				is_in_society = no
+				controls_religion = no
+				prisoner = no
+				can_join_society = ateoe_plumb_wedge
+			}
+			join_society = ateoe_plumb_wedge
+			change_society_currency = 150
+			if = {
+				limit = { NOT = { any_society_member = { is_society_grandmaster = yes } } }
+				set_society_grandmaster = yes
+			}
+		}
+		while = {
+			count = 20
+			limit = { always = yes }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					controls_religion = no
+					prisoner = no
+					can_join_society = ateoe_plumb_wedge
+				}
+				join_society = ateoe_plumb_wedge
+				change_society_currency = 100
+				random_list = {
+					15 = { society_rank_up = 2 }
+					30 = { society_rank_up = 1 }
+					55 = { }
+				}
+			}
+		}
+	}
+}
+
+# Leave-society cleanup (.901)
+character_event = {
+	id = ateoe_soc_luban.901
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		FROM = { is_society = ateoe_plumb_wedge }
+	}
+	immediate = {
+		clr_character_flag = ateoe_luban_via_ask
+		clr_character_flag = ateoe_luban_invite_sent
+		clr_character_flag = ateoe_luban_forced_censure
+		clr_character_flag = ateoe_qpick_1
+		clr_character_flag = ateoe_qpick_2
+		clr_character_flag = ateoe_qpick_3
+		clr_character_flag = ateoe_qpick_4
+		clr_character_flag = ateoe_qpick_5
+		clr_character_flag = ateoe_qpick_6
+		remove_character_modifier = ateoe_luban_true_plumb
+	}
+}

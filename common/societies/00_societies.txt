@@ -1,0 +1,2744 @@
+# A World Unmade (AWU) - Core Societies, Monastic Orders, Hermetics, Weizza, Banking & Secret Cults
+
+monastic_order_benedictine = {
+	primary_attribute = stewardship
+	is_religious = yes
+	opinion_to_other_members = +10
+	opinion_per_rank_above = +5
+	sound = monastic_orders_interface
+	society_ranks_gfx = monk_ranks
+	society_influence = yes
+	non_interference = {
+		always = yes
+	}
+	active = {
+		OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" }
+	}
+	indestructible = yes
+	can_join_society = {
+		hidden_trigger = {
+			NAND = {
+				ai = yes
+				is_society_rank_full = {
+					society = monastic_order_benedictine
+					rank = 1
+				}
+			}
+		}
+		age = 16
+		religion_group = christian
+		NOT = { trait = excommunicated }
+		custom_tooltip = {
+			text = did_not_betray_society
+			NOT = { has_character_flag = betrayed_monastic_order_benedictine }
+		}
+		scaled_wealth = 0.25
+		hidden_trigger = {
+			NOT = { has_character_flag = society_join_block }
+		}
+	}
+	show_society = {
+		OR = {
+			religion_group = christian
+			society_member_of = monastic_order_benedictine
+		}
+	}
+	potential = {
+		religion_group = christian
+	}
+	society_rank = {
+		level = 1
+		limit = 100
+		startup_limit = 10
+		modifier = {
+			monthly_character_piety = 0.05
+			fertility = -0.15
+		}
+		custom_tooltip = monastic_order_education_power_tt
+	}
+	society_rank = {
+		level = 2
+		limit = 50
+		startup_limit = 6
+		modifier = {
+			monthly_character_piety = 0.1
+			stewardship = 1
+			fertility = -0.15
+		}
+		decisions = {
+			monastic_orders_go_celibate
+			monastic_orders_stop_celibate
+			monastic_orders_spiritual_guidance
+			awu_benedictine_restore_scriptorium
+		}
+	}
+	society_rank = {
+		level = 3
+		limit = 25
+		startup_limit = 3
+		modifier = {
+			monthly_character_piety = 0.2
+			stewardship = 2
+			build_cost_temple_modifier = -0.25
+			fertility = -0.15
+		}
+		decisions = {
+			monastic_orders_invite_ascetic
+			monastic_orders_teach_virtue
+			awu_benedictine_ecumenical_mediation
+		}
+	}
+	society_rank = {
+		level = 4
+		limit = 5
+		startup_limit = 1
+		modifier = {
+			monthly_character_piety = 0.5
+			stewardship = 3
+			build_cost_temple_modifier = -0.5
+			fertility = -0.15
+		}
+		decisions = { monastic_order_convert_county }
+		custom_tooltip = benedictine_power_diligent_tt
+	}
+	monthly_currency_gain = {
+		name = currency_name_monastic_order_benedictine
+		per_attribute = {
+			name = stewardship
+			value = 0.5
+		}
+		has_trait = {
+			trait = monk
+			value = 5
+		}
+		has_trait = {
+			trait = nun
+			value = 5
+		}
+		has_trait = {
+			trait = diligent
+			value = 3
+		}
+		has_trait = {
+			trait = celibate
+			value = 3
+		}
+		has_trait = {
+			trait = chaste
+			value = 3
+		}
+		has_trait = {
+			trait = temperate
+			value = 3
+		}
+		has_trait = {
+			trait = charitable
+			value = 1
+		}
+		has_trait = {
+			trait = kind
+			value = 1
+		}
+		has_trait = {
+			trait = patient
+			value = 1
+		}
+		has_trait = {
+			trait = humble
+			value = 1
+		}
+		has_trait = {
+			trait = zealous
+			value = 1
+		}
+		has_trait = {
+			trait = honest
+			value = 1
+		}
+		has_trait = {
+			trait = erudite
+			value = 1
+		}
+		has_trait = {
+			trait = pilgrim
+			value = 1
+		}
+		has_trait = {
+			trait = theologian
+			value = 1
+		}
+		has_trait = {
+			trait = gardener
+			value = 1
+		}
+		society_rank = {
+			rank = 4
+			value = 10
+		}
+	}
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = {
+			is_priest = yes
+			factor = 10
+		}
+		modifier = {
+			trait = monk
+			factor = 5
+		}
+		modifier = {
+			trait = nun
+			factor = 5
+		}
+		modifier = {
+			trait = diligent
+			factor = 1.3
+		}
+		modifier = {
+			trait = celibate
+			factor = 1.3
+		}
+		modifier = {
+			trait = chaste
+			factor = 1.3
+		}
+		modifier = {
+			trait = temperate
+			factor = 1.3
+		}
+		modifier = {
+			trait = charitable
+			factor = 1.1
+		}
+		modifier = {
+			trait = kind
+			factor = 1.1
+		}
+		modifier = {
+			trait = patient
+			factor = 1.1
+		}
+		modifier = {
+			trait = humble
+			factor = 1.1
+		}
+		modifier = {
+			trait = zealous
+			factor = 1.1
+		}
+		modifier = {
+			trait = honest
+			factor = 1.1
+		}
+		modifier = {
+			trait = erudite
+			factor = 1.1
+		}
+		modifier = {
+			trait = pilgrim
+			factor = 1.1
+		}
+		modifier = {
+			trait = theologian
+			factor = 1.1
+		}
+		modifier = {
+			trait = gardener
+			factor = 1.1
+		}
+	}
+	startup_populate = {
+		trigger = {
+			ai = yes
+			controls_religion = no
+			religion_group = christian
+			age = 16
+			is_in_society = no
+			NOT = {
+				higher_tier_than = DUKE
+			}
+			NOR = {
+				mercenary = yes
+				holy_order = yes
+			}
+			NOT = {
+				trait = cynical
+			}
+			NOT = {
+				trait = excommunicated
+			}
+			has_secret_religion = no
+			OR = {
+				trait = zealous
+				trait = scholar
+				trait = theologian
+				trait = gardener
+				trait = monk
+				trait = nun
+				learning = 16
+				is_priest = yes
+			}
+		}
+	}
+}
+
+monastic_order_dominican = {
+	primary_attribute = learning
+	is_religious = yes
+	opinion_to_other_members = +10
+	opinion_per_rank_above = +5
+	sound = monastic_orders_interface
+	society_ranks_gfx = monk_ranks
+	society_influence = yes
+	non_interference = {
+		always = yes
+	}
+	active = {
+		OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" }
+	}
+	indestructible = yes
+	can_join_society = {
+		hidden_trigger = {
+			NAND = {
+				ai = yes
+				is_society_rank_full = {
+					society = monastic_order_dominican
+					rank = 1
+				}
+			}
+		}
+		age = 16
+		religion_group = christian
+		NOT = { trait = excommunicated }
+		custom_tooltip = {
+			text = did_not_betray_society
+			NOT = { has_character_flag = betrayed_monastic_order_dominican }
+		}
+		scaled_wealth = 0.25
+		hidden_trigger = {
+			NOT = { has_character_flag = society_join_block }
+		}
+	}
+	show_society = {
+		OR = {
+			religion_group = christian
+			society_member_of = monastic_order_dominican
+		}
+	}
+	potential = {
+		religion_group = christian
+	}
+	society_rank = {
+		level = 1
+		limit = 100
+		startup_limit = 10
+		modifier = {
+			monthly_character_piety = 0.05
+			fertility = -0.15
+		}
+		custom_tooltip = monastic_order_education_power_tt
+	}
+	society_rank = {
+		level = 2
+		limit = 50
+		startup_limit = 6
+		modifier = {
+			monthly_character_piety = 0.1
+			learning = 1
+			fertility = -0.15
+		}
+		decisions = {
+			monastic_orders_go_celibate
+			monastic_orders_stop_celibate
+			monastic_orders_spiritual_guidance
+			awu_jesuit_pacific_mission
+		}
+	}
+	society_rank = {
+		level = 3
+		limit = 25
+		startup_limit = 3
+		modifier = {
+			monthly_character_piety = 0.2
+			learning = 2
+			build_cost_temple_modifier = -0.25
+			fertility = -0.15
+		}
+		decisions = { monastic_orders_invite_ascetic monastic_orders_teach_virtue }
+	}
+	society_rank = {
+		level = 4
+		limit = 5
+		startup_limit = 1
+		modifier = {
+			monthly_character_piety = 0.5
+			learning = 3
+			build_cost_temple_modifier = -0.5
+			fertility = -0.15
+		}
+		decisions = {
+			monastic_order_convert_county
+			awu_jesuit_ratio_studiorum
+		}
+	}
+	monthly_currency_gain = {
+		name = currency_name_monastic_order_dominican
+		per_attribute = {
+			name = learning
+			value = 0.5
+		}
+		has_trait = {
+			trait = monk
+			value = 5
+		}
+		has_trait = {
+			trait = nun
+			value = 5
+		}
+		has_trait = {
+			trait = zealous
+			value = 3
+		}
+		has_trait = {
+			trait = scholar
+			value = 3
+		}
+		has_trait = {
+			trait = theologian
+			value = 3
+		}
+		has_trait = {
+			trait = celibate
+			value = 2
+		}
+		has_trait = {
+			trait = diligent
+			value = 1
+		}
+		has_trait = {
+			trait = chaste
+			value = 1
+		}
+		has_trait = {
+			trait = temperate
+			value = 1
+		}
+		has_trait = {
+			trait = charitable
+			value = 1
+		}
+		has_trait = {
+			trait = kind
+			value = 1
+		}
+		has_trait = {
+			trait = patient
+			value = 1
+		}
+		has_trait = {
+			trait = humble
+			value = 1
+		}
+		has_trait = {
+			trait = honest
+			value = 1
+		}
+		has_trait = {
+			trait = erudite
+			value = 1
+		}
+		has_trait = {
+			trait = pilgrim
+			value = 1
+		}
+		society_rank = {
+			rank = 4
+			value = 10
+		}
+	}
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = {
+			is_priest = yes
+			factor = 10
+		}
+		modifier = {
+			trait = monk
+			factor = 5
+		}
+		modifier = {
+			trait = nun
+			factor = 5
+		}
+		modifier = {
+			trait = zealous
+			factor = 1.3
+		}
+		modifier = {
+			trait = scholar
+			factor = 1.3
+		}
+		modifier = {
+			trait = theologian
+			factor = 1.3
+		}
+		modifier = {
+			trait = celibate
+			factor = 1.2
+		}
+		modifier = {
+			trait = diligent
+			factor = 1.2
+		}
+		modifier = {
+			trait = chaste
+			factor = 1.1
+		}
+		modifier = {
+			trait = temperate
+			factor = 1.1
+		}
+		modifier = {
+			trait = charitable
+			factor = 1.1
+		}
+		modifier = {
+			trait = kind
+			factor = 1.1
+		}
+		modifier = {
+			trait = patient
+			factor = 1.1
+		}
+		modifier = {
+			trait = humble
+			factor = 1.1
+		}
+		modifier = {
+			trait = honest
+			factor = 1.1
+		}
+		modifier = {
+			trait = erudite
+			factor = 1.1
+		}
+		modifier = {
+			trait = pilgrim
+			factor = 1.1
+		}
+	}
+	startup_populate = {
+		trigger = {
+			ai = yes
+			controls_religion = no
+			religion_group = christian
+			age = 16
+			is_in_society = no
+			NOT = {
+				higher_tier_than = DUKE
+			}
+			NOR = {
+				mercenary = yes
+				holy_order = yes
+			}
+			NOT = {
+				trait = cynical
+			}
+			NOT = {
+				trait = excommunicated
+			}
+			has_secret_religion = no
+			OR = {
+				trait = zealous
+				trait = scholar
+				trait = theologian
+				trait = monk
+				trait = nun
+				learning = 16
+				is_priest = yes
+			}
+		}
+	}
+}
+
+monastic_order_hindu = {
+	primary_attribute = learning
+	is_religious = yes
+	opinion_to_other_members = +10
+	opinion_per_rank_above = +5
+	sound = monastic_orders_indian_interface
+	society_ranks_gfx = monk_ranks
+	society_influence = yes
+	non_interference = {
+		always = yes
+	}
+	active = {
+		OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" }
+	}
+	indestructible = yes
+	can_join_society = {
+		hidden_trigger = {
+			NAND = {
+				ai = yes
+				is_society_rank_full = {
+					society = monastic_order_hindu
+					rank = 1
+				}
+			}
+		}
+		age = 16
+		religion_group = indian_group
+		custom_tooltip = {
+			text = did_not_betray_society
+			NOT = {
+				has_character_flag = betrayed_monastic_order_hindu
+			}
+		}
+		scaled_wealth = 0.25
+		hidden_trigger = {
+			NOT = {
+				has_character_flag = society_join_block
+			}
+		}
+	}
+	show_society = {
+		OR = {
+			religion_group = indian_group
+			society_member_of = monastic_order_hindu
+		}
+	}
+	potential = {
+		religion_group = indian_group
+	}
+	society_rank = {
+		level = 1
+		limit = 50
+		startup_limit = 10
+		modifier = {
+			monthly_character_piety = 0.05
+			fertility = -0.15
+		}
+		custom_tooltip = monastic_order_education_power_tt
+	}
+	society_rank = {
+		level = 2
+		limit = 20
+		startup_limit = 6
+		modifier = {
+			monthly_character_piety = 0.1
+			learning = 1
+			fertility = -0.15
+		}
+		decisions = {
+			monastic_orders_go_celibate
+			monastic_orders_stop_celibate
+			monastic_orders_spiritual_guidance
+			awu_hindu_choose_sampradaya
+		}
+	}
+	society_rank = {
+		level = 3
+		limit = 10
+		startup_limit = 3
+		modifier = {
+			monthly_character_piety = 0.2
+			learning = 2
+			build_cost_temple_modifier = -0.25
+			fertility = -0.15
+		}
+		decisions = {
+			monastic_orders_invite_ascetic
+			monastic_orders_teach_virtue
+			awu_hindu_endow_matha
+		}
+	}
+	society_rank = {
+		level = 4
+		limit = 5
+		startup_limit = 1
+		modifier = {
+			monthly_character_piety = 0.5
+			learning = 3
+			build_cost_temple_modifier = -0.5
+			health = 1
+			fertility = 0.15
+		}
+		decisions = {
+			monastic_order_convert_county
+			awu_hindu_arbitrate_dharma
+		}
+	}
+	monthly_currency_gain = {
+		name = currency_name_monastic_order_hindu
+		per_attribute = {
+			name = learning
+			value = 0.5
+		}
+		has_trait = {
+			trait = content
+			value = 3
+		}
+		has_trait = {
+			trait = erudite
+			value = 3
+		}
+		has_trait = {
+			trait = scholar
+			value = 3
+		}
+		has_trait = {
+			trait = theologian
+			value = 3
+		}
+		has_trait = {
+			trait = diligent
+			value = 1
+		}
+		has_trait = {
+			trait = patient
+			value = 1
+		}
+		has_trait = {
+			trait = temperate
+			value = 1
+		}
+		has_trait = {
+			trait = charitable
+			value = 1
+		}
+		has_trait = {
+			trait = kind
+			value = 1
+		}
+		has_trait = {
+			trait = humble
+			value = 1
+		}
+		has_trait = {
+			trait = honest
+			value = 1
+		}
+		society_rank = {
+			rank = 4
+			value = 10
+		}
+	}
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = {
+			is_priest = yes
+			factor = 10
+		}
+		modifier = {
+			trait = content
+			factor = 1.3
+		}
+		modifier = {
+			trait = erudite
+			factor = 1.3
+		}
+		modifier = {
+			trait = scholar
+			factor = 1.3
+		}
+		modifier = {
+			trait = theologian
+			factor = 1.3
+		}
+		modifier = {
+			trait = diligent
+			factor = 1.1
+		}
+		modifier = {
+			trait = patient
+			factor = 1.1
+		}
+		modifier = {
+			trait = temperate
+			factor = 1.1
+		}
+		modifier = {
+			trait = charitable
+			factor = 1.1
+		}
+		modifier = {
+			trait = kind
+			factor = 1.1
+		}
+		modifier = {
+			trait = humble
+			factor = 1.1
+		}
+		modifier = {
+			trait = honest
+			factor = 1.1
+		}
+	}
+	startup_populate = {
+		trigger = {
+			ai = yes
+			controls_religion = no
+			religion_group = indian_group
+			age = 16
+			is_in_society = no
+			NOT = {
+				higher_tier_than = DUKE
+			}
+			NOR = {
+				mercenary = yes
+				holy_order = yes
+			}
+			NOT = {
+				trait = cynical
+			}
+			has_secret_religion = no
+			OR = {
+				trait = zealous
+				trait = scholar
+				trait = theologian
+				learning = 16
+				is_priest = yes
+			}
+		}
+	}
+}
+
+monastic_order_jewish = {
+	primary_attribute = learning
+	is_religious = yes
+	opinion_to_other_members = +10
+	opinion_per_rank_above = +5
+	sound = monastic_orders_interface
+	society_ranks_gfx = monk_ranks
+	society_influence = yes
+	non_interference = {
+		always = yes
+	}
+	active = {
+		OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" }
+	}
+	indestructible = yes
+	can_join_society = {
+		hidden_trigger = {
+			NAND = {
+				ai = yes
+				is_society_rank_full = {
+					society = monastic_order_jewish
+					rank = 1
+				}
+			}
+		}
+		age = 16
+		religion_group = jewish_group
+		custom_tooltip = {
+			text = did_not_betray_society
+			NOT = {
+				has_character_flag = betrayed_monastic_order_jewish
+			}
+		}
+		scaled_wealth = 0.25
+		hidden_trigger = {
+			NOT = {
+				has_character_flag = society_join_block
+			}
+		}
+	}
+	show_society = {
+		OR = {
+			religion_group = jewish_group
+			society_member_of = monastic_order_jewish
+		}
+	}
+	potential = {
+		religion_group = jewish_group
+	}
+	society_rank = {
+		level = 1
+		limit = 50
+		startup_limit = 10
+		modifier = {
+			monthly_character_piety = 0.05
+			fertility = 0.15
+		}
+		custom_tooltip = monastic_order_education_power_tt
+	}
+	society_rank = {
+		level = 2
+		limit = 20
+		startup_limit = 6
+		modifier = {
+			monthly_character_piety = 0.1
+			learning = 1
+			fertility = 0.30
+		}
+		custom_tooltip = monastic_order_jewish_first_mitzvah_tt
+		decisions = {
+			monastic_orders_spiritual_guidance
+			awu_jewish_shluchim_outpost
+		}
+	}
+	society_rank = {
+		level = 3
+		limit = 10
+		startup_limit = 3
+		modifier = {
+			monthly_character_piety = 0.2
+			learning = 2
+			build_cost_temple_modifier = -0.25
+			fertility = 0.30
+		}
+		decisions = {
+			chabad_invite_rabbi
+			monastic_orders_teach_virtue
+			awu_jewish_shelter_crypto
+		}
+	}
+	society_rank = {
+		level = 4
+		limit = 5
+		startup_limit = 1
+		modifier = {
+			monthly_character_piety = 0.5
+			temple_vassal_tax_modifier = 0.1
+			build_cost_temple_modifier = -0.5
+			learning = 3
+			fertility = 0.30
+		}
+		decisions = {
+			awu_jewish_farbrengen
+		}
+	}
+	monthly_currency_gain = {
+		name = currency_name_monastic_order_jewish
+		per_attribute = {
+			name = learning
+			value = 0.5
+		}
+		has_trait = {
+			trait = scholar
+			value = 3
+		}
+		has_trait = {
+			trait = theologian
+			value = 3
+		}
+		has_trait = {
+			trait = mystic
+			value = 2
+		}
+		has_trait = {
+			trait = diligent
+			value = 1
+		}
+		has_trait = {
+			trait = just
+			value = 1
+		}
+		has_trait = {
+			trait = temperate
+			value = 1
+		}
+		has_trait = {
+			trait = charitable
+			value = 1
+		}
+		has_trait = {
+			trait = kind
+			value = 1
+		}
+		has_trait = {
+			trait = patient
+			value = 1
+		}
+		has_trait = {
+			trait = humble
+			value = 1
+		}
+		has_trait = {
+			trait = honest
+			value = 1
+		}
+		has_trait = {
+			trait = erudite
+			value = 1
+		}
+		has_trait = {
+			trait = zealous
+			value = 1
+		}
+		society_rank = {
+			rank = 4
+			value = 10
+		}
+	}
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = {
+			is_priest = yes
+			factor = 10
+		}
+		modifier = {
+			trait = scholar
+			factor = 1.3
+		}
+		modifier = {
+			trait = theologian
+			factor = 1.3
+		}
+		modifier = {
+			trait = mystic
+			factor = 1.2
+		}
+		modifier = {
+			trait = diligent
+			factor = 1.2
+		}
+		modifier = {
+			trait = just
+			factor = 1.1
+		}
+		modifier = {
+			trait = temperate
+			factor = 1.1
+		}
+		modifier = {
+			trait = charitable
+			factor = 1.1
+		}
+		modifier = {
+			trait = kind
+			factor = 1.1
+		}
+		modifier = {
+			trait = patient
+			factor = 1.1
+		}
+		modifier = {
+			trait = humble
+			factor = 1.1
+		}
+		modifier = {
+			trait = honest
+			factor = 1.1
+		}
+		modifier = {
+			trait = erudite
+			factor = 1.1
+		}
+		modifier = {
+			trait = zealous
+			factor = 1.1
+		}
+	}
+	startup_populate = {
+		trigger = {
+			ai = yes
+			controls_religion = no
+			religion_group = jewish_group
+			age = 16
+			is_in_society = no
+			NOT = {
+				higher_tier_than = DUKE
+			}
+			NOR = {
+				mercenary = yes
+				holy_order = yes
+			}
+			NOT = {
+				trait = cynical
+			}
+			has_secret_religion = no
+			OR = {
+				trait = zealous
+				trait = scholar
+				trait = theologian
+				learning = 16
+				is_priest = yes
+			}
+		}
+	}
+}
+
+hermetics = {
+	primary_attribute = learning
+	society_ranks_gfx = generic_ranks
+	opinion_to_other_members = +10
+	opinion_per_rank_above = +5
+	sound = hermetic_society_interface
+	society_influence = yes
+	non_interference = {
+		always = yes
+	}
+	active = {
+		OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" }
+	}
+	indestructible = yes
+	can_join_society = {
+		hidden_trigger = {
+			NAND = {
+				ai = yes
+				is_society_rank_full = {
+					society = hermetics
+					rank = 1
+				}
+			}
+			OR = {
+				is_landed = yes
+				is_patrician = yes
+			}
+		}
+		learning = 10
+		OR = {
+			has_religion_feature = religion_astrology
+			religion_group = christian
+			religion_group = muslim
+			religion_group = jewish_group
+			religion_group = zoroastrian_group
+			religion_group = eastern
+			religion_group = indian_group
+			religion_group = buddhist_group
+			religion_group = japonic
+			religion_group = civic_relic_group
+		}
+		NOR = {
+			is_nomadic = yes
+			is_tribal = yes
+		}
+		hidden_trigger = {
+			mercenary = no
+			NOT = { has_character_flag = society_join_block }
+		}
+		age = 16
+	}
+	show_society = {
+		OR = {
+			has_religion_feature = religion_astrology
+			religion_group = christian
+			religion_group = muslim
+			religion_group = jewish_group
+			religion_group = zoroastrian_group
+			religion_group = eastern
+			religion_group = indian_group
+			religion_group = buddhist_group
+			religion_group = japonic
+			religion_group = civic_relic_group
+			society_member_of = hermetics
+		}
+	}
+	potential = {
+		OR = {
+			is_playable = yes
+			is_ruler = yes
+		}
+		is_adult = yes
+		OR = {
+			has_religion_feature = religion_astrology
+			religion_group = christian
+			religion_group = muslim
+			religion_group = jewish_group
+			religion_group = zoroastrian_group
+			religion_group = eastern
+			religion_group = indian_group
+			religion_group = buddhist_group
+			religion_group = japonic
+			religion_group = civic_relic_group
+		}
+		NOR = {
+			is_nomadic = yes
+			is_tribal = yes
+		}
+	}
+	society_rank = {
+		level = 1
+		limit = 200
+		startup_limit = 10
+		modifier = {
+			church_opinion = -10
+		}
+		decisions = {
+			hermetics_write_theory_paper
+			awu_hermetics_scholarly_disputation
+		}
+	}
+	society_rank = {
+		level = 2
+		limit = 100
+		startup_limit = 6
+		modifier = {
+			learning = 1
+			church_opinion = -10
+		}
+		decisions = { hermetics_perform_scrying brew_happiness_potion }
+	}
+	society_rank = {
+		level = 3
+		limit = 50
+		startup_limit = 4
+		modifier = {
+			learning = 2
+			church_opinion = -10
+		}
+		decisions = { hermetics_make_horoscope }
+	}
+	society_rank = {
+		level = 4
+		limit = 5
+		startup_limit = 1
+		modifier = {
+			learning = 3
+			church_opinion = -10
+		}
+		decisions = { choose_hermetic_art hermetics_write_magnum_opus }
+	}
+	plots = { }
+	monthly_currency_gain = {
+		name = currency_name_hermetics
+		per_attribute = {
+			name = learning
+			value = 0.5
+		}
+		has_trait = {
+			value = 2
+			trait = diligent
+		}
+		has_trait = {
+			value = 1
+			trait = scholar
+		}
+		has_trait = {
+			value = 1
+			trait = mystic
+		}
+		has_trait = {
+			value = 1
+			trait = erudite
+		}
+		has_trait = {
+			value = 1
+			trait = stubborn
+		}
+		has_trait = {
+			value = 1
+			trait = patient
+		}
+		has_trait = {
+			value = 1
+			trait = genius
+		}
+		has_trait = {
+			value = 1
+			trait = quick
+		}
+		has_trait = {
+			value = 1
+			trait = shrewd
+		}
+		has_trait = {
+			value = 1
+			trait = just
+		}
+		society_rank = {
+			rank = 4
+			value = 10
+		}
+	}
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = {
+			factor = 2
+			trait = diligent
+		}
+		modifier = {
+			factor = 1.5
+			trait = scholar
+		}
+		modifier = {
+			factor = 1.5
+			trait = mystic
+		}
+		modifier = {
+			factor = 1.5
+			trait = erudite
+		}
+		modifier = {
+			factor = 1.5
+			trait = stubborn
+		}
+		modifier = {
+			factor = 1.5
+			trait = patient
+		}
+		modifier = {
+			factor = 1.5
+			OR = {
+				trait = genius
+				trait = quick
+				trait = shrewd
+			}
+		}
+		modifier = {
+			factor = 1.5
+			trait = just
+		}
+	}
+	startup_populate = {
+		trigger = {
+			ai = yes
+			controls_religion = no
+			age = 18
+			is_in_society = no
+			is_dumb_trigger = no
+			OR = {
+				NOT = {
+					is_priest = yes
+				}
+				OR = {
+					trait = mystic
+					trait = scholar
+					trait = cynical
+				}
+			}
+			OR = {
+				AND = {
+					is_landed = yes
+					OR = {
+						learning = 14
+						trait = scholar
+						trait = erudite
+						trait = genius
+						trait = mystic
+					}
+				}
+				AND = {
+					learning = 18
+					OR = {
+						trait = scholar
+						trait = erudite
+						trait = genius
+						trait = mystic
+						learning = 20
+					}
+				}
+			}
+			OR = {
+				religion_group = christian
+				religion_group = muslim
+				religion_group = civic_relic_group
+				religion_group = jewish_group
+				religion_group = eastern
+				religion_group = indian_group
+				religion = mahayana
+			}
+		}
+	}
+}
+
+weizza_society = {
+	primary_attribute = learning
+	society_ranks_gfx = generic_ranks
+	opinion_to_other_members = +10
+	opinion_per_rank_above = +5
+	sound = hermetic_society_interface
+	society_influence = yes
+	non_interference = {
+		always = yes
+	}
+	active = {
+		OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" }
+	}
+	indestructible = yes
+	can_join_society = {
+		hidden_trigger = {
+			NAND = {
+				ai = yes
+				is_society_rank_full = {
+					society = weizza_society
+					rank = 1
+				}
+			}
+			OR = {
+				is_landed = yes
+				is_patrician = yes
+			}
+		}
+		learning = 10
+		OR = {
+			religion_group = buddhist_group
+			religion_group = eastern
+			religion_group = japonic
+		}
+		NOR = {
+			is_nomadic = yes
+			is_tribal = yes
+		}
+		hidden_trigger = {
+			mercenary = no
+			NOT = { has_character_flag = society_join_block }
+		}
+		age = 16
+	}
+	show_society = {
+		OR = {
+			religion_group = buddhist_group
+			religion_group = eastern
+			religion_group = japonic
+			society_member_of = weizza_society
+		}
+	}
+	potential = {
+		OR = {
+			is_playable = yes
+			is_ruler = yes
+		}
+		is_adult = yes
+		OR = {
+			religion_group = buddhist_group
+			religion_group = eastern
+			religion_group = japonic
+		}
+		NOR = {
+			is_nomadic = yes
+			is_tribal = yes
+		}
+	}
+	society_rank = {
+		level = 1
+		limit = 200
+		startup_limit = 10
+		modifier = {
+			learning = 1
+		}
+		decisions = {
+			weizza_inscribe_yantra
+			weizza_star_meditation
+		}
+	}
+	society_rank = {
+		level = 2
+		limit = 100
+		startup_limit = 6
+		modifier = {
+			learning = 1
+			stewardship = 1
+		}
+		decisions = {
+			weizza_refine_pyada
+			weizza_alchemy_tonic
+		}
+	}
+	society_rank = {
+		level = 3
+		limit = 50
+		startup_limit = 4
+		modifier = {
+			learning = 2
+			stewardship = 2
+		}
+		decisions = {
+			weizza_prophecy_reading
+			weizza_ward_realm
+		}
+	}
+	society_rank = {
+		level = 4
+		limit = 5
+		startup_limit = 1
+		modifier = {
+			learning = 4
+			stewardship = 2
+		}
+		decisions = {
+			weizza_seal_cave_retreat
+			weizza_palm_leaf_grimoire
+		}
+	}
+	plots = { }
+	monthly_currency_gain = {
+		name = currency_name_weizza
+		per_attribute = {
+			name = learning
+			value = 0.5
+		}
+		has_trait = {
+			value = 2
+			trait = diligent
+		}
+		has_trait = {
+			value = 1
+			trait = scholar
+		}
+		has_trait = {
+			value = 1
+			trait = mystic
+		}
+		has_trait = {
+			value = 1
+			trait = erudite
+		}
+		has_trait = {
+			value = 1
+			trait = stubborn
+		}
+		has_trait = {
+			value = 1
+			trait = patient
+		}
+		has_trait = {
+			value = 1
+			trait = genius
+		}
+		has_trait = {
+			value = 1
+			trait = quick
+		}
+		has_trait = {
+			value = 1
+			trait = shrewd
+		}
+		has_trait = {
+			value = 1
+			trait = just
+		}
+		society_rank = {
+			rank = 4
+			value = 10
+		}
+	}
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = {
+			factor = 2
+			trait = diligent
+		}
+		modifier = {
+			factor = 1.5
+			trait = scholar
+		}
+		modifier = {
+			factor = 1.5
+			trait = mystic
+		}
+		modifier = {
+			factor = 1.5
+			trait = erudite
+		}
+		modifier = {
+			factor = 1.5
+			trait = stubborn
+		}
+		modifier = {
+			factor = 1.5
+			trait = patient
+		}
+		modifier = {
+			factor = 1.5
+			OR = {
+				trait = genius
+				trait = quick
+				trait = shrewd
+			}
+		}
+		modifier = {
+			factor = 1.5
+			trait = just
+		}
+	}
+	startup_populate = {
+		trigger = {
+			ai = yes
+			controls_religion = no
+			age = 18
+			is_in_society = no
+			is_dumb_trigger = no
+			OR = {
+				NOT = {
+					is_priest = yes
+				}
+				OR = {
+					trait = mystic
+					trait = scholar
+					trait = cynical
+				}
+			}
+			OR = {
+				AND = {
+					is_landed = yes
+					OR = {
+						learning = 14
+						trait = scholar
+						trait = erudite
+						trait = genius
+						trait = mystic
+					}
+				}
+				AND = {
+					learning = 18
+					OR = {
+						trait = scholar
+						trait = erudite
+						trait = genius
+						trait = mystic
+						learning = 20
+					}
+				}
+			}
+			religion = weizzane
+		}
+	}
+}
+
+banking_society = {
+	primary_attribute = stewardship
+	society_ranks_gfx = generic_ranks
+	opinion_to_other_members = +10
+	opinion_per_rank_above = +5
+	sound = hermetic_society_interface
+	society_influence = yes
+	non_interference = {
+		always = yes
+	}
+	active = {
+		OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" }
+	}
+	indestructible = yes
+	can_join_society = {
+		hidden_trigger = {
+			NAND = {
+				ai = yes
+				is_society_rank_full = {
+					society = banking_society
+					rank = 1
+				}
+			}
+			OR = {
+				is_landed = yes
+				is_patrician = yes
+			}
+			is_tribal = no
+			is_nomadic = no
+			is_theocracy = no
+		}
+		NOT = {
+			is_incapable = yes
+		}
+		prisoner = no
+		OR = {
+			religion_group = civic_relic_group
+			religion_group = eastern
+			religion_group = jewish_group
+			religion_group = indian_group
+			religion_group = buddhist_group
+			religion_group = zoroastrian_group
+			AND = {
+				OR = {
+					religion_group = pagan_group
+				}
+				has_religion_feature = religion_jizya
+			}
+			is_patrician = yes
+			stewardship = 8
+			trait = greedy
+			trait = cynical
+		}
+		NOR = {
+			is_nomadic = yes
+			is_tribal = yes
+			is_theocracy = yes
+		}
+		hidden_trigger = {
+			mercenary = no
+		}
+		age = 16
+		hidden_trigger = {
+			NOT = {
+				has_character_flag = society_join_block
+			}
+		}
+	}
+	show_society = {
+		is_tribal = no
+		is_nomadic = no
+		is_theocracy = no
+	}
+	potential = {
+		OR = {
+			is_playable = yes
+			is_ruler = yes
+		}
+		is_adult = yes
+		is_tribal = no
+		is_nomadic = no
+		is_theocracy = no
+	}
+	society_rank = {
+		level = 1
+		limit = 100
+		startup_limit = 20
+		modifier = {
+			global_tax_modifier = 0.05
+			economy_techpoints = 0.05
+		}
+		decisions = { banking_sell_shares }
+	}
+	society_rank = {
+		level = 2
+		limit = 50
+		startup_limit = 12
+		modifier = {
+			stewardship = 1
+			global_tax_modifier = 0.05
+			economy_techpoints = 0.05
+		}
+		decisions = {
+			banking_subsidize_construction
+			banking_extend_loan
+			banking_call_loan
+		}
+	}
+	society_rank = {
+		level = 3
+		limit = 25
+		startup_limit = 8
+		modifier = {
+			stewardship = 2
+			global_tax_modifier = 0.05
+			economy_techpoints = 0.10
+		}
+		decisions = { banking_invest_research }
+	}
+	society_rank = {
+		level = 4
+		limit = 5
+		startup_limit = 1
+		modifier = {
+			stewardship = 3
+			global_tax_modifier = 0.1
+			economy_techpoints = 0.15
+		}
+		decisions = {
+			banking_increase_prosperity
+			banking_clearinghouse_decree
+		}
+	}
+	plots = { }
+	monthly_currency_gain = {
+		name = currency_name_banking
+		per_attribute = {
+			name = stewardship
+			value = 0.5
+		}
+		has_trait = {
+			value = 2
+			trait = diligent
+		}
+		has_trait = {
+			value = 1
+			trait = temperate
+		}
+		has_trait = {
+			value = 1
+			trait = greedy
+		}
+		has_trait = {
+			value = 1
+			trait = ambitious
+		}
+		has_trait = {
+			value = 1
+			trait = stubborn
+		}
+		has_trait = {
+			value = 1
+			trait = patient
+		}
+		has_trait = {
+			value = 1
+			trait = genius
+		}
+		has_trait = {
+			value = 1
+			trait = quick
+		}
+		has_trait = {
+			value = 1
+			trait = shrewd
+		}
+		has_trait = {
+			value = 1
+			trait = just
+		}
+		society_rank = {
+			rank = 4
+			value = 10
+		}
+	}
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = {
+			factor = 2
+			trait = diligent
+		}
+		modifier = {
+			factor = 1.5
+			trait = temperate
+		}
+		modifier = {
+			factor = 1.5
+			trait = greedy
+		}
+		modifier = {
+			factor = 1.5
+			trait = ambitious
+		}
+		modifier = {
+			factor = 1.5
+			trait = stubborn
+		}
+		modifier = {
+			factor = 1.5
+			trait = patient
+		}
+		modifier = {
+			factor = 1.5
+			OR = {
+				trait = genius
+				trait = quick
+				trait = shrewd
+			}
+		}
+		modifier = {
+			factor = 1.5
+			trait = just
+		}
+	}
+	startup_populate = {
+		trigger = {
+			ai = yes
+			controls_religion = no
+			age = 16
+			is_in_society = no
+			is_dumb_trigger = no
+			is_landed = yes
+			is_theocracy = no
+			OR = {
+				religion_group = civic_relic_group
+				religion_group = eastern
+				religion_group = jewish_group
+				religion_group = indian_group
+				religion_group = buddhist_group
+				religion_group = zoroastrian_group
+				is_patrician = yes
+				stewardship = 8
+				trait = greedy
+				trait = cynical
+			}
+			is_tribal = no
+			is_nomadic = no
+		}
+	}
+}
+
+the_satanists = {
+	primary_attribute = intrigue
+	is_secret = yes
+	criminal = yes
+	devil_worshipper = yes
+	opinion_to_other_members = +5
+	opinion_to_pretenders = -40
+	opinion_to_perceived_members = -40
+	opinion_per_rank_above = +10
+	sound = devil_worshippers_interface
+	society_ranks_gfx = devil_ranks
+	society_influence = yes
+	active = {
+		OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" }
+		NOT = {
+			has_game_rule = {
+				name = devil_worshipers
+				value = none
+			}
+		}
+	}
+	indestructible = yes
+	can_join_society = {
+		hidden_trigger = {
+			NOT = {
+				has_game_rule = {
+					name = devil_worshipers
+					value = none
+				}
+			}
+			NAND = {
+				ai = yes
+				is_society_rank_full = {
+					society = the_satanists
+					rank = 1
+				}
+			}
+		}
+		has_satanists_prerequisites = yes
+		hidden_trigger = {
+			NOT = {
+				has_character_flag = society_join_block
+			}
+		}
+	}
+	show_society = {
+		NOT = {
+			has_game_rule = {
+				name = devil_worshipers
+				value = none
+			}
+		}
+		age = 16
+		OR = {
+			religion_group = christian
+			religion_group = jewish_group
+			religion_group = muslim
+			religion_group = zoroastrian_group
+			society_member_of = the_satanists
+		}
+	}
+	potential = {
+		NOT = {
+			has_game_rule = {
+				name = devil_worshipers
+				value = none
+			}
+		}
+		age = 16
+		OR = {
+			religion_group = christian
+			religion_group = jewish_group
+			religion_group = muslim
+			religion_group = zoroastrian_group
+			society_member_of = the_satanists
+		}
+	}
+	society_rank = {
+		level = 1
+		limit = 100
+		startup_limit = 10
+		decisions = { decision_abduct prisoner_dark_sacrifice }
+	}
+	society_rank = {
+		level = 2
+		limit = 50
+		startup_limit = 6
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = the_satanists
+					FROM = {
+						is_society_discovered = yes
+					}
+				}
+			}
+			intrigue = 1
+		}
+		decisions = {
+			devil_worshipers_summon_familiar
+			the_devil_worshipers_tainted_touch
+			devil_worshipers_demonic_possession
+			satanist_faustian_ledger
+		}
+	}
+	society_rank = {
+		level = 3
+		limit = 25
+		startup_limit = 3
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = the_satanists
+					FROM = {
+						is_society_discovered = yes
+					}
+				}
+			}
+			intrigue = 2
+		}
+		decisions = {
+			devil_worshipers_dark_divorce
+			devil_worshipers_dark_healing
+			devil_worshipers_invite_disciple_of_devil
+			satanist_sabotage_sanctuary
+		}
+	}
+	society_rank = {
+		level = 4
+		limit = 1
+		startup_limit = 1
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = the_satanists
+					FROM = {
+						is_society_discovered = yes
+					}
+				}
+			}
+			intrigue = 3
+		}
+		decisions = { DW_prolong_life DW_demonic_impregnation }
+		obedience_tooltip = obedience_tooltip
+		obedient = {
+			ROOT = {
+				always = yes
+			}
+		}
+	}
+	plots = { }
+	ambitions = { }
+	monthly_currency_gain = {
+		name = currency_name_the_satanists
+		per_attribute = {
+			name = intrigue
+			value = 0.5
+		}
+		has_trait = {
+			trait = ambitious
+			value = 5
+		}
+		has_trait = {
+			trait = genius
+			value = 4
+		}
+		has_trait = {
+			trait = quick
+			value = 3
+		}
+		has_trait = {
+			trait = shrewd
+			value = 3
+		}
+		has_trait = {
+			trait = hedonist
+			value = 3
+		}
+		has_trait = {
+			trait = mystic
+			value = 3
+		}
+		has_trait = {
+			trait = seducer
+			value = 3
+		}
+		has_trait = {
+			trait = seductress
+			value = 3
+		}
+		has_trait = {
+			trait = schemer
+			value = 3
+		}
+		has_trait = {
+			trait = impaler
+			value = 3
+		}
+		has_trait = {
+			trait = lustful
+			value = 1
+		}
+		has_trait = {
+			trait = proud
+			value = 1
+		}
+		has_trait = {
+			trait = greedy
+			value = 1
+		}
+		has_trait = {
+			trait = deceitful
+			value = 1
+		}
+		has_trait = {
+			trait = arbitrary
+			value = 1
+		}
+		society_rank = {
+			rank = 4
+			value = 10
+		}
+	}
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = {
+			trait = ambitious
+			factor = 1.5
+		}
+		modifier = {
+			trait = genius
+			factor = 1.3
+		}
+		modifier = {
+			trait = quick
+			factor = 1.3
+		}
+		modifier = {
+			trait = shrewd
+			factor = 1.3
+		}
+		modifier = {
+			trait = hedonist
+			factor = 1.3
+		}
+		modifier = {
+			trait = mystic
+			factor = 1.3
+		}
+		modifier = {
+			trait = seducer
+			factor = 1.3
+		}
+		modifier = {
+			trait = seductress
+			factor = 1.3
+		}
+		modifier = {
+			trait = schemer
+			factor = 1.3
+		}
+		modifier = {
+			trait = impaler
+			factor = 1.3
+		}
+		modifier = {
+			trait = lustful
+			factor = 1.1
+		}
+		modifier = {
+			trait = proud
+			factor = 1.1
+		}
+		modifier = {
+			trait = greedy
+			factor = 1.1
+		}
+		modifier = {
+			trait = deceitful
+			factor = 1.1
+		}
+		modifier = {
+			trait = arbitrary
+			factor = 1.1
+		}
+	}
+	startup_populate = {
+		trigger = {
+			NOT = {
+				has_game_rule = {
+					name = devil_worshipers
+					value = none
+				}
+			}
+			ai = yes
+			controls_religion = no
+			OR = {
+				religion_group = christian
+				religion_group = jewish_group
+				religion_group = muslim
+				religion_group = zoroastrian_group
+			}
+			OR = {
+				has_impious_trait_trigger = yes
+				has_vice_trigger = yes
+				trait = drunkard
+				trait = possessed
+				trait = lunatic
+			}
+			age = 16
+			is_in_society = no
+			NOT = { higher_tier_than = DUKE }
+			NOR = {
+				mercenary = yes
+				holy_order = yes
+			}
+		}
+	}
+}
+
+the_cult_of_kali = {
+	primary_attribute = intrigue
+	is_secret = yes
+	criminal = yes
+	devil_worshipper = yes
+	opinion_to_other_members = +5
+	opinion_to_pretenders = -40
+	opinion_to_perceived_members = -40
+	opinion_per_rank_above = +10
+	sound = devil_worshippers_interface
+	society_ranks_gfx = devil_ranks
+	society_influence = yes
+	active = {
+		OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" }
+		NOT = {
+			has_game_rule = {
+				name = devil_worshipers
+				value = none
+			}
+		}
+	}
+	indestructible = yes
+	can_join_society = {
+		hidden_trigger = {
+			NOT = {
+				has_game_rule = {
+					name = devil_worshipers
+					value = none
+				}
+			}
+			NAND = {
+				ai = yes
+				is_society_rank_full = {
+					society = the_cult_of_kali
+					rank = 1
+				}
+			}
+			NOT = { has_character_flag = society_join_block }
+		}
+		has_common_devilworship_prerequisites = yes
+		religion_group = indian_group
+	}
+	show_society = {
+		NOT = {
+			has_game_rule = {
+				name = devil_worshipers
+				value = none
+			}
+		}
+		age = 16
+		OR = {
+			religion_group = indian_group
+			society_member_of = the_cult_of_kali
+		}
+	}
+	society_rank = {
+		level = 1
+		limit = 100
+		startup_limit = 5
+		decisions = { decision_abduct prisoner_dark_sacrifice }
+	}
+	potential = {
+		NOT = {
+			has_game_rule = {
+				name = devil_worshipers
+				value = none
+			}
+		}
+		age = 16
+		OR = {
+			religion_group = indian_group
+			society_member_of = the_cult_of_kali
+		}
+	}
+	society_rank = {
+		level = 2
+		limit = 50
+		startup_limit = 3
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = the_cult_of_kali
+					FROM = {
+						is_society_discovered = yes
+					}
+				}
+			}
+			intrigue = 1
+		}
+		decisions = {
+			devil_worshipers_summon_familiar
+			the_devil_worshipers_tainted_touch
+			devil_worshipers_demonic_possession
+			kali_rakta_tithe
+		}
+	}
+	society_rank = {
+		level = 3
+		limit = 25
+		startup_limit = 2
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = the_cult_of_kali
+					FROM = {
+						is_society_discovered = yes
+					}
+				}
+			}
+			intrigue = 2
+		}
+		decisions = {
+			devil_worshipers_dark_divorce
+			devil_worshipers_dark_healing
+			devil_worshipers_invite_disciple_of_devil
+			kali_yuga_reckoning
+		}
+	}
+	society_rank = {
+		level = 4
+		limit = 1
+		startup_limit = 1
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = the_cult_of_kali
+					FROM = {
+						is_society_discovered = yes
+					}
+				}
+			}
+			intrigue = 3
+		}
+		decisions = { DW_prolong_life DW_demonic_impregnation }
+		obedience_tooltip = obedience_tooltip
+		obedient = {
+			ROOT = {
+				always = yes
+			}
+		}
+	}
+	plots = { }
+	ambitions = { }
+	monthly_currency_gain = {
+		name = currency_name_the_cult_of_kali
+		per_attribute = {
+			name = intrigue
+			value = 0.5
+		}
+		has_trait = {
+			trait = ambitious
+			value = 5
+		}
+		has_trait = {
+			trait = genius
+			value = 4
+		}
+		has_trait = {
+			trait = quick
+			value = 3
+		}
+		has_trait = {
+			trait = shrewd
+			value = 3
+		}
+		has_trait = {
+			trait = hedonist
+			value = 3
+		}
+		has_trait = {
+			trait = mystic
+			value = 3
+		}
+		has_trait = {
+			trait = seducer
+			value = 3
+		}
+		has_trait = {
+			trait = seductress
+			value = 3
+		}
+		has_trait = {
+			trait = schemer
+			value = 3
+		}
+		has_trait = {
+			trait = impaler
+			value = 3
+		}
+		has_trait = {
+			trait = lustful
+			value = 1
+		}
+		has_trait = {
+			trait = proud
+			value = 1
+		}
+		has_trait = {
+			trait = greedy
+			value = 1
+		}
+		has_trait = {
+			trait = deceitful
+			value = 1
+		}
+		has_trait = {
+			trait = arbitrary
+			value = 1
+		}
+		society_rank = {
+			rank = 4
+			value = 10
+		}
+	}
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = {
+			trait = ambitious
+			factor = 1.5
+		}
+		modifier = {
+			trait = genius
+			factor = 1.3
+		}
+		modifier = {
+			trait = quick
+			factor = 1.3
+		}
+		modifier = {
+			trait = shrewd
+			factor = 1.3
+		}
+		modifier = {
+			trait = hedonist
+			factor = 1.3
+		}
+		modifier = {
+			trait = mystic
+			factor = 1.3
+		}
+		modifier = {
+			trait = seducer
+			factor = 1.3
+		}
+		modifier = {
+			trait = seductress
+			factor = 1.3
+		}
+		modifier = {
+			trait = schemer
+			factor = 1.3
+		}
+		modifier = {
+			trait = impaler
+			factor = 1.3
+		}
+		modifier = {
+			trait = lustful
+			factor = 1.1
+		}
+		modifier = {
+			trait = proud
+			factor = 1.1
+		}
+		modifier = {
+			trait = greedy
+			factor = 1.1
+		}
+		modifier = {
+			trait = deceitful
+			factor = 1.1
+		}
+		modifier = {
+			trait = arbitrary
+			factor = 1.1
+		}
+	}
+	startup_populate = {
+		trigger = {
+			NOT = {
+				has_game_rule = {
+					name = devil_worshipers
+					value = none
+				}
+			}
+			ai = yes
+			controls_religion = no
+			religion_group = indian_group
+			OR = {
+				has_impious_trait_trigger = yes
+				has_vice_trigger = yes
+				trait = drunkard
+				trait = possessed
+				trait = lunatic
+			}
+			age = 16
+			is_in_society = no
+			NOT = { higher_tier_than = DUKE }
+			NOR = {
+				mercenary = yes
+				holy_order = yes
+			}
+		}
+	}
+}
+
+secret_religious_society_template = {
+	template = yes
+	primary_attribute = diplomacy
+	opinion_to_other_members = +10
+	opinion_per_rank_above = +5
+	opinion_to_perceived_members = +10
+	sound = secret_cults_interface
+	society_ranks_gfx = secret_ranks
+	criminal = yes
+	is_religious = yes
+	is_secret = yes
+	society_influence = no
+	non_interference = {
+		same_realm = FROM
+	}
+	show_society = {
+		secret_religion = FROM
+		FROM = {
+			num_of_society_members > 0
+		}
+	}
+	can_join_society = {
+		trigger_if = {
+			limit = {
+				ai = yes
+			}
+			NOT = {
+				is_society_rank_full = {
+					society = FROM
+					rank = 1
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				has_character_flag = society_join_block
+			}
+			always = no
+		}
+		secret_religion = FROM
+		is_adult = yes
+		FROM = {
+			num_of_society_members > 0
+		}
+		trigger_if = {
+			limit = {
+				prisoner = yes
+			}
+			prisoner = no
+		}
+	}
+	potential = {
+		secret_religion = FROM
+		is_adult = yes
+	}
+	society_rank = {
+		level = 1
+		limit = 50
+		startup_limit = 0
+		decisions = {
+			secret_religions_induct_child
+			secret_religions_evoke_sympathy
+		}
+	}
+	society_rank = {
+		level = 2
+		limit = 30
+		startup_limit = 0
+		modifier = {
+			is_visible = {
+				OR = {
+					same_society_as = FROM
+					FROM = {
+						is_society_discovered = yes
+					}
+				}
+			}
+			diplomacy = 1
+			defensive_plot_power_modifier = 0.05
+		}
+		decisions = { secret_religions_induct_character }
+	}
+	society_rank = {
+		level = 3
+		limit = 10
+		startup_limit = 0
+		modifier = {
+			is_visible = {
+				OR = {
+					same_society_as = FROM
+					FROM = {
+						is_society_discovered = yes
+					}
+				}
+			}
+			diplomacy = 2
+			intrigue = 1
+			defensive_plot_power_modifier = 0.10
+		}
+		decisions = { secret_religions_prepare_grounds }
+	}
+	society_rank = {
+		level = 4
+		limit = 1
+		startup_limit = 0
+		modifier = {
+			is_visible = {
+				OR = {
+					same_society_as = FROM
+					FROM = {
+						is_society_discovered = yes
+					}
+				}
+			}
+			diplomacy = 3
+			intrigue = 1
+			defensive_plot_power_modifier = 0.15
+		}
+		decisions = { secret_religions_openly_adopt_faith }
+	}
+	plots = { }
+	ambitions = { }
+	monthly_currency_gain = {
+		name = secret_religion_currency
+		per_attribute = {
+			name = diplomacy
+			value = 0.5
+		}
+		has_trait = {
+			trait = zealous
+			value = 3
+		}
+		has_trait = {
+			trait = scholar
+			value = 3
+		}
+		has_trait = {
+			trait = theologian
+			value = 3
+		}
+		has_trait = {
+			trait = celibate
+			value = 2
+		}
+		has_trait = {
+			trait = diligent
+			value = 1
+		}
+		has_trait = {
+			trait = chaste
+			value = 1
+		}
+		has_trait = {
+			trait = temperate
+			value = 1
+		}
+		has_trait = {
+			trait = charitable
+			value = 1
+		}
+		has_trait = {
+			trait = kind
+			value = 1
+		}
+		has_trait = {
+			trait = patient
+			value = 1
+		}
+		has_trait = {
+			trait = humble
+			value = 1
+		}
+		has_trait = {
+			trait = honest
+			value = 1
+		}
+		has_trait = {
+			trait = erudite
+			value = 1
+		}
+		has_trait = {
+			trait = pilgrim
+			value = 1
+		}
+		society_rank = {
+			rank = 4
+			value = 10
+		}
+	}
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		mult_modifier = {
+			factor = 1.3
+			trait = zealous
+		}
+		mult_modifier = {
+			factor = 1.3
+			trait = scholar
+		}
+		mult_modifier = {
+			factor = 1.3
+			trait = faqih
+		}
+		mult_modifier = {
+			factor = 1.3
+			trait = theologian
+		}
+		mult_modifier = {
+			factor = 1.2
+			trait = celibate
+		}
+		mult_modifier = {
+			factor = 1.2
+			trait = diligent
+		}
+		mult_modifier = {
+			factor = 1.1
+			trait = chaste
+		}
+		mult_modifier = {
+			factor = 1.1
+			trait = temperate
+		}
+		mult_modifier = {
+			factor = 1.1
+			trait = charitable
+		}
+		mult_modifier = {
+			factor = 1.1
+			trait = kind
+		}
+		mult_modifier = {
+			factor = 1.1
+			trait = patient
+		}
+		mult_modifier = {
+			factor = 1.1
+			trait = humble
+		}
+		mult_modifier = {
+			factor = 1.1
+			trait = honest
+		}
+		mult_modifier = {
+			factor = 1.1
+			trait = erudite
+		}
+		mult_modifier = {
+			factor = 1.1
+			trait = pilgrim
+		}
+	}
+	startup_populate = {
+		trigger = {
+			always = no
+		}
+	}
+}

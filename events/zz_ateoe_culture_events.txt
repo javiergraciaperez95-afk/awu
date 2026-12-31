@@ -1,0 +1,2282 @@
+# ATEO Expanded - culture flavour and mechanics (zz_ateoe_culture_*).
+# Blocks of ten ids per culture group: x1 x2 = decision chain, x3 = random flavour (ateoe_culture_pulse list in
+# common/on_actions/zz_ateoe_culture_on_actions.txt). Groups: 1 han 2 japonic 3 korean 4 viet 5 tai 6 khmer 7 burmese
+# 8 malay/nusantaran 9 philippine 10 tibetan 11 mongol/turkic/tungusic 12 papuan/melanesian 13 creole.
+# 200-205 cultural integration (ruler governs another culture group). 300-304 Keepers of the Old Tongue.
+# Everything is keyed on culture_group or culture, never on character ids, so it works in a random world.
+namespace = ateoe_culture
+# han: The Genealogists Arrive
+character_event = {
+	id = ateoe_culture.11
+	title = ateoe_cu_11_title
+	desc = ateoe_cu_11_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_11_a
+		prestige = 80
+		add_character_modifier = { name = ateoe_cu_han_august_lineage years = 15 }
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.12 days = 200 random = 30 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_11_b
+		prestige = 10
+		add_character_modifier = { name = ateoe_cu_han_honest_book years = 15 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_11_c
+		scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		prestige = -10
+		ai_chance = { factor = 0.5 }
+	}
+}
+# han: The Cousin Who Was Left Out
+character_event = {
+	id = ateoe_culture.12
+	title = ateoe_cu_12_title
+	desc = ateoe_cu_12_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_12_a
+		prestige = -10
+		add_character_modifier = { name = ateoe_cu_han_honest_book years = 8 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_12_b
+		prestige = 20
+		add_character_modifier = { name = ateoe_cu_han_bitter_cousin years = 10 }
+		ai_chance = { factor = 0.5 }
+	}
+}
+# han: random - The Cook from the Drowned Capital
+character_event = {
+	id = ateoe_culture.13
+	only_rulers = yes
+	title = ateoe_cu_13_title
+	desc = ateoe_cu_13_desc
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		culture_group = han
+		NOT = { culture = macanese }
+		NOT = { culture = hong_konger }
+		is_landed = yes
+		NOT = { has_character_modifier = ateoe_cu_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_cu_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_cu_13_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 60 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -60 }
+		prestige = 40
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_13_b
+		add_character_modifier = { name = ateoe_cu_han_banquet_cook years = 8 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_13_c
+		wealth = 10
+		ai_chance = { factor = 0.5 }
+	}
+}
+# jp: The Tournament of the Masterless
+character_event = {
+	id = ateoe_culture.21
+	title = ateoe_cu_21_title
+	desc = ateoe_cu_21_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_21_a
+		random_list = {
+			60 = {
+				prestige = 60
+				hidden_tooltip = {
+					character_event = { id = ateoe_culture.22 days = 20 random = 30 }
+				}
+			}
+			40 = {
+				prestige = -10
+				add_character_modifier = { name = ateoe_cu_jp_blood_feud years = 5 }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_21_b
+		prestige = 25
+		add_character_modifier = { name = ateoe_cu_jp_bokken_fame years = 8 }
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.22 days = 20 random = 30 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_21_c
+		prestige = 15
+		add_character_modifier = { name = ateoe_cu_jp_bokken_fame years = 5 }
+		ai_chance = { factor = 0.7 }
+	}
+}
+# jp: The Champion Kneels
+character_event = {
+	id = ateoe_culture.22
+	title = ateoe_cu_22_title
+	desc = ateoe_cu_22_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_22_a
+		add_character_modifier = { name = ateoe_cu_jp_retainer years = 10 }
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_22_b
+		prestige = 40
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_22_c
+		piety = 10
+		prestige = 15
+		ai_chance = { factor = 0.7 }
+	}
+}
+# jp: random - The Float of Scrap
+character_event = {
+	id = ateoe_culture.23
+	only_rulers = yes
+	title = ateoe_cu_23_title
+	desc = ateoe_cu_23_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		culture_group = japonic
+		is_landed = yes
+		NOT = { has_character_modifier = ateoe_cu_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_cu_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_cu_23_a
+		trigger = {
+			scaled_wealth = { value = 0.08 min = 6 max = 50 }
+		}
+		scaled_wealth = { value = -0.08 min = -6 max = -50 }
+		prestige = 35
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_23_b
+		prestige = 15
+		add_character_modifier = { name = ateoe_cu_gift_fame years = 6 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_23_c
+		prestige = -15
+		ai_chance = { factor = 0.3 }
+	}
+}
+# kr: The Sand Ring
+character_event = {
+	id = ateoe_culture.31
+	title = ateoe_cu_31_title
+	desc = ateoe_cu_31_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_31_a
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 4 max = 30 }
+		}
+		scaled_wealth = { value = -0.05 min = -4 max = -30 }
+		prestige = 25
+		add_character_modifier = { name = ateoe_cu_kr_wrestlers years = 8 }
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.32 days = 30 random = 30 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_31_b
+		trigger = {
+			martial = 8
+		}
+		random_list = {
+			45 = {
+				prestige = 90
+				hidden_tooltip = {
+					character_event = { id = ateoe_culture.32 days = 30 random = 30 }
+				}
+			}
+			55 = {
+				prestige = -25
+			}
+		}
+		ai_chance = { factor = 0.6 }
+	}
+	option = {
+		name = ateoe_cu_31_c
+		piety = 10
+		prestige = 10
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.32 days = 30 random = 30 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+# kr: The Champion Asks a Favour
+character_event = {
+	id = ateoe_culture.32
+	title = ateoe_cu_32_title
+	desc = ateoe_cu_32_desc
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_32_a
+		add_character_modifier = { name = ateoe_cu_kr_house_guard years = 10 }
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_32_b
+		prestige = 15
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_32_c
+		piety = 5
+		wealth = -5
+		ai_chance = { factor = 0.5 }
+	}
+}
+# kr: random - Jars in the Cellar
+character_event = {
+	id = ateoe_culture.33
+	only_rulers = yes
+	title = ateoe_cu_33_title
+	desc = ateoe_cu_33_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		culture_group = korean
+		is_landed = yes
+		NOT = { has_character_modifier = ateoe_cu_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_cu_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_cu_33_a
+		random_list = {
+			70 = {
+				prestige = 50
+			}
+			30 = {
+				health = -1
+				prestige = 10
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_33_b
+		piety = 15
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_33_c
+		wealth = 40
+		prestige = -10
+		ai_chance = { factor = 0.7 }
+	}
+}
+# vn: The New Year Table
+character_event = {
+	id = ateoe_culture.41
+	title = ateoe_cu_41_title
+	desc = ateoe_cu_41_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_41_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 120 }
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -120 }
+		prestige = 30
+		add_character_modifier = { name = ateoe_cu_vn_family_table years = 5 }
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.42 days = 40 random = 30 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_41_b
+		trigger = {
+			scaled_wealth = { value = 0.08 min = 6 max = 50 }
+		}
+		scaled_wealth = { value = -0.08 min = -6 max = -50 }
+		prestige = 15
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.42 days = 40 random = 30 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_41_c
+		piety = 10
+		ai_chance = { factor = 0.7 }
+	}
+}
+# vn: The Elder With a Grievance
+character_event = {
+	id = ateoe_culture.42
+	title = ateoe_cu_42_title
+	desc = ateoe_cu_42_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_42_a
+		prestige = 20
+		piety = 10
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_42_b
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 70 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -70 }
+		prestige = 25
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_42_c
+		prestige = -15
+		ai_chance = { factor = 0.3 }
+	}
+}
+# vn: random - The Puppets on the Flooded Pond
+character_event = {
+	id = ateoe_culture.43
+	only_rulers = yes
+	title = ateoe_cu_43_title
+	desc = ateoe_cu_43_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		culture_group = viet
+		is_landed = yes
+		NOT = { has_character_modifier = ateoe_cu_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_cu_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_cu_43_a
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 4 max = 30 }
+		}
+		scaled_wealth = { value = -0.05 min = -4 max = -30 }
+		prestige = 40
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_43_b
+		prestige = 10
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_43_c
+		prestige = -25
+		add_character_modifier = { name = ateoe_cu_sour_crowd years = 5 }
+		ai_chance = { factor = 0.2 }
+	}
+}
+# th: The Ring of Rope
+character_event = {
+	id = ateoe_culture.51
+	title = ateoe_cu_51_title
+	desc = ateoe_cu_51_desc
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_51_a
+		random_list = {
+			50 = {
+				prestige = 60
+				hidden_tooltip = {
+					character_event = { id = ateoe_culture.52 days = 30 random = 30 }
+				}
+			}
+			50 = {
+				prestige = 10
+				hidden_tooltip = {
+					character_event = { id = ateoe_culture.52 days = 30 random = 30 }
+				}
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_51_b
+		prestige = 25
+		add_character_modifier = { name = ateoe_cu_th_ring_fame years = 8 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_51_c
+		wealth = 30
+		prestige = -10
+		ai_chance = { factor = 0.6 }
+	}
+}
+# th: The Master From the Hills
+character_event = {
+	id = ateoe_culture.52
+	title = ateoe_cu_52_title
+	desc = ateoe_cu_52_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_52_a
+		trigger = {
+			scaled_wealth = { value = 0.08 min = 6 max = 50 }
+		}
+		scaled_wealth = { value = -0.08 min = -6 max = -50 }
+		add_character_modifier = { name = ateoe_cu_th_instructor years = 10 }
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_52_b
+		prestige = 20
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+# th: random - The Floating Market
+character_event = {
+	id = ateoe_culture.53
+	only_rulers = yes
+	title = ateoe_cu_53_title
+	desc = ateoe_cu_53_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		OR = {
+			culture_group = southwest_tai
+			culture_group = north_tai
+		}
+		is_landed = yes
+		NOT = { has_character_modifier = ateoe_cu_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_cu_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_cu_53_a
+		wealth = 30
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_53_b
+		prestige = 25
+		wealth = -5
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_53_c
+		wealth = 50
+		prestige = -20
+		ai_chance = { factor = 0.5 }
+	}
+}
+# km: Baskets and Carrying Poles
+character_event = {
+	id = ateoe_culture.61
+	title = ateoe_cu_61_title
+	desc = ateoe_cu_61_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_61_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 150 }
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -150 }
+		prestige = 40
+		capital_scope = {
+			add_province_modifier = { name = ateoe_cu_km_baray years = 20 }
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.62 days = 120 random = 30 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_61_b
+		trigger = {
+			scaled_wealth = { value = 0.08 min = 6 max = 60 }
+		}
+		scaled_wealth = { value = -0.08 min = -6 max = -60 }
+		prestige = 15
+		capital_scope = {
+			add_province_modifier = { name = ateoe_cu_km_baray_small years = 10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_61_c
+		prestige = 20
+		capital_scope = {
+			add_province_modifier = { name = ateoe_cu_km_baray_small years = 10 }
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.62 days = 120 random = 30 }
+		}
+		ai_chance = { factor = 0.8 }
+	}
+}
+# km: A Hall Beneath the Silt
+character_event = {
+	id = ateoe_culture.62
+	title = ateoe_cu_62_title
+	desc = ateoe_cu_62_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_62_a
+		wealth = 50
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_62_b
+		prestige = 45
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_62_c
+		piety = 10
+		ai_chance = { factor = 0.5 }
+	}
+}
+# km: random - The Fish Season of the Great Lake
+character_event = {
+	id = ateoe_culture.63
+	only_rulers = yes
+	title = ateoe_cu_63_title
+	desc = ateoe_cu_63_desc
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		culture_group = cambodian
+		is_landed = yes
+		NOT = { has_character_modifier = ateoe_cu_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_cu_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_cu_63_a
+		wealth = 40
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_63_b
+		prestige = 35
+		piety = 10
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_63_c
+		wealth = 20
+		prestige = 15
+		ai_chance = { factor = 1 }
+	}
+}
+# bm: Water in the Hot Season
+character_event = {
+	id = ateoe_culture.71
+	title = ateoe_cu_71_title
+	desc = ateoe_cu_71_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_71_a
+		prestige = 25
+		add_character_modifier = { name = ateoe_cu_bm_water_festival years = 5 }
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.72 days = 20 random = 30 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_71_b
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 70 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -70 }
+		piety = 15
+		prestige = 15
+		add_character_modifier = { name = ateoe_cu_bm_water_festival years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_71_c
+		piety = 10
+		ai_chance = { factor = 0.6 }
+	}
+}
+# bm: The Song That Cut Too Deep
+character_event = {
+	id = ateoe_culture.72
+	title = ateoe_cu_72_title
+	desc = ateoe_cu_72_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_72_a
+		prestige = 30
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_72_b
+		prestige = -25
+		ai_chance = { factor = 0.2 }
+	}
+	option = {
+		name = ateoe_cu_72_c
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 4 max = 40 }
+		}
+		scaled_wealth = { value = -0.05 min = -4 max = -40 }
+		prestige = 20
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+}
+# bm: random - The Lacquer Master of the Old Quarter
+character_event = {
+	id = ateoe_culture.73
+	only_rulers = yes
+	title = ateoe_cu_73_title
+	desc = ateoe_cu_73_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		culture_group = burmic
+		is_landed = yes
+		NOT = { has_character_modifier = ateoe_cu_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_cu_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_cu_73_a
+		trigger = {
+			scaled_wealth = { value = 0.08 min = 6 max = 50 }
+		}
+		scaled_wealth = { value = -0.08 min = -6 max = -50 }
+		prestige = 40
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_73_b
+		wealth = -5
+		add_character_modifier = { name = ateoe_cu_gift_fame years = 6 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_73_c
+		prestige = 5
+		ai_chance = { factor = 0.7 }
+	}
+}
+# my: The Young Men Depart
+character_event = {
+	id = ateoe_culture.81
+	title = ateoe_cu_81_title
+	desc = ateoe_cu_81_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_81_a
+		add_character_modifier = { name = ateoe_cu_my_trade_ties years = 8 }
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.82 days = 365 random = 120 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_81_b
+		prestige = 15
+		add_character_modifier = { name = ateoe_cu_my_merantau_wisdom years = 8 }
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.82 days = 365 random = 120 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_81_c
+		piety = 10
+		ai_chance = { factor = 0.5 }
+	}
+}
+# my: The Merantau Returns
+character_event = {
+	id = ateoe_culture.82
+	title = ateoe_cu_82_title
+	desc = ateoe_cu_82_desc
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_82_a
+		prestige = 25
+		add_character_modifier = { name = ateoe_cu_gift_fame years = 6 }
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_82_b
+		wealth = 40
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_82_c
+		prestige = 15
+		piety = 10
+		ai_chance = { factor = 1 }
+	}
+}
+# my: random - The Pantun Duel
+character_event = {
+	id = ateoe_culture.83
+	only_rulers = yes
+	title = ateoe_cu_83_title
+	desc = ateoe_cu_83_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		OR = {
+			culture_group = malayan
+			culture_group = nusantaran
+			culture_group = sulawesi
+		}
+		NOT = { culture = singaporean }
+		is_landed = yes
+		NOT = { has_character_modifier = ateoe_cu_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_cu_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_cu_83_a
+		random_list = {
+			50 = {
+				prestige = 60
+			}
+			50 = {
+				prestige = 10
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_83_b
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 4 max = 40 }
+		}
+		scaled_wealth = { value = -0.05 min = -4 max = -40 }
+		prestige = 30
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_83_c
+		prestige = 5
+		ai_chance = { factor = 0.7 }
+	}
+}
+# ph: The Hut on Their Shoulders
+character_event = {
+	id = ateoe_culture.91
+	title = ateoe_cu_91_title
+	desc = ateoe_cu_91_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_91_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 70 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -70 }
+		prestige = 30
+		add_character_modifier = { name = ateoe_cu_ph_bayanihan_spirit years = 8 }
+		capital_scope = {
+			add_province_modifier = { name = ateoe_cu_ph_bayanihan_road years = 10 }
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.92 days = 30 random = 30 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_91_b
+		prestige = 25
+		piety = 10
+		add_character_modifier = { name = ateoe_cu_ph_bayanihan_spirit years = 8 }
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.92 days = 30 random = 30 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_91_c
+		prestige = 5
+		ai_chance = { factor = 0.5 }
+	}
+}
+# ph: The Meal at the End
+character_event = {
+	id = ateoe_culture.92
+	title = ateoe_cu_92_title
+	desc = ateoe_cu_92_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_92_a
+		prestige = 25
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_92_b
+		prestige = 15
+		piety = 15
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_92_c
+		prestige = -10
+		ai_chance = { factor = 0.2 }
+	}
+}
+# ph: random - The Jeepney Painter
+character_event = {
+	id = ateoe_culture.93
+	only_rulers = yes
+	title = ateoe_cu_93_title
+	desc = ateoe_cu_93_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		culture_group = philippine
+		NOT = { culture = chavacano }
+		NOT = { culture = balikbayan }
+		is_landed = yes
+		NOT = { has_character_modifier = ateoe_cu_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_cu_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_cu_93_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 70 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -70 }
+		prestige = 35
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_93_b
+		prestige = 20
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_93_c
+		wealth = 25
+		ai_chance = { factor = 0.7 }
+	}
+}
+# tb: Scarves on the High Pasture
+character_event = {
+	id = ateoe_culture.101
+	title = ateoe_cu_101_title
+	desc = ateoe_cu_101_desc
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_101_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 70 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -70 }
+		prestige = 30
+		add_character_modifier = { name = ateoe_cu_tb_horse_festival years = 8 }
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.102 days = 30 random = 30 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_101_b
+		prestige = 20
+		prestige = 15
+		add_character_modifier = { name = ateoe_cu_jp_bokken_fame years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_101_c
+		wealth = 40
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+# tb: The Gift of a Mountain Pony
+character_event = {
+	id = ateoe_culture.102
+	title = ateoe_cu_102_title
+	desc = ateoe_cu_102_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_102_a
+		add_character_modifier = { name = ateoe_cu_tb_mountain_pony years = 10 }
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_102_b
+		prestige = 20
+		add_character_modifier = { name = ateoe_cu_sour_crowd years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_102_c
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		prestige = 25
+		ai_chance = { factor = 0.8 }
+	}
+}
+# tb: random - The Salt Caravan
+character_event = {
+	id = ateoe_culture.103
+	only_rulers = yes
+	title = ateoe_cu_103_title
+	desc = ateoe_cu_103_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		culture_group = tibetan
+		is_landed = yes
+		NOT = { has_character_modifier = ateoe_cu_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_cu_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_cu_103_a
+		trigger = {
+			scaled_wealth = { value = 0.03 min = 3 max = 20 }
+		}
+		scaled_wealth = { value = -0.03 min = -3 max = -20 }
+		prestige = 25
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_103_b
+		prestige = 15
+		wealth = -5
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_103_c
+		wealth = 40
+		prestige = -10
+		ai_chance = { factor = 0.7 }
+	}
+}
+# mn: The Three Manly Games
+character_event = {
+	id = ateoe_culture.111
+	title = ateoe_cu_111_title
+	desc = ateoe_cu_111_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_111_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 15 max = 120 }
+		}
+		scaled_wealth = { value = -0.2 min = -15 max = -120 }
+		prestige = 40
+		add_character_modifier = { name = ateoe_cu_mn_naadam years = 8 }
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.112 days = 20 random = 30 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_111_b
+		prestige = 20
+		prestige = 15
+		add_character_modifier = { name = ateoe_cu_jp_bokken_fame years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_111_c
+		prestige = 10
+		ai_chance = { factor = 0.7 }
+	}
+}
+# mn: A Grudge on the Field
+character_event = {
+	id = ateoe_culture.112
+	title = ateoe_cu_112_title
+	desc = ateoe_cu_112_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_112_a
+		prestige = 25
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_112_b
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 70 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -70 }
+		piety = 10
+		prestige = 20
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_112_c
+		prestige = -15
+		wealth = 20
+		ai_chance = { factor = 0.4 }
+	}
+}
+# mn: random - The Winter That Kills Cattle
+character_event = {
+	id = ateoe_culture.113
+	only_rulers = yes
+	title = ateoe_cu_113_title
+	desc = ateoe_cu_113_desc
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		OR = {
+			culture_group = mongol
+			culture_group = turkic
+			culture_group = sibero_turkic
+			culture_group = tungusic
+		}
+		is_landed = yes
+		NOT = { has_character_modifier = ateoe_cu_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_cu_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_cu_113_a
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		prestige = 35
+		piety = 10
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_113_b
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 70 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -70 }
+		prestige = 15
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_113_c
+		prestige = -20
+		wealth = 20
+		ai_chance = { factor = 0.4 }
+	}
+}
+# pg: Pigs, Shells and Plumes
+character_event = {
+	id = ateoe_culture.121
+	title = ateoe_cu_121_title
+	desc = ateoe_cu_121_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_121_a
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 20 max = 180 }
+		}
+		scaled_wealth = { value = -0.25 min = -20 max = -180 }
+		prestige = 70
+		add_character_modifier = { name = ateoe_cu_pg_big_man years = 10 }
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.122 days = 180 random = 60 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_121_b
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 70 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -70 }
+		prestige = 25
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.122 days = 180 random = 60 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_121_c
+		wealth = 40
+		prestige = -15
+		add_character_modifier = { name = ateoe_cu_pg_debts years = 8 }
+		ai_chance = { factor = 0.6 }
+	}
+}
+# pg: The Return Gift
+character_event = {
+	id = ateoe_culture.122
+	title = ateoe_cu_122_title
+	desc = ateoe_cu_122_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_122_a
+		prestige = 20
+		wealth = 30
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_122_b
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		prestige = 45
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_122_c
+		prestige = -10
+		piety = 5
+		ai_chance = { factor = 0.4 }
+	}
+}
+# pg: random - The Plane in the Jungle
+character_event = {
+	id = ateoe_culture.123
+	only_rulers = yes
+	title = ateoe_cu_123_title
+	desc = ateoe_cu_123_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		OR = {
+			culture_group = papuan
+			culture_group = melanesian
+		}
+		is_landed = yes
+		NOT = { has_character_modifier = ateoe_cu_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_cu_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_cu_123_a
+		wealth = 40
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_123_b
+		prestige = 30
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_123_c
+		prestige = 10
+		wealth = -5
+		ai_chance = { factor = 1 }
+	}
+}
+# cr: The Fair of Mingled Tongues
+character_event = {
+	id = ateoe_culture.131
+	title = ateoe_cu_131_title
+	desc = ateoe_cu_131_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_131_a
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		prestige = 30
+		add_character_modifier = { name = ateoe_cu_cr_patois_fair years = 8 }
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.132 days = 30 random = 30 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_131_b
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 70 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -70 }
+		prestige = 20
+		add_character_modifier = { name = ateoe_cu_cr_lexicon years = 12 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_131_c
+		prestige = 5
+		ai_chance = { factor = 0.6 }
+	}
+}
+# cr: The Dish Without a Name
+character_event = {
+	id = ateoe_culture.132
+	title = ateoe_cu_132_title
+	desc = ateoe_cu_132_desc
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_132_a
+		prestige = 30
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_132_b
+		prestige = 15
+		wealth = 15
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_132_c
+		piety = 5
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+}
+# cr: random - The Flag in the Attic
+character_event = {
+	id = ateoe_culture.133
+	only_rulers = yes
+	title = ateoe_cu_133_title
+	desc = ateoe_cu_133_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		OR = {
+			culture = macanese
+			culture = hong_konger
+			culture = chavacano
+			culture = balikbayan
+			culture = singaporean
+			culture = portuguese
+			culture = ozlander
+			culture = strine
+			culture = yankee
+		}
+		is_landed = yes
+		NOT = { has_character_modifier = ateoe_cu_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_cu_event_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_cu_133_a
+		prestige = 25
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_133_b
+		prestige = 15
+		piety = 5
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_133_c
+		prestige = -5
+		ai_chance = { factor = 0.3 }
+	}
+}
+# Integration: a ruler governs provinces of another culture group (random, yearly pulse)
+character_event = {
+	id = ateoe_culture.200
+	only_rulers = yes
+	title = ateoe_cu_200_title
+	desc = ateoe_cu_200_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		is_landed = yes
+		any_realm_province = {
+			NOT = { culture_group = ROOT }
+			NOT = { has_province_modifier = ateoe_cu_tolerated }
+			NOT = { has_province_modifier = ateoe_cu_assimilation_drive }
+			NOT = { has_province_modifier = ateoe_cu_shared_customs }
+		}
+		NOT = { has_character_modifier = ateoe_cu_integ_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_cu_integ_cd years = 8 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+		random_realm_province = {
+			limit = {
+				NOT = { culture_group = ROOT }
+				NOT = { has_province_modifier = ateoe_cu_tolerated }
+				NOT = { has_province_modifier = ateoe_cu_assimilation_drive }
+				NOT = { has_province_modifier = ateoe_cu_shared_customs }
+			}
+			save_event_target_as = ateoe_cu_foreign_prov
+		}
+	}
+	option = {
+		name = ateoe_cu_200_a
+		prestige = 10
+		event_target:ateoe_cu_foreign_prov = {
+			add_province_modifier = { name = ateoe_cu_tolerated years = 15 }
+		}
+		any_vassal = {
+			limit = { NOT = { culture_group = ROOT } }
+			opinion = { who = ROOT modifier = ateoe_cu_op_honoured }
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.202 days = 700 random = 120 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_200_b
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		event_target:ateoe_cu_foreign_prov = {
+			add_province_modifier = { name = ateoe_cu_assimilation_drive years = 6 }
+		}
+		any_vassal = {
+			limit = { NOT = { culture_group = ROOT } }
+			opinion = { who = ROOT modifier = ateoe_cu_op_slighted }
+		}
+		hidden_tooltip = {
+			random_list = {
+				60 = { character_event = { id = ateoe_culture.201 days = 1800 random = 200 } }
+				40 = { character_event = { id = ateoe_culture.204 days = 1000 random = 200 } }
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_200_c
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 70 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -70 }
+		prestige = 15
+		add_character_modifier = { name = ateoe_cu_syncretic_court years = 15 }
+		event_target:ateoe_cu_foreign_prov = {
+			add_province_modifier = { name = ateoe_cu_shared_customs years = 15 }
+		}
+		any_vassal = {
+			limit = { NOT = { culture_group = ROOT } }
+			opinion = { who = ROOT modifier = ateoe_cu_op_honoured }
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.203 days = 1000 random = 120 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+# Integration: the assimilation drive succeeds
+character_event = {
+	id = ateoe_culture.201
+	title = ateoe_cu_201_title
+	desc = ateoe_cu_201_desc
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_cu_assimilation_drive }
+			remove_province_modifier = ateoe_cu_assimilation_drive
+			culture = ROOT
+		}
+	}
+	option = {
+		name = ateoe_cu_201_a
+		prestige = 30
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_201_b
+		prestige = 10
+		piety = 10
+		any_vassal = {
+			limit = { NOT = { culture_group = ROOT } }
+			opinion = { who = ROOT modifier = ateoe_cu_op_honoured }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+# Integration: tolerance bears fruit (festival)
+character_event = {
+	id = ateoe_culture.202
+	title = ateoe_cu_202_title
+	desc = ateoe_cu_202_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_202_a
+		prestige = 25
+		any_vassal = {
+			limit = { NOT = { culture_group = ROOT } }
+			opinion = { who = ROOT modifier = ateoe_cu_op_honoured }
+		}
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.205 days = 60 random = 30 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_202_b
+		wealth = 40
+		prestige = -10
+		ai_chance = { factor = 0.6 }
+	}
+	option = {
+		name = ateoe_cu_202_c
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 4 max = 40 }
+		}
+		scaled_wealth = { value = -0.05 min = -4 max = -40 }
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+}
+# Integration: customs mingle at court
+character_event = {
+	id = ateoe_culture.203
+	title = ateoe_cu_203_title
+	desc = ateoe_cu_203_desc
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_203_a
+		prestige = 30
+		add_character_modifier = { name = ateoe_cu_syncretic_court years = 10 }
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_203_b
+		piety = 10
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+# Integration: the assimilation drive fails
+character_event = {
+	id = ateoe_culture.204
+	title = ateoe_cu_204_title
+	desc = ateoe_cu_204_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_war
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	immediate = {
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_cu_assimilation_drive }
+			remove_province_modifier = ateoe_cu_assimilation_drive
+			add_province_modifier = { name = ateoe_cu_assimilated_scars years = 5 }
+		}
+	}
+	option = {
+		name = ateoe_cu_204_a
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		prestige = 10
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_cu_assimilated_scars }
+			remove_province_modifier = ateoe_cu_assimilated_scars
+			add_province_modifier = { name = ateoe_cu_tolerated years = 10 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_204_b
+		prestige = -20
+		any_vassal = {
+			limit = { NOT = { culture_group = ROOT } }
+			opinion = { who = ROOT modifier = ateoe_cu_op_slighted }
+		}
+		ai_chance = { factor = 0.5 }
+	}
+	option = {
+		name = ateoe_cu_204_c
+		prestige = -10
+		random_realm_province = {
+			limit = { has_province_modifier = ateoe_cu_assimilated_scars }
+			add_province_modifier = { name = ateoe_cu_tolerated years = 10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+# Integration: a bridge marriage between the peoples
+character_event = {
+	id = ateoe_culture.205
+	title = ateoe_cu_205_title
+	desc = ateoe_cu_205_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_205_a
+		trigger = {
+			scaled_wealth = { value = 0.05 min = 4 max = 40 }
+		}
+		scaled_wealth = { value = -0.05 min = -4 max = -40 }
+		prestige = 25
+		any_vassal = {
+			limit = { NOT = { culture_group = ROOT } }
+			opinion = { who = ROOT modifier = ateoe_cu_op_honoured }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_205_b
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+}
+# Keepers of the Old Tongue: random intro, the old speech and writing of this culture
+character_event = {
+	id = ateoe_culture.300
+	title = ateoe_cu_300_title
+	desc = ateoe_cu_300_desc
+	desc = {
+		trigger = {
+			culture_group = han
+			NOT = { culture = macanese }
+			NOT = { culture = hong_konger }
+		}
+		text = ateoe_cu_300_han
+	}
+	desc = {
+		trigger = {
+			culture_group = japonic
+		}
+		text = ateoe_cu_300_jp
+	}
+	desc = {
+		trigger = {
+			culture_group = korean
+		}
+		text = ateoe_cu_300_kr
+	}
+	desc = {
+		trigger = {
+			culture_group = viet
+		}
+		text = ateoe_cu_300_vn
+	}
+	desc = {
+		trigger = {
+			OR = {
+				culture_group = southwest_tai
+				culture_group = north_tai
+			}
+		}
+		text = ateoe_cu_300_th
+	}
+	desc = {
+		trigger = {
+			culture_group = cambodian
+		}
+		text = ateoe_cu_300_km
+	}
+	desc = {
+		trigger = {
+			culture_group = burmic
+		}
+		text = ateoe_cu_300_bm
+	}
+	desc = {
+		trigger = {
+			OR = {
+				culture_group = malayan
+				culture_group = nusantaran
+				culture_group = sulawesi
+			}
+			NOT = { culture = singaporean }
+		}
+		text = ateoe_cu_300_my
+	}
+	desc = {
+		trigger = {
+			culture_group = philippine
+			NOT = { culture = chavacano }
+			NOT = { culture = balikbayan }
+		}
+		text = ateoe_cu_300_ph
+	}
+	desc = {
+		trigger = {
+			culture_group = tibetan
+		}
+		text = ateoe_cu_300_tb
+	}
+	desc = {
+		trigger = {
+			OR = {
+				culture_group = mongol
+				culture_group = turkic
+				culture_group = sibero_turkic
+				culture_group = tungusic
+			}
+		}
+		text = ateoe_cu_300_mn
+	}
+	desc = {
+		trigger = {
+			OR = {
+				culture_group = papuan
+				culture_group = melanesian
+			}
+		}
+		text = ateoe_cu_300_pg
+	}
+	desc = {
+		trigger = {
+			OR = {
+				culture = macanese
+				culture = hong_konger
+				culture = chavacano
+				culture = balikbayan
+				culture = singaporean
+				culture = portuguese
+				culture = ozlander
+				culture = strine
+				culture = yankee
+			}
+		}
+		text = ateoe_cu_300_cr
+	}
+	desc = {
+		trigger = {
+			NOT = {
+				OR = {
+					AND = {
+						culture_group = han
+						NOT = { culture = macanese }
+						NOT = { culture = hong_konger }
+					}
+					AND = {
+						culture_group = japonic
+					}
+					AND = {
+						culture_group = korean
+					}
+					AND = {
+						culture_group = viet
+					}
+					AND = {
+						OR = {
+							culture_group = southwest_tai
+							culture_group = north_tai
+						}
+					}
+					AND = {
+						culture_group = cambodian
+					}
+					AND = {
+						culture_group = burmic
+					}
+					AND = {
+						OR = {
+							culture_group = malayan
+							culture_group = nusantaran
+							culture_group = sulawesi
+						}
+						NOT = { culture = singaporean }
+					}
+					AND = {
+						culture_group = philippine
+						NOT = { culture = chavacano }
+						NOT = { culture = balikbayan }
+					}
+					AND = {
+						culture_group = tibetan
+					}
+					AND = {
+						OR = {
+							culture_group = mongol
+							culture_group = turkic
+							culture_group = sibero_turkic
+							culture_group = tungusic
+						}
+					}
+					AND = {
+						OR = {
+							culture_group = papuan
+							culture_group = melanesian
+						}
+					}
+					AND = {
+						OR = {
+							culture = macanese
+							culture = hong_konger
+							culture = chavacano
+							culture = balikbayan
+							culture = singaporean
+							culture = portuguese
+							culture = ozlander
+							culture = strine
+							culture = yankee
+						}
+					}
+				}
+			}
+		}
+		text = ateoe_cu_300_other
+	}
+	picture = GFX_evt_ateoe_c2_culture_feast
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		is_landed = yes
+		NOT = { has_character_modifier = ateoe_cu_tongue_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_cu_tongue_cd years = 10 hidden = yes }
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+	option = {
+		name = ateoe_cu_300_a
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 10 max = 90 }
+		}
+		scaled_wealth = { value = -0.12 min = -10 max = -90 }
+		add_character_modifier = { name = ateoe_cu_tongue_school years = 10 }
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.301 days = 180 random = 60 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_300_b
+		trigger = {
+			scaled_wealth = { value = 0.08 min = 6 max = 60 }
+		}
+		scaled_wealth = { value = -0.08 min = -6 max = -60 }
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.302 days = 120 random = 40 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_300_c
+		piety = 5
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.303 days = 90 random = 40 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_300_d
+		prestige = -5
+		ai_chance = { factor = 0.3 }
+	}
+}
+# Keepers of the Old Tongue: a student of the old words
+character_event = {
+	id = ateoe_culture.301
+	title = ateoe_cu_301_title
+	desc = ateoe_cu_301_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_301_a
+		trigger = {
+			any_courtier = {
+				is_adult = yes
+				NOT = { trait = ateoe_cu_tongue_keeper }
+			}
+		}
+		random_courtier = {
+			limit = {
+				is_adult = yes
+				NOT = { trait = ateoe_cu_tongue_keeper }
+			}
+			add_trait = ateoe_cu_tongue_keeper
+		}
+		prestige = 20
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.304 days = 1000 random = 120 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_301_b
+		trigger = {
+			NOT = { trait = ateoe_cu_tongue_keeper }
+		}
+		add_trait = ateoe_cu_tongue_keeper
+		prestige = 10
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.304 days = 1000 random = 120 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_301_c
+		trigger = {
+			scaled_wealth = { value = 0.03 min = 3 max = 20 }
+		}
+		scaled_wealth = { value = -0.03 min = -3 max = -20 }
+		prestige = 15
+		ai_chance = { factor = 1 }
+	}
+}
+# Keepers of the Old Tongue: what the stone said
+character_event = {
+	id = ateoe_culture.302
+	title = ateoe_cu_302_title
+	desc = ateoe_cu_302_desc
+	picture = GFX_evt_ateoe_c2_powers_treaty
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_302_a
+		random_list = {
+			55 = {
+				prestige = 50
+				add_character_modifier = { name = ateoe_cu_old_words years = 12 }
+			}
+			45 = {
+				prestige = -20
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_302_b
+		prestige = 10
+		piety = 5
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_302_c
+		prestige = 15
+		ai_chance = { factor = 0.5 }
+	}
+}
+# Keepers of the Old Tongue: the last native speaker
+character_event = {
+	id = ateoe_culture.303
+	title = ateoe_cu_303_title
+	desc = ateoe_cu_303_desc
+	picture = GFX_evt_ateoe_c2_lantern_night
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = ateoe_cu_303_a
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 8 max = 70 }
+		}
+		scaled_wealth = { value = -0.1 min = -8 max = -70 }
+		prestige = 25
+		add_character_modifier = { name = ateoe_cu_tongue_school years = 10 }
+		hidden_tooltip = {
+			character_event = { id = ateoe_culture.304 days = 900 random = 120 }
+		}
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_303_b
+		prestige = 15
+		piety = 10
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_303_c
+		prestige = -10
+		ai_chance = { factor = 0.2 }
+	}
+}
+# Keepers of the Old Tongue: the lexicon is finished
+character_event = {
+	id = ateoe_culture.304
+	title = ateoe_cu_304_title
+	desc = ateoe_cu_304_desc
+	picture = GFX_evt_ateoe_c2_tide_harbor
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+	trigger = {
+		is_landed = yes
+		OR = {
+			trait = ateoe_cu_tongue_keeper
+			any_courtier = { trait = ateoe_cu_tongue_keeper }
+			has_character_modifier = ateoe_cu_tongue_school
+		}
+	}
+	option = {
+		name = ateoe_cu_304_a
+		trigger = {
+			scaled_wealth = { value = 0.12 min = 10 max = 90 }
+		}
+		scaled_wealth = { value = -0.12 min = -10 max = -90 }
+		prestige = 30
+		add_character_modifier = { name = ateoe_cu_old_words years = 20 }
+		ai_chance = { factor = 1.5 }
+	}
+	option = {
+		name = ateoe_cu_304_b
+		prestige = 40
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_cu_304_c
+		prestige = 20
+		ai_chance = { factor = 0.8 }
+	}
+}

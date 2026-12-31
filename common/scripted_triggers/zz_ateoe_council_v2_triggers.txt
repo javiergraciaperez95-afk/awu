@@ -1,0 +1,474 @@
+# ============================================================================
+# A World Unmade- Conclave Council V2 Scripted Triggers
+# Centralizes government-family hooks, institutional office detection,
+# corporate voting rules, and scripted tally quorum checks.
+# ============================================================================
+
+# --- 1. Government Family Triggers (14 Mutually Exclusive Row-6 Pairs) ---
+ateoe_cncl_gov_ritsuryo = {
+	government = ritsuryo_government
+}
+
+ateoe_cncl_gov_bakuhan = {
+	government = bakuhan_government
+}
+
+ateoe_cncl_gov_vanguard = {
+	government = vanguard_party_government
+}
+
+ateoe_cncl_gov_syndicate = {
+	government = industrial_syndicate_government
+}
+
+ateoe_cncl_gov_five_yuan = {
+	government = five_yuan_republic_government
+}
+
+ateoe_cncl_gov_sarkari = {
+	government = sarkari_collectorate_government
+}
+
+ateoe_cncl_gov_raj = {
+	government = indian_raj_government
+}
+
+ateoe_cncl_gov_nusantara = {
+	OR = {
+		government = barangay_thalassocracy_government
+		government = malaysian_confederacy
+	}
+}
+
+ateoe_cncl_gov_voisko = {
+	government = cossack_voisko_government
+}
+
+ateoe_cncl_gov_frontier = {
+	government = frontier_assembly_government
+}
+
+ateoe_cncl_gov_sinic = {
+	OR = {
+		government = sinic_bureaucracy_government
+		government = chinese_mandate_government
+	}
+}
+
+ateoe_cncl_gov_mandala = {
+	OR = {
+		government = mandala_government
+		government = theocratic_feudal_government
+	}
+}
+
+ateoe_cncl_gov_islamic = {
+	OR = {
+		government = diwan_government
+		government = ghazi_government
+	}
+}
+
+ateoe_cncl_gov_steppe = {
+	OR = {
+		government = nomadic_government
+		government = nomadic_tribal_government
+	}
+}
+
+# --- 2. Unified Institutional Office Triggers (Honorary + Voter Seats) ---
+ateoe_is_kampaku_trigger = {
+	OR = {
+		has_minor_title = title_ateoe_kampaku
+		has_minor_title = title_ateoe_cncl_kampaku
+	}
+}
+
+ateoe_is_censor_trigger = {
+	OR = {
+		has_minor_title = title_ateoe_yushitai_censor
+		has_minor_title = title_ateoe_cncl_censor
+	}
+}
+
+ateoe_is_commissar_trigger = {
+	OR = {
+		has_minor_title = title_ateoe_commissar
+		has_minor_title = title_ateoe_cncl_commissar
+	}
+}
+
+ateoe_is_engineer_trigger = {
+	OR = {
+		has_minor_title = title_ateoe_combine_engineer
+		has_minor_title = title_ateoe_cncl_engineer
+	}
+}
+
+ateoe_is_collector_trigger = {
+	OR = {
+		has_minor_title = title_ateoe_district_collector
+		has_minor_title = title_ateoe_cncl_collector
+	}
+}
+
+ateoe_is_peshwa_or_resident_trigger = {
+	OR = {
+		has_minor_title = title_ateoe_political_resident
+		has_minor_title = title_ateoe_cncl_peshwa
+	}
+}
+
+ateoe_is_syahbandar_trigger = {
+	OR = {
+		has_minor_title = title_ateoe_syahbandar
+		has_minor_title = title_ateoe_cncl_syahbandar
+	}
+}
+
+ateoe_is_great_biy_trigger = {
+	OR = {
+		has_minor_title = title_ateoe_great_biy
+		has_minor_title = title_ateoe_cncl_great_biy
+	}
+}
+
+ateoe_is_starshyna_judge_trigger = {
+	has_minor_title = title_ateoe_starshyna_judge
+}
+
+ateoe_is_fono_speaker_trigger = {
+	has_minor_title = title_ateoe_fono_speaker
+}
+
+ateoe_is_mahamantri_trigger = {
+	has_minor_title = title_ateoe_mahamantri
+}
+
+ateoe_is_kalon_tripa_trigger = {
+	has_minor_title = title_ateoe_kalon_tripa
+}
+
+ateoe_holds_any_cncl_voter_seat = {
+	OR = {
+		has_minor_title = title_ateoe_cncl_kampaku
+		has_minor_title = title_ateoe_cncl_censor
+		has_minor_title = title_ateoe_cncl_commissar
+		has_minor_title = title_ateoe_cncl_engineer
+		has_minor_title = title_ateoe_cncl_collector
+		has_minor_title = title_ateoe_cncl_peshwa
+		has_minor_title = title_ateoe_cncl_syahbandar
+		has_minor_title = title_ateoe_cncl_great_biy
+		has_minor_title = title_ateoe_starshyna_judge
+		has_minor_title = title_ateoe_fono_speaker
+		has_minor_title = title_ateoe_mahamantri
+		has_minor_title = title_ateoe_kalon_tripa
+		has_minor_title = title_ateoe_gc_mandate_secretary
+		has_minor_title = title_ateoe_gc_mandate_eunuch
+		has_minor_title = title_ateoe_gc_sinic_intendant
+		has_minor_title = title_ateoe_gc_yuan_control
+		has_minor_title = title_ateoe_gc_yuan_exam
+		has_minor_title = title_ateoe_gc_yuan_judicial
+		has_minor_title = title_ateoe_gc_confed_delegate
+		has_minor_title = title_ateoe_gc_confed_chancellor
+		has_minor_title = title_ateoe_gc_warlord_dujun
+		has_minor_title = title_ateoe_gc_ritsuryo_sadaijin
+		has_minor_title = title_ateoe_gc_ritsuryo_udaijin
+		has_minor_title = title_ateoe_gc_bakuhan_roju
+		has_minor_title = title_ateoe_gc_bakuhan_ometsuke
+		has_minor_title = title_ateoe_gc_mandala_uparaja
+		has_minor_title = title_ateoe_gc_malay_sultan
+		has_minor_title = title_ateoe_gc_malay_bendahara
+		has_minor_title = title_ateoe_gc_barangay_datu
+		has_minor_title = title_ateoe_gc_emporium_prior
+		has_minor_title = title_ateoe_gc_kongsi_elder
+		has_minor_title = title_ateoe_gc_kongsi_kapitan
+		has_minor_title = title_ateoe_gc_tusi_adat
+		has_minor_title = title_ateoe_gc_tusi_peak
+		has_minor_title = title_ateoe_gc_wantok_partner
+		has_minor_title = title_ateoe_gc_vanguard_cadre
+		has_minor_title = title_ateoe_gc_vanguard_security
+		has_minor_title = title_ateoe_gc_syndicate_steward
+		has_minor_title = title_ateoe_gc_rail_dispatcher
+		has_minor_title = title_ateoe_gc_rail_superintendent
+		has_minor_title = title_ateoe_gc_hong_shareholder
+		has_minor_title = title_ateoe_gc_hong_banto
+		has_minor_title = title_ateoe_gc_commune_delegate
+		has_minor_title = title_ateoe_gc_civic_tribune
+		has_minor_title = title_ateoe_gc_civic_syndic
+		has_minor_title = title_ateoe_gc_civic_magistrate
+		has_minor_title = title_ateoe_gc_frontier_rep
+		has_minor_title = title_ateoe_gc_sarkari_commissioner
+		has_minor_title = title_ateoe_gc_raj_salute_prince
+		has_minor_title = title_ateoe_gc_ghazi_ucbey
+		has_minor_title = title_ateoe_gc_ghazi_qadi
+		has_minor_title = title_ateoe_gc_diwan_vizier
+		has_minor_title = title_ateoe_gc_diwan_qadi
+		has_minor_title = title_ateoe_gc_diwan_muhtasib
+		has_minor_title = title_ateoe_gc_tibet_monk_kalon
+		has_minor_title = title_ateoe_gc_tibet_lay_kalon
+		has_minor_title = title_ateoe_gc_sangha_warden
+		has_minor_title = title_ateoe_gc_sangha_general
+		has_minor_title = title_ateoe_gc_ceno_elder
+		has_minor_title = title_ateoe_gc_pirate_quartermaster
+		has_minor_title = title_ateoe_gc_mrep_senator
+		has_minor_title = title_ateoe_gc_voisko_obozny
+		has_minor_title = title_ateoe_gc_voisko_pisar
+		has_minor_title = title_ateoe_gc_ulus_taisha
+		has_minor_title = title_ateoe_gc_ulus_noyan
+		has_minor_title = title_ateoe_gc_ulus_scribe
+		has_minor_title = title_ateoe_gc_nomad_wing
+		has_minor_title = title_ateoe_gc_nomtrib_baatur
+		has_minor_title = title_ateoe_gc_feudal_seneschal
+		has_minor_title = title_ateoe_gc_feudal_constable
+		has_minor_title = title_ateoe_gc_charter_govgen
+		has_minor_title = title_ateoe_gc_charter_director
+		has_minor_title = title_ateoe_gc_tribal_elder
+		has_minor_title = title_ateoe_gc_tribal_champion
+		has_minor_title = title_ateoe_gc_theo_vicar
+		has_minor_title = title_ateoe_gc_rep_dean
+		has_minor_title = title_ateoe_gc_ord_marshal
+	}
+}
+
+# Base eligibility for institutional voting seats (prevents double seats with jobs/advisors)
+ateoe_can_hold_cncl_seat_base = {
+	is_adult = yes
+	prisoner = no
+	NOT = { trait = incapable }
+	is_councillor = no
+	NOT = { has_minor_title = title_councilmember_king }
+	NOT = { has_minor_title = title_councilmember_emperor }
+	NOT = { has_minor_title = title_grand_secretary }
+	NOT = { primary_title = { temporary = yes } }
+}
+
+# --- 3. Constitutional Accountability & Crisis Triggers ---
+ateoe_has_impeachment_mechanism = {
+	primary_title = {
+		OR = {
+			has_law = five_yuan_impeachment_1
+			has_law = frontier_confidence_motion_1
+			has_law = vanguard_politburo_quorum_1
+			has_law = voisko_krug_recall_1
+			has_law = nusantara_audiencia_residencia_1
+		}
+	}
+}
+
+ateoe_has_silk_regency_government = {
+	OR = {
+		AND = {
+			government = ritsuryo_government
+			primary_title = { has_law = ritsuryo_kanpaku_seal_1 }
+		}
+		AND = {
+			government = indian_raj_government
+			primary_title = { has_law = raj_peshwa_mandate_1 }
+		}
+		AND = {
+			OR = {
+				government = chinese_mandate_government
+				government = sinic_bureaucracy_government
+			}
+			primary_title = { has_law = sinic_junjichu_privy_1 }
+		}
+		AND = {
+			government = diwan_government
+			primary_title = { has_law = islamic_diwan_vizier_1 }
+		}
+	}
+}
+
+ateoe_has_active_council_prerogative = {
+	has_dlc = "Zeus"
+	higher_tier_than = BARON
+	primary_title = {
+		OR = {
+			has_law = treasury_voting_power_1
+			has_law = office_voting_power_1
+			has_law = ritsuryo_kanpaku_seal_1
+			has_law = ritsuryo_censor_audit_1
+			has_law = bakuhan_roju_rotation_1
+			has_law = bakuhan_ometsuke_watch_1
+			has_law = vanguard_politburo_quorum_1
+			has_law = vanguard_rectification_veto_1
+			has_law = syndicate_quota_board_1
+			has_law = syndicate_patent_audit_1
+			has_law = five_yuan_impeachment_1
+			has_law = five_yuan_exam_veto_1
+			has_law = sarkari_gazette_countersign_1
+			has_law = sarkari_panchayat_appeal_1
+			has_law = raj_durbar_precedence_1
+			has_law = raj_peshwa_mandate_1
+			has_law = nusantara_audiencia_residencia_1
+			has_law = nusantara_syahbandar_charter_1
+			has_law = voisko_krug_recall_1
+			has_law = voisko_starshyna_booty_1
+			has_law = frontier_confidence_motion_1
+			has_law = frontier_fono_consensus_1
+			has_law = sinic_censorate_remonstrance_1
+			has_law = mandala_kashag_synod_1
+			has_law = mandala_sangha_veto_1
+			has_law = islamic_diwan_vizier_1
+			has_law = islamic_qadi_shura_1
+			has_law = steppe_kurultai_felt_1
+			has_law = steppe_biy_kun_1
+		}
+	}
+}
+
+# --- 4. Scripted Tally Quorum Evaluators ---
+ateoe_council_bill_passed_trigger = {
+	trigger_if = {
+		limit = {
+			primary_title = { has_law = frontier_fono_consensus_1 }
+		}
+		NOT = { check_variable = { which = ateoe_votes_against value = 1 } }
+	}
+	trigger_else_if = {
+		limit = {
+			primary_title = {
+				OR = {
+					has_law = vanguard_politburo_quorum_1
+					has_law = vanguard_rectification_veto_1
+				}
+			}
+		}
+		check_variable = { which = ateoe_votes_net value = 2 }
+	}
+	trigger_else = {
+		check_variable = { which = ateoe_votes_net value = 0 }
+	}
+}
+
+ateoe_council_bill_negotiable_trigger = {
+	has_character_flag = ateoe_swing_voter_found
+	NOT = { ateoe_council_bill_passed_trigger = yes }
+	trigger_if = {
+		limit = {
+			primary_title = { has_law = frontier_fono_consensus_1 }
+		}
+		NOT = { check_variable = { which = ateoe_votes_against value = 3 } }
+	}
+	trigger_else = {
+		check_variable = { which = ateoe_votes_net value = -2 }
+	}
+}
+
+# --- 5. Corporate Office Voting Helpers (Used in zz_ateoe_council_voting.txt) ---
+ateoe_voter_is_fiscal_office = {
+	OR = {
+		has_job_title = job_treasurer
+		ateoe_is_collector_trigger = yes
+		ateoe_is_syahbandar_trigger = yes
+		ateoe_is_engineer_trigger = yes
+		has_minor_title = title_ateoe_gc_sinic_intendant
+		has_minor_title = title_ateoe_gc_ritsuryo_udaijin
+		has_minor_title = title_ateoe_gc_kongsi_kapitan
+		has_minor_title = title_ateoe_gc_rail_dispatcher
+		has_minor_title = title_ateoe_gc_rail_superintendent
+		has_minor_title = title_ateoe_gc_hong_banto
+		has_minor_title = title_ateoe_gc_civic_syndic
+		has_minor_title = title_ateoe_gc_sarkari_commissioner
+		has_minor_title = title_ateoe_gc_diwan_muhtasib
+		has_minor_title = title_ateoe_gc_ulus_scribe
+		has_minor_title = title_ateoe_gc_feudal_seneschal
+		has_minor_title = title_ateoe_gc_charter_director
+	}
+}
+
+ateoe_voter_is_merchant_profile = {
+	OR = {
+		ateoe_is_syahbandar_trigger = yes
+		is_republic = yes
+		is_patrician = yes
+		has_minor_title = title_ateoe_gc_barangay_datu
+		has_minor_title = title_ateoe_gc_emporium_prior
+		has_minor_title = title_ateoe_gc_kongsi_elder
+		has_minor_title = title_ateoe_gc_kongsi_kapitan
+		has_minor_title = title_ateoe_gc_hong_shareholder
+		has_minor_title = title_ateoe_gc_hong_banto
+		has_minor_title = title_ateoe_gc_mrep_senator
+		has_minor_title = title_ateoe_gc_charter_govgen
+		has_minor_title = title_ateoe_gc_charter_director
+		has_minor_title = title_ateoe_gc_rep_dean
+	}
+}
+
+ateoe_voter_is_clerical_profile = {
+	OR = {
+		is_theocracy = yes
+		has_job_title = job_spiritual
+		ateoe_is_kalon_tripa_trigger = yes
+		ateoe_is_mahamantri_trigger = yes
+		has_minor_title = title_ateoe_gc_ghazi_qadi
+		has_minor_title = title_ateoe_gc_diwan_qadi
+		has_minor_title = title_ateoe_gc_tibet_monk_kalon
+		has_minor_title = title_ateoe_gc_sangha_warden
+		has_minor_title = title_ateoe_gc_ceno_elder
+		has_minor_title = title_ateoe_gc_theo_vicar
+	}
+}
+
+ateoe_voter_is_censor_profile = {
+	OR = {
+		ateoe_is_censor_trigger = yes
+		has_minor_title = title_ateoe_gc_mandate_secretary
+		has_minor_title = title_ateoe_gc_yuan_control
+		has_minor_title = title_ateoe_gc_yuan_exam
+		has_minor_title = title_ateoe_gc_yuan_judicial
+		has_minor_title = title_ateoe_gc_ritsuryo_sadaijin
+		has_minor_title = title_ateoe_gc_bakuhan_ometsuke
+		has_minor_title = title_ateoe_gc_vanguard_security
+		has_minor_title = title_ateoe_gc_civic_magistrate
+		AND = {
+			has_job_title = job_chancellor
+			NOT = { has_minor_title = title_grand_secretary }
+		}
+	}
+}
+
+ateoe_voter_is_military_profile = {
+	OR = {
+		has_job_title = job_marshal
+		has_minor_title = title_ateoe_gc_warlord_dujun
+		has_minor_title = title_ateoe_gc_bakuhan_roju
+		has_minor_title = title_ateoe_gc_mandala_uparaja
+		has_minor_title = title_ateoe_gc_tusi_peak
+		has_minor_title = title_ateoe_gc_ghazi_ucbey
+		has_minor_title = title_ateoe_gc_sangha_general
+		has_minor_title = title_ateoe_gc_pirate_quartermaster
+		has_minor_title = title_ateoe_gc_voisko_obozny
+		has_minor_title = title_ateoe_gc_ulus_noyan
+		has_minor_title = title_ateoe_gc_nomad_wing
+		has_minor_title = title_ateoe_gc_nomtrib_baatur
+		has_minor_title = title_ateoe_gc_feudal_constable
+		has_minor_title = title_ateoe_gc_tribal_champion
+		has_minor_title = title_ateoe_gc_ord_marshal
+	}
+}
+
+ateoe_voter_is_populist_profile = {
+	OR = {
+		ateoe_is_fono_speaker_trigger = yes
+		has_minor_title = title_ateoe_gc_mandate_eunuch
+		has_minor_title = title_ateoe_gc_confed_delegate
+		has_minor_title = title_ateoe_gc_confed_chancellor
+		has_minor_title = title_ateoe_gc_malay_sultan
+		has_minor_title = title_ateoe_gc_malay_bendahara
+		has_minor_title = title_ateoe_gc_tusi_adat
+		has_minor_title = title_ateoe_gc_wantok_partner
+		has_minor_title = title_ateoe_gc_vanguard_cadre
+		has_minor_title = title_ateoe_gc_syndicate_steward
+		has_minor_title = title_ateoe_gc_commune_delegate
+		has_minor_title = title_ateoe_gc_civic_tribune
+		has_minor_title = title_ateoe_gc_frontier_rep
+		has_minor_title = title_ateoe_gc_raj_salute_prince
+		has_minor_title = title_ateoe_gc_diwan_vizier
+		has_minor_title = title_ateoe_gc_tibet_lay_kalon
+		has_minor_title = title_ateoe_gc_voisko_pisar
+		has_minor_title = title_ateoe_gc_ulus_taisha
+		has_minor_title = title_ateoe_gc_tribal_elder
+	}
+}

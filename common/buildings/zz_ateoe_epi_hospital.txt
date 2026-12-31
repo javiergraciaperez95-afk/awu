@@ -1,0 +1,479 @@
+# ATEO Expanded - Epidemics & Public Health Overhaul v2
+# 5 Additive Post-Cataclysm Hospital Upgrades + 12 Regional Medical School Buildings (6 Schools x 2 Buildings).
+# IMPORTANT: Zero hospital_level increments so GFX_hospital_level_strip (noOfFrames = 7) never overflows.
+# Regional buildings use OR = { region OR FROM = { religion_group/culture_group } } so conquered hospitals never self-destruct
+# and each province only displays its own regional school (zero UI clutter!).
+
+hospital = {
+	# =========================================================================
+	# 5 UNIVERSAL Post-Cataclysm HOSPITAL ANNEXES (Preserved & Upgraded with v2 Hooks)
+	# =========================================================================
+
+	ateoe_hosp_mask_workshop_1 = {
+		desc = ateoe_hosp_mask_workshop_1_desc
+		potential = {
+			has_dlc = "Reapers"
+		}
+		prerequisites = { hospital_building_1 }
+		trigger = { TECH_CONSTRUCTION = 2 }
+		gold_cost = 275
+		build_time = 365
+		disease_defence = 0.03
+		culture_techpoints = 0.02
+		ai_creation_factor = 8
+		add_number_to_name = no
+		extra_tech_building_start = 10.0
+	}
+
+	ateoe_hosp_cold_vault_1 = {
+		desc = ateoe_hosp_cold_vault_1_desc
+		potential = {
+			has_dlc = "Reapers"
+		}
+		prerequisites = { hospital_building_2 }
+		trigger = { TECH_CONSTRUCTION = 3 }
+		gold_cost = 350
+		build_time = 365
+		disease_defence = 0.03
+		supply_limit = 0.10
+		ai_creation_factor = 7
+		add_number_to_name = no
+		extra_tech_building_start = 10.0
+	}
+
+	ateoe_hosp_crematorium_1 = {
+		desc = ateoe_hosp_crematorium_1_desc
+		potential = {
+			has_dlc = "Reapers"
+		}
+		prerequisites = { hospital_building_2 }
+		trigger = { TECH_CONSTRUCTION = 3 }
+		gold_cost = 300
+		build_time = 365
+		disease_defence = 0.04
+		supply_limit = 0.05
+		ai_creation_factor = 7
+		add_number_to_name = no
+		extra_tech_building_start = 10.0
+	}
+
+	ateoe_hosp_lazaretto_pier_1 = {
+		desc = ateoe_hosp_lazaretto_pier_1_desc
+		potential = {
+			has_dlc = "Reapers"
+			port = yes
+		}
+		prerequisites = { hospital_building_2 }
+		trigger = { TECH_TRADE_PRACTICES = 3 }
+		gold_cost = 400
+		build_time = 540
+		disease_defence = 0.04
+		economy_techpoints = 0.03
+		tax_income = 0.5
+		ai_creation_factor = 9
+		add_number_to_name = no
+		extra_tech_building_start = 10.0
+	}
+
+	ateoe_hosp_barefoot_guild_1 = {
+		desc = ateoe_hosp_barefoot_guild_1_desc
+		potential = {
+			has_dlc = "Reapers"
+		}
+		prerequisites = { hospital_building_3 library_1 }
+		trigger = { TECH_CONSTRUCTION = 4 }
+		gold_cost = 550
+		build_time = 730
+		disease_defence = 0.03
+		culture_techpoints = 0.03
+		economy_techpoints = 0.03
+		liege_prestige = 0.15
+		ai_creation_factor = 8
+		add_number_to_name = no
+		extra_tech_building_start = 10.0
+	}
+
+	# =========================================================================
+	# SCHOOL 1: AYURVEDIC SCHOOL (Arogyashala & Rasayana / Janapadodhvamsa)
+	# =========================================================================
+
+	ateoe_hosp_ayurveda_arogyashala_1 = {
+		desc = ateoe_hosp_ayurveda_arogyashala_1_desc
+		potential = {
+			has_dlc = "Reapers"
+			OR = {
+				region = custom_eastern_india_full
+				region = custom_himalaya
+				FROM = {
+					OR = {
+						religion_group = indian_group
+						culture_group = indo_aryan_group
+						culture_group = dravidian_group
+					}
+				}
+			}
+		}
+		prerequisites = { hospital_building_1 }
+		trigger = { TECH_CONSTRUCTION = 2 }
+		gold_cost = 300
+		build_time = 365
+		disease_defence = 0.04
+		liege_piety = 0.15
+		church_opinion = 3
+		ai_creation_factor = 10
+		add_number_to_name = no
+		extra_tech_building_start = 10.0
+	}
+
+	ateoe_hosp_ayurveda_rasayana_1 = {
+		desc = ateoe_hosp_ayurveda_rasayana_1_desc
+		potential = {
+			has_dlc = "Reapers"
+			OR = {
+				region = custom_eastern_india_full
+				region = custom_himalaya
+				FROM = {
+					OR = {
+						religion_group = indian_group
+						culture_group = indo_aryan_group
+						culture_group = dravidian_group
+					}
+				}
+			}
+		}
+		prerequisites = { hospital_building_3 ateoe_hosp_ayurveda_arogyashala_1 }
+		trigger = { TECH_CONSTRUCTION = 3 }
+		gold_cost = 480
+		build_time = 540
+		disease_defence = 0.03
+		culture_techpoints = 0.03
+		supply_limit = 0.10
+		ai_creation_factor = 9
+		add_number_to_name = no
+		extra_tech_building_start = 10.0
+	}
+
+	# =========================================================================
+	# SCHOOL 2: TRADITIONAL CHINESE MEDICINE (Wenbing Huimin & Rendou)
+	# =========================================================================
+
+	ateoe_hosp_tcm_huimin_1 = {
+		desc = ateoe_hosp_tcm_huimin_1_desc
+		potential = {
+			has_dlc = "Reapers"
+			OR = {
+				region = world_old_china
+				region = custom_korea
+				FROM = {
+					OR = {
+						religion_group = eastern
+						culture_group = han
+						culture_group = korean
+						culture_group = viet
+						culture_group = hmong_mien
+					}
+				}
+			}
+		}
+		prerequisites = { hospital_building_1 }
+		trigger = { TECH_CONSTRUCTION = 2 }
+		gold_cost = 320
+		build_time = 365
+		disease_defence = 0.04
+		local_revolt_risk = -0.02
+		tax_income = 0.3
+		liege_prestige = 0.10
+		ai_creation_factor = 10
+		add_number_to_name = no
+		extra_tech_building_start = 10.0
+	}
+
+	ateoe_hosp_tcm_rendou_1 = {
+		desc = ateoe_hosp_tcm_rendou_1_desc
+		potential = {
+			has_dlc = "Reapers"
+			OR = {
+				region = world_old_china
+				region = custom_korea
+				FROM = {
+					OR = {
+						religion_group = eastern
+						culture_group = han
+						culture_group = korean
+						culture_group = viet
+						culture_group = hmong_mien
+					}
+				}
+			}
+		}
+		prerequisites = { hospital_building_2 ateoe_hosp_tcm_huimin_1 }
+		trigger = { TECH_CONSTRUCTION = 3 }
+		gold_cost = 450
+		build_time = 540
+		disease_defence = 0.04
+		culture_techpoints = 0.02
+		economy_techpoints = 0.02
+		ai_creation_factor = 9
+		add_number_to_name = no
+		extra_tech_building_start = 10.0
+	}
+
+	# =========================================================================
+	# SCHOOL 3: KAMPO & RANGAKU (Shutokan Prints & Tekijuku Academy)
+	# =========================================================================
+
+	ateoe_hosp_kampo_shutokan_1 = {
+		desc = ateoe_hosp_kampo_shutokan_1_desc
+		potential = {
+			has_dlc = "Reapers"
+			OR = {
+				region = world_old_japan
+				FROM = {
+					OR = {
+						religion_group = japonic
+						culture_group = japonic
+					}
+				}
+			}
+		}
+		prerequisites = { hospital_building_1 }
+		trigger = { TECH_CONSTRUCTION = 2 }
+		gold_cost = 320
+		build_time = 365
+		disease_defence = 0.04
+		local_revolt_risk = -0.02
+		liege_prestige = 0.15
+		ai_creation_factor = 10
+		add_number_to_name = no
+		extra_tech_building_start = 10.0
+	}
+
+	ateoe_hosp_rangaku_tekijuku_1 = {
+		desc = ateoe_hosp_rangaku_tekijuku_1_desc
+		potential = {
+			has_dlc = "Reapers"
+			OR = {
+				region = world_old_japan
+				FROM = {
+					OR = {
+						religion_group = japonic
+						culture_group = japonic
+					}
+				}
+			}
+		}
+		prerequisites = { hospital_building_3 library_1 }
+		trigger = { TECH_CONSTRUCTION = 3 }
+		gold_cost = 520
+		build_time = 540
+		disease_defence = 0.03
+		culture_techpoints = 0.04
+		economy_techpoints = 0.03
+		ai_creation_factor = 9
+		add_number_to_name = no
+		extra_tech_building_start = 10.0
+	}
+
+	# =========================================================================
+	# SCHOOL 4: UNANI / TIBB-E-UNANI (Dar al-Shifa & Dawakhana)
+	# =========================================================================
+
+	ateoe_hosp_unani_bimaristan_1 = {
+		desc = ateoe_hosp_unani_bimaristan_1_desc
+		potential = {
+			has_dlc = "Reapers"
+			OR = {
+				region = custom_turkistan
+				region = custom_kazakh_steppe
+				region = custom_kyrgyzstan_pamir
+				region = custom_pennisular_malaysia
+				FROM = {
+					OR = {
+						religion_group = muslim
+						religion_group = zoroastrian_group
+						culture_group = turkic
+						culture_group = pamiri_group
+						culture_group = malayan
+					}
+				}
+			}
+		}
+		prerequisites = { hospital_building_1 }
+		trigger = { TECH_CONSTRUCTION = 2 }
+		gold_cost = 340
+		build_time = 365
+		disease_defence = 0.05
+		liege_piety = 0.15
+		supply_limit = 0.10
+		ai_creation_factor = 10
+		add_number_to_name = no
+		extra_tech_building_start = 10.0
+	}
+
+	ateoe_hosp_unani_dawakhana_1 = {
+		desc = ateoe_hosp_unani_dawakhana_1_desc
+		potential = {
+			has_dlc = "Reapers"
+			OR = {
+				region = custom_turkistan
+				region = custom_kazakh_steppe
+				region = custom_kyrgyzstan_pamir
+				region = custom_pennisular_malaysia
+				FROM = {
+					OR = {
+						religion_group = muslim
+						religion_group = zoroastrian_group
+						culture_group = turkic
+						culture_group = pamiri_group
+						culture_group = malayan
+					}
+				}
+			}
+		}
+		prerequisites = { hospital_building_2 ateoe_hosp_unani_bimaristan_1 }
+		trigger = { TECH_TRADE_PRACTICES = 2 }
+		gold_cost = 440
+		build_time = 540
+		disease_defence = 0.03
+		tax_income = 0.4
+		economy_techpoints = 0.03
+		ai_creation_factor = 9
+		add_number_to_name = no
+		extra_tech_building_start = 10.0
+	}
+
+	# =========================================================================
+	# SCHOOL 5: SOWA RIGPA & WEIZZANE (Chakpori College & Highland Sanctuary)
+	# =========================================================================
+
+	ateoe_hosp_sowa_chakpori_1 = {
+		desc = ateoe_hosp_sowa_chakpori_1_desc
+		potential = {
+			has_dlc = "Reapers"
+			OR = {
+				region = custom_tibet
+				region = custom_bhutan
+				region = custom_old_burma
+				FROM = {
+					OR = {
+						religion_group = buddhist_group
+						culture_group = tibetan
+						culture_group = burmic
+					}
+				}
+			}
+		}
+		prerequisites = { hospital_building_1 }
+		trigger = { TECH_CONSTRUCTION = 2 }
+		gold_cost = 300
+		build_time = 365
+		disease_defence = 0.04
+		liege_piety = 0.20
+		culture_techpoints = 0.03
+		ai_creation_factor = 10
+		add_number_to_name = no
+		extra_tech_building_start = 10.0
+	}
+
+	ateoe_hosp_sowa_sanctuary_1 = {
+		desc = ateoe_hosp_sowa_sanctuary_1_desc
+		potential = {
+			has_dlc = "Reapers"
+			OR = {
+				region = custom_tibet
+				region = custom_bhutan
+				region = custom_old_burma
+				FROM = {
+					OR = {
+						religion_group = buddhist_group
+						culture_group = tibetan
+						culture_group = burmic
+					}
+				}
+			}
+		}
+		prerequisites = { hospital_building_2 }
+		trigger = { TECH_CONSTRUCTION = 3 }
+		gold_cost = 400
+		build_time = 540
+		disease_defence = 0.04
+		supply_limit = 0.15
+		liege_piety = 0.10
+		ai_creation_factor = 9
+		add_number_to_name = no
+		extra_tech_building_start = 10.0
+	}
+
+	# =========================================================================
+	# SCHOOL 6: MARITIME QUARANTINE & ARCHIPELAGIC (Hygeia Ship & Perahu Dock)
+	# =========================================================================
+
+	ateoe_hosp_maritime_hygeia_1 = {
+		desc = ateoe_hosp_maritime_hygeia_1_desc
+		potential = {
+			has_dlc = "Reapers"
+			port = yes
+			OR = {
+				region = custom_maritime_nusantara
+				region = world_the_philippines
+				region = custom_pacific_micronesia
+				region = custom_australasia_tropics
+				province_id = 389  # Singapore
+				province_id = 202  # Manila
+				province_id = 1013 # Hong Kong
+				province_id = 121  # Nagasaki
+				province_id = 1081 # Darwin
+				province_id = 474  # Makassar
+				province_id = 2358 # Kolkata
+				province_id = 973  # Guam
+			}
+		}
+		prerequisites = { hospital_building_2 }
+		trigger = { TECH_TRADE_PRACTICES = 3 }
+		gold_cost = 460
+		build_time = 540
+		disease_defence = 0.06
+		tax_income = 0.6
+		economy_techpoints = 0.03
+		ai_creation_factor = 11
+		add_number_to_name = no
+		extra_tech_building_start = 10.0
+	}
+
+	ateoe_hosp_archipelago_perahu_1 = {
+		desc = ateoe_hosp_archipelago_perahu_1_desc
+		potential = {
+			has_dlc = "Reapers"
+			OR = {
+				port = yes
+				terrain = jungle
+			}
+			OR = {
+				region = custom_maritime_nusantara
+				region = world_the_philippines
+				region = custom_pacific_micronesia
+				region = custom_australasia_tropics
+				FROM = {
+					OR = {
+						culture_group = nusantaran
+						culture_group = malayan
+						culture_group = philippine
+						culture_group = pacific_islander
+						culture_group = melanesian
+						culture_group = papuan
+					}
+				}
+			}
+		}
+		prerequisites = { hospital_building_1 }
+		trigger = { TECH_CONSTRUCTION = 2 }
+		gold_cost = 290
+		build_time = 365
+		disease_defence = 0.04
+		local_revolt_risk = -0.02
+		supply_limit = 0.10
+		ai_creation_factor = 10
+		add_number_to_name = no
+		extra_tech_building_start = 10.0
+	}
+}

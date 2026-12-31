@@ -1,0 +1,214 @@
+# AWU - Plan 07: The Spade & Vein (ateoe_spade_vein)
+ateoe_spade_vein = {
+	primary_attribute = learning
+	is_secret = yes
+	criminal = yes
+	devil_worshipper = no
+	opinion_to_other_members = +10
+	opinion_per_rank_above = +5
+	opinion_to_pretenders = -35
+	opinion_to_perceived_members = -35
+	sound = secret_cults_interface
+	society_ranks_gfx = secret_ranks
+	society_influence = yes
+	active = { OR = { has_dlc = "Mystics" has_dlc = "Holy Fury" } }
+	indestructible = yes
+
+	can_join_society = {
+		age = 16
+		prisoner = no
+		OR = {
+			ai = no
+			is_playable = yes
+			is_ruler = yes
+		}
+		hidden_trigger = {
+			NAND = {
+				ai = yes
+				is_society_rank_full = { society = ateoe_spade_vein rank = 1 }
+			}
+			NOT = { has_character_flag = society_join_block }
+			NOT = { trait = incapable }
+		}
+		NOR = { trait = zealous trait = honest }
+		OR = {
+			learning = 10
+			trait = mystic
+			trait = ateoe_ruins_delver
+			AND = {
+				trait = scholar
+				OR = { trait = cynical trait = greedy }
+			}
+			AND = {
+				is_landed = yes
+				intrigue = 9
+				capital_scope = {
+					OR = {
+						region = awu_siberia_occidental_central
+						region = world_siberia
+						region = world_steppe
+					}
+				}
+			}
+		}
+	}
+
+	show_society = {
+		age = 16
+		OR = {
+			society_member_of = ateoe_spade_vein
+			AND = {
+				learning = 8
+				OR = {
+					trait = cynical
+					trait = greedy
+					trait = deceitful
+					trait = mystic
+					trait = ateoe_ruins_delver
+				}
+			}
+		}
+	}
+	potential = {
+		age = 16
+		OR = {
+			society_member_of = ateoe_spade_vein
+			ai = no
+			is_playable = yes
+			is_ruler = yes
+		}
+	}
+
+	society_rank = {
+		level = 1
+		limit = 80
+		startup_limit = 25
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = ateoe_spade_vein
+					FROM = { is_society_discovered = yes }
+				}
+			}
+			learning = 1
+			intrigue = 1
+		}
+		decisions = {
+			ateoe_spade_probe_kurgan
+			ateoe_spade_forge_relic
+			ateoe_soc_spade_read_chronicle
+		}
+	}
+
+	society_rank = {
+		level = 2
+		limit = 80
+		startup_limit = 12
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = ateoe_spade_vein
+					FROM = { is_society_discovered = yes }
+				}
+			}
+			learning = 1
+			intrigue = 1
+			global_tax_modifier = 0.04
+			culture_techpoints = 0.05
+		}
+		decisions = {
+			ateoe_spade_heist_treasury
+			ateoe_spade_align_tomb
+			ateoe_spade_plant_fake
+			ateoe_spade_expose_fake
+		}
+	}
+
+	society_rank = {
+		level = 3
+		limit = 25
+		startup_limit = 5
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = ateoe_spade_vein
+					FROM = { is_society_discovered = yes }
+				}
+			}
+			learning = 2
+			intrigue = 2
+			plot_power_modifier = 0.10
+			culture_techpoints = 0.05
+		}
+		decisions = {
+			ateoe_spade_sever_dragon_vein
+			ateoe_spade_black_dig
+		}
+	}
+
+	society_rank = {
+		level = 4
+		limit = 5
+		startup_limit = 1
+		modifier = {
+			is_visible = {
+				OR = {
+					society_member_of = ateoe_spade_vein
+					FROM = { is_society_discovered = yes }
+				}
+			}
+			learning = 3
+			intrigue = 2
+			global_tax_modifier = 0.08
+			monthly_character_prestige = 0.30
+		}
+		decisions = {
+			ateoe_spade_forgotten_mausoleum
+		}
+	}
+
+	plots = { }
+
+	monthly_currency_gain = {
+		name = currency_name_ateoe_spade_vein
+		per_attribute = { name = learning value = 0.5 }
+		has_trait = { trait = cynical value = 3 }
+		has_trait = { trait = greedy value = 3 }
+		has_trait = { trait = ateoe_ruins_delver value = 3 }
+		has_trait = { trait = scholar value = 2 }
+		has_trait = { trait = deceitful value = 2 }
+		has_trait = { trait = mystic value = 2 }
+		has_trait = { trait = erudite value = 2 }
+		has_trait = { trait = ambitious value = 1 }
+		has_trait = { trait = brave value = 1 }
+		has_trait = { trait = zealous value = -2 }
+		has_trait = { trait = honest value = -2 }
+		society_rank = { rank = 4 value = 10 }
+	}
+
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+	member_score = {
+		value = 10
+		modifier = { factor = 1.6 trait = ateoe_ruins_delver }
+		modifier = { factor = 1.5 trait = mystic }
+		modifier = { factor = 1.4 trait = cynical }
+	}
+
+	startup_populate = {
+		trigger = {
+			ai = yes
+			age = 16
+			is_in_society = no
+			controls_religion = no
+			prisoner = no
+			NOR = { trait = zealous trait = honest }
+			OR = {
+				learning = 10
+				trait = mystic
+				trait = ateoe_ruins_delver
+				trait = cynical
+			}
+		}
+	}
+}

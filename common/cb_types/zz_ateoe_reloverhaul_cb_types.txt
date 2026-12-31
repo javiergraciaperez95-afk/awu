@@ -1,0 +1,1906 @@
+# A World Unmade (AWU) - Casus Belli (zz_ateoe_reloverhaul_cb_types.txt)
+
+ateoe_cb_sultanate_reform = {
+	name = CB_NAME_ATEOE_CB_SULTANATE_REFORM
+	war_name = WAR_NAME_ATEOE_CB_SULTANATE_REFORM
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	hostile_against_others = yes
+	can_ask_to_join_war = no
+	allowed_to_target_tributaries = no
+	sort_priority = 760
+
+	can_use = {
+		ROOT = {
+			religion = renewalist
+			independent = yes
+			mercenary = no
+			piety = 100
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			independent = yes
+			is_tributary = no
+			religion_group = muslim
+			OR = { decadence = 35 trait = cruel trait = arbitrary }
+		}
+	}
+
+	is_valid = {
+		ROOT = { religion = renewalist }
+		FROM = { independent = yes }
+	}
+
+	on_add = {
+		ROOT = { piety = -100 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+			piety = 150
+			make_tributary = { who = FROM percentage = 0.35 }
+		}
+		FROM = { prestige = -150 }
+	}
+
+	on_fail = {
+		ROOT = { prestige = -100 }
+		FROM = { prestige = 100 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -200
+			transfer_scaled_wealth = { to = FROM value = 2.0 }
+		}
+		FROM = { prestige = 200 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.8 }
+}
+
+ateoe_cb_strait_protection = {
+	name = CB_NAME_ATEOE_CB_STRAIT_PROTECTION
+	war_name = WAR_NAME_ATEOE_CB_STRAIT_PROTECTION
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	check_de_jure_tier = COUNT
+	allowed_to_target_tributaries = no
+	can_ask_to_join_war = yes
+	sort_priority = 760
+
+	can_use = {
+		ROOT = {
+			religion = shafii_jawi
+			mercenary = no
+			piety = 100
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			NOT = { religion = shafii_jawi }
+		}
+	}
+
+	can_use_title = {
+		tier = count
+		holder_scope = {
+			OR = {
+				character = FROM
+				is_liege_or_above = FROM
+			}
+		}
+		location = {
+			any_neighbor_province = {
+				owner = {
+					OR = {
+						character = ROOT
+						is_liege_or_above = ROOT
+					}
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			religion = shafii_jawi
+			NOT = { same_realm = FROM }
+		}
+		FROM = { NOT = { religion = shafii_jawi } }
+	}
+
+	on_add = {
+		ROOT = { piety = -100 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 150
+			piety = 120
+		}
+		FROM = { prestige = -150 }
+	}
+
+	on_success_title = {
+		usurp_title_plus_barony_if_unlanded = { target = ROOT type = holy_war }
+	}
+
+	on_fail = {
+		ROOT = { prestige = -100 }
+		FROM = { prestige = 100 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -200
+			transfer_scaled_wealth = { to = FROM value = 2.0 }
+		}
+		FROM = { prestige = 200 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.9 }
+}
+
+ateoe_cb_armed_caravan = {
+	name = CB_NAME_ATEOE_CB_ARMED_CARAVAN
+	war_name = WAR_NAME_ATEOE_CB_ARMED_CARAVAN
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	hostile_against_others = yes
+	can_ask_to_join_war = no
+	allowed_to_target_tributaries = no
+	sort_priority = 760
+
+	can_use = {
+		ROOT = {
+			religion = hui
+			independent = yes
+			mercenary = no
+			piety = 100
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			independent = yes
+			is_tributary = no
+			NOT = { religion = hui }
+		}
+	}
+
+	is_valid = {
+		ROOT = { religion = hui }
+		FROM = { independent = yes }
+	}
+
+	on_add = {
+		ROOT = { piety = -100 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+			piety = 150
+			make_tributary = { who = FROM percentage = 0.35 }
+		}
+		FROM = { prestige = -150 }
+	}
+
+	on_fail = {
+		ROOT = { prestige = -100 }
+		FROM = { prestige = 100 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -200
+			transfer_scaled_wealth = { to = FROM value = 2.0 }
+		}
+		FROM = { prestige = 200 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.8 }
+}
+
+ateoe_cb_salafi_purify = {
+	name = CB_NAME_ATEOE_CB_SALAFI_PURIFY
+	war_name = WAR_NAME_ATEOE_CB_SALAFI_PURIFY
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	check_de_jure_tier = DUKE
+	allowed_to_target_tributaries = no
+	can_ask_to_join_war = yes
+	sort_priority = 770
+
+	can_use = {
+		ROOT = {
+			religion = salafi
+			mercenary = no
+			piety = 150
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			OR = { religion = shafii_jawi religion = kebatinan religion = hui religion = bani }
+		}
+	}
+
+	can_use_title = {
+		any_direct_de_jure_vassal_title = {
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_liege_or_above = FROM
+				}
+			}
+			location = {
+				any_neighbor_province = {
+					owner = {
+						OR = {
+							character = ROOT
+							is_liege_or_above = ROOT
+						}
+					}
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			religion = salafi
+			NOT = { same_realm = FROM }
+		}
+		FROM = { OR = { religion = shafii_jawi religion = kebatinan religion = hui religion = bani } }
+	}
+
+	on_add = {
+		ROOT = { piety = -150 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+			piety = 150
+		}
+		FROM = { prestige = -200 }
+	}
+
+	on_success_title = {
+		ROOT = {
+			gain_settlements_under_title = {
+				title = PREV
+				enemy = FROM
+				is_crusade = yes
+				type = holy_war
+			}
+		}
+	}
+
+	on_fail = {
+		ROOT = { prestige = -120 }
+		FROM = { prestige = 120 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -250
+			transfer_scaled_wealth = { to = FROM value = 2.5 }
+		}
+		FROM = { prestige = 250 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.85 }
+}
+
+ateoe_cb_taiga_mission = {
+	name = CB_NAME_ATEOE_CB_TAIGA_MISSION
+	war_name = WAR_NAME_ATEOE_CB_TAIGA_MISSION
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	check_de_jure_tier = COUNT
+	allowed_to_target_tributaries = no
+	can_ask_to_join_war = yes
+	sort_priority = 760
+
+	can_use = {
+		ROOT = {
+			religion = orthodox
+			mercenary = no
+			piety = 80
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			religion_group = pagan_group
+		}
+	}
+
+	can_use_title = {
+		tier = count
+		holder_scope = {
+			OR = {
+				character = FROM
+				is_liege_or_above = FROM
+			}
+		}
+		location = {
+			any_neighbor_province = {
+				owner = {
+					OR = {
+						character = ROOT
+						is_liege_or_above = ROOT
+					}
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			religion = orthodox
+			NOT = { same_realm = FROM }
+		}
+		FROM = { religion_group = pagan_group }
+	}
+
+	on_add = {
+		ROOT = { piety = -80 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 150
+			piety = 120
+		}
+		FROM = { prestige = -150 }
+	}
+
+	on_success_title = {
+		usurp_title_plus_barony_if_unlanded = { target = ROOT type = holy_war }
+	}
+
+	on_fail = {
+		ROOT = { prestige = -100 }
+		FROM = { prestige = 100 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -200
+			transfer_scaled_wealth = { to = FROM value = 2.0 }
+		}
+		FROM = { prestige = 200 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.9 }
+}
+
+ateoe_cb_red_dragon = {
+	name = CB_NAME_ATEOE_CB_RED_DRAGON
+	war_name = WAR_NAME_ATEOE_CB_RED_DRAGON
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	check_de_jure_tier = DUKE
+	allowed_to_target_tributaries = no
+	can_ask_to_join_war = yes
+	sort_priority = 770
+
+	can_use = {
+		ROOT = {
+			religion = eastern_lightning
+			mercenary = no
+			piety = 150
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			OR = { religion = lixian religion = gongye_shenjiao religion = ruist }
+		}
+	}
+
+	can_use_title = {
+		any_direct_de_jure_vassal_title = {
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_liege_or_above = FROM
+				}
+			}
+			location = {
+				any_neighbor_province = {
+					owner = {
+						OR = {
+							character = ROOT
+							is_liege_or_above = ROOT
+						}
+					}
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			religion = eastern_lightning
+			NOT = { same_realm = FROM }
+		}
+		FROM = { OR = { religion = lixian religion = gongye_shenjiao religion = ruist } }
+	}
+
+	on_add = {
+		ROOT = { piety = -150 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+			piety = 150
+		}
+		FROM = { prestige = -200 }
+	}
+
+	on_success_title = {
+		ROOT = {
+			gain_settlements_under_title = {
+				title = PREV
+				enemy = FROM
+				is_crusade = yes
+				type = holy_war
+			}
+		}
+	}
+
+	on_fail = {
+		ROOT = { prestige = -120 }
+		FROM = { prestige = 120 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -250
+			transfer_scaled_wealth = { to = FROM value = 2.5 }
+		}
+		FROM = { prestige = 250 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.85 }
+}
+
+ateoe_cb_mandala_submit = {
+	name = CB_NAME_ATEOE_CB_MANDALA_SUBMIT
+	war_name = WAR_NAME_ATEOE_CB_MANDALA_SUBMIT
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	hostile_against_others = yes
+	can_ask_to_join_war = no
+	allowed_to_target_tributaries = no
+	sort_priority = 760
+
+	can_use = {
+		ROOT = {
+			OR = { religion = maha_nikaya religion = dharmayuttika religion = dhamsoc }
+			independent = yes
+			is_tributary = no
+			mercenary = no
+			piety = 100
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			independent = yes
+			is_tributary = no
+			NOT = { religion = ROOT }
+			OR = {
+				any_realm_province = {
+					any_neighbor_province = {
+						owner = {
+							OR = {
+								character = ROOT
+								is_liege_or_above = ROOT
+							}
+						}
+					}
+				}
+				NOT = {
+					distance_from_realm = { who = ROOT value = 350 }
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			OR = { religion = maha_nikaya religion = dharmayuttika religion = dhamsoc }
+			independent = yes
+			is_tributary = no
+		}
+		FROM = {
+			independent = yes
+			is_tributary = no
+			NOT = { same_realm = ROOT }
+		}
+	}
+
+	on_add = {
+		ROOT = { piety = -100 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+			piety = 150
+			make_tributary = { who = FROM percentage = 0.35 }
+		}
+		FROM = { prestige = -150 }
+	}
+
+	on_fail = {
+		ROOT = { prestige = -100 }
+		FROM = { prestige = 100 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -200
+			transfer_scaled_wealth = { to = FROM value = 2.0 }
+		}
+		FROM = { prestige = 200 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.8 }
+}
+
+ateoe_cb_monastic_discipline = {
+	name = CB_NAME_ATEOE_CB_MONASTIC_DISCIPLINE
+	war_name = WAR_NAME_ATEOE_CB_MONASTIC_DISCIPLINE
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	check_de_jure_tier = DUKE
+	allowed_to_target_tributaries = no
+	can_ask_to_join_war = yes
+	sort_priority = 770
+
+	can_use = {
+		ROOT = {
+			religion = gelugpa
+			mercenary = no
+			piety = 120
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			OR = { religion = rime religion = ngocholugspa religion = ligmincha religion = dorje_shugden }
+		}
+	}
+
+	can_use_title = {
+		any_direct_de_jure_vassal_title = {
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_liege_or_above = FROM
+				}
+			}
+			location = {
+				any_neighbor_province = {
+					owner = {
+						OR = {
+							character = ROOT
+							is_liege_or_above = ROOT
+						}
+					}
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			religion = gelugpa
+			NOT = { same_realm = FROM }
+		}
+		FROM = { OR = { religion = rime religion = ngocholugspa religion = ligmincha religion = dorje_shugden } }
+	}
+
+	on_add = {
+		ROOT = { piety = -120 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+			piety = 150
+		}
+		FROM = { prestige = -200 }
+	}
+
+	on_success_title = {
+		ROOT = {
+			gain_settlements_under_title = {
+				title = PREV
+				enemy = FROM
+				is_crusade = yes
+				type = holy_war
+			}
+		}
+	}
+
+	on_fail = {
+		ROOT = { prestige = -120 }
+		FROM = { prestige = 120 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -250
+			transfer_scaled_wealth = { to = FROM value = 2.5 }
+		}
+		FROM = { prestige = 250 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.85 }
+}
+
+ateoe_cb_kosen_rufu = {
+	name = CB_NAME_ATEOE_CB_KOSEN_RUFU
+	war_name = WAR_NAME_ATEOE_CB_KOSEN_RUFU
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	check_de_jure_tier = DUKE
+	allowed_to_target_tributaries = no
+	can_ask_to_join_war = yes
+	sort_priority = 770
+
+	can_use = {
+		ROOT = {
+			religion = soka_gakkai
+			mercenary = no
+			piety = 150
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			OR = { religion_group = japonic AND = { religion_group = buddhist_group NOT = { religion = soka_gakkai } } }
+		}
+	}
+
+	can_use_title = {
+		any_direct_de_jure_vassal_title = {
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_liege_or_above = FROM
+				}
+			}
+			location = {
+				any_neighbor_province = {
+					owner = {
+						OR = {
+							character = ROOT
+							is_liege_or_above = ROOT
+						}
+					}
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			religion = soka_gakkai
+			NOT = { same_realm = FROM }
+		}
+		FROM = { OR = { religion_group = japonic AND = { religion_group = buddhist_group NOT = { religion = soka_gakkai } } } }
+	}
+
+	on_add = {
+		ROOT = { piety = -150 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+			piety = 150
+		}
+		FROM = { prestige = -200 }
+	}
+
+	on_success_title = {
+		ROOT = {
+			gain_settlements_under_title = {
+				title = PREV
+				enemy = FROM
+				is_crusade = yes
+				type = holy_war
+			}
+		}
+	}
+
+	on_fail = {
+		ROOT = { prestige = -120 }
+		FROM = { prestige = 120 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -250
+			transfer_scaled_wealth = { to = FROM value = 2.5 }
+		}
+		FROM = { prestige = 250 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.85 }
+}
+
+ateoe_cb_reliquary_raid = {
+	name = CB_NAME_ATEOE_CB_RELIQUARY_RAID
+	war_name = WAR_NAME_ATEOE_CB_RELIQUARY_RAID
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	hostile_against_others = yes
+	can_ask_to_join_war = no
+	allowed_to_target_tributaries = no
+	sort_priority = 760
+
+	can_use = {
+		ROOT = {
+			religion = weizzane
+			independent = yes
+			mercenary = no
+			piety = 80
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			independent = yes
+			is_tributary = no
+			NOT = { religion = weizzane }
+		}
+	}
+
+	is_valid = {
+		ROOT = { religion = weizzane }
+		FROM = { independent = yes }
+	}
+
+	on_add = {
+		ROOT = { piety = -80 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+			piety = 150
+			make_tributary = { who = FROM percentage = 0.35 }
+		}
+		FROM = { prestige = -150 }
+	}
+
+	on_fail = {
+		ROOT = { prestige = -100 }
+		FROM = { prestige = 100 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -200
+			transfer_scaled_wealth = { to = FROM value = 2.0 }
+		}
+		FROM = { prestige = 200 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.8 }
+}
+
+ateoe_cb_zhengming = {
+	name = CB_NAME_ATEOE_CB_ZHENGMING
+	war_name = WAR_NAME_ATEOE_CB_ZHENGMING
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	hostile_against_others = yes
+	can_ask_to_join_war = no
+	allowed_to_target_tributaries = no
+	sort_priority = 760
+
+	can_use = {
+		ROOT = {
+			religion = ruist
+			independent = yes
+			mercenary = no
+			piety = 100
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			independent = yes
+			is_tributary = no
+			OR = { NOT = { religion = ruist } trait = cruel trait = kinslayer }
+		}
+	}
+
+	is_valid = {
+		ROOT = { religion = ruist }
+		FROM = { independent = yes }
+	}
+
+	on_add = {
+		ROOT = { piety = -100 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+			piety = 150
+			make_tributary = { who = FROM percentage = 0.35 }
+		}
+		FROM = { prestige = -150 }
+	}
+
+	on_fail = {
+		ROOT = { prestige = -100 }
+		FROM = { prestige = 100 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -200
+			transfer_scaled_wealth = { to = FROM value = 2.0 }
+		}
+		FROM = { prestige = 200 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.8 }
+}
+
+ateoe_cb_datong_liberate = {
+	name = CB_NAME_ATEOE_CB_DATONG_LIBERATE
+	war_name = WAR_NAME_ATEOE_CB_DATONG_LIBERATE
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	check_de_jure_tier = DUKE
+	allowed_to_target_tributaries = no
+	can_ask_to_join_war = yes
+	sort_priority = 770
+
+	can_use = {
+		ROOT = {
+			religion = dengming
+			mercenary = no
+			piety = 120
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			NOT = { religion = dengming } OR = { trait = cruel trait = greedy trait = arbitrary trait = wroth }
+		}
+	}
+
+	can_use_title = {
+		any_direct_de_jure_vassal_title = {
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_liege_or_above = FROM
+				}
+			}
+			location = {
+				any_neighbor_province = {
+					owner = {
+						OR = {
+							character = ROOT
+							is_liege_or_above = ROOT
+						}
+					}
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			religion = dengming
+			NOT = { same_realm = FROM }
+		}
+		FROM = { NOT = { religion = dengming } OR = { trait = cruel trait = greedy trait = arbitrary trait = wroth } }
+	}
+
+	on_add = {
+		ROOT = { piety = -120 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+			piety = 150
+		}
+		FROM = { prestige = -200 }
+	}
+
+	on_success_title = {
+		ROOT = {
+			gain_settlements_under_title = {
+				title = PREV
+				enemy = FROM
+				is_crusade = yes
+				type = holy_war
+			}
+		}
+	}
+
+	on_fail = {
+		ROOT = { prestige = -120 }
+		FROM = { prestige = 120 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -250
+			transfer_scaled_wealth = { to = FROM value = 2.5 }
+		}
+		FROM = { prestige = 250 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.85 }
+}
+
+ateoe_cb_donghak = {
+	name = CB_NAME_ATEOE_CB_DONGHAK
+	war_name = WAR_NAME_ATEOE_CB_DONGHAK
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	check_de_jure_tier = DUKE
+	allowed_to_target_tributaries = no
+	can_ask_to_join_war = yes
+	sort_priority = 770
+
+	can_use = {
+		ROOT = {
+			religion = cheondoist
+			mercenary = no
+			piety = 100
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			NOT = { religion = cheondoist }
+		}
+	}
+
+	can_use_title = {
+		any_direct_de_jure_vassal_title = {
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_liege_or_above = FROM
+				}
+			}
+			location = {
+				any_neighbor_province = {
+					owner = {
+						OR = {
+							character = ROOT
+							is_liege_or_above = ROOT
+						}
+					}
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			religion = cheondoist
+			NOT = { same_realm = FROM }
+		}
+		FROM = { NOT = { religion = cheondoist } }
+	}
+
+	on_add = {
+		ROOT = { piety = -100 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+			piety = 150
+		}
+		FROM = { prestige = -200 }
+	}
+
+	on_success_title = {
+		ROOT = {
+			gain_settlements_under_title = {
+				title = PREV
+				enemy = FROM
+				is_crusade = yes
+				type = holy_war
+			}
+		}
+	}
+
+	on_fail = {
+		ROOT = { prestige = -120 }
+		FROM = { prestige = 120 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -250
+			transfer_scaled_wealth = { to = FROM value = 2.5 }
+		}
+		FROM = { prestige = 250 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.85 }
+}
+
+ateoe_cb_industrial_salvage = {
+	name = CB_NAME_ATEOE_CB_INDUSTRIAL_SALVAGE
+	war_name = WAR_NAME_ATEOE_CB_INDUSTRIAL_SALVAGE
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	check_de_jure_tier = DUKE
+	allowed_to_target_tributaries = no
+	can_ask_to_join_war = yes
+	sort_priority = 770
+
+	can_use = {
+		ROOT = {
+			religion = gongye_shenjiao
+			mercenary = no
+			piety = 150
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			NOT = { religion = gongye_shenjiao }
+		}
+	}
+
+	can_use_title = {
+		any_direct_de_jure_vassal_title = {
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_liege_or_above = FROM
+				}
+			}
+			location = {
+				any_neighbor_province = {
+					owner = {
+						OR = {
+							character = ROOT
+							is_liege_or_above = ROOT
+						}
+					}
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			religion = gongye_shenjiao
+			NOT = { same_realm = FROM }
+		}
+		FROM = { NOT = { religion = gongye_shenjiao } }
+	}
+
+	on_add = {
+		ROOT = { piety = -150 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+			piety = 150
+		}
+		FROM = { prestige = -200 }
+	}
+
+	on_success_title = {
+		ROOT = {
+			gain_settlements_under_title = {
+				title = PREV
+				enemy = FROM
+				is_crusade = yes
+				type = holy_war
+			}
+		}
+	}
+
+	on_fail = {
+		ROOT = { prestige = -120 }
+		FROM = { prestige = 120 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -250
+			transfer_scaled_wealth = { to = FROM value = 2.5 }
+		}
+		FROM = { prestige = 250 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.85 }
+}
+
+ateoe_cb_homeland_reunify = {
+	name = CB_NAME_ATEOE_CB_HOMELAND_REUNIFY
+	war_name = WAR_NAME_ATEOE_CB_HOMELAND_REUNIFY
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	check_de_jure_tier = DUKE
+	allowed_to_target_tributaries = no
+	can_ask_to_join_war = yes
+	sort_priority = 770
+
+	can_use = {
+		ROOT = {
+			religion = lixian
+			mercenary = no
+			piety = 150
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			NOT = { religion = lixian }
+		}
+	}
+
+	can_use_title = {
+		any_direct_de_jure_vassal_title = {
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_liege_or_above = FROM
+				}
+			}
+			location = {
+				any_neighbor_province = {
+					owner = {
+						OR = {
+							character = ROOT
+							is_liege_or_above = ROOT
+						}
+					}
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			religion = lixian
+			NOT = { same_realm = FROM }
+		}
+		FROM = { NOT = { religion = lixian } }
+	}
+
+	on_add = {
+		ROOT = { piety = -150 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+			piety = 150
+		}
+		FROM = { prestige = -200 }
+	}
+
+	on_success_title = {
+		ROOT = {
+			gain_settlements_under_title = {
+				title = PREV
+				enemy = FROM
+				is_crusade = yes
+				type = holy_war
+			}
+		}
+	}
+
+	on_fail = {
+		ROOT = { prestige = -120 }
+		FROM = { prestige = 120 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -250
+			transfer_scaled_wealth = { to = FROM value = 2.5 }
+		}
+		FROM = { prestige = 250 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.85 }
+}
+
+ateoe_cb_apocalypse_synthesis = {
+	name = CB_NAME_ATEOE_CB_APOCALYPSE_SYNTHESIS
+	war_name = WAR_NAME_ATEOE_CB_APOCALYPSE_SYNTHESIS
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	check_de_jure_tier = DUKE
+	allowed_to_target_tributaries = no
+	can_ask_to_join_war = yes
+	sort_priority = 770
+
+	can_use = {
+		ROOT = {
+			religion = lixian
+			mercenary = no
+			piety = 120
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			NOT = { religion = lixian }
+		}
+	}
+
+	can_use_title = {
+		any_direct_de_jure_vassal_title = {
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_liege_or_above = FROM
+				}
+			}
+			location = {
+				any_neighbor_province = {
+					owner = {
+						OR = {
+							character = ROOT
+							is_liege_or_above = ROOT
+						}
+					}
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			religion = lixian
+			NOT = { same_realm = FROM }
+		}
+		FROM = { NOT = { religion = lixian } }
+	}
+
+	on_add = {
+		ROOT = { piety = -120 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+			piety = 150
+		}
+		FROM = { prestige = -200 }
+	}
+
+	on_success_title = {
+		ROOT = {
+			gain_settlements_under_title = {
+				title = PREV
+				enemy = FROM
+				is_crusade = yes
+				type = holy_war
+			}
+		}
+	}
+
+	on_fail = {
+		ROOT = { prestige = -120 }
+		FROM = { prestige = 120 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -250
+			transfer_scaled_wealth = { to = FROM value = 2.5 }
+		}
+		FROM = { prestige = 250 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.85 }
+}
+
+ateoe_cb_bhinneka_unity = {
+	name = CB_NAME_ATEOE_CB_BHINNEKA_UNITY
+	war_name = WAR_NAME_ATEOE_CB_BHINNEKA_UNITY
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	check_de_jure_tier = DUKE
+	allowed_to_target_tributaries = no
+	can_ask_to_join_war = yes
+	sort_priority = 770
+
+	can_use = {
+		ROOT = {
+			religion = wali_songo
+			mercenary = no
+			piety = 120
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			NOT = { religion = wali_songo }
+		}
+	}
+
+	can_use_title = {
+		any_direct_de_jure_vassal_title = {
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_liege_or_above = FROM
+				}
+			}
+			location = {
+				any_neighbor_province = {
+					owner = {
+						OR = {
+							character = ROOT
+							is_liege_or_above = ROOT
+						}
+					}
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			religion = wali_songo
+			NOT = { same_realm = FROM }
+		}
+		FROM = { NOT = { religion = wali_songo } }
+	}
+
+	on_add = {
+		ROOT = { piety = -120 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+			piety = 150
+		}
+		FROM = { prestige = -200 }
+	}
+
+	on_success_title = {
+		ROOT = {
+			gain_settlements_under_title = {
+				title = PREV
+				enemy = FROM
+				is_crusade = yes
+				type = holy_war
+			}
+		}
+	}
+
+	on_fail = {
+		ROOT = { prestige = -120 }
+		FROM = { prestige = 120 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -250
+			transfer_scaled_wealth = { to = FROM value = 2.5 }
+		}
+		FROM = { prestige = 250 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.85 }
+}
+
+ateoe_cb_mo_valleys = {
+	name = CB_NAME_ATEOE_CB_MO_VALLEYS
+	war_name = WAR_NAME_ATEOE_CB_MO_VALLEYS
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	check_de_jure_tier = DUKE
+	allowed_to_target_tributaries = no
+	can_ask_to_join_war = yes
+	sort_priority = 770
+
+	can_use = {
+		ROOT = {
+			OR = { religion = mo religion = mo_reformed }
+			mercenary = no
+			piety = 100
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			NOT = { religion = mo } NOT = { religion = mo_reformed }
+		}
+	}
+
+	can_use_title = {
+		any_direct_de_jure_vassal_title = {
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_liege_or_above = FROM
+				}
+			}
+			location = {
+				any_neighbor_province = {
+					owner = {
+						OR = {
+							character = ROOT
+							is_liege_or_above = ROOT
+						}
+					}
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			OR = { religion = mo religion = mo_reformed }
+			NOT = { same_realm = FROM }
+		}
+		FROM = { NOR = { religion = mo religion = mo_reformed } }
+	}
+
+	on_add = {
+		ROOT = { piety = -100 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+			piety = 150
+		}
+		FROM = { prestige = -200 }
+	}
+
+	on_success_title = {
+		ROOT = {
+			gain_settlements_under_title = {
+				title = PREV
+				enemy = FROM
+				is_crusade = yes
+				type = holy_war
+			}
+		}
+	}
+
+	on_fail = {
+		ROOT = { prestige = -120 }
+		FROM = { prestige = 120 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -250
+			transfer_scaled_wealth = { to = FROM value = 2.5 }
+		}
+		FROM = { prestige = 250 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.85 }
+}
+
+ateoe_cb_sarna_ulgulan = {
+	name = CB_NAME_ATEOE_CB_SARNA_ULGULAN
+	war_name = WAR_NAME_ATEOE_CB_SARNA_ULGULAN
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	check_de_jure_tier = DUKE
+	allowed_to_target_tributaries = no
+	can_ask_to_join_war = yes
+	sort_priority = 770
+
+	can_use = {
+		ROOT = {
+			OR = { religion = sarna religion = sarna_reformed }
+			mercenary = no
+			piety = 100
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			NOT = { religion = sarna } NOT = { religion = sarna_reformed }
+		}
+	}
+
+	can_use_title = {
+		any_direct_de_jure_vassal_title = {
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_liege_or_above = FROM
+				}
+			}
+			location = {
+				any_neighbor_province = {
+					owner = {
+						OR = {
+							character = ROOT
+							is_liege_or_above = ROOT
+						}
+					}
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			OR = { religion = sarna religion = sarna_reformed }
+			NOT = { same_realm = FROM }
+		}
+		FROM = { NOR = { religion = sarna religion = sarna_reformed } }
+	}
+
+	on_add = {
+		ROOT = { piety = -100 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+			piety = 150
+		}
+		FROM = { prestige = -200 }
+	}
+
+	on_success_title = {
+		ROOT = {
+			gain_settlements_under_title = {
+				title = PREV
+				enemy = FROM
+				is_crusade = yes
+				type = holy_war
+			}
+		}
+	}
+
+	on_fail = {
+		ROOT = { prestige = -120 }
+		FROM = { prestige = 120 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -250
+			transfer_scaled_wealth = { to = FROM value = 2.5 }
+		}
+		FROM = { prestige = 250 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.85 }
+}
+
+ateoe_cb_tenka_fubu = {
+	name = CB_NAME_ATEOE_CB_TENKA_FUBU
+	war_name = WAR_NAME_ATEOE_CB_TENKA_FUBU
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	check_de_jure_tier = DUKE
+	allowed_to_target_tributaries = no
+	can_ask_to_join_war = yes
+	sort_priority = 770
+
+	can_use = {
+		ROOT = {
+			OR = { religion = shinto religion = shinko }
+			mercenary = no
+			piety = 150
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			OR = { religion_group = japonic religion = soka_gakkai religion = kamuy_michi }
+		}
+	}
+
+	can_use_title = {
+		any_direct_de_jure_vassal_title = {
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_liege_or_above = FROM
+				}
+			}
+			location = {
+				any_neighbor_province = {
+					owner = {
+						OR = {
+							character = ROOT
+							is_liege_or_above = ROOT
+						}
+					}
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			OR = { religion = shinto religion = shinko }
+			NOT = { same_realm = FROM }
+		}
+		FROM = { OR = { religion_group = japonic religion = soka_gakkai religion = kamuy_michi } }
+	}
+
+	on_add = {
+		ROOT = { piety = -150 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+			piety = 150
+		}
+		FROM = { prestige = -200 }
+	}
+
+	on_success_title = {
+		ROOT = {
+			gain_settlements_under_title = {
+				title = PREV
+				enemy = FROM
+				is_crusade = yes
+				type = holy_war
+			}
+		}
+	}
+
+	on_fail = {
+		ROOT = { prestige = -120 }
+		FROM = { prestige = 120 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -250
+			transfer_scaled_wealth = { to = FROM value = 2.5 }
+		}
+		FROM = { prestige = 250 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.85 }
+}
+
+ateoe_cb_shenist_demon = {
+	name = CB_NAME_ATEOE_CB_SHENIST_DEMON
+	war_name = WAR_NAME_ATEOE_CB_SHENIST_DEMON
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	check_de_jure_tier = COUNT
+	allowed_to_target_tributaries = no
+	can_ask_to_join_war = yes
+	sort_priority = 760
+
+	can_use = {
+		ROOT = {
+			OR = { religion = xianghuo religion = luojiao }
+			mercenary = no
+			piety = 80
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			NOR = { religion = xianghuo religion = luojiao }
+		}
+	}
+
+	can_use_title = {
+		tier = count
+		holder_scope = {
+			OR = {
+				character = FROM
+				is_liege_or_above = FROM
+			}
+		}
+		location = {
+			any_neighbor_province = {
+				owner = {
+					OR = {
+						character = ROOT
+						is_liege_or_above = ROOT
+					}
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		ROOT = {
+			OR = { religion = xianghuo religion = luojiao }
+			NOT = { same_realm = FROM }
+		}
+		FROM = { NOR = { religion = xianghuo religion = luojiao } }
+	}
+
+	on_add = {
+		ROOT = { piety = -80 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 150
+			piety = 120
+		}
+		FROM = { prestige = -150 }
+	}
+
+	on_success_title = {
+		usurp_title_plus_barony_if_unlanded = { target = ROOT type = holy_war }
+	}
+
+	on_fail = {
+		ROOT = { prestige = -100 }
+		FROM = { prestige = 100 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -200
+			transfer_scaled_wealth = { to = FROM value = 2.0 }
+		}
+		FROM = { prestige = 200 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.9 }
+}
+
+ateoe_cb_wokou_tribute = {
+	name = CB_NAME_ATEOE_CB_WOKOU_TRIBUTE
+	war_name = WAR_NAME_ATEOE_CB_WOKOU_TRIBUTE
+	sprite = 9
+	truce_days = 1825
+	is_permanent = yes
+	hostile_against_others = yes
+	can_ask_to_join_war = no
+	allowed_to_target_tributaries = no
+	sort_priority = 760
+
+	can_use = {
+		ROOT = {
+			religion = wokou
+			independent = yes
+			mercenary = no
+			piety = 50
+			NOT = { same_realm = FROM }
+		}
+		FROM = {
+			independent = yes
+			is_tributary = no
+			NOT = { religion = wokou }
+		}
+	}
+
+	is_valid = {
+		ROOT = { religion = wokou }
+		FROM = { independent = yes }
+	}
+
+	on_add = {
+		ROOT = { piety = -50 }
+	}
+
+	on_success = {
+		ROOT = {
+			prestige = 200
+			piety = 150
+			make_tributary = { who = FROM percentage = 0.35 }
+		}
+		FROM = { prestige = -150 }
+	}
+
+	on_fail = {
+		ROOT = { prestige = -100 }
+		FROM = { prestige = 100 }
+	}
+
+	on_reverse_demand = {
+		ROOT = {
+			prestige = -200
+			transfer_scaled_wealth = { to = FROM value = 2.0 }
+		}
+		FROM = { prestige = 200 }
+	}
+
+	attacker_ai_victory_worth = { factor = -1 }
+	attacker_ai_defeat_worth = { factor = 100 }
+	defender_ai_victory_worth = { factor = -1 }
+	defender_ai_defeat_worth = { factor = 100 }
+	ai_will_do = { factor = 0.8 }
+}

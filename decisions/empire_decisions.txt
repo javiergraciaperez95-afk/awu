@@ -1,0 +1,320 @@
+decisions = {
+	form_khmer_empire = {
+		only_independent = yes
+		only_playable = yes
+		ai_check_interval = 60
+		is_high_prio = yes
+		potential = {
+			is_alternate_start = no
+			NOT = { has_global_flag = khmer_empire_restored }
+			independent = yes
+			culture = khmer
+			AND = {
+				has_landed_title = k_kam_kampuchea	
+			}
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			NOT = { is_incapable = yes }
+			prestige = 400
+			scaled_wealth = 2.5
+			war = no
+			completely_controls = k_kam_kampuchea
+			completely_controls = k_ann_gia_dhinh
+			completely_controls = d_sia_nakhon_ratchasima
+			completely_controls = d_kam_champasak
+			completely_controls = d_sia_khon_kaen
+			completely_controls = d_sia_lopburi
+			completely_controls = d_sia_prachinburi
+		}
+		effect = {
+			primary_title = {
+				create_title = {
+					tier = EMPEROR
+					landless = no
+					temporary = no
+					custom_created = yes
+					culture = ROOT
+					holder = ROOT
+					base_title = THIS
+					copy_title_laws = yes
+					name = "e_chakrphup_khmer"
+				}
+			}
+			scaled_wealth = -2.5
+			if = {
+				limit = { has_nickname = no }
+				give_nickname = nick_the_great
+			}
+			ROOT = { primary_title = { k_kam_kampuchea = { de_jure_liege = PREV } } }
+			ROOT = { primary_title = { k_ann_gia_dhinh = { de_jure_liege = PREV } } }
+			set_global_flag = khmer_empire_restored
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	reunify_tianxia = {
+		only_independent = yes
+		ai_check_interval = 60
+		is_high_prio = yes
+		only_playable = yes
+		
+		potential = {
+			is_alternate_start = no
+			NOT = { has_global_flag = china_unified }
+			is_playable = yes
+			independent = yes
+			realm_size = 100
+			OR = {
+				culture_group = mongol
+				culture_group = han
+				culture_group = tungusic
+				culture = chaoxianzu
+				culture = tujia
+				
+				AND = {
+					religion = hui
+					OR = {
+						culture_group = hmong_mien
+						culture_group = formosan
+						culture_group = lolo
+						culture_group = north_tai
+					}
+				}
+				AND = {
+					OR = {
+						is_bureaucratic_religion = yes
+						is_mahayana_chinese = yes
+						religion = hui
+						religion = heilong
+						religion = heilong_reformed
+						religion = chuma
+						religion = chuma_reformed
+					}
+					OR = {
+						culture_group = hmong_mien
+						culture_group = formosan
+						culture_group = lolo
+						culture_group = north_tai
+					}
+				}
+			}
+			e_awu_yong = {
+				has_holder = no
+			}
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			NOT = { is_incapable = yes }
+			prestige = 2500
+			realm_size = 250
+			scaled_wealth = 2
+			war = no
+			any_demesne_title = {
+				tier = EMPEROR
+			}
+			completely_controls = e_awu_jiangnan
+			completely_controls = e_awu_lingnan
+			completely_controls = e_awu_shu_jin
+			completely_controls = e_awu_dongting_poyang
+			completely_controls = e_awu_yanyun
+			completely_controls = e_awu_guanzhong_hexi
+			NOT = { has_global_flag = china_unified }
+		}
+		effect = {
+			activate_title = { title = e_awu_yong status = yes }
+			scaled_wealth = -2
+			if = {
+				limit = { has_nickname = no }
+				give_nickname = nick_the_great
+			}
+			any_demesne_title = {
+				limit = { tier = KING }
+				de_jure_liege = e_awu_yong
+			}
+			hidden_tooltip = {
+				primary_title = {
+					if = {
+						limit = { tier = EMPEROR }
+						any_direct_de_jure_vassal_title = {
+							de_jure_liege = e_awu_yong
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_patrician = no
+				}
+				primary_title = {
+					e_awu_yong = {
+						grant_title = ROOT
+						copy_title_laws = PREV
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					is_patrician = yes
+				}
+				primary_title = {
+					e_awu_yong = {
+						grant_title = ROOT
+						copy_title_laws = PREV
+					}
+				}
+			}
+			any_demesne_title = {
+				limit = {
+					tier = EMPEROR
+					NOT = { title = e_awu_yong }
+				}
+				destroy_landed_title = THIS
+				hidden_tooltip = { activate_title = { title = THIS status = no } }
+			}
+			set_global_flag = china_unified
+			if = {
+				limit = { completely_controls = e_awu_khangai } #Yuan/Qing Larp
+				k_omno_govi = {
+					de_jure_liege = e_awu_yong
+					destroy_landed_title = THIS
+				}
+				k_orkhon_khangai = {
+					de_jure_liege = e_awu_yong
+					destroy_landed_title = THIS
+				}
+			}
+			if = {
+				limit = { completely_controls = k_yenisei_sayan_tuva }
+				k_yenisei_sayan_tuva = {
+					de_jure_liege = e_awu_yong
+					destroy_landed_title = THIS
+				}
+			}
+			if = {
+				limit = { completely_controls = k_sahaliyan_primorie }
+				k_sahaliyan_primorie = {
+					de_jure_liege = e_awu_yong
+					destroy_landed_title = THIS
+				}
+			}
+			if = {
+				limit = { completely_controls = k_dauria_zeya }
+				k_dauria_zeya = {
+					de_jure_liege = e_awu_yong
+					destroy_landed_title = THIS
+				}
+			}
+			if = {
+				limit = { completely_controls = k_sahaliyan_amur }
+				k_sahaliyan_amur = {
+					de_jure_liege = e_awu_yong
+					destroy_landed_title = THIS
+				}
+				k_sahaliyan_sakhalin = {
+					de_jure_liege = e_awu_bering_okhotsk
+				}
+			}
+			if = {
+				limit = { completely_controls = e_awu_bod }
+				k_amdo = {
+					de_jure_liege = e_awu_yong
+					destroy_landed_title = THIS
+				}
+				k_bhutan = {
+					de_jure_liege = e_awu_yong
+					destroy_landed_title = THIS
+				}
+				k_kham = {
+					de_jure_liege = e_awu_yong
+					destroy_landed_title = THIS
+				}
+				k_u_tsang = {
+					de_jure_liege = e_awu_yong
+					destroy_landed_title = THIS
+				}
+			}
+			if = {
+				limit = { completely_controls = e_awu_tarim }
+				k_tarim = {
+					de_jure_liege = e_awu_yong
+					destroy_landed_title = THIS
+				}
+				k_dzungaria = {
+					de_jure_liege = e_awu_yong
+					destroy_landed_title = THIS
+				}
+			}
+			
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	form_lan_xang_empire = {
+		only_independent = yes
+		only_playable = yes
+		ai_check_interval = 60
+		is_high_prio = yes
+		potential = {
+			is_alternate_start = no
+			NOT = { has_global_flag = lan_xang_empire_restored }
+			independent = yes
+			OR = {
+				culture = laotian
+				culture = phuan
+			}
+			AND = {
+				has_landed_title = k_kam_lan_xang	
+			}
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			NOT = { is_incapable = yes }
+			prestige = 400
+			scaled_wealth = 2.5
+			war = no
+			completely_controls = k_kam_lan_xang
+			completely_controls = k_sia_isan
+		}
+		effect = {
+			primary_title = {
+				create_title = {
+					tier = EMPEROR
+					landless = no
+					temporary = no
+					custom_created = yes
+					culture = ROOT
+					holder = ROOT
+					base_title = THIS
+					copy_title_laws = yes
+					name = "e_lan_xang"
+				}
+			}
+			scaled_wealth = -2.5
+			if = {
+				limit = { has_nickname = no }
+				give_nickname = nick_the_great
+			}
+			ROOT = { primary_title = { k_kam_lan_xang = { de_jure_liege = PREV } } }
+			ROOT = { primary_title = { k_sia_isan = { de_jure_liege = PREV } } }
+			set_global_flag = lan_xang_empire_restored
+		}
+		revoke_allowed = {
+			always = no
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

@@ -1,0 +1,641 @@
+# ATEO Expanded - living faith system.
+# Every event is written once; per-religion flavour comes from customizable localisation
+# (GetFaithFestival, GetFaithFestivalDesc, GetFaithScripture, GetFaithOmen, GetFaithClergyTitle).
+# .1-.8 fire from the ateoe_faith_pulse random list (on_bi_yearly_pulse), .10 and .20 from decisions.
+
+namespace = ateoe_faith
+
+# Omen or vision
+character_event = {
+	id = ateoe_faith.1
+	desc = ateoe_faith_1_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_faith_event_cd years = 3 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_faith_1_a
+		piety = 40
+		prestige = 10
+		add_character_modifier = { name = ateoe_faith_omen_favour years = 3 }
+		random = {
+			chance = 15
+			if = {
+				limit = { NOT = { trait = zealous } }
+				remove_trait = cynical
+				add_trait = zealous
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 3 trait = zealous }
+			modifier = { factor = 0.1 trait = cynical }
+		}
+	}
+	option = {
+		name = ateoe_faith_1_b
+		piety = 20
+		add_character_modifier = { name = discussed_scripture years = 1 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 learning = 12 }
+		}
+	}
+	option = {
+		name = ateoe_faith_1_c
+		piety = -20
+		prestige = 10
+		random = {
+			chance = 15
+			if = {
+				limit = { NOT = { trait = cynical } }
+				remove_trait = zealous
+				add_trait = cynical
+			}
+		}
+		ai_chance = {
+			factor = 0.5
+			modifier = { factor = 6 trait = cynical }
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+}
+
+# A wandering orthodox preacher arrives
+character_event = {
+	id = ateoe_faith.2
+	desc = ateoe_faith_2_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_faith_event_cd years = 3 hidden = yes }
+		capital_scope = { save_event_target_as = ateoe_faith_cap }
+	}
+
+	option = {
+		name = ateoe_faith_2_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 10 max = 150 }
+		}
+		scaled_wealth = { value = -0.2 min = -10 max = -150 }
+		piety = 40
+		capital_scope = {
+			add_province_modifier = { name = ateoe_faith_revival years = 3 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_faith_2_b
+		piety = 15
+		prestige = 5
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_faith_2_c
+		if = {
+			limit = { trait = zealous }
+			piety = -15
+		}
+		ai_chance = {
+			factor = 0.5
+			modifier = { factor = 3 trait = cynical }
+		}
+	}
+}
+
+# A heterodox preacher stirs the crowds
+character_event = {
+	id = ateoe_faith.3
+	desc = ateoe_faith_3_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_faith_event_cd years = 3 hidden = yes }
+		capital_scope = { save_event_target_as = ateoe_faith_cap }
+	}
+
+	option = {
+		name = ateoe_faith_3_a
+		custom_tooltip = { text = ateoe_faith_3_a_tt }
+		if = {
+			limit = { learning = 12 }
+			piety = 30
+			prestige = 30
+		}
+		else = {
+			piety = -15
+			prestige = -25
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0 NOT = { learning = 12 } }
+		}
+	}
+	option = {
+		name = ateoe_faith_3_b
+		piety = 20
+		random = {
+			chance = 10
+			if = {
+				limit = { NOT = { trait = zealous } }
+				remove_trait = cynical
+				add_trait = zealous
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 3 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_faith_3_c
+		piety = -20
+		add_character_modifier = { name = ateoe_faith_open_debate years = 3 }
+		ai_chance = {
+			factor = 0.5
+			modifier = { factor = 3 trait = cynical }
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+}
+
+# A miracle is claimed at a holy site in the realm
+character_event = {
+	id = ateoe_faith.4
+	desc = ateoe_faith_4_desc
+	picture = GFX_evt_ateoe_c2_faith_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		any_realm_province = {
+			county = { is_holy_site = ROOT }
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_faith_event_cd years = 3 hidden = yes }
+		random_realm_province = {
+			limit = {
+				county = { is_holy_site = ROOT }
+			}
+			save_event_target_as = ateoe_faith_site
+		}
+	}
+
+	option = {
+		name = ateoe_faith_4_a
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 10 max = 150 }
+		}
+		scaled_wealth = { value = -0.2 min = -10 max = -150 }
+		piety = 60
+		event_target:ateoe_faith_site = {
+			add_province_modifier = { name = ateoe_faith_miracle_site years = 5 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_faith_4_b
+		custom_tooltip = { text = ateoe_faith_4_b_tt }
+		if = {
+			limit = { learning = 10 }
+			prestige = 30
+			piety = 10
+		}
+		else = {
+			piety = -10
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0 NOT = { learning = 10 } }
+		}
+	}
+	option = {
+		name = ateoe_faith_4_c
+		piety = -10
+		if = {
+			limit = { trait = zealous }
+			piety = -15
+		}
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 3 trait = cynical }
+		}
+	}
+}
+
+# Clergy dispute over doctrine (also a follow-up of ateoe_faith_patronise_clergy)
+character_event = {
+	id = ateoe_faith.5
+	desc = ateoe_faith_5_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_faith_event_cd years = 3 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_faith_5_a
+		piety = 30
+		prestige = -10
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_faith_5_b
+		piety = -15
+		prestige = 20
+		add_character_modifier = { name = discussed_scripture years = 2 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = cynical }
+			modifier = { factor = 0.2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_faith_5_c
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 15 max = 200 }
+		}
+		scaled_wealth = { value = -0.25 min = -15 max = -200 }
+		piety = 20
+		prestige = 20
+		add_character_modifier = { name = ateoe_faith_concord years = 5 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# A relic or old-world artifact of the faith is unearthed
+character_event = {
+	id = ateoe_faith.6
+	desc = ateoe_faith_6_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_faith_event_cd years = 3 hidden = yes }
+		capital_scope = { save_event_target_as = ateoe_faith_cap }
+	}
+
+	option = {
+		name = ateoe_faith_6_a
+		trigger = {
+			scaled_wealth = { value = 0.15 min = 10 max = 100 }
+		}
+		scaled_wealth = { value = -0.15 min = -10 max = -100 }
+		piety = 20
+		add_character_modifier = { name = owns_relic years = 10 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_faith_6_b
+		scaled_wealth = { value = 0.5 min = 25 max = 300 }
+		piety = -40
+		ai_chance = {
+			factor = 0.5
+			modifier = { factor = 3 trait = greedy }
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_faith_6_c
+		prestige = 15
+		add_character_modifier = { name = ateoe_faith_relic_studied years = 3 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 learning = 12 }
+		}
+	}
+}
+
+# A courtier of another faith seeks patronage to convert
+character_event = {
+	id = ateoe_faith.7
+	desc = ateoe_faith_7_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		any_courtier = {
+			is_adult = yes
+			prisoner = no
+			is_ruler = no
+			NOT = { religion = ROOT }
+			NOT = { trait = zealous }
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_faith_event_cd years = 3 hidden = yes }
+		random_courtier = {
+			limit = {
+				is_adult = yes
+				prisoner = no
+				is_ruler = no
+				NOT = { religion = ROOT }
+				NOT = { trait = zealous }
+			}
+			save_event_target_as = ateoe_faith_convert
+		}
+	}
+
+	option = {
+		name = ateoe_faith_7_a
+		piety = 20
+		event_target:ateoe_faith_convert = {
+			religion = ROOT
+			opinion = { modifier = opinion_grateful who = ROOT years = 10 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_faith_7_b
+		piety = 40
+		prestige = 10
+		event_target:ateoe_faith_convert = {
+			religion = ROOT
+			opinion = { modifier = opinion_upset who = ROOT years = 10 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+			modifier = { factor = 0.3 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_faith_7_c
+		piety = -10
+		ai_chance = {
+			factor = 0.3
+			modifier = { factor = 3 trait = cynical }
+		}
+	}
+}
+
+# Zealots of your faith turn on a minority in your demesne
+character_event = {
+	id = ateoe_faith.8
+	desc = ateoe_faith_8_desc
+	picture = GFX_evt_ateoe_c2_faith_monk
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		any_demesne_province = {
+			NOT = { religion = ROOT }
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_faith_event_cd years = 3 hidden = yes }
+		random_demesne_province = {
+			limit = { NOT = { religion = ROOT } }
+			save_event_target_as = ateoe_faith_prov
+		}
+	}
+
+	option = {
+		name = ateoe_faith_8_a
+		piety = -25
+		prestige = 15
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = just }
+			modifier = { factor = 0.2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_faith_8_b
+		piety = 30
+		event_target:ateoe_faith_prov = {
+			add_province_modifier = { name = ateoe_faith_zealot_unrest years = 2 }
+		}
+		random = {
+			chance = 20
+			if = {
+				limit = { NOT = { trait = zealous } }
+				remove_trait = cynical
+				add_trait = zealous
+			}
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 3 trait = zealous }
+			modifier = { factor = 0.3 trait = kind }
+		}
+	}
+	option = {
+		name = ateoe_faith_8_c
+		trigger = {
+			scaled_wealth = { value = 0.25 min = 15 max = 200 }
+		}
+		scaled_wealth = { value = -0.25 min = -15 max = -200 }
+		piety = 10
+		random = {
+			chance = 25
+			event_target:ateoe_faith_prov = { religion = ROOT }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+# The great festival (from ateoe_faith_hold_festival)
+character_event = {
+	id = ateoe_faith.10
+	desc = ateoe_faith_10_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_faith_10_a
+		piety = 30
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_faith_10_b
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 10 max = 150 }
+		}
+		scaled_wealth = { value = -0.2 min = -10 max = -150 }
+		prestige = 40
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = gluttonous }
+		}
+	}
+	option = {
+		name = ateoe_faith_10_c
+		trigger = {
+			scaled_wealth = { value = 0.1 min = 5 max = 75 }
+		}
+		scaled_wealth = { value = -0.1 min = -5 max = -75 }
+		piety = 15
+		capital_scope = {
+			add_province_modifier = { name = ateoe_faith_revival years = 3 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = charitable }
+		}
+	}
+}
+
+# Arrival at the holy site (from ateoe_faith_pilgrimage)
+character_event = {
+	id = ateoe_faith.20
+	desc = ateoe_faith_20_desc
+	picture = GFX_evt_ateoe_c2_faith_pilgrim
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = {
+		prisoner = no
+	}
+	immediate = {
+		# Re-pick the site on arrival in case the realm changed during the journey
+		top_liege = {
+			random_realm_province = {
+				limit = {
+					county = { is_holy_site = ROOT }
+				}
+				save_event_target_as = ateoe_faith_site
+			}
+		}
+		remove_character_modifier = ateoe_faith_on_pilgrimage
+		add_character_modifier = { name = ateoe_faith_returned_pilgrim years = 10 }
+	}
+
+	option = {
+		name = ateoe_faith_20_a
+		piety = 60
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_faith_20_b
+		trigger = {
+			scaled_wealth = { value = 0.2 min = 10 max = 150 }
+		}
+		scaled_wealth = { value = -0.2 min = -10 max = -150 }
+		piety = 120
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+	option = {
+		name = ateoe_faith_20_c
+		piety = 20
+		prestige = 40
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 trait = gregarious }
+		}
+	}
+}

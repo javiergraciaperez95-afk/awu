@@ -1,0 +1,972 @@
+# ATEO Expanded - Epidemics & Public Health Overhaul v2
+# The 8 High-Impact Narrative Chains of Plan 13 + School/Edict Decision Events:
+#   Chain 1 (ateoe_epi.600-606): Harbin Winter - The Pneumonic Mutation (4 Acts -> Mukden Congress +4!)
+#   Chain 2 (ateoe_epi.620-624): The Ganges Mela & Brackish Water (Bengal -> Singapore/Malacca Pilgrim Vessel!)
+#   Chain 3 (ateoe_epi.630-632): The Uncertified Steamship - SS Talune vs Shield of Samoa (strictly mercantile cargo)
+#   Chain 4 (ateoe_epi.640-644): Silver Tubes - Rendou Variolization & the Heir's Dilemma
+#   Chain 5 (ateoe_epi.650-652): Night of the Flying Foxes (Nipah ENSO Spillover: Palm Sap vs Pig Cull!)
+#   Chain 6 (ateoe_epi.660-662): The Kolyma Thaw - Carcasses Beneath the Ice (Permafrost Anthrax)
+#   Chain 7 (ateoe_epi.670-672): The Scalpel Controversy - Clash of Medical Schools
+#   Chain 8 (ateoe_epi.680-684): After the Tide - Quinine/Artemisia Cartel & Wasteland Colonization
+#   Decision Events (ateoe_epi.690-692): Maritime Quarantine Edicts, Weizzane Pyada Elixir, Rahui Shield
+# Performance Guarantee: ZERO any_character, ZERO MTTH!
+
+namespace = ateoe_epi
+
+# =============================================================================
+# CHAIN 1: HARBIN WINTER - THE PNEUMONIC MUTATION (ateoe_epi.600 - 606)
+# =============================================================================
+
+narrative_event = { # 600: Act I - Blood-Cough in the Snow (Airborne Hypothesis vs Rat Hunt)
+	id = ateoe_epi.600
+	title = ateoe_epi_600_title
+	desc = ateoe_epi_600_desc
+	picture = GFX_evt_ateoe_epi_mask
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		NOT = { has_character_flag = ateoe_epi_did_harbin_chain }
+		NOT = { has_character_modifier = ateoe_epi_narr_cd }
+		any_demesne_province = {
+			disease = bubonic_plague
+			OR = {
+				is_winter = yes
+				has_global_flag = ateoe_clim_harsh_winter
+				has_global_flag = ateoe_tarbagan_pneumonic_wave
+			}
+			OR = {
+				region = ateoe_epi_reg_north_china
+				region = custom_dongbei
+				region = custom_outer_mongolia
+				region = custom_korea
+				region = custom_siberia_far_east
+			}
+		}
+	}
+
+	immediate = {
+		set_character_flag = ateoe_epi_did_harbin_chain
+		add_character_modifier = { name = ateoe_epi_narr_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = { disease = bubonic_plague }
+			save_event_target_as = ateoe_harbin_prov
+		}
+	}
+
+	option = { # Back the Airborne-Contagion Hypothesis (prestige hit now, unlocks gauze-mask workshop!)
+		name = ateoe_epi_600_a
+		prestige = -45
+		set_character_flag = ateoe_harbin_believed_airborne
+		change_learning = 1
+		character_event = { id = ateoe_epi.602 days = 18 }
+	}
+
+	option = { # Dismiss Airborne Fears and Double Down on Rat-Catching Bounties (Dr. Mesny mistake!)
+		name = ateoe_epi_600_b
+		prestige = 50
+		wealth = -30
+		random = { chance = 30 add_trait = fever }
+		character_event = { id = ateoe_epi.602 days = 18 }
+	}
+}
+
+character_event = { # 602: Act II - The Lunar New Year Caravan & Rail Dilemma
+	id = ateoe_epi.602
+	desc = ateoe_epi_602_desc
+	picture = GFX_evt_ateoe_epi_border_cordon
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { is_alive = yes }
+
+	option = { # Seal Mountain Passes, Bridges & Rail Stations (Unrest & tax loss, saves neighboring counties!)
+		name = ateoe_epi_602_a
+		event_target:ateoe_harbin_prov = {
+			add_province_modifier = { name = ateoe_epi_harbin_rail_lock years = 2 }
+			reduce_disease = 0.25
+		}
+		ateoe_epi_add_reformer_point_effect = yes
+		character_event = { id = ateoe_epi.604 days = 20 }
+	}
+
+	option = { # Let Seasonal Laborers Return Home for the Festival (Keeps peace, spreads plague southward!)
+		name = ateoe_epi_602_b
+		prestige = 40
+		event_target:ateoe_harbin_prov = {
+			random_neighbor_province = {
+				limit = { has_disease = no }
+				spawn_disease = bubonic_plague
+			}
+		}
+		character_event = { id = ateoe_epi.604 days = 20 }
+	}
+}
+
+character_event = { # 604: Act III - Emergency Cotton-Gauze Mask Workshops
+	id = ateoe_epi.604
+	desc = ateoe_epi_604_desc
+	picture = GFX_evt_ateoe_epi_mask
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	trigger = { is_alive = yes }
+
+	option = { # Sponsor Emergency Gauze-Mask Workshops & Mandate Masks for Guards and Nobles
+		name = ateoe_epi_604_a
+		trigger = { has_character_flag = ateoe_harbin_believed_airborne }
+		wealth = -90
+		event_target:ateoe_harbin_prov = {
+			reduce_disease = 0.35
+			add_province_modifier = { name = ateoe_epi_vector_countered years = 4 }
+		}
+		add_character_modifier = { name = ateoe_epi_congress_masks years = 5 }
+		character_event = { id = ateoe_epi.606 days = 20 }
+	}
+
+	option = { # Issue Lime-Wash & Herbal Fumigation Orders Instead
+		name = ateoe_epi_604_b
+		wealth = -45
+		event_target:ateoe_harbin_prov = { reduce_disease = 0.15 }
+		character_event = { id = ateoe_epi.606 days = 20 }
+	}
+}
+
+character_event = { # 606: Act IV - Road to the Mukden Congress (+4 Congress Score Bonus!)
+	id = ateoe_epi.606
+	desc = ateoe_epi_606_desc
+	picture = GFX_evt_ateoe_epi_mukden
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = { is_alive = yes }
+
+	option = { # Publish the Winter Case-Logs and Prepare a Pan-Asian Congress!
+		name = ateoe_epi_606_a
+		set_character_flag = ateoe_harbin_mukden_bonus
+		change_variable = { which = ateoe_epi_case_notes value = 1 }
+		prestige = 120
+		ateoe_epi_add_reformer_point_effect = yes
+	}
+}
+
+# =============================================================================
+# CHAIN 2: THE GANGES MELA & BRACKISH WATER (ateoe_epi.620 - 624)
+# =============================================================================
+
+narrative_event = { # 620: Act I - One Hundred Thousand Pilgrims on the Riverbank
+	id = ateoe_epi.620
+	title = ateoe_epi_620_title
+	desc = ateoe_epi_620_desc
+	picture = GFX_evt_ateoe_epi_mangrove
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		NOT = { has_character_flag = ateoe_epi_did_mela_chain }
+		NOT = { has_character_modifier = ateoe_epi_narr_cd }
+		any_demesne_province = {
+			region = custom_eastern_india_full
+			OR = { disease = ganges_great_cholera disease = typhoid_fever }
+		}
+	}
+
+	immediate = {
+		set_character_flag = ateoe_epi_did_mela_chain
+		add_character_modifier = { name = ateoe_epi_narr_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = { region = custom_eastern_india_full OR = { disease = ganges_great_cholera disease = typhoid_fever } }
+			save_event_target_as = ateoe_mela_prov
+		}
+	}
+
+	option = { # A. Close the River Ghats with Military Pickets (Sarkari style: strong containment, heavy piety/revolt hit)
+		name = ateoe_epi_620_a
+		piety = -200
+		event_target:ateoe_mela_prov = {
+			reduce_disease = 0.40
+			add_province_modifier = { name = ateoe_epi_ghat_picket years = 3 }
+		}
+		any_vassal = {
+			limit = { religion_group = indian_group }
+			opinion = { modifier = opinion_ateoe_epi_ghat_closed who = ROOT }
+		}
+		character_event = { id = ateoe_epi.622 days = 22 }
+	}
+
+	option = { # B. Deploy Ayurvedic Vaidyas, Quicklime Wells & Compulsory Boiling Stations
+		name = ateoe_epi_620_b
+		trigger = { wealth = 120 }
+		wealth = -120
+		piety = 40
+		event_target:ateoe_mela_prov = {
+			reduce_disease = 0.30
+			add_province_modifier = { name = ateoe_epi_pilgrim_screening years = 4 }
+		}
+		ateoe_epi_add_reformer_point_effect = yes
+		character_event = { id = ateoe_epi.622 days = 22 }
+	}
+
+	option = { # C. Collect the Pilgrim Tolls and Trust in Dharma (+Gold & Piety, spreads cholera along Bengal routes!)
+		name = ateoe_epi_620_c
+		wealth = 160
+		piety = 100
+		event_target:ateoe_mela_prov = {
+			random_neighbor_province = {
+				limit = { has_disease = no }
+				if = {
+					limit = {
+						OR = {
+							has_global_flag = ateoe_epi_ganges_happened
+							event_target:ateoe_mela_prov = { disease = ganges_great_cholera }
+						}
+					}
+					spawn_disease = ganges_great_cholera
+				}
+				else = {
+					spawn_disease = typhoid_fever
+				}
+			}
+		}
+		character_event = { id = ateoe_epi.622 days = 22 }
+	}
+}
+
+character_event = { # 622: Act II - The Pilgrim Vessel Bound for Malacca & Singapore
+	id = ateoe_epi.622
+	desc = ateoe_epi_622_desc
+	picture = GFX_evt_ateoe_epi_stjohns
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	trigger = { is_alive = yes }
+
+	option = { # Dispatch Fast-Boat Quarantine Warnings to the Straits of Malacca (Reformer credit + alerts Nusantara!)
+		name = ateoe_epi_622_a
+		wealth = -35
+		prestige = 75
+		ateoe_epi_add_reformer_point_effect = yes
+		389 = { # Singapore
+			owner = {
+				if = { limit = { NOT = { character = ROOT } } character_event = { id = ateoe_epi.624 days = 12 } }
+			}
+		}
+	}
+
+	option = { # Let Harbor Masters Down-Current Tend Their Own Docks
+		name = ateoe_epi_622_b
+		prestige = -20
+		389 = {
+			owner = {
+				if = { limit = { NOT = { character = ROOT } } character_event = { id = ateoe_epi.624 days = 18 } }
+			}
+		}
+	}
+}
+
+character_event = { # 624: Nusantara Straits Warning - Open St. John's Island Lazaretto!
+	id = ateoe_epi.624
+	desc = ateoe_epi_624_desc
+	picture = GFX_evt_ateoe_epi_stjohns
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = { # Open Island Lazarettos & Inspect All Bay of Bengal Arrivals
+		name = ateoe_epi_624_a
+		wealth = -40
+		capital_scope = { add_province_modifier = { name = ateoe_epi_lazaretto years = 3 } }
+		prestige = 40
+	}
+
+	option = { # Keep the Straits Markets Unhindered
+		name = ateoe_epi_624_b
+		wealth = 40
+		random = {
+			chance = 30
+			capital_scope = {
+				if = {
+					limit = { has_disease = no }
+					if = {
+						limit = { has_global_flag = ateoe_epi_ganges_happened }
+						spawn_disease = ganges_great_cholera
+					}
+					else = {
+						spawn_disease = typhoid_fever
+					}
+				}
+			}
+		}
+	}
+}
+
+# =============================================================================
+# CHAIN 3: THE UNCERTIFIED STEAMSHIP - SS TALUNE VS SHIELD OF SAMOA (630-632)
+# Cargo strictly spices, silk, diplomatic mail, and scarce medicines.
+# =============================================================================
+
+narrative_event = { # 630: Foreign Merchant Vessel Demands Berth During Maritime Epidemic
+	id = ateoe_epi.630
+	title = ateoe_epi_630_title
+	desc = ateoe_epi_630_desc
+	picture = GFX_evt_ateoe_epi_dejima
+	border = GFX_event_narrative_frame_diplomacy
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		NOT = { has_character_flag = ateoe_epi_did_talune_chain }
+		NOT = { has_character_modifier = ateoe_epi_narr_cd }
+		NOT = { has_character_modifier = ateoe_epi_setpiece_cd }
+		OR = {
+			has_global_flag = ateoe_epi_grippe_happened
+			any_demesne_province = { OR = { disease = great_pacific_grippe disease = small_pox any_neighbor_province = { OR = { disease = great_pacific_grippe disease = small_pox } } } }
+		}
+		any_demesne_province = {
+			port = yes
+			has_disease = no
+			NOT = { has_province_modifier = ateoe_epi_mau_grievance }
+			OR = {
+				region = custom_pacific_micronesia
+				region = custom_papua_melanesia
+				region = custom_australasia_tropics
+				region = world_the_philippines
+				region = world_old_japan
+			}
+		}
+	}
+
+	immediate = {
+		set_character_flag = ateoe_epi_did_talune_chain
+		add_character_modifier = { name = ateoe_epi_narr_cd years = 5 hidden = yes }
+		add_character_modifier = { name = ateoe_epi_setpiece_cd years = 8 hidden = yes }
+		random_demesne_province = {
+			limit = {
+				port = yes
+				has_disease = no
+				NOT = { has_province_modifier = ateoe_epi_mau_grievance }
+				OR = {
+					region = custom_pacific_micronesia
+					region = custom_papua_melanesia
+					region = custom_australasia_tropics
+					region = world_the_philippines
+					region = world_old_japan
+				}
+			}
+			save_event_target_as = ateoe_talune_prov
+		}
+	}
+
+	option = { # A. Total Beach Blockade (Rahui / Cumpston Shield - Repels Virgin-Soil wave, forfeits cargo & Grace)
+		name = ateoe_epi_630_a
+		prestige = 120
+		add_offmap_currency = { offmap = offmap_china value = -100 }
+		event_target:ateoe_talune_prov = {
+			add_province_modifier = { name = ateoe_epi_rahui_beach years = 3 }
+			if = { limit = { has_disease = yes } reduce_disease = 0.50 }
+		}
+		ateoe_epi_add_reformer_point_effect = yes
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2.5 primary_title = { OR = { has_law = sanitary_law_2 has_law = sanitary_law_3 } } }
+			modifier = { factor = 1.5 OR = { trait = paranoid trait = diligent trait = just trait = temperate trait = scholar } }
+			modifier = { factor = 0.5 trait = greedy }
+		}
+	}
+
+	option = { # B. Controlled Offloading on Quarantine Islet (Unlocked by Lazaretto Pier or Hygeia Hospital Ship!)
+		name = ateoe_epi_630_b
+		trigger = {
+			event_target:ateoe_talune_prov = {
+				OR = {
+					hospital_has_building = ateoe_hosp_lazaretto_pier_1
+					hospital_has_building = ateoe_hosp_maritime_hygeia_1
+				}
+			}
+		}
+		wealth = 90
+		add_artifact = ateoe_epi_ors_salts
+		prestige = 100
+		ateoe_epi_add_reformer_point_effect = yes
+		ai_chance = {
+			factor = 80
+		}
+	}
+
+	option = { # C. Allow Unchecked Berth for Silk, Spices & Favor (20% Virgin-Soil Shock + Mau Grievance!)
+		name = ateoe_epi_630_c
+		wealth = 160
+		add_offmap_currency = { offmap = offmap_china value = 120 }
+		random = {
+			chance = 20
+			event_target:ateoe_talune_prov = {
+				if = {
+					limit = { has_disease = no }
+					if = {
+						limit = {
+							OR = {
+								has_global_flag = ateoe_epi_grippe_happened
+								disease = great_pacific_grippe
+							}
+						}
+						spawn_disease = great_pacific_grippe
+					}
+					else = {
+						spawn_disease = small_pox
+					}
+				}
+				add_province_modifier = { name = ateoe_epi_mau_grievance years = 6 }
+			}
+			character_event = { id = ateoe_epi.632 days = 14 }
+		}
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 2.5 trait = greedy }
+			modifier = { factor = 1.5 trait = arbitrary }
+			modifier = { factor = 0.3 primary_title = { OR = { has_law = sanitary_law_2 has_law = sanitary_law_3 } } }
+			modifier = { factor = 0.4 OR = { trait = paranoid trait = diligent } }
+		}
+	}
+}
+
+character_event = { # 632: Aftermath - The Mau Grievance & Shattered Trust
+	id = ateoe_epi.632
+	desc = ateoe_epi_632_desc
+	picture = GFX_evt_ateoe_epi_plague_house
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_epi_632_a
+		prestige = -120
+	}
+}
+
+# =============================================================================
+# CHAIN 4: SILVER TUBES - RENDOU VARIOLIZATION & THE HEIR'S DILEMMA (640-644)
+# =============================================================================
+
+character_event = { # 640: Inoculator Arrives with Jade Vial & Curved Silver Blow-Tube
+	id = ateoe_epi.640
+	desc = ateoe_epi_640_desc
+	picture = GFX_evt_ateoe_epi_apothecary
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		OR = {
+			event_target:ateoe_rendou_patient = { is_alive = yes }
+			AND = {
+				NOT = { has_character_modifier = ateoe_epi_narr_cd }
+				any_demesne_province = { OR = { disease = small_pox any_neighbor_province = { disease = small_pox } } }
+				OR = {
+					any_demesne_province = { hospital_has_building = ateoe_hosp_tcm_rendou_1 }
+					religion_group = eastern
+					religion_group = indian_group
+				}
+				current_heir = {
+					is_alive = yes
+					NOT = { trait = ateoe_variolated }
+					NOT = { has_character_flag = immune_small_pox }
+					NOT = { has_character_flag = immune_smallpox }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_rendou_patient = { is_alive = yes } } }
+			add_character_modifier = { name = ateoe_epi_narr_cd years = 5 hidden = yes }
+			current_heir = { save_event_target_as = ateoe_rendou_patient }
+		}
+	}
+
+	option = { # A. Attenuated Dry-Crust Silver-Tube Method (84% variolated, 12% mild fever, 4% real smallpox!)
+		name = ateoe_epi_640_a
+		trigger = {
+			OR = {
+				learning = 12
+				any_demesne_province = { OR = { hospital_has_building = ateoe_hosp_tcm_huimin_1 hospital_has_building = ateoe_hosp_tcm_rendou_1 } }
+				society_member_of = ateoe_white_thread
+			}
+		}
+		random_list = {
+			84 = {
+				event_target:ateoe_rendou_patient = {
+					add_trait = ateoe_variolated
+					set_character_flag = immune_small_pox
+					set_character_flag = immune_smallpox
+					add_character_modifier = { name = ateoe_epi_immune_pox duration = -1 }
+					if = { limit = { NOT = { character = ROOT } } opinion = { modifier = opinion_ateoe_epi_variolated_heir who = ROOT } }
+				}
+				set_character_flag = ateoe_epi_rendou_proven
+				character_event = { id = ateoe_epi.642 days = 10 }
+			}
+			12 = {
+				event_target:ateoe_rendou_patient = { add_trait = fever }
+				character_event = { id = ateoe_epi.642 days = 10 }
+			}
+			4 = {
+				event_target:ateoe_rendou_patient = { add_trait = has_small_pox }
+				character_event = { id = ateoe_epi.644 days = 10 }
+			}
+		}
+	}
+
+	option = { # B. Fast Fresh-Lymph Technique (Cheaper, 78% success, 12% fever, 10% real smallpox!)
+		name = ateoe_epi_640_b
+		random_list = {
+			78 = {
+				event_target:ateoe_rendou_patient = {
+					add_trait = ateoe_variolated
+					set_character_flag = immune_small_pox
+					set_character_flag = immune_smallpox
+					add_character_modifier = { name = ateoe_epi_immune_pox duration = -1 }
+				}
+				set_character_flag = ateoe_epi_rendou_proven
+				character_event = { id = ateoe_epi.642 days = 10 }
+			}
+			12 = {
+				event_target:ateoe_rendou_patient = { add_trait = fever }
+			}
+			10 = {
+				event_target:ateoe_rendou_patient = { add_trait = has_small_pox }
+				character_event = { id = ateoe_epi.644 days = 10 }
+			}
+		}
+	}
+
+	option = { # C. Decline Variolization
+		name = ateoe_epi_640_c
+	}
+}
+
+character_event = { # 642: Rendou Inoculation Succeeds (Unlocks Provincial Variolization Campaign!)
+	id = ateoe_epi.642
+	desc = ateoe_epi_642_desc
+	picture = GFX_evt_ateoe_epi_revival
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_epi_642_a
+		prestige = 60
+		change_variable = { which = ateoe_epi_case_notes value = 1 }
+		ateoe_epi_add_reformer_point_effect = yes
+	}
+}
+
+character_event = { # 644: Inoculation Mishap - Real Smallpox Manifests!
+	id = ateoe_epi.644
+	desc = ateoe_epi_644_desc
+	picture = GFX_evt_ateoe_epi_plague_house
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_epi_644_a
+		prestige = -50
+	}
+}
+
+# =============================================================================
+# CHAIN 5: NIGHT OF THE FLYING FOXES - NIPAH ENSO SPILLOVER (650 - 652)
+# =============================================================================
+
+narrative_event = { # 650: Drought-Driven Fruit Bats Invade Palm Groves & Pig Farms
+	id = ateoe_epi.650
+	title = ateoe_epi_650_title
+	desc = ateoe_epi_650_desc
+	picture = GFX_evt_ateoe_epi_flyingfox
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		NOT = { has_character_flag = ateoe_epi_did_nipah_chain }
+		NOT = { has_character_modifier = ateoe_epi_narr_cd }
+		any_demesne_province = {
+			disease = nipah_bat_fever
+			OR = {
+				region = custom_eastern_india_full
+				region = custom_maritime_nusantara
+			}
+		}
+	}
+
+	immediate = {
+		set_character_flag = ateoe_epi_did_nipah_chain
+		add_character_modifier = { name = ateoe_epi_narr_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = { disease = nipah_bat_fever }
+			save_event_target_as = ateoe_nipah_prov
+		}
+	}
+
+	option = { # Bengal/Assam Path: Ban Raw Date-Palm Sap & Distribute Bamboo Bana Pot-Covers
+		name = ateoe_epi_650_a
+		trigger = { event_target:ateoe_nipah_prov = { region = custom_eastern_india_full } }
+		wealth = -50
+		event_target:ateoe_nipah_prov = {
+			reduce_disease = 0.60
+			add_province_modifier = { name = ateoe_epi_palm_sap_covers years = 6 }
+		}
+		ateoe_epi_add_reformer_point_effect = yes
+	}
+
+	option = { # Nusantara/Malaya Path: Order Mass Culling of Infected Pig Herds Under Fruit Orchards
+		name = ateoe_epi_650_b
+		trigger = { event_target:ateoe_nipah_prov = { region = custom_maritime_nusantara } }
+		event_target:ateoe_nipah_prov = {
+			reduce_disease = 0.80
+			add_province_modifier = { name = ateoe_epi_pig_cull_hit years = 3 }
+		}
+		ateoe_epi_add_reformer_point_effect = yes
+	}
+
+	option = { # Protect Rural Livelihoods and Leave Orchards & Farms Untouched (Council Encephalitis Risk!)
+		name = ateoe_epi_650_c
+		wealth = 40
+		random = {
+			chance = 40
+			random_courtier = {
+				limit = { is_adult = yes prisoner = no is_councillor = yes }
+				add_trait = ateoe_has_nipah
+			}
+		}
+	}
+}
+
+# =============================================================================
+# CHAIN 6: THE KOLYMA THAW - CARCASSES BENEATH THE ICE (660 - 662)
+# =============================================================================
+
+narrative_event = { # 660: 34C Arctic Heatwave Unearths Ancient Reindeer Anthrax Graves
+	id = ateoe_epi.660
+	title = ateoe_epi_660_title
+	desc = ateoe_epi_660_desc
+	picture = GFX_evt_ateoe_epi_reindeer
+	border = GFX_event_narrative_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		NOT = { has_character_flag = ateoe_epi_did_kolyma_chain }
+		NOT = { has_character_modifier = ateoe_epi_narr_cd }
+		any_demesne_province = {
+			region = custom_siberia_far_east
+			disease = siberian_anthrax
+		}
+	}
+
+	immediate = {
+		set_character_flag = ateoe_epi_did_kolyma_chain
+		add_character_modifier = { name = ateoe_epi_narr_cd years = 5 hidden = yes }
+		random_demesne_province = {
+			limit = { region = custom_siberia_far_east disease = siberian_anthrax }
+			save_event_target_as = ateoe_kolyma_prov
+		}
+	}
+
+	option = { # Order Herd Culling & Lime-Kiln Incineration (Cheap if Crematorium built!)
+		name = ateoe_epi_660_a
+		if = {
+			limit = { event_target:ateoe_kolyma_prov = { hospital_has_building = ateoe_hosp_crematorium_1 } }
+			prestige = 50
+		}
+		else = {
+			wealth = -60
+			event_target:ateoe_kolyma_prov = { add_province_modifier = { name = ateoe_epi_kolyma_cull years = 3 } }
+		}
+		event_target:ateoe_kolyma_prov = { reduce_disease = 0.65 }
+		ateoe_epi_add_reformer_point_effect = yes
+	}
+
+	option = { # Respect Ancestral Taboos, Seal the Thaw-Site with Shamans & Dispatch Lantern Archive Scouts
+		name = ateoe_epi_660_b
+		piety = 60
+		culture_techpoints = 40
+		change_variable = { which = ateoe_epi_case_notes value = 1 }
+		event_target:ateoe_kolyma_prov = { reduce_disease = 0.35 }
+	}
+}
+
+# =============================================================================
+# CHAIN 7: THE SCALPEL CONTROVERSY - CLASH OF MEDICAL SCHOOLS (670 - 672)
+# =============================================================================
+
+character_event = { # 670: Court Physician Requests Public Anatomical Dissection / Empirical Treatise
+	id = ateoe_epi.670
+	desc = ateoe_epi_670_desc
+	picture = GFX_evt_ateoe_epi_kaitai
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		NOT = { has_character_flag = ateoe_epi_did_scalpel_chain }
+		NOT = { has_character_modifier = ateoe_epi_narr_cd }
+		any_demesne_province = { hospital_level = 2 }
+		any_courtier_or_vassal = {
+			ateoe_is_court_healer_trigger = yes
+			learning = 14
+			ai = yes
+		}
+	}
+
+	immediate = {
+		set_character_flag = ateoe_epi_did_scalpel_chain
+		add_character_modifier = { name = ateoe_epi_narr_cd years = 6 hidden = yes }
+		random_courtier_or_vassal = {
+			limit = { ateoe_is_court_healer_trigger = yes ai = yes }
+			save_event_target_as = ateoe_scalpel_doc
+		}
+	}
+
+	option = { # Authorize the Public Dissection & Empirical Treatise (Fast-tracks sanitary_law_2!)
+		name = ateoe_epi_670_a
+		culture_techpoints = 80
+		change_variable = { which = ateoe_epi_case_notes value = 1 }
+		set_character_flag = ateoe_epi_scalpel_empiricism
+		add_character_modifier = { name = ateoe_epi_scalpel_clergy_hit years = 5 }
+		event_target:ateoe_scalpel_doc = {
+			change_learning = 2
+			opinion = { modifier = opinion_ateoe_epi_scalpel_patron who = ROOT }
+		}
+		any_vassal = {
+			limit = { is_theocracy = yes }
+			opinion = { modifier = opinion_ateoe_epi_scalpel_heresy who = ROOT }
+		}
+		ateoe_epi_add_reformer_point_effect = yes
+	}
+
+	option = { # Censor the Treatise to Uphold Clerical Orthodoxy (+Piety, risk physician defects!)
+		name = ateoe_epi_670_b
+		piety = 100
+		random = {
+			chance = 50
+			event_target:ateoe_scalpel_doc = {
+				remove_title = title_court_physician
+				remove_title = title_court_weizza
+				opinion = { modifier = opinion_ateoe_epi_scalpel_heresy who = ROOT }
+			}
+			character_event = { id = ateoe_epi.672 days = 10 }
+		}
+	}
+}
+
+character_event = { # 672: Censored Physician Departs for a Rival Court
+	id = ateoe_epi.672
+	desc = ateoe_epi_672_desc
+	picture = GFX_evt_ateoe_epi_kaitai
+	border = GFX_event_normal_frame_diplomacy
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_epi_672_a
+		prestige = -40
+	}
+}
+
+# =============================================================================
+# CHAIN 8: AFTER THE TIDE - QUININE/ARTEMISIA CARTEL & WASTELAND SETTLEMENT (680-684)
+# =============================================================================
+
+narrative_event = { # 680: Post-Plague Quinine & Qinghao (Artemisia) Syndicate Hoarding
+	id = ateoe_epi.680
+	title = ateoe_epi_680_title
+	desc = ateoe_epi_680_desc
+	picture = GFX_evt_ateoe_epi_revival
+	border = GFX_event_narrative_frame_economy
+	is_triggered_only = yes
+
+	only_playable = yes
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		NOT = { has_character_flag = ateoe_epi_did_tide_chain }
+		NOT = { has_character_modifier = ateoe_epi_narr_cd }
+		any_demesne_province = {
+			has_disease = no
+			OR = { has_province_modifier = depopulated_2 has_province_modifier = depopulated_3 }
+		}
+	}
+
+	immediate = {
+		set_character_flag = ateoe_epi_did_tide_chain
+		add_character_modifier = { name = ateoe_epi_narr_cd years = 6 hidden = yes }
+		random_demesne_province = {
+			limit = { has_disease = no OR = { has_province_modifier = depopulated_2 has_province_modifier = depopulated_3 } }
+			save_event_target_as = ateoe_tide_prov
+		}
+	}
+
+	option = { # Charter Crown Cinchona & Qinghao Plantations (+0.15 disease_defence, +10% tax, -50% malaria risk!)
+		name = ateoe_epi_680_a
+		trigger = { wealth = 120 }
+		wealth = -120
+		event_target:ateoe_tide_prov = {
+			add_province_modifier = { name = ateoe_epi_cinchona_estates years = 25 }
+		}
+		ateoe_epi_add_reformer_point_effect = yes
+		character_event = { id = ateoe_epi.682 days = 25 }
+	}
+
+	option = { # Expropriate Night Bazaar / Tide Compact Reserves for Your Armies (Free, angers merchant guild!)
+		name = ateoe_epi_680_b
+		prestige = 40
+		add_artifact = ateoe_epi_ors_salts
+		add_character_modifier = { name = ateoe_epi_camp_discipline years = 4 }
+		any_vassal = {
+			limit = { OR = { is_republic = yes society_member_of = ateoe_tide_compact society_member_of = ateoe_night_bazaar } }
+			opinion = { modifier = opinion_ateoe_epi_quinine_seized who = ROOT }
+		}
+		character_event = { id = ateoe_epi.682 days = 25 }
+	}
+
+	option = { # Let Merchant Cartels Trade Freely and Tax Their Profits
+		name = ateoe_epi_680_c
+		wealth = 95
+		character_event = { id = ateoe_epi.682 days = 25 }
+	}
+}
+
+character_event = { # 682: Wasteland Colonization - Invite Neighboring Migrants to Empty Counties!
+	id = ateoe_epi.682
+	desc = ateoe_epi_682_desc
+	picture = GFX_evt_ateoe_epi_revival
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	trigger = { is_alive = yes }
+
+	option = { # Grant a Borderland Settler Charter (Drops depopulated_3 -> depopulated_1 rapidly, risk of cultural shift!)
+		name = ateoe_epi_682_a
+		event_target:ateoe_tide_prov = {
+			ateoe_epi_step_down_depopulation_effect = yes
+			ateoe_epi_step_down_depopulation_effect = yes
+			add_province_modifier = { name = ateoe_epi_wasteland_settlers years = 12 }
+			random = {
+				chance = 35
+				random_neighbor_province = {
+					limit = { NOT = { culture = event_target:ateoe_tide_prov } }
+					event_target:ateoe_tide_prov = { culture = PREV }
+				}
+			}
+		}
+	}
+
+	option = { # Keep Ancestral Boundaries Intact and Rebuild Slowly from Within
+		name = ateoe_epi_682_b
+		piety = 50
+		prestige = 50
+		event_target:ateoe_tide_prov = {
+			ateoe_epi_step_down_depopulation_effect = yes
+		}
+	}
+}
+
+# =============================================================================
+# REGIONAL SCHOOL & MARITIME QUARANTINE EDICT DECISION EVENTS (690 - 692)
+# =============================================================================
+
+character_event = { # 690: Maritime Quarantine Edict Selector (Open Ports / 40-Day Bills / Sakoku)
+	id = ateoe_epi.690
+	desc = ateoe_epi_690_desc
+	picture = GFX_evt_ateoe_epi_dejima
+	border = GFX_event_normal_frame_economy
+	is_triggered_only = yes
+
+	option = { # Open Ports (+5% Global Tax, no extra port quarantine shield)
+		name = ateoe_epi_690_a
+		remove_character_modifier = ateoe_epi_quarantine_40_days
+		remove_character_modifier = ateoe_epi_sakoku_edict
+		add_character_modifier = { name = ateoe_epi_open_ports_edict years = 10 }
+	}
+
+	option = { # 40-Day Bills of Health (-3% Tax, -25% coastal disease duration, diplomatic inspection without Grace loss!)
+		name = ateoe_epi_690_b
+		remove_character_modifier = ateoe_epi_open_ports_edict
+		remove_character_modifier = ateoe_epi_sakoku_edict
+		add_character_modifier = { name = ateoe_epi_quarantine_40_days years = 10 }
+		prestige = 30
+	}
+
+	option = { # Insular Sanitary Closure / Sakoku (-15% Tax, -55% coastal disease duration, blocks Virgin-Soil Shock!)
+		name = ateoe_epi_690_c
+		remove_character_modifier = ateoe_epi_open_ports_edict
+		remove_character_modifier = ateoe_epi_quarantine_40_days
+		add_character_modifier = { name = ateoe_epi_sakoku_edict years = 10 }
+		add_offmap_currency = { offmap = offmap_china value = -75 }
+		prestige = 50
+	}
+}
+
+character_event = { # 691: Weizzane Pyada Alchemical Elixir Trial (High Risk / High Reward vs Incurables!)
+	id = ateoe_epi.691
+	desc = ateoe_epi_691_desc
+	picture = GFX_evt_ateoe_epi_apothecary
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = { # Drink the Transmuted Pyada Mercury-Herb Elixir!
+		name = ateoe_epi_691_a
+		random_list = {
+			55 = { # Miraculous Cure (even cancer, leper, rabies, Nipah!)
+				remove_trait = leper
+				ateoe_epi_cure_all_diseases_with_immunity_effect = yes
+				add_character_modifier = { name = ateoe_epi_pyada_ward years = 5 }
+				prestige = 120
+			}
+			25 = { # Partial Relief
+				add_character_modifier = { name = ateoe_epi_pyada_ward years = 2 }
+			}
+			20 = { # Alchemical Toxicity!
+				add_character_modifier = { name = ateoe_epi_toxic_vial_sick years = 2 }
+			}
+		}
+	}
+
+	option = { # Step Back from the Crucible
+		name = ateoe_epi_691_b
+		wealth = 50
+	}
+}
+
+character_event = { # 692: Sacred Rahui Beach Interdiction Proclaimed
+	id = ateoe_epi.692
+	desc = ateoe_epi_692_desc
+	picture = GFX_evt_ateoe_epi_stjohns
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_epi_692_a
+		piety = 40
+	}
+}

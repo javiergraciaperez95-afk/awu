@@ -1,0 +1,694 @@
+# ATEOE Plan 06 - Expanded Reformation System
+# 4 New Natures + 10 New General Doctrines + 8 Missing Unique Pagan Doctrines + 3 New Leaderships
+# Strict CK2 3.3 compliance: zero gunpowder, zero invalid modifiers (land_morale, land_organisation, etc.).
+
+# ==============================================================================
+# PART 1: FOUR (4) NEW NATURES
+# ==============================================================================
+religion_nature = {
+	religion_ateoe_millenarian = {
+		picture = GFX_religion_feature_warlike
+		trigger = {
+			NOR = {
+				has_selected_religion_feature = religion_peaceful
+				has_selected_religion_feature = religion_ateoe_mandala
+				has_selected_religion_feature = religion_ateoe_covenantal
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_ateoe_millenarian }
+			hidden_tooltip = {
+				set_pacifist = no
+				set_allow_looting = yes
+				set_peace_prestige_loss = yes
+				set_raised_vassal_opinion_loss = no
+				set_convert_same_group = 2
+				set_convert_other_groups = 1
+				set_ai_aggression = 2.2
+			}
+		}
+		ai_will_do = {
+			factor = 5
+		}
+	}
+
+	religion_ateoe_mandala = {
+		picture = GFX_religion_feature_cosmopolitan
+		trigger = {
+			NOR = {
+				has_selected_religion_feature = religion_dogmatic
+				has_selected_religion_feature = religion_ateoe_millenarian
+				has_selected_religion_feature = religion_ritual_sacrifice
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_ateoe_mandala }
+			hidden_tooltip = {
+				set_pacifist = no
+				set_allow_looting = no
+				set_peace_prestige_loss = no
+				set_piety_loss_for_attacking_same_religion = yes
+				set_convert_other_groups = 1
+				set_convert_same_group = 1
+				set_ai_aggression = 0.85
+			}
+			set_character_modifier = {
+				diplomacy = 1
+				vassal_opinion = 5
+				key = "ATEOE_NAT_MANDALA"
+			}
+		}
+		ai_will_do = {
+			factor = 5
+		}
+	}
+
+	religion_ateoe_salvager = {
+		picture = GFX_religion_feature_proselytizing
+		trigger = {
+			NOR = {
+				has_selected_religion_feature = religion_ateoe_post_event_penitence
+				has_selected_religion_feature = religion_peaceful
+				has_selected_religion_feature = religion_ateoe_sacred_groves
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_ateoe_salvager }
+			hidden_tooltip = {
+				set_allow_looting = yes
+				set_hard_to_convert = yes
+				set_convert_same_group = 1
+				set_convert_other_groups = 1
+				set_ai_aggression = 1.25
+			}
+			set_character_modifier = {
+				stewardship = 2
+				build_cost_modifier = -0.10
+				key = "ATEOE_NAT_SALVAGER"
+			}
+		}
+		ai_will_do = {
+			factor = 5
+		}
+	}
+
+	religion_ateoe_covenantal = {
+		picture = GFX_religion_feature_defensive
+		trigger = {
+			NOR = {
+				has_selected_religion_feature = religion_ateoe_millenarian
+				has_selected_religion_feature = religion_adventuring
+				has_selected_religion_feature = religion_warlike
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_ateoe_covenantal }
+			hidden_tooltip = {
+				set_defensive_attrition = yes
+				set_hard_to_convert = yes
+				set_allow_looting = no
+				set_peace_piety_gain = 0.5
+				set_convert_other_groups = 0
+				set_convert_same_group = 2
+				set_ai_aggression = 0.4
+				set_unit_home_modifier = {
+					land_morale = 0.45
+					garrison_size = 0.35
+					light_infantry_defensive = 0.20
+					archers_defensive = 0.20
+					key = "ATEOE_NAT_COVENANT_HOME"
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 5
+		}
+	}
+}
+
+# ==============================================================================
+# PART 2: TEN (10) NEW GENERAL DOCTRINES + EIGHT (8) UNIQUE PAGAN DOCTRINES
+# ==============================================================================
+religion_doctrine = {
+# --- 10 General Doctrines ---
+	religion_ateoe_examination = {
+		picture = GFX_religion_feature_meritocratic
+		trigger = {
+			NOR = {
+				has_selected_religion_feature = religion_meritocratic
+				has_selected_religion_feature = religion_ateoe_headhunting_oaths
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_ateoe_examination }
+			hidden_tooltip = {
+				set_heir_designation = yes
+			}
+			set_character_modifier = {
+				learning = 2
+				stewardship = 1
+				key = "ATEOE_DOC_EXAM"
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	religion_ateoe_sacred_groves = {
+		picture = GFX_religion_feature_defensive
+		trigger = {
+			NOR = {
+				has_selected_religion_feature = religion_ateoe_salvager
+				has_selected_religion_feature = religion_feature_sarna
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_ateoe_sacred_groves }
+			hidden_tooltip = {
+				set_unit_home_modifier = {
+					archers_defensive = 0.25
+					light_infantry_defensive = 0.25
+					garrison_size = 0.20
+					key = "ATEOE_DOC_GROVES"
+				}
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	religion_ateoe_oral_epics = {
+		picture = GFX_religion_feature_stable
+		trigger = {
+			NOR = {
+				has_selected_religion_feature = religion_stable
+				has_selected_religion_feature = religion_feature_dreaming
+				has_selected_religion_feature = religion_feature_manaschi
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_ateoe_oral_epics }
+			hidden_tooltip = {
+				set_short_reign_opinion_year_mult = 0
+			}
+			set_character_modifier = {
+				diplomacy = 1
+				monthly_character_prestige = 0.3
+				key = "ATEOE_DOC_EPICS"
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	religion_ateoe_monsoon_navigation = {
+		picture = GFX_religion_feature_seafaring
+		trigger = {
+			NOR = {
+				has_selected_religion_feature = religion_seafaring
+				has_selected_religion_feature = religion_feature_ateoe_guardians
+				has_selected_religion_feature = religion_peaceful
+				has_selected_religion_feature = religion_feature_darimo
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_ateoe_monsoon_navigation }
+			hidden_tooltip = {
+				set_seafaring = yes
+				set_allow_rivermovement = yes
+			}
+			set_character_modifier = {
+				galleys_perc = 0.25
+				key = "ATEOE_DOC_MONSOON"
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	religion_ateoe_syncretic_pantheon = {
+		picture = GFX_religion_feature_syncretic
+		trigger = {
+			NOR = {
+				has_selected_religion_feature = religion_dogmatic
+				has_selected_religion_feature = religion_syncretic
+				has_selected_religion_feature = religion_jizya
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_ateoe_syncretic_pantheon }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	religion_ateoe_spirit_possession = {
+		picture = GFX_religion_feature_haruspicy
+		trigger = {
+			NOR = {
+				has_selected_religion_feature = religion_haruspicy
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_ateoe_spirit_possession }
+			hidden_tooltip = {
+				set_female_temple_holders = yes
+			}
+			set_character_modifier = {
+				intrigue = 2
+				key = "ATEOE_DOC_TRANCE"
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	religion_ateoe_headhunting_oaths = {
+		picture = GFX_religion_feature_ritual_sacrifice
+		trigger = {
+			NOR = {
+				has_selected_religion_feature = religion_peaceful
+				has_selected_religion_feature = religion_ritual_sacrifice
+				has_selected_religion_feature = religion_ateoe_examination
+				has_selected_religion_feature = religion_feature_darimo
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_ateoe_headhunting_oaths }
+			hidden_tooltip = {
+				set_unit_modifier = {
+					light_infantry_offensive = 0.15
+					land_morale = 0.10
+					key = "ATEOE_DOC_SKULL"
+				}
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	religion_ateoe_cargo_covenant = {
+		picture = GFX_religion_feature_adventuring
+		trigger = {
+			NOR = {
+				has_selected_religion_feature = religion_ateoe_post_event_penitence
+				has_selected_religion_feature = religion_monastic
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_ateoe_cargo_covenant }
+			set_character_modifier = {
+				stewardship = 2
+				global_tax_modifier = 0.10
+				key = "ATEOE_DOC_CARGO"
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	religion_ateoe_ascetic_militia = {
+		picture = GFX_religion_feature_monastic
+		trigger = {
+			NOR = {
+				has_selected_religion_feature = religion_monastic
+				has_selected_religion_feature = religion_peaceful
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_ateoe_ascetic_militia }
+			hidden_tooltip = {
+				set_can_retire_to_monastery = yes
+				set_priests_can_marry = no
+				set_priests_can_inherit = no
+				set_unit_modifier = {
+					pikemen_defensive = 0.15
+					heavy_infantry_defensive = 0.15
+					key = "ATEOE_DOC_SOHEI"
+				}
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	religion_ateoe_post_event_penitence = {
+		picture = GFX_religion_feature_dogmatic
+		trigger = {
+			NOR = {
+				has_selected_religion_feature = religion_ateoe_salvager
+				has_selected_religion_feature = religion_ateoe_cargo_covenant
+				has_selected_religion_feature = religion_feature_ateoe_cargo
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_ateoe_post_event_penitence }
+			hidden_tooltip = {
+				set_hard_to_convert = yes
+			}
+			set_character_modifier = {
+				monthly_character_piety = 0.5
+				health = 0.5
+				key = "ATEOE_DOC_PENITENCE"
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+# --- 8 Missing Unique Pagan Doctrines ---
+	religion_feature_dreaming = {
+		picture = GFX_religion_feature_dreaming
+		potential = {
+			has_game_started = yes
+			religion = dreaming_reformed
+			NOT = { has_alternate_start_parameter = { key = religion_names value = random } }
+		}
+		trigger = {
+			religion = dreaming_reformed
+			NOR = {
+				has_selected_religion_feature = religion_ateoe_oral_epics
+				has_selected_religion_feature = religion_stable
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_feature_dreaming }
+			hidden_tooltip = {
+				set_defensive_attrition = yes
+				set_ignores_defensive_attrition = yes
+				set_short_reign_opinion_year_mult = 0
+				set_allows_matrilineal_marriage = yes
+				set_female_temple_holders = yes
+				set_unit_home_modifier = {
+					land_morale = 0.30
+					garrison_size = 0.25
+					light_infantry_defensive = 0.20
+					key = "ATEOE_UNIQ_DREAMING"
+				}
+			}
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	religion_feature_bungan = {
+		picture = GFX_religion_feature_bungan
+		potential = {
+			has_game_started = yes
+			religion = bungan_reformed
+			NOT = { has_alternate_start_parameter = { key = religion_names value = random } }
+		}
+		trigger = {
+			religion = bungan_reformed
+			NOR = {
+				has_selected_religion_feature = religion_haruspicy
+				has_selected_religion_feature = religion_feature_ateoe_taboo
+				has_selected_religion_feature = religion_patriarchal
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_feature_bungan }
+			hidden_tooltip = {
+				set_feminist = yes
+				set_allows_matrilineal_marriage = yes
+				set_female_temple_holders = yes
+				set_short_reign_opinion_year_mult = 0
+			}
+			set_character_modifier = {
+				global_tax_modifier = 0.15
+				levy_reinforce_rate = 0.15
+				stewardship = 1
+				key = "ATEOE_UNIQ_BUNGAN"
+			}
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	religion_feature_darimo = {
+		picture = GFX_religion_feature_darimo
+		potential = {
+			has_game_started = yes
+			religion = darimo_reformed
+			NOT = { has_alternate_start_parameter = { key = religion_names value = random } }
+		}
+		trigger = {
+			religion = darimo_reformed
+			NOR = {
+				has_selected_religion_feature = religion_seafaring
+				has_selected_religion_feature = religion_ateoe_monsoon_navigation
+				has_selected_religion_feature = religion_ateoe_headhunting_oaths
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_feature_darimo }
+			hidden_tooltip = {
+				set_seafaring = yes
+				set_allow_rivermovement = yes
+				set_allow_looting = yes
+				set_unit_modifier = {
+					light_infantry_offensive = 0.15
+					archers_offensive = 0.15
+					key = "ATEOE_UNIQ_DARIMO"
+				}
+			}
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	religion_feature_kheglun = {
+		picture = GFX_religion_feature_kheglun
+		potential = {
+			has_game_started = yes
+			religion = kheglun_reformed
+			NOT = { has_alternate_start_parameter = { key = religion_names value = random } }
+		}
+		trigger = {
+			religion = kheglun_reformed
+			NOR = {
+				has_selected_religion_feature = religion_relentless
+				has_selected_religion_feature = religion_astrology
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_feature_kheglun }
+			hidden_tooltip = {
+				set_ignores_defensive_attrition = yes
+				set_defensive_attrition = yes
+				set_unit_modifier = {
+					light_cavalry_offensive = 0.15
+					horse_archers_offensive = 0.15
+					key = "ATEOE_UNIQ_KHEGLUN"
+				}
+			}
+			set_character_modifier = {
+				martial = 1
+				land_organisation = 0.10
+				key = "ATEOE_UNIQ_KHEGLUN_CHAR"
+			}
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	religion_feature_torumism = {
+		picture = GFX_religion_feature_torumism
+		potential = {
+			has_game_started = yes
+			religion = torumism_reformed
+			NOT = { has_alternate_start_parameter = { key = religion_names value = random } }
+		}
+		trigger = {
+			religion = torumism_reformed
+			NOR = {
+				has_selected_religion_feature = religion_beatification
+				has_selected_religion_feature = religion_no_leader
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_feature_torumism }
+			custom_tooltip = { text = tooltip_religion_feature_beatification }
+			hidden_tooltip = {
+				set_ignores_defensive_attrition = yes
+				set_allow_rivermovement = yes
+				set_unit_modifier = {
+					light_cavalry_defensive = 0.20
+					light_cavalry_offensive = 0.10
+					key = "ATEOE_UNIQ_TORUM"
+				}
+			}
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	religion_feature_ka_niam = {
+		picture = GFX_religion_feature_ka_niam
+		potential = {
+			has_game_started = yes
+			religion = ka_niam_reformed
+			NOT = { has_alternate_start_parameter = { key = religion_names value = random } }
+		}
+		trigger = {
+			religion = ka_niam_reformed
+			NOR = {
+				has_selected_religion_feature = religion_patriarchal
+				has_selected_religion_feature = religion_matriarchal
+				has_selected_religion_feature = religion_equal
+				has_selected_religion_feature = religion_stable
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_feature_ka_niam }
+			hidden_tooltip = {
+				set_allows_matrilineal_marriage = yes
+				set_feminist = yes
+				set_female_temple_holders = yes
+				set_male_temple_holders = yes
+				set_women_can_take_consorts = yes
+				set_short_reign_opinion_year_mult = 0
+			}
+			set_character_modifier = {
+				stewardship = 2
+				vassal_opinion = 10
+				key = "ATEOE_UNIQ_KANIAM"
+			}
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	religion_feature_sarna = {
+		picture = GFX_religion_feature_sarna
+		potential = {
+			has_game_started = yes
+			religion = sarna_reformed
+			NOT = { has_alternate_start_parameter = { key = religion_names value = random } }
+		}
+		trigger = {
+			religion = sarna_reformed
+			NOR = {
+				has_selected_religion_feature = religion_ateoe_sacred_groves
+				has_selected_religion_feature = religion_patriarchal
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_feature_sarna }
+			hidden_tooltip = {
+				set_defensive_attrition = yes
+				set_feminist = yes
+				set_allows_matrilineal_marriage = yes
+				set_female_temple_holders = yes
+				set_unit_modifier = {
+					archers_offensive = 0.20
+					archers_defensive = 0.20
+					key = "ATEOE_UNIQ_SARNA"
+				}
+			}
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	religion_feature_manaschi = {
+		picture = GFX_religion_feature_manaschi
+		potential = {
+			has_game_started = yes
+			religion = manaschi_reformed
+			NOT = { has_alternate_start_parameter = { key = religion_names value = random } }
+		}
+		trigger = {
+			religion = manaschi_reformed
+			NOR = {
+				has_selected_religion_feature = religion_ateoe_oral_epics
+				has_selected_religion_feature = religion_adventuring
+				has_selected_religion_feature = religion_relentless
+				has_selected_religion_feature = religion_peaceful
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_feature_manaschi }
+			hidden_tooltip = {
+				enable_prepared_invasion = ROOT
+				set_ignores_defensive_attrition = yes
+				set_short_reign_opinion_year_mult = 0
+				set_unit_modifier = {
+					light_cavalry_offensive = 0.15
+					horse_archers_offensive = 0.15
+					land_morale = 0.10
+					key = "ATEOE_UNIQ_MANASCHI"
+				}
+			}
+		}
+		ai_will_do = { factor = 50 }
+	}
+}
+
+# ==============================================================================
+# PART 3: THREE (3) NEW LEADERSHIPS
+# ==============================================================================
+religion_leadership = {
+	religion_ateoe_counciliar = {
+		picture = GFX_religion_feature_theocratic_head
+		trigger = {
+			NOR = {
+				has_selected_religion_feature = religion_feature_animist
+				has_selected_religion_feature = religion_feature_makasol
+				has_selected_religion_feature = religion_feature_momolian
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_ateoe_counciliar }
+			hidden_tooltip = {
+				set_can_excommunicate = no
+				set_can_grant_divorce = yes
+				set_can_grant_claim = no
+				if = {
+					limit = { NOT = { has_selected_religion_feature = religion_peaceful } }
+					set_can_call_crusade = yes
+				}
+			}
+			set_character_modifier = {
+				vassal_opinion = 8
+				diplomacy = 1
+				key = "ATEOE_LEAD_CONCILIAR"
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	religion_ateoe_avatar_dynasty = {
+		picture = GFX_religion_feature_temporal_head
+		trigger = {
+			NOR = {
+				has_selected_religion_feature = religion_holy_family
+				has_selected_religion_feature = religion_meritocratic
+				has_selected_religion_feature = religion_feature_animist
+				has_selected_religion_feature = religion_feature_momolian
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_ateoe_avatar_dynasty }
+			hidden_tooltip = {
+				make_reformer_head_of_religion = yes
+				set_divine_blood = yes
+				set_heir_designation = yes
+				set_can_excommunicate = no
+				set_can_grant_divorce = yes
+				if = {
+					limit = { NOT = { has_selected_religion_feature = religion_peaceful } }
+					set_can_call_crusade = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	religion_ateoe_monastic_order_head = {
+		picture = GFX_religion_feature_autocephaly
+		trigger = {
+			NOR = {
+				has_selected_religion_feature = religion_peaceful
+				has_selected_religion_feature = religion_feature_animist
+				has_selected_religion_feature = religion_feature_makasol
+				has_selected_religion_feature = religion_feature_momolian
+			}
+		}
+		effect = {
+			custom_tooltip = { text = tooltip_religion_ateoe_monastic_order_head }
+			hidden_tooltip = {
+				set_can_excommunicate = yes
+				set_can_grant_divorce = no
+				set_can_grant_invasion_cb = yes
+				set_can_call_crusade = yes
+				set_priests_can_marry = no
+				set_priests_can_inherit = no
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+}

@@ -1,0 +1,1605 @@
+# ATEO Expanded - The Order of the White Thread (society ateoe_white_thread, prefix soc_thread). Namespace ateoe_soc_thread.
+#   1-7   powers (tend wounded, treat illness, quarantine bell, train physician, field hospital, ransom of mercy, Great Inoculation)
+#   8-9   Great Inoculation: world notification, global flag clear
+#   20-22 initiation rite, welcome, rank-up
+#   30    seeding of AI members in a running save
+#   40-57 quests (tombola, givers, completions, checks)
+#   100-110 member flavour events (named random list ateoe_thread_pulse)
+#   300-306 Chronicle of the Thread
+
+namespace = ateoe_soc_thread
+
+character_event = {
+	id = ateoe_soc_thread.1
+	desc = ateoe_soc_thread_1_desc
+	title = ateoe_soc_thread_1_title
+	picture = GFX_evt_ateoe_c2_thread_healer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_thread_1_a
+		random_list = {
+			60 = {
+				modifier = { factor = 1.4 trait = physician }
+				modifier = { factor = 1.2 learning = 12 }
+				modifier = { factor = 1.2 society_rank >= 3 }
+				modifier = { factor = 1.4 has_character_flag = ateoe_soc_thread_field_surgeons }
+				event_target:thread_patient = {
+					remove_trait = wounded
+					opinion = { who = ROOT modifier = opinion_grateful }
+				}
+				prestige = 6
+				change_society_currency = 15
+				if = {
+					limit = { has_character_flag = ateoe_soc_thread_clean_hands }
+					change_society_currency = 10
+				}
+				if = {
+					limit = { has_character_flag = ateoe_soc_thread_field_surgeons war = yes }
+					prestige = 10
+				}
+				if = {
+			limit = { has_quest = quest_thread_oath }
+			character_event = { id = ateoe_soc_thread.50 }
+		}
+			}
+			30 = {
+				event_target:thread_patient = {
+					opinion = { who = ROOT modifier = opinion_grateful }
+				}
+				change_society_currency = 5
+				if = {
+			limit = { has_quest = quest_thread_oath }
+			character_event = { id = ateoe_soc_thread.50 }
+		}
+			}
+			10 = {
+				add_trait = stressed
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_1_b
+		event_target:thread_patient = { remove_trait = wounded }
+		wealth = 24
+		change_society_currency = -25
+		add_character_modifier = { name = ateoe_thread_oath_broken years = 3 }
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.2
+	desc = ateoe_soc_thread_2_desc
+	title = ateoe_soc_thread_2_title
+	picture = GFX_evt_ateoe_c2_thread_herbs
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_thread_2_a
+		random_list = {
+			55 = {
+				modifier = { factor = 1.4 trait = physician }
+				modifier = { factor = 1.2 learning = 12 }
+				modifier = { factor = 1.2 society_rank >= 3 }
+				modifier = { factor = 1.35 has_character_flag = ateoe_soc_thread_clean_hands }
+				event_target:thread_patient = {
+					ateoe_soc_thread_cure_effect = yes
+					if = {
+						limit = {
+							ROOT = { society_rank == 1 }
+							ateoe_soc_thread_diseased_trigger = yes
+						}
+						add_character_modifier = { name = ateoe_thread_inoculation years = 1 }
+					}
+					opinion = { who = ROOT modifier = opinion_very_grateful }
+				}
+				prestige = 6
+				change_society_currency = 15
+				if = {
+					limit = { has_character_flag = ateoe_soc_thread_clean_hands }
+					piety = 10
+				}
+				if = {
+			limit = { has_quest = quest_thread_oath }
+			character_event = { id = ateoe_soc_thread.50 }
+		}
+				event_target:thread_patient = {
+					any_quester_targeting_this = {
+						limit = { character = ROOT has_quest = quest_thread_cure_lord }
+						character_event = { id = ateoe_soc_thread.51 }
+					}
+				}
+			}
+			35 = {
+				event_target:thread_patient = {
+					opinion = { who = ROOT modifier = opinion_grateful }
+				}
+				change_society_currency = 5
+			}
+			10 = {
+				add_trait = ill
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_2_b
+		random_list = {
+			45 = {
+				event_target:thread_patient = {
+					ateoe_soc_thread_cure_effect = yes
+					opinion = { who = ROOT modifier = opinion_very_grateful }
+				}
+				prestige = 12
+				change_learning = 1
+				change_society_currency = 25
+				if = {
+			limit = { has_quest = quest_thread_oath }
+			character_event = { id = ateoe_soc_thread.50 }
+		}
+				event_target:thread_patient = {
+					any_quester_targeting_this = {
+						limit = { character = ROOT has_quest = quest_thread_cure_lord }
+						character_event = { id = ateoe_soc_thread.51 }
+					}
+				}
+			}
+			35 = {
+				prestige = -5
+			}
+			20 = {
+				add_trait = ill
+			}
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.3
+	desc = ateoe_soc_thread_3_desc
+	title = ateoe_soc_thread_3_title
+	picture = GFX_evt_ateoe_c2_thread_sanctuary
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_thread_3_a
+		capital_scope = {
+			add_province_modifier = { name = ateoe_thread_quarantine_bell duration = 1825 }
+		}
+		prestige = 6
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_thread_quarantine_bell } }
+			add_artifact = ateoe_art_thread_quarantine_bell
+		}
+		if = {
+			limit = { has_quest = quest_thread_bell }
+			character_event = { id = ateoe_soc_thread.53 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_3_b
+		random_realm_province = {
+			limit = { NOT = { has_province_modifier = ateoe_thread_quarantine_bell } }
+			add_province_modifier = { name = ateoe_thread_quarantine_bell duration = 1825 }
+		}
+		prestige = 6
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_thread_quarantine_bell } }
+			add_artifact = ateoe_art_thread_quarantine_bell
+		}
+		if = {
+			limit = { has_quest = quest_thread_bell }
+			character_event = { id = ateoe_soc_thread.53 }
+		}
+		ai_chance = { factor = 0.3 }
+	}
+	option = {
+		name = ateoe_soc_thread_3_c
+		change_society_currency = 100
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.4
+	desc = ateoe_soc_thread_4_desc
+	title = ateoe_soc_thread_4_title
+	picture = GFX_evt_ateoe_c2_thread_healer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_thread_4_a
+		event_target:thread_pupil = {
+			random_list = {
+				60 = {
+					trigger = { NOT = { trait = physician } }
+					add_trait = physician
+				}
+				40 = {
+					change_learning = 1
+				}
+			}
+			opinion = { who = ROOT modifier = opinion_grateful }
+		}
+		prestige = 6
+		change_society_currency = 10
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_4_b
+		event_target:thread_pupil = {
+			change_learning = 1
+			if = {
+				limit = { is_in_society = no ai = yes }
+				join_society = ateoe_white_thread
+			}
+			opinion = { who = ROOT modifier = opinion_very_grateful }
+		}
+		prestige = 3
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.5
+	desc = ateoe_soc_thread_5_desc
+	title = ateoe_soc_thread_5_title
+	picture = GFX_evt_ateoe_c2_thread_herbs
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_thread_5_a
+		capital_scope = {
+			add_province_modifier = { name = ateoe_thread_field_hospital duration = 3650 }
+		}
+		any_courtier_or_vassal = {
+			limit = { trait = wounded }
+			remove_trait = wounded
+		}
+		if = {
+			limit = { has_character_flag = ateoe_soc_thread_field_surgeons }
+			add_character_modifier = { name = ateoe_thread_field_surgeons years = 4 }
+			prestige = 15
+		}
+		prestige = 15
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_5_b
+		trigger = {
+			war = yes
+		}
+		add_character_modifier = { name = ateoe_thread_field_surgeons years = 3 }
+		any_courtier_or_vassal = {
+			limit = { trait = wounded }
+			remove_trait = wounded
+		}
+		prestige = 9
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.6
+	desc = ateoe_soc_thread_6_desc
+	title = ateoe_soc_thread_6_title
+	picture = GFX_evt_ateoe_c2_thread_sanctuary
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_thread_6_a
+		random_list = {
+			65 = {
+				modifier = { factor = 1.3 diplomacy = 14 }
+				modifier = { factor = 1.3 trait = physician }
+				event_target:thread_prisoner = {
+					imprison = no
+					opinion = { who = ROOT modifier = opinion_saved_me }
+				}
+				event_target:thread_jailer = {
+					opinion = { who = ROOT modifier = opinion_was_shown_mercy }
+				}
+				prestige = 18
+				change_society_currency = 40
+				if = {
+			limit = { has_quest = quest_thread_free_captive }
+			character_event = { id = ateoe_soc_thread.54 }
+		}
+			}
+			35 = {
+				prestige = -5
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_6_b
+		trigger = {
+			wealth = 50
+		}
+		wealth = -50
+		event_target:thread_prisoner = {
+			imprison = no
+			opinion = { who = ROOT modifier = opinion_saved_me }
+		}
+		prestige = 9
+		if = {
+			limit = { has_quest = quest_thread_free_captive }
+			character_event = { id = ateoe_soc_thread.54 }
+		}
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.7
+	desc = ateoe_soc_thread_7_desc
+	title = ateoe_soc_thread_7_title
+	picture = GFX_evt_ateoe_c2_thread_healer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_thread_7_a
+		add_character_modifier = { name = ateoe_soc_thread_cd_inoculation years = 10 hidden = yes }
+		add_character_modifier = { name = ateoe_thread_inoculation years = 10 }
+		prestige = 150
+		piety = 100
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_thread_first_needle } }
+			add_artifact = ateoe_art_thread_first_needle
+		}
+		if = { limit = { trait = ill } remove_trait = ill }
+		if = { limit = { trait = cough } remove_trait = cough }
+		if = { limit = { trait = fever } remove_trait = fever }
+		if = { limit = { trait = flu } remove_trait = flu }
+		hidden_effect = {
+			set_global_flag = ateoe_soc_thread_inoculation
+			any_courtier = {
+				add_character_modifier = { name = ateoe_thread_inoculation years = 10 }
+				if = { limit = { trait = ill } remove_trait = ill }
+				if = { limit = { trait = cough } remove_trait = cough }
+				if = { limit = { trait = fever } remove_trait = fever }
+				if = { limit = { trait = flu } remove_trait = flu }
+			}
+			capital_scope = {
+				add_province_modifier = { name = ateoe_thread_field_hospital duration = 3650 }
+			}
+			random_demesne_province = {
+				limit = { NOT = { has_province_modifier = ateoe_thread_field_hospital } }
+				add_province_modifier = { name = ateoe_thread_field_hospital duration = 3650 }
+			}
+			random_demesne_province = {
+				limit = { NOT = { has_province_modifier = ateoe_thread_field_hospital } }
+				add_province_modifier = { name = ateoe_thread_field_hospital duration = 3650 }
+			}
+			random_demesne_province = {
+				limit = { NOT = { has_province_modifier = ateoe_thread_field_hospital } }
+				add_province_modifier = { name = ateoe_thread_field_hospital duration = 3650 }
+			}
+			society = {
+				any_society_member = {
+					prestige = 20
+				}
+			}
+			any_playable_ruler = {
+				limit = { ai = no NOT = { character = ROOT } }
+				character_event = { id = ateoe_soc_thread.8 days = 2 }
+			}
+			character_event = { id = ateoe_soc_thread.9 days = 3650 }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_7_b
+		change_society_currency = 650
+		ai_chance = { factor = 0.2 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.8
+	desc = ateoe_soc_thread_8_desc
+	title = ateoe_soc_thread_8_title
+	picture = GFX_evt_ateoe_c2_thread_herbs
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+	}
+	option = {
+		name = ateoe_soc_thread_8_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.9
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		has_global_flag = ateoe_soc_thread_inoculation
+	}
+	immediate = {
+		clr_global_flag = ateoe_soc_thread_inoculation
+	}
+}
+
+# Battlefield Medical Sanctuary (.10) - protects warring capital, frees wounded captives, earns opinion from both sides, completes quest_thread_end_war
+character_event = {
+	id = ateoe_soc_thread.10
+	title = ateoe_soc_thread_10_title
+	desc = ateoe_soc_thread_10_desc
+	picture = GFX_evt_ateoe_c2_thread_sanctuary
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_thread_10_a
+		prestige = 40
+		piety = 30
+		change_society_currency = 50
+		if = {
+			limit = { has_character_flag = ateoe_soc_thread_field_surgeons }
+			prestige = 20
+			change_society_currency = 25
+		}
+		if = {
+			limit = { event_target:thread_truce_target = { is_alive = yes } }
+			event_target:thread_truce_target = {
+				capital_scope = {
+					add_province_modifier = { name = ateoe_thread_medical_sanctuary duration = 1825 }
+				}
+				opinion = { who = ROOT modifier = opinion_ateoe_thread_sanctuary years = 10 }
+				any_courtier = {
+					limit = { prisoner = yes trait = wounded }
+					imprison = no
+					opinion = { who = ROOT modifier = opinion_saved_me }
+				}
+				any_playable_ruler = {
+					limit = { war_with = PREV }
+					opinion = { who = ROOT modifier = opinion_ateoe_thread_sanctuary years = 10 }
+					any_courtier = {
+						limit = { prisoner = yes trait = wounded }
+						imprison = no
+						opinion = { who = ROOT modifier = opinion_saved_me }
+					}
+				}
+				any_quester_targeting_this = {
+					limit = { character = ROOT has_quest = quest_thread_end_war }
+					character_event = { id = ateoe_soc_thread.55 }
+				}
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.20
+	desc = ateoe_soc_thread_20_desc
+	title = ateoe_soc_thread_20_title
+	picture = GFX_evt_ateoe_c2_thread_healer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		is_in_society = no
+		FROM = { is_society = ateoe_white_thread }
+	}
+	immediate = {
+		set_character_flag = society_join_block
+	}
+	option = {
+		name = ateoe_soc_thread_20_a
+		join_society = FROM
+		clr_character_flag = society_join_block
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_20_b
+		clr_character_flag = society_join_block
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.21
+	desc = ateoe_soc_thread_21_desc
+	title = ateoe_soc_thread_21_title
+	picture = GFX_evt_ateoe_c2_thread_herbs
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		has_game_started = yes
+		society_member_of = ateoe_white_thread
+	}
+	option = {
+		name = ateoe_soc_thread_21_a
+		change_society_currency = 30
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.22
+	desc = {
+		text = ateoe_soc_thread_22_d2
+		trigger = {
+			society_rank == 2
+		}
+	}
+	desc = {
+		text = ateoe_soc_thread_22_d3
+		trigger = {
+			society_rank == 3
+		}
+	}
+	desc = {
+		text = ateoe_soc_thread_22_d4
+		trigger = {
+			society_rank == 4
+		}
+	}
+	title = ateoe_soc_thread_22_title
+	picture = GFX_evt_ateoe_c2_thread_sanctuary
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		ai = no
+		society_member_of = ateoe_white_thread
+		society_rank >= 2
+	}
+	option = {
+		name = ateoe_soc_thread_22_a
+		change_society_currency = 25
+		if = {
+			limit = { society_rank == 4 NOT = { has_artifact = ateoe_art_thread_first_needle } }
+			add_artifact = ateoe_art_thread_first_needle
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.23
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		FROM = { is_society = ateoe_white_thread }
+	}
+	immediate = {
+		clr_character_flag = ateoe_qpick_1
+		clr_character_flag = ateoe_qpick_2
+		clr_character_flag = ateoe_qpick_3
+		clr_character_flag = ateoe_qpick_4
+		clr_character_flag = ateoe_qpick_5
+		clr_character_flag = ateoe_qpick_6
+		clr_character_flag = ateoe_soc_thread_clean_hands
+		clr_character_flag = ateoe_soc_thread_field_surgeons
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.30
+	hide_window = yes
+	is_triggered_only = yes
+	only_playable = yes
+	ai = yes
+	trigger = {
+		NOT = { has_global_flag = ateoe_soc_thread_seeded }
+		ai = yes
+		has_dlc = "Mystics"
+		has_game_started = yes
+	}
+	immediate = {
+		set_global_flag = ateoe_soc_thread_seeded
+		if = {
+			limit = { NOT = { is_society_rank_full = { society = ateoe_white_thread rank = 4 } } }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					controls_religion = no
+					prisoner = no
+					NOT = { trait = incapable }
+					diplomacy = 12
+				}
+				join_society = ateoe_white_thread
+				set_society_grandmaster = yes
+				change_society_currency = 150
+			}
+		}
+		if = {
+			limit = { NOT = { is_society_rank_full = { society = ateoe_white_thread rank = 4 } } }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					controls_religion = no
+					prisoner = no
+					NOT = { trait = incapable }
+					OR = {
+						diplomacy = 10
+						trait = physician
+						trait = kind
+						trait = charitable
+						trait = gardener
+						trait = humble
+						trait = just
+					}
+				}
+				join_society = ateoe_white_thread
+				set_society_grandmaster = yes
+				change_society_currency = 150
+			}
+		}
+		while = {
+			count = 20
+			limit = { always = yes }
+			random_playable_ruler = {
+				limit = {
+					ai = yes
+					age = 16
+					is_in_society = no
+					controls_religion = no
+					prisoner = no
+					NOT = { trait = incapable }
+					OR = {
+						diplomacy = 10
+						trait = physician
+						trait = kind
+						trait = charitable
+						trait = gardener
+						trait = humble
+						trait = just
+					}
+				}
+				join_society = ateoe_white_thread
+			}
+		}
+	}
+}
+
+# Quest tombola (bi-yearly, players only)
+character_event = {
+	id = ateoe_soc_thread.39
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_1 } }
+			FROM = { clr_character_flag = ateoe_qpick_1 society_quest_event = { id = ateoe_soc_thread.43 days = 5 random = 5 } }
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_2 } }
+			FROM = { clr_character_flag = ateoe_qpick_2 society_quest_event = { id = ateoe_soc_thread.42 days = 5 random = 5 } }
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_3 } }
+			FROM = { clr_character_flag = ateoe_qpick_3 society_quest_event = { id = ateoe_soc_thread.44 days = 5 random = 5 } }
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_4 } }
+			FROM = { clr_character_flag = ateoe_qpick_4 society_quest_event = { id = ateoe_soc_thread.45 days = 5 random = 5 } }
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_5 } }
+			FROM = { clr_character_flag = ateoe_qpick_5 society_quest_event = { id = ateoe_soc_thread.46 days = 5 random = 5 } }
+		}
+		else_if = {
+			limit = { FROM = { has_character_flag = ateoe_qpick_6 } }
+			FROM = { clr_character_flag = ateoe_qpick_6 society_quest_event = { id = ateoe_soc_thread.48 days = 5 random = 5 } }
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.40
+	hide_window = yes
+	is_triggered_only = yes
+	capable_only = yes
+	ai = no
+	prisoner = no
+	trigger = {
+		society_member_of = ateoe_white_thread
+		ai = no
+		has_any_quest = no
+		NOT = { has_character_modifier = quest_cooldown_timer }
+		prisoner = no
+		is_inaccessible_trigger = no
+	}
+	immediate = {
+		if = {
+			limit = { society = { any_society_member = { is_society_grandmaster = yes NOT = { character = ROOT } } } }
+			society = { random_society_member = { limit = { is_society_grandmaster = yes NOT = { character = ROOT } } save_event_target_as = ateoe_soc_sender } }
+		}
+		else_if = {
+			limit = { society = { any_society_member = { NOT = { character = ROOT } } } }
+			society = { random_society_member = { limit = { NOT = { character = ROOT } } save_event_target_as = ateoe_soc_sender } }
+		}
+		else = {
+			save_event_target_as = ateoe_soc_sender
+		}
+		random_list = {
+			25 = {
+				set_character_flag = ateoe_qpick_1
+				event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_thread.39 } }
+			}
+			15 = {
+				trigger = {
+					any_independent_ruler = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						ateoe_soc_thread_diseased_trigger = yes
+					}
+				}
+				random_independent_ruler = {
+					limit = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						ateoe_soc_thread_diseased_trigger = yes
+					}
+					save_event_target_as = ateoe_thread_qtarget
+				}
+				set_character_flag = ateoe_qpick_2
+				event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_thread.39 } }
+			}
+			20 = {
+				set_character_flag = ateoe_qpick_3
+				event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_thread.39 } }
+			}
+			20 = {
+				trigger = { society_rank >= 2 is_landed = yes }
+				set_character_flag = ateoe_qpick_4
+				event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_thread.39 } }
+			}
+			15 = {
+				trigger = { society_rank >= 3 }
+				set_character_flag = ateoe_qpick_5
+				event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_thread.39 } }
+			}
+			15 = {
+				trigger = {
+					society_rank >= 2
+					any_independent_ruler = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						war = yes
+					}
+				}
+				random_independent_ruler = {
+					limit = {
+						is_within_diplo_range = ROOT
+						NOT = { character = ROOT }
+						war = yes
+					}
+					save_event_target_as = ateoe_thread_qtarget
+				}
+				set_character_flag = ateoe_qpick_6
+				event_target:ateoe_soc_sender = { character_event = { id = ateoe_soc_thread.39 } }
+			}
+		}
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_thread.43
+	desc = ateoe_soc_thread_43_desc
+	border = GFX_event_letter_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_thread_43_a
+		set_quest = quest_thread_oath
+		
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = ateoe_soc_thread_43_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = {
+			name = quest_cooldown_timer
+			hidden = yes
+			days = 1000
+		}
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_thread.42
+	desc = ateoe_soc_thread_42_desc
+	border = GFX_event_letter_frame_religion
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_thread_qtarget = { is_alive = yes } } }
+			random_independent_ruler = {
+				limit = {
+					is_within_diplo_range = ROOT
+					NOT = { character = ROOT }
+					ateoe_soc_thread_diseased_trigger = yes
+				}
+				save_event_target_as = ateoe_thread_qtarget
+			}
+		}
+		if = {
+			limit = { NOT = { event_target:ateoe_thread_qtarget = { is_alive = yes } } }
+			random_playable_ruler = {
+				limit = { is_within_diplo_range = ROOT NOT = { character = ROOT } is_adult = yes prisoner = no }
+				save_event_target_as = ateoe_thread_qtarget
+			}
+		}
+	}
+	option = {
+		name = ateoe_soc_thread_42_a
+		event_target:ateoe_thread_qtarget = {
+			set_quest_target = {
+				id = quest_thread_cure_lord
+				holder = ROOT
+				society = ateoe_white_thread
+			}
+		}
+		hidden_effect = { character_event = { id = ateoe_soc_thread.57 days = 1500 } }
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = ateoe_soc_thread_42_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = {
+			name = quest_cooldown_timer
+			hidden = yes
+			days = 1000
+		}
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_thread.44
+	desc = ateoe_soc_thread_44_desc
+	border = GFX_event_letter_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_thread_44_a
+		set_quest = quest_thread_ash_ledger
+		
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = ateoe_soc_thread_44_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = {
+			name = quest_cooldown_timer
+			hidden = yes
+			days = 1000
+		}
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_thread.45
+	desc = ateoe_soc_thread_45_desc
+	border = GFX_event_letter_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_thread_45_a
+		set_quest = quest_thread_bell
+		
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = ateoe_soc_thread_45_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = {
+			name = quest_cooldown_timer
+			hidden = yes
+			days = 1000
+		}
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_thread.46
+	desc = ateoe_soc_thread_46_desc
+	border = GFX_event_letter_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_thread_46_a
+		set_quest = quest_thread_free_captive
+		
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = ateoe_soc_thread_46_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = {
+			name = quest_cooldown_timer
+			hidden = yes
+			days = 1000
+		}
+		ai_chance = { factor = 0 }
+	}
+}
+
+society_quest_event = {
+	id = ateoe_soc_thread.48
+	desc = ateoe_soc_thread_48_desc
+	border = GFX_event_letter_frame_religion
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { NOT = { event_target:ateoe_thread_qtarget = { is_alive = yes } } }
+			random_independent_ruler = {
+				limit = {
+					is_within_diplo_range = ROOT
+					NOT = { character = ROOT }
+					war = yes
+				}
+				save_event_target_as = ateoe_thread_qtarget
+			}
+		}
+		if = {
+			limit = { NOT = { event_target:ateoe_thread_qtarget = { is_alive = yes } } }
+			random_playable_ruler = {
+				limit = { is_within_diplo_range = ROOT NOT = { character = ROOT } is_adult = yes prisoner = no }
+				save_event_target_as = ateoe_thread_qtarget
+			}
+		}
+	}
+	option = {
+		name = ateoe_soc_thread_48_a
+		event_target:ateoe_thread_qtarget = {
+			set_quest_target = {
+				id = quest_thread_end_war
+				holder = ROOT
+				society = ateoe_white_thread
+			}
+		}
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = ateoe_soc_thread_48_b
+		custom_tooltip = { text = decline_quest_tooltip }
+		add_character_modifier = {
+			name = quest_cooldown_timer
+			hidden = yes
+			days = 1000
+		}
+		ai_chance = { factor = 0 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.50
+	desc = ateoe_soc_thread_50_desc
+	title = ateoe_soc_thread_50_title
+	picture = GFX_evt_ateoe_c2_thread_sanctuary
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_quest = quest_thread_oath
+	}
+	option = {
+		name = ateoe_soc_thread_50_a
+		clr_quest = quest_thread_oath
+		change_society_currency = 60
+		prestige = 9
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.51
+	desc = ateoe_soc_thread_51_desc
+	title = ateoe_soc_thread_51_title
+	picture = GFX_evt_ateoe_c2_thread_healer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_quest = quest_thread_cure_lord
+	}
+	option = {
+		name = ateoe_soc_thread_51_a
+		clr_quest = quest_thread_cure_lord
+		change_society_currency = 120
+		prestige = 18
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.52
+	desc = ateoe_soc_thread_52_desc
+	title = ateoe_soc_thread_52_title
+	picture = GFX_evt_ateoe_c2_thread_herbs
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_quest = quest_thread_ash_ledger
+	}
+	option = {
+		name = ateoe_soc_thread_52_a
+		clr_quest = quest_thread_ash_ledger
+		change_society_currency = 80
+		prestige = 12
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.53
+	desc = ateoe_soc_thread_53_desc
+	title = ateoe_soc_thread_53_title
+	picture = GFX_evt_ateoe_c2_thread_sanctuary
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_quest = quest_thread_bell
+	}
+	option = {
+		name = ateoe_soc_thread_53_a
+		clr_quest = quest_thread_bell
+		change_society_currency = 90
+		prestige = 13
+		if = {
+			limit = { NOT = { has_artifact = ateoe_art_thread_quarantine_bell } }
+			add_artifact = ateoe_art_thread_quarantine_bell
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.54
+	desc = ateoe_soc_thread_54_desc
+	title = ateoe_soc_thread_54_title
+	picture = GFX_evt_ateoe_c2_thread_healer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_quest = quest_thread_free_captive
+	}
+	option = {
+		name = ateoe_soc_thread_54_a
+		clr_quest = quest_thread_free_captive
+		change_society_currency = 150
+		prestige = 22
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.55
+	desc = ateoe_soc_thread_55_desc
+	title = ateoe_soc_thread_55_title
+	picture = GFX_evt_ateoe_c2_thread_herbs
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		has_quest = quest_thread_end_war
+	}
+	option = {
+		name = ateoe_soc_thread_55_a
+		clr_quest = quest_thread_end_war
+		change_society_currency = 130
+		prestige = 19
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.56
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			has_quest = quest_thread_end_war
+			has_quest = quest_thread_cure_lord
+		}
+	}
+	immediate = {
+		if = {
+			limit = { has_quest = quest_thread_end_war }
+			if = {
+				limit = { quest_target = { is_alive = yes war = no } }
+				character_event = { id = ateoe_soc_thread.55 }
+			}
+			else_if = {
+				limit = { NOT = { quest_target = { is_alive = yes } } }
+				clr_quest = { id = quest_thread_end_war failure = yes }
+			}
+		}
+		if = {
+			limit = { has_quest = quest_thread_cure_lord }
+			if = {
+				limit = { NOT = { quest_target = { is_alive = yes } } }
+				clr_quest = { id = quest_thread_cure_lord failure = yes }
+			}
+			else_if = {
+				limit = { quest_target = { is_alive = yes ateoe_soc_thread_diseased_trigger = no } }
+				clr_quest = quest_thread_cure_lord
+				change_society_currency = 40
+			}
+		}
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.57
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = { has_quest = quest_thread_cure_lord }
+	immediate = {
+		clr_quest = { id = quest_thread_cure_lord failure = yes }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.300
+	desc = ateoe_soc_thread_300_desc
+	title = ateoe_soc_thread_300_title
+	picture = GFX_evt_ateoe_c2_thread_herbs
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_thread_300_a
+		character_event = { id = ateoe_soc_thread.301 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.301
+	desc = ateoe_soc_thread_301_desc
+	title = ateoe_soc_thread_301_title
+	picture = GFX_evt_ateoe_c2_thread_sanctuary
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_thread_301_a
+		character_event = { id = ateoe_soc_thread.302 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.302
+	desc = ateoe_soc_thread_302_desc
+	title = ateoe_soc_thread_302_title
+	picture = GFX_evt_ateoe_c2_thread_healer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_thread_302_a
+		character_event = { id = ateoe_soc_thread.303 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.303
+	desc = ateoe_soc_thread_303_desc
+	title = ateoe_soc_thread_303_title
+	picture = GFX_evt_ateoe_c2_thread_herbs
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_thread_303_a
+		character_event = { id = ateoe_soc_thread.304 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.304
+	desc = ateoe_soc_thread_304_desc
+	title = ateoe_soc_thread_304_title
+	picture = GFX_evt_ateoe_c2_thread_sanctuary
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_thread_304_a
+		set_character_flag = ateoe_soc_thread_clean_hands
+		clr_character_flag = ateoe_soc_thread_field_surgeons
+		character_event = { id = ateoe_soc_thread.305 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_304_b
+		set_character_flag = ateoe_soc_thread_field_surgeons
+		clr_character_flag = ateoe_soc_thread_clean_hands
+		character_event = { id = ateoe_soc_thread.305 }
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.305
+	desc = ateoe_soc_thread_305_desc
+	title = ateoe_soc_thread_305_title
+	picture = GFX_evt_ateoe_c2_thread_healer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_thread_305_a
+		character_event = { id = ateoe_soc_thread.306 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.306
+	desc = ateoe_soc_thread_306_desc
+	title = ateoe_soc_thread_306_title
+	picture = GFX_evt_ateoe_c2_thread_herbs
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	option = {
+		name = ateoe_soc_thread_306_a
+		change_society_currency = 20
+		change_learning = 1
+		if = {
+			limit = { has_quest = quest_thread_ash_ledger }
+			character_event = { id = ateoe_soc_thread.52 }
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.100
+	desc = ateoe_soc_thread_100_desc
+	title = ateoe_soc_thread_100_title
+	picture = GFX_evt_ateoe_c2_thread_sanctuary
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_white_thread
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_soc_thread_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_thread_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_thread_100_a
+		add_character_modifier = { name = ateoe_thread_oath_kept years = 3 }
+		change_society_currency = 15
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_100_b
+		change_society_currency = -20
+		piety = -10
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.101
+	desc = ateoe_soc_thread_101_desc
+	title = ateoe_soc_thread_101_title
+	picture = GFX_evt_ateoe_c2_thread_healer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_white_thread
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_soc_thread_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_thread_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_thread_101_a
+		change_society_currency = 15
+		random = { chance = 25 add_trait = just }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_101_b
+		prestige = -5
+		random = { chance = 25 add_trait = kind }
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.102
+	desc = ateoe_soc_thread_102_desc
+	title = ateoe_soc_thread_102_title
+	picture = GFX_evt_ateoe_c2_thread_herbs
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_white_thread
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_soc_thread_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_thread_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_thread_102_a
+		piety = 15
+		prestige = 6
+		remove_trait = stressed
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_102_b
+		add_trait = stressed
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.103
+	desc = ateoe_soc_thread_103_desc
+	title = ateoe_soc_thread_103_title
+	picture = GFX_evt_ateoe_c2_thread_sanctuary
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_white_thread
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_soc_thread_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		is_landed = yes
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_thread_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_thread_103_a
+		prestige = 9
+		change_society_currency = 15
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_103_b
+		wealth = 36
+		change_society_currency = -20
+		random = { chance = 25 add_trait = ill }
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.104
+	desc = ateoe_soc_thread_104_desc
+	title = ateoe_soc_thread_104_title
+	picture = GFX_evt_ateoe_c2_thread_healer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_white_thread
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_soc_thread_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_thread_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_thread_104_a
+		change_learning = 1
+		change_society_currency = 15
+		random = { chance = 25 add_trait = scholar }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_104_b
+		prestige = 6
+		piety = 9
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.105
+	desc = ateoe_soc_thread_105_desc
+	title = ateoe_soc_thread_105_title
+	picture = GFX_evt_ateoe_c2_thread_herbs
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_white_thread
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_soc_thread_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_thread_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_thread_105_a
+		prestige = 12
+		change_society_currency = 20
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_105_b
+		change_learning = 1
+		wealth = -10
+		change_society_currency = 10
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.106
+	desc = ateoe_soc_thread_106_desc
+	title = ateoe_soc_thread_106_title
+	picture = GFX_evt_ateoe_c2_thread_sanctuary
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_white_thread
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_soc_thread_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		is_landed = yes
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_thread_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_thread_106_a
+		random_realm_province = {
+			limit = { NOT = { has_province_modifier = ateoe_thread_quarantine_bell } }
+			add_province_modifier = { name = ateoe_thread_quarantine_bell duration = 1095 }
+		}
+		prestige = 6
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_106_b
+		change_learning = 1
+		change_society_currency = 10
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.107
+	desc = ateoe_soc_thread_107_desc
+	title = ateoe_soc_thread_107_title
+	picture = GFX_evt_ateoe_c2_thread_healer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_white_thread
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_soc_thread_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_thread_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_thread_107_a
+		piety = 12
+		add_character_modifier = { name = ateoe_thread_clean_hands years = 5 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_107_b
+		prestige = 12
+		add_character_modifier = { name = ateoe_thread_field_surgeon_creed years = 5 }
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.108
+	desc = ateoe_soc_thread_108_desc
+	title = ateoe_soc_thread_108_title
+	picture = GFX_evt_ateoe_c2_thread_herbs
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_white_thread
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_soc_thread_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		society_rank >= 2
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_thread_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_thread_108_a
+		wealth = -30
+		prestige = 18
+		change_society_currency = 30
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_108_b
+		change_society_currency = -10
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.109
+	desc = ateoe_soc_thread_109_desc
+	title = ateoe_soc_thread_109_title
+	picture = GFX_evt_ateoe_c2_thread_sanctuary
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_white_thread
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_soc_thread_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_thread_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_thread_109_a
+		remove_trait = stressed
+		change_society_currency = 5
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_109_b
+		change_society_currency = 30
+		random = { chance = 30 add_trait = stressed }
+		ai_chance = { factor = 0.3 }
+	}
+}
+
+character_event = {
+	id = ateoe_soc_thread.110
+	desc = ateoe_soc_thread_110_desc
+	title = ateoe_soc_thread_110_title
+	picture = GFX_evt_ateoe_c2_thread_healer
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	trigger = {
+		society_member_of = ateoe_white_thread
+		prisoner = no
+		NOT = { has_character_modifier = ateoe_soc_thread_event_cd }
+		NOT = { has_character_modifier = ateoe_f2_event_cd }
+		NOT = { has_character_modifier = ateoe_faith_event_cd }
+		society_rank >= 2
+	}
+	immediate = {
+		add_character_modifier = { name = ateoe_soc_thread_event_cd years = 3 hidden = yes }
+	}
+	option = {
+		name = ateoe_soc_thread_110_a
+		change_society_currency = 40
+		prestige = 6
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_soc_thread_110_b
+		piety = 15
+		change_society_currency = 10
+		ai_chance = { factor = 0.3 }
+	}
+}

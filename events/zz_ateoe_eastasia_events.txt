@@ -1,0 +1,2740 @@
+# ATEO Expanded - East Asian faiths: Buddhist, Japonic and Eastern (zz_ateoe_eastasia_*).
+# Per faith (ids in tens from 10): n = signature decision opens n and n+1 (two-event chain), n+3 = random flavour event.
+#  10 Mahayana  20 Maha Nikaya  30 Dharmayuttika  40 Dhamma-Sangkum  50 Vipassana  60 Soka Gakkai  70 Shingon  80 Gelugpa
+#  90 Rime  100 Ngocholugspa  110 Shinto  120 Shinko  130 Tenrikyo  140 Ruist  150 Zhengyi Dao  160 Quanzhen
+#  170 Shanrendao  180 Cheondoism  190 Datong
+# Group mechanics: 300 Sangharaja and 303 monks at the gate (Theravada), 310 Tulku (Tibetan), 320 Rites of the Tenno
+#  (Shinto, Tenrikyo), 330 Imperial examinations (Ruist, Datong), 340/341 Mandate of Heaven omen (Ruist, Datong, Shanrendao).
+# Hoa Hao, Ligmincha and Dorje Shugden have no provinces or characters and are skipped.
+# Random entries fire from ateoe_eastasia_pulse (common/on_actions); each requires its religion, sets a hidden 5-year
+# cooldown (ateoe_ea_event_cd) and respects ateoe_faith_event_cd and ateoe_f2_event_cd.
+
+namespace = ateoe_eastasia
+
+character_event = {
+	id = ateoe_eastasia.10
+	desc = ateoe_eastasia_10_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_10_a
+		piety = 20
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		clr_character_flag = ateoe_ea_mah_a
+		clr_character_flag = ateoe_ea_mah_b
+		set_character_flag = ateoe_ea_mah_a
+		character_event = { id = ateoe_eastasia.11 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_10_b
+		piety = 30
+		prestige = 15
+		clr_character_flag = ateoe_ea_mah_a
+		clr_character_flag = ateoe_ea_mah_b
+		set_character_flag = ateoe_ea_mah_b
+		character_event = { id = ateoe_eastasia.11 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.11
+	desc = ateoe_eastasia_11_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_11_a
+		trigger = {
+			has_character_flag = ateoe_ea_mah_a
+		}
+		piety = 30
+		scaled_wealth = { value = -0.20 min = -16 max = -100 }
+		random = {
+			chance = 25
+			if = {
+				limit = { NOT = { trait = charitable } }
+				add_trait = charitable
+			}
+		}
+		remove_character_modifier = ateoe_ea_mah_boon
+		add_character_modifier = { name = ateoe_ea_mah_boon years = 6 }
+		clr_character_flag = ateoe_ea_mah_a
+		clr_character_flag = ateoe_ea_mah_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_11_b
+		trigger = {
+			has_character_flag = ateoe_ea_mah_b
+		}
+		prestige = 50
+		scaled_wealth = { value = -0.20 min = -16 max = -100 }
+		remove_character_modifier = ateoe_ea_mah_boon
+		add_character_modifier = { name = ateoe_ea_mah_boon years = 6 }
+		clr_character_flag = ateoe_ea_mah_a
+		clr_character_flag = ateoe_ea_mah_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_11_c
+		piety = 10
+		clr_character_flag = ateoe_ea_mah_a
+		clr_character_flag = ateoe_ea_mah_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.13
+	desc = ateoe_eastasia_13_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = mahayana
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_13_a
+		piety = 25
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		remove_character_modifier = ateoe_ea_mah_boon
+		add_character_modifier = { name = ateoe_ea_mah_boon years = 4 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_13_b
+		piety = 15
+		random = {
+			chance = 15
+			if = {
+				limit = { NOT = { trait = kind } }
+				add_trait = kind
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.20
+	desc = ateoe_eastasia_20_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_20_a
+		piety = 40
+		random = {
+			chance = 25
+			if = {
+				limit = { NOT = { trait = patient } }
+				add_trait = patient
+			}
+		}
+		clr_character_flag = ateoe_ea_mnk_a
+		clr_character_flag = ateoe_ea_mnk_b
+		set_character_flag = ateoe_ea_mnk_a
+		character_event = { id = ateoe_eastasia.21 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_20_b
+		piety = 15
+		prestige = 10
+		clr_character_flag = ateoe_ea_mnk_a
+		clr_character_flag = ateoe_ea_mnk_b
+		set_character_flag = ateoe_ea_mnk_b
+		character_event = { id = ateoe_eastasia.21 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.21
+	desc = ateoe_eastasia_21_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_21_a
+		trigger = {
+			has_character_flag = ateoe_ea_mnk_a
+		}
+		piety = 30
+		scaled_wealth = { value = -0.20 min = -16 max = -100 }
+		remove_character_modifier = ateoe_ea_mnk_boon
+		add_character_modifier = { name = ateoe_ea_mnk_boon years = 6 }
+		clr_character_flag = ateoe_ea_mnk_a
+		clr_character_flag = ateoe_ea_mnk_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_21_b
+		trigger = {
+			has_character_flag = ateoe_ea_mnk_b
+		}
+		scaled_wealth = { value = 0.20 min = 16 max = 100 }
+		prestige = 20
+		remove_character_modifier = ateoe_ea_mnk_strain
+		add_character_modifier = { name = ateoe_ea_mnk_strain years = 3 }
+		clr_character_flag = ateoe_ea_mnk_a
+		clr_character_flag = ateoe_ea_mnk_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_21_c
+		piety = 10
+		remove_character_modifier = ateoe_ea_mnk_boon
+		add_character_modifier = { name = ateoe_ea_mnk_boon years = 3 }
+		clr_character_flag = ateoe_ea_mnk_a
+		clr_character_flag = ateoe_ea_mnk_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.23
+	desc = ateoe_eastasia_23_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = maha_nikaya
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_23_a
+		piety = 20
+		change_learning = 1
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_23_b
+		piety = 10
+		prestige = 15
+		remove_character_modifier = ateoe_ea_mnk_boon
+		add_character_modifier = { name = ateoe_ea_mnk_boon years = 3 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.30
+	desc = ateoe_eastasia_30_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_30_a
+		piety = 50
+		prestige = 20
+		clr_character_flag = ateoe_ea_dhm_a
+		clr_character_flag = ateoe_ea_dhm_b
+		set_character_flag = ateoe_ea_dhm_a
+		character_event = { id = ateoe_eastasia.31 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_30_b
+		piety = 20
+		random = {
+			chance = 20
+			if = {
+				limit = { NOT = { trait = patient } }
+				add_trait = patient
+			}
+		}
+		clr_character_flag = ateoe_ea_dhm_a
+		clr_character_flag = ateoe_ea_dhm_b
+		set_character_flag = ateoe_ea_dhm_b
+		character_event = { id = ateoe_eastasia.31 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.31
+	desc = ateoe_eastasia_31_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_31_a
+		trigger = {
+			has_character_flag = ateoe_ea_dhm_a
+		}
+		piety = 40
+		remove_character_modifier = ateoe_ea_dhm_boon
+		add_character_modifier = { name = ateoe_ea_dhm_boon years = 6 }
+		clr_character_flag = ateoe_ea_dhm_a
+		clr_character_flag = ateoe_ea_dhm_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_31_b
+		trigger = {
+			has_character_flag = ateoe_ea_dhm_b
+		}
+		prestige = 25
+		remove_character_modifier = ateoe_ea_dhm_strain
+		add_character_modifier = { name = ateoe_ea_dhm_strain years = 4 }
+		clr_character_flag = ateoe_ea_dhm_a
+		clr_character_flag = ateoe_ea_dhm_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_31_c
+		piety = 10
+		clr_character_flag = ateoe_ea_dhm_a
+		clr_character_flag = ateoe_ea_dhm_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.33
+	desc = ateoe_eastasia_33_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = dharmayuttika
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_33_a
+		piety = 25
+		random = {
+			chance = 20
+			if = {
+				limit = { NOT = { trait = humble } }
+				add_trait = humble
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_33_b
+		prestige = 10
+		piety = -15
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.40
+	desc = ateoe_eastasia_40_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_40_a
+		piety = 40
+		prestige = -10
+		clr_character_flag = ateoe_ea_dsk_a
+		clr_character_flag = ateoe_ea_dsk_b
+		set_character_flag = ateoe_ea_dsk_a
+		character_event = { id = ateoe_eastasia.41 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_40_b
+		prestige = 25
+		piety = -10
+		clr_character_flag = ateoe_ea_dsk_a
+		clr_character_flag = ateoe_ea_dsk_b
+		set_character_flag = ateoe_ea_dsk_b
+		character_event = { id = ateoe_eastasia.41 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.41
+	desc = ateoe_eastasia_41_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_41_a
+		trigger = {
+			has_character_flag = ateoe_ea_dsk_a
+		}
+		piety = 30
+		scaled_wealth = { value = -0.20 min = -16 max = -100 }
+		remove_character_modifier = ateoe_ea_dsk_boon
+		add_character_modifier = { name = ateoe_ea_dsk_boon years = 6 }
+		random = {
+			chance = 20
+			if = {
+				limit = { NOT = { trait = just } }
+				add_trait = just
+			}
+		}
+		clr_character_flag = ateoe_ea_dsk_a
+		clr_character_flag = ateoe_ea_dsk_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_41_b
+		trigger = {
+			has_character_flag = ateoe_ea_dsk_b
+		}
+		prestige = 20
+		remove_character_modifier = ateoe_ea_dsk_strain
+		add_character_modifier = { name = ateoe_ea_dsk_strain years = 3 }
+		clr_character_flag = ateoe_ea_dsk_a
+		clr_character_flag = ateoe_ea_dsk_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_41_c
+		piety = 10
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		clr_character_flag = ateoe_ea_dsk_a
+		clr_character_flag = ateoe_ea_dsk_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.43
+	desc = ateoe_eastasia_43_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = dhamsoc
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_43_a
+		piety = 25
+		remove_character_modifier = ateoe_ea_dsk_strain
+		add_character_modifier = { name = ateoe_ea_dsk_strain years = 3 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_43_b
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		prestige = 10
+		piety = -10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.50
+	desc = ateoe_eastasia_50_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_50_a
+		piety = 40
+		random = {
+			chance = 25
+			if = {
+				limit = { NOT = { trait = patient } }
+				add_trait = patient
+			}
+		}
+		clr_character_flag = ateoe_ea_vip_a
+		clr_character_flag = ateoe_ea_vip_b
+		set_character_flag = ateoe_ea_vip_a
+		character_event = { id = ateoe_eastasia.51 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_50_b
+		piety = 20
+		change_diplomacy = 1
+		clr_character_flag = ateoe_ea_vip_a
+		clr_character_flag = ateoe_ea_vip_b
+		set_character_flag = ateoe_ea_vip_b
+		character_event = { id = ateoe_eastasia.51 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.51
+	desc = ateoe_eastasia_51_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_51_a
+		trigger = {
+			has_character_flag = ateoe_ea_vip_a
+		}
+		piety = 40
+		remove_character_modifier = ateoe_ea_vip_boon
+		add_character_modifier = { name = ateoe_ea_vip_boon years = 6 }
+		clr_character_flag = ateoe_ea_vip_a
+		clr_character_flag = ateoe_ea_vip_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_51_b
+		trigger = {
+			has_character_flag = ateoe_ea_vip_b
+		}
+		piety = 20
+		scaled_wealth = { value = -0.20 min = -16 max = -100 }
+		change_learning = 1
+		clr_character_flag = ateoe_ea_vip_a
+		clr_character_flag = ateoe_ea_vip_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_51_c
+		piety = 15
+		health = 1
+		clr_character_flag = ateoe_ea_vip_a
+		clr_character_flag = ateoe_ea_vip_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.53
+	desc = ateoe_eastasia_53_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = vipassana
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_53_a
+		prestige = 20
+		change_learning = 1
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_53_b
+		piety = 15
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.60
+	desc = ateoe_eastasia_60_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_60_a
+		piety = 20
+		prestige = 20
+		change_learning = 1
+		clr_character_flag = ateoe_ea_sok_a
+		clr_character_flag = ateoe_ea_sok_b
+		set_character_flag = ateoe_ea_sok_a
+		character_event = { id = ateoe_eastasia.61 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_60_b
+		piety = 30
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		clr_character_flag = ateoe_ea_sok_a
+		clr_character_flag = ateoe_ea_sok_b
+		set_character_flag = ateoe_ea_sok_b
+		character_event = { id = ateoe_eastasia.61 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.61
+	desc = ateoe_eastasia_61_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_61_a
+		trigger = {
+			has_character_flag = ateoe_ea_sok_a
+		}
+		prestige = 40
+		remove_character_modifier = ateoe_ea_sok_strain
+		add_character_modifier = { name = ateoe_ea_sok_strain years = 3 }
+		clr_character_flag = ateoe_ea_sok_a
+		clr_character_flag = ateoe_ea_sok_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_61_b
+		trigger = {
+			has_character_flag = ateoe_ea_sok_b
+		}
+		piety = 30
+		remove_character_modifier = ateoe_ea_sok_boon
+		add_character_modifier = { name = ateoe_ea_sok_boon years = 6 }
+		clr_character_flag = ateoe_ea_sok_a
+		clr_character_flag = ateoe_ea_sok_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_61_c
+		piety = 10
+		clr_character_flag = ateoe_ea_sok_a
+		clr_character_flag = ateoe_ea_sok_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.63
+	desc = ateoe_eastasia_63_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = soka_gakkai
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_63_a
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		piety = 20
+		change_diplomacy = 1
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_63_b
+		prestige = 10
+		piety = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.70
+	desc = ateoe_eastasia_70_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_70_a
+		piety = 50
+		health = -1
+		random = {
+			chance = 25
+			if = {
+				limit = { NOT = { trait = patient } }
+				add_trait = patient
+			}
+		}
+		clr_character_flag = ateoe_ea_shg_a
+		clr_character_flag = ateoe_ea_shg_b
+		set_character_flag = ateoe_ea_shg_a
+		character_event = { id = ateoe_eastasia.71 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_70_b
+		piety = 20
+		prestige = 15
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		clr_character_flag = ateoe_ea_shg_a
+		clr_character_flag = ateoe_ea_shg_b
+		set_character_flag = ateoe_ea_shg_b
+		character_event = { id = ateoe_eastasia.71 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.71
+	desc = ateoe_eastasia_71_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_71_a
+		trigger = {
+			has_character_flag = ateoe_ea_shg_a
+		}
+		piety = 40
+		remove_character_modifier = ateoe_ea_shg_boon
+		add_character_modifier = { name = ateoe_ea_shg_boon years = 6 }
+		clr_character_flag = ateoe_ea_shg_a
+		clr_character_flag = ateoe_ea_shg_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_71_b
+		trigger = {
+			has_character_flag = ateoe_ea_shg_b
+		}
+		piety = 30
+		prestige = 20
+		scaled_wealth = { value = -0.20 min = -16 max = -100 }
+		clr_character_flag = ateoe_ea_shg_a
+		clr_character_flag = ateoe_ea_shg_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_71_c
+		piety = 15
+		change_learning = 1
+		clr_character_flag = ateoe_ea_shg_a
+		clr_character_flag = ateoe_ea_shg_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.73
+	desc = ateoe_eastasia_73_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = shingon_shu
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_73_a
+		piety = 30
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		remove_character_modifier = ateoe_ea_shg_boon
+		add_character_modifier = { name = ateoe_ea_shg_boon years = 4 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_73_b
+		piety = 15
+		change_learning = 1
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.80
+	desc = ateoe_eastasia_80_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_80_a
+		piety = 20
+		prestige = 20
+		change_learning = 1
+		clr_character_flag = ateoe_ea_gel_a
+		clr_character_flag = ateoe_ea_gel_b
+		set_character_flag = ateoe_ea_gel_a
+		character_event = { id = ateoe_eastasia.81 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_80_b
+		piety = 40
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		clr_character_flag = ateoe_ea_gel_a
+		clr_character_flag = ateoe_ea_gel_b
+		set_character_flag = ateoe_ea_gel_b
+		character_event = { id = ateoe_eastasia.81 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.81
+	desc = ateoe_eastasia_81_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_81_a
+		trigger = {
+			has_character_flag = ateoe_ea_gel_a
+		}
+		prestige = 40
+		remove_character_modifier = ateoe_ea_gel_boon
+		add_character_modifier = { name = ateoe_ea_gel_boon years = 6 }
+		clr_character_flag = ateoe_ea_gel_a
+		clr_character_flag = ateoe_ea_gel_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_81_b
+		trigger = {
+			has_character_flag = ateoe_ea_gel_b
+		}
+		piety = 30
+		remove_character_modifier = ateoe_ea_gel_boon
+		add_character_modifier = { name = ateoe_ea_gel_boon years = 6 }
+		clr_character_flag = ateoe_ea_gel_a
+		clr_character_flag = ateoe_ea_gel_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_81_c
+		piety = 10
+		clr_character_flag = ateoe_ea_gel_a
+		clr_character_flag = ateoe_ea_gel_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.83
+	desc = ateoe_eastasia_83_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = gelugpa
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_83_a
+		change_learning = 1
+		piety = 15
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_83_b
+		piety = 25
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.90
+	desc = ateoe_eastasia_90_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_90_a
+		piety = 30
+		prestige = 20
+		clr_character_flag = ateoe_ea_rim_a
+		clr_character_flag = ateoe_ea_rim_b
+		set_character_flag = ateoe_ea_rim_a
+		character_event = { id = ateoe_eastasia.91 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_90_b
+		piety = 20
+		change_learning = 1
+		clr_character_flag = ateoe_ea_rim_a
+		clr_character_flag = ateoe_ea_rim_b
+		set_character_flag = ateoe_ea_rim_b
+		character_event = { id = ateoe_eastasia.91 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.91
+	desc = ateoe_eastasia_91_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_91_a
+		trigger = {
+			has_character_flag = ateoe_ea_rim_a
+		}
+		piety = 30
+		remove_character_modifier = ateoe_ea_rim_boon
+		add_character_modifier = { name = ateoe_ea_rim_boon years = 6 }
+		clr_character_flag = ateoe_ea_rim_a
+		clr_character_flag = ateoe_ea_rim_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_91_b
+		trigger = {
+			has_character_flag = ateoe_ea_rim_b
+		}
+		prestige = 25
+		change_learning = 1
+		clr_character_flag = ateoe_ea_rim_a
+		clr_character_flag = ateoe_ea_rim_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_91_c
+		piety = 10
+		clr_character_flag = ateoe_ea_rim_a
+		clr_character_flag = ateoe_ea_rim_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.93
+	desc = ateoe_eastasia_93_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = rime
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_93_a
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		piety = 25
+		remove_character_modifier = ateoe_ea_rim_boon
+		add_character_modifier = { name = ateoe_ea_rim_boon years = 3 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_93_b
+		piety = 10
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.100
+	desc = ateoe_eastasia_100_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_100_a
+		piety = 30
+		prestige = 10
+		clr_character_flag = ateoe_ea_ngo_a
+		clr_character_flag = ateoe_ea_ngo_b
+		set_character_flag = ateoe_ea_ngo_a
+		character_event = { id = ateoe_eastasia.101 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_100_b
+		piety = 15
+		change_stewardship = 1
+		clr_character_flag = ateoe_ea_ngo_a
+		clr_character_flag = ateoe_ea_ngo_b
+		set_character_flag = ateoe_ea_ngo_b
+		character_event = { id = ateoe_eastasia.101 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.101
+	desc = ateoe_eastasia_101_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_101_a
+		trigger = {
+			has_character_flag = ateoe_ea_ngo_a
+		}
+		piety = 40
+		remove_character_modifier = ateoe_ea_ngo_boon
+		add_character_modifier = { name = ateoe_ea_ngo_boon years = 6 }
+		clr_character_flag = ateoe_ea_ngo_a
+		clr_character_flag = ateoe_ea_ngo_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_101_b
+		trigger = {
+			has_character_flag = ateoe_ea_ngo_b
+		}
+		prestige = 30
+		remove_character_modifier = ateoe_ea_ngo_strain
+		add_character_modifier = { name = ateoe_ea_ngo_strain years = 4 }
+		clr_character_flag = ateoe_ea_ngo_a
+		clr_character_flag = ateoe_ea_ngo_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_101_c
+		piety = 15
+		clr_character_flag = ateoe_ea_ngo_a
+		clr_character_flag = ateoe_ea_ngo_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.103
+	desc = ateoe_eastasia_103_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = ngocholugspa
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_103_a
+		piety = 30
+		change_learning = 1
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_103_b
+		piety = 15
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.110
+	desc = ateoe_eastasia_110_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_110_a
+		piety = 25
+		prestige = 10
+		clr_character_flag = ateoe_ea_shi_a
+		clr_character_flag = ateoe_ea_shi_b
+		set_character_flag = ateoe_ea_shi_a
+		character_event = { id = ateoe_eastasia.111 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_110_b
+		piety = 45
+		health = -1
+		random = {
+			chance = 20
+			if = {
+				limit = { NOT = { trait = brave } }
+				add_trait = brave
+			}
+		}
+		clr_character_flag = ateoe_ea_shi_a
+		clr_character_flag = ateoe_ea_shi_b
+		set_character_flag = ateoe_ea_shi_b
+		character_event = { id = ateoe_eastasia.111 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.111
+	desc = ateoe_eastasia_111_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_111_a
+		trigger = {
+			has_character_flag = ateoe_ea_shi_a
+		}
+		piety = 30
+		scaled_wealth = { value = -0.20 min = -16 max = -100 }
+		remove_character_modifier = ateoe_ea_shi_boon
+		add_character_modifier = { name = ateoe_ea_shi_boon years = 6 }
+		clr_character_flag = ateoe_ea_shi_a
+		clr_character_flag = ateoe_ea_shi_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_111_b
+		trigger = {
+			has_character_flag = ateoe_ea_shi_b
+		}
+		piety = 35
+		remove_character_modifier = ateoe_ea_shi_boon
+		add_character_modifier = { name = ateoe_ea_shi_boon years = 6 }
+		clr_character_flag = ateoe_ea_shi_a
+		clr_character_flag = ateoe_ea_shi_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_111_c
+		piety = 10
+		clr_character_flag = ateoe_ea_shi_a
+		clr_character_flag = ateoe_ea_shi_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.113
+	desc = ateoe_eastasia_113_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = shinto
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_113_a
+		piety = 25
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		remove_character_modifier = ateoe_ea_shi_boon
+		add_character_modifier = { name = ateoe_ea_shi_boon years = 4 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_113_b
+		piety = 10
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.120
+	desc = ateoe_eastasia_120_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_120_a
+		piety = 30
+		clr_character_flag = ateoe_ea_shk_a
+		clr_character_flag = ateoe_ea_shk_b
+		set_character_flag = ateoe_ea_shk_a
+		character_event = { id = ateoe_eastasia.121 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_120_b
+		prestige = 15
+		scaled_wealth = { value = 0.10 min = 8 max = 50 }
+		clr_character_flag = ateoe_ea_shk_a
+		clr_character_flag = ateoe_ea_shk_b
+		set_character_flag = ateoe_ea_shk_b
+		character_event = { id = ateoe_eastasia.121 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.121
+	desc = ateoe_eastasia_121_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_121_a
+		trigger = {
+			has_character_flag = ateoe_ea_shk_a
+		}
+		piety = 30
+		remove_character_modifier = ateoe_ea_shk_boon
+		add_character_modifier = { name = ateoe_ea_shk_boon years = 6 }
+		clr_character_flag = ateoe_ea_shk_a
+		clr_character_flag = ateoe_ea_shk_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_121_b
+		trigger = {
+			has_character_flag = ateoe_ea_shk_b
+		}
+		prestige = 25
+		remove_character_modifier = ateoe_ea_shk_boon
+		add_character_modifier = { name = ateoe_ea_shk_boon years = 4 }
+		clr_character_flag = ateoe_ea_shk_a
+		clr_character_flag = ateoe_ea_shk_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_121_c
+		piety = 10
+		clr_character_flag = ateoe_ea_shk_a
+		clr_character_flag = ateoe_ea_shk_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.123
+	desc = ateoe_eastasia_123_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = shinko
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_123_a
+		piety = 15
+		remove_character_modifier = ateoe_ea_shk_boon
+		add_character_modifier = { name = ateoe_ea_shk_boon years = 3 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_123_b
+		scaled_wealth = { value = 0.10 min = 8 max = 50 }
+		piety = -10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.130
+	desc = ateoe_eastasia_130_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_130_a
+		piety = 40
+		prestige = 10
+		random = {
+			chance = 20
+			if = {
+				limit = { NOT = { trait = humble } }
+				add_trait = humble
+			}
+		}
+		clr_character_flag = ateoe_ea_ten_a
+		clr_character_flag = ateoe_ea_ten_b
+		set_character_flag = ateoe_ea_ten_a
+		character_event = { id = ateoe_eastasia.131 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_130_b
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		piety = 25
+		clr_character_flag = ateoe_ea_ten_a
+		clr_character_flag = ateoe_ea_ten_b
+		set_character_flag = ateoe_ea_ten_b
+		character_event = { id = ateoe_eastasia.131 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.131
+	desc = ateoe_eastasia_131_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_131_a
+		trigger = {
+			has_character_flag = ateoe_ea_ten_a
+		}
+		piety = 30
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		random = {
+			chance = 25
+			if = {
+				limit = { NOT = { trait = charitable } }
+				add_trait = charitable
+			}
+		}
+		remove_character_modifier = ateoe_ea_ten_boon
+		add_character_modifier = { name = ateoe_ea_ten_boon years = 6 }
+		clr_character_flag = ateoe_ea_ten_a
+		clr_character_flag = ateoe_ea_ten_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_131_b
+		trigger = {
+			has_character_flag = ateoe_ea_ten_b
+		}
+		prestige = 40
+		remove_character_modifier = ateoe_ea_ten_boon
+		add_character_modifier = { name = ateoe_ea_ten_boon years = 5 }
+		clr_character_flag = ateoe_ea_ten_a
+		clr_character_flag = ateoe_ea_ten_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_131_c
+		piety = 10
+		clr_character_flag = ateoe_ea_ten_a
+		clr_character_flag = ateoe_ea_ten_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.133
+	desc = ateoe_eastasia_133_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = tenrikyo
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_133_a
+		piety = 25
+		random = {
+			chance = 20
+			if = {
+				limit = { NOT = { trait = kind } }
+				add_trait = kind
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_133_b
+		scaled_wealth = { value = 0.10 min = 8 max = 50 }
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.140
+	desc = ateoe_eastasia_140_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_140_a
+		piety = 20
+		prestige = 25
+		clr_character_flag = ateoe_ea_rui_a
+		clr_character_flag = ateoe_ea_rui_b
+		set_character_flag = ateoe_ea_rui_a
+		character_event = { id = ateoe_eastasia.141 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_140_b
+		prestige = 10
+		scaled_wealth = { value = 0.10 min = 8 max = 50 }
+		clr_character_flag = ateoe_ea_rui_a
+		clr_character_flag = ateoe_ea_rui_b
+		set_character_flag = ateoe_ea_rui_b
+		character_event = { id = ateoe_eastasia.141 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.141
+	desc = ateoe_eastasia_141_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_141_a
+		trigger = {
+			has_character_flag = ateoe_ea_rui_a
+		}
+		prestige = 40
+		remove_character_modifier = ateoe_ea_rui_boon
+		add_character_modifier = { name = ateoe_ea_rui_boon years = 6 }
+		clr_character_flag = ateoe_ea_rui_a
+		clr_character_flag = ateoe_ea_rui_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_141_b
+		trigger = {
+			has_character_flag = ateoe_ea_rui_b
+		}
+		prestige = 15
+		remove_character_modifier = ateoe_ea_rui_strain
+		add_character_modifier = { name = ateoe_ea_rui_strain years = 3 }
+		clr_character_flag = ateoe_ea_rui_a
+		clr_character_flag = ateoe_ea_rui_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_141_c
+		piety = 10
+		clr_character_flag = ateoe_ea_rui_a
+		clr_character_flag = ateoe_ea_rui_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.143
+	desc = ateoe_eastasia_143_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = ruist
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_143_a
+		piety = 20
+		prestige = 15
+		remove_character_modifier = ateoe_ea_rui_boon
+		add_character_modifier = { name = ateoe_ea_rui_boon years = 3 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_143_b
+		prestige = 10
+		piety = -15
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.150
+	desc = ateoe_eastasia_150_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_150_a
+		piety = 35
+		prestige = 10
+		clr_character_flag = ateoe_ea_tao_a
+		clr_character_flag = ateoe_ea_tao_b
+		set_character_flag = ateoe_ea_tao_a
+		character_event = { id = ateoe_eastasia.151 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_150_b
+		prestige = 20
+		health = 1
+		random = {
+			chance = 10
+			if = {
+				limit = { NOT = { trait = zealous } }
+				add_trait = zealous
+			}
+		}
+		clr_character_flag = ateoe_ea_tao_a
+		clr_character_flag = ateoe_ea_tao_b
+		set_character_flag = ateoe_ea_tao_b
+		character_event = { id = ateoe_eastasia.151 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.151
+	desc = ateoe_eastasia_151_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_151_a
+		trigger = {
+			has_character_flag = ateoe_ea_tao_a
+		}
+		piety = 30
+		remove_character_modifier = ateoe_ea_tao_boon
+		add_character_modifier = { name = ateoe_ea_tao_boon years = 6 }
+		clr_character_flag = ateoe_ea_tao_a
+		clr_character_flag = ateoe_ea_tao_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_151_b
+		trigger = {
+			has_character_flag = ateoe_ea_tao_b
+		}
+		prestige = 25
+		remove_character_modifier = ateoe_ea_tao_boon
+		add_character_modifier = { name = ateoe_ea_tao_boon years = 5 }
+		clr_character_flag = ateoe_ea_tao_a
+		clr_character_flag = ateoe_ea_tao_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_151_c
+		piety = 10
+		clr_character_flag = ateoe_ea_tao_a
+		clr_character_flag = ateoe_ea_tao_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.153
+	desc = ateoe_eastasia_153_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = taoist
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_153_a
+		piety = 15
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		remove_character_modifier = ateoe_ea_tao_boon
+		add_character_modifier = { name = ateoe_ea_tao_boon years = 3 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_153_b
+		piety = 10
+		change_learning = 1
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.160
+	desc = ateoe_eastasia_160_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_160_a
+		piety = 40
+		random = {
+			chance = 25
+			if = {
+				limit = { NOT = { trait = temperate } }
+				add_trait = temperate
+			}
+		}
+		clr_character_flag = ateoe_ea_qua_a
+		clr_character_flag = ateoe_ea_qua_b
+		set_character_flag = ateoe_ea_qua_a
+		character_event = { id = ateoe_eastasia.161 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_160_b
+		piety = 20
+		prestige = 10
+		clr_character_flag = ateoe_ea_qua_a
+		clr_character_flag = ateoe_ea_qua_b
+		set_character_flag = ateoe_ea_qua_b
+		character_event = { id = ateoe_eastasia.161 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.161
+	desc = ateoe_eastasia_161_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_161_a
+		trigger = {
+			has_character_flag = ateoe_ea_qua_a
+		}
+		piety = 30
+		change_learning = 1
+		remove_character_modifier = ateoe_ea_qua_boon
+		add_character_modifier = { name = ateoe_ea_qua_boon years = 6 }
+		clr_character_flag = ateoe_ea_qua_a
+		clr_character_flag = ateoe_ea_qua_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_161_b
+		trigger = {
+			has_character_flag = ateoe_ea_qua_b
+		}
+		scaled_wealth = { value = -0.20 min = -16 max = -100 }
+		prestige = 20
+		health = -1
+		clr_character_flag = ateoe_ea_qua_a
+		clr_character_flag = ateoe_ea_qua_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_161_c
+		piety = 10
+		health = 1
+		clr_character_flag = ateoe_ea_qua_a
+		clr_character_flag = ateoe_ea_qua_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.163
+	desc = ateoe_eastasia_163_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = quanzhen
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_163_a
+		piety = 20
+		change_learning = 1
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_163_b
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.170
+	desc = ateoe_eastasia_170_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_170_a
+		piety = 40
+		random = {
+			chance = 25
+			if = {
+				limit = { NOT = { trait = humble } }
+				add_trait = humble
+			}
+		}
+		prestige = -10
+		clr_character_flag = ateoe_ea_shn_a
+		clr_character_flag = ateoe_ea_shn_b
+		set_character_flag = ateoe_ea_shn_a
+		character_event = { id = ateoe_eastasia.171 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_170_b
+		prestige = 25
+		piety = 15
+		clr_character_flag = ateoe_ea_shn_a
+		clr_character_flag = ateoe_ea_shn_b
+		set_character_flag = ateoe_ea_shn_b
+		character_event = { id = ateoe_eastasia.171 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.171
+	desc = ateoe_eastasia_171_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_171_a
+		trigger = {
+			has_character_flag = ateoe_ea_shn_a
+		}
+		piety = 30
+		random = {
+			chance = 20
+			if = {
+				limit = { NOT = { trait = just } }
+				add_trait = just
+			}
+		}
+		remove_character_modifier = ateoe_ea_shn_boon
+		add_character_modifier = { name = ateoe_ea_shn_boon years = 6 }
+		clr_character_flag = ateoe_ea_shn_a
+		clr_character_flag = ateoe_ea_shn_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_171_b
+		trigger = {
+			has_character_flag = ateoe_ea_shn_b
+		}
+		prestige = 20
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		remove_character_modifier = ateoe_ea_shn_boon
+		add_character_modifier = { name = ateoe_ea_shn_boon years = 4 }
+		clr_character_flag = ateoe_ea_shn_a
+		clr_character_flag = ateoe_ea_shn_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_171_c
+		piety = 10
+		clr_character_flag = ateoe_ea_shn_a
+		clr_character_flag = ateoe_ea_shn_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.173
+	desc = ateoe_eastasia_173_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = shanrendao
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_173_a
+		scaled_wealth = { value = 0.20 min = 16 max = 100 }
+		piety = 20
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_173_b
+		prestige = 20
+		piety = -10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.180
+	desc = ateoe_eastasia_180_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_180_a
+		piety = 30
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		clr_character_flag = ateoe_ea_che_a
+		clr_character_flag = ateoe_ea_che_b
+		set_character_flag = ateoe_ea_che_a
+		character_event = { id = ateoe_eastasia.181 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_180_b
+		prestige = 20
+		clr_character_flag = ateoe_ea_che_a
+		clr_character_flag = ateoe_ea_che_b
+		set_character_flag = ateoe_ea_che_b
+		character_event = { id = ateoe_eastasia.181 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.181
+	desc = ateoe_eastasia_181_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_181_a
+		trigger = {
+			has_character_flag = ateoe_ea_che_a
+		}
+		piety = 30
+		remove_character_modifier = ateoe_ea_che_boon
+		add_character_modifier = { name = ateoe_ea_che_boon years = 6 }
+		clr_character_flag = ateoe_ea_che_a
+		clr_character_flag = ateoe_ea_che_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_181_b
+		trigger = {
+			has_character_flag = ateoe_ea_che_b
+		}
+		prestige = 20
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		clr_character_flag = ateoe_ea_che_a
+		clr_character_flag = ateoe_ea_che_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_181_c
+		piety = 10
+		remove_character_modifier = ateoe_ea_che_strain
+		add_character_modifier = { name = ateoe_ea_che_strain years = 2 }
+		clr_character_flag = ateoe_ea_che_a
+		clr_character_flag = ateoe_ea_che_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.183
+	desc = ateoe_eastasia_183_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = cheondoist
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_183_a
+		piety = 25
+		remove_character_modifier = ateoe_ea_che_boon
+		add_character_modifier = { name = ateoe_ea_che_boon years = 3 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_183_b
+		prestige = 10
+		piety = -10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.190
+	desc = ateoe_eastasia_190_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_190_a
+		piety = 25
+		prestige = 20
+		remove_character_modifier = ateoe_ea_dat_boon
+		add_character_modifier = { name = ateoe_ea_dat_boon years = 6 }
+		clr_character_flag = ateoe_ea_dat_a
+		clr_character_flag = ateoe_ea_dat_b
+		set_character_flag = ateoe_ea_dat_a
+		character_event = { id = ateoe_eastasia.191 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_190_b
+		prestige = 20
+		change_intrigue = 1
+		clr_character_flag = ateoe_ea_dat_a
+		clr_character_flag = ateoe_ea_dat_b
+		set_character_flag = ateoe_ea_dat_b
+		character_event = { id = ateoe_eastasia.191 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.191
+	desc = ateoe_eastasia_191_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_191_a
+		trigger = {
+			has_character_flag = ateoe_ea_dat_a
+		}
+		prestige = 30
+		piety = 20
+		remove_character_modifier = ateoe_ea_dat_boon
+		add_character_modifier = { name = ateoe_ea_dat_boon years = 6 }
+		clr_character_flag = ateoe_ea_dat_a
+		clr_character_flag = ateoe_ea_dat_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_191_b
+		trigger = {
+			has_character_flag = ateoe_ea_dat_b
+		}
+		change_intrigue = 1
+		prestige = 15
+		clr_character_flag = ateoe_ea_dat_a
+		clr_character_flag = ateoe_ea_dat_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_191_c
+		piety = 10
+		remove_character_modifier = ateoe_ea_dat_strain
+		add_character_modifier = { name = ateoe_ea_dat_strain years = 3 }
+		clr_character_flag = ateoe_ea_dat_a
+		clr_character_flag = ateoe_ea_dat_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.193
+	desc = ateoe_eastasia_193_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		religion = lixian
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_193_a
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		piety = 25
+		prestige = 10
+		remove_character_modifier = ateoe_ea_dat_boon
+		add_character_modifier = { name = ateoe_ea_dat_boon years = 3 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_193_b
+		change_learning = 1
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.300
+	desc = ateoe_eastasia_300_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_300_a
+		piety = 40
+		clr_character_flag = ateoe_ea_sgj_a
+		clr_character_flag = ateoe_ea_sgj_b
+		set_character_flag = ateoe_ea_sgj_a
+		character_event = { id = ateoe_eastasia.301 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_300_b
+		prestige = 30
+		piety = -20
+		remove_character_modifier = ateoe_ea_sgj_strain
+		add_character_modifier = { name = ateoe_ea_sgj_strain years = 4 }
+		clr_character_flag = ateoe_ea_sgj_a
+		clr_character_flag = ateoe_ea_sgj_b
+		set_character_flag = ateoe_ea_sgj_b
+		character_event = { id = ateoe_eastasia.301 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.301
+	desc = ateoe_eastasia_301_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_301_a
+		trigger = {
+			has_character_flag = ateoe_ea_sgj_a
+		}
+		piety = 40
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		remove_character_modifier = ateoe_ea_sgj_boon
+		add_character_modifier = { name = ateoe_ea_sgj_boon years = 8 }
+		clr_character_flag = ateoe_ea_sgj_a
+		clr_character_flag = ateoe_ea_sgj_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_301_b
+		trigger = {
+			has_character_flag = ateoe_ea_sgj_b
+		}
+		prestige = 30
+		piety = -10
+		remove_character_modifier = ateoe_ea_sgj_boon
+		add_character_modifier = { name = ateoe_ea_sgj_boon years = 5 }
+		clr_character_flag = ateoe_ea_sgj_a
+		clr_character_flag = ateoe_ea_sgj_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_301_c
+		piety = 10
+		clr_character_flag = ateoe_ea_sgj_a
+		clr_character_flag = ateoe_ea_sgj_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.303
+	desc = ateoe_eastasia_303_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		OR = {
+			religion = maha_nikaya
+			religion = dharmayuttika
+			religion = dhamsoc
+			religion = vipassana
+		}
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_303_a
+		piety = 30
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		remove_character_modifier = ateoe_ea_sgj_boon
+		add_character_modifier = { name = ateoe_ea_sgj_boon years = 4 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_303_b
+		prestige = 15
+		remove_character_modifier = ateoe_ea_sgj_strain
+		add_character_modifier = { name = ateoe_ea_sgj_strain years = 3 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_303_c
+		piety = 15
+		prestige = 10
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.310
+	desc = ateoe_eastasia_310_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_310_a
+		piety = 30
+		create_character = { age = 4 culture = ROOT religion = ROOT dynasty = random trait = quick attributes = { learning = 12 } employer = ROOT }
+		clr_character_flag = ateoe_ea_tul_a
+		clr_character_flag = ateoe_ea_tul_b
+		set_character_flag = ateoe_ea_tul_a
+		character_event = { id = ateoe_eastasia.311 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_310_b
+		trigger = {
+			any_child = {
+			NOT = { age = 16 }
+			}
+		}
+		prestige = 30
+		piety = -20
+		random_child = { limit = { NOT = { age = 16 } } add_trait = quick }
+		clr_character_flag = ateoe_ea_tul_a
+		clr_character_flag = ateoe_ea_tul_b
+		set_character_flag = ateoe_ea_tul_b
+		character_event = { id = ateoe_eastasia.311 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.311
+	desc = ateoe_eastasia_311_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_311_a
+		trigger = {
+			has_character_flag = ateoe_ea_tul_a
+		}
+		piety = 30
+		change_learning = 1
+		remove_character_modifier = ateoe_ea_tul_boon
+		add_character_modifier = { name = ateoe_ea_tul_boon years = 8 }
+		clr_character_flag = ateoe_ea_tul_a
+		clr_character_flag = ateoe_ea_tul_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_311_b
+		trigger = {
+			has_character_flag = ateoe_ea_tul_b
+		}
+		prestige = 40
+		piety = -10
+		remove_character_modifier = ateoe_ea_tul_boon
+		add_character_modifier = { name = ateoe_ea_tul_boon years = 5 }
+		clr_character_flag = ateoe_ea_tul_a
+		clr_character_flag = ateoe_ea_tul_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_311_c
+		piety = 20
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		clr_character_flag = ateoe_ea_tul_a
+		clr_character_flag = ateoe_ea_tul_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.320
+	desc = ateoe_eastasia_320_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_320_a
+		piety = 30
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		clr_character_flag = ateoe_ea_tno_a
+		clr_character_flag = ateoe_ea_tno_b
+		set_character_flag = ateoe_ea_tno_a
+		character_event = { id = ateoe_eastasia.321 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_320_b
+		prestige = 30
+		remove_character_modifier = ateoe_ea_tno_boon
+		add_character_modifier = { name = ateoe_ea_tno_boon years = 5 }
+		clr_character_flag = ateoe_ea_tno_a
+		clr_character_flag = ateoe_ea_tno_b
+		set_character_flag = ateoe_ea_tno_b
+		character_event = { id = ateoe_eastasia.321 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.321
+	desc = ateoe_eastasia_321_desc
+	picture = GFX_evt_ateoe_c2_faith_shrine
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_321_a
+		trigger = {
+			has_character_flag = ateoe_ea_tno_a
+		}
+		piety = 30
+		remove_character_modifier = ateoe_ea_tno_boon
+		add_character_modifier = { name = ateoe_ea_tno_boon years = 6 }
+		clr_character_flag = ateoe_ea_tno_a
+		clr_character_flag = ateoe_ea_tno_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_321_b
+		trigger = {
+			has_character_flag = ateoe_ea_tno_b
+		}
+		prestige = 30
+		change_diplomacy = 1
+		clr_character_flag = ateoe_ea_tno_a
+		clr_character_flag = ateoe_ea_tno_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_321_c
+		piety = 15
+		prestige = 10
+		clr_character_flag = ateoe_ea_tno_a
+		clr_character_flag = ateoe_ea_tno_b
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.330
+	desc = ateoe_eastasia_330_desc
+	picture = GFX_evt_ateoe_c2_culture_music
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_330_a
+		prestige = 20
+		piety = 10
+		create_character = { age = 25 culture = ROOT religion = ROOT dynasty = random random_traits = yes trait = scholar attributes = { learning = 15 } employer = ROOT }
+		clr_character_flag = ateoe_ea_exm_a
+		clr_character_flag = ateoe_ea_exm_b
+		set_character_flag = ateoe_ea_exm_a
+		character_event = { id = ateoe_eastasia.331 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_330_b
+		prestige = 20
+		remove_character_modifier = ateoe_ea_exm_boon
+		add_character_modifier = { name = ateoe_ea_exm_boon years = 5 }
+		clr_character_flag = ateoe_ea_exm_a
+		clr_character_flag = ateoe_ea_exm_b
+		set_character_flag = ateoe_ea_exm_b
+		character_event = { id = ateoe_eastasia.331 days = 30 random = 45 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.331
+	desc = ateoe_eastasia_331_desc
+	picture = GFX_evt_ateoe_c2_powers_court
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_331_a
+		trigger = {
+			has_character_flag = ateoe_ea_exm_a
+		}
+		prestige = 30
+		change_stewardship = 1
+		remove_character_modifier = ateoe_ea_exm_boon
+		add_character_modifier = { name = ateoe_ea_exm_boon years = 6 }
+		clr_character_flag = ateoe_ea_exm_a
+		clr_character_flag = ateoe_ea_exm_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_331_b
+		trigger = {
+			has_character_flag = ateoe_ea_exm_b
+		}
+		prestige = 25
+		remove_character_modifier = ateoe_ea_exm_boon
+		add_character_modifier = { name = ateoe_ea_exm_boon years = 5 }
+		clr_character_flag = ateoe_ea_exm_a
+		clr_character_flag = ateoe_ea_exm_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_331_c
+		trigger = {
+			has_dlc = "Holy Fury"
+			NOT = { has_global_flag = ateoe_ea_scholar_bl }
+		}
+		prestige = 40
+		if = { limit = { is_female = yes } create_bloodline = { type = ateoe_ea_blood_scholar inheritance = matrilineal } } else = { create_bloodline = { type = ateoe_ea_blood_scholar } }
+		set_global_flag = ateoe_ea_scholar_bl
+		clr_character_flag = ateoe_ea_exm_a
+		clr_character_flag = ateoe_ea_exm_b
+		ai_chance = { factor = 3 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.340
+	desc = ateoe_eastasia_340_desc
+	picture = GFX_evt_ateoe_c2_lantern_scrolls
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+	only_playable = yes
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	trigger = {
+		OR = {
+			religion = ruist
+			religion = lixian
+			religion = shanrendao
+		}
+		NOR = {
+			has_character_modifier = ateoe_ea_event_cd
+			has_character_modifier = ateoe_f2_event_cd
+			has_character_modifier = ateoe_faith_event_cd
+		}
+	}
+	weight_multiplier = {
+		factor = 1
+		modifier = { factor = 0.5 ai = yes }
+	}
+	immediate = {
+		remove_character_modifier = ateoe_ea_event_cd
+		add_character_modifier = { name = ateoe_ea_event_cd years = 5 hidden = yes }
+		remove_character_modifier = ateoe_faith_event_cd
+		add_character_modifier = { name = ateoe_faith_event_cd years = 2 hidden = yes }
+	}
+
+	option = {
+		name = ateoe_eastasia_340_a
+		piety = 20
+		prestige = -15
+		set_character_flag = ateoe_ea_mnd_a
+		character_event = { id = ateoe_eastasia.341 days = 365 random = 365 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_340_b
+		prestige = 25
+		set_character_flag = ateoe_ea_mnd_b
+		character_event = { id = ateoe_eastasia.341 days = 365 random = 365 }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_340_c
+		scaled_wealth = { value = -0.20 min = -16 max = -100 }
+		piety = 25
+		set_character_flag = ateoe_ea_mnd_a
+		character_event = { id = ateoe_eastasia.341 days = 365 random = 365 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+character_event = {
+	id = ateoe_eastasia.341
+	desc = ateoe_eastasia_341_desc
+	picture = GFX_evt_ateoe_c2_faith_temple
+	border = GFX_event_normal_frame_religion
+	is_triggered_only = yes
+
+	option = {
+		name = ateoe_eastasia_341_a
+		trigger = {
+			has_character_flag = ateoe_ea_mnd_a
+		}
+		piety = 30
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		remove_character_modifier = ateoe_ea_mnd_boon
+		add_character_modifier = { name = ateoe_ea_mnd_boon years = 6 }
+		clr_character_flag = ateoe_ea_mnd_a
+		clr_character_flag = ateoe_ea_mnd_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_341_b
+		trigger = {
+			has_character_flag = ateoe_ea_mnd_b
+		}
+		prestige = 20
+		piety = -10
+		remove_character_modifier = ateoe_ea_mnd_strain
+		add_character_modifier = { name = ateoe_ea_mnd_strain years = 5 }
+		clr_character_flag = ateoe_ea_mnd_a
+		clr_character_flag = ateoe_ea_mnd_b
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ateoe_eastasia_341_c
+		prestige = 10
+		scaled_wealth = { value = -0.10 min = -8 max = -50 }
+		clr_character_flag = ateoe_ea_mnd_a
+		clr_character_flag = ateoe_ea_mnd_b
+		ai_chance = { factor = 1 }
+	}
+}

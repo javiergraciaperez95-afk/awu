@@ -1,0 +1,434 @@
+# A World Unmade (AWU) - Teatro 4 Gran Estepa Nomada Continental Reactive Events
+# Strictly is_triggered_only = yes via on_startup / on_yearly_pulse / on_war_ended_victory
+# ZERO decisions, ZERO mean_time_to_happen, ZERO any_character, ZERO check_all_titles
+
+namespace = awu_t4_plains
+
+# ============================================================================
+# 10. STARTUP INITIALIZER (3000.1.1) - Steppe Momentum & Border Wall Readiness
+# ============================================================================
+character_event = {
+	id = awu_t4_plains.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	only_independent = yes
+	only_playable = yes
+
+	trigger = {
+		OR = {
+			has_landed_title = k_awu_a_praderas_rio_rojo
+			has_landed_title = k_awu_a_lakota
+			has_landed_title = k_awu_a_ogallala_osage
+			has_landed_title = k_awu_a_permian_bravo
+			has_landed_title = k_awu_g_alberta
+			has_landed_title = k_awu_g_rocosas_norte
+			has_landed_title = k_awu_a_nebraska_wyoming
+		}
+		NOT = { has_character_flag = awu_t4_plains_started }
+	}
+
+	immediate = {
+		set_character_flag = awu_t4_plains_started
+		if = {
+			limit = {
+				OR = {
+					has_landed_title = k_awu_a_praderas_rio_rojo
+					has_landed_title = k_awu_a_lakota
+					has_landed_title = k_awu_a_ogallala_osage
+					has_landed_title = k_awu_a_permian_bravo
+				}
+			}
+			prestige = 250
+			wealth = 120
+			add_character_modifier = {
+				name = awu_t4_steppe_riding_wind
+				duration = 3650
+			}
+		}
+		else = {
+			prestige = 180
+			wealth = 150
+			add_character_modifier = {
+				name = awu_t4_frontier_bulwark
+				duration = 3650
+			}
+		}
+		# Startup intro narrative disabled per user request
+	}
+}
+
+# ============================================================================
+# 11. INTRO NARRATIVE FOR HUMAN PLAYER IN TEATRO 4
+# ============================================================================
+narrative_event = {
+	id = awu_t4_plains.11
+	title = EVTNAME_AWU_T4_PLAINS_11
+	desc = EVTDESC_AWU_T4_PLAINS_11
+	picture = GFX_evt_mongols
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTA_AWU_T4_PLAINS_11
+		trigger = {
+			is_nomadic = yes
+		}
+		prestige = 75
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T4_PLAINS_11
+		trigger = {
+			is_nomadic = no
+		}
+		piety = 50
+	}
+}
+
+# ============================================================================
+# 20. HORDE RAIDS ON THE MISSOURI DAMS (Omaha & Missouri River Line)
+# ============================================================================
+character_event = {
+	id = awu_t4_plains.20
+	desc = EVTDESC_AWU_T4_PLAINS_20
+	picture = GFX_evt_battle
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	only_independent = yes
+	trigger = {
+		independent = yes
+		is_landed = yes
+		NOT = { has_character_modifier = awu_t4_missouri_dam_watch }
+		NOT = { has_character_modifier = awu_t4_missouri_river_toll }
+		OR = {
+			has_landed_title = k_awu_a_nebraska_wyoming
+			religion = guardianes_del_dique
+		}
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_a_nebraska_wyoming }
+				kingdom = { title = k_awu_a_lakota }
+				kingdom = { title = k_awu_a_dakotas_bakken }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T4_PLAINS_20
+		ai_chance = { factor = 60 }
+		scaled_wealth = -0.15
+		prestige = 45
+		add_character_modifier = {
+			name = awu_t4_missouri_dam_watch
+			duration = 1460
+		}
+		random_neighbor_independent_ruler = {
+			limit = { is_nomadic = yes }
+			opinion = {
+				modifier = opinion_awu_t4_dam_rivalry
+				who = ROOT
+				years = 4
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T4_PLAINS_20
+		ai_chance = { factor = 40 }
+		scaled_wealth = 0.20
+		add_character_modifier = {
+			name = awu_t4_missouri_river_toll
+			duration = 1460
+		}
+		random_neighbor_independent_ruler = {
+			limit = { is_nomadic = yes }
+			opinion = {
+				modifier = opinion_awu_t4_steppe_compact
+				who = ROOT
+				years = 4
+			}
+		}
+	}
+}
+
+# ============================================================================
+# 30. PROPHECIES OF THE MINUTEMAN SILOS (Silo Horde & Northern Steppe)
+# ============================================================================
+character_event = {
+	id = awu_t4_plains.30
+	desc = EVTDESC_AWU_T4_PLAINS_30
+	picture = GFX_evt_mongols
+	border = GFX_event_normal_frame_war
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		is_landed = yes
+		is_nomadic = yes
+		NOT = { has_character_modifier = awu_t4_silo_prophecy_ride }
+		NOT = { has_character_modifier = awu_t4_silo_bunker_salvage }
+		OR = {
+			religion = profetas_del_destello
+			religion = estrella_polar
+			has_landed_title = k_awu_a_lakota
+			has_landed_title = k_awu_a_praderas_rio_rojo
+		}
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_a_lakota }
+				kingdom = { title = k_awu_a_dakotas_bakken }
+				kingdom = { title = k_awu_g_wyoming_platte }
+				kingdom = { title = k_awu_g_rocosas_norte }
+				kingdom = { title = k_awu_a_praderas_rio_rojo }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T4_PLAINS_30
+		ai_chance = { factor = 60 }
+		piety = 45
+		prestige = 50
+		add_character_modifier = {
+			name = awu_t4_silo_prophecy_ride
+			duration = 1460
+		}
+		random_neighbor_independent_ruler = {
+			limit = { is_nomadic = no }
+			opinion = {
+				modifier = opinion_awu_t4_border_raids
+				who = ROOT
+				years = 4
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T4_PLAINS_30
+		ai_chance = { factor = 40 }
+		scaled_wealth = 0.25
+		prestige = 30
+		add_character_modifier = {
+			name = awu_t4_silo_bunker_salvage
+			duration = 1460
+		}
+	}
+}
+
+# ============================================================================
+# 40. YELLOWSTONE MOUNTAIN PASSES & ALBERTA COMMUNAL GRANARIES
+# ============================================================================
+character_event = {
+	id = awu_t4_plains.40
+	desc = EVTDESC_AWU_T4_PLAINS_40
+	picture = GFX_evt_awu_36_nature_cloudy_mountains
+	border = GFX_event_normal_frame_diplomacy
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	only_independent = yes
+	trigger = {
+		independent = yes
+		is_landed = yes
+		is_nomadic = no
+		NOT = { has_character_modifier = awu_t4_yellowstone_pass_watch }
+		NOT = { has_character_modifier = awu_t4_alberta_communal_granary }
+		OR = {
+			has_landed_title = k_awu_g_alberta
+			has_landed_title = k_awu_g_rocosas_norte
+			religion = huteritas
+			religion = park_ranger
+		}
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_g_alberta }
+				kingdom = { title = k_awu_g_rocosas_norte }
+				kingdom = { title = k_awu_g_wyoming_platte }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T4_PLAINS_40
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2.0
+				OR = {
+					religion = park_ranger
+					has_landed_title = k_awu_g_rocosas_norte
+				}
+			}
+		}
+		prestige = 45
+		add_character_modifier = {
+			name = awu_t4_yellowstone_pass_watch
+			duration = 1460
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T4_PLAINS_40
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2.0
+				OR = {
+					religion = huteritas
+					has_landed_title = k_awu_g_alberta
+				}
+			}
+		}
+		scaled_wealth = 0.20
+		piety = 35
+		add_character_modifier = {
+			name = awu_t4_alberta_communal_granary
+			duration = 1460
+		}
+	}
+}
+
+# ============================================================================
+# 50. PEYOTE RIDES & PERMIAN OIL STEPPE MUSTERS
+# ============================================================================
+character_event = {
+	id = awu_t4_plains.50
+	desc = EVTDESC_AWU_T4_PLAINS_50
+	picture = GFX_evt_mongols
+	border = GFX_event_normal_frame_religion
+
+	is_triggered_only = yes
+
+	only_playable = yes
+	only_capable = yes
+	prisoner = no
+
+	trigger = {
+		is_landed = yes
+		is_nomadic = yes
+		NOT = { has_character_modifier = awu_t4_peyote_vision_ride }
+		NOT = { has_character_modifier = awu_t4_permian_oil_raiders }
+		OR = {
+			religion = camino_del_peyote
+			religion = estrella_solitaria
+			has_landed_title = k_awu_a_ogallala_osage
+			has_landed_title = k_awu_a_permian_bravo
+		}
+		capital_scope = {
+			OR = {
+				kingdom = { title = k_awu_a_ogallala_osage }
+				kingdom = { title = k_awu_a_permian_bravo }
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTA_AWU_T4_PLAINS_50
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2.0
+				religion = camino_del_peyote
+			}
+		}
+		piety = 55
+		add_character_modifier = {
+			name = awu_t4_peyote_vision_ride
+			duration = 1460
+		}
+		random_neighbor_independent_ruler = {
+			limit = { is_nomadic = yes }
+			opinion = {
+				modifier = opinion_awu_t4_steppe_compact
+				who = ROOT
+				years = 4
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTB_AWU_T4_PLAINS_50
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 2.0
+				religion = estrella_solitaria
+			}
+		}
+		prestige = 55
+		scaled_wealth = 0.15
+		add_character_modifier = {
+			name = awu_t4_permian_oil_raiders
+			duration = 1460
+		}
+	}
+}
+
+# ============================================================================
+# 60. REACTIVE WAR VICTORY ON THE GREAT PLAINS (on_war_ended_victory: FROM = Winner)
+# ============================================================================
+character_event = {
+	id = awu_t4_plains.60
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = {
+			independent = yes
+			is_landed = yes
+			NOT = { has_character_modifier = awu_t4_plains_war_triumph }
+			NOT = { has_character_modifier = awu_t4_bulwark_held }
+			capital_scope = {
+				OR = {
+					kingdom = { title = k_awu_g_alberta }
+					kingdom = { title = k_awu_a_praderas_rio_rojo }
+					kingdom = { title = k_awu_g_rocosas_norte }
+					kingdom = { title = k_awu_g_wyoming_platte }
+					kingdom = { title = k_awu_a_dakotas_bakken }
+					kingdom = { title = k_awu_a_lakota }
+					kingdom = { title = k_awu_a_nebraska_wyoming }
+					kingdom = { title = k_awu_a_ogallala_osage }
+					kingdom = { title = k_awu_a_permian_bravo }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		FROM = {
+			prestige = 80
+			if = {
+				limit = {
+					OR = {
+						is_nomadic = yes
+						is_tribal = yes
+					}
+				}
+				add_character_modifier = {
+					name = awu_t4_plains_war_triumph
+					duration = 1460
+				}
+			}
+			else = {
+				add_character_modifier = {
+					name = awu_t4_bulwark_held
+					duration = 1460
+				}
+			}
+		}
+	}
+}
